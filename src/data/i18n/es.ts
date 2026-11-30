@@ -206,7 +206,7 @@ export const tldr_es: Record<string, string> = {
   temozolomide: "La quimioterapia estándar del glioblastoma, administrada durante y después de la radiación, que prolongó la supervivencia en el ensayo de Stupp de 2005. Funciona mejor cuando el tumor ha apagado un gen de reparación llamado MGMT.",
   lomustine: "Una antigua pastilla de quimioterapia usada cuando el glioblastoma reaparece, y el brazo de control que la mayoría de los nuevos fármacos deben superar.",
   "bevacizumab-glioma": "Un anticuerpo que bloquea los vasos sanguíneos, reduce el glioblastoma en las imágenes y disminuye la inflamación, pero nunca ha demostrado prolongar la vida.",
-  dordaviprone: "El primer fármaco aprobado para un tumor cerebral de niños y jóvenes que no tenía ninguno, el glioma difuso de línea media con mutación H3 K27M (agosto de 2025).",
+  dordaviprone: "Dordaviprone (ONC201) es una cápsula semanal aprobada en Estados Unidos en agosto de 2025 para el glioma difuso de línea media con mutación H3 K27M que ha progresado tras el tratamiento. Los pacientes en que se basó la aprobación eran en su mayoría adultos y ninguno tenía un tumor de la protuberancia.",
   tovorafenib: "Una pastilla para el tumor cerebral infantil más común, el glioma de bajo grado impulsado por cambios en BRAF, aprobada en 2024.",
   "dcvax-l": "Una vacuna personalizada hecha con las células inmunitarias y el tumor del propio paciente. Su ensayo de fase 3 de 20 años informó mayor supervivencia, pero la forma de analizar el resultado ha dividido al campo.",
   "sacituzumab-govitecan": "El primer ADC dirigido a TROP2. Entrega una quimioterapia potente directamente a las células del cáncer de mama y ya es opción de primera línea en cáncer de mama triple negativo.",
@@ -305,7 +305,7 @@ export const tldr_es: Record<string, string> = {
   "ca19-9": "Una molécula de azúcar liberada en la sangre por la mayoría de los cánceres de páncreas; útil para seguir el tratamiento, no para cribar.",
   desmoplasia: "El tejido denso similar a una cicatriz que forma la mayor parte de un tumor pancreático, aislando las células cancerosas de fármacos y células inmunitarias.",
   mgmt: "Un interruptor químico que apaga un gen de reparación del ADN. Cuando está apagado, la temozolomida funciona mucho mejor.",
-  h3k27m: "Un único cambio en una proteína histona que define el tumor cerebral infantil más letal, y ahora la diana del primer fármaco aprobado para él.",
+  h3k27m: "Un único cambio en una proteína histona, la lisina 27 de la histona H3 sustituida por metionina, que define la mayoría de los gliomas difusos de línea media, incluida la mayoría de los DIPG. Su análisis confirma el diagnóstico, y el primer fármaco aprobado para este tumor, dordaviprone, solo está autorizado para los tumores que lo presentan.",
   egfrviii: "Una versión mutante, exclusiva del tumor, del receptor EGFR presente en un tercio de los glioblastomas. Diana de aspecto ideal; todos los fármacos contra ella han fracasado.",
   "blood-brain-barrier": "El sello hermético alrededor de los vasos cerebrales que mantiene fuera la mayoría de los fármacos, una de las dos razones principales de la dificultad del cáncer cerebral.",
 

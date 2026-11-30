@@ -29,7 +29,7 @@ export const tech = (x: Omit<TechnologyInput, "kind" | "asOf">): TechnologyInput
 export const term = (x: Omit<TermInput, "kind" | "asOf">): TermInput => ({ kind: "term", asOf, ...x });
 
 export const SRC = {
-  pdq: "https://www.cancer.gov/types/brain/hp/child-astrocytoma-treament-pdq",
+  pdq: "https://www.cancer.gov/types/brain/hp/child-astrocytoma-glioma-treatment-pdq",
   pdqPatient: "https://www.cancer.gov/types/brain/patient/diffuse-intrinsic-pontine-glioma",
   modeysoLabel: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad45b43e-fdef-47ad-9c34-055b41bdc576",
   modeysoOpenFda: "https://api.fda.gov/drug/label.json?search=openfda.brand_name:%22MODEYSO%22",

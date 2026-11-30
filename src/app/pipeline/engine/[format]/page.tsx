@@ -5,9 +5,10 @@ import { pageMeta } from "@/lib/seo";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EngineView, type GridCell, type GridItem } from "@/components/EngineView";
+import { EngineStopped } from "@/components/EngineStopped";
 import { formatIndex } from "@/lib/modular";
-import { COMPONENT_LABEL, engineFile, engineRoute, engineTableId, FORMATS, formatById, modalityRoute, STATE_META, type FormatId } from "@/lib/modular-formats";
-import { engineColumns, engineRows } from "@/lib/tables/engine";
+import { COMPONENT_LABEL, engineFile, engineRoute, engineStoppedTableId, engineTableId, FORMATS, formatById, modalityRoute, type FormatId } from "@/lib/modular-formats";
+import { engineColumns, engineRows, engineStoppedRows } from "@/lib/tables/engine";
 import { pageRows } from "@/lib/static-tables";
 import { proposedCells, PROPOSAL_STATUS, scoreParts } from "@/lib/combination-ideas-adapter";
 import { Tip } from "@/components/Tip";
@@ -27,7 +28,6 @@ export async function generateMetadata({ params }: { params: Promise<{ format: s
 }
 
 const n = (x: number) => x.toLocaleString("en-GB");
-const short = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
 const SIDEBAR_MAX = 12;
 
 export default async function EngineFormatPage({ params }: { params: Promise<{ format: string }> }) {
@@ -42,6 +42,8 @@ export default async function EngineFormatPage({ params }: { params: Promise<{ f
   const cells: GridCell[] = f.cells.map((c) => ({ r: rowIx.get(c.a.id)!, c: colIx.get(c.b.id)!, s: c.state, n: c.drugs.length, d: c.drugs.slice(0, 3).map((d) => d.name) }));
   const table = pageRows(engineTableId(def.id), engineRows(f));
   const columns = engineColumns(f);
+  // The reasons list is paged like the grid table: the first page here, every reason in its own file.
+  const stoppedList = pageRows(engineStoppedTableId(def.id), engineStoppedRows(f));
   const { cells: ideas, unmatched: unplaced } = proposedCells(f);
   const tried = new Set(f.cells.map((c) => `${c.a.id}|${c.b.id}`));
   const isTried = (a: string, b: string) => tried.has(`${a}|${b}`) || tried.has(`${b}|${a}`);
@@ -94,20 +96,7 @@ export default async function EngineFormatPage({ params }: { params: Promise<{ f
             <h2 className="text-lg font-semibold tracking-tight">Stopped, and why</h2>
             <span className="text-xs text-muted">{n(stoppedDrugs)} medicine{stoppedDrugs === 1 ? "" : "s"} recorded as stopped; {n(f.stopped.length)} recorded reason{f.stopped.length === 1 ? "" : "s"}, including stopped studies of medicines still in development</span>
           </div>
-          {f.stopped.length === 0 ? <p className="text-sm text-muted">No stopped study, withdrawn approval or negative result is recorded for a medicine in this format.</p> : (
-            <ol className="grid gap-3 md:grid-cols-2">
-              {f.stopped.map((r, i) => (
-                <li key={`${r.drugId}-${r.record}-${i}`} className="card p-4 text-sm">
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <Link href={r.drugRoute} className="font-medium hover:underline">{r.drugName}</Link>
-                    <span className={`chip ${STATE_META[r.drugState].chip} text-xs`} title={STATE_META[r.drugState].tip}>{STATE_META[r.drugState].label}</span>
-                  </div>
-                  <blockquote className="text-muted leading-relaxed border-s-2 border-border ps-3">{short(r.quote, 320)}</blockquote>
-                  <p className="text-xs mt-2">{/^https?:/.test(r.href) ? <a href={r.href} rel="noopener" className="underline">{r.label}</a> : <Link href={r.href} className="underline">{r.label}</Link>}{r.kind === "trial" && g.get(r.record)?.kind === "trial" ? <span className="text-muted"> · trial record</span> : r.kind === "regional" ? <span className="text-muted"> · regulator row</span> : r.kind === "registry" ? <span className="text-muted"> · registry index</span> : null}</p>
-                </li>
-              ))}
-            </ol>
-          )}
+          {f.stopped.length === 0 ? <p className="text-sm text-muted">No stopped study, withdrawn approval or negative result is recorded for a medicine in this format.</p> : <EngineStopped rows={stoppedList.rows} more={stoppedList.more} />}
         </section>
 
         {ideas.length > 0 && (

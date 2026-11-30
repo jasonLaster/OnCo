@@ -203,7 +203,7 @@ const entities: EntityInput[] = [
   },
   {
     id: "h3k27m", kind: "term", name: "H3 K27M (diffuse midline glioma)", category: "Biomarkers", asOf, wikipedia: W("Diffuse_midline_glioma"),
-    tldr: "A single change in a histone protein that defines diffuse midline glioma, the childhood brain tumour with the fewest treatment options, and now the target of the first approved drug for it.",
+    tldr: "A single change in a histone protein, lysine 27 of histone H3 swapped for methionine, that defines most diffuse midline gliomas, including most DIPGs. Testing for it is how the diagnosis is confirmed, and the first drug approved for this tumour, dordaviprone, is licensed only for tumours that carry it.",
     summary: "Lysine-to-methionine mutation at position 27 of histone H3 (H3F3A or HIST1H3B) causes global loss of H3K27 trimethylation. Defines WHO grade 4 diffuse midline glioma (including DIPG), median survival ~11 months, radiotherapy the only proven therapy until dordaviprone (2025). GD2 is overexpressed, enabling CAR-T.",
     cancers: ["glioblastoma"], drugs: ["dordaviprone"], technologies: ["glioma-car-t", "methylation-profiling"], links: [{ label: "Wikipedia", url: W("Diffuse_midline_glioma") }],
   },

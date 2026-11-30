@@ -361,6 +361,7 @@ const pp = (title: string, journal: string, year: number, d: string): Paper => (
 
 const PAPERS = {
   mackay: pp("Integrated Molecular Meta-Analysis of 1,000 Pediatric High-Grade and Diffuse Intrinsic Pontine Glioma", "Cancer Cell", 2017, "10.1016/j.ccell.2017.08.017"),
+  duchatel: pp("Preclinical and clinical evaluation of German-sourced ONC201 for the treatment of H3K27M-mutant diffuse intrinsic pontine glioma", "Neuro-Oncology Advances", 2021, "10.1093/noajnl/vdab169"),
   majzner: pp("GD2-CAR T cell therapy for H3K27M-mutated diffuse midline gliomas", "Nature", 2022, "10.1038/s41586-022-04489-4"),
   monje2025: pp("Intravenous and intracranial GD2-CAR T cells for H3K27M+ diffuse midline gliomas", "Nature", 2025, "10.1038/s41586-024-08171-9"),
   mount: pp("Potent antitumor efficacy of anti-GD2 CAR T cells in H3-K27M+ diffuse midline gliomas", "Nature Medicine", 2018, "10.1038/s41591-018-0006-x"),
@@ -479,7 +480,7 @@ const people: PersonInput[] = [
     specialisms: ["DIPG laboratory models", "Drug delivery", "Preclinical pharmacology"],
     tldr: "Barcelona scientist who heads a paediatric cancer treatment laboratory and is a co-author of preclinical studies of EZH2 inhibition, tumour subclones and panobinostat in DIPG.",
     summary: "Ángel Montero Carcaboso heads the paediatric cancer treatment group at the Institut de Recerca Sant Joan de Déu. He is a co-author of the study proposing EZH2 as a target in H3 K27M-mutant glioma, of the work on cooperating subclones in DIPG, and of the preclinical study that found panobinostat did not significantly extend survival in mice bearing H3.3 K27M tumours.",
-    profiles: [{ label: "Institut de Recerca Sant Joan de Déu", url: "https://www.irsjd.org/en/" }],
+    profiles: [{ label: "Institut de Recerca Sant Joan de Déu: news item naming him head of the paediatric cancer treatment group (2 September 2025)", url: "https://www.irsjd.org/en/news-and-events/news/1034/a-study-by-sant-joan-de-deu-identifies-the-mechanisms-that-hinder-the-effectiveness-of-treatment-for-diffuse-intrinsic-pontine-glioma-in-children" }],
     tags: ["dipg", "scientist", "spain"], papers: [PAPERS.hennika, PAPERS.mohammad, PAPERS.vinci] }),
   person({ id: "andres-morales-la-madrid", name: "Andrés Morales La Madrid", role: "Clinical director, Pediatric Cancer Centre Barcelona, SJD Barcelona Children's Hospital; researcher, Institut de Recerca Sant Joan de Déu", institutionId: "sjd-barcelona",
     specialisms: ["Paediatric neuro-oncology", "DIPG trials", "Immunotherapy"],
@@ -581,8 +582,8 @@ const people: PersonInput[] = [
     specialisms: ["Diffuse midline glioma", "ONC201 combinations", "Proteomics"],
     tldr: "Australian scientist whose laboratory worked out why ONC201 stops working in some tumours and tested it with paxalisib, the combination now in the PNOC022 trial; he co-founded the charity RUN DIPG.",
     summary: "Matthew Dun was senior author of the 2023 Cancer Research study of ONC201 with paxalisib in H3 K27-altered diffuse midline glioma, which its authors say provided the rationale for the combination arm of PNOC022. He was senior author of a 2021 study in Neuro-Oncology Advances of ONC201 prescribed and dispensed in Germany. He is a co-author of the Seattle B7-H3 CAR-T cell reports. RUN DIPG's team page names him as its founder and director.",
-    profiles: [{ label: "RUN DIPG", url: S.runDipg.url }],
-    drugs: ["dordaviprone"], tags: ["dipg", "scientist", "australia"], papers: [PAPERS.jackson, PAPERS.przystal, PAPERS.vitanza2025] }),
+    profiles: [{ label: "RUN DIPG", url: S.runDipg.url }, { label: "RUN DIPG: our team", url: "https://rundipg.org/our-team/" }],
+    drugs: ["dordaviprone"], tags: ["dipg", "scientist", "australia"], papers: [PAPERS.jackson, PAPERS.duchatel, PAPERS.przystal, PAPERS.vitanza2025] }),
   person({ id: "christof-kramm", name: "Christof M. Kramm", role: "Paediatric oncologist, Göttingen; German contact for European enrolment listed by the International DIPG/DMG Registry and an author of the SIOP Europe standard for paediatric high-grade glioma",
     specialisms: ["Paediatric high-grade glioma", "HIT-HGG study group", "DIPG registries"],
     tldr: "German children's cancer doctor who is senior author of the European registry's analysis of how treatment relates to survival in DIPG, and the registry's contact for families in Germany.",

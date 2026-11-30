@@ -209,7 +209,7 @@ const supplements: SpikeSupplement[] = [
   { id: "nct05009992", companies: ["pnoc"] },
   { id: "nct05063357", drugs: ["omburtamab"], technologies: ["convection-enhanced-delivery"], targets: ["b7h3"] },
   { id: "nct05298995", targets: ["gd2"] },
-  { id: "nct05544526", targets: ["gd2"] },
+  { id: "nct05544526", targets: ["gd2"], institutions: ["great-ormond-street"] },
   { id: "nct05768880", targets: ["b7h3"] },
   { id: "nct05835687", targets: ["b7h3"] },
   { id: "nct05843253", companies: ["connect-consortium"] },

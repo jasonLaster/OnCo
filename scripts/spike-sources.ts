@@ -84,6 +84,7 @@ import breastTreatment from "../src/data/spikes/breast-treatment";
 import skinTreatment from "../src/data/spikes/skin-treatment";
 import lymphomaLiving from "../src/data/spikes/lymphoma-living";
 import lymphomaEvidence from "../src/data/spikes/lymphoma-evidence";
+import dipgMolecular from "../src/data/spikes/dipg-molecular";
 import lymphomaMolecular from "../src/data/spikes/lymphoma-molecular";
 import lymphomaCore from "../src/data/spikes/lymphoma-core";
 import lymphomaCoreBcell from "../src/data/spikes/lymphoma-core-bcell";
@@ -104,6 +105,7 @@ import dipgTreatment from "../src/data/spikes/dipg-treatment";
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
   "dipg-evidence": dipgEvidence,
+  "dipg-molecular": dipgMolecular,
   "lymphoma-uk": lymphomaUk, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   "dipg-treatment": dipgTreatment,

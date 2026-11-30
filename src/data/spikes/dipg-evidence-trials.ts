@@ -384,6 +384,7 @@ const imipridones: TrialInput[] = [
     result: "Contributed to the 50-patient integrated analysis: objective response 20.0 per cent (95 per cent confidence interval 10.0 to 33.7), median duration of response 11.2 months; pontine and spinal tumours were not eligible for that analysis.",
     cancers: [CX.dipg, CX.gbm], drugs: ["dordaviprone"], targets: ["drd2"], companies: ["jazz"], terms: ["h3k27m", "expanded-access"],
     keyPapers: pp("31456142", "38335473"), related: [DIPG_ROADMAP, "nct03295396", "nct03416530", "action-dmg"],
+    notes: ["Registry status on 30 November 2026: Terminated (registry record last updated 24 December 2024; primary completion reached 17 April 2023). Why stopped, in the sponsor's words: The Sponsor terminated the study to prioritize enrollment in a randomized Phase 3 trial of ONC201 in an earlier setting. This decision was unrelated to any safety concerns with dordaviprone (ONC201)."],
     links: [ct("NCT02525692")] }),
 
   t({ id: "nct03295396", name: "ONC201 in adults with recurrent H3 K27M-mutant glioma (ONC013)", aka: ["ONC013"], nct: "NCT03295396", phase: "2", status: "withdrawn",
@@ -394,6 +395,7 @@ const imipridones: TrialInput[] = [
     result: "Integrated analysis of 50 patients: objective response 20.0 per cent (95 per cent confidence interval 10.0 to 33.7); median duration of response 11.2 months; grade 3 treatment-related adverse events in 20.0 per cent.",
     cancers: [CX.dipg], drugs: ["dordaviprone"], companies: ["jazz"], terms: ["h3k27m", "accelerated-approval"],
     keyPapers: pp("38335473"), related: [DIPG_ROADMAP, "nct02525692", "nct03416530", "action-dmg"],
+    notes: ["Registry status on 30 November 2026: Terminated (registry record last updated 28 July 2025; primary completion reached 31 December 2022). Why stopped, in the sponsor's words: The Sponsor terminated the study to prioritize enrollment in a randomized Phase 3 trial of ONC201 in an earlier setting. This decision was unrelated to any safety concerns with dordaviprone (ONC201)."],
     links: [ct("NCT03295396")] }),
 
   t({ id: "nct03416530", name: "ONC201 in children with H3 K27M-mutant glioma (ONC014)", aka: ["ONC014"], nct: "NCT03416530", phase: "1", status: "withdrawn",
@@ -404,6 +406,7 @@ const imipridones: TrialInput[] = [
     result: "Recommended phase 2 dose 625 mg weekly scaled by body weight, no dose-limiting toxicity; 5 of 22 children (22.7 per cent) alive at two years from diagnosis, uncontrolled.",
     cancers: [CX.dipg], drugs: ["dordaviprone"], targets: ["drd2"], companies: ["jazz"], terms: ["h3k27m"],
     keyPapers: pp("36382108"), related: [DIPG_ROADMAP, "nct03295396", "biomede-2", "action-dmg"],
+    notes: ["Registry status on 30 November 2026: Terminated (registry record last updated 14 February 2025; primary completion reached 31 December 2022). Why stopped, in the sponsor's words: The Sponsor terminated the study to prioritize enrollment in a randomized Phase 3 trial of ONC201 in an earlier setting. This decision was unrelated to any safety concerns with dordaviprone (ONC201)."],
     links: [ct("NCT03416530")] }),
 
   t({ id: "pnoc023", name: "PNOC023", aka: ["ONC206 in newly diagnosed and recurrent diffuse midline glioma"], nct: "NCT04732065", phase: "1", status: "recruiting",

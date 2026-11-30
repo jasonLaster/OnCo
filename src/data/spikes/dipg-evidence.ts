@@ -42,7 +42,7 @@ const supplements: SpikeSupplement[] = [
   { id: "paper-majzner-nature", cancers: [CX.dipg], trials: ["nct04196413"], related: [DIPG_ROADMAP, ...pp("39537919", "29662203")] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-arrillaga-romany-j-clin-oncol", cancers: [CX.dipg], trials: ["nct03295396", "nct02525692", "action-dmg"], related: [DIPG_ROADMAP, DIPG_IDEAS.pons] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-mackay-paediatric-hgg-cancer-cell-2017", cancers: [CX.dipg], related: [DIPG_ROADMAP] } satisfies { id: string } & Partial<PaperInput>,
-  { id: "paper-jacques-grill-acta-neuropathol-2015", cancers: [CX.dipg], related: [DIPG_ROADMAP] } satisfies { id: string } & Partial<PaperInput>,
+  { id: "paper-jacques-grill-acta-neuropathol-2015", aka: ["Castel 2015"], cancers: [CX.dipg], related: [DIPG_ROADMAP] } satisfies { id: string } & Partial<PaperInput>,
 ];
 
 const entities: EntityInput[] = [...dipgEvidenceTrials, ...dipgEvidencePapers, dipgRoadmap, ...dipgIdeas, dipgTrialsTerm] as EntityInput[];

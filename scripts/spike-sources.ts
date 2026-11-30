@@ -90,6 +90,7 @@ import lymphomaCoreBcell from "../src/data/spikes/lymphoma-core-bcell";
 import lymphomaCoreTcell from "../src/data/spikes/lymphoma-core-tcell";
 import lymphomaGeography from "../src/data/spikes/lymphoma-geography";
 import lymphomaUk from "../src/data/spikes/lymphoma-uk";
+import dipgGeography from "../src/data/spikes/dipg-geography";
 import lymphomaEvidenceEntities from "../src/data/spikes/lymphoma-evidence-entities";
 import lymphomaTreatment from "../src/data/spikes/lymphoma-treatment";
 import lymphomaTreatmentBcell from "../src/data/spikes/lymphoma-treatment-bcell";
@@ -100,7 +101,7 @@ import rnaTests from "../src/data/spikes/rna-tests";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
-  "lymphoma-uk": lymphomaUk, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
+  "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
   "head-and-neck": headAndNeck, thyroid, colorectal, "colorectal-core": colorectalCore, gastric, esophageal, sclc, mesothelioma, urothelial, rcc, ovarian, endometrial, cervical, aml, "all-leukemia": allLeukemia,

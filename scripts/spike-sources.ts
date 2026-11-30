@@ -91,6 +91,7 @@ import lymphomaCoreTcell from "../src/data/spikes/lymphoma-core-tcell";
 import lymphomaGeography from "../src/data/spikes/lymphoma-geography";
 import lymphomaUk from "../src/data/spikes/lymphoma-uk";
 import lymphomaEvidenceEntities from "../src/data/spikes/lymphoma-evidence-entities";
+import dipgEvidence from "../src/data/spikes/dipg-evidence";
 import lymphomaTreatment from "../src/data/spikes/lymphoma-treatment";
 import lymphomaTreatmentBcell from "../src/data/spikes/lymphoma-treatment-bcell";
 import lymphomaTreatmentHodgkin from "../src/data/spikes/lymphoma-treatment-hodgkin";
@@ -100,6 +101,7 @@ import rnaTests from "../src/data/spikes/rna-tests";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
+  "dipg-evidence": dipgEvidence,
   "lymphoma-uk": lymphomaUk, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
@@ -110,6 +112,8 @@ export const SPIKE_FILES: Record<string, Spike> = {
 /** Spike files that are not spikes (the registry itself, and gap-cancers which exports plain entities). */
 // The gallbladder-evidence-* files are helpers of the gallbladder-evidence spike (shared constants, paper lists, roadmap and ideas), not spikes.
 export const NON_SPIKE_FILES = ["index", "gap-cancers",
+  // Helpers of the dipg-evidence deep dive: shared constants, hand-written and registry trial lists, paper files and the roadmap.
+  "dipg-evidence-shared", "dipg-evidence-trials", "dipg-evidence-registry-trials", "dipg-evidence-papers", "dipg-evidence-papers-foundations", "dipg-evidence-papers-trials-a", "dipg-evidence-papers-trials-b", "dipg-evidence-roadmap",
   // Not a cancer spike: the recovery and rejuvenation front's biological-ageing and frontier records, spread into src/data/index.ts.
   "rejuvenation-frontier", "rejuvenation-transplant", "nci-paediatric", "nci-rare-solid", "nci-rare-other", "gallbladder-evidence-shared", "gallbladder-evidence-papers-surgery", "gallbladder-evidence-papers-epidemiology", "gallbladder-evidence-roadmap", "gallbladder-registry-trials", "tnbc-registry-trials", "tnbc-evidence-shared", "tnbc-evidence-papers-foundations", "tnbc-evidence-papers-treatment", "tnbc-evidence-roadmap", "pancreatic-evidence-shared", "pancreatic-evidence-papers-foundations", "pancreatic-evidence-papers-treatment", "pancreatic-evidence-roadmap", "pancreatic-registry-trials", "pancreatic-treatment-shared", "pancreatic-treatment-trials", "pancreatic-treatment-trials-advanced", "pancreatic-treatment-trials-targeted", "pancreatic-treatment-supplements", "colorectal-evidence-shared", "colorectal-evidence-papers-foundations", "colorectal-evidence-papers-treatment", "colorectal-evidence-roadmap", "colorectal-registry-trials", "colorectal-treatment-shared", "colorectal-treatment-trials", "colorectal-treatment-trials-advanced", "colorectal-treatment-trials-history", "colorectal-treatment-trials-rechallenge", "trial-sponsor-companies", "lung-evidence-shared", "lung-evidence-papers-epidemiology", "lung-evidence-papers-treatment", "lung-evidence-papers-immunotherapy", "lung-evidence-roadmap", "prostate-evidence-shared", "prostate-evidence-papers-hormonal", "prostate-evidence-papers-screening", "prostate-evidence-papers-genomics", "prostate-evidence-roadmap",
   // Helpers of the lung-treatment spike: shared constants, the hand-written trial lists, the registry snapshot and the sponsor backfill.

@@ -7,6 +7,7 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 30 November 2026
+- Right to Thrive Health added: a new US company offering to help patients reach individualised therapies, described from its own site with what the site does not say
 - Glyphic Biotechnologies added: a Berkeley research-tools company developing single-molecule protein sequencing, described from its own site
 - chore: weekly fact check, audit, and provenance refresh (#526)
 - chore: render this week's issue to public/newsletter/ (#525)

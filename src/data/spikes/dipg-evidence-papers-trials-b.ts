@@ -55,7 +55,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     whatItMeans: "Families considering a trial of immune cells delivered into the brain can expect that headache, fever and a temporary worsening of existing symptoms after an infusion are common, and that in this group they were mostly mild and passed. The authors conclude that the neurotoxicity was common but mostly low grade and transient.",
     caveats: [
       "A retrospective analysis of 21 patients in one trial, applying criteria that were defined after the patients were treated.",
-      "The indexed abstract is cut where it gives the time symptoms took to resolve, so that figure is not reported here.",
+      "The abstract gives the median time for symptoms to resolve as under 24 hours; how each episode was treated is not described in it.",
       "This abstract counts 152 infusions; the main trial report counts 253 doses in 21 treated patients. The abstract does not explain the difference.",
     ],
     links: [doi("10.1093/nop/npaf080", "Neuro-Oncology Practice 2026"), pubmed("41798119"), epmc("41798119")],
@@ -78,7 +78,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     whatItMeans: "GD2 CAR T cells given through a vein, with or without the added receptor, were tolerated in this small group, and the version with the receptor produced temporary neurological improvement. The authors call for further investigation; an early trial of this size cannot show whether the treatment lengthens life.",
     caveats: [
       "Phase 1, single arm, 11 patients, of whom eight received the interleukin-7 receptor version.",
-      "The indexed abstract is cut in the results, losing part of a sentence about cytokine levels and duration; nothing from the damaged sentence is reported here.",
+      "The improvement in neurological deficits with the C7R cells was temporary (the abstract gives a range of 2 to more than 12 months), and PubMed lists an erratum to this paper (Journal of Clinical Oncology, 10 May 2026), which was not read.",
       "The abstract describes the neurological improvement as transient.",
     ],
     links: [doi("10.1200/jco.23.02019", "Journal of Clinical Oncology 2024"), pubmed("38771986"), epmc("38771986")],
@@ -195,7 +195,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     whatItMeans: "The trial set a dose of lenalidomide that children can take during radiotherapy, which the authors note is much higher than adults tolerate. It was not designed to show whether the drug helps; the authors read the responses at higher doses as suggesting a dose response.",
     caveats: [
       "Phase 1, no control group; the abstract gives no number of responses and no survival figures.",
-      "The indexed abstract is cut in the methods section, so the eligibility and dosing details are not reported here.",
+      "Read from the indexed abstract only: patients under 22 with newly diagnosed disease received radiotherapy to 54 to 59.4 Gy with daily lenalidomide in a dose-escalation design.",
       "The abstract gives no registry number; the link to the trial record is by protocol.",
     ],
     links: [doi("10.1007/s11060-020-03627-0", "Journal of Neuro-Oncology 2020"), pubmed("33040274"), epmc("33040274")],
@@ -576,7 +576,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     whatItMeans: "Where two regimens work about equally, the one with fewer side effects is the better choice. On that reasoning the authors recommend radiotherapy with temozolomide over the cisplatin-based combination for these children.",
     caveats: [
       "A comparison between two trial protocols, not a randomised comparison within one trial.",
-      "The indexed abstract is cut after the leukopenia result, so the other toxicity comparisons are not reported here.",
+      "Further comparisons in the abstract, not set out above: grade 3 to 4 low platelet counts and sickness were also more frequent with the cisplatin-based regimens (both p < 0.001), and grade 3 to 4 leukopenia was more frequent in children aged 3 to 7 than in older children (p = 0.034).",
       "The abstract does not give results separately for diffuse intrinsic pontine glioma.",
     ],
     links: [doi("10.1007/s00066-017-1218-6", "Strahlentherapie und Onkologie 2018"), pubmed("29022050"), epmc("29022050")],

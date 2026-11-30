@@ -88,7 +88,7 @@ const supplements: SpikeSupplement[] = [
   { id: "dipg-unproven-intra-arterial-chemotherapy-monterrey", keyPapers: ["paper-mccrea-intraarterial-bevacizumab-cetuximab-dipg-j-neurosurg-pediatr-2021", "paper-hoffman-long-term-survivors-dipg-registries-jco-2018"], related: ["dipg-tx-intra-arterial-chemotherapy"] },
   { id: "dipg-unproven-multimodal-immunotherapy-cologne", keyPapers: ["paper-hoffman-long-term-survivors-dipg-registries-jco-2018"] },
   { id: "dipg-unproven-onc201-bought-outside-a-trial", related: ["dipg-tx-dordaviprone-evidence"] },
-  { id: "dipg-unproven-private-convection-enhanced-delivery", keyPapers: ["paper-szychot-convection-enhanced-delivery-carboplatin-valproate-dipg-int-j-clin-oncol-2021"], related: ["convection-enhanced-delivery", "dipg-tx-delivery-trials"] },
+  { id: "dipg-unproven-private-convection-enhanced-delivery", trials: ["delivery-mtx110"], keyPapers: ["paper-szychot-convection-enhanced-delivery-carboplatin-valproate-dipg-int-j-clin-oncol-2021"], related: ["convection-enhanced-delivery", "dipg-tx-delivery-trials"] },
   { id: "glioma-car-t", keyPapers: ["paper-brown-nat-med", "paper-monje-intravenous-intracranial-gd2-car-t-dmg-nature-2025", "paper-vitanza-intraventricular-b7-h3-car-t-dipg-nat-med-2025", "paper-mount-anti-gd2-car-t-h3k27m-dmg-nat-med-2018", "paper-vitanza-intraventricular-b7-h3-car-t-dipg-cancer-discov-2023"] },
   { id: "palliative-care", keyPapers: ["paper-temel-early-palliative-care-nejm-2010"] },
   { id: "pdx-models", keyPapers: ["paper-mount-anti-gd2-car-t-h3k27m-dmg-nat-med-2018"] },

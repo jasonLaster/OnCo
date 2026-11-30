@@ -69,7 +69,7 @@ export const dipgRadiotherapyAndReIrradiation = protocol({
     },
     {
       action: "At progression after an initial response, consider re-irradiation",
-      why: "A second course improved symptoms in most children in the studies and was associated with longer survival, without severe toxicity.",
+      why: "A second course improved symptoms in most children in the studies and was associated with longer survival; no grade 4 or 5 toxicity was recorded, and one grade 3 event occurred in the dose-finding trial.",
       source: "nci-pdq",
       quote: "For patients with DIPG, reirradiation has been shown to prolong survival and can be considered at progression in children who have had an initial response to radiation therapy.",
     },

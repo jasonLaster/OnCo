@@ -1,4 +1,4 @@
-import type { BiomarkerInput, BottleneckInput, CollectionInput, EntityInput, IdeaInput, PathwayInput, TargetInput, TechnologyInput, TermInput } from "@/lib/schema";
+import type { BiomarkerInput, BottleneckInput, CollectionInput, EntityInput, IdeaInput, InstitutionInput, PathwayInput, TargetInput, TechnologyInput, TermInput } from "@/lib/schema";
 import type { Spike, SpikeSupplement } from "./index";
 
 /**
@@ -329,7 +329,7 @@ const terms: TermInput[] = [
     technologies: ["pdx-models", "organoids", "crispr-screens"],
     bottlenecks: ["b-preclinical-models"],
     links: [SRC.monje2011, SRC.grasso2015, SRC.mount2018, SRC.chaves2020, SRC.cellosaurusSuDipg6, SRC.cellosaurusHsjd7],
-    related: ["childrens-brain-tumor-network", "dipg-dmg-registry-data"],
+    related: ["cbtn", "international-dipg-dmg-registry"],
     tags: ["paediatric", "cns", "models"],
   }),
 ];
@@ -385,21 +385,10 @@ const readouts: BiomarkerInput[] = [
 ];
 
 // ======================= OPEN DATA =======================
+// The Children's Brain Tumor Network and the International DIPG/DMG Registry each have one record, written by the access
+// facet (spikes/dipg-geography.ts: `cbtn`, `international-dipg-dmg-registry`); what this facet adds to them is in the
+// supplements below, and the records here refer to them by those ids.
 const collections: CollectionInput[] = [
-  {
-    kind: "collection", asOf, id: "childrens-brain-tumor-network", name: "Children's Brain Tumor Network (CBTN)",
-    aka: ["CBTN", "Children's Brain Tumor Tissue Consortium"],
-    url: "https://cbtn.org/",
-    holds: "Tissue, matched clinical data and whole-genome, transcriptome and proteomic data from children with brain tumours, contributed by member institutions and released for analysis through PedcBioPortal and the CAVATICA cloud platform.",
-    maintainer: "Children's Brain Tumor Network",
-    tldr: "A network of hospitals that pools tissue and genomic data from children with brain tumours and makes it available to any researcher who applies, rather than keeping it for the hospital that collected it.",
-    summary: "CBTN describes itself as accelerating discovery through open science, with a network of more than three dozen member institutions, and it partners with Gift From a Child to support families who choose to donate brain tumour tissue after a child's death. For diffuse midline glioma this matters more than for most cancers: the tumour is small, hard to biopsy and rarely re-biopsied, so the available tissue is scattered across many hospitals and only becomes a usable series when it is pooled. The data are analysed through PedcBioPortal and the CAVATICA platform rather than downloaded in bulk, and access is controlled rather than open to anyone: what is open is the right to apply, not the right to take.",
-    cancers: [CX.dmg, CX.phgg, "brain-tumours", "childhood-cancers"],
-    technologies: ["cgp", "methylation-profiling", "single-cell-spatial", "proteomics"],
-    related: ["pedcbioportal", "cavatica", "ccdi", "nci-target", "dipg-bio-autopsy-models"],
-    links: [SRC.cbtn],
-    tags: ["open-data", "paediatric", "cns"],
-  },
   {
     kind: "collection", asOf, id: "pedcbioportal", name: "PedcBioPortal for Childhood Cancer",
     aka: ["PedcBioPortal", "Pediatric cBioPortal"],
@@ -410,7 +399,7 @@ const collections: CollectionInput[] = [
     summary: "PedcBioPortal applies the cBioPortal interface to paediatric cancer cohorts, so the H3 K27M and co-alteration frequencies reported in the primary papers can be looked at in the underlying data rather than taken from an abstract. It is hosted with the Kids First Data Resource Center and is the analysis front end for several Children's Brain Tumor Network studies. The landing page asked for a sign-in when it was read for this record, so the study list and counts could not be checked from outside an account, and no figure is given here for them.",
     cancers: [CX.dmg, CX.phgg, "brain-tumours", "childhood-cancers"],
     technologies: ["cgp", "methylation-profiling"],
-    related: ["childrens-brain-tumor-network", "cbioportal", "cavatica"],
+    related: ["cbtn", "cbioportal", "cavatica"],
     links: [SRC.pedcbioportal],
     notes: ["Read on 30 November 2026: the portal returned a sign-in page, so nothing is stated here about how many studies or samples it holds."],
     tags: ["open-data", "paediatric", "cns"],
@@ -425,23 +414,9 @@ const collections: CollectionInput[] = [
     summary: "CAVATICA describes itself as a storage, sharing and analysis platform for large volumes of paediatric tumour genomic data, built on the Seven Bridges platform, and says it generates private workspaces holding genomic data from selected cohorts, integrating with the Kids First Portal and the INCLUDE Data Hub. For a tumour as rare as diffuse midline glioma the model matters: a reanalysis needs many small cohorts at once, and bringing the analysis to the data is what makes that practical under the access agreements the tissue was donated under.",
     cancers: [CX.dmg, CX.phgg, "childhood-cancers"],
     technologies: ["cgp"],
-    related: ["childrens-brain-tumor-network", "pedcbioportal", "ccdi"],
+    related: ["cbtn", "pedcbioportal", "ccdi"],
     links: [SRC.cavatica],
     tags: ["open-data", "paediatric", "infrastructure"],
-  },
-  {
-    kind: "collection", asOf, id: "dipg-dmg-registry-data", name: "International DIPG/DMG Registry: data and tissue access",
-    aka: ["DIPG Registry data request", "International DIPG/DMG Registry research proposals"],
-    url: "https://dipgregistry.org/research/data-request-and-research-proposals/",
-    holds: "Centralised clinical data, imaging and tumour samples from children with diffuse intrinsic pontine glioma and diffuse midline glioma, pooled across institutions and released to investigators through a data request and research proposal route.",
-    maintainer: "International DIPG/DMG Registry",
-    tldr: "The pooled clinical and tissue record of children with this tumour, built because no single hospital sees enough of them, and open to researchers who submit a proposal.",
-    summary: "The registry describes itself as a collaborative effort to centralise and standardise the collection of clinical data and tumour samples from patients with diffuse intrinsic pontine glioma and diffuse midline glioma. Its own site reported more than 1,100 patients from more than 115 institutions across 15 countries when it was read for this record. For researchers the route in is a data request and research proposal rather than an open download. For families the registry is also the place that explains tumour donation, and the two are connected: the sample that makes a laboratory finding possible and the clinical record that makes it interpretable come from the same child.",
-    cancers: [CX.dmg, CX.phgg],
-    institutions: ["chadtough-defeat-dipg-foundation"],
-    related: ["childrens-brain-tumor-network", "dipg-bio-autopsy-models"],
-    links: [SRC.dipgRegistry, SRC.dipgRegistryData],
-    tags: ["open-data", "registry", "paediatric", "cns"],
   },
 ];
 
@@ -511,7 +486,7 @@ const ideas: IdeaInput[] = [
     technologies: ["pdx-models", "crispr-screens", "organoids"],
     terms: ["dipg-bio-autopsy-models", "dipg-bio-pontine-barrier"],
     bottlenecks: ["b-preclinical-models", "b-negative-results", "b-brain-delivery"],
-    related: ["childrens-brain-tumor-network", "dipg-dmg-registry-data"],
+    related: ["cbtn", "international-dipg-dmg-registry"],
     links: [SRC.grasso2015, SRC.chaves2020, SRC.veringa2013, { label: "Kluiver et al., invaders exposed: invasion in diffuse intrinsic pontine glioma, the source of the trial count (Frontiers in Oncology 2020)", url: doi("10.3389/fonc.2020.00092") }],
     tags: ["paediatric", "cns", "models"],
   }),
@@ -554,6 +529,19 @@ const bottleneck: BottleneckInput = {
 // ======================= SUPPLEMENTS =======================
 /** Records other files own, given their diffuse midline glioma facts. Arrays append; scalars are left to the owner. */
 const supplements: SpikeSupplement[] = [
+  // One record per resource: these two are owned by the access facet, and gain the research-side relations here.
+  sup<InstitutionInput>({
+    id: "cbtn", aka: ["Children's Brain Tumor Tissue Consortium"],
+    technologies: ["cgp", "methylation-profiling", "single-cell-spatial", "proteomics"],
+    related: ["pedcbioportal", "cavatica", "ccdi", "nci-target", "dipg-bio-autopsy-models"],
+    notes: ["For researchers: the network's data are analysed through PedcBioPortal and the CAVATICA cloud platform, not downloaded in bulk, and access is controlled. What is open is the right to apply, not the right to take."],
+    links: [SRC.cbtn],
+  }),
+  sup<CollectionInput>({
+    id: "international-dipg-dmg-registry", aka: ["DIPG Registry data request", "International DIPG/DMG Registry research proposals"],
+    related: ["cbtn", "dipg-bio-autopsy-models"],
+    links: [SRC.dipgRegistryData],
+  }),
   // ---- The histone genes themselves ----
   sup<TargetInput>({
     id: "h3-3a",
@@ -911,7 +899,7 @@ const dipgMolecular: Spike = {
     technologies: ["histopathology-ihc", "methylation-profiling", "liquid-biopsy", "single-cell-spatial", "pdx-models", "crispr-screens", "glioma-car-t", "epigenetic-drugs"],
     bottlenecks: ["b-dipg-brainstem-readout", "b-brain-delivery", "b-tme-immunosuppression", "b-preclinical-models"],
     pipeline: ["idea-dmg-restore-h3k27me3", "idea-dmg-synaptic-blockade", "idea-dmg-dual-antigen-car", "idea-dmg-model-panel-before-child"],
-    related: ["h3-k27m", "h3k27me3-loss", "h3-k27m-csf-ctdna", "childrens-brain-tumor-network", "pedcbioportal", "cavatica", "dipg-dmg-registry-data", "idea-bio2-csf-ctdna-monitoring"],
+    related: ["h3-k27m", "h3k27me3-loss", "h3-k27m-csf-ctdna", "cbtn", "pedcbioportal", "cavatica", "international-dipg-dmg-registry", "idea-bio2-csf-ctdna-monitoring"],
     links: [
       SRC.wu2012, SRC.lewis2013, SRC.jain2020, SRC.castel2015, SRC.taylor2014, SRC.zhang2014, SRC.paugh2011,
       SRC.mackay2017, SRC.monje2011, SRC.filbin2018, SRC.nagaraja2017, SRC.lin2018, SRC.chaves2020,

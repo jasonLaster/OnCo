@@ -94,6 +94,7 @@ import dipgCore from "../src/data/spikes/dipg-core";
 import lymphomaGeography from "../src/data/spikes/lymphoma-geography";
 import lymphomaUk from "../src/data/spikes/lymphoma-uk";
 import dipgGeography from "../src/data/spikes/dipg-geography";
+import dipgWiring from "../src/data/spikes/dipg-wiring";
 import lymphomaEvidenceEntities from "../src/data/spikes/lymphoma-evidence-entities";
 import dipgEvidence from "../src/data/spikes/dipg-evidence";
 import lymphomaTreatment from "../src/data/spikes/lymphoma-treatment";
@@ -108,7 +109,7 @@ import dipgTreatment from "../src/data/spikes/dipg-treatment";
 export const SPIKE_FILES: Record<string, Spike> = {
   "dipg-evidence": dipgEvidence,
   "dipg-molecular": dipgMolecular,
-  "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
+  "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "dipg-wiring": dipgWiring, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   "dipg-treatment": dipgTreatment,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,

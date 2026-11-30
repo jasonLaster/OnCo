@@ -14,6 +14,7 @@ import { PROSTATE_CANCER_ID, prostateQuestions } from "./spikes/prostate-living"
 import { BREAST_CANCER_ID, breastQuestions } from "./spikes/breast-living";
 import { SKIN_CANCER_ID, skinCancerQuestions, BCC_ID, bccQuestions, CSCC_ID, csccQuestions } from "./spikes/skin-living";
 import { lymphomaQuestions, dlbclQuestions, hodgkinQuestions, advancedHodgkinQuestions, follicularQuestions } from "./spikes/lymphoma-living";
+import { DIPG_CANCER_ID, dipgQuestions } from "./spikes/dipg-living";
 
 export const questions: Record<string, Question[]> = {
   [GALLBLADDER_CANCER_ID]: gallbladderQuestions,
@@ -32,4 +33,5 @@ export const questions: Record<string, Question[]> = {
   "hodgkin-lymphoma": hodgkinQuestions,
   "advanced-stage-classical-hodgkin-lymphoma": advancedHodgkinQuestions,
   "follicular-lymphoma": follicularQuestions,
+  [DIPG_CANCER_ID]: dipgQuestions,
 };

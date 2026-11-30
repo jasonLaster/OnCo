@@ -1,5 +1,14 @@
 # Corrections
 
+### Dordaviprone access rows read against the regulators, 30 November 2026
+
+The diffuse midline glioma access layer was written country by country from each regulator's own pages. Two published rows no longer said what those pages say.
+
+| Date | Entity | What was wrong | How found | Fix |
+|---|---|---|---|---|
+| 2026-11-30 | [Dordaviprone](/drugs/dordaviprone/) | The regional approvals row showed the United States only, with no source link, and the record listed one approval. Japan approved the drug on 16 September 2026. | The PMDA list of new drugs approved in fiscal year 2026, September sheet, row 18 (Modeyso capsules 125 mg, Ohara Pharmaceutical, dordaviprone hydrochloride, diffuse midline glioma, orphan drug), read from the spreadsheet; Ohara's news index for the filing, approval and launch dates; Drugs@FDA for NDA 219876. | The row carries Japan (2026) with the PMDA page and the United States with the Drugs@FDA record; the drug record gains the Japanese approval, the dated regulatory events and access rows by country. The Japanese indication is given in the PMDA list's words only, because the package insert was not read. |
+| 2026-11-30 | [Dordaviprone](/drugs/dordaviprone/), UK coverage row | The UK row carried the generic note for unlicensed medicines, which says access is through a clinical trial or a company early access scheme. No current early access scheme could be confirmed for the UK. | Searches of NICE, the Scottish Medicines Consortium and GOV.UK on 30 November 2026 (no result for dordaviprone, Modeyso or ONC201); the British Neuro-Oncology Society notice of 19 December 2023, which announced an expanded access programme for January 2024; the ClinicalTrials.gov record for ACTION (12 recruiting UK sites). | The note says what was searched and found, names the ACTION trial as the route, and reports the 2023 announcement as an announcement whose outcome could not be confirmed. |
+
 ### Landmark-paper watch of 16 to 23 November carried to the records it changes, 25 November 2026
 
 Seven papers from the weekly watch became records, and each result was carried to the trial, drug, cancer and technology records it bears on. Three published lines no longer said what the evidence says and are corrected here; the other changes are additions (new sentences on the transplant-eligible myeloma, ALK-positive lung cancer, high-risk prostate cancer, carfilzomib, alectinib, CT and low-dose CT screening records).

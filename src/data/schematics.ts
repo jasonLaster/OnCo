@@ -581,6 +581,7 @@ import { breastResidualSubclonesSchematicAliases } from "./schematic-aliases/bre
 import { machineSchematicAliases3 } from "./schematic-aliases/machines-wave3";
 import { devicesGapsSchematicAliases } from "./schematic-aliases/devices-gaps-2026-11";
 import { complementaryGapsSchematicAliases } from "./schematic-aliases/complementary-gaps-2026-11";
+import { dipgSoldTreatmentSchematicAliases } from "./schematic-aliases/dipg-sold-treatments";
 
 export const SCHEMATIC_ALIAS: Record<string, string> = {
   "stride-dna-break-detection": "wes-wgs",
@@ -615,6 +616,7 @@ export const SCHEMATIC_ALIAS: Record<string, string> = {
   ...precisionDosingSchematicAliases,
   ...prometheusGapsSchematicAliases,
   ...complementaryGapsSchematicAliases,
+  ...dipgSoldTreatmentSchematicAliases,
   ...breastResidualSubclonesSchematicAliases,
   ...machineSchematicAliases3,
   ...devicesGapsSchematicAliases,

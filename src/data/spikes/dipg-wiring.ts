@@ -213,7 +213,6 @@ const supplements: SpikeSupplement[] = [
   { id: "nct05768880", targets: ["b7h3"] },
   { id: "nct05835687", targets: ["b7h3"] },
   { id: "nct05843253", companies: ["connect-consortium"] },
-  { id: "nct06221553", targets: ["b7h3"] },
   { id: "nct06333899", companies: ["connect-consortium"] },
   { id: "nct06894979", companies: ["childrens-oncology-group"] },
   { id: "nct07206849", companies: ["connect-consortium"] },

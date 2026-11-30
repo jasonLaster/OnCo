@@ -501,7 +501,7 @@ const ideas: IdeaInput[] = [
   }),
   idea({
     id: "idea-dmg-model-panel-before-child", name: "Run every candidate through a shared model panel before a child is enrolled",
-    tldr: "More than 200 agents were given to children with this tumour without benefit. The models that would have predicted some of those failures now exist, and using them as a gate before a trial opens is a decision, not a discovery.",
+    tldr: "A 2020 review counted over 200 clinical trials in this tumour, with no drug shown to prolong survival. The models that would have predicted some of those failures now exist, and using them as a gate before a trial opens is a decision, not a discovery.",
     summary: "Patient-derived cultures and orthotopic xenografts of this tumour exist, cover the histone variants and the main co-alterations, and have already selected agents that went on to clinical testing. They also expose the commonest reason a drug fails here: a compound that kills cells in a dish may never cross an intact barrier at the dose that worked. A shared, standing panel with published results for every agent tested, positive or negative, would let the rare children available for trials be offered the candidates that passed it. The cost is coordination rather than invention.",
     hypothesis: "Requiring that a candidate show activity in a shared, pre-registered panel of patient-derived diffuse midline glioma models, with measured brain exposure, before it is given to children raises the share of trials that produce an informative result.",
     rationale: "A chemical screen in patient-derived cultures identified panobinostat and its synergy with a demethylase inhibitor (Grasso 2015); barrier work in an orthotopic model shows the barrier stays intact and the efflux transporters remain active, which is the usual gap between a dish and a child (Chaves 2020); and in vitro sensitivity to several cytotoxic drugs coexists with their clinical failure (Veringa 2013). Models and registries already pool tissue and data, so the panel can be built on existing networks.",
@@ -512,7 +512,7 @@ const ideas: IdeaInput[] = [
     terms: ["dipg-bio-autopsy-models", "dipg-bio-pontine-barrier"],
     bottlenecks: ["b-preclinical-models", "b-negative-results", "b-brain-delivery"],
     related: ["childrens-brain-tumor-network", "dipg-dmg-registry-data"],
-    links: [SRC.grasso2015, SRC.chaves2020, SRC.veringa2013],
+    links: [SRC.grasso2015, SRC.chaves2020, SRC.veringa2013, { label: "Kluiver et al., invaders exposed: invasion in diffuse intrinsic pontine glioma, the source of the trial count (Frontiers in Oncology 2020)", url: doi("10.3389/fonc.2020.00092") }],
     tags: ["paediatric", "cns", "models"],
   }),
 ];

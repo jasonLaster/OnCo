@@ -286,3 +286,57 @@ term `lymphoma-classification-2022`; the detail of each decision is in the heade
    above it, while both of its own sex-specific estimates exceed that total, which cannot be true. The incidence and
    median age from the same table are used; the survival cell is not, and the all-anaplastic figure is given instead.
    The reason is written on the page and in the file header.
+
+## The diffuse midline glioma family (decided 30 November 2026, during the DIPG deep dive)
+
+This is the family where the two names in daily use are not synonyms, because they are two kinds of diagnosis. Diffuse
+intrinsic pontine glioma (DIPG) is clinical and radiological: a diffuse tumour arising in and filling at least half of
+the pons, diagnosed from an MRI scan, usually without tissue. Diffuse midline glioma, H3 K27-altered is pathological
+and molecular: a WHO type since 2016 ("H3 K27M-mutant"), renamed in the fifth edition in 2021, found in the pons,
+thalamus and spinal cord. About 80 per cent of DIPGs are the second (NCI PDQ); the second need not be pontine; and a
+child treated on the scan alone never formally receives it. The detail is in the header of
+`src/data/spikes/dipg-core.ts`.
+
+1. **`dipg-dmg` is one page for the pontine disease under both names.** NCI PDQ now writes "diffuse midline gliomas
+   centered in the pons (previously called diffuse intrinsic pontine gliomas [DIPGs])" and defines DIPG as a presumed
+   diffuse midline glioma. A second record for the radiological entity would give most families two pages about one
+   child. The record is renamed to lead with the name a parent is given ("Diffuse intrinsic pontine glioma (DIPG) and
+   diffuse midline glioma, H3 K27-altered"), keeps its id and its old name as an alias, and carries the distinction
+   on the page and in the term `dipg-versus-dmg`. The DIPGs that prove H3 wild-type on biopsy stay on the same page.
+2. **It keeps `parent: "glioblastoma"`, which is wider than the WHO would allow.** WHO CNS5 lists it as one of four
+   paediatric-type diffuse high-grade gliomas and states that the term glioblastoma "is no longer used in the setting
+   of a pediatric-type neoplasm" (Louis 2021). The corpus uses `glioblastoma` as its diffuse glioma hub, as it uses
+   `peripheral-t-cell-lymphoma` wider than its name, and `paediatric-high-grade-glioma` (which excludes diffuse midline
+   glioma by name) hangs off the same hub. A `notes` entry on the page says where the WHO files it. The alias
+   "Paediatric high-grade glioma", which pointed readers of that phrase at the wrong page, was removed.
+3. **Two site records are created, `dmg-thalamic` and `dmg-spinal`, with `parent: "dipg-dmg"`.** This applies the
+   lymphoma rule (a site variant becomes a record where the first treatment decision differs, and only there). In the
+   thalamus and the cord tissue is the rule and not a question; NCI PDQ recommends maximal safe resection "for
+   children with nonpontine tumors"; many of the patients are adults; the cord tumour presents as a spinal cord
+   syndrome; and the evidence for the one licensed drug divides on the same line, because the FDA's efficacy
+   population for dordaviprone excluded diffuse intrinsic pontine glioma and primary spinal tumours. Cerebellar,
+   hypothalamic and pineal tumours are too few in every series read to carry a page and stay strings.
+4. **The four WHO subtypes are strings and terms, not records.** H3.3 K27-mutant, H3.1 K27-mutant, H3 wild-type with
+   EZHIP overexpression and EGFR-mutant are named by the classification, so rule 4 would allow them. They are not
+   made because none changes what is offered first; the difference between the two histone forms is prognostic
+   (median survival 15.0 against 9.2 months in 91 biopsied children, Castel 2015), the EZHIP form is a small minority,
+   and the EGFR form belongs to the thalamic page. Each has a term (`dmg-h3-3-k27m`, `dmg-h3-1-k27m`,
+   `dmg-ezhip-overexpressing`, `dmg-egfr-mutant`). The proposed fifth group with a BRAF or FGFR1 co-mutation
+   (Auffret 2023) is not a WHO subtype and is the term `dmg-braf-fgfr1-co-altered`.
+5. **No adult record.** Age is not a tumour type and WHO CNS5 does not split the type by age. Adult disease is
+   mostly thalamic and spinal, so the two site records are where an adult lands, and the term `dmg-in-adults`
+   carries the adult series.
+6. **Brainstem tumours that are not DIPG get a term, not a record.** Focal, dorsally exophytic, cervicomedullary and
+   tectal gliomas are mostly pilocytic astrocytomas and belong to `paediatric-low-grade-glioma`; the brainstem
+   changes of neurofibromatosis type 1 are not DIPG. `brainstem-glioma-types` holds them.
+7. **Registry figures are not quoted as DIPG survival.** US registries cannot yet identify DIPG and report
+   high-grade glioma of the whole brainstem, with five-year relative survival of 39.6 per cent at ages 0 to 19
+   (CBTRUS 2017 to 2021), against 2.2 per cent in the clinical DIPG registries where every scan was reviewed
+   (Hoffman 2018). The page quotes the clinical registries for outcome and the cancer registries for counts, and the
+   term `dipg-incidence-counting` explains the gap. One figure inside a source was not used: the registry paper's
+   full text gives 28 per cent of long-term survivors as under three years old where its abstract gives 11 per cent;
+   the abstract's figure is quoted and marked as such.
+8. **Mechanics.** Both new ids were added to the `brain` organ drawing in `src/data/organ-schematics.ts` (its
+   brainstem and spinal cord region already matches them), and `PARENT_PHRASES` in
+   `src/lib/cancer-families.test.ts` gained a `dipg-dmg` entry so the two child TL;DRs must name diffuse midline
+   glioma.

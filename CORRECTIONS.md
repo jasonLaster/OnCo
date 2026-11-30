@@ -1,5 +1,12 @@
 # Corrections
 
+### The ACTION trial does not take DIPG, 1 December 2026
+
+| Date | Entity | What was wrong | How found | Fix |
+|---|---|---|---|---|
+| 2026-12-01 | [Diffuse midline glioma, H3 K27-altered (including DIPG)](/cancers/dipg-dmg/) | The newly diagnosed row recommended enrolment in a trial such as ACTION, and two other lines presented ACTION as the trial for newly diagnosed disease. ACTION excludes diffuse intrinsic pontine glioma and primary spinal tumours. | The ClinicalTrials.gov record for NCT05580562, read through the registry API on 1 December 2026: exclusion criteria 1 and 2. | All three lines now say which tumours the trial takes and that it excludes DIPG. |
+| 2026-12-01 | [ACTION](/trials/action-dmg/) | Called the first placebo-controlled phase 3 trial ever run in diffuse midline glioma, described as the childhood brain-stem tumour, with an age limit of 2 years. The trial excludes brain-stem (pontine) tumours, the registry sets a weight limit of 10 kg and no age limit, and the claim of a first had no source. | The same registry record. | The one-line summary and summary state the exclusions and the weight limit; the unsourced first is removed. |
+
 ### Landmark-paper watch of 16 to 23 November carried to the records it changes, 25 November 2026
 
 Seven papers from the weekly watch became records, and each result was carried to the trial, drug, cancer and technology records it bears on. Three published lines no longer said what the evidence says and are corrected here; the other changes are additions (new sentences on the transplant-eligible myeloma, ALK-positive lung cancer, high-risk prostate cancer, carfilzomib, alectinib, CT and low-dose CT screening records).

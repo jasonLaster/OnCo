@@ -72,14 +72,14 @@ export const nciPaediatricCancers: CancerInput[] = [
     subtypes: ["H3.3 K27M (most common; pons, thalamus, spine)", "H3.1 K27M (younger children, ACVR1 mutations, longer natural history)", "H3-wild-type with EZHIP overexpression", "EGFR-mutant diffuse midline glioma (bithalamic)", "Adult H3 K27M diffuse midline glioma (thalamic and spinal)"],
     biomarkers: ["H3 K27M by immunohistochemistry or sequencing", "Loss of H3K27me3", "TP53, ACVR1, PDGFRA, PIK3CA co-alterations", "EGFR alteration (bithalamic subtype)", "Cerebrospinal-fluid cell-free tumour DNA for H3 K27M (in development for monitoring)", "MRI with diffusion and perfusion for response assessment"],
     standardOfCare: [
-      { setting: "Newly diagnosed", approach: "Stereotactic biopsy for molecular diagnosis and trial eligibility, then focal radiotherapy (hypofractionated schedules give comparable survival with less treatment burden, NCI PDQ); steroids for symptoms. Enrolment in a trial such as ACTION (dordaviprone after radiotherapy) is recommended.", refs: ["imrt-igrt", "action-dmg", "dordaviprone"], guideline: { version: "NCI PDQ: childhood diffuse midline glioma; SIOPE HGG working group", url: PDQ("brain/hp/child-astrocytoma-treament-pdq") } },
+      { setting: "Newly diagnosed", approach: "Stereotactic biopsy for molecular diagnosis and trial eligibility, then focal radiotherapy (hypofractionated schedules give comparable survival with less treatment burden, NCI PDQ); steroids for symptoms. Ask about a clinical trial. The ACTION trial of dordaviprone after radiotherapy does not take tumours centred in the pons (DIPG) or primary spinal tumours; it is open to other H3 K27M-mutant diffuse gliomas, such as those in the thalamus.", refs: ["imrt-igrt", "action-dmg", "dordaviprone"], guideline: { version: "NCI PDQ: childhood diffuse midline glioma; SIOPE HGG working group", url: PDQ("brain/hp/child-astrocytoma-treament-pdq") } },
       { setting: "Progressive after radiotherapy, H3 K27M-mutant", approach: "Dordaviprone (ONC201), FDA accelerated approval August 2025 for patients aged one year and older with progressive disease; re-irradiation is an alternative or addition.", refs: ["dordaviprone"], guideline: { version: "FDA accelerated approval, 6 August 2025" } },
       { setting: "Recurrent, trial-eligible", approach: "GD2 CAR-T (phase 1, Stanford and others), convection-enhanced delivery, epigenetic and combination trials through consortium networks.", refs: ["glioma-car-t", "gd2", "bbb-focused-ultrasound"] },
       { setting: "All stages", approach: "Early palliative care, steroid-sparing strategies, and support for the family; tissue donation at autopsy has been central to research progress.", refs: ["palliative-care"] },
     ],
     stateOfArt: [
       "H3 K27M defines the disease molecularly; biopsy is increasingly performed in experienced centres, and cerebrospinal-fluid tumour DNA is emerging as a way to track it.",
-      "Dordaviprone (ONC201) is the first drug approved for DMG (FDA accelerated approval 2025), a mitochondrial-stress and DRD2 mechanism found by screening rather than design; ACTION tests it in newly diagnosed disease.",
+      "Dordaviprone (ONC201) is the first drug approved for DMG (FDA accelerated approval 2025), a mitochondrial-stress and DRD2 mechanism found by screening rather than design; ACTION tests it in newly diagnosed disease outside the pons and spinal cord, and excludes DIPG.",
       "GD2 CAR-T cells given into the blood and the ventricles produced neurological improvement in nine of 11 patients and one durable complete response in a phase 1 trial (Nature 2025), a sign that the tumour is immunologically reachable.",
       "Radiotherapy remains the backbone; re-irradiation extends benefit at progression.",
     ],
@@ -94,7 +94,7 @@ export const nciPaediatricCancers: CancerInput[] = [
     ],
     pipeline: ["dordaviprone", "action-dmg", "glioma-car-t", "bbb-focused-ultrasound", "pediatric-match"],
     openProblems: [
-      "Most tumours still progress; dordaviprone shrank about one in five recurrent tumours and the phase 3 ACTION trial, still recruiting, will show whether earlier use extends survival.",
+      "Most tumours still progress; dordaviprone shrank about one in five recurrent tumours and the phase 3 ACTION trial, still recruiting, will show whether earlier use extends survival in tumours outside the pons and spinal cord, which are the only ones it enrols.",
       "Drug delivery across the blood-brain barrier into infiltrating tumour: convection-enhanced delivery, focused ultrasound and intraventricular cell therapy are being tested.",
       "Response assessment: swelling and pseudo-progression confound MRI in the brainstem; cerebrospinal-fluid tumour DNA is being validated as a marker.",
       "Trial speed: a disease measured in months needs platform trials and regulatory paths built for rarity, which the RACE for Children Act and paediatric consortia are meant to provide.",

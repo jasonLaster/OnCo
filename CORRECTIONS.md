@@ -1,5 +1,13 @@
 # Corrections
 
+### Diffuse intrinsic pontine glioma, treatment records read against their sources, 30 November 2026
+
+The treatment part of the DIPG deep dive read the US label for dordaviprone, the FDA notice, the ClinicalTrials.gov record for the ACTION trial and the trial reports behind each drug. One existing record said less than its sources and one sentence in it was imprecise; both are corrected here. Errors found in records the treatment pass does not own (the standard-of-care rows on the cancer record, four trial records) were passed to the passes that own them.
+
+| Date | Entity | What was wrong | How found | Fix |
+|---|---|---|---|---|
+| 2026-11-30 | [Dordaviprone](/drugs/dordaviprone/) | The summary did not say that the 50 patients behind the US approval excluded diffuse intrinsic pontine glioma and primary spinal tumours, or that the phase 3 ACTION trial excludes pontine tumours, so a reader with a pontine tumour could take both the response figure and the trial to apply to them. The one-line summary called it "the first drug ever approved for a childhood and young-adult brain tumour that had none", which is wider than the FDA's own statement. The record carried no dose and no side-effect rates. | The Modeyso label read through openFDA (version published 12 January 2026), section 14: "Patients with diffuse intrinsic pontine glioma (DIPG), primary spinal tumors, atypical histologies, or cerebrospinal fluid dissemination were excluded"; the ACTION eligibility criteria on ClinicalTrials.gov (NCT05580562), exclusion 2; the FDA notice of 6 August 2025: "the first FDA approval of a systemic therapy for H3 K27M-mutant diffuse midline glioma". | The summary states both exclusions and the FDA's wording; dosing, the label's adverse-reaction rates and QT warning, the French compassionate-use figures and BIOMEDE 2.0 are added, and the record is linked to the DIPG cancer page. |
+
 ### Landmark-paper watch of 16 to 23 November carried to the records it changes, 25 November 2026
 
 Seven papers from the weekly watch became records, and each result was carried to the trial, drug, cancer and technology records it bears on. Three published lines no longer said what the evidence says and are corrected here; the other changes are additions (new sentences on the transplant-eligible myeloma, ALK-positive lung cancer, high-risk prostate cancer, carfilzomib, alectinib, CT and low-dose CT screening records).

@@ -6,7 +6,38 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 30 November 2026
+- Glyphic Biotechnologies added: a Berkeley research-tools company developing single-molecule protein sequencing, described from its own site
+- chore: weekly fact check, audit, and provenance refresh (#526)
+- chore: render this week's issue to public/newsletter/ (#525)
+- chore: refresh public/votes.json from Discussions reactions (#524)
+- chore: refresh trial counts from ClinicalTrials.gov (#522)
+- chore: draft change proposals that need review (#521)
+- chore: EU regional rows read from the EMA register pages (#520)
+
+### 29 November 2026
+- chore: draft change proposals that need review (#519)
+- chore: EU regional rows read from the EMA register pages (#518)
+
+### 28 November 2026
+- chore: draft change proposals that need review (#517)
+- chore: EU regional rows read from the EMA register pages (#516)
+
+### 27 November 2026
+- Correct NIAGARA and EV-304 treatment sequencing in MIBC (#515)
+- Correct AZUR-1 interim outcomes and ATOMIC treatment sequence (#514)
+- Correct US Nelkarmi approval scope on NSCLC pages (#512)
+- chore: draft change proposals that need review (#506)
+- chore: EU regional rows read from the EMA register pages (#510)
+
+### 26 November 2026
+- Correct Ekitna approval and post-imatinib GIST records (#511)
+- chore: refresh institution research output from OpenAlex (#507)
+- chore: EU regional rows read from the EMA register pages (#505)
+
 ### 25 November 2026
+- Correct giredestrant approval in breast cancer summary (#504)
+- Complete oncology screening of the Elicit pharma market map (#503)
 - Weekly re-check acted on: 133 registry, FDA and EMA findings corrected, among them a selinexor lymphoma trial shown as active after it was stopped, and trial site lists rebuilt from a fresh registry reading
 - Two plain-language trial sentences shortened to fit the 200-character line after their status clause changed
 - Seven landmark papers of the week with their trials, and the weekly maintenance: 47 logos, six molecule structures and trial acronyms, each checked; seven wrong logos and one wrong structure left out

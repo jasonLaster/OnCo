@@ -412,6 +412,8 @@ S["thermal-ablation"] = () => {
   return m;
 };
 S["litt"] = () => { const m = S["thermal-ablation"](); m.labels = m.labels?.map((l) => l.text.startsWith("RF") ? { ...l, text: "Laser fibre (MRI-thermometry guided)" } : l); return m; };
+// Convection-enhanced delivery: the same probe-in-tumour geometry, relabelled. A cannula, not a heat source.
+S["convection-enhanced-delivery"] = () => { const m = S["thermal-ablation"](); m.labels = m.labels?.map((l) => l.text.startsWith("RF") ? { ...l, text: "Infusion cannula (placed under MRI guidance)" } : l.text.startsWith("Ablation") ? { ...l, text: "Infused drug spreading between the cells" } : l); return m; };
 S["irreversible-electroporation"] = () => {
   const m = empty();
   add(m, ellipsoid(1.4, 0.9, 0.9, 4, 12, "soft"));

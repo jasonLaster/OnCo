@@ -15,6 +15,12 @@ export const TARGET_XREFS_GENERATED = "2026-09-23";
 
 // Gene records written by scripts/fetch-cancer-genes.ts carry their own HGNC-derived cross-references; a hand-fetched entry below wins.
 export const targetXrefs: Record<string, TargetXref> = {
+  // Diffuse midline glioma biology targets added with src/data/spikes/dipg-molecular.ts on 2026-11-30, fetched from
+  // the same HGNC endpoint scripts/fetch-xrefs.ts uses (rest.genenames.org/fetch/symbol/<symbol>).
+  ezhip: { genes: [{ symbol: "EZHIP", name: "EZH inhibitory protein", hgnc: "HGNC:33738", ensembl: "ENSG00000187690", uniprot: "Q86X51", entrez: "340602", omim: "301036", locus: "Xp11.22" }] },
+  clpp: { genes: [{ symbol: "CLPP", name: "caseinolytic mitochondrial matrix peptidase proteolytic subunit", hgnc: "HGNC:2084", ensembl: "ENSG00000125656", uniprot: "Q16740", entrez: "8192", omim: "601119", locus: "19p13.3" }] },
+  il13ra2: { genes: [{ symbol: "IL13RA2", name: "interleukin 13 receptor subunit alpha 2", hgnc: "HGNC:5975", ensembl: "ENSG00000123496", uniprot: "Q14627", entrez: "3598", omim: "300130", locus: "Xq23" }] },
+  nlgn3: { genes: [{ symbol: "NLGN3", name: "neuroligin 3", hgnc: "HGNC:14289", ensembl: "ENSG00000196338", uniprot: "Q9NZ94", entrez: "54413", omim: "300336", locus: "Xq13.1" }] },
   // Pipeline-gap targets added with src/data/targets-pipeline-gap.ts on 2026-11-03, fetched from the same HGNC
   // endpoint scripts/fetch-xrefs.ts uses. CDK11 is composite: the drug source names CDK11, encoded by CDK11A and CDK11B.
   plk4: { genes: [{ symbol: "PLK4", name: "polo like kinase 4", hgnc: "HGNC:11397", ensembl: "ENSG00000142731", uniprot: "O00444", entrez: "10733", omim: "605031", locus: "4q28.1" }] },

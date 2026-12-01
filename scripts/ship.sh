@@ -80,6 +80,12 @@ echo UPLOADED
 # no build ran, and the check pages answered 200 because the previous deploy was still serving them.
 SHA=$(git rev-parse HEAD)
 echo "$SHA" > public/build-id.txt
+# The CLI's login lasts eight hours. Ships 295, 298 and 299 were each the first Vercel command after it lapsed,
+# each was refused with "Not authorized" before any upload, and each time the saved login was rewritten in that
+# same minute and the retry went through. A small signed-in call first renews the login, so the deploy starts
+# with a fresh one. The retry below stays, because ship 296 was refused 26 minutes after a renewal and this
+# does not explain that one.
+vercel whoami > /dev/null 2>&1
 vercel deploy --prod --yes --archive=tgz > /tmp/vercel-tick$N.log 2>&1
 # Chains 214 and 216 were refused outright ("deploy_failed", "Not authorized") with no deployment created, and a
 # manual retry a few minutes later deployed cleanly both times. A refusal that created a deployment is different:

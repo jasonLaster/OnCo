@@ -7,8 +7,9 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 1 December 2026
-- Country menu: search for any country and go to its page
 - DIPG deep dive: the full account of diffuse intrinsic pontine glioma, from diagnosis and biology to every trial, country and family decision
+- Sharing image redrawn: the logo, the headline and one line, with nothing overlapping
+- Country menu: search for any country and go to its page
 - Country menu: a search box that goes to any country's page, with a link to the full list
 - Ship chain: renew the Vercel login before the deploy, since a lapsed login is what the refused deploys had in common
 - Cancer pages: the titles How it is found and How it is staged keep their line, with the sources under them

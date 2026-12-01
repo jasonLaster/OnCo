@@ -85,7 +85,11 @@ vercel deploy --prod --yes --archive=tgz > /tmp/vercel-tick$N.log 2>&1
 # manual retry a few minutes later deployed cleanly both times. A refusal that created a deployment is different:
 # the remote build may still be running, so only retry when the log names no deployment URL at all.
 if grep -q '"deploy_failed"' /tmp/vercel-tick$N.log && ! grep -q 'vercel\.app' /tmp/vercel-tick$N.log; then
-  echo "DEPLOY-REFUSED: retrying once in 30 seconds"; sleep 30
+  # The retry below writes to the same log, which is how ships 295, 296 and 298 were each refused and none of
+  # the three kept the reason. Keep the refused log and print what it said, so the cause can be read afterwards.
+  cp /tmp/vercel-tick$N.log /tmp/vercel-tick$N.refused.log
+  grep -i 'deploy_failed\|error\|not authorized\|limit\|code' /tmp/vercel-tick$N.refused.log | head -5
+  echo "DEPLOY-REFUSED: retrying once in 30 seconds; the refused log is /tmp/vercel-tick$N.refused.log"; sleep 30
   vercel deploy --prod --yes --archive=tgz > /tmp/vercel-tick$N.log 2>&1
 fi
 rmdir "$LOCK" 2>/dev/null; trap - EXIT INT TERM

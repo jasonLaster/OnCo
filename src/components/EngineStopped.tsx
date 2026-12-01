@@ -58,7 +58,9 @@ export function EngineStopped({ rows, more }: { rows: StoppedRow[]; more?: MoreR
     if (at < 0) return;
     const raf = requestAnimationFrame(() => {
       setShown((s) => Math.max(s, (Math.floor(at / TABLE_PAGE) + 1) * TABLE_PAGE));
-      requestAnimationFrame(() => { document.getElementById(target)?.scrollIntoView({ block: "start" }); setTarget(null); });
+      // Jump, do not glide: a smooth scroll passes the grid table's own "Show more" sentinel on the way down, which
+      // loads its rows and pushes this list away from where the scroll ends.
+      requestAnimationFrame(() => { document.getElementById(target)?.scrollIntoView({ behavior: "instant", block: "start" }); setTarget(null); });
     });
     return () => cancelAnimationFrame(raf);
   }, [target, full]);

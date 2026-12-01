@@ -834,4 +834,11 @@ export const structures: Record<string, StructureDef[]> = {
   stp938: [pc("STP938", "cid:139509953")],
   "ty-9591": [pc("TY-9591", "cid:87056175")],
 
+  // Small molecules and peptides resolved by PubChem name lookup on 18 Sept 2026 (scripts/fill-structures.ts), pinned by compound id.
+  "fhd-909": [pc("FHD-909", "cid:170388534")],
+  indoximod: [pc("Indoximod (D-1MT, NLG-8189)", "cid:405012")],
+  onc206: [pc("ONC206 (ONC206, JZP3507)", "cid:135297777")],
+  paxalisib: [pc("Paxalisib (GDC-0084)", "cid:57384863")],
+  vrn110755: [pc("VRN110755", "cid:166135415")],
+
 };

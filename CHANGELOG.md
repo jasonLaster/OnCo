@@ -6,8 +6,37 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 1 December 2026
+- DIPG deep dive: the full account of diffuse intrinsic pontine glioma, from diagnosis and biology to every trial, country and family decision
+- chore: draft change proposals that need review (#529)
+- chore: EU regional rows read from the EMA register pages (#528)
+
 ### 30 November 2026
+- Open drug engine: a link to one stopped reason jumps straight to it
+- Ask: a scan the question names by its abbreviation in capitals comes first
+- Three ONC201 trials give the sponsor's own reason for stopping
+- Open drug engine: the Stopped, and why list shows 30 reasons and loads the rest when asked
+- Tag pages for the DIPG deep dive say what the two tags hold
 - DIPG: the ACTION trial does not take tumours centred in the pons, and the page no longer offers it to children with DIPG
+- The UK GD2 CAR-T trial linked to the hospital that runs it
+- Two plain-language trial lines shortened
+- Diffuse intrinsic pontine glioma: seven sold-treatment records given a drawing, two stopped trials described as stopped in plain language, and one dead reference dropped from a treatment row
+- Two people records linked to the pages that support them
+- Diffuse intrinsic pontine glioma: eleven paper records completed from their full abstracts, and unsupported firsts removed from people records
+- Diffuse intrinsic pontine glioma: the six facets linked to one another
+- Diffuse intrinsic pontine glioma: registry facts corrected on six trial and drug records, and the warning cards on the page limited to what applies
+- Dordaviprone: plain-language lines and translations brought into line with the FDA label, and the NCI summary linked at its current address
+- Diffuse intrinsic pontine glioma: the ACTION trial excludes tumours of the pons, and every page that mentions it now says so
+- Dordaviprone: Japan's approval of 16 September 2026 added to the regional row, and the UK row says what was searched and found
+- Diffuse midline glioma and DIPG: access country by country, the trial consortia, registries, centres and investigators
+- DIPG: the family's side. Decisions, questions, same-day signs, the first sixty days, and living with the illness
+- DIPG: seven graded records for treatments sold to families, each with what has and has not been published
+- Diffuse intrinsic pontine glioma, treatment: what is given and what the evidence for it is
+- Diffuse intrinsic pontine glioma, the evidence: 48 trials written from their registry entries and published abstracts, 165 registry-only trials from a full ClinicalTrials.gov census, 108 papers, a roadmap and six open questions
+- The biology of diffuse midline glioma, read against its primary sources
+- Diffuse intrinsic pontine glioma: one link to the NCI summary, at its current address
+- Diffuse midline glioma family: the taxonomy decision written down, and five corrections to the earlier record logged
+- Diffuse intrinsic pontine glioma: the page rewritten from its sources, with separate pages for thalamic and spinal cord diffuse midline glioma
 - Right to Thrive Health added: a new US company offering to help patients reach individualised therapies, described from its own site with what the site does not say
 - Glyphic Biotechnologies added: a Berkeley research-tools company developing single-molecule protein sequencing, described from its own site
 - chore: weekly fact check, audit, and provenance refresh (#526)

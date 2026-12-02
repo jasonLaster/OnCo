@@ -6,9 +6,11 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 2 December 2026
+- Numenos added: an AI company predicting which patients benefit from a new medicine
+
 ### 1 December 2026
 - Lazarys added: a Massachusetts startup designing combined immune medicines with AI
-- DIPG deep dive: the full account of diffuse intrinsic pontine glioma, from diagnosis and biology to every trial, country and family decision
 - Sharing image redrawn: the logo, the headline and one line, with nothing overlapping
 - Country menu: search for any country and go to its page
 - Country menu: a search box that goes to any country's page, with a link to the full list

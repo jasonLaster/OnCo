@@ -1,6 +1,6 @@
-# Change proposals 2026-12-02
+# Change proposals 2026-12-03
 
-Drafted by scripts/propose-updates.ts from: factcheck 2026-11-30, trialChanges 2026-11-30, fda 2026-11-25, regional 2026-11-25.
+Drafted by scripts/propose-updates.ts from: factcheck 2026-11-30, trialChanges 2026-11-30, fda 2026-12-02, regional 2026-12-02.
 
 Review each line against its source. Apply by editing the file named; nothing in this list is applied automatically. EMA rows carry the reason a person is needed; the rows that passed every check were written on the auto branch by scripts/apply-proposals.ts and are listed at the end.
 
@@ -1842,7 +1842,7 @@ Review each line against its source. Apply by editing the file named; nothing in
 - [ ] **Nezglyal** · new-product · `new drug record`
   - current: (not in corpus)
   - proposed: add product leriglitazone (Nezglyal) with the EU status the register page shows
-  - evidence: EMA register: Nezglyal (leriglitazone) Authorised, 2026-09-21. Register page: "Authorised: This medicine is authorised for use in the European Union", authorised 2026-09-21, opinion Positive 2026-07-23. ([source](https://www.ema.europa.eu/en/medicines/human/EPAR/nezglyal))
+  - evidence: EMA register: Nezglyal (leriglitazone) Authorised, 2026-09-21. Register page: "Authorised: This medicine is authorised for use in the European Union", authorised 2026-09-21. ([source](https://www.ema.europa.eu/en/medicines/human/EPAR/nezglyal))
   - why a person: no corpus product is named exactly leriglitazone / leriglitazone / Nezglyal
 - [ ] **Waskyra** · new-product · `new drug record`
   - current: (not in corpus)
@@ -1958,6 +1958,6 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: add phase 3 trial NCT04543617 for Tiragolumab with status completed
   - evidence: A phase 3 study of Tiragolumab moved from ACTIVE_NOT_RECRUITING to COMPLETED (detected 2026-09-17). ([source](https://clinicaltrials.gov/study/NCT04543617))
 
-## EMA rows decided without a person (0 written, 2 already on main)
+## EMA rows decided without a person (0 written, 0 already on main)
 
 None this run.

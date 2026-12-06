@@ -59,7 +59,10 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // 1,003 to 1,223 on 19 October 2026: the registry status pass that day moved trials the registry calls completed,
   // terminated or withdrawn out of "recruiting" and "active", and the registry ingests since 25 September added
   // finished trials. A finished trial is exactly what this gauge asks about, so the denominator grows.
-  { id: "trial-outcomes", total: 1223, label: "Trials with structured outcomes, or with no results in public" },
+  // 1,223 to 1,545 on 30 November 2026: the registry rounds of November and the DIPG deep dive, whose census of every
+  // interventional trial in diffuse intrinsic pontine glioma added completed, negative and stopped trials. A finished trial
+  // is exactly what this gauge asks about, so the denominator grows; no target changed.
+  { id: "trial-outcomes", total: 1545, label: "Trials with structured outcomes, or with no results in public" },
   // 700 to 1,033 on 4 November 2026: the institution gap round added records for the cancer charities, academic
   // centres, children's hospitals and national cancer societies on seven outside registers (IRS, Charity Commission,
   // AACI, Children's Oncology Group, National Cancer Grid, Japan's health ministry, UICC). Each is an institution page

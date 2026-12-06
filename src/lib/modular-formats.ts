@@ -95,6 +95,8 @@ export const engineRoute = (id?: FormatId): string => (id ? `/pipeline/engine/${
 export const engineFile = (id: FormatId | "index"): string => `/api/v1/pipeline/engine/${id}.json`;
 /** Table id of a format's paged grid table (src/lib/tables/engine.ts). */
 export const engineTableId = (id: FormatId): string => `engine-${id}`;
+/** The paged-table id of one format's "Stopped, and why" list: every recorded reason lives in /api/v1/tables/engine-stopped-<format>.json. */
+export const engineStoppedTableId = (id: FormatId): string => `engine-stopped-${id}`;
 /** The axis-B value a medicine gets when the corpus does not record that part; never counted as a tried combination against the real columns. */
 export const NOT_RECORDED = "not-recorded";
 

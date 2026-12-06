@@ -255,7 +255,7 @@ export const simpleA: Record<string, string> = {
   temozolomide: "The standard chemotherapy for glioblastoma, given with and after radiation, which extended survival in a 2005 trial.",
   lomustine: "An old chemotherapy pill used when glioblastoma comes back.",
   "bevacizumab-glioma": "An antibody that blocks tumour blood vessels. It shrinks glioblastoma on scans and reduces swelling but does not help people live longer.",
-  dordaviprone: "The first drug ever approved for a deadly childhood brain tumour with the H3 K27M fault, in August 2025.",
+  dordaviprone: "A once-weekly capsule approved in the United States in August 2025 for diffuse midline glioma with the H3 K27M fault that has grown after treatment; the patients behind the approval were mostly adults and none had a tumour of the pons.",
   tovorafenib: "A pill for the most common childhood brain tumour, low-grade glioma driven by BRAF faults, approved in 2024.",
   "dcvax-l": "A personalised vaccine made from a patient's own immune cells and tumour. Its trial reported longer survival, but experts disagree about how it was analysed.",
   rindopepimut: "A vaccine against a glioblastoma-only mutant protein that looked promising for years and then failed its big trial in 2016.",

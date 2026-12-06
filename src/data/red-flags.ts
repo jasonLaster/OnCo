@@ -235,6 +235,18 @@ export const GENERAL_RED_FLAGS: RedFlagSet = {
   ],
 };
 
+// Diffuse intrinsic pontine glioma: the disease's own same-day signs (src/data/spikes/dipg-living.ts). Pages read as raw text 30 November 2026.
+const DIPG_CCLG_BRAIN = { label: "CCLG: palliative care, specific issues with brain tumours", url: "https://cclg.org.uk/about-cancer/my-child-and-cancer/my-child-cannot-be-cured/palliative-care/specific-issues-with-brain-tumours" };
+const DIPG_CCLG_FITS = { label: "CCLG: palliative care, fits (seizures)", url: "https://www.cclg.org.uk/about-cancer/my-child-and-cancer/my-child-cannot-be-cured/palliative-care/fits-seizures" };
+const DIPG_CCLG_DEX = { label: "CCLG: dexamethasone drug factsheet (July 2026)", url: "https://www.cclg.org.uk/sites/default/files/2026-07/cclg-dfs-dexamethasone-jul-2026.pdf" };
+const DIPG_NHS_SHUNT = { label: "NHS: hydrocephalus, complications", url: "https://www.nhs.uk/conditions/hydrocephalus/complications/" };
+const DIPG_NHS_SEIZURE = { label: "NHS: what to do if someone has a seizure (fit)", url: "https://www.nhs.uk/conditions/what-to-do-if-someone-has-a-seizure-fit/" };
+const DIPG_NHS_CHOKING = { label: "NHS: how to stop a child from choking", url: "https://www.nhs.uk/conditions/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/" };
+const DIPG_NHS_DYSPHAGIA = { label: "NHS: dysphagia (swallowing problems)", url: "https://www.nhs.uk/conditions/swallowing-problems-dysphagia/" };
+const DIPG_NHS_DEX = { label: "NHS: dexamethasone tablets and liquid", url: "https://www.nhs.uk/medicines/dexamethasone-tablets-and-liquid/" };
+const DIPG_BTC_STEROID_EFFECTS = { label: "The Brain Tumour Charity: side-effects of steroids for children", url: "https://www.thebraintumourcharity.org/brain-tumour-diagnosis-treatment/treating-brain-tumours/child-treatments/side-effects-brain-tumour-treatment-children/side-effects-steroids-children/" };
+const DIPG_NCI = { label: "NCI: diffuse intrinsic pontine glioma (DIPG), patient page", url: "https://www.cancer.gov/types/brain/patient/diffuse-intrinsic-pontine-glioma" };
+
 export const redFlagSets: RedFlagSet[] = [
   {
     id: "checkpoint-inhibitors",
@@ -1640,6 +1652,63 @@ export const redFlagSets: RedFlagSet[] = [
       { symptom: "Yellow skin or eyes, dark urine or pale stools", threshold: "Yellowing during or after antibody treatment for a B-cell lymphoma is a reason to be seen the same day and to have liver blood tests, not to wait for the next cycle.", action: "call-now", source: LA_DLBCL_RF },
       { symptom: "New tiredness, loss of appetite, nausea or pain under the right ribs", threshold: "These come before the yellowing. In the randomised comparison of two antiviral tablets in 121 people with hepatitis B surface antigen receiving R-CHOP, hepatitis B related hepatitis occurred in 13.3 per cent of those given lamivudine and none of those given entecavir, and reactivation in 30 per cent against 6.6 per cent, so which tablet you are on is a fair question.", action: "call-now", source: HBV_ENTECAVIR_RF },
       { symptom: "You were never tested for hepatitis B before the antibody treatment started", threshold: "Testing for hepatitis B before anti-CD20 antibody treatment is standard, and an antiviral is given from before the first dose until months after chemotherapy finishes for anyone who tests positive. If you do not know your result, ask for it.", action: "call-today", source: HBV_ENTECAVIR_RF },
+    ],
+  },
+  // ---- Diffuse intrinsic pontine glioma: the tumour's own same-day signs, whatever the treatment. Where a child has an
+  // agreed plan for care at home near the end of life, that plan and the palliative team's number come first; every card says so.
+  {
+    id: "dipg-raised-pressure",
+    label: "DIPG: pressure in the head, or a blocked shunt",
+    cancerIds: ["dipg-dmg"],
+    concernIds: ["dipg-living-urgent-help"],
+    window: "The tumour or swelling around it can block the fluid pathways of the brain at any stage; a shunt, if one has been placed, can block or become infected.",
+    flags: [
+      { symptom: "Headache with vomiting and unusual sleepiness", threshold: "CCLG describes raised pressure as \"a mixture of symptoms: typically, headache, vomiting (may be morning only, often still be able to eat) and excessive sleepiness\". Ring the team's out-of-hours number the same day: steroids or an operation can relieve it. If the child has an agreed end-of-life plan, follow the plan.", action: "call-now", source: DIPG_CCLG_BRAIN, protocols: ["raised-intracranial-pressure"] },
+      { symptom: "A child with a shunt who has headache, vomiting, a high temperature, neck stiffness, or redness along the shunt", threshold: "The NHS lists these as signs of a shunt blockage or infection and says: \"Contact your care team immediately if you or your child has these symptoms.\" A blocked shunt may need emergency surgery.", action: "call-now", source: DIPG_NHS_SHUNT },
+    ],
+  },
+  {
+    id: "dipg-swallowing-choking",
+    label: "DIPG: choking, or coughing with food and drink",
+    cancerIds: ["dipg-dmg"],
+    concernIds: ["dipg-living-swallowing-and-speech"],
+    window: "Swallowing was affected in 83 percent of children in the last 12 weeks of life in a London cohort of 63, usually from about 8 weeks before death (Veldhuijzen van Zanten 2016).",
+    flags: [
+      { symptom: "Choking: a silent cough, or the child cannot breathe in", threshold: "The NHS says: \"If your child's coughing isn't effective (it's silent or they can't breathe in properly), shout for help immediately and decide whether they're still conscious.\" Call emergency services and follow the choking first aid on the NHS page, unless the child's agreed plan says otherwise.", action: "emergency", source: DIPG_NHS_CHOKING },
+      { symptom: "Coughing or choking during or after eating or drinking", threshold: "CCLG lists this as the sign of swallowing difficulty, and the NHS says to get urgent advice when someone coughs or chokes while eating or drinking. Tell the team the same day and ask for a swallowing assessment before the next full meal.", action: "call-today", source: DIPG_NHS_DYSPHAGIA },
+    ],
+  },
+  {
+    id: "dipg-seizure",
+    label: "DIPG: a seizure (fit)",
+    cancerIds: ["dipg-dmg"],
+    concernIds: ["dipg-living-urgent-help"],
+    window: "Seizures were recorded in 17 percent of children with DIPG in the last 12 weeks of life in a London cohort (Veldhuijzen van Zanten 2016), fewer than in other brain tumours.",
+    flags: [
+      { symptom: "A first seizure, a seizure lasting more than 5 minutes, or a child who does not come round or struggles to breathe afterwards", threshold: "The NHS says to call 999 if \"it's the first time someone has had a seizure\", if \"the seizure lasts more than 5 minutes\", if the person \"does not regain full consciousness\" or \"has difficulty breathing after the seizure\". Cushion the head and do not put anything in the mouth. If the child has an agreed plan and rescue medicine at home, follow the plan.", action: "emergency", source: DIPG_NHS_SEIZURE },
+      { symptom: "A seizure in a child receiving palliative care at home", threshold: "CCLG says: \"Most fits do not last for more than a few minutes\", to turn the child's head to the side if possible, and at a first fit to \"contact your nurse or doctor for advice and reassurance\"; if it lasts longer than 10 minutes they may advise giving medication.", action: "call-now", source: DIPG_CCLG_FITS },
+    ],
+  },
+  {
+    id: "dipg-steroids-infection",
+    label: "DIPG: steroid doses that cannot be taken, high blood sugar, and infection on steroids",
+    cancerIds: ["dipg-dmg"],
+    concernIds: ["dipg-living-steroid-effects"],
+    window: "For as long as the child is taking dexamethasone, and for the weeks of any reduction.",
+    flags: [
+      { symptom: "A dexamethasone dose that is vomited or missed", threshold: "CCLG says to contact the treating hospital if \"a dose of dexamethasone is forgotten\" or \"vomiting occurs after taking the dose\". The NHS says: \"Do not stop taking dexamethasone without talking to a doctor first\", because stopping suddenly can cause withdrawal symptoms. Do not double the next dose.", action: "call-now", source: DIPG_CCLG_DEX },
+      { symptom: "A temperature, or contact with chickenpox, shingles or measles, while on steroids", threshold: "The NHS says that after exposure to shingles, chickenpox or measles you should \"contact your doctor urgently\". CCLG says to contact the medical team for any signs of infection such as redness, soreness or a temperature; steroids can hide a fever.", action: "call-now", source: DIPG_NHS_DEX },
+      { symptom: "Much thirstier than usual and passing a lot of urine", threshold: "The Brain Tumour Charity says to speak to the child's doctor promptly, \"as these symptoms could suggest that your child's blood sugar levels have temporarily risen\".", action: "call-today", source: DIPG_BTC_STEROID_EFFECTS },
+    ],
+  },
+  {
+    id: "dipg-sudden-change",
+    label: "DIPG: a sudden change in walking, speech, the eyes or alertness",
+    cancerIds: ["dipg-dmg"],
+    concernIds: ["dipg-living-urgent-help"],
+    window: "At any time. A few months after radiotherapy a change can be swelling from the treatment as well as tumour growth, and both can be treated.",
+    flags: [
+      { symptom: "New weakness, a new squint or double vision, slurred speech or loss of balance", threshold: "The National Cancer Institute tells parents to check with the child's doctor immediately for trouble with eye movement, problems with talking and swallowing, weakness in the arms or legs, and loss of balance. Ring the team's out-of-hours number the same day; if the child has an agreed end-of-life plan, follow the plan.", action: "call-now", source: DIPG_NCI },
     ],
   },
 ];

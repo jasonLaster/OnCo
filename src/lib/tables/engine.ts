@@ -1,6 +1,7 @@
 import type { StaticColumn, StaticRow, CellObj } from "@/components/filters/StaticTable";
-import { engine, type Cell, type Evidence, type FormatIndex } from "@/lib/modular";
-import { COMPONENT_LABEL, engineTableId, STATE_META, type CellState } from "@/lib/modular-formats";
+import { engine, type Cell, type DrugState, type Evidence, type FormatIndex } from "@/lib/modular";
+import { COMPONENT_LABEL, engineStoppedTableId, engineTableId, STATE_META, type CellState } from "@/lib/modular-formats";
+import { graph } from "@/lib/graph";
 import type { TableFile } from "./index";
 
 /**
@@ -74,7 +75,36 @@ export function engineRows(f: FormatIndex): StaticRow[] {
   return f.cells.map((c) => engineRow(f, c));
 }
 
-/** Every format's grid as a table for the API writer; only those longer than a page get a file. */
+/**
+ * One recorded reason under "Stopped, and why" as plain data: the medicine, its own state, the reason in the record's
+ * words, and the record it is read from. `id` is the card's anchor on the page (`#stopped-<medicine>-<record>`, with a
+ * counter when one record gives a medicine several reasons), so a single reason can be linked.
+ */
+export type StoppedRow = { id: string; drug: string; drugHref: string; state: DrugState; quote: string; label: string; href: string; ext?: boolean; note?: string };
+
+/** The longest reason a card prints; the record it links holds the whole text. */
+export const STOPPED_QUOTE_MAX = 320;
+
+/**
+ * Every recorded reason of one format, in the page's order (stopped medicines first, then the stopped studies of
+ * medicines still in development or approved). The list grows with the corpus, about 900 bytes of markup a reason,
+ * and on 30 November 2026 its 164 small-molecule reasons took that page over its markup budget; so the page carries
+ * the first TABLE_PAGE and the rest lives in /api/v1/tables/engine-stopped-<format>.json (scripts/build-tables.ts),
+ * the way the grid table above it is paged.
+ */
+export function engineStoppedRows(f: FormatIndex): StoppedRow[] {
+  const g = graph();
+  const seen = new Map<string, number>();
+  return f.stopped.map((r) => {
+    const base = `stopped-${r.drugId}-${r.record}`;
+    const nth = (seen.get(base) ?? 0) + 1;
+    seen.set(base, nth);
+    const note = r.kind === "trial" && g.get(r.record)?.kind === "trial" ? "trial record" : r.kind === "regional" ? "regulator row" : r.kind === "registry" ? "registry index" : undefined;
+    return { id: nth === 1 ? base : `${base}-${nth}`, drug: r.drugName, drugHref: r.drugRoute, state: r.drugState, quote: short(r.quote, STOPPED_QUOTE_MAX), label: r.label, href: r.href, ext: /^https?:/.test(r.href) || undefined, note };
+  });
+}
+
+/** Every format's grid and its list of stopped reasons as tables for the API writer; only those longer than a page get a file. */
 export function engineTables(): TableFile[] {
-  return engine().formats.map((f) => ({ id: engineTableId(f.format.id), rows: engineRows(f) }));
+  return engine().formats.flatMap((f) => [{ id: engineTableId(f.format.id), rows: engineRows(f) }, { id: engineStoppedTableId(f.format.id), rows: engineStoppedRows(f) }]);
 }

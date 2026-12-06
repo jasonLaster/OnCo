@@ -93,7 +93,7 @@ const institutions: InstitutionInput[] = [
     links: [
       { label: "National Cancer Strategy 2012 to 2016, annex 1, historical background (PDF)", url: NCS_2012 },
       doi("10.1200/GO.24.00144", "Ahmed et al., collapse of cancer care under the current conflict in Sudan (JCO Glob Oncol 2024)"),
-      doi("10.3332/ecancer.2023.128", "Alrawa et al., five months into conflict: near total collapse of cancer services in Sudan (ecancer 2023)"),
+      doi("10.3332/ecancer.2023.ed128", "Alrawa et al., five months into conflict: near total collapse of cancer services in Sudan (ecancer 2023)"),
       doi("10.3332/ecancer.2022.1433", "Husain et al., women's cancers in Sudan: Khartoum Oncology Hospital, formerly the Radiation and Isotope Center-Khartoum (ecancer 2022)"),
       { label: "IAEA: Rays of Hope delivers equipment to restore radiotherapy services in Sudan (4 May 2026; Internet Archive)", url: IAEA_NCI_2026 },
     ] }),
@@ -108,7 +108,7 @@ const institutions: InstitutionInput[] = [
     keyPapers: ["paper-muddather-breast-cancer-survival-gezira-jcogo-2021", "paper-alrawa-sudan-cancer-services-five-months-ecancer-2023", "paper-elhaj-radiotherapy-sudan-radonc-2026"],
     links: [
       { label: "IAEA: Rays of Hope delivers equipment to restore radiotherapy services in Sudan (4 May 2026; Internet Archive)", url: IAEA_NCI_2026 },
-      doi("10.3332/ecancer.2023.128", "Alrawa et al., five months into conflict (ecancer 2023)"),
+      doi("10.3332/ecancer.2023.ed128", "Alrawa et al., five months into conflict (ecancer 2023)"),
       doi("10.1200/GO.20.00538", "Muddather et al., survival outcomes of breast cancer in Sudanese women (JCO Glob Oncol 2021)"),
       { label: "National Cancer Strategy 2012 to 2016, annex 1 (PDF)", url: NCS_2012 },
     ] }),
@@ -121,7 +121,7 @@ const institutions: InstitutionInput[] = [
     institutions: ["sudan-federal-ministry-of-health"], cancers: ["breast-cancer"],
     keyPapers: ["paper-alrawa-sudan-cancer-services-five-months-ecancer-2023"],
     links: [
-      doi("10.3332/ecancer.2023.128", "Alrawa et al., five months into conflict (ecancer 2023)"),
+      doi("10.3332/ecancer.2023.ed128", "Alrawa et al., five months into conflict (ecancer 2023)"),
       { label: "National Cancer Strategy 2012 to 2016, annex 1 (PDF)", url: NCS_2012 },
       { label: "IAEA: Rays of Hope delivers equipment to restore radiotherapy services in Sudan (4 May 2026; Internet Archive)", url: IAEA_NCI_2026 },
     ] }),
@@ -135,7 +135,7 @@ const institutions: InstitutionInput[] = [
     keyPapers: ["paper-ahmed-breast-cancer-eastern-sudan-ecancer-2024", "paper-ahmed-armed-conflict-cancer-care-sudan-jcogo-2025"],
     links: [
       doi("10.3332/ecancer.2024.1704", "Ahmed et al., breast cancer burden in eastern Sudan: seven-year retrospective study (ecancer 2024)"),
-      doi("10.3332/ecancer.2023.128", "Alrawa et al., five months into conflict (ecancer 2023)"),
+      doi("10.3332/ecancer.2023.ed128", "Alrawa et al., five months into conflict (ecancer 2023)"),
       doi("10.1200/GO-24-00568", "Ahmed et al., impact of armed conflict on cancer care in Sudan (JCO Glob Oncol 2025)"),
     ] }),
 ];
@@ -167,7 +167,7 @@ const papers: PaperInput[] = [
     whatItMeans: "A first-hand account of how the war removed most cancer treatment in Sudan within months, and moved the remaining patients to centres outside Khartoum.",
     caveats: ["An editorial, not a systematic survey; it does not say how the patient counts were gathered.", "Describes August 2023, not the position since."],
     institutions: ["nci-university-of-gezira", "rick-khartoum-oncology-hospital", "shendi-tumour-therapy-centre", "east-oncology-centre-gedaref"], cancers: ["breast-cancer"],
-    links: [doi("10.3332/ecancer.2023.128", "ecancer 2023"), pubmed("38414957")] }),
+    links: [doi("10.3332/ecancer.2023.ed128", "ecancer 2023"), pubmed("38414957")] }),
 
   p({ id: "paper-ahmed-collapse-cancer-care-sudan-jcogo-2024", name: "Collapse of cancer care under the conflict in Sudan",
     journal: "JCO Global Oncology", year: 2024, doi: "10.1200/GO.24.00144", pmid: "38959450", authors: "Ahmed I, Elhassan MMA, Elnour K, Sullivan R, Hammad N", paperType: "review",

@@ -219,4 +219,40 @@ export const resistance: ResistanceClass[] = [
     ],
     sources: [{ label: "Sotillo et al., Cancer Discov 2015: CD19 epitope loss after CAR-19, the model for antigen escape in lymphoma", url: "https://doi.org/10.1158/2159-8290.CD-15-1020" }],
   },
+  // Diffuse midline glioma, added 30 November 2026 with src/data/spikes/dipg-molecular.ts. Only two treatments have
+  // produced measurable responses in this tumour, so what is known about escape from them is early and is said to be.
+  {
+    id: "gd2-car-t-dmg", drugClass: "GD2-directed CAR T cells in diffuse midline glioma", exemplars: ["gd2", "glioma-car-t"],
+    tldr: "The cells that survived GD2 CAR-T in the mouse models were the ones carrying least antigen, and in children the responses have so far been real but mostly short. The limits here are antigen level, where the cells can reach, and how much inflammation the brainstem can take.",
+    mechanisms: [
+      { name: "Antigen-low cells survive", category: "antigen", how: "In five patient-derived xenograft models, systemic GD2-directed CAR T cells cleared the engrafted tumour except for a small number of residual GD2-low glioma cells, so the surviving population is selected for low antigen rather than for a new mutation.", frequency: "Reported in all five xenograft models; not yet measured in children at progression", refs: ["gd2", "glioma-car-t", "dipg-dmg"],
+        countermeasures: [{ text: "Receptors against more than one antigen, with GD2, B7-H3 and IL13RA2 in preclinical development", refs: ["b7h3", "il13ra2", "idea-dmg-dual-antigen-car"] }, { text: "Treat before progression rather than after, which is what the responses so far suggest", refs: ["glioma-car-t"] }] },
+      { name: "Reaching the tumour at all", category: "pharmacology", how: "The barrier in the pons is largely intact and the efflux transporters stay active, so systemic dosing alone has limited access; the trial that produced responses gave cells intravenously and then directly into the ventricles.", refs: ["abcb1", "abcg2", "dipg-bio-pontine-barrier"],
+        countermeasures: [{ text: "Intraventricular and locoregional delivery, used in both the GD2 and the B7-H3 programmes", refs: ["glioma-car-t", "b7h3"] }, { text: "Focused-ultrasound opening of the barrier, done repeatedly in children in a three-patient trial", refs: ["transcranial-focused-ultrasound-systems", "hifu-histotripsy"] }] },
+      { name: "Inflammation the anatomy cannot absorb", category: "other", how: "A working immune attack swells a tumour in a place with no room. In the mouse work, peritumoral neuroinflammation caused hydrocephalus that was lethal in a fraction of animals; every patient in the first-in-human trial developed tumour inflammation-associated neurotoxicity, and dose-limiting cytokine release syndrome occurred in three patients at the higher dose, which set the lower one as the maximum tolerated intravenous dose.", frequency: "Tumour inflammation-associated neurotoxicity in all 11 patients treated intravenously", refs: ["dipg-bio-immune-cold", "dipg-dmg"],
+        countermeasures: [{ text: "Protocol-driven neurocritical care, with intensive monitoring and a management algorithm, which is how the trial proceeded", refs: ["glioma-car-t"] }, { text: "Dose and route chosen for the site: the lower intravenous dose with subsequent intraventricular infusions", refs: ["car-t"] }] },
+      { name: "Immunity against the receptor itself", category: "immune-evasion", how: "A humanised receptor can itself be recognised, and anti-CAR antibodies affecting the durability of response in this disease have been reported in a conference abstract rather than a full paper, so the size of the effect is not established.", refs: ["glioma-car-t"],
+        countermeasures: [{ text: "Fully human binding domains and lymphodepletion schedules, in development", refs: ["car-t"] }] },
+    ],
+    sources: [
+      { label: "Mount et al., Nature Medicine 2018: anti-GD2 CAR T cells in H3-K27M diffuse midline glioma, with residual antigen-low cells in five xenograft models", url: "https://doi.org/10.1038/s41591-018-0006-x" },
+      { label: "Monje et al., Nature 2025: intravenous and intracranial GD2-CAR T cells for H3K27M diffuse midline glioma", url: "https://doi.org/10.1038/s41586-024-08171-9" },
+    ],
+  },
+  {
+    id: "imipridone-dmg", drugClass: "Imipridones in diffuse midline glioma (dordaviprone)", exemplars: ["dordaviprone"],
+    tldr: "Dordaviprone is the first drug approved for this tumour, and almost nothing is published about how tumours escape it: the mechanism it works through is itself unsettled, so there is no marker to say who it will help or when it has stopped helping.",
+    mechanisms: [
+      { name: "The mechanism is not agreed, so resistance cannot be defined", category: "other", how: "Two mechanisms are attributed to the same molecule: hyperactivation of the mitochondrial protease ClpP, shown by direct binding and activation of the recombinant enzyme, and antagonism of the D2 and D3 dopamine receptors, identified computationally and then validated and characterised as a bitopic, negative allosteric mechanism. Without knowing which produces the clinical effect, there is no pharmacodynamic marker to follow and no definition of escape.", refs: ["clpp", "drd2", "dordaviprone"],
+        countermeasures: [{ text: "Measure the proposed mechanism in the clinic: the integrated stress response and mitochondrial substrates for ClpP, receptor occupancy for the dopamine route", refs: ["clpp", "drd2"] }, { text: "The confirmatory phase 3 trial, which tests the drug after radiotherapy in newly diagnosed tumours outside the pons and excludes diffuse intrinsic pontine glioma", refs: ["action-dmg"] }] },
+      { name: "No way to tell a response from inflammation in the pons", category: "pharmacology", how: "Even where a drug is working, the readout is ambiguous: volume change is blunt in an infiltrating tumour, swelling and progression produce the same symptoms, and steroids alter both the examination and the scan, so a drug can be continued or stopped on the wrong evidence.", refs: ["b-dipg-brainstem-readout", "h3-k27m-csf-ctdna"],
+        countermeasures: [{ text: "Driver-mutation circulating tumour DNA in spinal fluid or plasma, which tracked radiological response in 10 of 12 patients in its first series and remains a research assay", refs: ["h3-k27m-csf-ctdna", "liquid-biopsy"] }] },
+      { name: "Getting the drug to the pons", category: "pharmacology", how: "The barrier is intact in this tumour and the efflux transporters are active, which is the general reason systemic agents have failed here; it is not established for this drug in particular, which does reach the brain enough to produce responses.", refs: ["dipg-bio-pontine-barrier", "abcb1", "abcg2"],
+        countermeasures: [{ text: "Delivery technologies tested with other agents: convection-enhanced delivery and focused-ultrasound opening of the barrier", refs: ["transcranial-focused-ultrasound-systems", "hifu-histotripsy"] }] },
+    ],
+    sources: [
+      { label: "Graves et al., ACS Chemical Biology 2019: ClpP is a target for ONC201 and related analogues", url: "https://doi.org/10.1021/acschembio.9b00222" },
+      { label: "Free et al., Molecular Pharmacology 2021: ONC201 is a negative allosteric antagonist at the D2 dopamine receptor", url: "https://doi.org/10.1124/molpharm.121.000336" },
+    ],
+  },
 ];

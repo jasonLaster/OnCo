@@ -355,7 +355,7 @@ const companies: CompanyInput[] = [
     summary: "Pillar Biosciences makes sequencing panels for solid tumour tissue, liquid biopsy and blood cancers. Its ONCO/Reveal Dx Lung & Colon Cancer Assay was approved by the FDA in July 2021 as a companion diagnostic for KRAS wild-type colorectal cancer (cetuximab, panitumumab) and for EGFR-mutant lung cancer (approved EGFR inhibitors).",
     drugs: ["onco-reveal-dx-lung-colon"], technologies: ["companion-diagnostic"], cancers: ["colorectal", "nsclc"],
     links: [{ label: "Official website", url: "https://www.pillarbiosci.com" }, PMA("P200011")] }),
-  co({ id: "arup-laboratories", name: "ARUP Laboratories", aka: ["ARUP"], hq: "Salt Lake City, UT", country: "US", companyType: "diagnostics", website: "https://www.aruplab.com", sections: ["diagnostics"],
+  co({ id: "arup-laboratories", wikipedia: "https://en.wikipedia.org/wiki/ARUP_Laboratories", name: "ARUP Laboratories", aka: ["ARUP"], hq: "Salt Lake City, UT", country: "US", companyType: "diagnostics", website: "https://www.aruplab.com", sections: ["diagnostics"],
     tldr: "The University of Utah's nonprofit national reference laboratory, which holds an FDA humanitarian approval for a KIT D816V test.",
     summary: "ARUP Laboratories describes itself as a national academic reference laboratory and a nonprofit enterprise of the University of Utah and its Department of Pathology. Its KIT D816V Assay was approved in December 2015 under a Humanitarian Device Exemption and is listed by the FDA as the companion diagnostic for imatinib in aggressive systemic mastocytosis.",
     drugs: ["arup-kit-d816v"], technologies: ["companion-diagnostic"], cancers: ["systemic-mastocytosis"],

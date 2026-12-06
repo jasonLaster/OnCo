@@ -5268,7 +5268,7 @@ export const TRIAL_START_DATES: Record<string, TrialStart> = {
   "nct07678957": {"started":"2026-08-31","type":"actual","nct":"NCT07678957"},
   "nct07679360": {"started":"2026-09-02","type":"actual","nct":"NCT07679360"},
   "nct07679399": {"started":"2025-06-01","type":"actual","nct":"NCT07679399"},
-  "nct07680439": {"started":"2026-08","type":"estimated","nct":"NCT07680439"},
+  "nct07680439": {"started":"2026-09-04","type":"actual","nct":"NCT07680439"},
   "nct07680764": {"started":"2026-08-31","type":"estimated","nct":"NCT07680764"},
   "nct07680790": {"started":"2026-09-30","type":"estimated","nct":"NCT07680790"},
   "nct07681297": {"started":"2026-08","type":"estimated","nct":"NCT07681297"},

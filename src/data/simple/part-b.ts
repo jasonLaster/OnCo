@@ -17,7 +17,7 @@ export const simpleB: Record<string, string> = {
   "ca19-9": "A sugar molecule shed into the blood by most pancreatic cancers, used to follow treatment.",
   desmoplasia: "The dense scar-like tissue that makes up most of a pancreatic tumour and walls it off from drugs.",
   mgmt: "A chemical switch on a DNA-repair gene. When the gene is switched off, the chemotherapy temozolomide works much better.",
-  h3k27m: "A single change in a DNA-packing protein that defines the childhood brain tumour with the lowest survival.",
+  h3k27m: "A single change in a DNA-packing protein [a histone] that defines most diffuse midline gliomas, including most DIPGs; testing for it confirms the diagnosis.",
   egfrviii: "A tumour-only mutant form of EGFR in about a third of glioblastomas. Every drug against it has failed so far.",
   "blood-brain-barrier": "The tight seal around brain blood vessels that keeps most drugs out of the brain.",
   payload: "A payload is the active material a treatment carries to a target. What it does differs from how the treatment finds the target.",

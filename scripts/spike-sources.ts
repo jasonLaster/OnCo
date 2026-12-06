@@ -83,33 +83,45 @@ import breastCore from "../src/data/spikes/breast-core";
 import breastTreatment from "../src/data/spikes/breast-treatment";
 import skinTreatment from "../src/data/spikes/skin-treatment";
 import lymphomaLiving from "../src/data/spikes/lymphoma-living";
+import dipgLiving from "../src/data/spikes/dipg-living";
 import lymphomaEvidence from "../src/data/spikes/lymphoma-evidence";
+import dipgMolecular from "../src/data/spikes/dipg-molecular";
 import lymphomaMolecular from "../src/data/spikes/lymphoma-molecular";
 import lymphomaCore from "../src/data/spikes/lymphoma-core";
 import lymphomaCoreBcell from "../src/data/spikes/lymphoma-core-bcell";
 import lymphomaCoreTcell from "../src/data/spikes/lymphoma-core-tcell";
+import dipgCore from "../src/data/spikes/dipg-core";
 import lymphomaGeography from "../src/data/spikes/lymphoma-geography";
 import lymphomaUk from "../src/data/spikes/lymphoma-uk";
+import dipgGeography from "../src/data/spikes/dipg-geography";
+import dipgWiring from "../src/data/spikes/dipg-wiring";
 import lymphomaEvidenceEntities from "../src/data/spikes/lymphoma-evidence-entities";
+import dipgEvidence from "../src/data/spikes/dipg-evidence";
 import lymphomaTreatment from "../src/data/spikes/lymphoma-treatment";
 import lymphomaTreatmentBcell from "../src/data/spikes/lymphoma-treatment-bcell";
 import lymphomaTreatmentHodgkin from "../src/data/spikes/lymphoma-treatment-hodgkin";
 import lymphomaTreatmentTcell from "../src/data/spikes/lymphoma-treatment-tcell";
 import breastResidualSubclones from "../src/data/spikes/breast-residual-subclones";
 import rnaTests from "../src/data/spikes/rna-tests";
+import dipgTreatment from "../src/data/spikes/dipg-treatment";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
-  "lymphoma-uk": lymphomaUk, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
+  "dipg-evidence": dipgEvidence,
+  "dipg-molecular": dipgMolecular,
+  "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "dipg-wiring": dipgWiring, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
+  "dipg-treatment": dipgTreatment,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
   "head-and-neck": headAndNeck, thyroid, colorectal, "colorectal-core": colorectalCore, gastric, esophageal, sclc, mesothelioma, urothelial, rcc, ovarian, endometrial, cervical, aml, "all-leukemia": allLeukemia,
-  cll, dlbcl, "multiple-myeloma": multipleMyeloma, "hodgkin-lymphoma": hodgkin, sarcoma, neuroblastoma, "gallbladder-living": gallbladderLiving, "gallbladder-molecular": gallbladderMolecular, "gallbladder-core": gallbladderCore, "gallbladder-uk": gallbladderUk, "gallbladder-evidence": gallbladderEvidence, "gallbladder-treatment": gallbladderTreatment, "gallbladder-geography": gallbladderGeography, "tnbc-core": tnbcCore, "tnbc-evidence": tnbcEvidence, "tnbc-uk": tnbcUk, "tnbc-living": tnbcLiving, "tnbc-molecular": tnbcMolecular, "tnbc-treatment": tnbcTreatment, "pancreatic-living": pancreaticLiving, "pancreatic-evidence": pancreaticEvidence, "pancreatic-treatment": pancreaticTreatment, "pancreatic-molecular": pancreaticMolecular, "colorectal-living": colorectalLiving, "colorectal-molecular": colorectalMolecular, "colorectal-evidence": colorectalEvidence, "colorectal-treatment": colorectalTreatment, "lung-core": lungCore, "lung-living": lungLiving, "lung-evidence": lungEvidence, "lung-molecular": lungMolecular, "lung-treatment": lungTreatment, "prostate-core": prostateCore, "prostate-living": prostateLiving, "prostate-treatment": prostateTreatment, "prostate-glossary": prostateGlossary, "prostate-molecular": prostateMolecular, "breast-core": breastCore, "breast-treatment": breastTreatment, "breast-living": breastLiving, "skin-living": skinLiving, "skin-core": skinCore, "skin-treatment": skinTreatment, "lymphoma-living": lymphomaLiving, "lymphoma-treatment": lymphomaTreatment, "lymphoma-treatment-bcell": lymphomaTreatmentBcell, "lymphoma-treatment-hodgkin": lymphomaTreatmentHodgkin, "lymphoma-treatment-tcell": lymphomaTreatmentTcell, "lymphoma-evidence": lymphomaEvidence, "lymphoma-molecular": lymphomaMolecular, "lymphoma-core": lymphomaCore, "lymphoma-core-bcell": lymphomaCoreBcell, "lymphoma-core-tcell": lymphomaCoreTcell,
+  cll, dlbcl, "multiple-myeloma": multipleMyeloma, "hodgkin-lymphoma": hodgkin, sarcoma, neuroblastoma, "gallbladder-living": gallbladderLiving, "gallbladder-molecular": gallbladderMolecular, "gallbladder-core": gallbladderCore, "gallbladder-uk": gallbladderUk, "gallbladder-evidence": gallbladderEvidence, "gallbladder-treatment": gallbladderTreatment, "gallbladder-geography": gallbladderGeography, "tnbc-core": tnbcCore, "tnbc-evidence": tnbcEvidence, "tnbc-uk": tnbcUk, "tnbc-living": tnbcLiving, "tnbc-molecular": tnbcMolecular, "tnbc-treatment": tnbcTreatment, "pancreatic-living": pancreaticLiving, "pancreatic-evidence": pancreaticEvidence, "pancreatic-treatment": pancreaticTreatment, "pancreatic-molecular": pancreaticMolecular, "colorectal-living": colorectalLiving, "colorectal-molecular": colorectalMolecular, "colorectal-evidence": colorectalEvidence, "colorectal-treatment": colorectalTreatment, "lung-core": lungCore, "lung-living": lungLiving, "lung-evidence": lungEvidence, "lung-molecular": lungMolecular, "lung-treatment": lungTreatment, "prostate-core": prostateCore, "prostate-living": prostateLiving, "prostate-treatment": prostateTreatment, "prostate-glossary": prostateGlossary, "prostate-molecular": prostateMolecular, "breast-core": breastCore, "breast-treatment": breastTreatment, "breast-living": breastLiving, "skin-living": skinLiving, "skin-core": skinCore, "skin-treatment": skinTreatment, "lymphoma-living": lymphomaLiving, "lymphoma-treatment": lymphomaTreatment, "lymphoma-treatment-bcell": lymphomaTreatmentBcell, "lymphoma-treatment-hodgkin": lymphomaTreatmentHodgkin, "lymphoma-treatment-tcell": lymphomaTreatmentTcell, "lymphoma-evidence": lymphomaEvidence, "lymphoma-molecular": lymphomaMolecular, "lymphoma-core": lymphomaCore, "lymphoma-core-bcell": lymphomaCoreBcell, "lymphoma-core-tcell": lymphomaCoreTcell, "dipg-core": dipgCore, "dipg-living": dipgLiving,
 };
 
 /** Spike files that are not spikes (the registry itself, and gap-cancers which exports plain entities). */
 // The gallbladder-evidence-* files are helpers of the gallbladder-evidence spike (shared constants, paper lists, roadmap and ideas), not spikes.
 export const NON_SPIKE_FILES = ["index", "gap-cancers",
+  // Helpers of the dipg-evidence deep dive: shared constants, hand-written and registry trial lists, paper files and the roadmap.
+  "dipg-evidence-shared", "dipg-evidence-trials", "dipg-evidence-registry-trials", "dipg-evidence-papers", "dipg-evidence-papers-foundations", "dipg-evidence-papers-trials-a", "dipg-evidence-papers-trials-b", "dipg-evidence-roadmap",
   // Not a cancer spike: the recovery and rejuvenation front's biological-ageing and frontier records, spread into src/data/index.ts.
   "rejuvenation-frontier", "rejuvenation-transplant", "nci-paediatric", "nci-rare-solid", "nci-rare-other", "gallbladder-evidence-shared", "gallbladder-evidence-papers-surgery", "gallbladder-evidence-papers-epidemiology", "gallbladder-evidence-roadmap", "gallbladder-registry-trials", "tnbc-registry-trials", "tnbc-evidence-shared", "tnbc-evidence-papers-foundations", "tnbc-evidence-papers-treatment", "tnbc-evidence-roadmap", "pancreatic-evidence-shared", "pancreatic-evidence-papers-foundations", "pancreatic-evidence-papers-treatment", "pancreatic-evidence-roadmap", "pancreatic-registry-trials", "pancreatic-treatment-shared", "pancreatic-treatment-trials", "pancreatic-treatment-trials-advanced", "pancreatic-treatment-trials-targeted", "pancreatic-treatment-supplements", "colorectal-evidence-shared", "colorectal-evidence-papers-foundations", "colorectal-evidence-papers-treatment", "colorectal-evidence-roadmap", "colorectal-registry-trials", "colorectal-treatment-shared", "colorectal-treatment-trials", "colorectal-treatment-trials-advanced", "colorectal-treatment-trials-history", "colorectal-treatment-trials-rechallenge", "trial-sponsor-companies", "lung-evidence-shared", "lung-evidence-papers-epidemiology", "lung-evidence-papers-treatment", "lung-evidence-papers-immunotherapy", "lung-evidence-roadmap", "prostate-evidence-shared", "prostate-evidence-papers-hormonal", "prostate-evidence-papers-screening", "prostate-evidence-papers-genomics", "prostate-evidence-roadmap",
   // Helpers of the lung-treatment spike: shared constants, the hand-written trial lists, the registry snapshot and the sponsor backfill.
@@ -120,6 +132,8 @@ export const NON_SPIKE_FILES = ["index", "gap-cancers",
   "breast-treatment-shared", "breast-treatment-trials-surgery", "breast-treatment-trials-radiotherapy", "breast-treatment-trials-reconstruction",
   // Helpers of the skin-treatment spike: shared constants and the hand-written trial lists.
   "skin-treatment-shared", "skin-treatment-trials-local", "skin-treatment-trials-advanced",
+  // Helper of the dipg-treatment spike: shared constants, the new drug records and the supplements.
+  "dipg-treatment-drugs",
   // Helper of the lymphoma-treatment spikes: shared constants, source DOIs and the cancer-id map.
   "lymphoma-treatment-shared",
   // Helpers of the lymphoma-evidence spike: shared constants, the landmark and recruiting trial lists, the two

@@ -26,6 +26,7 @@ const PARENT_PHRASES: Record<string, RegExp> = {
   thyroid: /thyroid/i,
   "vascular-tumours": /vascular|blood vessel/i,
   glioblastoma: /glioma|glioblastoma|brain tumour/i,
+  "dipg-dmg": /diffuse midline glioma/i,
   "brain-tumours": /brain|spinal|central nervous/i,
   "skin-cancer": /skin/i,
   prostate: /prostate/i,

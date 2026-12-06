@@ -6,7 +6,82 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 2 December 2026
+- Numenos added: an AI company predicting which patients benefit from a new medicine
+
+### 1 December 2026
+- Lazarys added: a Massachusetts startup designing combined immune medicines with AI
+- Sharing image redrawn: the logo, the headline and one line, with nothing overlapping
+- Country menu: search for any country and go to its page
+- Country menu: a search box that goes to any country's page, with a link to the full list
+- Ship chain: renew the Vercel login before the deploy, since a lapsed login is what the refused deploys had in common
+- Cancer pages: the titles How it is found and How it is staged keep their line, with the sources under them
+- Cancer pages: a section title keeps its line when the sources beside it are long, and the sources go under it
+- chore: monthly identifier enrichment (HGNC, Wikidata) (#533)
+- chore: refresh HTA decisions and survival snapshots (#530)
+- chore: draft change proposals that need review (#529)
+- chore: EU regional rows read from the EMA register pages (#528)
+
+### 30 November 2026
+- Ship chain: a refused deploy keeps its log, so the reason for the refusal can be read after the retry
+- DIPG deep dive: the full account of diffuse intrinsic pontine glioma, from diagnosis and biology to every trial, country and family decision
+- Open drug engine: a link to one stopped reason jumps straight to it
+- Ask: a scan the question names by its abbreviation in capitals comes first
+- Three ONC201 trials give the sponsor's own reason for stopping
+- Open drug engine: the Stopped, and why list shows 30 reasons and loads the rest when asked
+- Tag pages for the DIPG deep dive say what the two tags hold
+- DIPG: the ACTION trial does not take tumours centred in the pons, and the page no longer offers it to children with DIPG
+- The UK GD2 CAR-T trial linked to the hospital that runs it
+- Two plain-language trial lines shortened
+- Diffuse intrinsic pontine glioma: seven sold-treatment records given a drawing, two stopped trials described as stopped in plain language, and one dead reference dropped from a treatment row
+- Two people records linked to the pages that support them
+- Diffuse intrinsic pontine glioma: eleven paper records completed from their full abstracts, and unsupported firsts removed from people records
+- Diffuse intrinsic pontine glioma: the six facets linked to one another
+- Diffuse intrinsic pontine glioma: registry facts corrected on six trial and drug records, and the warning cards on the page limited to what applies
+- Dordaviprone: plain-language lines and translations brought into line with the FDA label, and the NCI summary linked at its current address
+- Diffuse intrinsic pontine glioma: the ACTION trial excludes tumours of the pons, and every page that mentions it now says so
+- Dordaviprone: Japan's approval of 16 September 2026 added to the regional row, and the UK row says what was searched and found
+- Diffuse midline glioma and DIPG: access country by country, the trial consortia, registries, centres and investigators
+- DIPG: the family's side. Decisions, questions, same-day signs, the first sixty days, and living with the illness
+- DIPG: seven graded records for treatments sold to families, each with what has and has not been published
+- Diffuse intrinsic pontine glioma, treatment: what is given and what the evidence for it is
+- Diffuse intrinsic pontine glioma, the evidence: 48 trials written from their registry entries and published abstracts, 165 registry-only trials from a full ClinicalTrials.gov census, 108 papers, a roadmap and six open questions
+- The biology of diffuse midline glioma, read against its primary sources
+- Diffuse intrinsic pontine glioma: one link to the NCI summary, at its current address
+- Diffuse midline glioma family: the taxonomy decision written down, and five corrections to the earlier record logged
+- Diffuse intrinsic pontine glioma: the page rewritten from its sources, with separate pages for thalamic and spinal cord diffuse midline glioma
+- Right to Thrive Health added: a new US company offering to help patients reach individualised therapies, described from its own site with what the site does not say
+- Glyphic Biotechnologies added: a Berkeley research-tools company developing single-molecule protein sequencing, described from its own site
+- chore: weekly fact check, audit, and provenance refresh (#526)
+- chore: render this week's issue to public/newsletter/ (#525)
+- chore: refresh public/votes.json from Discussions reactions (#524)
+- chore: refresh trial counts from ClinicalTrials.gov (#522)
+- chore: draft change proposals that need review (#521)
+- chore: EU regional rows read from the EMA register pages (#520)
+
+### 29 November 2026
+- chore: draft change proposals that need review (#519)
+- chore: EU regional rows read from the EMA register pages (#518)
+
+### 28 November 2026
+- chore: draft change proposals that need review (#517)
+- chore: EU regional rows read from the EMA register pages (#516)
+
+### 27 November 2026
+- Correct NIAGARA and EV-304 treatment sequencing in MIBC (#515)
+- Correct AZUR-1 interim outcomes and ATOMIC treatment sequence (#514)
+- Correct US Nelkarmi approval scope on NSCLC pages (#512)
+- chore: draft change proposals that need review (#506)
+- chore: EU regional rows read from the EMA register pages (#510)
+
+### 26 November 2026
+- Correct Ekitna approval and post-imatinib GIST records (#511)
+- chore: refresh institution research output from OpenAlex (#507)
+- chore: EU regional rows read from the EMA register pages (#505)
+
 ### 25 November 2026
+- Correct giredestrant approval in breast cancer summary (#504)
+- Complete oncology screening of the Elicit pharma market map (#503)
 - Weekly re-check acted on: 133 registry, FDA and EMA findings corrected, among them a selinexor lymphoma trial shown as active after it was stopped, and trial site lists rebuilt from a fresh registry reading
 - Two plain-language trial sentences shortened to fit the 200-character line after their status clause changed
 - Seven landmark papers of the week with their trials, and the weekly maintenance: 47 logos, six molecule structures and trial acronyms, each checked; seven wrong logos and one wrong structure left out

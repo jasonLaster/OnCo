@@ -7,8 +7,11 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 6 December 2026
+- Eighteen new landmark papers, with results added to the trials and drugs they report
+- Two new paper entries tidied: a shorter summary and a link the trial's text did not support removed
 - Weekly re-check: stopped and completed trials stated as such, a new label use, and newly approved companion tests
 - Trial site lists kept in step with the registry reading they were built from
+- Landmark-paper watch of 23 to 30 November: eighteen papers become records, among them the lidERA trial of giredestrant after breast cancer surgery, the final survival results of TRITON3, the negative NRG-LU002 trial of local treatment in lung cancer with limited spread, and a pooled analysis of hormone drugs for advanced prostate cancer by age, with each result carried to the trial and drug records it bears on
 - Weekly upkeep: new logos and molecule structures, trial names, and four diffuse midline glioma trials no longer filed under glioblastoma
 - Sudan: links to the 2023 ecancer editorial on the collapse of cancer services now use the DOI that resolves
 - Obinutuzumab: the US label of November 2026 adds primary membranous nephropathy to its uses outside cancer
@@ -86,6 +89,7 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 - chore: weekly fact check, audit, and provenance refresh (#526)
 - chore: render this week's issue to public/newsletter/ (#525)
 - chore: refresh public/votes.json from Discussions reactions (#524)
+- chore: propose this week's landmark oncology papers for review
 - chore: refresh trial counts from ClinicalTrials.gov (#522)
 - chore: draft change proposals that need review (#521)
 - chore: EU regional rows read from the EMA register pages (#520)

@@ -6,8 +6,31 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 6 December 2026
+- Weekly upkeep: new logos and molecule structures, trial names, and four diffuse midline glioma trials no longer filed under glioblastoma
+- Weekly upkeep corrected: four wrong trial acronyms and four diffuse midline glioma trials wrongly filed under glioblastoma removed, with the rules that produced them
+- chore: draft change proposals that need review (#546)
+- chore: EU regional rows read from the EMA register pages (#545)
+
+### 5 December 2026
+- chore: draft change proposals that need review (#544)
+- chore: EU regional rows read from the EMA register pages (#543)
+
+### 4 December 2026
+- chore: draft change proposals that need review (#542)
+- chore: EU regional rows read from the EMA register pages (#541)
+
+### 3 December 2026
+- chore: refresh institution research output from OpenAlex (#540)
+- chore: EU regional rows read from the EMA register pages (#539)
+
 ### 2 December 2026
 - Numenos added: an AI company predicting which patients benefit from a new medicine
+- chore: refresh universe lists (NCI drugs and types, NCI centres, OECI, NHS alliances, NLM journals, OpenAlex, KEGG, ChEMBL, ClinicalTrials.gov, FDA OCE) (#538)
+- chore: check regional approvals against the EMA register (#537)
+- chore: refresh FDA approvals feed (OCE notifications, openFDA drugsfda) (#536)
+- chore: draft change proposals that need review (#535)
+- chore: EU regional rows read from the EMA register pages (#534)
 
 ### 1 December 2026
 - Lazarys added: a Massachusetts startup designing combined immune medicines with AI
@@ -18,6 +41,7 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 - Cancer pages: the titles How it is found and How it is staged keep their line, with the sources under them
 - Cancer pages: a section title keeps its line when the sources beside it are long, and the sources go under it
 - chore: monthly identifier enrichment (HGNC, Wikidata) (#533)
+- chore: weekly maintenance (logos, structures, trial links, acronyms, orphan links)
 - chore: refresh HTA decisions and survival snapshots (#530)
 - chore: draft change proposals that need review (#529)
 - chore: EU regional rows read from the EMA register pages (#528)

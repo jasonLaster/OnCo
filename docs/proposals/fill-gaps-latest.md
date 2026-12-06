@@ -67,3 +67,21 @@ filled. Nothing in either worklist or in any fetched page read as an instruction
   4 November.
 - Issue, NCI SBIR and STTR awards: reporter.nih.gov is not on the allow-list.
 - Issue, stale sources section (evenone-portfolio): skipped as instructed; it needs a fix to the fetcher.
+
+## Review, 6 December 2026
+
+Every item under "Filled" was read again against its sources as raw text: the FDA companion diagnostic list, openFDA
+PMA records P210002, P250036 and P140023, the EMA page for EU/3/26/3281, the ClinicalTrials.gov API v2 search for
+bimiralisib and PQR309, the Europe PMC record of PMID 38539472, and Torqur's announcement of 31 August 2026. All eight
+items stand. Four things changed:
+
+- `bimiralisib`: `cancers` now holds `thymic-epithelial` only. The links to `primary-cns-lymphoma` and `head-and-neck`
+  rested on early trials that have no trial record here, and they were what failed the gates
+  (`scripts/link-sense-audit.test.ts`, class `drug-cancer/medicine`, 117 against a floor of 115). The summary still
+  describes those trials.
+- `bimiralisib`: the mechanism no longer says "all class I forms". The phase 1 report says pan-PI3K/mTOR and no more.
+- `personal-genome-diagnostics`: openFDA now gives the city as Baltimore, so the comment about a misspelling is gone.
+  personalgenome.com redirects to Labcorp's kitted solutions page, which sells the PGDx elio kits under the Labcorp
+  name; the record says so and links the page, which supports `related: ["labcorp"]`.
+- The link from bimiralisib to Torqur was checked: Torqur's announcement calls oral bimiralisib its own dual
+  pan-PI3K/mTOR inhibitor and reports the same EU designation for thymic epithelial tumours.

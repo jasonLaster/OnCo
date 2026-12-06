@@ -380,14 +380,15 @@ const companies: CompanyInput[] = [
     links: [K510("BK241074"), FDA_CDX_LIST, { label: "Thermo Fisher Scientific 10-K for 2025, Exhibit 21: subsidiaries (SEC)", url: "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/q4202510-kex21sublist.htm" }] }),
   // Added 26 November 2026 (gap audit, class 1: the maker named on the BRAF V600E companion diagnostic row had no
   // record). Sources read that day: openFDA's entry for PMA P250036 (applicant, address, decision date and approval
-  // statement) and the FDA companion diagnostic list. openFDA prints the city as "Blatimore"; the street, state and ZIP
-  // code (3600 Boston St., MD 21224) are Baltimore's. The company's own site was not reachable in this run, so no
-  // website, founding year or owner is given; the Labcorp record says Labcorp Oncology includes it.
+  // statement) and the FDA companion diagnostic list; both were read again on 6 December 2026, when openFDA gave the
+  // applicant address as 3600 Boston St., Baltimore, MD 21224. No founding year or owner is given: personalgenome.com
+  // redirected that day to Labcorp's kitted solutions page, which sells the PGDx elio kits under the Labcorp name, and
+  // the Labcorp record says Labcorp Oncology includes the company.
   ({ kind: "company", id: "personal-genome-diagnostics", asOf: "2026-11-26", name: "Personal Genome Diagnostics", aka: ["Personal Genome Diagnostics, Inc."], hq: "Baltimore, MD", country: "US", companyType: "diagnostics", sections: ["diagnostics"],
     tldr: "Baltimore maker of a tumour sequencing test that the FDA approved in July 2026 as a companion diagnostic for BRAF-targeted drugs in melanoma.",
-    summary: "Personal Genome Diagnostics, Inc., the applicant at Baltimore, Maryland on the FDA record, received approval on 30 July 2026 for PGDx elio tissue complete CDx (PMA P250036). The FDA approval statement describes a sequencing test on DNA from tumour tissue that detects single-nucleotide variants, small insertions and deletions, copy number amplifications and translocations, intended as a companion diagnostic in melanoma. The FDA companion diagnostic list gives its claim as BRAF V600E and V600K in melanoma.",
+    summary: "Personal Genome Diagnostics, Inc., the applicant at Baltimore, Maryland on the FDA record, received approval on 30 July 2026 for PGDx elio tissue complete CDx (PMA P250036). The FDA approval statement describes a sequencing test on DNA from tumour tissue that detects single-nucleotide variants, small insertions and deletions, copy number amplifications and translocations, intended as a companion diagnostic in melanoma. The FDA companion diagnostic list gives its claim as BRAF V600E and V600K in melanoma. The company's former web address, personalgenome.com, now leads to Labcorp's page for its PGDx elio test kits.",
     drugs: ["pgdx-elio-tissue-complete-cdx"], technologies: ["companion-diagnostic"], cancers: ["melanoma"], related: ["labcorp"],
-    links: [OPENFDA_PMA("P250036"), PMA("P250036"), FDA_CDX_LIST] } satisfies CompanyInput),
+    links: [OPENFDA_PMA("P250036"), PMA("P250036"), FDA_CDX_LIST, { label: "Labcorp: kitted solutions for cancer testing (PGDx elio)", url: "https://www.labcorp.com/oncology/providers/testing-solutions/kitted-solutions" }] } satisfies CompanyInput),
 ];
 
 export const testsCdxDevices: EntityInput[] = [...devices, ...companies];

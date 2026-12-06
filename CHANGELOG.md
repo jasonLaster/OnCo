@@ -7,6 +7,7 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 6 December 2026
+- Trial summaries tied to the group they measured, and approval cards linked only to the cancer the approval covers
 - Eighteen new landmark papers, with results added to the trials and drugs they report
 - Two new paper entries tidied: a shorter summary and a link the trial's text did not support removed
 - Weekly re-check: stopped and completed trials stated as such, a new label use, and newly approved companion tests
@@ -18,6 +19,7 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 - Trials the registry has closed now say so: two stopped early with their stated reasons and posted results, eight held-back statuses applied with their sentences
 - Gap-fill records read against their sources: bimiralisib links to thymic tumours only
 - Weekly upkeep corrected: four wrong trial acronyms and four diffuse midline glioma trials wrongly filed under glioblastoma removed, with the rules that produced them
+- Re-apply the reviewed FDA notice links to the newer snapshot
 - chore: draft change proposals that need review (#546)
 - chore: EU regional rows read from the EMA register pages (#545)
 
@@ -110,12 +112,18 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 - chore: EU regional rows read from the EMA register pages (#510)
 
 ### 26 November 2026
+- Keep reviewed FDA approval links scoped to each indication
 - Correct Ekitna approval and post-imatinib GIST records (#511)
+- Make label disclosures large enough for touch
 - chore: draft records for gaps in the freshness issue, for review
 - chore: refresh institution research output from OpenAlex (#507)
 - chore: EU regional rows read from the EMA register pages (#505)
 
 ### 25 November 2026
+- Keep the metastatic TNBC summary within the readability limit
+- Explain the endpoint cohort used in evidence scoring
+- Cancel deferred search when the palette is closed
+- Correct trial outcome summaries and separate drug label requirements
 - Correct giredestrant approval in breast cancer summary (#504)
 - Complete oncology screening of the Elicit pharma market map (#503)
 - Weekly re-check acted on: 133 registry, FDA and EMA findings corrected, among them a selinexor lymphoma trial shown as active after it was stopped, and trial site lists rebuilt from a fresh registry reading

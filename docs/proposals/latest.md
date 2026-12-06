@@ -1,6 +1,6 @@
-# Change proposals 2026-12-01
+# Change proposals 2026-12-06
 
-Drafted by scripts/propose-updates.ts from: factcheck 2026-11-30, trialChanges 2026-11-30, fda 2026-11-25, regional 2026-11-25.
+Drafted by scripts/propose-updates.ts from: factcheck 2026-11-30, trialChanges 2026-11-30, fda 2026-12-02, regional 2026-12-02.
 
 Review each line against its source. Apply by editing the file named; nothing in this list is applied automatically. EMA rows carry the reason a person is needed; the rows that passed every check were written on the auto branch by scripts/apply-proposals.ts and are listed at the end.
 
@@ -127,7 +127,7 @@ Review each line against its source. Apply by editing the file named; nothing in
   - evidence: ClinicalTrials.gov now has posted results for NCT05471843 (detected 2026-09-28). ([source](https://clinicaltrials.gov/study/NCT05471843?tab=results))
   - file: `src/data/pipeline-trials-wave5.ts:1547`
 
-## Medium confidence (330)
+## Medium confidence (331)
 
 - [ ] **A Clinical Trial Assessing BT-001 Alone and in Combination With Pembrolizumab in Metastatic or Advanced Solid Tumors** ([page](https://onco.cc/trials/nct04725331/)) · trial-status · `status`
   - current: historic
@@ -214,16 +214,6 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: withdrawn
   - evidence: ClinicalTrials.gov overall status is TERMINATED; recorded historic. Editorial statuses (positive, negative, mixed) need the result, so this is a floor, not a verdict. ([source](https://clinicaltrials.gov/study/NCT05555251))
   - file: `src/data/company-pipeline-gap.ts:2418`
-- [ ] **Blood Brain Barrier (BBB) Disruption Using Exablate Focused Ultrasound With Doxorubicin for Treatment of Pediatric Diffuse Intrinsic Pontine Gliomas (DIPG)** ([page](https://onco.cc/trials/nct05630209/)) · trial-status · `status`
-  - current: active
-  - proposed: withdrawn
-  - evidence: ClinicalTrials.gov overall status is TERMINATED; recorded active. Editorial statuses (positive, negative, mixed) need the result, so this is a floor, not a verdict. ([source](https://clinicaltrials.gov/study/NCT05630209))
-  - file: `src/data/pipeline-trials-wave6.ts:7850`
-- [ ] **Blood Brain Barrier (BBB) Disruption Using Exablate Focused Ultrasound With Doxorubicin for Treatment of Pediatric DIPG** ([page](https://onco.cc/trials/nct05615623/)) · trial-status · `status`
-  - current: active
-  - proposed: withdrawn
-  - evidence: ClinicalTrials.gov overall status is TERMINATED; recorded active. Editorial statuses (positive, negative, mixed) need the result, so this is a floor, not a verdict. ([source](https://clinicaltrials.gov/study/NCT05615623))
-  - file: `src/data/pipeline-trials-wave6.ts:116`
 - [ ] **Clinical Study of Antibody-Drug Conjugate MYTX-011 in Subjects With Non-Small Cell Lung Cancer** ([page](https://onco.cc/trials/nct05652868/)) · trial-status · `status`
   - current: historic
   - proposed: withdrawn
@@ -881,6 +871,11 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: 2026-10-22
   - evidence: Primary completion date moved from 2026-10-16 to 2026-10-22; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT03533283))
   - file: `src/data/pipeline-trials-wave6.ts:5510`
+- [ ] **Pediatric Trial of Indoximod With Chemotherapy and Radiation for Relapsed Brain Tumors or Newly Diagnosed DIPG** ([page](https://onco.cc/trials/nct04049669/)) · trial-completion · `yearReported / calendar`
+  - current: 2026-08-02
+  - proposed: 2026-09-21
+  - evidence: Primary completion date moved from 2026-08-02 to 2026-09-21; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT04049669))
+  - file: `src/data/spikes/dipg-evidence-registry-trials.ts:578`
 - [ ] **IMvigor011** ([page](https://onco.cc/trials/imvigor011/)) · trial-status · `status`
   - current: positive
   - proposed: completed
@@ -891,6 +886,11 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: 2025-07-31
   - evidence: Primary completion date moved from 2026-07 to 2025-07-31; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT05065957))
   - file: `src/data/pipeline-trials-wave2.ts:959`
+- [ ] **A Study of the Drug Selinexor With Radiation Therapy in Patients With Newly-Diagnosed Diffuse Intrinsic Pontine (DIPG) Glioma and High-Grade Glioma (HGG)** ([page](https://onco.cc/trials/nct05099003/)) · trial-completion · `yearReported / calendar`
+  - current: 2027-06-30
+  - proposed: 2027-09-30
+  - evidence: Primary completion date moved from 2027-06-30 to 2027-09-30; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT05099003))
+  - file: `src/data/spikes/dipg-evidence-registry-trials.ts:734`
 - [ ] **A Study Evaluating the Efficacy and Safety of Multiple Therapies in Cohorts of Participants With Locally Advanced, Unresectable, Stage III Non-Small C** ([page](https://onco.cc/trials/nct05170204/)) · trial-completion · `yearReported / calendar`
   - current: 2030-06-16
   - proposed: 2027-01-19
@@ -1231,6 +1231,11 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: 2029-09-30
   - evidence: Primary completion date moved from 2026-03-01 to 2029-09-30; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT06841159))
   - file: `src/data/spikes/colorectal-registry-trials.ts:3634`
+- [ ] **Study of Tovorafenib in High-Grade Glioma and Diffuse Intrinsic Pontine Glioma (DIPG)** ([page](https://onco.cc/trials/nct07206849/)) · trial-completion · `yearReported / calendar`
+  - current: 2030-11
+  - proposed: 2030-02
+  - evidence: Primary completion date moved from 2030-11 to 2030-02; check the readout calendar entry. ([source](https://clinicaltrials.gov/study/NCT07206849))
+  - file: `src/data/spikes/dipg-evidence-registry-trials.ts:938`
 - [ ] **A Clinical Study of MK-3120 in People With Bladder Cancer (MK-3120-003)** ([page](https://onco.cc/trials/nct07222488/)) · trial-completion · `yearReported / calendar`
   - current: 2029-02-28
   - proposed: 2027-07-30
@@ -1837,7 +1842,7 @@ Review each line against its source. Apply by editing the file named; nothing in
 - [ ] **Nezglyal** · new-product · `new drug record`
   - current: (not in corpus)
   - proposed: add product leriglitazone (Nezglyal) with the EU status the register page shows
-  - evidence: EMA register: Nezglyal (leriglitazone) Authorised, 2026-09-21. Register page: "Authorised: This medicine is authorised for use in the European Union", authorised 2026-09-21, opinion Positive 2026-07-23. ([source](https://www.ema.europa.eu/en/medicines/human/EPAR/nezglyal))
+  - evidence: EMA register: Nezglyal (leriglitazone) Authorised, 2026-09-21. Register page: "Authorised: This medicine is authorised for use in the European Union", authorised 2026-09-21. ([source](https://www.ema.europa.eu/en/medicines/human/EPAR/nezglyal))
   - why a person: no corpus product is named exactly leriglitazone / leriglitazone / Nezglyal
 - [ ] **Waskyra** · new-product · `new drug record`
   - current: (not in corpus)
@@ -1953,6 +1958,6 @@ Review each line against its source. Apply by editing the file named; nothing in
   - proposed: add phase 3 trial NCT04543617 for Tiragolumab with status completed
   - evidence: A phase 3 study of Tiragolumab moved from ACTIVE_NOT_RECRUITING to COMPLETED (detected 2026-09-17). ([source](https://clinicaltrials.gov/study/NCT04543617))
 
-## EMA rows decided without a person (0 written, 2 already on main)
+## EMA rows decided without a person (0 written, 0 already on main)
 
 None this run.

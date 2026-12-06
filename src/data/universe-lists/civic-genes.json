@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-25",
+ "checked": "2026-12-02",
  "source": {
   "label": "CIViC: genes with accepted clinical evidence (levels A and B)",
   "url": "https://civicdb.org/features/home"
@@ -7,7 +7,7 @@
  "method": "CIViC GraphQL API (https://civicdb.org/api/graphql): every accepted evidence item, grouped by the gene of its molecular profile (a gene feature, or each named partner gene of a fusion feature); one item per gene, with its accepted evidence count and the count at each evidence level (A validated to E inferential); kept when at least one item is level A (validated) or B (clinical evidence). Fusions count for both partner genes. CIViC content is CC0 1.0; cite Griffith et al., Nat Genet 2017.",
  "total": 351,
  "genesAnyLevel": 538,
- "evidenceItems": 5024,
+ "evidenceItems": 5032,
  "licence": "CC0 1.0",
  "items": [
   {
@@ -148,6 +148,18 @@
    }
   },
   {
+   "name": "FGFR3",
+   "id": 23,
+   "url": "https://civicdb.org/features/23/summary",
+   "evidence": 81,
+   "levels": {
+    "A": 1,
+    "B": 6,
+    "C": 10,
+    "D": 64
+   }
+  },
+  {
    "name": "FLT3",
    "id": 24,
    "url": "https://civicdb.org/features/24/summary",
@@ -170,18 +182,6 @@
     "C": 43,
     "D": 20,
     "E": 3
-   }
-  },
-  {
-   "name": "FGFR3",
-   "id": 23,
-   "url": "https://civicdb.org/features/23/summary",
-   "evidence": 73,
-   "levels": {
-    "A": 1,
-    "B": 6,
-    "C": 10,
-    "D": 56
    }
   },
   {

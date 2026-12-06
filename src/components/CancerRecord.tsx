@@ -152,7 +152,7 @@ function CancerOutlook({ c }: { c: Cancer }) {
 }
 
 const Sources = ({ list }: { list: Array<{ url: string; label: string }> }) => list.length > 0 ? (
-  <span className="text-xs text-muted">Sources: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} className="underline" rel="noopener noreferrer">{s.label}</a></span>)}</span>
+  <span className="min-w-0 grow basis-72 text-xs text-muted sm:text-end">Sources: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} className="underline" rel="noopener noreferrer">{s.label}</a></span>)}</span>
 ) : null;
 
 /** The decisions a patient faces, one per standard-of-care setting, linking into the cancer's decision page (roadmap item 107). */

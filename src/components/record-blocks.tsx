@@ -64,7 +64,8 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 export function Block({ title, children, aside, id }: { title?: string; children: ReactNode; aside?: ReactNode; id?: string }) {
   return (
     <section id={id} className={`mt-8 first:mt-0 ${id ? "scroll-mt-28" : ""}`}>
-      {title && <div className="flex items-baseline justify-between gap-4 mb-3"><h2 className="text-lg font-semibold tracking-tight"><TL text={title} /></h2>{aside}</div>}
+      {/* The title never shrinks: a long aside (a list of sources) used to take the row and leave the title one word wide. The row wraps instead, so an aside that does not fit beside the title goes under it. */}
+      {title && <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3"><h2 className="shrink-0 max-w-full text-lg font-semibold tracking-tight"><TL text={title} /></h2>{aside}</div>}
       {children}
     </section>
   );

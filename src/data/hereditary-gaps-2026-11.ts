@@ -256,7 +256,7 @@ export const hereditaryTestCompaniesGaps2026: CompanyInput[] = [
     notes: ["Ownership, founding year and headcount were not read in this round and are not recorded."],
     technologies: ["germline-testing"], terms: ["hereditary-cancer-syndromes"],
     links: [{ label: "Ambry Genetics", url: "https://www.ambrygen.com/" }, GTR_DATA], tags: ["gap-fill"] }),
-  co({ id: "23andme", name: "23andMe", aka: ["23andMe, Inc.", "23AndMe", "23andMe Personal Genome Service"], hq: "Mountain View, California", country: "US", companyType: "diagnostics", website: "https://www.23andme.com/", sections: ["diagnostics", "prevention"],
+  co({ id: "23andme", wikipedia: "https://en.wikipedia.org/wiki/23andMe", name: "23andMe", aka: ["23andMe, Inc.", "23AndMe", "23andMe Personal Genome Service"], hq: "Mountain View, California", country: "US", companyType: "diagnostics", website: "https://www.23andme.com/", sections: ["diagnostics", "prevention"],
     tldr: "23andMe sells a saliva-based genetic test directly to consumers, and three of its cancer risk reports (BRCA1 and BRCA2, MUTYH, HOXB13) are authorised by the US regulator.",
     summary: "The Personal Genome Service genotypes saliva DNA and reports selected variants. FDA records name 23andMe of Mountain View, California, as the requester of De Novo DEN170046 (BRCA1/BRCA2 selected variants, 2018), which created the cancer predisposition risk assessment device type (21 CFR 866.6090, product code QAZ), and of 510(k) clearances K182784 (MUTYH-associated polyposis, 2019), K211499 (HOXB13 hereditary prostate cancer, 2022) and K223597 (BRCA1/BRCA2 expanded to 44 variants, 2023).",
     notes: ["Corporate events after 2023 (ownership, bankruptcy proceedings) were not read in this round and are not recorded."],

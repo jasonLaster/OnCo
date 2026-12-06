@@ -85,6 +85,8 @@ const STOP = new Set([
 
 /** Words that make a phrase a description rather than a name; every word of a candidate is checked. */
 const GENERIC_WORDS = new Set([
+  // A chemical name or a medicine's abbreviation written in a title is not a study name (seen on 6 December 2026).
+  "ADP-RIBOSE", "DFMO",
   "STUDY", "TRIAL", "SUBSTUDY", "SUB", "PHASE", "STAGE", "COHORT", "PART", "ARM", "GROUP", "STEP", "VERSION", "PROTOCOL", "TYPE", "TITLE", "OFFICIAL", "FORMERLY", "PREVIOUSLY", "PROPOSED", "SELECTED", "EXCLUDING", "INCLUDING",
   "ANTI", "NON", "PRE", "POST", "PERI", "NEO", "THE", "AND", "OR", "TO", "OF", "IN", "WITH", "FOR", "VS", "VERSUS", "PLUS", "ALONE", "ONLY", "OTHER", "SINGLE", "DUAL", "SLOW", "EARLY", "LATE", "HIGH", "LOW", "RISK", "BOUND", "ORAL",
   "CANCER", "CANCERS", "CARCINOMA", "TUMOR", "TUMOUR", "TUMORS", "TUMOURS", "LYMPHOMA", "LEUKEMIA", "LEUKAEMIA", "MYELOMA", "SARCOMA", "MELANOMA", "GLIOMA", "NEOPLASM", "NEOPLASMS", "LESIONS", "METASTASES", "DISEASE",
@@ -139,6 +141,7 @@ const ORGS = new Set([
 
 /** Letter prefixes of investigational codes with four or more letters and a vowel, which the shape rules alone would let through ("ABBV-400", "LOXO-292"). Drug records add to this list. */
 const DRUG_PREFIXES = new Set([
+  "SONALA",
   "ABBV", "MEDI", "IMGN", "ASKB", "ASKC", "ASKG", "ASCA", "ASTX", "HMPL", "MRTX", "SSGJ", "JSKN", "REGN", "ADCT", "ARRY", "INCB", "LOXO", "STRO", "AGEN", "INCMGA", "MORAB", "TAVO", "ORIC", "ELVN", "IDRX", "ALXN", "NKTR", "SNDX", "RXDX", "ENMD", "ALRN", "ATRC",
   "MGCD", "LNCB", "JMKX", "VERT", "TPST", "ZKAB", "MCLA", "ABSK", "AVID", "BEBT", "CMAB", "CPGJ", "HTMC", "NBTXR", "ORIN", "SYHA", "JCAR", "JWCAR", "GTAEXS", "ILKN", "IMNN", "BOLD", "RIMO", "RAPA", "TORL", "ADAPT", "ATTR", "AVZO", "SMART", "SNIPR", "DECOY", "MDNA", "NANO", "IGPRO", "SIBP", "ADCE",
 ]);

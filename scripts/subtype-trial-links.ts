@@ -109,7 +109,8 @@ export const RULES: Rule[] = [
   { subtype: "cns-germ-cell-tumours", parents: ["brain-tumours"], any: [/germ cell|germinoma/i] },
   { subtype: "craniopharyngioma", parents: ["brain-tumours"], any: [/craniopharyngioma/i] },
   { subtype: "ependymoma", parents: ["brain-tumours", "glioblastoma"], any: [/ependymoma/i] },
-  { subtype: "glioblastoma", parents: ["brain-tumours"], any: [/glioblastoma|glioma|\bGBM\b/i] },
+  // Diffuse intrinsic pontine glioma and diffuse midline glioma are their own disease, not glioblastoma.
+  { subtype: "glioblastoma", parents: ["brain-tumours"], any: [/glioblastoma|glioma|\bGBM\b/i], none: [/DIPG|pontine|diffuse midline/i] },
   { subtype: "medulloblastoma", parents: ["brain-tumours", "childhood-cancers"], any: [/medulloblastoma/i] },
   { subtype: "meningioma", parents: ["brain-tumours"], any: [/meningioma/i] },
   { subtype: "pituitary-tumours", parents: ["brain-tumours", "neuroendocrine"], any: [/pituitary|prolactinoma|acromegaly|Cushing/i] },

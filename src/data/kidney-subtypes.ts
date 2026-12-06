@@ -12,7 +12,7 @@ const tags = ["subtype-page"];
 
 export const kidneySubtypes: CancerInput[] = [
   { id: "clear-cell-rcc", related: ["chromophobe-rcc", "papillary-rcc"], kind: "cancer", trials: ["carmena", "checkmate-025", "nct05287945"], name: "Clear cell renal cell carcinoma", group: "genitourinary", parent: "rcc", asOf, tags, wikipedia: W("Clear-cell_renal_cell_carcinoma"),
-    keyPapers: ["paper-keynote-564-nejm-2021", "paper-clear-nejm-2021", "paper-keynote-426-nejm-2019", "paper-checkmate-214-nejm-2018"],
+    keyPapers: ["paper-keynote-564-nejm-2021", "paper-clear-nejm-2021", "paper-keynote-426-nejm-2019", "paper-checkmate-214-nejm-2018", "paper-pdigree-induction-ipilimumab-nivolumab-lancet-oncol-2026"],
     aka: ["KIRC", "TCGA-KIRC", "kidney renal clear cell carcinoma (TCGA KIRC cohort)", "ccRCC", "Conventional renal cell carcinoma"],
     burden: "About three quarters of kidney cancers and most of the deaths; a third of patients present with or develop metastases, and immunotherapy combinations have lifted median survival in advanced disease to around four years.",
     tldr: "Clear cell is the common kidney cancer, driven by loss of the VHL gene that leaves the tumour behaving as if starved of oxygen and flooding itself with blood vessels. That biology explains why anti-angiogenic drugs, immunotherapy and the HIF-2 alpha blocker belzutifan all work.",

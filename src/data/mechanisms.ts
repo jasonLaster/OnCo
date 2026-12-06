@@ -160,7 +160,7 @@ const pathways: PathwayInput[] = [
     tags: ["mechanism"],
   }),
   p({
-    id: "cancer-metabolism", name: "Cancer metabolism", wikipedia: W("Warburg_effect_(oncology)"),
+    id: "cancer-metabolism", keyPapers: ["paper-unlu-mitochondrial-profiling-liver-cancer-science-2026"], name: "Cancer metabolism", wikipedia: W("Warburg_effect_(oncology)"),
     tldr: "Cancer cells rewire how they eat. They burn glucose inefficiently but fast (the Warburg effect), gorge on glutamine and fats, and build the nucleotides and lipids needed to divide. This is why the FDG PET scan works, and why metabolism is a drug target.",
     summary: "Oncogenic signalling (PI3K/AKT/mTOR, MYC, HIF) drives aerobic glycolysis and lactate export, glutaminolysis for TCA anaplerosis, de novo lipogenesis (FASN, SCD), and one-carbon metabolism (SHMT, MTHFD2) for nucleotides and methylation. Mutant IDH1/2 produce the oncometabolite 2-HG. Metabolic plasticity lets tumours switch fuels, which is why single-target metabolic drugs (glutaminase inhibitor telaglenastat, negative in RCC) disappoint. Approved metabolic drugs are antimetabolite chemotherapies and IDH inhibitors; arginine deprivation (ADI-PEG20) is in phase 3 in mesothelioma. Diet interventions (fasting-mimicking, ketogenic) are in trials as adjuncts.",
     analogy: "A factory that switches from a clean, efficient power plant to burning everything it can find, fast and dirty, because speed matters more than efficiency when you are building a new factory every day.",

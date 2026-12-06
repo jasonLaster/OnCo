@@ -1968,7 +1968,7 @@ export const technologies: TechnologyInput[] = [
 
   // ======================= PREVENTION =======================
   {
-    id: "hpv-vaccine", kind: "technology", name: "HPV & HBV vaccination", sections: ["prevention"], status: "standard-of-care", asOf, wikipedia: W("HPV_vaccine"),
+    id: "hpv-vaccine", keyPapers: ["paper-natsal-hpv-vaccination-screening-britain-lancet-2026"], kind: "technology", name: "HPV & HBV vaccination", sections: ["prevention"], status: "standard-of-care", asOf, wikipedia: W("HPV_vaccine"),
     tldr: "Vaccines that prevent the viral infections behind cervical, throat, anal, and liver cancers. The most effective anti-cancer intervention ever created.",
     summary: "HPV and HBV vaccines are virus-like particle vaccines that induce neutralising antibodies, preventing the persistent oncogenic infections that cause cervical, throat, anal, and liver cancers. Gardasil 9 prevents around 90% of cervical cancers, and Scotland and Sweden report near-zero cervical cancer in fully vaccinated cohorts. The WHO targets cervical cancer elimination through its 90-70-90 goals for vaccination, screening, and treatment, and HBV vaccination has reduced liver cancer incidence in Taiwan and elsewhere. Single-dose HPV schedules expand coverage where multi-dose programmes are hard to deliver, and the vaccines are cheap at scale. Coverage gaps and vaccine hesitancy are the remaining obstacles. The simple version is that these vaccines prevent cancer outright, making them the most effective anti-cancer intervention ever created.",
     principle: "Virus-like particle vaccines induce neutralising antibodies preventing persistent oncogenic infection.",

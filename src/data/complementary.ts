@@ -3,6 +3,7 @@ import type { EvidenceGrade, Use } from "@/lib/complementary";
 import { complementaryGaps202611, complementaryGapsIndex202611 } from "./complementary-gaps-2026-11";
 import { complementaryGaps202611Supplements, complementaryGapsIndex202611Supplements } from "./complementary-gaps-2026-11-supplements";
 import { complementaryGaps202611Botanicals, complementaryGapsIndex202611Botanicals } from "./complementary-gaps-2026-11-botanicals";
+import { dipgUnprovenTreatments, dipgUnprovenIndex } from "./complementary-dipg-2026-11";
 
 /**
  * Complementary and supportive approaches: what people with cancer use alongside (and sometimes instead of)
@@ -634,7 +635,7 @@ const papers: PaperInput[] = [
     links: [doi("SCALP randomised trial (JAMA 2017)", "10.1001/jama.2016.20939"), doi("DigniCap prospective cohort with concurrent controls (JAMA 2017)", "10.1001/jama.2016.21038"), doi("Scalp cooling and the risk of scalp metastases: systematic review (Breast Cancer Res Treat 2017)", "10.1007/s10549-017-4185-9")], journals: ["jama"] }),
 ];
 
-export const complementary: EntityInput[] = [...acupuncture, ...mindBody, ...touch, ...herbsAndSupplements, ...cannabis, ...physical, ...hair, ...alternatives, ...papers, ...complementaryGaps202611, ...complementaryGaps202611Supplements, ...complementaryGaps202611Botanicals];
+export const complementary: EntityInput[] = [...acupuncture, ...mindBody, ...touch, ...herbsAndSupplements, ...cannabis, ...physical, ...hair, ...alternatives, ...papers, ...complementaryGaps202611, ...complementaryGaps202611Supplements, ...complementaryGaps202611Botanicals, ...dipgUnprovenTreatments];
 
 // =============================================================================
 // INDEX: grade and purposes, including existing records from other files
@@ -728,4 +729,5 @@ export const COMPLEMENTARY_INDEX: ComplementaryEntry[] = [
   ...complementaryGapsIndex202611,
   ...complementaryGapsIndex202611Supplements,
   ...complementaryGapsIndex202611Botanicals,
+  ...dipgUnprovenIndex,
 ];

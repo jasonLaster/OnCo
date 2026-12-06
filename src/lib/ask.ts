@@ -289,6 +289,52 @@ export function namedConcepts(question: string, lexical: Array<{ id: string }>, 
   });
 }
 
+/** A record name that is an abbreviation written in capitals, alone or followed by its expansion in brackets: "MRI", "CT (computed tomography)". */
+const ABBREVIATION_NAME = /^([A-Z][A-Z0-9]+)(?:\s+\([^()]+\))?$/;
+
+/** The abbreviation a record is named by, or undefined: "CT" for "CT (computed tomography)", nothing for "CAR-T", "PET/CT", "FDG PET" or "Brachytherapy". */
+export function abbreviationOf(name: string): string | undefined {
+  return name.trim().match(ABBREVIATION_NAME)?.[1];
+}
+
+/**
+ * Technologies in the word search's top 12 that are named by an abbreviation ("CT", "PET", "MRI") which the question
+ * writes the same way, in capitals and as a word of its own: "What is the difference between a CT scan and a PET
+ * scan?" names the CT record and the PET record. specificConceptName leaves these out because they are short, and a
+ * short lower-case word is too often an ordinary one; an abbreviation typed in capitals is not an ordinary word, so
+ * the capitals are the test here, on both sides, and the match is case-sensitive.
+ *
+ * Two things the reader did not name are left alone. An abbreviation joined to another by a hyphen or a slash
+ * ("PET/CT", "PET-adapted", "CT-guided") names the joined thing. And where the question's words spell the longer name
+ * of another record among the same twelve ("FAPI PET", "TROP2 PET"), the reader named that record, so the
+ * abbreviation counts only if it also stands somewhere outside that name. Only the record's own name counts, never
+ * an alias, as in namedConcepts. Measured 30 November 2026 over the 100 benchmark questions, both natural sets and
+ * the 716 patient questions: two questions change, the same wording in two sets, and both regain the CT record.
+ */
+export function namedAbbreviations(question: string, lexical: Array<{ id: string }>, lookup: NamedLookup): string[] {
+  // A question typed all in capitals says nothing by its capitals.
+  if (!/\p{Ll}/u.test(question)) return [];
+  const top = lexical.slice(0, NAMED_DEPTH).map((h) => h.id);
+  const q = ` ${normaliseName(question)} `;
+  return top.filter((id) => {
+    const r = lookup(id);
+    if (!r || !NAMED_CONCEPT_KINDS.includes(r.kind) || !r.names[0]) return false;
+    const abbr = abbreviationOf(r.names[0]);
+    if (!abbr || !new RegExp(`(?<![\\p{L}\\p{N}/-])${abbr}(?![\\p{L}\\p{N}/-])`, "u").test(question)) return false;
+    const word = ` ${normaliseName(abbr)} `;
+    // The question with the longer names of the other candidates taken out; what is left must still hold the abbreviation.
+    let rest = q;
+    for (const other of top) {
+      if (other === id) continue;
+      for (const n of lookup(other)?.names ?? []) {
+        const x = ` ${normaliseName(n)} `;
+        if (x.length > word.length && x.includes(word) && rest.includes(x)) rest = rest.split(x).join("  ");
+      }
+    }
+    return rest.includes(word);
+  });
+}
+
 /**
  * Merge lexical and concept-search hits into one ordered id list (reciprocal rank fusion), capped at `k`. With
  * `named`, a medicine the question names (namedDrugs) comes first, so a reader who asks about Enhertu gets Enhertu's
@@ -297,13 +343,14 @@ export function namedConcepts(question: string, lexical: Array<{ id: string }>, 
  * names no medicine and asks about something approved, the products among the hits are checked against their typed
  * approval data rather than their words: approved medicines take the medicines' places ahead of unapproved ones
  * (approvedFirst), and when the question asks what was approved in a period ("in the US in July 2026"), the products
- * approved then and there come ahead of the rest of the hits (approvedThen), after any named technology.
+ * approved then and there come ahead of the rest of the hits (approvedThen), after any named technology. A technology
+ * named by its abbreviation in capitals (namedAbbreviations) counts as a named technology and follows the one-word names.
  */
 export function retrieveIds(lexical: Array<{ id: string }>, semantic: Array<{ id: string }>, k = 6, named?: { question: string; lookup: NamedLookup }): string[] {
   const fused = fuseRanks([lexical, semantic]).map((h) => h.id);
   if (!named) return fused.slice(0, k);
   const drugs = namedDrugs(named.question, lexical, named.lookup);
-  const concepts = namedConcepts(named.question, lexical, named.lookup);
+  const concepts = [...new Set([...namedConcepts(named.question, lexical, named.lookup), ...namedAbbreviations(named.question, lexical, named.lookup)])];
   if (drugs.length) return [...new Set([...drugs, ...concepts, ...fused])].slice(0, k);
   const checked = approvedFirst(named.question, fused, named.lookup);
   return [...new Set([...concepts, ...approvedThen(named.question, checked, named.lookup), ...checked])].slice(0, k);

@@ -230,7 +230,30 @@ export const preclinicalModels: ModelEntry[] = [
       { name: "RCAS / tv-a", alleles: "Somatic delivery of PDGFB, Kras or other oncogenes to Nestin- or GFAP-expressing cells", note: "Flexible somatic model reproducing proneural and other subtypes.", source: doi("10.1038/75596", "Holland et al., Nat Genet 2000") },
     ],
     organoids: [REPOS.hcmi, REPOS.pdcm],
-    caveats: ["Serum-grown glioma lines lose the GBM transcriptional programme; glioma stem-cell cultures (neurosphere or laminin-adherent) and the Mayo GBM PDX panel are the accepted standards.", "Paediatric diffuse midline glioma (H3 K27M) has its own culture collections (SU-DIPG series) not covered here."],
+    caveats: ["Serum-grown glioma lines lose the GBM transcriptional programme; glioma stem-cell cultures (neurosphere or laminin-adherent) and the Mayo GBM PDX panel are the accepted standards.", "Paediatric diffuse midline glioma (H3 K27M) has its own culture collections and models; they are the dipg-dmg entry below."],
+  },
+  {
+    // Added 30 November 2026 with src/data/spikes/dipg-molecular.ts. Almost every model of this tumour comes from
+    // tissue a family chose to donate, at stereotactic biopsy or after death, because the tumour is not resected.
+    subject: "dipg-dmg",
+    cellLines: [
+      { name: "SU-DIPG-VI", note: "Patient-derived H3 K27M culture from the Stanford series; one of the lines used in the chemical screen that found panobinostat and in the GD2 CAR-T work.", targets: ["h3-3a", "gd2"] },
+      { name: "SU-DIPG-XIII", note: "Patient-derived H3 K27M culture from the same series, widely used for orthotopic xenografts of the pons.", targets: ["h3-3a"] },
+      { name: "HSJD-DIPG-007", note: "Barcelona culture carrying both defining lesions of the pontine H3.1 subgroup, H3F3A K27M and ACVR1 R206H; used for the orthotopic rat model of barrier and imaging studies.", targets: ["h3-3a", "acvr1"] },
+      { name: "SF8628", note: "H3.3 K27M diffuse intrinsic pontine glioma line from San Francisco, used in drug and device studies.", targets: ["h3-3a"] },
+      { name: "JHH-DIPG-1", note: "Johns Hopkins diffuse intrinsic pontine glioma culture.", targets: ["h3-3a"] },
+    ],
+    pdx: [REPOS.pdmr, REPOS.pdcm, { name: "Children's Brain Tumor Network", url: "https://cbtn.org/", note: "Pooled paediatric brain tumour tissue, models and matched genomic data from more than three dozen member institutions, accessed by application." }],
+    gemms: [
+      { name: "Inducible H3.3 K27M brainstem glioma", alleles: "Neonatal induction of H3.3 K27M with activating mutant PDGFRA and Trp53 loss", note: "Diffuse brainstem gliomas that reproduce human expression signatures, with global change in H3K27 modification but relatively restricted change in gene expression.", source: doi("10.1016/j.ccell.2018.11.015", "Larson et al., Cancer Cell 2019") },
+      { name: "In utero somatic H3.3 K27M model", alleles: "H3.3 K27M with Trp53 loss delivered in utero, with or without wild-type PDGFRA", note: "H3K27me3-depleted, Olig2-positive, diffusely spreading tumours; adding PDGFRA shortened latency and increased invasion, and the cells serially engraft.", source: doi("10.1016/j.ccell.2017.09.014", "Pathania et al., Cancer Cell 2017") },
+    ],
+    organoids: [REPOS.hcmi, REPOS.pdcm],
+    caveats: [
+      "Many of the cultures were established from early post-mortem tissue, so they are models of treated, end-stage disease rather than of the tumour at diagnosis.",
+      "The blood-brain barrier is largely intact in this tumour, so a compound that kills these cells in culture may never reach them at that concentration in a child; brain exposure has to be measured rather than assumed (Chaves et al., Pharmaceutics 2020, https://doi.org/10.3390/pharmaceutics12050399).",
+      "Syngeneic mouse glioma models are more immunogenic than this tumour, whose microenvironment holds very few T cells, so they overstate what immunotherapy will do here.",
+    ],
   },
   {
     subject: "ovarian",

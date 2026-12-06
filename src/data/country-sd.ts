@@ -27,7 +27,7 @@ const WHO_HEPB_API = "https://xmart-api-public.who.int/WIISE/MT_AD_COV_LONG?$fil
 const CTGOV = "https://clinicaltrials.gov/search?cond=cancer&locStr=Sudan&country=Sudan";
 const DIRAC = "https://dirac.iaea.org/Query/Countries";
 const D_SAEED = "https://doi.org/10.1002/cam4.254";
-const D_ALRAWA = "https://doi.org/10.3332/ecancer.2023.128";
+const D_ALRAWA = "https://doi.org/10.3332/ecancer.2023.ed128";
 const D_COLLAPSE = "https://doi.org/10.1200/GO.24.00144";
 const D_IMPACT = "https://doi.org/10.1200/GO-24-00568";
 const D_KASSALA = "https://doi.org/10.1016/j.jcpo.2025.100604";

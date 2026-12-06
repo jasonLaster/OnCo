@@ -7,7 +7,13 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 6 December 2026
+- Weekly re-check: stopped and completed trials stated as such, a new label use, and newly approved companion tests
+- Trial site lists kept in step with the registry reading they were built from
 - Weekly upkeep: new logos and molecule structures, trial names, and four diffuse midline glioma trials no longer filed under glioblastoma
+- Sudan: links to the 2023 ecancer editorial on the collapse of cancer services now use the DOI that resolves
+- Obinutuzumab: the US label of November 2026 adds primary membranous nephropathy to its uses outside cancer
+- Trials the registry has closed now say so: two stopped early with their stated reasons and posted results, eight held-back statuses applied with their sentences
+- Gap-fill records read against their sources: bimiralisib links to thymic tumours only
 - Weekly upkeep corrected: four wrong trial acronyms and four diffuse midline glioma trials wrongly filed under glioblastoma removed, with the rules that produced them
 - chore: draft change proposals that need review (#546)
 - chore: EU regional rows read from the EMA register pages (#545)
@@ -42,6 +48,7 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 - Cancer pages: a section title keeps its line when the sources beside it are long, and the sources go under it
 - chore: monthly identifier enrichment (HGNC, Wikidata) (#533)
 - chore: weekly maintenance (logos, structures, trial links, acronyms, orphan links)
+- Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources
 - chore: refresh HTA decisions and survival snapshots (#530)
 - chore: draft change proposals that need review (#529)
 - chore: EU regional rows read from the EMA register pages (#528)
@@ -100,6 +107,7 @@ Regenerated from the commit log each time the site ships (`scripts/changelog-syn
 
 ### 26 November 2026
 - Correct Ekitna approval and post-imatinib GIST records (#511)
+- chore: draft records for gaps in the freshness issue, for review
 - chore: refresh institution research output from OpenAlex (#507)
 - chore: EU regional rows read from the EMA register pages (#505)
 

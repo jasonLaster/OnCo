@@ -161,7 +161,7 @@ export const cansimOncologyTerms: TermInput[] = [
     tldr: "Immunotherapy response means whether a patient's cancer shrinks or stays controlled when the immune system is unleashed; predicting who will respond is one of the hardest open problems in cancer AI.",
     summary: "Cancer immunotherapy stimulates the immune system to treat cancer (Wikipedia). Only a minority of patients respond to checkpoint inhibitors, and the approved predictors (PD-L1 staining, mismatch repair deficiency, tumour mutational burden) are imperfect, so pathology and multimodal foundation models are trained to predict benefit from slides, sequencing and clinical data; MUSK reported such a task. Response is defined by imaging criteria at set time points, which makes the label noisy.",
     technologies: ["checkpoint-inhibitor", "musk"], terms: ["tmb", "biomarker"], related: ["pdl1"] }),
-  t({ id: "tertiary-lymphoid-structures", name: "Tertiary lymphoid structures (TLS)", category: "Immunology", aka: ["tertiary lymphoid structures", "tertiary lymphoid structure", "TLS"],
+  t({ id: "tertiary-lymphoid-structures", keyPapers: ["paper-regomune-tls-positive-regorafenib-avelumab-nat-cancer-2026"], name: "Tertiary lymphoid structures (TLS)", category: "Immunology", aka: ["tertiary lymphoid structures", "tertiary lymphoid structure", "TLS"],
     links: [
   {
     "label": "Sautès-Fridman et al., Tertiary lymphoid structures in the era of cancer immunotherapy (Nature Reviews Cancer 2019)",

@@ -59,7 +59,7 @@ export const neuroendocrineSubtypes: CancerInput[] = [
   // Pancreatic NET
   // ---------------------------------------------------------------------------------------------------------------------
   { id: "pancreatic-net", related: ["extrapulmonary-nec", "grade-3-net", "lung-net", "small-intestinal-net"], kind: "cancer", name: "Pancreatic neuroendocrine tumours", group: "endocrine", parent: "neuroendocrine", asOf, tags, wikipedia: W("Pancreatic_neuroendocrine_tumor"),
-    keyPapers: ["paper-netter-2-lancet-2024", "paper-cabinet-cabozantinib-nejm-2024", "paper-radiant-3-everolimus-pnet-yao-nejm-2011", "paper-raymond-sunitinib-pnet-nejm-2011"],
+    keyPapers: ["paper-netter-2-lancet-2024", "paper-cabinet-cabozantinib-nejm-2024", "paper-radiant-3-everolimus-pnet-yao-nejm-2011", "paper-raymond-sunitinib-pnet-nejm-2011", "paper-ventin-late-recurrence-pancreatic-net-jama-oncol-2026"],
     aka: ["pNET", "Islet cell tumour", "Pancreatic NET", "Insulinoma", "Gastrinoma", "Non-functioning pancreatic neuroendocrine tumour"],
     burden: "A small minority of pancreatic cancers and a site with several approved drugs; most are non-functioning and found on imaging, while insulinomas and gastrinomas announce themselves through their hormones.",
     tldr: "Pancreatic neuroendocrine tumours arise from the hormone-producing islet cells of the pancreas and behave very differently from ordinary pancreatic cancer, often growing for years. Surgery cures localised tumours; advanced disease is treated in sequence with somatostatin analogues, lutetium-177 dotatate, targeted tablets and oral chemotherapy, and a minority secrete insulin or gastrin.",

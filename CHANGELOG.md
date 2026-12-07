@@ -6,6 +6,13 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 7 December 2026
+- The weekly re-check, the gap fill and the landmark-paper watch now merge their own pull requests when the gates pass
+- chore: weekly fact check, audit, and provenance refresh (#551)
+- chore: render this week's issue to public/newsletter/ (#550)
+- chore: refresh public/votes.json from Discussions reactions (#549)
+- chore: refresh trial counts from ClinicalTrials.gov (#547)
+
 ### 6 December 2026
 - Trial summaries tied to the group they measured, and approval cards linked only to the cancer the approval covers
 - Eighteen new landmark papers, with results added to the trials and drugs they report

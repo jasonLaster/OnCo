@@ -278,6 +278,24 @@ describe("the allow-list and the workflow that uses it", () => {
     for (const line of installs) expect(line, line).toContain("--no-install-recommends");
   });
 
+  // The owner asked on 7 December 2026 for these pull requests to go in by themselves. The merge is one step, in the
+  // job that holds no key and runs no repository code, and it waits for the gates and for the pause switch.
+  it("merges only in the propose job, only after the gates passed, and can be paused", () => {
+    for (const name of ["fill", "check"]) expect(job(name), name).not.toMatch(/gh pr merge|git push/);
+    expect(workflow).not.toMatch(/--admin|gh pr merge[^\n]*--auto\b/);
+    const merges = job("propose").split("\n      - ").filter((step) => /gh pr merge/.test(step));
+    expect(merges).toHaveLength(1);
+    expect(merges[0]).toContain("needs.check.outputs.passed == 'true'");
+    expect(merges[0]).toContain("vars.BOT_AUTOMERGE_PAUSED != 'true'");
+    expect(job("propose")).toMatch(/passed != 'true' \|\| vars\.BOT_AUTOMERGE_PAUSED == 'true'\)[\s\S]*--add-label needs-review/);
+  });
+
+  it("gives both tasks the same tools and the same path filter", () => {
+    expect(workflow.match(/^\s+--allowedTools /gm)).toHaveLength(1);
+    expect(workflow.match(/uses: anthropics\/claude-code-action@/g)).toHaveLength(1);
+    for (const name of ["check", "propose"]) expect(job(name), name).toContain("git apply --index --include='src/data/*' --include='docs/proposals/fill-gaps-latest.md'");
+  });
+
   it("pins every action it uses to a commit", () => {
     const uses = [...workflow.matchAll(/^\s*-?\s*uses: (\S+)/gm)].map((m) => m[1]).filter((u) => !u.startsWith("./"));
     expect(uses.length).toBeGreaterThan(5);

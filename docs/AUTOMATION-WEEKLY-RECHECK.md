@@ -2,7 +2,10 @@
 
 `.github/workflows/weekly-recheck.yml` compares what OnCo holds with what public sources say, once a week, and opens
 one pull request for a person to read. The owner asked for it on 18 November 2026: "do the weekly recheck and have
-that as a cron job". It never merges, ships or deploys.
+that as a cron job". Since 7 December 2026, on the owner's word ("i want the auto prs ... to go in automatically if they
+are systems i built"), it merges its own pull request when the gates passed in the run, and leaves it open, labelled
+`needs-review`, when one failed. Set the repository variable `BOT_AUTOMERGE_PAUSED` to `true` to have every such pull
+request wait for a person again. It never ships or deploys: the merged files go live at the next ship.
 
 It exists because the commonest serious fault found on cancer and drug pages was staleness. Pages written in September
 were, by November, showing indications since withdrawn, approvals since granted, trials "awaited" that had reported,
@@ -44,6 +47,8 @@ Only generated data, through the generators that already own it:
   differs, or that the registry has updated since they were read. A linked study a record only cites is not attached
   to it (`ownRegistryIds`), and the script stops if one registration is attached to two records that
   `SHARED_REGISTRATIONS` does not name. When it stops, the report says so and names the records.
+- `src/data/trial-sites.ts`, by `scripts/build-trial-sites.ts`: where each re-read study is recruiting, built from
+  the snapshots this run kept. A study the run did not re-read keeps the list it had.
 - `src/data/recheck/label-versions.json` and `src/data/recheck/guideline-headers.json`: what was read this week, kept
   so next week's run can say what changed. The site does not read them.
 - `docs/proposals/weekly-recheck-latest.md` and `docs/proposals/weekly-recheck-latest.json`: the report.
@@ -121,18 +126,18 @@ every change and every record left alone as JSON. The first run, on 19 November 
 - **CI does not run on the pull request by itself**, because workflows do not start on a pull request opened by the
   workflow token. The gate result in its description comes from the run. Close and reopen it to run CI.
 - **It overlaps two older workflows.** `links.yml` probes every address weekly and `refresh-regional.yml` compares the
-  EMA table weekly, and both merge their own snapshots. This one does not replace them: it reports to a person and
-  merges nothing.
+  EMA table weekly, and both merge their own snapshots. This one does not replace them: it merges its generated files and
+  reports the rest to a person.
 
 ## The two jobs
 
 | Job | Runs repository code | Can write | What it does |
 |---|---|---|---|
 | `recheck` | yes | no (`contents: read`, no saved credentials) | Installs, runs the six checks and the generators, classifies the change, runs the same gates as CI, uploads the change as a patch. |
-| `propose` | no | yes | Applies the patch through the path list and opens the pull request, labelled `needs-review`, `recheck` and `automated`. |
+| `propose` | no | yes | Applies the patch through the path list and opens the pull request, labelled `recheck` and `automated`, and merges it when the gates passed. |
 
 Every action is pinned to a commit. `scripts/recheck/workflow.test.ts` reads the workflow and fails if an action is not
-pinned, if a secret is named, if the writing job runs repository code, or if a merge step appears.
+pinned, if a secret is named, if the writing job runs repository code, or if the merge does not wait for the gates.
 
 ## How to pause it
 

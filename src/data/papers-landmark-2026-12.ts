@@ -670,7 +670,7 @@ export const papersLandmark202612: PaperInput[] = [
       "The trial was funded by HUTCHMED and Innovent Biologics, and one author is a HUTCHMED employee; ClinicalTrials.gov registers it as a phase 2/3 study (NCT05522231).",
     ],
     links: [doi("The Lancet Oncology 2026", "10.1016/s1470-2045(26)00377-3"), pubmed("43112885"), ct("NCT05522231")],
-    cancers: ["rcc", "clear-cell-rcc"], drugs: ["fruquintinib", "sintilimab", "axitinib", "everolimus"], targets: ["vegfr", "pd1"],
+    cancers: ["rcc", "clear-cell-rcc"], drugs: ["fruquintinib", "sintilimab", "axitinib", "everolimus"], targets: ["vegf", "pd1"],
     technologies: ["checkpoint-inhibitor"], terms: ["pfs", "imdc-risk"], companies: ["hutchmed", "innovent"], journals: ["lancet-oncology"],
     tags: ["landmark-watch", "kidney", "immunotherapy"] }),
 

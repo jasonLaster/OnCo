@@ -7,6 +7,10 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 7 December 2026
+- Nineteen papers from this week's leading journals, written by the weekly run from their abstracts and linked from the trials and drugs they report
+- This week's new papers are linked from the trials, drugs and cancers they report, and one link pointed at a record that does not exist
+- New paper records from this week's leading journals, written from their abstracts
+- chore: propose this week's landmark oncology papers for review (#548)
 - The weekly re-check, the gap fill and the landmark-paper watch now merge their own pull requests when the gates pass
 - chore: weekly fact check, audit, and provenance refresh (#551)
 - chore: render this week's issue to public/newsletter/ (#550)

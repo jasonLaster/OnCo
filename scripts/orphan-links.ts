@@ -14,6 +14,10 @@
  *               (--phase3-only: phase 3 or a result), so cancer pages do not fill with early registry entries; a cancer
  *               gains at most 60 trials a run (--cancer-cap N), preferring trials the cancer alone would de-orphan, then
  *               trials with a result, then the largest by enrolment. The rest stay reachable through drugs and companies.
+ *   paper    -> (--papers) every trial it names lists it in `keyPapers`; when it names no trial, the first drug it
+ *               names does, and when it names no drug, the first cancer. One fallback target only, so a paper about
+ *               a regimen does not appear on the page of every drug in it. The weekly papers run uses this: the
+ *               model that writes paper records cannot run the orphan check, and 17 of its first 19 were orphans.
  *
  *   npx tsx scripts/orphan-links.ts                     plan only for drugs and companies: print every edit and every skip
  *   npx tsx scripts/orphan-links.ts --trials            plan only for trials, with the largest cancer `trials` arrays before and after
@@ -101,6 +105,10 @@ export function planEdits(mode: Mode = { kinds: ["drug", "company"], phase3Only:
       if (cancerEligible(o, mode.phase3Only)) for (const c of o.cancers) cancerCandidates.set(c, [...(cancerCandidates.get(c) ?? []), { t: o, otherLink: edits.length > before }]);
       else if (o.cancers.length) cancerHeldBack++;
       continue; // noRelations for trials is settled after the cancer pass
+    } else if (o.kind === "paper") {
+      for (const t of o.trials) push(g.must(t), "keyPapers", o.id, "paper.trials");
+      if (edits.length === before && o.drugs.length) push(g.must(o.drugs[0]), "keyPapers", o.id, "paper.drugs (first, no trial named)");
+      if (edits.length === before && o.cancers.length) push(g.must(o.cancers[0]), "keyPapers", o.id, "paper.cancers (first, no trial or drug named)");
     } else if (o.kind === "drug") {
       const tokens = nameTokens(o);
       for (const c of o.companies) push(g.must(c), "drugs", o.id, "drug.companies");
@@ -118,7 +126,7 @@ export function planEdits(mode: Mode = { kinds: ["drug", "company"], phase3Only:
       }
       if (edits.length === before) for (const t of o.technologies) { const tech = g.must(t); if (tech.kind === "technology") push(tech, "drugs", o.id, "drug.technologies (fallback)"); }
       if (edits.length === before) for (const t of o.targets) push(g.must(t), "drugs", o.id, "drug.targets (fallback)");
-    } else {
+    } else if (o.kind === "company") {
       for (const d of o.drugs) push(g.must(d), "companies", o.id, "company.drugs");
       for (const i of o.institutions) push(g.must(i), "companies", o.id, "company.institutions");
       for (const t of o.technologies) push(g.must(t), "companies", o.id, "company.technologies");
@@ -342,8 +350,9 @@ export function applyEdits(edits: Edit[], write: boolean): { changed: string[]; 
 if (process.argv[1]?.endsWith("orphan-links.ts")) {
   const write = process.argv.includes("--apply");
   const trials = process.argv.includes("--trials");
+  const papers = process.argv.includes("--papers");
   const capArg = process.argv.indexOf("--cancer-cap");
-  const mode: Mode = { kinds: trials ? ["trial"] : ["drug", "company"], phase3Only: process.argv.includes("--phase3-only"), cancerCap: capArg >= 0 ? Number(process.argv[capArg + 1]) : CANCER_GAIN_CAP };
+  const mode: Mode = { kinds: papers ? ["paper"] : trials ? ["trial"] : ["drug", "company"], phase3Only: process.argv.includes("--phase3-only"), cancerCap: capArg >= 0 ? Number(process.argv[capArg + 1]) : CANCER_GAIN_CAP };
   const { edits, noRelations, notes } = planEdits(mode);
   const sizes = trials ? cancerTrialSizes(edits) : undefined;
   const { changed, skipped, applied } = applyEdits(edits, write);

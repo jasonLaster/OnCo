@@ -26,8 +26,9 @@ name: Fill gaps from the freshness issue
 #            and can send nothing. It runs no gate, no script and no test: a data file here is TypeScript, so running
 #            anything over the tree the model has edited would be running the model's code beside the key.
 #   check    No key, contents: read. Applies the patch (src/data/** and the run's report only), checks the change
-#            class and runs the same gates as CI. This is where the model's files are first executed.
-#   propose  No key, runs no repository code. contents: write. Applies the same patch, opens a pull request
+#            class, adds reverse links and the identifier snapshot for new papers (two repository scripts), and runs the
+#            same gates as CI. This is where the model's files are first executed.
+#   propose  No key, runs no repository code. contents: write. Applies the patch check tested, opens a pull request
 #            labelled gap-fill (or landmark-papers) and automated, and merges it when the gates passed.
 # Nothing here ships or deploys: scripts/ship.sh does, at the next ship.
 #
@@ -341,6 +342,9 @@ jobs:
               drug record with the paper as its source, the way a neighbouring record states a result, and correct
               a status the abstract contradicts (a trial still called awaited that has now reported).
             - A paper already in the corpus by DOI or PubMed id is supplemented, never written twice.
+            - After you finish, the workflow adds the reverse link (`keyPapers`) to every trial a new paper names,
+              or else to the first drug in its `drugs`, or else to the first cancer in its `cancers`. So put the
+              paper's main subject first in those lists; you need not add `keyPapers` for a new paper yourself.
 
             What you can and cannot do in this run:
             - You have Read, Glob, Grep, and Edit and Write under src/data/ and on docs/proposals/fill-gaps-latest.md.
@@ -366,7 +370,11 @@ jobs:
             3. Resolve every identifier before you write it: a DOI through Crossref or Europe PMC (read the
                abstract), a PubMed id through Europe PMC or E-utilities, an NCT id through the ClinicalTrials.gov
                API. Never write a DOI, PubMed id, NCT id, figure or date you have not read in a source in this run.
-            4. Write the record the way CONTRIBUTING.md says, with a source on every claim, plain words, no hype and
+            4. Every id you put in a linking field (cancers, drugs, trials, targets, companies, technologies,
+               institutions) must be the id of a record that exists: Grep for `id: "<id>"` under src/data before
+               you write it, and leave the link out if there is no such record. One id that does not exist stops
+               the whole site from building, and then nothing you wrote in this run is published.
+            5. Write the record the way CONTRIBUTING.md says, with a source on every claim, plain words, no hype and
                no question-shaped names, and link it to the records it belongs with so the orphan ratchet holds.
 
             Where things live, beyond what CONTRIBUTING.md lists. There are 21 kinds (src/lib/kinds.ts). The newest
@@ -498,6 +506,27 @@ jobs:
       - if: steps.apply.outputs.empty == 'false'
         run: npm ci
 
+      # What the model cannot do for itself, because it can run nothing. scripts/orphan-links.ts --papers gives each
+      # new paper an inbound link from the trial, drug or cancer it names (the first papers run wrote 19 papers and 17
+      # were orphans, which src/data/orphans.test.ts refuses). scripts/paper-ids.ts asks PubMed and Crossref what each
+      # new identifier is, and src/data/paper-ids.test.ts then refuses a paper whose DOI and PubMed id name two
+      # different papers. A script that cannot finish is a warning: the gates below then fail and nothing is merged.
+      # The result is staged and packaged before the gates run, so what is tested is what is proposed.
+      - name: Finish what the model could not run
+        if: steps.apply.outputs.empty == 'false'
+        run: |
+          npx tsx scripts/orphan-links.ts --papers --apply | tail -8 || echo "::warning::orphan-links.ts did not finish"
+          npx tsx scripts/paper-ids.ts | tail -4 || echo "::warning::paper-ids.ts did not finish"
+          git add -A -- src/data
+          git diff --cached --binary > "$RUNNER_TEMP/fill-gaps-final.patch"
+          git diff --cached --stat | tail -30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.apply.outputs.empty == 'false'
+        with:
+          name: fill-gaps-final
+          path: ${{ runner.temp }}/fill-gaps-final.patch
+          retention-days: 14
+
       # Second check, with the repository's own definition of a product change (docs/PRODUCT-APPROVAL.md). A file
       # under src/data can carry a label or a section title, which is product; if the model wrote one, this refuses
       # and no pull request is opened.
@@ -524,16 +553,17 @@ jobs:
       issues: write # to create the two labels if they do not exist yet
     steps:
       # This job can push a branch, so it runs nothing from the patch: no install, no script, no test. It applies the
-      # same patch through the same path filter and hands the result to create-pull-request.
+      # patch the check job tested (the model's, with the reverse links and the identifier snapshot added) through the
+      # same path filter and hands the result to create-pull-request.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: fill-gaps-patch
+          name: fill-gaps-final
           path: ${{ runner.temp }}
 
       - name: Apply the data files only
         run: |
-          git apply --index --include='src/data/*' --include='docs/proposals/fill-gaps-latest.md' "$RUNNER_TEMP/fill-gaps.patch"
+          git apply --index --include='src/data/*' --include='docs/proposals/fill-gaps-latest.md' "$RUNNER_TEMP/fill-gaps-final.patch"
           git diff --cached --stat | tail -20
 
       - name: Write the pull request body

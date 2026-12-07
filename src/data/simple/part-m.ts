@@ -160,7 +160,7 @@ export const simpleM: Record<string, string> = {
   "hrs-4357": "HRS-4357, from Jiangsu HengRui Medicine, is an experimental injection of unstated type aimed at PSMA [a protein on prostate cancer cells], in a phase 3 trial for advanced prostate cancer.",
   "hrs-8080": "Shandong Suncadia Medicine is testing HRS-8080, an oral drug whose target is not stated in the registry, alone or with dalpiciclib in phase 3 trials for breast cancer after hormone therapy.",
   "hs-20089": "HS-20089 is an antibody-drug conjugate [a targeted drug carrying chemotherapy] from Hansoh BioMedical R&D aimed at a protein called B7-H4, in phase 3 trials for ovarian and endometrial cancer.",
-  "hs-20093": "Hansoh BioMedical R&D is testing HS-20093, an antibody-drug conjugate aimed at B7-H3; its phase 3 trials in small-cell lung cancer and osteosarcoma have finished but not reported.",
+  "hs-20093": "Hansoh BioMedical R&D is testing HS-20093, an antibody-drug conjugate aimed at B7-H3; in its phase 3 trial in small-cell lung cancer that had come back, people lived longer than with the chemotherapy topotecan.",
   "hs-20117": "HS-20117, from Hansoh BioMedical R&D, is a bispecific antibody [one antibody that grabs two targets] aimed at EGFR and MET, in a phase 3 trial for non-small-cell lung cancer.",
   iah0968: "IAH0968, an antibody from SUNHO (China) BioPharmaceutical aimed at HER2 [a growth protein on some cancer cells], is in a phase 2/3 trial with chemotherapy for stomach cancer.",
   ibi310: "IBI310 (Tabosun) is Innovent's antibody that releases an immune brake called CTLA-4. The company reports approval in China, with sintilimab, before surgery for one type of colon cancer.",

@@ -10,7 +10,7 @@ const W = (s: string) => `https://en.wikipedia.org/wiki/${s}`;
 const tags = ["parent-page"];
 
 export const cancerParentsWave2: CancerInput[] = [
-  { id: "breast-cancer", institutions: ["komen", "national-breast-cancer-foundation", "lbbc", "prevent-breast-cancer", "breast-cancer-uk"], kind: "cancer", name: "Breast cancer (all types)", group: "breast", asOf, tags, wikipedia: W("Breast_cancer"),
+  { id: "breast-cancer", keyPapers: ["paper-screentrustmri-ai-selected-breast-mri-lancet-2026"], institutions: ["komen", "national-breast-cancer-foundation", "lbbc", "prevent-breast-cancer", "breast-cancer-uk"], kind: "cancer", name: "Breast cancer (all types)", group: "breast", asOf, tags, wikipedia: W("Breast_cancer"),
     aka: ["TCGA-BRCA", "breast invasive carcinoma (TCGA BRCA cohort)", "Breast carcinoma", "Carcinoma of the breast"],
     // The burden is written with its cohorts and sources by the September 2026 family round
     // (src/data/spikes/breast-core.ts). The pair that stood here, "about 2.3 million new cases and 670,000 deaths"

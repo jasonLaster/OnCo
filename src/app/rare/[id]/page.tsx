@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const CHECK_COLS: StaticColumn[] = [
   { key: "organ", label: "Part of the body", filterable: true }, { key: "test", label: "Check" }, { key: "who", label: "Who" },
-  { key: "start", label: "Starts" }, { key: "then", label: "Then" }, { key: "src", label: "Source" },
+  { key: "start", label: "Starts" }, { key: "then", label: "Then" },
 ];
 const TREAT_COLS: StaticColumn[] = [
   { key: "name", label: "Treatment", className: "min-w-[150px]" }, { key: "use", label: "Used for", className: "min-w-[150px]" }, { key: "shows", label: "What it has shown", className: "min-w-[200px]" },
@@ -99,7 +99,7 @@ export default async function RareDiseasePage({ params }: Props) {
   const of = (kind: string) => sections.find((s) => s.kind === kind)?.items ?? [];
   const sched = scheduleFor(id);
 
-  const checks: StaticRow[] = (sched?.checks ?? []).map((c, i) => ({ id: String(i), organ: c.organ, test: { text: c.test, strong: true }, who: c.who, start: c.start, then: thenLabel(c), src: ext(sched!.sources[c.src]) }));
+  const checks: StaticRow[] = (sched?.checks ?? []).map((c, i) => ({ id: String(i), organ: c.organ, test: { text: c.test, strong: true }, who: c.who, start: c.start, then: thenLabel(c) }));
   const treats: StaticRow[] = d.treatments.map((t) => ({ id: t.name, name: { text: t.name, strong: true, href: href(t.ref) }, use: t.use, shows: t.shows, watch: t.watch, standing: t.standing, src: ext(d.sources[t.src]) }));
   const trials: StaticRow[] = of("trial").flatMap((e) => (e.kind === "trial" ? [{ id: e.id, name: { text: e.name, strong: true, href: routeFor(e) }, status: TRIAL_STATUS[e.status ?? ""] ?? "Finished", phase: phaseLabel(e.phase), people: e.enrolled ?? "", found: e.tldr }] : []));
   const papers: StaticRow[] = of("paper").flatMap((e) => (e.kind === "paper" ? [{ id: e.id, year: e.year, name: { text: e.name, href: routeFor(e) }, found: e.tldr }] : []));
@@ -168,7 +168,7 @@ export default async function RareDiseasePage({ params }: Props) {
 
         {sched && (
           <Section id="checks" title="Check-ups: what, and how often">
-            <p className="mb-3 max-w-3xl text-sm text-muted">{sched.note}</p>
+            <p className="mb-3 max-w-3xl text-sm text-muted">{sched.note} {Object.values(sched.sources).map((x) => <a key={x.url} href={x.url} rel="noopener" className="underline">{x.label}</a>)}</p>
             <StaticTable rows={checks} columns={CHECK_COLS} noun="checks" scroll />
           </Section>
         )}

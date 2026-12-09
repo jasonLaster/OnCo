@@ -1,0 +1,1880 @@
+{
+ "orpha": "95",
+ "slug": "friedreich-ataxia",
+ "name": "Friedreich ataxia",
+ "synonyms": [
+  "FA",
+  "FRDA"
+ ],
+ "generated": "2026-12-09",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:95",
+   "url": "https://www.orpha.net/en/disease/detail/95",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Corben 2014: Consensus clinical management guidelines for Friedreich ataxia",
+   "url": "https://doi.org/10.1186/s13023-014-0184-7",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Corben 2022: Clinical management guidelines for Friedreich ataxia: best practice in rare diseases",
+   "url": "https://doi.org/10.1186/s13023-022-02568-3",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Monda 2022: Diagnosis and Management of Cardiovascular Involvement in Friedreich Ataxia",
+   "url": "https://doi.org/10.1016/j.hfc.2021.07.001",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Mancuso 2010: Current and emerging treatment options in the management of Friedreich ataxia",
+   "url": "https://doi.org/10.2147/ndt.s6916",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Peterson 2024: Management of Friedreich Ataxia-Associated Cardiomyopathy in Pregnancy: A Review of the Literature",
+   "url": "https://doi.org/10.1016/j.amjcard.2023.10.019",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Delatycki 2019: Friedreich ataxia- pathogenesis and implications for therapies",
+   "url": "https://doi.org/10.1016/j.nbd.2019.104606",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Bürk 2017: Friedreich Ataxia: current status and future prospects",
+   "url": "https://doi.org/10.1186/s40673-017-0062-x",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Pilotto 2024: Omaveloxolone: a groundbreaking milestone as the first FDA-approved drug for Friedreich ataxia",
+   "url": "https://doi.org/10.1016/j.molmed.2023.12.002",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Keita 2022: Friedreich ataxia: clinical features and new developments",
+   "url": "https://doi.org/10.2217/nmt-2022-0011",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Lynch 2021: Friedreich Ataxia: Multidisciplinary Clinical Care",
+   "url": "https://doi.org/10.2147/jmdh.s292945",
+   "kind": "review"
+  },
+  "S20": {
+   "label": "Lynch 2021: Safety and Efficacy of Omaveloxolone in Friedreich Ataxia (MOXIe Study)",
+   "url": "https://doi.org/10.1002/ana.25934",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Lynch 2010: A phase 3, double-blind, placebo-controlled trial of idebenone in friedreich ataxia",
+   "url": "https://doi.org/10.1001/archneurol.2010.168",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Weidemann 2012: The heart in Friedreich ataxia: definition of cardiomyopathy, disease severity, and correlation with neurological symptoms",
+   "url": "https://doi.org/10.1161/circulationaha.111.059477",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Lagedrost 2011: Idebenone in Friedreich ataxia cardiomyopathy-results from a 6-month phase III study (IONIA)",
+   "url": "https://doi.org/10.1016/j.ahj.2010.10.038",
+   "kind": "study"
+  },
+  "S35": {
+   "label": "NCT07778836: A Study to Evaluate the Efficacy and Safety of Subcutaneous Nomlabofusp in Subjects With Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT07778836",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT06953583: A Study to Learn More About the Effects and Long-Term Safety of Omaveloxolone (BIIB141) in Children and Teens With Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT06953583",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT07721025: Study of LX2006 Gene Therapy in Friedreich Ataxia Cardiomyopathy",
+   "url": "https://clinicaltrials.gov/study/NCT07721025",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT05874388: Characterisation of the Cognitive Profile of Patients Suffering From Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT05874388",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT07013292: Efficacy of Omaveloxolone Treatment for Dysphagia in French Patients With Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT07013292",
+   "kind": "trial"
+  },
+  "S43": {
+   "label": "NCT05445323: Gene Therapy for Cardiomyopathy Associated With Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT05445323",
+   "kind": "trial"
+  },
+  "S47": {
+   "label": "NCT06447025: An Open-Label Study of CTI-1601 in Subjects With Friedreich's Ataxia",
+   "url": "https://clinicaltrials.gov/study/NCT06447025",
+   "kind": "trial"
+  },
+  "S50": {
+   "label": "FDA label: SKYCLARYS",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2709e870-df3d-f30f-e063-6394a90aeda1",
+   "kind": "label"
+  },
+  "S51": {
+   "label": "FDA label: medicine",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1a1100e-8318-1596-e053-2995a90a533e",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Friedreich ataxia is an inherited condition that slowly affects balance, movement and speech. It can also affect the heart, the spine, the feet and blood sugar. It happens because the body makes too little of a protein called frataxin.",
+  "evidence": [
+   {
+    "src": "S10",
+    "quote": "FA is a slowly progressive disorder."
+   },
+   {
+    "src": "S2",
+    "quote": "The hallmark clinical features of FRDA include progressive afferent and cerebellar ataxia, dysarthria, impaired vibration sense and proprioception, absent tendon reflexes in lower limbs, pyramidal weakness, scoliosis, foot deformity and cardiomyopathy."
+   },
+   {
+    "src": "S2",
+    "quote": "Scoliosis, diabetes, foot deformity and cardiomyopathy are common non-neurological features"
+   },
+   {
+    "src": "S2",
+    "quote": "The GAA expansion results in a reduction of frataxin, a mitochondrial membrane protein"
+   },
+   {
+    "src": "S10",
+    "quote": "FA is an autosomal-recessively inherited disorder."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Friedreich ataxia is an autosomal recessive multisystem disorder caused by homozygous or compound heterozygous FXN mutations. About 96% of affected individuals are homozygous for an intron 1 GAA expansion. Frataxin deficiency reduces iron-sulfur cluster biogenesis and mitochondrial ATP production, with elevated mitochondrial iron and oxidative stress.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Friedreich ataxia (FRDA) is a multisystem autosomal recessive disease"
+    },
+    {
+     "src": "S9",
+     "quote": "It is due to homozygous/compound heterozygous mutations in FXN."
+    },
+    {
+     "src": "S9",
+     "quote": "In about 96% of affected individuals there is homozygosity for a GAA repeat expansion in intron 1 of the FXN gene."
+    },
+    {
+     "src": "S9",
+     "quote": "The consequent deficiency of frataxin protein leads to reduced iron-sulfur cluster biogenesis and mitochondrial ATP production, elevated mitochondrial iron, and oxidative stress."
+    }
+   ]
+  },
+  {
+   "text": "Onset averages 10 years but ranges from two to beyond 40. Core features are progressive ataxia, dysarthria, loss of vibration sense and proprioception, and absent lower limb reflexes. Retained reflexes do not exclude the diagnosis. Late-onset forms progress more slowly and are often more spastic, with fewer non-neurological features.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The onset of symptoms is on average at 10 years of age but can range from as young as two years to beyond 40 years (in the case of Very Late Onset FRDA)"
+    },
+    {
+     "src": "S3",
+     "quote": "Neurological features of FRDA include progressive appendicular and axial ataxia, spasticity, absent lower limb reflexes, dysarthria, visual and hearing dysfunction and impaired vibration sense and proprioception"
+    },
+    {
+     "src": "S10",
+     "quote": "However, preserved reflexes do not exclude FA."
+    },
+    {
+     "src": "S10",
+     "quote": "Late onset FA (LOFA, onset after 25 years) or very late onset FA (VLOFA, onset after 40 years) have a slower progression. Non-neurological symptoms such as cardiomyopathy, diabetes, or skeletal deformities are less frequent. The phenotype is often more spastic with little or no ataxia."
+    }
+   ]
+  },
+  {
+   "text": "Cardiac severity tracks poorly with neurological severity, so all patients need surveillance: ECG and echocardiogram at diagnosis and at least annually. In a cross-sectional study of 205 patients, 31.7% had no cardiomyopathy by septal thickness. The guideline does not suggest heart failure therapy while ejection fraction is preserved, and conditionally recommends standard medication once it is reduced.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The degree and onset of cardiac manifestation is only poorly related to the severity of neurological symptoms"
+    },
+    {
+     "src": "S10",
+     "quote": "Therefore, every FA patient should be regularly followed for cardiac disease."
+    },
+    {
+     "src": "S3",
+     "quote": "An EKG and an echocardiogram should be performed at diagnosis of Friedreich ataxia and then at least annually"
+    },
+    {
+     "src": "S27",
+     "quote": "This cross-sectional study provides a practical approach for the clinical assessment of Friedreich ataxia (FA) cardiomyopathy (FA-CM)."
+    },
+    {
+     "src": "S27",
+     "quote": "cardiac magnetic resonance imaging, ECG, and exercise stress testing, was performed in 205 FA patients. To assess myocardial hypertrophy in FA-CM, the end-diastolic interventricular septal wall thickness (IVSTd) was found to be the best echocardiographic parameter"
+    },
+    {
+     "src": "S27",
+     "quote": "Patients with normal values for IVSTd (31.7%) were classified as having no FA-CM."
+    },
+    {
+     "src": "S3",
+     "quote": "We do not suggest using heart failure medication and/or devices for individuals with Friedreich ataxia with a preserved left ventricular ejection fraction"
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend treating individuals with Friedreich ataxia with a reduced left ventricular ejection fraction with medications according to current American Heart Association/American College of Cardiology heart failure guidelines"
+    }
+   ]
+  },
+  {
+   "text": "Diabetes is usually a late manifestation, but its onset is often acute and sometimes with ketoacidosis. HbA1c may be a poor screening test; consensus guidance advises blood glucose at least annually. Scoliosis surgery needs extensive cardiac and pulmonary evaluation beforehand.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Manifestation of diabetes is usually a late event in the course of FA"
+    },
+    {
+     "src": "S10",
+     "quote": "The onset is often acute, sometimes with ketoacidosis"
+    },
+    {
+     "src": "S2",
+     "quote": "HbA1C may not be a good screening/diagnostic test in FRDA as it is not recommended in young individuals and in people in whom diabetes may present acutely. GPP Blood glucose should be measured at least once a year."
+    },
+    {
+     "src": "S3",
+     "quote": "All people with Friedreich ataxia considered for scoliosis surgery require extensive pre-operative evaluation and planning regarding cardiac and pulmonary function"
+    }
+   ]
+  },
+  {
+   "text": "Omaveloxolone, an Nrf2 activator, is the first FDA-approved treatment, indicated from age 16. In MOXIe the placebo-adjusted mFARS change at 48 weeks was -2.40 (p = 0.014; 40 treated and 42 placebo patients analysed). Monitor aminotransferases and bilirubin, BNP and cholesterol. It may reduce hormonal contraceptive efficacy.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "the FDA has recently approved omaveloxolone - a potent activator of nuclear factor erythroid 2-related factor 2 (NRF2) - as the first treatment for FA"
+    },
+    {
+     "src": "S50",
+     "quote": "SKYCLARYS is indicated for the treatment of Friedreich's ataxia in adults and adolescents aged 16 years and older."
+    },
+    {
+     "src": "S20",
+     "quote": "The primary outcome was change from baseline in the mFARS score in those treated with omaveloxolone compared with those on placebo at 48 weeks."
+    },
+    {
+     "src": "S20",
+     "quote": "with 40 omaveloxolone patients and 42 placebo patients analyzed in the full analysis set. Changes from baseline in mFARS scores in omaveloxolone (-1.55 ± 0.69) and placebo (0.85 ± 0.64) patients showed a difference between treatment groups of -2.40 ± 0.96 (p = 0.014)."
+    },
+    {
+     "src": "S50",
+     "quote": "Elevation of Aminotransferases: Monitor ALT, AST, and total bilirubin prior to initiation, every month for the first 3 months of treatment, and periodically thereafter."
+    },
+    {
+     "src": "S50",
+     "quote": "Check BNP prior to initiation of SKYCLARYS."
+    },
+    {
+     "src": "S50",
+     "quote": "Lipid Abnormalities: Monitor cholesterol periodically during treatment."
+    },
+    {
+     "src": "S51",
+     "quote": "SKYCLARYS may decrease the efficacy of hormonal contraceptives"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "About this many people with Caucasian ancestry have Friedreich ataxia.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "affecting approximately 1 in 29,000 individuals with Caucasian ancestry"
+    }
+   ],
+   "value": "1 in 29,000"
+  },
+  {
+   "text": "The average age when symptoms start. They can start as young as two, or after 40.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The onset of symptoms is on average at 10 years of age but can range from as young as two years to beyond 40 years"
+    }
+   ],
+   "value": "10 years"
+  },
+  {
+   "text": "The gene involved. It carries the instructions for a protein called frataxin.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "It is due to homozygous/compound heterozygous mutations in FXN. This gene encodes frataxin, a protein largely localized to mitochondria."
+    }
+   ],
+   "value": "FXN"
+  },
+  {
+   "text": "Omaveloxolone (Skyclarys) was the first medicine for Friedreich ataxia approved by the US regulator, the FDA. It is for people aged 16 and over. It is not a cure.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "To date there is no resolutive cure for FA; however, the FDA has recently approved omaveloxolone - a potent activator of nuclear factor erythroid 2-related factor 2 (NRF2) - as the first treatment for FA."
+    },
+    {
+     "src": "S50",
+     "quote": "SKYCLARYS is indicated for the treatment of Friedreich's ataxia in adults and adolescents aged 16 years and older."
+    }
+   ],
+   "value": "One approved medicine"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can be signs that the body is holding too much fluid, and the heart may be struggling. Heart problems are common in Friedreich ataxia. People taking omaveloxolone are told to watch for these signs. The heart needs checking if they appear, and some people need hospital care.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "Monitor patients for the signs and symptoms of fluid overload, such as sudden weight gain (3 pounds or more of weight gain in one day, or 5 pounds or more of weight gain in a week), peripheral edema, palpitations, and shortness of breath. If signs and symptoms of fluid overload develop, worsen, or require hospitalization, evaluate BNP and cardiac function, and manage appropriately."
+    },
+    {
+     "src": "S50",
+     "quote": "Cardiomyopathy and cardiac failure are common in patients with Friedreich's ataxia."
+    },
+    {
+     "src": "S50",
+     "quote": "Elevation of B-type Natriuretic Peptide (BNP): Advise patients of signs and symptoms of fluid overload."
+    }
+   ],
+   "sign": "Breathlessness, a fluttering or pounding heart, swelling, or sudden weight gain"
+  },
+  {
+   "text": "Swallowing problems can lead to poor nutrition, too little fluid, and food or drink going into the lungs. Tell your team, so swallowing can be assessed.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Dysphagia is a central manifestation in FA, and may lead to severe complications such as malnutrition, dehydration, and aspirat"
+    },
+    {
+     "src": "S2",
+     "quote": "People with FRDA should undergo a comprehensive swallowing evaluation by a speech and language pathologist at the time of diagnosis or symptom onset and thereafter to monitor performance."
+    }
+   ],
+   "sign": "Trouble swallowing"
+  },
+  {
+   "text": "Something treatable may be behind it. Doctors should look for infection, pain, constipation, diarrhoea, dehydration and pressure sores.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Aggravating factors such as infection, pain, constipation, diarrhea, dehydration and pressure sores should be considered and treated in the context of acute onset or exacerbation of spasticity and/or ataxia"
+    }
+   ],
+   "sign": "Sudden worsening of stiffness or unsteadiness"
+  },
+  {
+   "text": "The guideline asks teams to take the risk of suicide seriously and act early. Depression can be treated. Please ask for help straight away.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The risk of suicide in individuals with FRDA should be considered and managed proactively."
+    },
+    {
+     "src": "S2",
+     "quote": "Individuals with FRDA identified with depression should be treated with established interventions including counseling +/− pharmacological agents."
+    }
+   ],
+   "sign": "Talk of suicide"
+  }
+ ],
+ "how": [
+  {
+   "text": "Both copies of the FXN gene are changed. In most people, a short piece of the genetic code, written GAA, is repeated too many times in both copies.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "In about 96% of affected individuals there is homozygosity for a GAA repeat expansion in intron 1 of the FXN gene."
+    }
+   ]
+  },
+  {
+   "text": "The extra repeats turn the gene down, so the body makes too little frataxin.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The expanded GAA repeat leads to transcriptional deficiency of the FXN gene."
+    },
+    {
+     "src": "S10",
+     "quote": "In FA patients, frataxin is reduced to 5 to 35% of the levels of healthy individuals"
+    }
+   ]
+  },
+  {
+   "text": "Frataxin works in the mitochondria, the parts of a cell that make energy. Without enough of it, cells make less energy, iron builds up, and harmful chemicals are produced.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Frataxin is a mitochondrial protein. Its deficiency leads to mitochondrial iron overload, defective energy supply and generation of reactive oxygen species."
+    }
+   ]
+  },
+  {
+   "text": "Nerve cells beside the spine, which carry feeling, are usually affected first. Over time, parts of the spinal cord and the balance centre of the brain (the cerebellum) are affected too. The heart is also affected.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Degenerative changes usually start in dorsal root ganglia."
+    },
+    {
+     "src": "S5",
+     "quote": "Sensory neurons in the dorsal root ganglia are lost initially"
+    },
+    {
+     "src": "S2",
+     "quote": "Pathology related to FRDA includes degeneration of the dorsal root ganglia and posterior columns of the spinal cord, spinocerebellar tracts, corticospinal tracts, dentate nuclei of the cerebellum and the heart"
+    }
+   ]
+  },
+  {
+   "text": "The brain then gets poor signals about where the body is, and cannot coordinate movement as well. This causes the unsteadiness called ataxia.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Ataxia arises from combined afferent (peripheral sensory neuropathy plus spinal degeneration), cerebellar and sometimes also vestibular dysfunction."
+    },
+    {
+     "src": "S10",
+     "quote": "Proprioceptive deficits with abnormal position and vibration sense are present in virtually all FA subjects."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "About one in five people have their first symptoms before the age of 5. Growth may be affected when symptoms start very early.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "One fifth of patients is younger than 5 years at onset"
+    },
+    {
+     "src": "S10",
+     "quote": "Body growth may be impaired in very early onset cases"
+    }
+   ],
+   "age": "Under 5",
+   "title": "Very early start"
+  },
+  {
+   "text": "This is when most people's symptoms begin. The first sign is usually unsteady walking. Sometimes a curved spine comes first or, rarely, a thickened heart muscle.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Childhood."
+    },
+    {
+     "src": "S5",
+     "quote": "The first symptom is usually gait instability, though scoliosis may already be present when neurologic symptoms appear, and, in rare cases, hypertrophic cardiomyopathy is diagnosed before the onset of ataxia."
+    }
+   ],
+   "age": "Childhood and teens",
+   "title": "First signs"
+  },
+  {
+   "text": "Children with Friedreich ataxia at these ages should have their spine watched for a growing curve.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Individuals with Friedreich ataxia with a spinal curve between 20° and 40° and/or between the ages of 10 and 16 years should be observed for curve progression"
+    }
+   ],
+   "age": "10 to 16",
+   "title": "Watching the spine"
+  },
+  {
+   "text": "People usually come to use a wheelchair, on average 11–15 years after symptoms start. This varies a great deal, from 3 to 44 years. Speech changes often appear within 10 to 15 years, and some people develop diabetes later on.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Patients usually become wheelchair bound after a mean disease duration of 11–15 years (range 3 to 44 years)"
+    },
+    {
+     "src": "S10",
+     "quote": "Dysarthria manifests within 10 to 15 years and diabetes within 16 years"
+    },
+    {
+     "src": "S10",
+     "quote": "Manifestation of diabetes is usually a late event in the course of FA"
+    }
+   ],
+   "age": "Years after the first symptoms",
+   "title": "Changes in walking, speech and blood sugar"
+  },
+  {
+   "text": "Some people's symptoms start after 25, or even after 40. The condition then moves more slowly, and heart problems, diabetes and bone changes are less common. Stiff muscles may be more obvious than unsteadiness.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Late onset FA (LOFA, onset after 25 years) or very late onset FA (VLOFA, onset after 40 years) have a slower progression. Non-neurological symptoms such as cardiomyopathy, diabetes, or skeletal deformities are less frequent. The phenotype is often more spastic with little or no ataxia."
+    }
+   ],
+   "age": "After 25",
+   "title": "Late start"
+  }
+ ],
+ "body": [
+  {
+   "text": "Walking, standing, and using the arms and hands become less steady. People also lose some of their sense of where their limbs are.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In addition to ataxia of stance and gait, patients develop appendicular and truncal ataxia."
+    },
+    {
+     "src": "S1",
+     "quote": "Poor fine motor coordination: Frequent (79-30%)."
+    },
+    {
+     "src": "S10",
+     "quote": "Proprioceptive deficits with abnormal position and vibration sense are present in virtually all FA subjects."
+    }
+   ],
+   "part": "Nerves and balance",
+   "name": "Ataxia (unsteadiness)"
+  },
+  {
+   "text": "Muscles can become weak and thin, usually more in the legs. Some people have tight muscles, called spasticity, which can lead to painful spasms.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If spasticity is not masked by peripheral involvement, it should be treated to prevent contractures and painful spasms. Muscular weakness and wasting - usually more pronounced in the lower limbs - can complicate advanced cases."
+    }
+   ],
+   "part": "Muscles",
+   "name": "Weakness, stiffness and spasms"
+  },
+  {
+   "text": "The heart muscle often thickens (cardiomyopathy). Some people have no heart symptoms at all; in others the heart pumps less well over time. Fast or irregular heartbeats can happen. How much the heart is affected does not closely match how severe the nervous system symptoms are.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Cardiac involvement, usually manifesting as hypertrophic cardiomyopathy, can range from asymptomatic cases to severe cardiomyopathy with progressive deterioration of the left ventricular ejection fraction and chronic heart failure."
+    },
+    {
+     "src": "S5",
+     "quote": "A possible manifestation of this disease is hypertrophic cardiomyopathy, described in up to two-third of patients with FRDA."
+    },
+    {
+     "src": "S10",
+     "quote": "Paroxysmal or permanent supraventricular tachycardias like atrial fibrillation, atrial flutter or atrioventricular re-entry tachycardia rarely require invasive treatment"
+    },
+    {
+     "src": "S10",
+     "quote": "The degree and onset of cardiac manifestation is only poorly related to the severity of neurological symptoms"
+    }
+   ],
+   "part": "Heart",
+   "name": "Thickened heart muscle and rhythm problems"
+  },
+  {
+   "text": "A curved spine is typical. Studies have found it in between 33 and 100% of people. In about half, it does not get worse.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Scoliosis is considered typical for FA. Its prevalence varies between 33 and 100% depending on the individual study"
+    },
+    {
+     "src": "S10",
+     "quote": "Only half of cases show a progress over time."
+    }
+   ],
+   "part": "Spine",
+   "name": "Scoliosis (curved spine)"
+  },
+  {
+   "text": "High-arched feet, club foot and flat feet are common, and can make moving around harder.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "foot deformities (pes cavus, club foot, pes planus) may significantly interfere with mobility in 55 to 90% of patients"
+    }
+   ],
+   "part": "Feet",
+   "name": "High arches and other foot shapes"
+  },
+  {
+   "text": "About 70% of people have changes in speech. Pitch, loudness, breath control and clear consonants can all be affected.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Dysarthria is another cerebellar feature present in 70% with abnormal pitch variation, loudness maintenance, breath support for speech, hypernasality and consonant imprecision"
+    }
+   ],
+   "part": "Speech",
+   "name": "Slurred speech (dysarthria)"
+  },
+  {
+   "text": "Swallowing may become difficult when the condition is advanced. Some people then need a feeding tube into the stomach, to stop food going into the lungs.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Dysphagia may complicate advanced disease requiring percutaneous endoscopic gastrostomy (PEG) to avoid aspiration."
+    }
+   ],
+   "part": "Swallowing",
+   "name": "Trouble swallowing (dysphagia)"
+  },
+  {
+   "text": "Between 8 and 49% of people have diabetes, depending on how it is defined. It is more likely when symptoms start young and as the years pass.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The prevalence for diabetes among FA patients varies between 8 to 49% depending on the definition of diabetes"
+    },
+    {
+     "src": "S10",
+     "quote": "Young age of onset and longer disease duration increase the risk for diabetes."
+    }
+   ],
+   "part": "Blood sugar",
+   "name": "Diabetes"
+  },
+  {
+   "text": "Small jerky eye movements are typical. Sight is affected in about one in five people.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Square wave jerks (SWJ) represent a typical, though not pathognomonic eye movement abnormality of FA."
+    },
+    {
+     "src": "S10",
+     "quote": "Vision is impaired in about one fifth of patients"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Eye movements and sight"
+  },
+  {
+   "text": "Hearing problems are common and get worse over time. The trouble is mostly in how the brain's hearing pathways carry sound, which can make speech hard to make out.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Hearing problems are common and worsen over time"
+    },
+    {
+     "src": "S10",
+     "quote": "Deficits mainly affect central auditory pathways with abnormal auditory evoked brainstem potentials while peripheral components are usually preserved"
+    },
+    {
+     "src": "S10",
+     "quote": "resulting in impaired discriminative hearing and verbal communication"
+    }
+   ],
+   "part": "Ears",
+   "name": "Hearing"
+  },
+  {
+   "text": "Bladder problems are usually mild. A sudden need to pass urine is one of the most common.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Micturition is only mildly affected with urgency and detrusor hypoactivity being the most frequent symptoms."
+    }
+   ],
+   "part": "Bladder",
+   "name": "Needing to go in a hurry"
+  },
+  {
+   "text": "Pauses in breathing during sleep become more common as the condition progresses. Restless legs are frequent. In advanced stages, the breathing muscles can weaken.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Clinicians, caregivers and individuals with FRDA should be aware there is increased prevalence of obstructive sleep apnea (OSA) as FRDA progresses."
+    },
+    {
+     "src": "S1",
+     "quote": "Restless legs: Frequent (79-30%)."
+    },
+    {
+     "src": "S3",
+     "quote": "Individuals with advanced Friedreich ataxia should be monitored for reduced pulmonary muscle strength and restrictive lung disease."
+    }
+   ],
+   "part": "Sleep and breathing",
+   "name": "Sleep apnoea, restless legs and weaker breathing"
+  },
+  {
+   "text": "Low mood and anxiety can happen. Dementia is not part of the condition. Tests do show differences such as slower reactions and trouble with working memory, but one review says these do not greatly affect education or social life.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Depression: Occasional (29-5%). Anxiety: Occasional (29-5%)."
+    },
+    {
+     "src": "S10",
+     "quote": "Dementia is not part of the FA phenotype but systematic neuropsychological studies revealed wide-spread abnormalities of information processing, visuoconstructive and visuospatial capacity, verbal fluency, motor and mental reaction times, concept formation, sustained volitional attention, working memory as well as concrete thinking"
+    },
+    {
+     "src": "S10",
+     "quote": "However, the deficits do not significantly interfere with education or social life."
+    }
+   ],
+   "part": "Mind and mood",
+   "name": "Mood and thinking"
+  },
+  {
+   "text": "Fatigue, meaning deep tiredness, is common.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Fatigue is a prevalent symptom in FRDA"
+    }
+   ],
+   "part": "Whole body",
+   "name": "Tiredness"
+  }
+ ],
+ "checks": [
+  {
+   "text": "This checks the heart's rhythm, shape and pumping. A heart specialist should be seen if there are symptoms or an abnormal result.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "An EKG and an echocardiogram should be performed at diagnosis of Friedreich ataxia and then at least annually"
+    },
+    {
+     "src": "S3",
+     "quote": "Evaluation by a cardiologist should take place if an individual with Friedreich ataxia has cardiac symptoms or abnormal results on cardiac testing"
+    }
+   ],
+   "organ": "Heart",
+   "test": "ECG (heart tracing) and echocardiogram (heart ultrasound)",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "At diagnosis",
+   "repeat": "At least every year"
+  },
+  {
+   "text": "It records the heartbeat over a longer time. A loop monitor suits symptoms that come and go rarely.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Either 24-h Holter monitoring or Loop monitoring, or possibly both tests, are indicated for individuals with palpitations or other symptoms suggesting the possibility of an arrhythmia. A Loop monitor will be an appropriate additional test when symptoms are infrequent"
+    }
+   ],
+   "organ": "Heart rhythm",
+   "test": "Holter or loop monitor (a wearable heart recorder)",
+   "who": "People with palpitations or other signs of a rhythm problem",
+   "start": "When symptoms appear",
+   "repeat": "No set interval given"
+  },
+  {
+   "text": "This looks for diabetes. The HbA1c blood test may not be good for this in Friedreich ataxia. A glucose tolerance test, which checks blood sugar after a sugary drink, is better at finding early changes.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "HbA1C may not be a good screening/diagnostic test in FRDA as it is not recommended in young individuals and in people in whom diabetes may present acutely. GPP Blood glucose should be measured at least once a year. GPP Oral glucose tolerance tests have a better sensitivity than fasting plasma glucose or HbA1c to detect early changes in glucose metabolism, and enable earlier diagnosis of diabetes."
+    }
+   ],
+   "organ": "Blood sugar",
+   "test": "Blood glucose",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "No starting age given",
+   "repeat": "At least once a year"
+  },
+  {
+   "text": "This looks for a curve in the spine and whether it is growing.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Spinal examination must be part of the multidisciplinary approach for individuals with Friedreich ataxia and should be performed regularly"
+    },
+    {
+     "src": "S3",
+     "quote": "Individuals with Friedreich ataxia with a spinal curve between 20° and 40° and/or between the ages of 10 and 16 years should be observed for curve progression"
+    }
+   ],
+   "organ": "Spine",
+   "test": "Spinal examination",
+   "who": "Everyone with Friedreich ataxia, with close watching from 10 to 16 years or with a curve between 20° and 40°",
+   "start": "No starting age given",
+   "repeat": "Regularly"
+  },
+  {
+   "text": "This should be a standard part of care.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Assessment of auditory and vestibular function should form part of the standard Friedreich ataxia management protocol. Each individual should be evaluated on an annual basis or more regularly if the individual notices a change in auditory performance or balance"
+    },
+    {
+     "src": "S2",
+     "quote": "People with FRDA should undergo a comprehensive auditory evaluation at the time of diagnosis"
+    }
+   ],
+   "organ": "Hearing and inner-ear balance",
+   "test": "Hearing and balance (vestibular) assessment",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "At diagnosis for hearing",
+   "repeat": "Every year, or more often if hearing or balance changes"
+  },
+  {
+   "text": "For people who walk, it includes fear of falling. For people who no longer walk, it includes moving safely from one seat to another.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For individuals with Friedreich ataxia who are ambulant (with or without an aid), we recommend regular monitoring of ambulation and contributing physical and non-physical factors for mobility decline (such as balance, strength, lower limb spasticity and fear of falling) at least once per year"
+    },
+    {
+     "src": "S3",
+     "quote": "For individuals with Friedreich ataxia who are no longer ambulant, we recommend regular monitoring of mobility (including ability to transfer) and contributing physical factors for mobility decline (such as balance, strength, lower limb spasticity and environment set-up) at least once per year"
+    }
+   ],
+   "organ": "Walking and moving",
+   "test": "Review of mobility, balance, strength and leg stiffness",
+   "who": "Everyone, whether or not they can walk",
+   "start": "No starting age given",
+   "repeat": "At least once a year"
+  },
+  {
+   "text": "A team of different specialists does this, to help people stay independent.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "At a minimum, annual comprehensive assessment of upper limb function should be conducted by a multidisciplinary team to optimize independence"
+    }
+   ],
+   "organ": "Arms and hands",
+   "test": "Full assessment of arm and hand use",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "No starting age given",
+   "repeat": "At least every year"
+  },
+  {
+   "text": "Both communication and swallowing should be checked.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "People with FRDA should undergo a comprehensive communication evaluation by a speech and language pathologist at the time of diagnosis or symptom onset and thereafter undertake review assessments to monitor performance."
+    },
+    {
+     "src": "S2",
+     "quote": "People with FRDA should undergo a comprehensive swallowing evaluation by a speech and language pathologist at the time of diagnosis or symptom onset and thereafter to monitor performance."
+    }
+   ],
+   "organ": "Speech and swallowing",
+   "test": "Assessment by a speech and language therapist",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "At diagnosis, or when symptoms start",
+   "repeat": "Reviewed afterwards; no set interval given"
+  },
+  {
+   "text": "This looks for weaker breathing and for breathing problems during sleep.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend that individuals with advanced Friedreich ataxia be monitored* at least annually for restrictive lung disease and sleep disordered breathing (SDB) *Monitoring should include a respiratory symptom check list (dyspnea, orthopnea, episodes of apnea during night, poor sleep, morning headache, decreased concentration and attention, fatigue, treated chest infection within the past few months), a sleepiness questionnaire and a fatigue scale. Annual (or more frequent) pulmonary function testing should be performed"
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend against monitoring for restrictive lung disease and sleep disordered breathing at diagnosis of Friedreich ataxia rather than at later stages of the disease"
+    }
+   ],
+   "organ": "Lungs and sleep",
+   "test": "Breathing tests, and questions about symptoms, sleepiness and tiredness",
+   "who": "People with advanced Friedreich ataxia",
+   "start": "In later stages, not at diagnosis",
+   "repeat": "At least every year"
+  },
+  {
+   "text": "This is to notice depression and other mental health difficulties.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Individuals with FRDA require regular evaluation in terms of risks for developing depression and/or other mental health issues."
+    }
+   ],
+   "organ": "Mental health",
+   "test": "Review of mood and mental health",
+   "who": "Everyone with Friedreich ataxia",
+   "start": "No starting age given",
+   "repeat": "Regularly"
+  },
+  {
+   "text": "The wheelchair and seating should be reviewed to make sure they are still suitable.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Suitability of the seating and wheelchair system should be evaluated on an annual basis in adults and bi-annually in children."
+    }
+   ],
+   "organ": "Wheelchair and seating",
+   "test": "Check that the chair and seat still suit",
+   "who": "People who use a wheelchair",
+   "start": "Once a wheelchair is in use",
+   "repeat": "Annually in adults and bi-annually in children"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Friedreich ataxia is confirmed with a genetic test. Guidelines say anyone in whom it is suspected should be offered testing.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Any individual in whom the diagnosis of FRDA is considered should undergo genetic testing for FRDA."
+    }
+   ]
+  },
+  {
+   "text": "It can be missed if doctors rely only on the classic signs. Once gene testing came in, it became clear that the original checklist of signs correctly found only 75% of people.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "It then became evident that only 75% of patients could be diagnosed correctly as FA cases based on the original Harding criteria"
+    }
+   ]
+  },
+  {
+   "text": "Most people lose their knee and ankle reflexes. Some keep them, and this does not rule the condition out.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Most affected individuals have absent lower limb reflexes, but some have retained reflexes and may have spasticity."
+    },
+    {
+     "src": "S10",
+     "quote": "However, preserved reflexes do not exclude FA."
+    }
+   ]
+  },
+  {
+   "text": "Some people first see a doctor about a curved spine. Rarely, a thickened heart muscle is found before any unsteadiness.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Some individuals first seek medical help for scoliosis."
+    },
+    {
+     "src": "S5",
+     "quote": "in rare cases, hypertrophic cardiomyopathy is diagnosed before the onset of ataxia"
+    }
+   ]
+  },
+  {
+   "text": "It should be considered at older ages too, even when symptoms start after 60 and the typical signs are missing.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "FA should be considered in the diagnostic work-up even in individuals with onset after 60 years and absence of characteristic features."
+    }
+   ]
+  },
+  {
+   "text": "About 5% of people have the long repeat in one copy of the gene and a different kind of change in the other. Some of them have very stiff muscles and still have their reflexes, with mild or no unsteadiness from the cerebellum (the brain's balance centre).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Another 5% of FA patients are compound heterozygotes with an expansion on one allele and conventional mutations on the other."
+    },
+    {
+     "src": "S10",
+     "quote": "Compound heterozygotes who carry a missense mutation of a sequence encoding for the amino-terminal half of frataxin usually differ from classical FA. They show retained tendon reflexes, pronounced spasticity, mild or absent cerebellar dysfunction and slower progression despite early onset"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "These ataxias are linked to low levels of vitamin E or coenzyme Q10. Doctors consider them if the Friedreich ataxia gene test is negative.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If genetic testing for FA is negative, the following disorders should be considered: ataxia with vitamin E deficiency, ataxia with coenzyme Q 10 deficiency"
+    }
+   ],
+   "name": "Ataxia with vitamin E or coenzyme Q10 deficiency"
+  },
+  {
+   "text": "Doctors consider these if the Friedreich ataxia gene test is negative.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If genetic testing for FA is negative, the following disorders should be considered: ataxia with vitamin E deficiency, ataxia with coenzyme Q 10 deficiency, autosomal-recessive spastic ataxia Charlevoix-Saguenay (ARSACS), spastic paraplegia (SP)"
+    }
+   ],
+   "name": "Spastic ataxia (ARSACS) and spastic paraplegia"
+  },
+  {
+   "text": "These are other ataxias to consider if the Friedreich ataxia gene test is negative.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If genetic testing for FA is negative, the following disorders should be considered: ataxia with vitamin E deficiency, ataxia with coenzyme Q 10 deficiency, autosomal-recessive spastic ataxia Charlevoix-Saguenay (ARSACS), spastic paraplegia (SP), ataxia with ocular apraxia type 1 and 2 (AOA1 and 2), ataxia telangiectasia (AT)"
+    }
+   ],
+   "name": "Ataxia telangiectasia and ataxia with ocular apraxia"
+  },
+  {
+   "text": "These are also considered if the Friedreich ataxia gene test is negative.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If genetic testing for FA is negative, the following disorders should be considered: ataxia with vitamin E deficiency, ataxia with coenzyme Q 10 deficiency, autosomal-recessive spastic ataxia Charlevoix-Saguenay (ARSACS), spastic paraplegia (SP), ataxia with ocular apraxia type 1 and 2 (AOA1 and 2), ataxia telangiectasia (AT), ataxias associated with POLG mutations, Aß-lipoproteinemia, Refsum’s disease, late onset Tay-Sachs disease, cerebrotendinous xanthomatosis, hereditary sensory and motor neuropathies."
+    }
+   ],
+   "name": "Inherited nerve conditions (hereditary sensory and motor neuropathies) and Refsum's disease"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "In a trial lasting 48 weeks, people taking it scored better on a movement and coordination scale than people on a dummy pill. The difference was 2.40 points. The main result came from 40 people on the medicine and 42 on the dummy pill.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "SKYCLARYS is indicated for the treatment of Friedreich's ataxia in adults and adolescents aged 16 years and older."
+    },
+    {
+     "src": "S11",
+     "quote": "the FDA has recently approved omaveloxolone"
+    },
+    {
+     "src": "S20",
+     "quote": "The primary outcome was change from baseline in the mFARS score in those treated with omaveloxolone compared with those on placebo at 48 weeks."
+    },
+    {
+     "src": "S20",
+     "quote": "with 40 omaveloxolone patients and 42 placebo patients analyzed in the full analysis set. Changes from baseline in mFARS scores in omaveloxolone (-1.55 ± 0.69) and placebo (0.85 ± 0.64) patients showed a difference between treatment groups of -2.40 ± 0.96 (p = 0.014)."
+    },
+    {
+     "src": "S20",
+     "quote": "In the MOXIe trial, omaveloxolone significantly improved neurological function compared to placebo"
+    },
+    {
+     "src": "S50",
+     "quote": "Elevation of Aminotransferases: Monitor ALT, AST, and total bilirubin prior to initiation, every month for the first 3 months of treatment, and periodically thereafter."
+    },
+    {
+     "src": "S50",
+     "quote": "Treatment with SKYCLARYS can cause an increase in BNP, a marker of cardiac function."
+    },
+    {
+     "src": "S50",
+     "quote": "Treatment with SKYCLARYS can cause changes in cholesterol."
+    },
+    {
+     "src": "S50",
+     "quote": "The most common adverse reactions in Study 1 (≥20% and greater than placebo) were elevated liver enzymes (AST/ALT), headache, nausea, abdominal pain, fatigue, diarrhea, and musculoskeletal pain."
+    },
+    {
+     "src": "S51",
+     "quote": "SKYCLARYS may decrease the efficacy of hormonal contraceptives"
+    },
+    {
+     "src": "S50",
+     "quote": "Pregnancy: Based on animal data, may cause fetal harm."
+    }
+   ],
+   "name": "Omaveloxolone (Skyclarys)",
+   "use": "Friedreich ataxia in people aged 16 and over",
+   "watch": "It can raise liver blood tests, change cholesterol, and raise a blood marker of heart strain, so blood tests are needed. Headache, sickness, tummy pain, tiredness, diarrhoea and muscle or joint pain are common. It may make hormonal contraception work less well, and animal studies suggest it may harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "For people who can walk, the guideline recommends a programme that works on several areas at once, with exercise 3 days a week or more. Leg strength and balance exercise is also suggested for people who no longer walk. Activity programmes are suggested to help manage tiredness.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For ambulant people with Friedreich ataxia, we recommend a multi-faceted rehabilitation approach (targeting multiple areas of impairment) over a single focused rehabilitation approach"
+    },
+    {
+     "src": "S3",
+     "quote": "For individuals with Friedreich ataxia who are ambulant, we recommend completing rehabilitation or exercises 3 days per week or more frequently"
+    },
+    {
+     "src": "S3",
+     "quote": "For individuals with Friedreich ataxia who are no longer ambulant, we conditionally recommend standing and sitting balance exercises over no balance exercises."
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend lower limb strengthening over no lower limb strengthening for individuals with Friedreich ataxia who are no longer ambulant"
+    },
+    {
+     "src": "S3",
+     "quote": "We suggest a physical activity program be used to manage fatigue in individuals with Friedreich ataxia"
+    },
+    {
+     "src": "S3",
+     "quote": "Gradual onset and increase in the level of activity, with monitoring for any adverse symptoms, is likely to be a safe approach in those with and without cardiac abnormalities"
+    },
+    {
+     "src": "S2",
+     "quote": "Exercise therapy, including structured aerobic exercise and light weights, is recommended. GPP Heavy weight training is not advised."
+    }
+   ],
+   "name": "Rehabilitation and exercise",
+   "use": "Strength, balance, movement and tiredness",
+   "watch": "Build up slowly and watch for symptoms. Heavy weight training is not advised.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline suggests standard heart failure medicines when the heart's pumping is reduced. Devices or a heart transplant can be considered for heart failure, looking at the person's overall health.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend treating individuals with Friedreich ataxia with a reduced left ventricular ejection fraction with medications according to current American Heart Association/American College of Cardiology heart failure guidelines (2013 & 2017 update) ↑ ⨁◯◯◯"
+    },
+    {
+     "src": "S3",
+     "quote": "Strong for intervention ↑↑ High ⨁⨁⨁⨁ Conditional for intervention ↑ Moderate ⨁⨁⨁◯ Neither intervention nor comparison – Low ⨁⨁◯◯ Conditional against intervention ↓ Very low ⨁◯◯◯"
+    },
+    {
+     "src": "S3",
+     "quote": "Advanced heart failure therapies such as a left ventricular assist device, implantable cardioverter-defibrillator, biventricular pacemaker and heart transplantation should be considered for individuals with Friedreich ataxia and heart failure due to a reduced left ventricular ejection fraction, based on consideration of both their cardiac and overall health status"
+    },
+    {
+     "src": "S3",
+     "quote": "We do not suggest using heart failure medication and/or devices for individuals with Friedreich ataxia with a preserved left ventricular ejection fraction"
+    }
+   ],
+   "name": "Heart failure medicines and devices",
+   "use": "When the heart pumps less strongly",
+   "watch": "The guideline does not suggest these medicines while pumping is still normal. The evidence is very limited.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline suggests blood thinners for atrial fibrillation. It also suggests trying to keep a normal rhythm. A procedure called ablation can be considered if bad symptoms carry on.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend anticoagulation over no anticoagulation in individuals with Friedreich ataxia with permanent, persistent or paroxysmal atrial fibrillation"
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend attempts to maintain a normal cardiac rhythm over rate control in individuals with Friedreich ataxia and atrial tachyarrhythmias, and also recommend consideration of ablation for those who remain severely symptomatic"
+    },
+    {
+     "src": "S3",
+     "quote": "antiarrhythmic medications (other than betablockers) which are negatively inotropic or are recognized to have a high risk for proarrhythmic effects cannot be assumed to be safe and should rarely, if ever, be used"
+    }
+   ],
+   "name": "Treatment for irregular heartbeat",
+   "use": "Atrial fibrillation and other fast rhythms from the top of the heart",
+   "watch": "Some heart rhythm medicines cannot be assumed to be safe in Friedreich ataxia.",
+   "standing": "In use"
+  },
+  {
+   "text": "A brace may not stop a curve growing, but it may delay surgery in a young child. Surgery may be considered when the curve is more than 40°.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Bracing may not reduce or stop the progression of curves; however, it may be valuable in delaying surgical correction in the young child"
+    },
+    {
+     "src": "S3",
+     "quote": "People with Friedreich ataxia with a scoliosis > 40° may be considered appropriate for surgical correction"
+    },
+    {
+     "src": "S3",
+     "quote": "Consideration should be given to delaying surgical intervention in ambulant individuals with Friedreich ataxia"
+    },
+    {
+     "src": "S3",
+     "quote": "All people with Friedreich ataxia considered for scoliosis surgery require extensive pre-operative evaluation and planning regarding cardiac and pulmonary function"
+    }
+   ],
+   "name": "Spine bracing and surgery",
+   "use": "Scoliosis (curved spine)",
+   "watch": "Surgery needs careful heart and lung checks first. Delaying it should be considered in people who can still walk.",
+   "standing": "In use"
+  },
+  {
+   "text": "Guidelines advise starting treatment early, with diet and exercise for everyone with diabetes. Insulin is advised if these are not enough.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Diabetes treatment should be initiated early. GPP Lifestyle changes (diet and exercise) should be implemented in all with diabetes. GPP Insulin therapy should be initiated if diet and exercise alone do not achieve glucose control."
+    },
+    {
+     "src": "S10",
+     "quote": "Metformin and thiazolidinedione impair complex I and may therefore not be suitable for the use in FA."
+    }
+   ],
+   "name": "Diabetes care",
+   "use": "Diabetes",
+   "watch": "One review says metformin and a group called thiazolidinediones may not be suitable in Friedreich ataxia.",
+   "standing": "In use"
+  },
+  {
+   "text": "Stretching and strengthening come first. Medicines such as baclofen, tizanidine or gabapentin may reduce stiffness, spasms and cramps. Botulinum toxin injections are an option for some people.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We suggest non-pharmacological (physiotherapy) treatment, such as strengthening and stretching, should be used as a first option in the management of spasticity"
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend offering systemic pharmacotherapy (baclofen, tizanidine, gabapentin, dantrolene sodium, benzodiazepines, other) for the management of generalized spasticity and spasms in individuals with Friedreich ataxia, with a view to reducing the severity of spasticity and the frequency of spasms and cramps"
+    },
+    {
+     "src": "S3",
+     "quote": "We suggest local pharmacological (i.e. injection of botulinum toxin) management of spasticity for individuals with Friedreich ataxia over no local spasticity management in the following circumstances"
+    },
+    {
+     "src": "S3",
+     "quote": "the treatment of spasticity can unmask weakness and cause deterioration in gait and standing transfers. Individuals should be warned of this phenomenon before anti-spasticity interventions are commenced"
+    }
+   ],
+   "name": "Physiotherapy and medicines for muscle stiffness",
+   "use": "Tight muscles (spasticity) and spasms",
+   "watch": "Treating stiffness can uncover weakness and make walking and standing harder. People should be warned about this first.",
+   "standing": "In use"
+  },
+  {
+   "text": "Gabapentin, pregabalin, lamotrigine, amitriptyline or duloxetine may be used. Treatments put on the skin are also suggested.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Neuropathic pain may be treated with gabapentin, pregabalin, lamotrigine, amitriptyline or duloxetine"
+    },
+    {
+     "src": "S3",
+     "quote": "We suggest the use of topical agents over no treatment in the management of neuropathic pain in Friedreich ataxia"
+    }
+   ],
+   "name": "Medicines for nerve pain",
+   "use": "Pain caused by nerve damage",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Gabapentin and pregabalin are the guideline's first choice. Cutting down alcohol and nicotine is also suggested.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend medication for individuals with Friedreich ataxia with RLS which interferes with sleep (with or without associated PLMS) over no medication. Gabapentin and pregabalin are the preferred choice of pharmacological treatment of RLS in Friedreich ataxia as they are as effective as levodopa but do not have the same side-effects. The dopamine agonists pramipexole and ropinirole may be helpful but should be used with caution in Friedreich ataxia due to the risk of augmentation of RLS symptoms."
+    },
+    {
+     "src": "S3",
+     "quote": "We conditionally recommend the use of prevention strategies/lifestyle changes (such as reduction of alcohol and nicotine use)"
+    },
+    {
+     "src": "S3",
+     "quote": "Clinicians should only consider a trial of iron supplements if serum ferritin is < 50 mcg/ml and no acute or chronic inflammation is present, with close monitoring"
+    }
+   ],
+   "name": "Medicines for restless legs",
+   "use": "Restless legs that disturb sleep",
+   "watch": "Pramipexole and ropinirole need caution, because they can make restless legs worse. Iron should only be tried in certain people, with close checks.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline suggests intensive therapy aimed at speech. Helping the people around them listen well, in a quiet place, can be part of care too.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For people with Friedreich ataxia, we suggest the use of targeted intensive behavioral therapy for improving speech in individuals with dysarthria"
+    },
+    {
+     "src": "S3",
+     "quote": "interventions to improve the communication skills of listeners (i.e. communication partners of speakers with ataxia) could be incorporated into care plans. These include focused attention during conversations, communicating in quiet environments"
+    },
+    {
+     "src": "S3",
+     "quote": "For people with Friedreich ataxia, we suggest that pharmaceutical therapies are not used to treat dysarthria"
+    }
+   ],
+   "name": "Speech therapy",
+   "use": "Slurred speech",
+   "watch": "The guideline suggests not using medicines to treat speech.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline suggests these devices, which use a separate microphone. Another guideline said FM listening devices fitted by a hearing specialist may help everyday listening.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We suggest using remote-microphone listening devices over not using any devices for individuals with Friedreich ataxia with auditory deficits"
+    },
+    {
+     "src": "S2",
+     "quote": "FM-listening devices fitted by an audiologist may improve day-to-day listening and general communication in individuals with FRDA."
+    },
+    {
+     "src": "S3",
+     "quote": "We cannot recommend either the use or non-use of hearing aids (or cochlear implants) for individuals with Friedreich ataxia with auditory deficits"
+    }
+   ],
+   "name": "Remote-microphone listening devices",
+   "use": "Hearing problems",
+   "watch": "The guideline could not recommend for or against hearing aids or cochlear implants.",
+   "standing": "In use"
+  },
+  {
+   "text": "Medicines called antimuscarinics can be tried for an overactive bladder. If a lot of urine is regularly left behind, people may be taught to empty the bladder with a thin tube.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Exclusion of a concomitant urinary tract infection and assessment of post micturition residual urine is recommended prior to commencement of treatment"
+    },
+    {
+     "src": "S3",
+     "quote": "Antimuscarinic medications may be considered for people with Friedreich ataxia displaying overactive bladder symptoms"
+    },
+    {
+     "src": "S3",
+     "quote": "In a patient with persistently elevated post void residual volumes in excess of 100 mL, clean intermittent self-catheterization is indicated"
+    }
+   ],
+   "name": "Bladder treatments",
+   "use": "Urgency and trouble emptying the bladder",
+   "watch": "Infection and leftover urine should be checked for before treatment starts.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline suggests breathing support from a machine, without surgery. The aim is to help sleep, tiredness and heart function.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In individuals with Friedreich ataxia and sleep disordered breathing/sleep apnea and/or evidence of nocturnal hypoventilation, we suggest non-invasive ventilation be implemented to assist in fatigue; sleepiness; quality of night time sleep; blood gas parameters; and cardiac function"
+    }
+   ],
+   "name": "Breathing support at night",
+   "use": "Sleep apnoea or shallow breathing during sleep",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A Phase 3 trial is comparing it with a dummy treatment, to see how it affects symptoms and how safe it is. It was no longer recruiting when listed.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE3. Tests: Omaveloxolone, Placebo. Ages: 2 Years to 15 Years."
+    },
+    {
+     "src": "S37",
+     "quote": "The main goal of this study is to learn how omaveloxolone affects symptoms of FA and its safety in younger participants between the ages of 2 and 15 years old."
+    }
+   ],
+   "name": "Omaveloxolone in children",
+   "use": "Children and teenagers aged 2 to 15",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A Phase 3 trial is comparing this medicine, given under the skin, with a dummy treatment. It was recruiting when listed.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Status: RECRUITING. Phase: PHASE3. Tests: Nomlabofusp, Placebo. Ages: 12 Years to 40 Years. To evaluate the efficacy and safety of subcutaneous nomlabofusp in adult and pediatric subjects with Friedreich's ataxia"
+    }
+   ],
+   "name": "Nomlabofusp",
+   "use": "Friedreich ataxia in people aged 12 to 40",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A Phase 2 study is looking at the safety and effects of taking it every day for a long time. Everyone in it gets the medicine. It was recruiting when listed.",
+   "evidence": [
+    {
+     "src": "S47",
+     "quote": "An Open-Label Study of CTI-1601 in Subjects With Friedreich's Ataxia. Status: RECRUITING. Phase: PHASE2. Tests: CTI-1601. Ages: 2 Years to 60 Years. An open label study designed to evaluate the safety, PK, PD, and clinical effects of long-term daily administration of CTI-1601"
+    }
+   ],
+   "name": "CTI-1601",
+   "use": "Friedreich ataxia in people aged 2 to 60",
+   "watch": "With no comparison group, it is harder to tell what the medicine itself is doing.",
+   "standing": "In trials"
+  },
+  {
+   "text": "It uses a virus to carry a working frataxin gene to heart cells, given once into a vein. A Phase 2 trial comparing it with usual care was recruiting people aged 6 and over when listed.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "The study will evaluate up to three doses of single administration of LX2006 (AAVrh.10hFXN), an adeno-associated virus (AAV) gene therapy designed to intravenously deliver the human frataxin (hFXN) gene to cardiac cells"
+    },
+    {
+     "src": "S38",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: LX2006, Usual Care. Ages: 6 Years to any."
+    },
+    {
+     "src": "S38",
+     "quote": "evaluate the efficacy and safety of LX2006 gene therapy in participants with Friedreich ataxia (FA) cardiomyopathy (CM)"
+    }
+   ],
+   "name": "LX2006 gene therapy",
+   "use": "Heart muscle disease in Friedreich ataxia",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Two late-stage trials did not meet their main goals for the nervous system. A guideline says it does not make a significant difference to the nervous system or heart over time.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Both multi-center phase III randomized placebo controlled trials, the North American IONIA and the European MICONOS with their open-label extension studies did not meet their primary neurological endpoints"
+    },
+    {
+     "src": "S2",
+     "quote": "Studies to date indicate the use of Idebenone in individuals with FRDA does not result in significant changes to neurological or cardiac status over an extended period of time."
+    },
+    {
+     "src": "S2",
+     "quote": "it is not recommended that any pharmaceutical agent be routinely prescribed to individuals with FRDA"
+    }
+   ],
+   "name": "Idebenone",
+   "use": "Tested for the nervous system and the heart",
+   "watch": "The same guideline did not recommend routine use.",
+   "standing": "Stopped"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is autosomal recessive. This means a person has the condition when both of their copies of the FXN gene are changed. It affects boys and girls.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "FA is an autosomal-recessively inherited disorder. Ninety-five per cent of FA patients are homozygous for unstable guanine-adenine-adenine (GAA) expansions in the first intron of the frataxin gene"
+    },
+    {
+     "src": "S9",
+     "quote": "It is due to homozygous/compound heterozygous mutations in FXN. This gene encodes frataxin"
+    },
+    {
+     "src": "S39",
+     "quote": "FA usually begins in childhood or adolescence. It affects both boys and girls."
+    }
+   ],
+   "q": "How is it passed on?"
+  },
+  {
+   "text": "No. A carrier has one changed copy of the gene and is healthy. About 1 in 85 people of Caucasian background is a carrier.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Heterozygous carriers are clinically healthy."
+    },
+    {
+     "src": "S2",
+     "quote": "has a carrier frequency of 1 in 85 in individuals of Caucasian background"
+    }
+   ],
+   "q": "Do carriers get ill?"
+  },
+  {
+   "text": "The closest relative should be tested first. A genetics specialist or counsellor can guide the family.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Carrier testing should be first undertaken on the closest relative."
+    },
+    {
+     "src": "S2",
+     "quote": "Referral to a clinical geneticist or genetic counselor should be considered on diagnosis of FRDA."
+    }
+   ],
+   "q": "Who in the family should have carrier testing first?"
+  },
+  {
+   "text": "The experts who wrote one guideline did not agree about testing children with no symptoms. They say requests are best looked at case by case. They advise seeing an experienced team to talk through the benefits and risks. Children who are mature enough should be part of the decision.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Requests for pre-symptomatic genetic testing are best managed on a case-by-case basis"
+    },
+    {
+     "src": "S2",
+     "quote": "The committee did not reach consensus on the issue of whether it is appropriate to conduct presymptomatic testing in a minor. Where a request for presymptomatic testing in a minor occurs, the individual/family should be referred to a team with expertise in this field for discussion about pre-symptomatic genetic testing in which the risks and benefits of pre-symptomatic genetic diagnosis are put forward."
+    },
+    {
+     "src": "S2",
+     "quote": "Minors who have the maturity to do so, should be involved in the decision as to whether or not they are tested."
+    }
+   ],
+   "q": "Should a brother or sister with no symptoms be tested?"
+  },
+  {
+   "text": "Yes. Their partner can be offered a carrier test, ideally before pregnancy. The result helps a counsellor explain the chance of having a child with the condition.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The availability of testing for carrier status of reproductive partners should be made known to couples where one member has FRDA. If testing is requested, the carrier status of the unaffected partner should be established prior to conception in order to advise the couple of the risk of having a child with FRDA and to offer appropriate counseling."
+    }
+   ],
+   "q": "Can a person with Friedreich ataxia find out the chance for their own children?"
+  },
+  {
+   "text": "Only partly. More repeats usually mean an earlier start and a faster course. But repeat number explains only about 50% of the differences in the age symptoms start.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Longer expansions usually result in a more severe phenotype with an earlier onset, faster progression and a higher rate of non-neurological features"
+    },
+    {
+     "src": "S10",
+     "quote": "However, the variability in age of onset depends not only on the repeat number (50%), but also on modifier genes"
+    }
+   ],
+   "q": "Does the number of repeats tell us what will happen?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Many people with Friedreich ataxia have successful academic careers. Tests have found differences in thinking, such as attention and working memory. One review says these do not significantly interfere with education or social life. A guideline says any effect on school skills should be considered.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "systematic neuropsychological studies revealed wide-spread abnormalities of information processing, visuoconstructive and visuospatial capacity, verbal fluency, motor and mental reaction times, concept formation, sustained volitional attention, working memory"
+    },
+    {
+     "src": "S10",
+     "quote": "the deficits do not significantly interfere with education or social life. Many patients successfully pursue academic careers."
+    },
+    {
+     "src": "S2",
+     "quote": "The impact of cognitive capacity on academic skills should be considered in academic environments."
+    }
+   ],
+   "title": "School and study"
+  },
+  {
+   "text": "Walking for as long as possible is good for overall health and wellbeing. Walking aids should be considered for people who walk but are at risk of falling or afraid of it. The guideline says it is important that exercise is enjoyable and can be kept up.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Facilitating ambulant mobility for as long as possible is advantageous to the overall health and well-being of the individual"
+    },
+    {
+     "src": "S3",
+     "quote": "Gait aids should be considered for ambulant people with Friedreich ataxia who are at risk of, or fearful of falling."
+    },
+    {
+     "src": "S3",
+     "quote": "These papers highlight the importance of prescribing exercise programs that are enjoyable, motivating and sustainable"
+    }
+   ],
+   "title": "Staying active"
+  },
+  {
+   "text": "A wheelchair should be chosen and fitted by a trained professional. Home, school, work and places you go should be looked at first. Keeping the skill of moving safely from seat to seat is important.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Individuals who require a wheelchair for mobility should have these prescribed and customized by a trained clinician."
+    },
+    {
+     "src": "S2",
+     "quote": "Prescription of a manual or powered wheelchair or scooter should be preceded by an assessment of the home/school/work and community environment the equipment will be used in."
+    },
+    {
+     "src": "S3",
+     "quote": "it is essential that individuals with Friedreich ataxia maintain the capacity to transfer safely and independently for as long as possible"
+    }
+   ],
+   "title": "Using a wheelchair"
+  },
+  {
+   "text": "Regular counselling may help people adjust to changes, and may help prevent depression. If depression does happen, it should be treated with counselling, medicine or both.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Individuals with FRDA may benefit from regular counseling to assist in adjusting to transitional events and possibly prevent the emergence of related depression."
+    },
+    {
+     "src": "S2",
+     "quote": "Individuals with FRDA identified with depression should be treated with established interventions including counseling +/− pharmacological agents."
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "Saving energy, good sleep habits, lowering stress, relaxation and talking therapy may help. So may an activity programme.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "We suggest behavioral management (mindfulness, energy conservation, use of assistive devices, sleep hygiene, stress reduction, cognitive behavioral therapy, relaxation, avoiding multitasking) may assist in managing fatigue in individuals with Friedreich ataxia"
+    },
+    {
+     "src": "S3",
+     "quote": "We suggest a physical activity program be used to manage fatigue in individuals with Friedreich ataxia"
+    }
+   ],
+   "title": "Managing tiredness"
+  },
+  {
+   "text": "Most people with Friedreich ataxia can have a vaginal birth. A heart specialist should keep close watch throughout. Risk is higher for the mother and baby if the heart's pumping is reduced, so it helps to talk before pregnancy. Breastfeeding is generally encouraged, though effects of omaveloxolone on a breastfed baby are unknown.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Most patients with FRDA can deliver vaginally"
+    },
+    {
+     "src": "S2",
+     "quote": "Women with FRDA should have close monitoring by a cardiologist during pregnancy."
+    },
+    {
+     "src": "S3",
+     "quote": "Women with Friedreich ataxia and a reduction in left ventricular ejection fraction should be advised that pregnancy could result in cardiac decompensation and a greater maternal and fetal risk"
+    },
+    {
+     "src": "S8",
+     "quote": "Breastfeeding is encouraged, even for those taking cardiac medications."
+    },
+    {
+     "src": "S50",
+     "quote": "The effects on milk production and the breastfed infant are unknown."
+    },
+    {
+     "src": "S8",
+     "quote": "All patients should be counseled on pregnancy risk"
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Omaveloxolone may make hormonal contraception work less well. People taking it are advised not to rely on the pill, patch, ring or implant. A review on pregnancy says coils (intrauterine devices) are safe in people with Friedreich ataxia.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "SKYCLARYS may decrease the efficacy of hormonal contraceptives"
+    },
+    {
+     "src": "S51",
+     "quote": "Advise patients to avoid concomitant use with combined hormonal contraceptives (e.g., pill, patch, ring), implants, and progestin only pills."
+    },
+    {
+     "src": "S8",
+     "quote": "contraception should be discussed, highlighting the safety of intrauterine devices"
+    }
+   ],
+   "title": "Contraception"
+  },
+  {
+   "text": "Sexual difficulties can have a big effect on quality of life. Asking about them should be part of routine care, so it is fine to raise it.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Sexual dysfunction in individuals with Friedreich ataxia can have a profound effect on quality of life. Evaluation of sexual function should form part of the routine care of an individual with Friedreich ataxia"
+    }
+   ],
+   "title": "Relationships and sex"
+  },
+  {
+   "text": "The condition usually starts in childhood and goes on through life. Both children's and adult specialists are needed over time.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Although it usually presents in childhood, it continues throughout life, thus requiring expertise from both pediatric and adult subspecialist in order to provide optimal management."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does idebenone help?",
+   "a": {
+    "text": "One review said the evidence seemed to suggest people should be treated with idebenone. It thought idebenone may reduce heart thickening and, at higher doses, improve how the nervous system works. It also said large trials were still needed.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "available evidence () seems to suggest that patients with FRDA should be treated with idebenone, because it is well tolerated and may reduce cardiac hypertrophy and, at higher doses (up to 45 mg/kg), also improve neurological function, but large controlled clinical trials are still needed"
+     }
+    ]
+   },
+   "b": {
+    "text": "A guideline said idebenone does not make a significant difference to the nervous system or heart over time. A trial in seventy children and teenagers found no significant benefit for either over 6 months.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Studies to date indicate the use of Idebenone in individuals with FRDA does not result in significant changes to neurological or cardiac status over an extended period of time."
+     },
+     {
+      "src": "S22",
+      "quote": "Seventy ambulatory pediatric patients (age, 8-18 years)"
+     },
+     {
+      "src": "S22",
+      "quote": "Idebenone did not significantly alter neurological function in Friedreich ataxia during the 6-month study."
+     },
+     {
+      "src": "S29",
+      "quote": "Idebenone did not decrease LV hypertrophy or improve cardiac function in subjects with FRDA. The present study does not provide evidence of benefit in this cohort over a 6-month treatment period."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should a curved spine be operated on?",
+   "a": {
+    "text": "One statement in the guideline says surgery may be considered for curves over 40°.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "People with Friedreich ataxia with a scoliosis > 40° may be considered appropriate for surgical correction"
+     }
+    ]
+   },
+   "b": {
+    "text": "A recommendation in the same guideline suggests not choosing surgery over other care. Expert opinion is that other care, including a brace during fast growth (age 10 to 16), may help avoid or delay an operation.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "We suggest surgery should not be used over conservative therapy for individuals with scoliosis and Friedreich ataxia. Expert opinion suggests that conservative therapy, including the use of bracing during the time of rapid growth in children/adolescents (age 10 to 16 years), may assist in avoiding or delaying surgery"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does changing food and drink help swallowing?",
+   "a": {
+    "text": "The first guideline, from 2014, said advice on changing the diet may help people with swallowing problems.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Instruction in dietary modification may be beneficial for individuals with dysphagia."
+     },
+     {
+      "src": "S3",
+      "quote": "In 2014, identifying the requirement for FRDA-specific clinical management guidelines, 39 international expert clinicians wrote the first iteration of the Consensus Clinical Management Guidelines for Friedreich ataxia"
+     }
+    ]
+   },
+   "b": {
+    "text": "The updated guideline could not recommend for or against changed diets or thickened drinks.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "we cannot recommend either modified diets/thickened fluids or no diet modification to improve swallow safety"
+     },
+     {
+      "src": "S3",
+      "quote": "This paper describes the application of this approach in developing the updated iteration of clinical management guidelines for FRDA."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is it?",
+   "a": {
+    "text": "The international guideline says about 1 in 29,000 people with Caucasian ancestry.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "affecting approximately 1 in 29,000 individuals with Caucasian ancestry"
+     }
+    ]
+   },
+   "b": {
+    "text": "A US review says between 1 in 50,000 and 1 in 100,000 people in the USA. The two figures count different groups of people.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "affects 1 in 50,000-100,000 individuals in the USA"
+     },
+     {
+      "src": "S3",
+      "quote": "affecting approximately 1 in 29,000 individuals with Caucasian ancestry"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Which specialists will we see, and who is our main contact?",
+    "What did the genetic test show, and what can it tell us?",
+    "Which checks do we need now, and when is the next one?",
+    "Who in the family could be offered genetic counselling?"
+   ]
+  },
+  {
+   "when": "Talking about treatment",
+   "qs": [
+    "Which treatments could be suitable now, and what would we hope to see?",
+    "What side effects and blood tests should we plan for?",
+    "Are there any trials we could ask about?",
+    "Which exercises should we do, and how do we stay safe?"
+   ]
+  },
+  {
+   "when": "Planning ahead",
+   "qs": [
+    "Which symptoms should make us call you, and which need emergency care?",
+    "What support can we ask for at school, college or work?",
+    "How will care move from the children's team to the adult team?",
+    "Where can we all get emotional support?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not really understood why a lack of frataxin affects the nervous system so much.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "It is currently not really understood why frataxin deficiency especially targets the nervous system."
+    }
+   ]
+  },
+  {
+   "text": "How well omaveloxolone works, and how safe it is, in children aged 2 to 15 is still being studied.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "The main goal of this study is to learn how omaveloxolone affects symptoms of FA and its safety in younger participants between the ages of 2 and 15 years old."
+    }
+   ]
+  },
+  {
+   "text": "Some people taking omaveloxolone had a rise in BNP, a blood marker linked to the heart. It is unclear whether the medicine or the condition caused this.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "Whether the elevations in BNP in Study 1 are related to SKYCLARYS or cardiac disease associated with Friedreich's ataxia is unclear."
+    }
+   ]
+  },
+  {
+   "text": "There is not enough information about taking omaveloxolone in pregnancy.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "There are no adequate data on the developmental risks associated with the use of SKYCLARYS in pregnant women."
+    }
+   ]
+  },
+  {
+   "text": "No treatment has been proven to help the heart while there are no symptoms and it still pumps normally.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "There is no therapy with proven cardiac benefits for asymptomatic people with Friedreich ataxia with echocardiographic or cardiac magnetic resonance findings of either a normal heart or increased left ventricular wall thickness but normal ejection fraction"
+    }
+   ]
+  },
+  {
+   "text": "Much of the advice on care rests on limited evidence, because there have been few large studies.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In particular, the lack of adequately powered studies means that many management recommendations are based on low-certainty evidence."
+    }
+   ]
+  }
+ ]
+}

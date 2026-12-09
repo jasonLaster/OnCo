@@ -1,3 +1,4 @@
+import { generatedPages } from "@/data/rare/generated";
 import { graph } from "./graph";
 import type { Entity, Kind } from "./schema";
 
@@ -9,6 +10,8 @@ import type { Entity, Kind } from "./schema";
 const HUBS = [
   { slug: "tuberous-sclerosis-complex", hub: "tuberous-sclerosis-complex" },
   { slug: "cloves-syndrome", hub: "cloves-syndrome" },
+  // Written by scripts/rare/pipeline.ts.
+  ...generatedPages.map((p) => ({ slug: p.slug, hub: p.slug })),
 ];
 
 /** The kinds in reading order, with the heading each has on a disease page. */

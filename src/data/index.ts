@@ -400,6 +400,7 @@ import { monitorsOrphans } from "./companies-monitors-2026-11-orphans";
 import { clovesPapers, clovesTerms, clovesTrials } from "./rare/cloves";
 import { tscOrganPapers, tscOrganTerms } from "./rare/tsc-organs";
 import { tscCoreTerms, tscPapers } from "./rare/tsc-core";
+import { generatedTerms, rareHub } from "./rare/generated";
 import { tscCareEntities } from "./rare/tsc-care";
 import { hereditarySyndromesGaps2026, hereditaryTestCompaniesGaps2026, hereditaryTestsGaps2026 } from "./hereditary-gaps-2026-11";
 import { monitorsSbirA } from "./companies-monitors-2026-11-sbir-a";
@@ -706,7 +707,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...companiesSponsorsWave3, ...companiesCooperativeGroups, ...companiesCooperativeGroupsMigrated,
   ...companiesMakersWave4,
   ...companiesNew2026Antibodies, ...companiesNew2026Radiopharma, ...companiesNew2026CellGene, ...companiesNew2026SmallMolecule, ...companiesNew2026DxAi, ...companiesNew2026Sponsors, ...companiesPortfolioMonitors, ...companiesInvictus,
-  ...clovesTerms, ...clovesTrials, ...clovesPapers, ...tscOrganTerms, ...tscOrganPapers, ...tscCoreTerms, ...tscPapers, ...tscCareEntities,
+  ...clovesTerms, ...clovesTrials, ...clovesPapers, ...tscOrganTerms, ...tscOrganPapers, ...tscCoreTerms, ...tscPapers, ...tscCareEntities, ...generatedTerms, rareHub,
   ...companies202612, ...tests202612, ...papers202612,
   ...hereditarySyndromesGaps2026, ...hereditaryTestCompaniesGaps2026, ...hereditaryTestsGaps2026,
   ...monitorsEdgarA, ...monitorsEdgarB, ...monitorsOrphans, ...monitorsSbirA, ...monitorsSbirB, ...monitorsSbirC, ...monitorsSbirD,

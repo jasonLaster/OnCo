@@ -7,10 +7,14 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 9 December 2026
+- Rare disease pages in depth: warning signs, check-ups, treatments, trials and questions to ask
 - Tuberous sclerosis complex in depth, and two companies: Humane Genomics and Genomic Expression
 - Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
 
 ### 8 December 2026
+- Check-up tables on the rare disease pages name their source once
+- Rare disease pages in depth: what needs help now, what happens by age, check-ups, treatments, trials and questions to ask
+- Tuberous sclerosis complex in depth, and two companies: Humane Genomics and Genomic Expression
 - Rare disease records have a tag page that says what they are
 - Tuberous sclerosis pages: cancer questions keep their cancer answers, and the birth figure uses its published correction
 - Tuberous sclerosis complex: treatments, trials, clinics and charities

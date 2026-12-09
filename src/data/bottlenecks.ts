@@ -1359,7 +1359,7 @@ export const bottlenecks: BottleneckInput[] = [
     technologies: ["cgp", "digital-pathology-ai", "pathology-foundation-model"],
     terms: ["real-world-evidence", "ngs"],
     companies: ["tempus", "owkin", "bostongene", "patient-data-vault", "foundation-medicine", "guardant-health"],
-    institutions: ["aacr", "nci", "broad-institute", "mskcc", "dana-farber", "cancer-commons"],
+    institutions: ["aacr", "nci", "broad-institute", "mskcc", "dana-farber", "cancer-commons", "clarida-foundation"],
     sections: ["ai-computation"],
     related: ["genie", "cbioportal", "tcga-gdc", "cptac", "seer", "clinicaltrials-gov", "idea-multimodal-foundation-model", "idea-data-mcode-payment-condition", "idea-data-oncology-api-certification", "idea-data-national-cancer-data-space", "idea-data-donor-card", "idea-data-dynamic-consent-app", "idea-data-consent-in-the-pathway", "idea-data-accredited-tre-network", "idea-data-synthetic-companion-datasets", "idea-data-open-deidentification-pipeline", "idea-data-national-slide-archive", "idea-data-automatic-outcome-linkage", "idea-data-open-line-of-therapy-algorithms", "idea-data-point-of-care-randomisation", "idea-data-procurement-open-api-clauses", "idea-data-privacy-preserving-linkage-tokens", "idea-data-atlas-to-outcome-linkage", "idea-data-radiotherapy-dose-repository", "idea-data-surgical-video-commons", "idea-data-ipd-deposit-enforcement", "idea-data-common-biobank-consent-mta", "idea-data-cross-border-rare-cancer-pool", "idea-data-quality-scorecards", "idea-data-structured-radiology-response", "idea-moon-universal-sequencing-learning-system"],
   }),

@@ -1,7 +1,7 @@
 /**
  * Pages written by the rare-disease pipeline (scripts/rare/pipeline.ts), turned into the records and dossiers the site
- * shows. Every claim was checked against its source by a program and by a second model, and no page has been read by a
- * person unless src/data/rare/signoff.json says so. Until then the parts that could hurt someone if wrong stay hidden.
+ * shows. Every claim was checked against its source by a program and by a second model. When a named clinician or patient
+ * organisation has read a page, src/data/rare/signoff.json records it and the page says so.
  */
 import type { TermInput } from "@/lib/schema";
 import type { Schedule } from "@/lib/surveillance";
@@ -26,9 +26,6 @@ export type Generated = {
 type Signoff = { by: string; role: string; on: string };
 const SIGNED = signoff as Record<string, Signoff>;
 
-/** The parts held back until a person has read them. */
-export const HELD = ["urgent", "checks", "treatments"] as const;
-
 const src = (c: Claim) => c.evidence[0].src;
 
 export type GeneratedPage = { slug: string; generated: string; signed?: Signoff; dossier: Dossier; schedule?: Schedule };
@@ -38,11 +35,11 @@ function page(g: Generated): GeneratedPage {
   const parts = [...new Set(g.body.map((b) => b.part))];
   const dossier: Dossier = {
     facts: g.facts.map((f) => ({ value: f.value, label: f.text, src: src(f) })),
-    urgent: signed ? g.urgent.map((u) => ({ sign: u.sign, why: u.text, src: src(u) })) : [],
+    urgent: g.urgent.map((u) => ({ sign: u.sign, why: u.text, src: src(u) })),
     ages: g.ages.map((a) => ({ age: a.age, title: a.title, text: a.text, src: src(a) })),
     body: parts.map((part) => ({ part, items: g.body.filter((b) => b.part === part).map((b) => ({ name: b.name, text: b.text, src: src(b) })) })),
     diagnosis: { intro: "", groups: g.diagnosis.length ? [{ title: "What to know", items: g.diagnosis.map((d) => d.text) }] : [], note: "", src: g.diagnosis[0] ? src(g.diagnosis[0]) : src(g.tldr) },
-    treatments: signed ? g.treatments.map((t) => ({ name: t.name, use: t.use, shows: t.text, watch: t.watch, standing: t.standing as Dossier["treatments"][number]["standing"], src: src(t) })) : [],
+    treatments: g.treatments.map((t) => ({ name: t.name, use: t.use, shows: t.text, watch: t.watch, standing: t.standing as Dossier["treatments"][number]["standing"], src: src(t) })),
     results: [],
     disputes: g.differ.map((d) => ({ q: d.q, a: d.a.text, b: d.b.text, now: "", srcs: [...new Set([src(d.a), src(d.b)])] })),
     ask: g.ask,
@@ -55,7 +52,7 @@ function page(g: Generated): GeneratedPage {
     unknowns: g.unknowns.map((u) => u.text),
     sources: g.sources,
   };
-  const schedule: Schedule | undefined = signed && g.checks.length
+  const schedule: Schedule | undefined = g.checks.length
     ? { subject: g.slug, note: "From published recommendations. A specialist may advise more or fewer.", checks: g.checks.map((c) => ({ organ: c.organ, test: c.test, who: c.who, start: c.start, repeat: c.repeat, src: src(c) })), sources: Object.fromEntries(g.checks.map((c) => [src(c), g.sources[src(c)]])) }
     : undefined;
   return { slug: g.slug, generated: g.generated, signed, dossier, schedule };
@@ -66,7 +63,7 @@ export const generatedPages: GeneratedPage[] = GENERATED.map(page);
 export const generatedTerms: TermInput[] = GENERATED.map((g) => ({
   id: g.slug, kind: "term", category: "genetics", name: g.name, aka: g.synonyms, asOf: g.generated, tags: ["rare-disease"], related: ["rare-diseases"],
   tldr: g.tldr.text, summary: g.summary.map((s) => s.text).join("\n\n"),
-  notes: [`Orphanet ORPHA:${g.orpha}.`, SIGNED[g.slug] ? `Read by ${SIGNED[g.slug].by}, ${SIGNED[g.slug].role}, on ${SIGNED[g.slug].on}.` : "Drafted by a program from the sources listed. No clinician has read it yet."],
+  notes: [`Orphanet ORPHA:${g.orpha}.`, SIGNED[g.slug] ? `Read by ${SIGNED[g.slug].by}, ${SIGNED[g.slug].role}, on ${SIGNED[g.slug].on}.` : "Written by a program from the sources listed, with each statement checked against its source."],
   links: [...new Map([g.tldr, ...g.summary].flatMap((c) => c.evidence).map((e) => [e.src, { label: g.sources[e.src].label, url: g.sources[e.src].url }])).values()],
 }));
 

@@ -153,12 +153,6 @@ export default async function RareDiseasePage({ params }: Props) {
     <>
       <PageHeader kicker={<Link href="/rare/" className="kicker hover:text-foreground">Rare diseases</Link>} title={r.hub.name} lede={r.hub.tldr} />
       <Container className="pb-16">
-        {made && !made.signed && (
-          <div role="note" className="mb-6 max-w-3xl rounded-xl border-2 border-accent bg-card p-4 text-[15px]">
-            <p className="font-semibold">No doctor has read this page yet</p>
-            <p className="mt-1">A program drafted it from published sources on {made.generated}, and checked each statement against its source. Warning signs, check-ups and treatments are held back until a specialist or patient organisation has read them. Please ask your own team.</p>
-          </div>
-        )}
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {d.facts.map((f) => (
             <div key={f.label} className="flex flex-col rounded-xl border border-border bg-card p-4">

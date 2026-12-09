@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-02",
+ "checked": "2026-12-09",
  "source": {
   "label": "CIViC: accepted assertions",
   "url": "https://civicdb.org/assertions/home"
  },
  "method": "CIViC GraphQL API (https://civicdb.org/api/graphql): every assertion with status accepted, the curated summary claims (predictive, diagnostic, prognostic, oncogenic, predisposing) built from several evidence items, with AMP/ASCO/CAP tier where given. One item per assertion: molecular profile, genes, disease and therapies. CC0 1.0.",
- "total": 195,
+ "total": 197,
  "licence": "CC0 1.0",
  "items": [
   {
@@ -2464,6 +2464,19 @@
    "therapies": []
   },
   {
+   "id": 272,
+   "name": "AID272",
+   "url": "https://civicdb.org/assertions/272/summary",
+   "type": "ONCOGENIC",
+   "significance": "LIKELY_BENIGN",
+   "profile": "FGFR3 G697C",
+   "genes": [
+    "FGFR3"
+   ],
+   "disease": "Cancer",
+   "therapies": []
+  },
+  {
    "id": 273,
    "name": "AID273",
    "url": "https://civicdb.org/assertions/273/summary",
@@ -2575,6 +2588,19 @@
    "therapies": [
     "Cetuximab"
    ]
+  },
+  {
+   "id": 292,
+   "name": "AID292",
+   "url": "https://civicdb.org/assertions/292/summary",
+   "type": "ONCOGENIC",
+   "significance": "ONCOGENIC",
+   "profile": "FGFR3 R248C",
+   "genes": [
+    "FGFR3"
+   ],
+   "disease": "Cancer",
+   "therapies": []
   },
   {
    "id": 295,

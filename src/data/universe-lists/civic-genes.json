@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02",
+ "checked": "2026-12-09",
  "source": {
   "label": "CIViC: genes with accepted clinical evidence (levels A and B)",
   "url": "https://civicdb.org/features/home"
@@ -7,7 +7,7 @@
  "method": "CIViC GraphQL API (https://civicdb.org/api/graphql): every accepted evidence item, grouped by the gene of its molecular profile (a gene feature, or each named partner gene of a fusion feature); one item per gene, with its accepted evidence count and the count at each evidence level (A validated to E inferential); kept when at least one item is level A (validated) or B (clinical evidence). Fusions count for both partner genes. CIViC content is CC0 1.0; cite Griffith et al., Nat Genet 2017.",
  "total": 351,
  "genesAnyLevel": 538,
- "evidenceItems": 5032,
+ "evidenceItems": 5039,
  "licence": "CC0 1.0",
  "items": [
   {
@@ -75,10 +75,10 @@
    "name": "KRAS",
    "id": 30,
    "url": "https://civicdb.org/features/30/summary",
-   "evidence": 201,
+   "evidence": 202,
    "levels": {
     "A": 8,
-    "B": 95,
+    "B": 96,
     "C": 33,
     "D": 64,
     "E": 1
@@ -151,12 +151,12 @@
    "name": "FGFR3",
    "id": 23,
    "url": "https://civicdb.org/features/23/summary",
-   "evidence": 81,
+   "evidence": 87,
    "levels": {
-    "A": 1,
+    "A": 2,
     "B": 6,
     "C": 10,
-    "D": 64
+    "D": 69
    }
   },
   {
@@ -200,10 +200,10 @@
    "name": "NRAS",
    "id": 36,
    "url": "https://civicdb.org/features/36/summary",
-   "evidence": 61,
+   "evidence": 62,
    "levels": {
     "A": 2,
-    "B": 26,
+    "B": 27,
     "C": 22,
     "D": 11
    }

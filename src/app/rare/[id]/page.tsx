@@ -104,7 +104,12 @@ function Records({ items }: { items: Entity[] }) {
   );
 }
 
-const NAV = [["urgent", "Get help now"], ["how", "What causes it"], ["ages", "By age"], ["body", "In the body"], ["checks", "Check-ups"], ["diagnosis", "Diagnosis"], ["treatments", "Treatments"], ["trials", "Trials"], ["hospitals", "Hospitals"], ["family", "Family"], ["living", "Living with it"], ["differ", "Where experts differ"], ["ask", "Questions to ask"], ["help", "Find help"], ["history", "History"], ["unknown", "Not yet known"], ["all", "Everything"]] as const;
+const NAV = [
+  ["Understand it", [["how", "Causes"], ["diagnosis", "Diagnosis"], ["body", "In the body"], ["ages", "By age"]]],
+  ["Care", [["treatments", "Treatments"], ["checks", "Check-ups"], ["urgent", "Emergency signs"], ["ask", "Questions to ask"]]],
+  ["Life", [["family", "Family and genetics"], ["living", "Day-to-day life"], ["help", "Support"], ["hospitals", "Clinics"]]],
+  ["Research", [["trials", "Trials"], ["differ", "Where experts disagree"], ["unknown", "Not yet known"], ["history", "History"], ["all", "Everything"]]],
+] as const;
 
 export default async function RareDiseasePage({ params }: Props) {
   const { id } = await params;
@@ -162,15 +167,17 @@ export default async function RareDiseasePage({ params }: Props) {
             </div>
           ))}
         </dl>
-        <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2">
-          {NAV.filter(([k]) => has[k]).map(([k, label]) => <a key={k} href={`#${k}`} className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-border-strong hover:bg-surface">{label}</a>)}
+        <nav aria-label="On this page" className="mt-5 space-y-2">
+          {NAV.map(([group, items]) => {
+            const shown = items.filter(([k]) => has[k]);
+            return shown.length > 0 && (
+              <div key={group} className="flex flex-wrap items-center gap-2">
+                <span className="w-28 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted">{group}</span>
+                {shown.map(([k, label]) => <a key={k} href={`#${k}`} className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-border-strong hover:bg-surface">{label}</a>)}
+              </div>
+            );
+          })}
         </nav>
-
-        <Part show={has.urgent} id="urgent" title="When to get help now">
-          <ul className="divide-y divide-border rounded-xl border-2 border-accent bg-card">
-            {d.urgent.map((u) => <li key={u.sign} className="p-4"><p className="font-semibold">{u.sign}</p><p className="mt-0.5 text-[15px]">{u.why}</p><Source d={d} k={u.src} /></li>)}
-          </ul>
-        </Part>
 
         <Part show={has.how} id="how" title="What causes it">
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -179,18 +186,16 @@ export default async function RareDiseasePage({ params }: Props) {
           <p className="mt-2"><Source d={d} k={d.how.src} /></p>
         </Part>
 
-        <Part show={has.ages} id="ages" title="What can happen, by age">
-          <p className="mb-4 max-w-3xl text-sm text-muted">No one has everything here, and many people have only a few.</p>
-          <ol className="relative ms-2 space-y-6 border-s-2 border-border ps-6">
-            {d.ages.map((a) => (
-              <li key={a.age + a.title} className="relative before:absolute before:-start-[31px] before:top-1.5 before:h-3 before:w-3 before:rounded-full before:bg-accent-solid">
-                <p className="kicker">{a.age}</p>
-                <p className="font-semibold">{a.ref && href(a.ref) ? <Link href={href(a.ref)!} className="hover:underline">{a.title}</Link> : a.title}</p>
-                <p className="max-w-2xl text-[15px]">{a.text}</p>
-                <Source d={d} k={a.src} />
-              </li>
+        <Part show={has.diagnosis} id="diagnosis" title="How it is diagnosed">
+          <p className="max-w-3xl text-[15px]">{d.diagnosis.intro}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {d.diagnosis.groups.map((g) => (
+              <div key={g.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{g.title}</h3><ul className="mt-2 list-disc space-y-1 ps-5 text-[15px]">{g.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
             ))}
-          </ol>
+          </div>
+          {d.alike.length > 0 && <h3 className="mt-6 font-semibold">What else it could be</h3>}
+          <dl className="mt-2 grid gap-3 sm:grid-cols-2">{d.alike.map((a) => <div key={a.name} className="rounded-xl border border-border p-4"><dt className="font-medium">{a.name}</dt><dd className="text-[15px]">{a.tell}</dd><dd><Source d={d} k={a.src} /></dd></div>)}</dl>
+          <p className="mt-3 text-sm">{d.diagnosis.note} <Source d={d} k={d.diagnosis.src} /></p>
         </Part>
 
         <Part show={has.body} id="body" title="What it can do in the body">
@@ -217,23 +222,18 @@ export default async function RareDiseasePage({ params }: Props) {
           {d.body.some((b) => b.items.some((x) => x.pct !== undefined)) && <p className="mt-3 text-sm text-muted">Shares come from specialist clinics and registries, which see more severe cases, so they can overstate how common a feature is.</p>}
         </Part>
 
-        {sched && (
-          <Section id="checks" title="Check-ups: what, and how often">
-            <p className="mb-3 max-w-3xl text-sm text-muted">{sched.note} {Object.values(sched.sources).map((x) => <a key={x.url} href={x.url} rel="noopener" className="underline">{x.label}</a>)}</p>
-            <StaticTable rows={checks} columns={CHECK_COLS} noun="checks" scroll />
-          </Section>
-        )}
-
-        <Part show={has.diagnosis} id="diagnosis" title="How it is diagnosed">
-          <p className="max-w-3xl text-[15px]">{d.diagnosis.intro}</p>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {d.diagnosis.groups.map((g) => (
-              <div key={g.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{g.title}</h3><ul className="mt-2 list-disc space-y-1 ps-5 text-[15px]">{g.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
+        <Part show={has.ages} id="ages" title="What to expect at each age">
+          <p className="mb-4 max-w-3xl text-sm text-muted">No one has everything here, and many people have only a few.</p>
+          <ol className="relative ms-2 space-y-6 border-s-2 border-border ps-6">
+            {d.ages.map((a) => (
+              <li key={a.age + a.title} className="relative before:absolute before:-start-[31px] before:top-1.5 before:h-3 before:w-3 before:rounded-full before:bg-accent-solid">
+                <p className="kicker">{a.age}</p>
+                <p className="font-semibold">{a.ref && href(a.ref) ? <Link href={href(a.ref)!} className="hover:underline">{a.title}</Link> : a.title}</p>
+                <p className="max-w-2xl text-[15px]">{a.text}</p>
+                <Source d={d} k={a.src} />
+              </li>
             ))}
-          </div>
-          {d.alike.length > 0 && <h3 className="mt-6 font-semibold">What else it could be</h3>}
-          <dl className="mt-2 grid gap-3 sm:grid-cols-2">{d.alike.map((a) => <div key={a.name} className="rounded-xl border border-border p-4"><dt className="font-medium">{a.name}</dt><dd className="text-[15px]">{a.tell}</dd><dd><Source d={d} k={a.src} /></dd></div>)}</dl>
-          <p className="mt-3 text-sm">{d.diagnosis.note} <Source d={d} k={d.diagnosis.src} /></p>
+          </ol>
         </Part>
 
         <Part show={has.treatments} id="treatments" title="Treatments">
@@ -242,7 +242,47 @@ export default async function RareDiseasePage({ params }: Props) {
           <div className="mt-3 grid gap-4 md:grid-cols-2">{d.results.map((x) => <Result key={x.title} d={d} r={x} />)}</div>
         </Part>
 
-        <Part show={has.trials} id="trials" title="Trials">
+        {sched && (
+          <Section id="checks" title="Regular check-ups">
+            <p className="mb-3 max-w-3xl text-sm text-muted">{sched.note} {Object.values(sched.sources).map((x) => <a key={x.url} href={x.url} rel="noopener" className="underline">{x.label}</a>)}</p>
+            <StaticTable rows={checks} columns={CHECK_COLS} noun="checks" scroll />
+          </Section>
+        )}
+
+        <Part show={has.urgent} id="urgent" title="Emergency warning signs">
+          <ul className="divide-y divide-border rounded-xl border-2 border-accent bg-card">
+            {d.urgent.map((u) => <li key={u.sign} className="p-4"><p className="font-semibold">{u.sign}</p><p className="mt-0.5 text-[15px]">{u.why}</p><Source d={d} k={u.src} /></li>)}
+          </ul>
+        </Part>
+
+        <Part show={has.ask} id="ask" title="Questions to ask your doctor">
+          <div className="grid gap-4 md:grid-cols-3">
+            {d.ask.map((a) => <div key={a.when} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{a.when}</h3><ul className="mt-2 list-disc space-y-2 ps-5 text-[15px]">{a.qs.map((q) => <li key={q}>{q}</li>)}</ul></div>)}
+          </div>
+        </Part>
+
+        <Part show={has.family} id="family" title="Family and genetics">
+          <dl className="grid gap-3 md:grid-cols-2">{d.family.map((f) => <div key={f.q} className="rounded-xl border border-border bg-card p-4"><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-[15px]">{f.a}</dd><dd><Source d={d} k={f.src} /></dd></div>)}</dl>
+        </Part>
+
+        <Part show={has.living} id="living" title="Day-to-day life">
+          <div className="grid gap-3 md:grid-cols-2">{d.living.map((l) => <div key={l.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{l.title}</h3><p className="mt-1 text-[15px]">{l.text}</p><Source d={d} k={l.src} /></div>)}</div>
+        </Part>
+
+        <Part show={has.help} id="help" title="Charities and support">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {d.help.map((h) => <li key={h.url} className="rounded-xl border border-border bg-card p-4"><a href={h.url} rel="noopener" className="font-semibold underline">{h.name}</a><span className="ms-2 text-xs text-muted">{h.where}</span><p className="mt-1 text-[15px]">{h.what}</p></li>)}
+          </ul>
+        </Part>
+
+        <Part show={has.hospitals} id="hospitals" title="Specialist clinics and hospitals">
+          {d.clinics && <><h3 className="font-semibold">{d.clinics.title}</h3><p className="mb-3 mt-1 text-sm text-muted">{d.clinics.note} <Source d={d} k={d.clinics.src} /></p><StaticTable rows={d.clinics.rows.map((x) => ({ id: x.place, ...x }))} columns={CLINIC_COLS} noun="clinics" scroll /></>}
+          <h3 className={`font-semibold ${d.clinics ? "mt-8" : ""}`}>Hospitals running studies</h3>
+          <p className="mb-3 mt-1 text-sm text-muted">Named as recruiting on ClinicalTrials.gov on 8 December 2026, for this condition or a related one. This is not a ranking, and some sponsors do not name their hospitals.</p>
+          <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">Show all {siteRows.length} hospitals</summary><div className="mt-4"><StaticTable rows={siteRows} columns={SITE_COLS} noun="hospitals" scroll /></div></details>
+        </Part>
+
+        <Part show={has.trials} id="trials" title="Clinical trials">
           <h3 className="font-semibold">Open studies</h3>
           <p className="mb-3 mt-1 text-sm text-muted">As ClinicalTrials.gov listed them on 8 December 2026. Ask a specialist whether one fits.</p>
           <StaticTable rows={studyRows} columns={STUDY_COLS} noun="studies" scroll />
@@ -250,22 +290,7 @@ export default async function RareDiseasePage({ params }: Props) {
           <StaticTable rows={trials} columns={TRIAL_COLS} noun="trials" scroll />
         </Part>
 
-        <Part show={has.hospitals} id="hospitals" title="Hospitals">
-          {d.clinics && <><h3 className="font-semibold">{d.clinics.title}</h3><p className="mb-3 mt-1 text-sm text-muted">{d.clinics.note} <Source d={d} k={d.clinics.src} /></p><StaticTable rows={d.clinics.rows.map((x) => ({ id: x.place, ...x }))} columns={CLINIC_COLS} noun="clinics" scroll /></>}
-          <h3 className={`font-semibold ${d.clinics ? "mt-8" : ""}`}>Hospitals running studies</h3>
-          <p className="mb-3 mt-1 text-sm text-muted">Named as recruiting on ClinicalTrials.gov on 8 December 2026, for this condition or a related one. This is not a ranking, and some sponsors do not name their hospitals.</p>
-          <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">Show all {siteRows.length} hospitals</summary><div className="mt-4"><StaticTable rows={siteRows} columns={SITE_COLS} noun="hospitals" scroll /></div></details>
-        </Part>
-
-        <Part show={has.family} id="family" title="Family and genetics">
-          <dl className="grid gap-3 md:grid-cols-2">{d.family.map((f) => <div key={f.q} className="rounded-xl border border-border bg-card p-4"><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-[15px]">{f.a}</dd><dd><Source d={d} k={f.src} /></dd></div>)}</dl>
-        </Part>
-
-        <Part show={has.living} id="living" title="Living with it">
-          <div className="grid gap-3 md:grid-cols-2">{d.living.map((l) => <div key={l.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{l.title}</h3><p className="mt-1 text-[15px]">{l.text}</p><Source d={d} k={l.src} /></div>)}</div>
-        </Part>
-
-        <Part show={has.differ} id="differ" title="Where experts differ">
+        <Part show={has.differ} id="differ" title="Where experts disagree">
           <div className="space-y-4">
             {d.disputes.map((x) => (
               <div key={x.q} className="rounded-xl border border-border bg-card p-4">
@@ -278,24 +303,12 @@ export default async function RareDiseasePage({ params }: Props) {
           </div>
         </Part>
 
-        <Part show={has.ask} id="ask" title="Questions to ask">
-          <div className="grid gap-4 md:grid-cols-3">
-            {d.ask.map((a) => <div key={a.when} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{a.when}</h3><ul className="mt-2 list-disc space-y-2 ps-5 text-[15px]">{a.qs.map((q) => <li key={q}>{q}</li>)}</ul></div>)}
-          </div>
-        </Part>
-
-        <Part show={has.help} id="help" title="Find help">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {d.help.map((h) => <li key={h.url} className="rounded-xl border border-border bg-card p-4"><a href={h.url} rel="noopener" className="font-semibold underline">{h.name}</a><span className="ms-2 text-xs text-muted">{h.where}</span><p className="mt-1 text-[15px]">{h.what}</p></li>)}
-          </ul>
-        </Part>
-
-        <Part show={has.history} id="history" title="How we got here">
-          <ol className="max-w-3xl divide-y divide-border">{d.history.map((h) => <li key={h.year + h.text} className="grid grid-cols-[4rem_1fr] gap-3 py-2.5"><span className="font-semibold tabular-nums">{h.year}</span><span className="text-[15px]">{h.text} <Source d={d} k={h.src} /></span></li>)}</ol>
-        </Part>
-
-        <Part show={has.unknown} id="unknown" title="Not yet known">
+        <Part show={has.unknown} id="unknown" title="What is not yet known">
           <ul className="max-w-3xl list-disc space-y-1.5 ps-5 text-[15px]">{d.unknowns.map((u) => <li key={u}>{u}</li>)}</ul>
+        </Part>
+
+        <Part show={has.history} id="history" title="History">
+          <ol className="max-w-3xl divide-y divide-border">{d.history.map((h) => <li key={h.year + h.text} className="grid grid-cols-[4rem_1fr] gap-3 py-2.5"><span className="font-semibold tabular-nums">{h.year}</span><span className="text-[15px]">{h.text} <Source d={d} k={h.src} /></span></li>)}</ol>
         </Part>
 
         <Section id="all" title="Everything on this condition">

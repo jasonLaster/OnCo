@@ -289,7 +289,7 @@ export const SPONSOR_PATTERNS: Array<[RegExp, SponsorTarget]> = [
   [/ligachem/, { id: "ligachem-biosciences", label: "LigaChem Biosciences", kind: "company" }],
   [/mabxience/, { id: "mabxience-research-s-l", label: "mAbxience Research S.L.", kind: "company" }],
   [/maia biotechnology/, { id: "maia-biotechnology", label: "Maia Biotechnology", kind: "company" }],
-  [/mbrace/, { id: "mbrace-therapeutics", label: "MBrace Therapeutics", kind: "company" }],
+  [/\bmbrace\b/, { id: "mbrace-therapeutics", label: "MBrace Therapeutics", kind: "company" }],
   [/molecular partners/, { id: "molecular-partners", label: "Molecular Partners", kind: "company" }],
   [/olema pharmaceuticals/, { id: "olema-pharmaceuticals", label: "Olema Pharmaceuticals", kind: "company" }],
   [/oncoverity/, { id: "oncoverity", label: "OncoVerity", kind: "company" }],

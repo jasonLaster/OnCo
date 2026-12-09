@@ -4,7 +4,14 @@ import type { Metadata } from "next";
 import { Container, PageHeader, Section } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import { routeFor } from "@/lib/kinds";
+import type { Entity } from "@/lib/schema";
 import { rareDiseases, rareSections } from "@/lib/rare-diseases";
+
+/**
+ * A medicine, gene or company here was written up for cancer, and its one-line summary would tell a family about the
+ * wrong disease (sirolimus: skin cancer after a transplant). Only records written for rare diseases show theirs.
+ */
+const aboutDisease = (e: Entity) => e.tags.includes("rare-disease");
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -43,7 +50,7 @@ export default async function RareDiseasePage({ params }: Props) {
               {s.items.map((e) => (
                 <li key={e.id} className="rounded-lg border border-border p-4">
                   <Link href={routeFor(e)} className="font-medium hover:underline">{e.name}</Link>
-                  <p lang="en" className="mt-1 text-sm text-muted">{e.tldr}</p>
+                  {aboutDisease(e) && <p lang="en" className="mt-1 text-sm text-muted">{e.tldr}</p>}
                 </li>
               ))}
             </ul>

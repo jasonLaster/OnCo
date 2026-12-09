@@ -82,12 +82,12 @@ const P_AML_MTOR = "paper-gemander-tsc-angiomyolipoma-mtor-inhibitors-clin-kidne
 
 const term = (x: Omit<TermInput, "kind" | "asOf">): TermInput => ({
   kind: "term", asOf, ...x,
-  tags: ["rare", "tsc", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", ...(x.tags ?? [])],
   terms: [TSC, ...(x.terms ?? [])],
   targets: ["tsc1", "tsc2", ...(x.targets ?? [])],
 });
 
-const paper = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, ...x, tags: ["rare", "tsc", ...(x.tags ?? [])], terms: [TSC, ...(x.terms ?? [])] });
+const paper = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, ...x, tags: ["rare-disease", "tsc", ...(x.tags ?? [])], terms: [TSC, ...(x.terms ?? [])] });
 
 /* ------------------------------------------------------------------ kidney */
 

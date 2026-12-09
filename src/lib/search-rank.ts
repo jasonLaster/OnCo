@@ -64,6 +64,9 @@ export function recordWeight(kind: string, tags: readonly string[] | string): nu
   // weight the 174 of them took extractive recall from 0.4346 to 0.4246, below the floor, and flattened the concept
   // index's inverse document frequency for those words. The fix is the weight, not the bar (src/lib/ask.test.ts).
   if (kind === "year") return 0.5;
+  // Rare-disease records (src/data/rare) are not about cancer, and share its vocabulary: mTOR, inhibitor, phase 3. At full
+  // weight the first 90 took extractive recall to 0.4247, below its floor. An exact name still finds them.
+  if (t.includes("rare-disease")) return 0.5;
   if (kind === "biomarker" || t.includes("cancer-genes-wave") || t.includes("wave4")) return 0.7;
   return 1;
 }

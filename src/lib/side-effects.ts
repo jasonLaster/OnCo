@@ -89,7 +89,7 @@ const RULES: Array<[RegExp, string]> = [
   [/arthralgia|\bmyalgia|musculoskeletal|muscle|cramp|cpk|creatine kinase/i, "Muscle or joint pain"],
   [/headache/i, "Headache"],
   [/^pain$/i, "Pain"],
-  [/fatigue|asthenia|malaise/i, "Tiredness (fatigue)"],
+  [/fatigue|asthenia|malaise|somnolence|drowsiness/i, "Tiredness (fatigue)"],
 
   // Eyes and ears.
   [/vision|cataract|retin|conjunctiv|corneal|dry eye|kerat|photopsia|ocular|periorbital/i, "Eye problems"],

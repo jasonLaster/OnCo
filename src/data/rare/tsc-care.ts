@@ -58,27 +58,27 @@ const FDA_ACCELERATED = { label: "FDA: accelerated approvals, ongoing and comple
 
 const term = (x: Omit<TermInput, "kind" | "asOf">): TermInput => ({
   kind: "term", asOf, ...x,
-  tags: ["rare-disease-prototype", "tsc", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", ...(x.tags ?? [])],
   provenance: x.provenance ?? { editedBy, editedOn: asOf },
 });
 const drug = (x: Omit<DrugInput, "kind" | "asOf">): DrugInput => ({
   kind: "drug", asOf, ...x,
-  tags: ["rare-disease-prototype", "tsc", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", ...(x.tags ?? [])],
   provenance: x.provenance ?? { editedBy, editedOn: asOf },
 });
 const trial = (x: Omit<TrialInput, "kind" | "asOf">): TrialInput => ({
   kind: "trial", asOf, ...x,
-  tags: ["rare-disease-prototype", "tsc", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", ...(x.tags ?? [])],
   provenance: x.provenance ?? { editedBy, editedOn: asOf },
 });
 const collection = (x: Omit<CollectionInput, "kind" | "asOf">): CollectionInput => ({
   kind: "collection", asOf, ...x,
-  tags: ["rare-disease-prototype", "tsc", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", ...(x.tags ?? [])],
   provenance: x.provenance ?? { editedBy, editedOn: asOf },
 });
 const org = (x: Omit<CompanyInput, "kind" | "asOf">): CompanyInput => ({
   kind: "company", asOf, ...x,
-  tags: ["rare-disease-prototype", "tsc", "patient-organisation", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tsc", "patient-organisation", ...(x.tags ?? [])],
   provenance: x.provenance ?? { editedBy, editedOn: asOf },
 });
 
@@ -161,7 +161,7 @@ export const tscCareDrugs: DrugInput[] = [
     dosing: { route: "Topical gel, face only", schedule: "Apply to the affected skin of the face twice daily, morning and bedtime. Maximum daily dose of gel: 600 mg (2 cm) for children 6 to 11 years, 800 mg (2.5 cm) for adults and children 12 and over.", modifications: "Reevaluate the need to continue if symptoms have not improved within 12 weeks. Do not use with occlusive dressings. For topical use only.", monitoring: "Complete all age-appropriate vaccinations before starting, and avoid live vaccines during treatment.", source: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=HYFTOR" },
     toxicity: [
       { event: "Dry skin", anyGradePct: 40, source: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=HYFTOR", note: "12 of 30 patients on the gel, against 4 of 32 (13 per cent) on vehicle, over 12 weeks." },
-      { event: "Application site irritation", anyGradePct: 37, source: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=HYFTOR", note: "11 of 30 on the gel against 9 of 32 (28 per cent) on vehicle; 31 per cent in the 104-week open-label safety trial." },
+      { event: "Skin irritation where the gel is applied", anyGradePct: 37, source: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=HYFTOR", note: "11 of 30 on the gel against 9 of 32 (28 per cent) on vehicle; 31 per cent in the 104-week open-label safety trial." },
       { event: "Pruritus", anyGradePct: 17, source: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=HYFTOR", note: "5 of 30 on the gel against 4 of 32 (13 per cent) on vehicle." },
     ],
     approvals: [
@@ -429,7 +429,7 @@ export const tscCareTrials: TrialInput[] = [
       arms: [{ name: "Everolimus", n: 78, value: 35 }, { name: "Placebo", n: 39, value: 0 }],
       p: "<0.0001", source: "https://doi.org/10.1016/s0140-6736(12)61134-9",
     }],
-    drugs: ["everolimus"], targets: ["mtor", "tsc1", "tsc2"], companies: ["novartis"],
+    drugs: ["everolimus"], companies: ["novartis"],
     terms: [TSC, "tsc-mtor-inhibitor-therapy"],
     links: [CT("NCT00789828"), DOI("Franz, Lancet 2013: efficacy and safety of everolimus for subependymal giant cell astrocytomas associated with tuberous sclerosis complex (EXIST-1)", "10.1016/s0140-6736(12)61134-9"), FDA_ACCELERATED],
   }),
@@ -448,9 +448,9 @@ export const tscCareTrials: TrialInput[] = [
       arms: [{ name: "Everolimus", n: 79, value: 42, note: "33 of 79; 95 per cent confidence interval 31 to 53" }, { name: "Placebo", n: 39, value: 0, note: "0 of 39; 95 per cent confidence interval 0 to 9" }],
       p: "<0.0001", source: "https://doi.org/10.1016/s0140-6736(12)61767-x",
     }],
-    drugs: ["everolimus"], targets: ["mtor", "tsc1", "tsc2"], companies: ["novartis"],
+    drugs: ["everolimus"], companies: ["novartis"],
     terms: [TSC, "tsc-mtor-inhibitor-therapy", "tsc-angiomyolipoma-treatment"],
-    cancers: ["rcc"],
+
     links: [CT("NCT00790400"), DOI("Bissler, Lancet 2013: everolimus for angiomyolipoma associated with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis (EXIST-2)", "10.1016/s0140-6736(12)61767-x"), FDA_ACCELERATED],
   }),
 
@@ -476,7 +476,7 @@ export const tscCareTrials: TrialInput[] = [
         source: "https://doi.org/10.1016/s0140-6736(16)31419-2",
       },
     ],
-    drugs: ["everolimus"], targets: ["mtor", "tsc1", "tsc2"], companies: ["novartis"],
+    drugs: ["everolimus"], companies: ["novartis"],
     terms: [TSC, "tsc-mtor-inhibitor-therapy", "tsc-antiseizure-medicines"],
     links: [
       CT("NCT01713946"),
@@ -549,7 +549,7 @@ export const tscCareTrials: TrialInput[] = [
       arms: [{ name: "Sirolimus gel 0.2 per cent", n: 30, value: 60, note: "95 per cent confidence interval 41 to 77" }, { name: "Placebo", n: 32, value: 0, note: "None of 31 assessable patients rated improved or better; 26 of 31 (84 per cent) unchanged" }],
       p: "<0.001", source: "https://doi.org/10.1001/jamadermatol.2018.1408",
     }],
-    drugs: ["sirolimus-topical-gel"], companies: ["nobelpharma"], targets: ["mtor"],
+    drugs: ["sirolimus-topical-gel"], companies: ["nobelpharma"],
     terms: [TSC, "tsc-topical-mtor-skin"],
     links: [CT("NCT02635789"), DOI("Wataya-Kaneda, JAMA Dermatology 2018: sirolimus gel treatment versus placebo for facial angiofibromas in patients with tuberous sclerosis complex", "10.1001/jamadermatol.2018.1408"), DAILYMED("FDA label: Hyftor (sirolimus topical gel) 0.2%, clinical studies", "HYFTOR"), CT("NCT02634931")],
   }),
@@ -563,7 +563,7 @@ export const tscCareTrials: TrialInput[] = [
     tldr: "A trial now recruiting of AV078, a tablet designed to block only one of the two mTOR complexes, added to existing seizure medicines for the seizures of tuberous sclerosis that other treatments have not controlled.",
     summary: "A parallel-group, phase 2, double-blind, placebo-controlled randomised study of oral AV078, which the registry describes as \"a selective inhibitor of mammalian target of rapamycin complex 1 (mTORC1) administered orally once daily\", with the dose titrated by measured drug concentration to a target exposure. About 42 participants are to be randomised 5:1 to AV078 or placebo, with quadruple masking, after a 4-week baseline period recording seizure frequency and for a 12-week treatment period. The primary endpoints are change from baseline in seizure frequency recorded in a diary and the Clinical Global Impression of Change.\n\nThe interest in a selective inhibitor is the explicit attempt to keep the effect of mTOR inhibition and lose some of its cost: everolimus and sirolimus inhibit mTORC1 through FKBP12 and bring stomatitis, infection risk and dose-dependent toxicity with them. Whether a selective compound does better is what this trial will say. The registry lists Canada as the only country with a site, and the trial started on 5 October 2026.",
     terms: [TSC, "tsc-antiseizure-medicines", "tsc-mtor-inhibitor-therapy"],
-    targets: ["mtor"],
+
     notes: ["The sponsor, Aeovian Pharmaceuticals, has no company record in this corpus: its own website gives no headquarters location, and a company record requires one."],
     links: [CT("NCT07680322"), { label: "Aeovian Pharmaceuticals", url: "https://www.aeovian.com/" }],
   }),

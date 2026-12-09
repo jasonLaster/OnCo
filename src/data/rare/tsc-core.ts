@@ -75,10 +75,10 @@ const CT_MRI_2026 = DOI("He, Neuropsychiatric Disease and Treatment 2026: compar
 
 const term = (x: Omit<TermInput, "kind" | "asOf">): TermInput => ({
   kind: "term", asOf, ...x,
-  tags: ["rare", "tuberous-sclerosis", ...(x.tags ?? [])],
+  tags: ["rare-disease", "tuberous-sclerosis", ...(x.tags ?? [])],
   terms: ["tuberous-sclerosis-complex", ...(x.terms ?? [])],
 });
-const paper = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, ...x, tags: ["rare", "tuberous-sclerosis", ...(x.tags ?? [])] });
+const paper = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, ...x, tags: ["rare-disease", "tuberous-sclerosis", ...(x.tags ?? [])] });
 
 /* ------------------------------------------------------------------------------------------------------------ *
  * Diagnosis

@@ -7,10 +7,20 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 9 December 2026
+- Tuberous sclerosis complex in depth, and two companies: Humane Genomics and Genomic Expression
 - Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
 
 ### 8 December 2026
+- Rare disease records have a tag page that says what they are
+- Tuberous sclerosis pages: cancer questions keep their cancer answers, and the birth figure uses its published correction
+- Tuberous sclerosis complex: treatments, trials, clinics and charities
+- How tuberous sclerosis complex is treated: the mTOR inhibitors, the seizure medicines, the operations, the trials, the registries and the two patient organisations
+- Tuberous sclerosis complex: genetics, diagnosis and the brain
+- Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
+- Tuberous sclerosis complex: how it is diagnosed, how it is inherited, and what it does to the brain
+- Tuberous sclerosis complex outside the brain: the kidney, lung, heart, skin, eye, teeth, liver, pancreas and bone, with the 2021 international surveillance schedule organ by organ
 - The KP-001 trial is no longer linked to a gene its registry entry does not name
+- Humane Genomics is making a virus for hepatoblastoma, not liver cancer in adults, and two companies behind RNA cancer tests and viral manufacturing are now on the map
 - CLOVES syndrome: what it is, how it is found, its risks, its medicines and its trials, each with its source
 - Rare diseases: a test page that gathers everything linked to one condition
 - Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources (#555)

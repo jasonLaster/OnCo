@@ -27,8 +27,8 @@ export const SITEMAP_CHUNK = 45_000;
 /** Routes that other work may add; listed only if a page exists for them at build time. */
 const GUARDED_ROUTES = ["/coverage/us/", "/coverage/uk/", "/roadmap/", "/mechanics/", "/heroes/"];
 
-/** Routes that render but should not be in the sitemap (iframe cards, JSON). */
-const EXCLUDED_PREFIXES = ["/embed/", "/saved/", "/offline/"];
+/** Routes that render but should not be in the sitemap (iframe cards, JSON, the rare-disease test). */
+const EXCLUDED_PREFIXES = ["/embed/", "/saved/", "/offline/", "/rare/"];
 
 const APP_DIR = join(process.cwd(), "src", "app");
 

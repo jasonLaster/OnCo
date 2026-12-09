@@ -584,6 +584,7 @@ import { complementaryGapsSchematicAliases } from "./schematic-aliases/complemen
 import { dipgSoldTreatmentSchematicAliases } from "./schematic-aliases/dipg-sold-treatments";
 
 export const SCHEMATIC_ALIAS: Record<string, string> = {
+  cellgemma: "c2s-scale",
   "stride-dna-break-detection": "wes-wgs",
   "gallbladder-cancer-surgery": "robotic-surgery",
   // Clonality testing is multiplex PCR or targeted sequencing of the immunoglobulin and T-cell receptor loci, so it

@@ -1,0 +1,53 @@
+name: AI model watch
+
+on:
+  schedule:
+    - cron: "37 7 * * 2" # Tuesdays 07:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write # labels
+
+concurrency:
+  group: model-watch
+  cancel-in-progress: false
+
+# New AI models for cancer research (owner, 9 December 2026: "find out why we didnt know about it and get a pipeline to
+# get such things in future"). scripts/model-watch.ts lists them with their model cards; the models task of
+# fill-gaps.yml (Tuesdays 09:37 UTC) writes the records. BOT_AUTOMERGE_PAUSED=true makes both wait for a person.
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/model-watch.ts --write
+      - name: Ensure the labels exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create model-watch --color 1D76DB --description "AI models put forward by the weekly watch" --force || true
+      - uses: peter-evans/create-pull-request@v7
+        id: cpr
+        with:
+          branch: bot/model-watch
+          add-paths: |
+            docs/proposals/model-watch.md
+            docs/proposals/model-watch.json
+            docs/proposals/model-watch-seen.json
+          title: "AI model watch: models OnCo does not hold yet"
+          commit-message: "chore: list new AI models for the record-writing run"
+          body: "Written by `scripts/model-watch.ts` from Hugging Face's public listing. Three proposal files and no data; the models task of `fill-gaps.yml` writes the records."
+          labels: model-watch, automated
+          delete-branch: true
+      - name: Merge the list (proposal files, no data)
+        if: steps.cpr.outputs.pull-request-number != '' && vars.BOT_AUTOMERGE_PAUSED != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge --squash --delete-branch "${{ steps.cpr.outputs.pull-request-number }}" || echo "merge deferred, the pull request stays open for a person"

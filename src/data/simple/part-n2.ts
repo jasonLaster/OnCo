@@ -65,7 +65,7 @@ export const simpleN2: Record<string, string> = {
   "yemaachi-biotech": "Yemaachi Biotech, based in Accra, collects and sequences cancer samples from across Africa, the most genetically diverse population on earth, so that cancer tests and drugs work for African patients.",
   digistain: "Digistain, an Imperial College spin-out, shines infrared light through a breast tumour slide and reads its chemical fingerprint to score, within a day, how likely the cancer is to return.",
   "harmonic-discovery": "Harmonic Discovery, a New York start-up, designs single drugs that hit several disease-driving proteins at once, arguing that cancer is rarely caused by one broken protein, before any human trials.",
-  "humane-genomics": "Humane Genomics, a New York start-up, builds artificial cancer-killing viruses that infect and multiply only inside tumour cells, starting with a rare liver cancer in children, with work in mice.",
+  "humane-genomics": "Humane Genomics, a New York start-up, builds artificial cancer-killing viruses that infect and multiply only inside tumour cells; its first one is for hepatoblastoma, a rare liver cancer of young children, and it has worked so far in mice, not people.",
   "luminate-medical": "Luminate Medical, based in Galway, makes Lily, a wearable cap that presses gently on the scalp during chemotherapy to stop the drug reaching hair follicles, so patients keep their hair.",
   alixia: "Alixia, a San Francisco biotech, is developing drugs that act on the supporting cells and inflammation around a tumour as well as the cancer cells, to stop cancers becoming resistant.",
   nearwave: "NearWave, a University of Notre Dame spin-out, makes a handheld near-infrared scanner that shows within days whether a breast cancer is responding to chemotherapy given before surgery, still under study.",
@@ -569,4 +569,9 @@ export const simpleN2: Record<string, string> = {
   "world-journal-of-surgical-oncology": "World Journal of Surgical Oncology is a fully open access BMC journal for surgical oncologists, publishing original research, case reports and reviews across the whole span of cancer care.",
   "chinese-journal-of-lung-cancer": "The Chinese Journal of Lung Cancer is an open access journal from Tianjin publishing Chinese and English research on lung cancer, from biology to surgery, chemotherapy, radiotherapy and nursing.",
   "chinese-journal-of-oncology": "The Chinese Journal of Oncology is the Chinese Medical Association's oncology journal, published in Chinese from Beijing since 1979 and indexed in MEDLINE [a major medical literature database].",
+  // ---- Added 8 December 2026
+  "genomic-expression": "Genomic Expression is a small laboratory company in Beverly, Massachusetts that reads all the RNA in a tumour sample to find genes switched on too hard, then looks for drugs that act on them; it says this finds a drug for almost every patient, but has never published the results.",
+  onerna: "OneRNA is a laboratory test that measures how strongly every gene in a tumour is switched on, instead of hunting for mutations in a fixed list, and matches the most abnormal genes to drugs; its maker's claims about it have not been published or checked by anyone else.",
+  genezen: "Genezen is a company that other companies pay to make their virus-based medicines to the strict standard a regulator demands before a drug can be given to a patient; it is making the engineered virus Humane Genomics hopes to test in children with liver cancer.",
+  "union-square-ventures": "Union Square Ventures is a New York investment firm that puts money into young companies in many different industries, and it led the first funding round of Humane Genomics, which engineers cancer-killing viruses.",
 };

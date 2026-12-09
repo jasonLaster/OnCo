@@ -11,7 +11,7 @@ import type { CompanyInput } from "@/lib/schema";
 
 const asOf = "2026-09-10";
 
-type I = Omit<CompanyInput, "kind" | "asOf" | "companyType" | "links"> & { kindTag: "vc" | "corporate-venture" | "accelerator" | "foundation" | "public-fund"; links?: CompanyInput["links"] };
+type I = Omit<CompanyInput, "kind" | "asOf" | "companyType" | "links"> & { kindTag: "vc" | "corporate-venture" | "accelerator" | "foundation" | "public-fund"; asOf?: string; links?: CompanyInput["links"] };
 const inv = ({ kindTag, links = [], ...x }: I): CompanyInput => ({
   kind: "company", asOf, companyType: "investor", tags: [kindTag, ...(x.tags ?? [])],
   links: [...(x.website ? [{ label: "Official website", url: x.website }] : []), ...links],
@@ -332,4 +332,10 @@ export const investors: CompanyInput[] = [
     tldr: "Even One Ventures is a venture studio that builds companies in the image of one patient's playbook: Sid Sijbrandij, the GitLab co-founder who, told in 2024 that he had run out of options for recurrent osteosarcoma, assembled a team, pursued every diagnostic and built individualised treatments in parallel.",
     summary: "Even One Ventures describes its origin as November 2022, when Sid Sijbrandij was diagnosed with osteosarcoma in his spine; after surgery, chemotherapy and radiation the cancer returned in 2024 and his doctors said therapeutic options were exhausted, so he took agency, ran diagnostics and individualised treatments in parallel, and the fund now builds companies so that future patients do not have to start from scratch. Its portfolio of seventeen companies spans oncology (personalised vaccines, oncolytic viruses, TCR and antibody therapies, p53-pathway drugs, functional tumour testing, tumour tissue banking, blood tests that track tumour DNA, theranostics access, help joining trials in China and AI care tools), immunology, women's health, rare disease and longevity. OnCo tracks the portfolio weekly on the completeness page and records every company, including the ones outside cancer, marked as such.",
     links: [{ label: "Portfolio", url: "https://evenone.ventures/" }] }),
+
+  // ---- Added on 2026-12-08: the lead investor in Humane Genomics' Series Seed. Facts from usv.com/about, read that day.
+  inv({ id: "union-square-ventures", asOf: "2026-12-08", name: "Union Square Ventures", aka: ["USV"], kindTag: "vc", hq: "New York, NY", country: "US", website: "https://www.usv.com", founded: 2004, sections: ["immunotherapy"], companies: ["humane-genomics"], tags: ["vc", "generalist"],
+    tldr: "Union Square Ventures is a New York venture firm that invests across many industries rather than in one, and it led the first funding round of Humane Genomics, which engineers cancer-killing viruses.",
+    summary: "Union Square Ventures describes itself as \"a small, collegial partnership based in New York City\" and as \"generalist investors, working across many sectors and technologies, but with a consistent point of view on how to approach transformative opportunities\". Its own about page states that it has raised and invested fourteen funds across three strategies since 2004, that the team is based in New York and invests globally, and that it writes cheques of between one and thirty million dollars. It is not a life-science specialist, but its portfolio page carries a \"Bio + Health\" category, and Humane Genomics is listed there as a \"Platform for developing synthetic viruses that can reprogram cells\". In February 2025 the firm led that company's Series Seed round; the company's announcement quotes the firm as investing \"at the edge of large markets being transformed by technological and societal pressures\". Neither side states the size of the round. Portfolio links in OnCo are derived from the company records that name the firm as an investor.",
+    links: [{ label: "About", url: "https://www.usv.com/about/" }, { label: "Portfolio", url: "https://www.usv.com/portfolio/" }] }),
 ];

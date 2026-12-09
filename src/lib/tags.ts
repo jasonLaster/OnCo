@@ -42,6 +42,7 @@ export const NO_DESCRIPTION = "No description yet";
  * records have in common), not from any outside meaning. Tags absent here read "No description yet" on their page.
  */
 export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  "rare-disease": "Records about rare diseases that share their biology with cancer, starting with tuberous sclerosis complex and CLOVES syndrome.",
   survivorship: "Records about life after cancer treatment: late effects, the checks that find them, and what helps recovery.",
   precision: "Records where care is limited by how precise it is: how precise a test, a beam, a margin or a dose is today, what limits it, and what more precision would buy a patient.",
   protocol: "Care protocols: how a part of cancer care is done, step by step, with the source behind each step, or a note where no source states it.",

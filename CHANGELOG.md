@@ -7,13 +7,20 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
 ### 9 December 2026
+- Rare disease pages show warning signs, check-ups and treatments
 - CellGemma, a weekly watch for new AI models, and a first rare disease page written by the new pipeline
 - Rare disease pages: open studies, hospitals, family and genetics, living with it, and how we got here
 - Rare disease pages in depth: warning signs, check-ups, treatments, trials and questions to ask
 - Tuberous sclerosis complex in depth, and two companies: Humane Genomics and Genomic Expression
 - Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
+- Rare disease pages show warning signs, check-ups and treatments, and no longer claim no doctor has read them
+- chore: check regional approvals against the EMA register (#560)
+- chore: refresh universe lists (NCI drugs and types, NCI centres, OECI, NHS alliances, NLM journals, OpenAlex, KEGG, ChEMBL, ClinicalTrials.gov, FDA OCE) (#559)
+- chore: draft change proposals that need review (#558)
+- chore: EU regional rows read from the EMA register pages (#557)
 
 ### 8 December 2026
+- CellGemma, a weekly watch for new AI models, and a first rare disease page written by the new pipeline
 - A pipeline that writes a rare disease page from published sources and checks every statement against them
 - Rare disease pages: open studies, hospitals, family and genetics, living with it, and how we got here
 - CellGemma is in, and a weekly watch now looks for AI models OnCo does not hold

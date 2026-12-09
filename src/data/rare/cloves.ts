@@ -96,7 +96,7 @@ export const clovesTerms: TermInput[] = [
 ];
 
 type T = Omit<TrialInput, "kind" | "asOf" | "id" | "links"> & { nct: string };
-const tr = (x: T): TrialInput => ({ kind: "trial", asOf, provenance, ...x, id: x.nct.toLowerCase(), targets: ["pik3ca"], terms: x.nct === "NCT07285005" ? [HUB] : [HUB, PROS], tags: ["rare-disease"], links: [{ label: `ClinicalTrials.gov ${x.nct}`, url: `https://clinicaltrials.gov/study/${x.nct}` }] });
+const tr = (x: T): TrialInput => ({ kind: "trial", asOf, provenance, ...x, id: x.nct.toLowerCase(), targets: x.nct === "NCT07285005" ? [] : ["pik3ca"], terms: x.nct === "NCT07285005" ? [HUB] : [HUB, PROS], tags: ["rare-disease"], links: [{ label: `ClinicalTrials.gov ${x.nct}`, url: `https://clinicaltrials.gov/study/${x.nct}` }] });
 
 export const clovesTrials: TrialInput[] = [
   tr({ nct: "NCT04589650", name: "EPIK-P2: alpelisib in PIK3CA-related overgrowth", phase: "2", status: "active", started: "2021-04-19", startedType: "actual", enrolled: 236, sponsor: "Novartis", drugs: ["alpelisib"], companies: ["novartis"], setting: "Children and adults with PIK3CA-related overgrowth spectrum",

@@ -6,6 +6,17 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 9 December 2026
+- Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
+
+### 8 December 2026
+- The KP-001 trial is no longer linked to a gene its registry entry does not name
+- CLOVES syndrome: what it is, how it is found, its risks, its medicines and its trials, each with its source
+- Rare diseases: a test page that gathers everything linked to one condition
+- Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources (#555)
+- chore: draft change proposals that need review (#554)
+- chore: EU regional rows read from the EMA register pages (#553)
+
 ### 7 December 2026
 - Nineteen papers from this week's leading journals, written by the weekly run from their abstracts and linked from the trials and drugs they report
 - This week's new papers are linked from the trials, drugs and cancers they report, and one link pointed at a record that does not exist

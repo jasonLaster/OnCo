@@ -27,7 +27,7 @@ describe("rare-disease dossiers", () => {
     for (const [id, d] of Object.entries(DOSSIERS)) {
       const refs = [...d.ages, ...d.body.flatMap((b) => b.items), ...d.treatments].flatMap((x) => (x.ref ? [x.ref] : []));
       for (const r of refs) expect(graph().get(r), `${id}: ${r}`).toBeTruthy();
-      const srcs = [...d.facts, ...d.urgent, ...d.ages, ...d.body.flatMap((b) => b.items), d.diagnosis, ...d.treatments, ...d.results].map((x) => x.src).concat(d.disputes.flatMap((x) => x.srcs));
+      const srcs = [...d.facts, ...d.urgent, ...d.ages, ...d.body.flatMap((b) => b.items), d.diagnosis, ...d.treatments, ...d.results, d.how, ...d.family, ...d.living, ...d.alike, ...d.history].map((x) => x.src).concat(d.disputes.flatMap((x) => x.srcs));
       for (const s of srcs) expect(d.sources[s], `${id}: source ${s}`).toBeTruthy();
     }
   });

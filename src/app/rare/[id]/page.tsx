@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
 import { Container, PageHeader, Section } from "@/components/ui";
 import { DOSSIERS, type Dossier, type Src } from "@/data/rare/dossiers";
+import studies from "@/data/rare/studies.json";
+import { STUDY_LINES } from "@/data/rare/studies";
 import { scheduleFor } from "@/data/surveillance";
 import { graph } from "@/lib/graph";
 import { phaseLabel, routeFor } from "@/lib/kinds";
@@ -46,6 +48,14 @@ const TRIAL_COLS: StaticColumn[] = [
 const PAPER_COLS: StaticColumn[] = [
   { key: "year", label: "Year", numeric: true }, { key: "name", label: "Paper", className: "min-w-[260px]" }, { key: "found", label: "What it found", className: "min-w-[320px]" },
 ];
+const STUDY_COLS: StaticColumn[] = [
+  { key: "line", label: "Study", className: "min-w-[280px]" }, { key: "kind", label: "Type", filterable: true }, { key: "status", label: "Status", filterable: true }, { key: "ages", label: "Ages" }, { key: "where", label: "Countries", filterable: true, className: "min-w-[160px]" }, { key: "nct", label: "Registry" },
+];
+const SITE_COLS: StaticColumn[] = [{ key: "name", label: "Hospital", className: "min-w-[220px]" }, { key: "city", label: "City" }, { key: "country", label: "Country", filterable: true }, { key: "why", label: "Running", className: "min-w-[260px]" }];
+const CLINIC_COLS: StaticColumn[] = [{ key: "place", label: "Clinic" }, { key: "country", label: "Nation", filterable: true }, { key: "sees", label: "Sees", filterable: true }];
+type Study = { status: string; min: string | null; max: string | null; countries: string[]; sites: Array<{ name: string; city: string; country: string }> };
+const STUDY_STATUS: Record<string, string> = { RECRUITING: "Recruiting", NOT_YET_RECRUITING: "Opening soon", ACTIVE_NOT_RECRUITING: "Running, full", ENROLLING_BY_INVITATION: "By invitation", AVAILABLE: "Available" };
+const ages = (s: Study) => { const m = s.min && !/^0 /.test(s.min) ? s.min.toLowerCase() : null; const x = s.max && parseInt(s.max) < 90 ? s.max.toLowerCase() : null; return m && x ? `${m} to ${x}` : m ? `${m} and over` : x ? `up to ${x}` : "Any age"; };
 const TRIAL_STATUS: Record<string, string> = { recruiting: "Recruiting", planned: "Opening soon", active: "Running, full", withdrawn: "Stopped early" };
 
 const ext = (s: Src) => ({ text: s.label, href: s.url, ext: true, muted: true });
@@ -88,7 +98,7 @@ function Records({ items }: { items: Entity[] }) {
   );
 }
 
-const NAV = [["urgent", "Get help now"], ["ages", "By age"], ["body", "In the body"], ["checks", "Check-ups"], ["diagnosis", "Diagnosis"], ["treatments", "Treatments"], ["trials", "Trials"], ["differ", "Where experts differ"], ["ask", "Questions to ask"], ["help", "Find help"], ["unknown", "Not yet known"], ["all", "Everything"]] as const;
+const NAV = [["urgent", "Get help now"], ["how", "What causes it"], ["ages", "By age"], ["body", "In the body"], ["checks", "Check-ups"], ["diagnosis", "Diagnosis"], ["treatments", "Treatments"], ["trials", "Trials"], ["hospitals", "Hospitals"], ["family", "Family"], ["living", "Living with it"], ["differ", "Where experts differ"], ["ask", "Questions to ask"], ["help", "Find help"], ["history", "History"], ["unknown", "Not yet known"], ["all", "Everything"]] as const;
 
 export default async function RareDiseasePage({ params }: Props) {
   const { id } = await params;
@@ -103,7 +113,15 @@ export default async function RareDiseasePage({ params }: Props) {
   const treats: StaticRow[] = d.treatments.map((t) => ({ id: t.name, name: { text: t.name, strong: true, href: href(t.ref) }, use: t.use, shows: t.shows, watch: t.watch, standing: t.standing, src: ext(d.sources[t.src]) }));
   const trials: StaticRow[] = of("trial").flatMap((e) => (e.kind === "trial" ? [{ id: e.id, name: { text: e.name, strong: true, href: routeFor(e) }, status: TRIAL_STATUS[e.status ?? ""] ?? "Finished", phase: phaseLabel(e.phase), people: e.enrolled ?? "", found: e.tldr }] : []));
   const papers: StaticRow[] = of("paper").flatMap((e) => (e.kind === "paper" ? [{ id: e.id, year: e.year, name: { text: e.name, href: routeFor(e) }, found: e.tldr }] : []));
-  const open = trials.filter((t) => t.status === "Recruiting").length;
+  const mine = Object.entries(STUDY_LINES).filter(([, l]) => l.disease === id).map(([nct, l]) => ({ nct, l, s: (studies as Record<string, Study>)[nct] }));
+  const studyRows: StaticRow[] = mine.map(({ nct, l, s }) => ({ id: nct, line: l.line, kind: l.kind, status: STUDY_STATUS[s.status] ?? "Finished", ages: ages(s), where: s.countries.map((c) => ({ text: c })), nct: { text: nct, href: `https://clinicaltrials.gov/study/${nct}`, ext: true } }));
+  // Hospitals the registry names as recruiting; a sponsor that hides its sites ("Novartis Investigative Site") tells a family nothing.
+  const bySite = new Map<string, { name: string; city: string; country: string; why: string[] }>();
+  for (const { l, s } of mine) for (const x of s.sites) {
+    if (/investigative site/i.test(x.name)) continue;
+    const k = `${x.name}|${x.city}`; const v = bySite.get(k) ?? { ...x, why: [] }; v.why.push(l.line.split(/[:,(.]/)[0]); bySite.set(k, v);
+  }
+  const siteRows: StaticRow[] = [...bySite.entries()].map(([k, v]) => ({ id: k, name: v.name, city: v.city, country: v.country, why: [...new Set(v.why)].join("; ") })).sort((a, b) => `${a.country}${a.name}`.localeCompare(`${b.country}${b.name}`));
 
   return (
     <>
@@ -126,6 +144,13 @@ export default async function RareDiseasePage({ params }: Props) {
           <ul className="divide-y divide-border rounded-xl border-2 border-accent bg-card">
             {d.urgent.map((u) => <li key={u.sign} className="p-4"><p className="font-semibold">{u.sign}</p><p className="mt-0.5 text-[15px]">{u.why}</p><Source d={d} k={u.src} /></li>)}
           </ul>
+        </Section>
+
+        <Section id="how" title="What causes it">
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {d.how.steps.map((x, i) => <li key={x} className="rounded-xl border border-border bg-card p-4"><span className="text-sm font-semibold text-accent">{i + 1}</span><p className="mt-1 text-[15px]">{x}</p></li>)}
+          </ol>
+          <p className="mt-2"><Source d={d} k={d.how.src} /></p>
         </Section>
 
         <Section id="ages" title="What can happen, by age">
@@ -180,6 +205,8 @@ export default async function RareDiseasePage({ params }: Props) {
               <div key={g.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{g.title}</h3><ul className="mt-2 list-disc space-y-1 ps-5 text-[15px]">{g.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
             ))}
           </div>
+          <h3 className="mt-6 font-semibold">What else it could be</h3>
+          <dl className="mt-2 grid gap-3 sm:grid-cols-2">{d.alike.map((a) => <div key={a.name} className="rounded-xl border border-border p-4"><dt className="font-medium">{a.name}</dt><dd className="text-[15px]">{a.tell}</dd><dd><Source d={d} k={a.src} /></dd></div>)}</dl>
           <p className="mt-3 text-sm">{d.diagnosis.note} <Source d={d} k={d.diagnosis.src} /></p>
         </Section>
 
@@ -190,8 +217,26 @@ export default async function RareDiseasePage({ params }: Props) {
         </Section>
 
         <Section id="trials" title="Trials">
-          <p className="mb-3 text-sm text-muted">{open} recruiting, of {trials.length} listed, when checked on 8 December 2026. Ask a specialist whether one fits.</p>
+          <h3 className="font-semibold">Open studies</h3>
+          <p className="mb-3 mt-1 text-sm text-muted">As ClinicalTrials.gov listed them on 8 December 2026. Ask a specialist whether one fits.</p>
+          <StaticTable rows={studyRows} columns={STUDY_COLS} noun="studies" scroll />
+          <h3 className="mb-3 mt-8 font-semibold">What trials have found so far</h3>
           <StaticTable rows={trials} columns={TRIAL_COLS} noun="trials" scroll />
+        </Section>
+
+        <Section id="hospitals" title="Hospitals">
+          {d.clinics && <><h3 className="font-semibold">{d.clinics.title}</h3><p className="mb-3 mt-1 text-sm text-muted">{d.clinics.note} <Source d={d} k={d.clinics.src} /></p><StaticTable rows={d.clinics.rows.map((x) => ({ id: x.place, ...x }))} columns={CLINIC_COLS} noun="clinics" scroll /></>}
+          <h3 className={`font-semibold ${d.clinics ? "mt-8" : ""}`}>Hospitals running studies</h3>
+          <p className="mb-3 mt-1 text-sm text-muted">Named as recruiting on ClinicalTrials.gov on 8 December 2026, for this condition or a related one. This is not a ranking, and some sponsors do not name their hospitals.</p>
+          <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">Show all {siteRows.length} hospitals</summary><div className="mt-4"><StaticTable rows={siteRows} columns={SITE_COLS} noun="hospitals" scroll /></div></details>
+        </Section>
+
+        <Section id="family" title="Family and genetics">
+          <dl className="grid gap-3 md:grid-cols-2">{d.family.map((f) => <div key={f.q} className="rounded-xl border border-border bg-card p-4"><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-[15px]">{f.a}</dd><dd><Source d={d} k={f.src} /></dd></div>)}</dl>
+        </Section>
+
+        <Section id="living" title="Living with it">
+          <div className="grid gap-3 md:grid-cols-2">{d.living.map((l) => <div key={l.title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{l.title}</h3><p className="mt-1 text-[15px]">{l.text}</p><Source d={d} k={l.src} /></div>)}</div>
         </Section>
 
         <Section id="differ" title="Where experts differ">
@@ -217,6 +262,10 @@ export default async function RareDiseasePage({ params }: Props) {
           <ul className="grid gap-3 sm:grid-cols-2">
             {d.help.map((h) => <li key={h.url} className="rounded-xl border border-border bg-card p-4"><a href={h.url} rel="noopener" className="font-semibold underline">{h.name}</a><span className="ms-2 text-xs text-muted">{h.where}</span><p className="mt-1 text-[15px]">{h.what}</p></li>)}
           </ul>
+        </Section>
+
+        <Section id="history" title="How we got here">
+          <ol className="max-w-3xl divide-y divide-border">{d.history.map((h) => <li key={h.year + h.text} className="grid grid-cols-[4rem_1fr] gap-3 py-2.5"><span className="font-semibold tabular-nums">{h.year}</span><span className="text-[15px]">{h.text} <Source d={d} k={h.src} /></span></li>)}</ol>
         </Section>
 
         <Section id="unknown" title="Not yet known">

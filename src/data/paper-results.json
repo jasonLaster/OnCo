@@ -1,0 +1,2979 @@
+{
+ "25092775": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response in breast",
+   "population": "Patients with stage II to III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Carboplatin",
+     "percent": 60
+    },
+    {
+     "group": "No carboplatin",
+     "percent": 44
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "addition of either carboplatin (60% v 44%; P = .0018)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0018,
+    "sidedness": "one-sided"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response in breast",
+   "population": "Patients with stage II to III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Bevacizumab",
+     "percent": 59
+    },
+    {
+     "group": "No bevacizumab",
+     "percent": 48
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "bevacizumab (59% v 48%; P = .0089)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0089,
+    "sidedness": "one-sided"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response in breast and axilla",
+   "population": "Patients with stage II to III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Carboplatin",
+     "percent": 54
+    },
+    {
+     "group": "No carboplatin",
+     "percent": 41
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "carboplatin (54% v 41%; P = .0029)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0029,
+    "sidedness": "one-sided"
+   }
+  }
+ ],
+ "27717299": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with platinum-sensitive recurrent ovarian cancer and a germline BRCA mutation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib",
+     "median": 21.0
+    },
+    {
+     "group": "Placebo",
+     "median": 5.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "21.0 vs. 5.5 months in the gBRCA cohort"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with platinum-sensitive recurrent ovarian cancer and a germline BRCA mutation",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.27,
+   "confidenceInterval": {
+    "lower": 0.17,
+    "upper": 0.41
+   },
+   "source": {
+    "section": "abstract",
+    "text": "(hazard ratio, 0.27; 95% confidence interval [CI], 0.17 to 0.41)"
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients without a germline BRCA mutation whose tumors had homologous recombination deficiency",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.38,
+   "confidenceInterval": {
+    "lower": 0.24,
+    "upper": 0.59
+   },
+   "source": {
+    "section": "abstract",
+    "text": "(hazard ratio, 0.38; 95% CI, 0.24 to 0.59)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients in the overall non-germline-BRCA cohort",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.45,
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 0.61
+   },
+   "source": {
+    "section": "abstract",
+    "text": "(hazard ratio, 0.45; 95% CI, 0.34 to 0.61; P<0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Thrombocytopenia",
+   "population": "Patients with platinum-sensitive recurrent ovarian cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Niraparib",
+     "percent": 33.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 adverse events that were reported in the niraparib group were thrombocytopenia (in 33.8%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Anemia",
+   "population": "Patients with platinum-sensitive recurrent ovarian cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Niraparib",
+     "percent": 25.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 adverse events that were reported in the niraparib group were thrombocytopenia (in 33.8%), anemia (in 25.3%)"
+   }
+  }
+ ],
+ "29365031": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prognosis",
+   "population": "Patients with triple-negative breast cancer classified by Lehmann subtype",
+   "groupBasis": "measured-characteristic",
+   "group": "Immunomodulatory subtype",
+   "referenceGroup": "not-stated",
+   "estimate": 0.68,
+   "source": {
+    "section": "abstract",
+    "text": "Using a multivariate model, IM subtype showed to be associated with a better prognosis (HR = 0.68; CI = 0.46-0.99; P = 0.043) whereas LAR subtype was associated with a worst prognosis (HR = 1.47; CI = 1.0-2.14; P = 0.046)."
+   },
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.99
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.043,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prognosis",
+   "population": "Patients with triple-negative breast cancer classified by Lehmann subtype",
+   "groupBasis": "measured-characteristic",
+   "group": "Luminal androgen receptor subtype",
+   "referenceGroup": "not-stated",
+   "estimate": 1.47,
+   "source": {
+    "section": "abstract",
+    "text": "Using a multivariate model, IM subtype showed to be associated with a better prognosis (HR = 0.68; CI = 0.46-0.99; P = 0.043) whereas LAR subtype was associated with a worst prognosis (HR = 1.47; CI = 1.0-2.14; P = 0.046)."
+   },
+   "confidenceInterval": {
+    "lower": 1.0,
+    "upper": 2.14
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.046,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "TP53 mutation frequency",
+   "population": "Basal-like 1 triple-negative breast cancers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Genomic profiling",
+   "groups": [
+    {
+     "group": "Basal-like 1 subtype",
+     "percent": 92
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "BL1 subtype was found to be most genomically instable subtype with high TP53 mutation (92%)"
+   }
+  }
+ ],
+ "29373071": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Clinical benefit rate",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, intention-to-treat population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At 16 weeks",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "percent": 25,
+     "denominator": 118,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 33
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of 118 patients enrolled, 78 were evaluable. CBR at 16 weeks was 25% (95% CI, 17% to 33%) in the ITT population and 33% (95% CI, 23% to 45%) in the evaluable subgroup."
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Clinical benefit rate",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, evaluable subgroup",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At 16 weeks",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "percent": 33,
+     "denominator": 78,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23,
+      "upper": 45
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of 118 patients enrolled, 78 were evaluable. CBR at 16 weeks was 25% (95% CI, 17% to 33%) in the ITT population and 33% (95% CI, 23% to 45%) in the evaluable subgroup."
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, intention-to-treat population",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 3.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 2.9 months (95% CI, 1.9 to 3.7 months) in the ITT population and 3.3 months (95% CI, 1.9 to 4.1 months) in the evaluable subgroup."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, evaluable subgroup",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "median": 3.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 4.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 2.9 months (95% CI, 1.9 to 3.7 months) in the ITT population and 3.3 months (95% CI, 1.9 to 4.1 months) in the evaluable subgroup."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, intention-to-treat population",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "median": 12.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.5,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 12.7 months (95% CI, 8.5 months to not yet reached) in the ITT population and 17.6 months (95% CI, 11.6 months to not yet reached) in the evaluable subgroup."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with locally advanced or metastatic androgen receptor-positive triple-negative breast cancer, evaluable subgroup",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide",
+     "median": 17.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.6,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 12.7 months (95% CI, 8.5 months to not yet reached) in the ITT population and 17.6 months (95% CI, 11.6 months to not yet reached) in the evaluable subgroup."
+   }
+  }
+ ],
+ "29501363": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological complete response in breast and lymph nodes",
+   "population": "Randomly assigned patients with stage II-III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "assessment": "Following completion of neoadjuvant therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel, carboplatin and veliparib",
+     "numerator": 168,
+     "denominator": 316
+    },
+    {
+     "group": "Paclitaxel alone",
+     "numerator": 49,
+     "denominator": 158
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "168 [53%] of 316 patients vs 49 [31%] of 158, p<0·0001"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological complete response in breast and lymph nodes",
+   "population": "Randomly assigned patients with stage II-III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "assessment": "Following completion of neoadjuvant therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel, carboplatin and veliparib",
+     "numerator": 168,
+     "denominator": 316
+    },
+    {
+     "group": "Paclitaxel plus carboplatin",
+     "numerator": 92,
+     "denominator": 160
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.36,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "168 [53%] of 316 patients vs 49 [31%] of 158, p<0·0001), but not compared with patients receiving paclitaxel plus carboplatin (92 [58%] of 160 patients, p=0·36"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "population": "Patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through complete treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "All treatment groups",
+     "numerator": 352,
+     "denominator": 628
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or 4 febrile neutropenia",
+   "population": "Patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During segment 2",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "All treatment groups",
+     "numerator": 88,
+     "denominator": 601
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%]), and thrombocytopenia (75 [12%]) through complete treatment, and febrile neutropenia (88 [15%] of 601 patients) during segment 2"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or 4 anaemia",
+   "population": "Patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through complete treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "All treatment groups",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%])"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or 4 thrombocytopenia",
+   "population": "Patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through complete treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "All treatment groups",
+     "percent": 12
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%]), and thrombocytopenia (75 [12%])"
+   }
+  }
+ ],
+ "30335131": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin",
+   "referenceGroup": "Paclitaxel plus liposomal doxorubicin",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A significantly better DFS (hazard ratio 0.56, 95% CI 0.34-0.93; P = 0.022)"
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.022,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "population": "Patients with triple-negative breast cancer",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "group": "Homologous recombination deficient tumor",
+   "referenceGroup": "Homologous recombination nondeficient tumor",
+   "estimate": 2.6,
+   "confidenceInterval": {
+    "lower": 1.26,
+    "upper": 5.37
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "odds ratio (OR) 2.60, 95% CI 1.26-5.37, P = 0.008"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "population": "Patients with triple-negative breast cancer and homologous recombination deficient tumors",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After neoadjuvant therapy",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin",
+     "percent": 33.9
+    },
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin",
+     "percent": 63.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "from 33.9% to 63.5% in HR deficient tumors (P = 0.001)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "population": "Patients with triple-negative breast cancer and homologous recombination nondeficient tumors",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After neoadjuvant therapy",
+   "hypothesisTest": {
+    "pValue": 0.54,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin",
+     "percent": 20.0
+    },
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin",
+     "percent": 29.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "(from 20.0% to 29.6%, P = 0.540"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with triple-negative breast cancer and homologous recombination deficient tumors",
+   "groupBasis": "assigned-treatment",
+   "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin",
+   "referenceGroup": "Paclitaxel plus liposomal doxorubicin",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 1.04
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HR deficient tumors (hazard ratio 0.49, 0.23-1.04, P = 0.059)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.059,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with triple-negative breast cancer and homologous recombination nondeficient tumors",
+   "groupBasis": "assigned-treatment",
+   "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin",
+   "referenceGroup": "Paclitaxel plus liposomal doxorubicin",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "lower": 0.17,
+    "upper": 1.17
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HR nondeficient (hazard ratio 0.44, 0.17-1.17, P = 0.086)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.086,
+    "relation": "equal"
+   }
+  }
+ ],
+ "30345884": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with newly diagnosed advanced ovarian cancer and a BRCA1/2 mutation",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.3,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for disease progression or death, 0.30; 95% confidence interval, 0.23 to 0.41; P<0.001"
+   },
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 0.41,
+    "levelPercent": 95
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Freedom from disease progression and death",
+   "population": "Patients with newly diagnosed advanced ovarian cancer and a BRCA1/2 mutation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 60
+    },
+    {
+     "group": "Placebo",
+     "percent": 27
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Kaplan-Meier estimate of the rate of freedom from disease progression and from death at 3 years, 60% vs. 27%"
+   }
+  }
+ ],
+ "30345906": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab plus nab-paclitaxel",
+     "median": 7.2
+    },
+    {
+     "group": "Placebo plus nab-paclitaxel",
+     "median": 5.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the median progression-free survival was 7.2 months with atezolizumab plus nab-paclitaxel, as compared with 5.5 months with placebo plus nab-paclitaxel"
+   },
+   "analysis": "co-primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "group": "Atezolizumab plus nab-paclitaxel",
+   "referenceGroup": "Placebo plus nab-paclitaxel",
+   "estimate": 0.8,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for progression or death, 0.80; 95% confidence interval [CI], 0.69 to 0.92; P=0.002"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 0.92
+   },
+   "analysis": "co-primary",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer and PD-L1-positive tumors",
+   "groupBasis": "assigned-treatment",
+   "group": "Atezolizumab plus nab-paclitaxel",
+   "referenceGroup": "Placebo plus nab-paclitaxel",
+   "estimate": 0.62,
+   "source": {
+    "section": "abstract",
+    "text": "(hazard ratio, 0.62; 95% CI, 0.49 to 0.78; P<0.001"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.78
+   },
+   "analysis": "co-primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab plus nab-paclitaxel",
+     "median": 21.3
+    },
+    {
+     "group": "Placebo plus nab-paclitaxel",
+     "median": 17.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 21.3 months with atezolizumab plus nab-paclitaxel and 17.6 months with placebo plus nab-paclitaxel"
+   },
+   "analysis": "co-primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "group": "Atezolizumab plus nab-paclitaxel",
+   "referenceGroup": "Placebo plus nab-paclitaxel",
+   "estimate": 0.84,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for death, 0.84; 95% CI, 0.69 to 1.02; P=0.08"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.02
+   },
+   "analysis": "co-primary",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with untreated metastatic triple-negative breast cancer and PD-L1-positive tumors",
+   "groupBasis": "assigned-treatment",
+   "group": "Atezolizumab plus nab-paclitaxel",
+   "referenceGroup": "Placebo plus nab-paclitaxel",
+   "estimate": 0.62,
+   "source": {
+    "section": "abstract",
+    "text": "(hazard ratio, 0.62; 95% CI, 0.45 to 0.86)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.86
+   },
+   "analysis": "co-primary"
+  }
+ ],
+ "31397113": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Cancer deaths with metastases registered as a contributing cause",
+   "population": "Norwegian cancer deaths from solid tumors, 2005-2015",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At death",
+   "groups": [
+    {
+     "group": "Solid tumor cancer deaths",
+     "percent": 66.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "For solid tumors, 66.7% of cancer deaths were registered with metastases as a contributing cause."
+   }
+  }
+ ],
+ "32053137": [
+  {
+   "kind": "model-estimated-proportion",
+   "endpoint": "Pathological complete response",
+   "population": "Triple-negative biomarker signature in I-SPY 2",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "method": "Bayesian model in an adaptively randomized trial",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus neoadjuvant chemotherapy",
+     "estimatedPercent": 60
+    },
+    {
+     "group": "Neoadjuvant chemotherapy control",
+     "estimatedPercent": 22
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Final estimated pCR rates, evaluated in March 2017, were 44% vs 17%, 30% vs 13%, and 60% vs 22% for pembrolizumab vs control in the ERBB2-negative, HR-positive/ERBB2-negative, and triple-negative cohorts, respectively."
+   }
+  }
+ ],
+ "32101663": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "assessment": "At definitive surgery",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 64.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59.9,
+      "upper": 69.5
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 51.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.1,
+      "upper": 58.3
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 13.6,
+    "confidenceInterval": {
+     "lower": 5.4,
+     "upper": 21.8,
+     "levelPercent": 95
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the percentage of patients with a pathological complete response was 64.8% (95% confidence interval [CI], 59.9 to 69.5) in the pembrolizumab-chemotherapy group and 51.2% (95% CI, 44.1 to 58.3) in the placebo-chemotherapy group (estimated treatment difference, 13.6 percentage points; 95% CI, 5.4 to 21.8; P<0.001)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.63,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio, 0.63; 95% CI, 0.43 to 0.93"
+   },
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.93,
+    "levelPercent": 95
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Event-free survival events",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After a median follow-up of 15.5 months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 58,
+     "denominator": 784
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 46,
+     "denominator": 390
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "58 of 784 patients (7.4%) in the pembrolizumab-chemotherapy group and 46 of 390 patients (11.8%) in the placebo-chemotherapy group"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Across all treatment phases",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 78.0
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 73.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the incidence of treatment-related adverse events of grade 3 or higher was 78.0% in the pembrolizumab-chemotherapy group and 73.0% in the placebo-chemotherapy group"
+   }
+  }
+ ],
+ "32644110": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "median": 32.5
+    },
+    {
+     "group": "ctDNA negative",
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median DDFS, 32.5 months vs not reached"
+   },
+   "analysis": "secondary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 2.99,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio [HR], 2.99; 95% CI, 1.38-6.48; P = .006)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.38,
+    "upper": 6.48
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.006
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "percent": 56
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 81
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, DDFS probability was 56% for ctDNA-positive patients compared with 81% for ctDNA-negative patients"
+   },
+   "analysis": "secondary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 2.67,
+   "source": {
+    "section": "abstract",
+    "text": "inferior DFS (HR, 2.67; 95% CI, 1.28-5.57; P = .009)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.28,
+    "upper": 5.57
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.009
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 4.16,
+   "source": {
+    "section": "abstract",
+    "text": "inferior OS (HR, 4.16; 95% CI,1.66-10.42; P = .002)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.66,
+    "upper": 10.42
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.002
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with early-stage triple-negative breast cancer and residual disease after neoadjuvant chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive and CTC positive",
+   "referenceGroup": "ctDNA negative and CTC negative",
+   "estimate": 5.29,
+   "source": {
+    "section": "abstract",
+    "text": "HR, 5.29; 95% CI, 1.50-18.62; P = .009)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.5,
+    "upper": 18.62
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.009
+   }
+  }
+ ],
+ "32895401": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Detectable plasma ctDNA",
+   "population": "Patients with TNBC and an evaluable blood draw before cycle two",
+   "assessment": "Before the second cycle of neoadjuvant chemotherapy",
+   "groupBasis": "observed-outcome",
+   "groups": [
+    {
+     "group": "Pathological complete response at surgery",
+     "numerator": 2,
+     "denominator": 6
+    },
+    {
+     "group": "Residual tumour at surgery",
+     "numerator": 15,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "33% (2 of 6) patients with pCR had detectable ctDNA compared to 83% of patients with residual tumor (15 of 18)"
+   }
+  }
+ ],
+ "32966830": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological complete response",
+   "population": "All randomized patients",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 95,
+     "denominator": 165,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50,
+      "upper": 65
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 69,
+     "denominator": 168,
+     "confidenceInterval": {
+      "lower": 34,
+      "upper": 49
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 17,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 6,
+     "upper": 27
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.0044,
+    "prespecifiedAlpha": 0.0184,
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Of the 333 eligible patients, 165 were randomly assigned to receive atezolizumab plus chemotherapy and 168 to placebo plus chemotherapy. At data cutoff (April 3, 2020), median follow-up was 20·6 months (IQR 8·7-24·9) in the atezolizumab plus chemotherapy group and 19·8 months (8·1-24·5) in the placebo plus chemotherapy group. Pathological complete response was documented in 95 (58%, 95% CI 50-65) patients in the atezolizumab plus chemotherapy group and 69 (41%, 34-49) patients in the placebo plus chemotherapy group (rate difference 17%, 95% CI 6-27; one-sided p=0·0044 [significance boundary 0·0184])."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological complete response",
+   "population": "PD-L1-expressing tumour-infiltrating immune cells covering at least 1% of tumour area",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 53,
+     "denominator": 77,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 57,
+      "upper": 79
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 37,
+     "denominator": 75,
+     "confidenceInterval": {
+      "lower": 38,
+      "upper": 61
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 20,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4,
+     "upper": 35
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.021,
+    "prespecifiedAlpha": 0.0184,
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the PD-L1-positive population, pathological complete response was documented in 53 (69%, 95% CI 57-79) of 77 patients in the atezolizumab plus chemotherapy group versus 37 (49%, 38-61) of 75 patients in the placebo plus chemotherapy group (rate difference 20%, 95% CI 4-35; one-sided p=0·021 [significance boundary 0·0184])."
+   }
+  }
+ ],
+ "33232761": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA positivity",
+   "population": "High-risk early breast cancer patients in the I-SPY 2 trial",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Pretreatment (T0)",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "numerator": 61,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At T0, 61 of 84 (73%) patients were ctDNA positive"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Residual disease (non-pCR) after neoadjuvant chemotherapy",
+   "population": "High-risk early breast cancer patients in the I-SPY 2 trial",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At surgery after neoadjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "ctDNA positive at T1",
+     "percent": 83
+    },
+    {
+     "group": "ctDNA cleared at T1",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "(83% non-pCR) compared with those who cleared ctDNA (52% non-pCR; odds ratio 4.33, P = 0.012)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Residual disease (non-pCR) after neoadjuvant chemotherapy",
+   "population": "High-risk early breast cancer patients in the I-SPY 2 trial",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive at T1",
+   "referenceGroup": "ctDNA cleared at T1",
+   "estimate": 4.33,
+   "source": {
+    "section": "abstract",
+    "text": "odds ratio 4.33, P = 0.012"
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Metastatic recurrence",
+   "population": "High-risk early breast cancer patients in the I-SPY 2 trial",
+   "groupBasis": "measured-characteristic",
+   "group": "No pCR and ctDNA negative",
+   "referenceGroup": "Patients who achieved pCR",
+   "estimate": 1.4,
+   "source": {
+    "section": "abstract",
+    "text": "patients who did not achieve pCR but were ctDNA negative (86%) had excellent outcome, similar to those who achieved pCR (HR 1.4; 95% CI 0.15-13.5)"
+   },
+   "confidenceInterval": {
+    "lower": 0.15,
+    "upper": 13.5,
+    "levelPercent": 95
+   }
+  }
+ ],
+ "33278935": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer and PD-L1 combined positive score of 10 or more",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "median": 9.7
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 5.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median progression-free survival was 9·7 months with pembrolizumab-chemotherapy and 5·6 months with placebo-chemotherapy"
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer and PD-L1 combined positive score of 10 or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.65,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio [HR] for progression or death, 0·65, 95% CI 0·49-0·86; one-sided p=0·0012"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.86
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0012,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer and PD-L1 combined positive score of 1 or more",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "median": 7.6
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 5.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 7·6 and 5·6 months"
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer and PD-L1 combined positive score of 1 or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.74,
+   "source": {
+    "section": "abstract",
+    "text": "(HR, 0·74, 0·61-0·90; one-sided p=0·0014"
+   },
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.9
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0014,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.82,
+   "source": {
+    "section": "abstract",
+    "text": "(HR, 0·82, 0·69-0·97"
+   },
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 0.97
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 68
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 67
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3-5 treatment-related adverse event rates were 68% in the pembrolizumab-chemotherapy group and 67% in the placebo-chemotherapy group"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   }
+  }
+ ],
+ "34081848": [
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 85.9
+    },
+    {
+     "group": "Placebo",
+     "percent": 77.1
+    }
+   ],
+   "difference": {
+    "percentagePoints": 8.8,
+    "confidenceInterval": {
+     "lower": 4.5,
+     "upper": 13.0,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the 3-year invasive disease-free survival was 85.9% in the olaparib group and 77.1% in the placebo group (difference, 8.8 percentage points; 95% confidence interval [CI], 4.5 to 13.0"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.58,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for invasive disease or death, 0.58; 99.5% CI, 0.41 to 0.82; P<0.001"
+   },
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.82,
+    "levelPercent": 99.5
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 87.5
+    },
+    {
+     "group": "Placebo",
+     "percent": 80.4
+    }
+   ],
+   "difference": {
+    "percentagePoints": 7.1,
+    "confidenceInterval": {
+     "lower": 3.0,
+     "upper": 11.1,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 3-year distant disease-free survival was 87.5% in the olaparib group and 80.4% in the placebo group (difference, 7.1 percentage points; 95% CI, 3.0 to 11.1"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distant disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.57,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for distant disease or death, 0.57; 99.5% CI, 0.39 to 0.83; P<0.001"
+   },
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 0.83,
+    "levelPercent": 99.5
+   },
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.68,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio, 0.68; 99% CI, 0.44 to 1.05; P = 0.02); however, the between-group difference was not significant at an interim-analysis boundary of a P value of less than 0.01"
+   },
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 1.05,
+    "levelPercent": 99
+   },
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal",
+    "prespecifiedAlpha": 0.01
+   }
+  }
+ ],
+ "35093516": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Women with untreated stage II-III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Carboplatin plus veliparib with paclitaxel",
+   "referenceGroup": "Paclitaxel",
+   "estimate": 0.63,
+   "source": {
+    "section": "abstract",
+    "text": "the hazard ratio for EFS for carboplatin plus veliparib with paclitaxel versus paclitaxel was 0.63 [95% confidence interval (CI) 0.43-0.92, P = 0.02]"
+   },
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.92,
+    "levelPercent": 95
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Women with untreated stage II-III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Carboplatin plus veliparib with paclitaxel",
+   "referenceGroup": "Carboplatin with paclitaxel",
+   "estimate": 1.12,
+   "source": {
+    "section": "abstract",
+    "text": "1.12 (95% CI 0.72-1.72, P = 0.62) for carboplatin plus veliparib with paclitaxel versus carboplatin with paclitaxel"
+   },
+   "confidenceInterval": {
+    "lower": 0.72,
+    "upper": 1.72,
+    "levelPercent": 95
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.62,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Women with untreated stage II-III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Carboplatin with paclitaxel",
+   "referenceGroup": "Paclitaxel",
+   "estimate": 0.57,
+   "source": {
+    "section": "abstract",
+    "text": "In post hoc analysis, the hazard ratio for EFS was 0.57 (95% CI 0.36-0.91, P = 0.02) for carboplatin with paclitaxel versus paclitaxel"
+   },
+   "confidenceInterval": {
+    "lower": 0.36,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   }
+  }
+ ],
+ "35139274": [
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 84.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81.7,
+      "upper": 86.9
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 76.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 72.2,
+      "upper": 80.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The estimated event-free survival at 36 months was 84.5% (95% confidence interval [CI], 81.7 to 86.9) in the pembrolizumab-chemotherapy group, as compared with 76.8% (95% CI, 72.2 to 80.7)"
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.63,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for event or death, 0.63; 95% CI, 0.48 to 0.82; P<0.001"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.82
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "35857659": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 10 or more",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "median": 23.0
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 16.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 23.0 months in the pembrolizumab-chemotherapy group and 16.1 months in the placebo-chemotherapy group"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 10 or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio for death, 0.73; 95% confidence interval [CI], 0.55 to 0.95; two-sided P = 0.0185"
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0185,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 1 or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.72,
+    "upper": 1.04
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 17.6 and 16.0 months in the two groups, respectively (hazard ratio, 0.86; 95% CI, 0.72 to 1.04; two-sided P = 0.1125"
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.1125,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 1 or more",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "median": 17.6
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 16.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 17.6 and 16.0 months in the two groups"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.05
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 17.2 and 15.5 months, respectively (hazard ratio, 0.89; 95% CI, 0.76 to 1.05"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events",
+   "population": "Patients with previously untreated advanced triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 68.1
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 66.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3, 4, or 5 that were related to the trial regimen occurred in 68.1% of the patients in the pembrolizumab-chemotherapy group and in 66.9% in the placebo-chemotherapy group"
+   }
+  }
+ ],
+ "36423745": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detection",
+   "population": "Patients with early-stage triple-negative breast cancer entering ctDNA surveillance",
+   "groupBasis": "measured-characteristic",
+   "analysis": "co-primary",
+   "assessment": "By 12 months",
+   "groups": [
+    {
+     "group": "ctDNA detected",
+     "numerator": 44,
+     "denominator": 161,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.6,
+      "upper": 34.9
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Rate of ctDNA detection by 12 months was 27.3% (44/161, 95% confidence interval 20.6% to 34.9%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Trackable mutations",
+   "population": "Patients with early-stage triple-negative breast cancer who had tumour sequenced",
+   "groupBasis": "measured-characteristic",
+   "assessment": "After tumour sequencing",
+   "groups": [
+    {
+     "group": "Patients with trackable mutations",
+     "numerator": 171,
+     "denominator": 185
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "185 had tumour sequenced, 171 (92.4%) had trackable mutations"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Metastases on staging at ctDNA detection",
+   "population": "ctDNA-positive patients allocated to intervention",
+   "groupBasis": "assigned-strategy",
+   "assessment": "At the time of ctDNA detection",
+   "groups": [
+    {
+     "group": "Allocated to intervention",
+     "numerator": 23,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "72% (23/32) had metastases on staging at the time of ctDNA+"
+   }
+  }
+ ],
+ "36878909": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "End-of-treatment ctDNA positivity",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "End of neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "percent": 33,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among 80 patients, 33% are ctDNA positive"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "ctDNA positivity by residual cancer burden class",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "End of neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "RCB-I",
+     "percent": 14
+    },
+    {
+     "group": "RCB-II",
+     "percent": 31
+    },
+    {
+     "group": "RCB-III",
+     "percent": 57
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "with 14%, 31%, and 57% of patients within RCB-I, -II, and -III classes demonstrating ctDNA+ status (P = 0.028"
+   },
+   "hypothesisTest": {
+    "pValue": 0.028,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "percent": 48
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 82
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "3-year EFS (48% vs. 82%, P < 0.001)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "percent": 50
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 86
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "3-year EFS (48% vs. 82%, P < 0.001) and OS (50% vs. 86%, P = 0.002)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival in residual cancer burden class II",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy and residual cancer burden class II",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "percent": 65
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 87
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "inferior 3-year EFS among RCB-II patients (65% vs. 87%, P = 0.044)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.044,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 3.71,
+   "source": {
+    "section": "abstract",
+    "text": "On multivariate analysis accounting for T stage and nodal status, RCB class and ctDNA status independently predict EFS (HR = 5.16, P = 0.016 for RCB class; HR = 3.71, P = 0.020 for ctDNA status)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted"
+  }
+ ],
+ "37161793": [
+  {
+   "kind": "analytical-detection",
+   "assay": "Tumour-informed hybrid capture sequencing",
+   "sampleContext": "Plasma from patients with breast cancer",
+   "measurand": "ctDNA allele fraction",
+   "metric": "lowest-observed",
+   "value": 2.4,
+   "unit": "ppm",
+   "source": {
+    "section": "abstract",
+    "text": "Hybrid capture sequencing targeting between 1,347 and 7,491 tumor-identified mutations at high depth was the most sensitive assay, detecting ctDNA down to an AF of 0.00024% (2.4 parts per million, ppm)."
+   }
+  },
+  {
+   "kind": "analytical-detection",
+   "assay": "Tumour-informed multiplex PCR targeting structural variants",
+   "sampleContext": "Plasma from patients with breast cancer",
+   "measurand": "ctDNA allele fraction",
+   "metric": "lowest-observed",
+   "value": 4.7,
+   "unit": "ppm",
+   "source": {
+    "section": "abstract",
+    "text": "Multiplex PCR targeting 21-47 tumor-identified SVs per patient detected ctDNA down to 0.00047% AF (4.7 ppm) and has potential as a clinical assay."
+   }
+  }
+ ],
+ "37165196": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "De novo neoantigen-specific T-cell induction",
+   "population": "Patients with resected pancreatic ductal adenocarcinoma treated with atezolizumab and autogene cevumeran",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After vaccination",
+   "groups": [
+    {
+     "group": "Atezolizumab and autogene cevumeran",
+     "numerator": 8,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "induced de novo high-magnitude neoantigen-specific T cells in 8 out of 16 patients"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Recurrence-free survival",
+   "population": "Patients with resected pancreatic ductal adenocarcinoma treated with atezolizumab and autogene cevumeran",
+   "groupBasis": "measured-characteristic",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Responders with vaccine-expanded T cells",
+     "median": "not-reached"
+    },
+    {
+     "group": "Non-responders without vaccine-expanded T cells",
+     "median": 13.4
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "had a longer median recurrence-free survival (not reached) compared with patients without vaccine-expanded T cells (non-responders; 13.4 months, P = 0.003"
+   }
+  }
+ ],
+ "38211606": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Females with untreated metastatic or recurrent triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-strategy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Subtyping-based therapy (pooled)",
+     "median": 11.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.6,
+      "upper": 15.2
+     }
+    },
+    {
+     "group": "Nab-paclitaxel alone",
+     "median": 5.8,
+     "confidenceInterval": {
+      "lower": 4.0,
+      "upper": 6.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the pooled subtyping-based group (11·3 months [95% CI 8·6-15·2]) than in the control group (5·8 months [4·0-6·7]; hazard ratio 0·44 [95% CI 0·30-0·65]; p<0·0001"
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Females with untreated metastatic or recurrent triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-strategy",
+   "group": "Subtyping-based therapy (pooled)",
+   "referenceGroup": "Nab-paclitaxel alone",
+   "estimate": 0.44,
+   "source": {
+    "section": "abstract",
+    "text": "hazard ratio 0·44 [95% CI 0·30-0·65]; p<0·0001"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.65
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Neutropenia",
+   "population": "Females with untreated metastatic or recurrent triple-negative breast cancer",
+   "groupBasis": "assigned-strategy",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Subtyping-based therapy (pooled)",
+     "numerator": 21,
+     "denominator": 69
+    },
+    {
+     "group": "Nab-paclitaxel alone",
+     "numerator": 16,
+     "denominator": 70
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "grade 3-4 treatment-related adverse events were neutropenia (21 [30%] of 69 in the pooled subtyping-based group vs 16 [23%] of 70 in the control group"
+   }
+  }
+ ],
+ "38246194": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "Patients with completely resected high-risk melanoma (stage IIIB-IV)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "group": "mRNA-4157 plus pembrolizumab",
+   "referenceGroup": "Pembrolizumab monotherapy",
+   "estimate": 0.561,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.309,
+    "upper": 1.017
+   },
+   "hypothesisTest": {
+    "pValue": 0.053,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "0·561 [95% CI 0·309-1·017]; two-sided p=0·053"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free survival",
+   "population": "Patients with completely resected high-risk melanoma (stage IIIB-IV)",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "mRNA-4157 plus pembrolizumab",
+     "percent": 79,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 69.0,
+      "upper": 85.6
+     }
+    },
+    {
+     "group": "Pembrolizumab monotherapy",
+     "percent": 62,
+     "confidenceInterval": {
+      "lower": 46.9,
+      "upper": 74.3
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "18-month recurrence-free survival was 79% (95% CI 69·0-85·6) versus 62% (46·9-74·3)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Recurrence or death",
+   "population": "Patients with completely resected high-risk melanoma (stage IIIB-IV)",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "mRNA-4157 plus pembrolizumab",
+     "numerator": 24,
+     "denominator": 107
+    },
+    {
+     "group": "Pembrolizumab monotherapy",
+     "numerator": 20,
+     "denominator": 50
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "24 [22%] of 107 vs 20 [40%] of 50"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events",
+   "population": "Patients with completely resected high-risk melanoma (stage IIIB-IV)",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "mRNA-4157 plus pembrolizumab",
+     "percent": 25
+    },
+    {
+     "group": "Pembrolizumab monotherapy",
+     "percent": 18
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade ≥3 treatment-related adverse events occurred in 25% of patients in the combination group and 18% of patients in the monotherapy group"
+   }
+  }
+ ],
+ "38484152": [
+  {
+   "kind": "analytical-detection",
+   "assay": "NeXT Personal",
+   "sampleContext": "Analytical validation with panels from two cell lines and 123 patients",
+   "measurand": "ctDNA signal",
+   "metric": "mean-detection-threshold",
+   "value": 1.67,
+   "unit": "ppm",
+   "source": {
+    "section": "abstract",
+    "text": "Analytical measurements demonstrated a detection threshold of 1.67 parts per million (PPM) with a limit of detection at 95% (LOD95) of 3.45 PPM."
+   }
+  },
+  {
+   "kind": "analytical-detection",
+   "assay": "NeXT Personal",
+   "sampleContext": "Analytical validation with panels from two cell lines and 123 patients",
+   "measurand": "ctDNA concentration",
+   "metric": "lod95",
+   "value": 3.45,
+   "unit": "ppm",
+   "source": {
+    "section": "abstract",
+    "text": "Analytical measurements demonstrated a detection threshold of 1.67 parts per million (PPM) with a limit of detection at 95% (LOD95) of 3.45 PPM."
+   }
+  },
+  {
+   "kind": "analytical-detection",
+   "assay": "NeXT Personal",
+   "sampleContext": "Analytical validation with panels from two cell lines and 123 patients",
+   "measurand": "Absence of ctDNA",
+   "metric": "analytical-specificity",
+   "value": 100,
+   "unit": "percent",
+   "source": {
+    "section": "abstract",
+    "text": "The assay targets 99.9% specificity, with this validation study measuring 100% specificity and in silico methods giving us a confidence interval of 99.92 to 100%."
+   }
+  }
+ ],
+ "39039250": [
+  {
+   "kind": "model-discrimination",
+   "model": "Pan-cancer detector built on Virchow",
+   "predictionTask": "Cancer detection on histopathology",
+   "evaluationPopulation": "Nine common and seven rare cancers",
+   "evaluationUnit": "Specimen",
+   "auroc": 0.95,
+   "source": {
+    "section": "abstract",
+    "text": "achieving 0.95 specimen-level area under the (receiver operating characteristic) curve across nine common and seven rare cancers."
+   }
+  }
+ ],
+ "39282897": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced melanoma",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": 71.9
+    },
+    {
+     "group": "Nivolumab",
+     "median": 36.9
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 19.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 71.9 months with nivolumab plus ipilimumab, 36.9 months with nivolumab, and 19.9 months with ipilimumab"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced melanoma",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.65
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The hazard ratio for death was 0.53 (95% confidence interval [CI], 0.44 to 0.65) for nivolumab plus ipilimumab as compared with ipilimumab"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated advanced melanoma",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 0.76
+   },
+   "source": {
+    "section": "abstract",
+    "text": "was 0.63 (95% CI, 0.52 to 0.76) for nivolumab as compared with ipilimumab"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Melanoma-specific survival",
+   "population": "Patients with previously untreated advanced melanoma",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Nivolumab",
+     "median": 49.4
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 21.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median melanoma-specific survival was more than 120 months with nivolumab plus ipilimumab (not reached, with 37% of the patients alive at the end of the trial), 49.4 months with nivolumab, and 21.9 months with ipilimumab"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Melanoma-specific survival",
+   "population": "Patients with advanced melanoma who were alive and progression-free at 3 years",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 96
+    },
+    {
+     "group": "Nivolumab",
+     "percent": 97
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 88
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "10-year melanoma-specific survival was 96% with nivolumab plus ipilimumab, 97% with nivolumab, and 88% with ipilimumab"
+   }
+  }
+ ],
+ "39282906": [
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "Patients with previously untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 86.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 84.0,
+      "upper": 88.8
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 81.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 77.5,
+      "upper": 85.2
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The estimated overall survival at 60 months was 86.6% (95% confidence interval [CI], 84.0 to 88.8) in the pembrolizumab-chemotherapy group, as compared with 81.7% (95% CI, 77.5 to 85.2) in the placebo-chemotherapy group (P = 0.002)"
+   }
+  }
+ ],
+ "39972124": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Recurrence-free survival",
+   "population": "Patients with pancreatic ductal adenocarcinoma treated with surgery, atezolizumab, autogene cevumeran and modified FOLFIRINOX",
+   "groupBasis": "measured-characteristic",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Responders with vaccine-induced T cells",
+     "median": "not-reached"
+    },
+    {
+     "group": "Non-responders without vaccine-induced T cells",
+     "median": 13.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "responders with vaccine-induced T cells (n = 8) have prolonged recurrence-free survival (RFS; median not reached) compared with non-responders without vaccine-induced T cells (n = 8; median RFS 13.4 months; P  =  0.007"
+   },
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "relation": "equal"
+   }
+  }
+ ],
+ "40467898": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "Patients with stage II/III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Peri-operative atezolizumab with chemotherapy",
+   "referenceGroup": "Preoperative placebo with chemotherapy",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 1.21
+   },
+   "source": {
+    "section": "abstract",
+    "text": "event-free survival hazard ratio (HR), 0.76; 95% confidence interval (CI), 0.47-1.21"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with stage II/III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Peri-operative atezolizumab with chemotherapy",
+   "referenceGroup": "Preoperative placebo with chemotherapy",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 1.3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "disease-free survival HR, 0.76; 95% CI, 0.44-1.30"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with stage II/III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Peri-operative atezolizumab with chemotherapy",
+   "referenceGroup": "Preoperative placebo with chemotherapy",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 1.04
+   },
+   "source": {
+    "section": "abstract",
+    "text": "overall survival HR, 0.56; 95% CI, 0.30-1.04"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Clearance of circulating tumor DNA",
+   "population": "Patients with stage II/III triple-negative breast cancer",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Patients who cleared ctDNA",
+     "percent": 87
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Most patients (87%) had cleared ctDNA at surgery"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Baseline circulating tumor DNA-negative status",
+   "population": "Patients with stage II/III triple-negative breast cancer",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Baseline ctDNA-negative",
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "baseline ctDNA-negative status (6%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Additional adjuvant therapy among patients without pathological complete response",
+   "population": "Patients without pathological complete response",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After surgery",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "numerator": 14,
+     "denominator": 70
+    },
+    {
+     "group": "Placebo",
+     "numerator": 33,
+     "denominator": 99
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "14 of 70 (20%) atezolizumab-treated and 33 of 99 (33%) placebo-treated patients received additional adjuvant therapy"
+   }
+  }
+ ],
+ "41062831": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Overall HER2-low cohort in the updated DESTINY-Breast04 analysis",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 22.9
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "median": 16.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median OS in the overall cohort was 22.9 months for T-DXd and 16.8 months for TPC (hazard ratio 0.69; 95% confidence interval 0.55-0.86)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Death from any cause",
+   "population": "Overall HER2-low cohort in the updated DESTINY-Breast04 analysis",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.86
+   },
+   "source": {
+    "section": "abstract",
+    "text": "median OS in the overall cohort was 22.9 months for T-DXd and 16.8 months for TPC (hazard ratio 0.69; 95% confidence interval 0.55-0.86)."
+   }
+  }
+ ],
+ "41212866": [
+  {
+   "kind": "analytical-detection",
+   "assay": "CancerDetect hybrid tumor-informed and tumor-agnostic MRD assay",
+   "sampleContext": "Analytical validation",
+   "measurand": "Circulating tumor DNA",
+   "metric": "limit-of-detection",
+   "value": 0.001,
+   "unit": "percent",
+   "source": {
+    "section": "abstract",
+    "text": "limit of detection successfully reached down to 0.001% (10-5) with 99.9% specificity"
+   }
+  },
+  {
+   "kind": "analytical-detection",
+   "assay": "CancerDetect hybrid tumor-informed and tumor-agnostic MRD assay",
+   "sampleContext": "Analytical validation",
+   "measurand": "Circulating tumor DNA",
+   "metric": "analytical-specificity",
+   "value": 99.9,
+   "unit": "percent",
+   "source": {
+    "section": "abstract",
+    "text": "limit of detection successfully reached down to 0.001% (10-5) with 99.9% specificity"
+   }
+  }
+ ],
+ "41213939": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with advanced non-small cell lung cancer and oligo-residual disease after anti-PD-1/L1 therapy",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ablation plus immunotherapy",
+     "median": 26.7
+    },
+    {
+     "group": "Immunotherapy maintenance",
+     "median": 11.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median 26.7 vs. 11.7 months"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Patients with advanced non-small cell lung cancer and oligo-residual disease after anti-PD-1/L1 therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Ablation plus immunotherapy",
+   "referenceGroup": "Immunotherapy maintenance",
+   "estimate": 0.213,
+   "source": {
+    "section": "abstract",
+    "text": "median 26.7 vs. 11.7 months, p < 0.001, HR = 0.213, 95%CI 0.099-0.461"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.099,
+    "upper": 0.461
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with advanced non-small cell lung cancer and oligo-residual disease after anti-PD-1/L1 therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Ablation plus immunotherapy",
+   "referenceGroup": "Immunotherapy maintenance",
+   "estimate": 0.242,
+   "source": {
+    "section": "abstract",
+    "text": "(p = 0.036, HR = 0.242, 95%CI 0.057-1.019)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.057,
+    "upper": 1.019
+   },
+   "hypothesisTest": {
+    "pValue": 0.036,
+    "relation": "equal"
+   }
+  }
+ ],
+ "41848921": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "population": "Patients with early-stage triple-negative breast cancer who underwent surgery after neoadjuvant pembrolizumab plus chemotherapy",
+   "groupBasis": "received-treatment",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+     "percent": 62.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "692 underwent surgery, and 62.9% achieved pathologic complete response"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events",
+   "population": "Patients with early-stage triple-negative breast cancer receiving adjuvant therapy after chemoimmunotherapy",
+   "groupBasis": "received-treatment",
+   "assessment": "During adjuvant treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab alone",
+     "percent": 6.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adjuvant pembrolizumab alone caused a lower incidence of grade ≥ 3 AEs (6.7%) compared with combination regimens (P = 0.002)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Drug discontinuation due to toxicity",
+   "population": "Patients with early-stage triple-negative breast cancer receiving adjuvant therapy after chemoimmunotherapy",
+   "groupBasis": "received-treatment",
+   "assessment": "During adjuvant treatment",
+   "hypothesisTest": {
+    "pValue": 0.126,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 5.7
+    },
+    {
+     "group": "Pembrolizumab plus capecitabine",
+     "percent": 11.2
+    },
+    {
+     "group": "Pembrolizumab plus olaparib",
+     "percent": 7.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Drug discontinuation due to toxicity occurred in 5.7%, 11.2%, and 7.7% of patients receiving pembrolizumab, pembrolizumab + capecitabine, and pembrolizumab + olaparib, respectively (P = 0.126)"
+   }
+  }
+ ]
+}

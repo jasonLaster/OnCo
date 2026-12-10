@@ -964,12 +964,14 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
       e = {
         ...e, trials: [...trials], pubmedIndex: indexed,
         paperType: reviewed?.paperType ?? e.paperType,
-        reportedResults: e.reportedResults ?? paperResults[indexed.pmid],
         analysisTiming: e.analysisTiming ?? paperAnalysisTiming[indexed.pmid],
         findings: [...new Set([...(e.findings ?? []), ...(reviewed?.findings ?? [])])],
         caveats: [...new Set([...(e.caveats ?? []), ...(reviewed?.caveats ?? [])])],
       };
     }
+    // A curated PubMed id, or one the index verified above, keys the article's reviewed results.
+    const resultsPmid = e.pmid ?? e.pubmedIndex?.pmid;
+    if (resultsPmid && paperResults[resultsPmid] && !e.reportedResults) e = { ...e, reportedResults: paperResults[resultsPmid] };
   }
   if (e.kind === "trial") {
     let t = e;

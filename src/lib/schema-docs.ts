@@ -187,7 +187,7 @@ const KIND_FALLBACK: Record<string, string> = {
   pmid: "PubMed id.",
   authors: "Author list, abbreviated.",
   paperType: "Study design.",
-  reportedResults: "Publication-specific counts, model estimates, survival comparisons, discrimination metrics and analytical detection measurements.",
+  reportedResults: "Results read from the article, each with the sentence it came from: counts, stated percentages, landmark rates, medians, hazard and odds ratios, model and assay performance, and how the compared groups were formed.",
   analysisTiming: "Data cutoff and median follow-up for the analysis in this article.",
   subjectArticles: "Publications naming this subject in their title or major MeSH headings, with the matched term.",
   pubmedIndex: "Publication types, ClinicalTrials.gov accessions and PubMed Central identifier indexed by PubMed.",

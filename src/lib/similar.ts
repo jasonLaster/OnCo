@@ -38,8 +38,13 @@ function buildIndex() {
     weight.set(id, 1 / Math.log2(2 + s.size));
   }
   const tagSets = new Map(ids.map((id) => [id, new Set(publicTags(g.must(id).tags))]));
+  // Which records carry each tag, so finding records that share one is a lookup rather than a scan of the corpus.
+  const byTag = new Map<string, string[]>();
+  for (const id of ids) for (const t of tagSets.get(id)!) { const l = byTag.get(t); if (l) l.push(id); else byTag.set(t, [id]); }
   const w = (id: string) => weight.get(id) ?? 1 / Math.log2(2 + g.degree(id));
-  return { g, ids, sets, tagSets, w };
+  // Each record's total link weight, so a comparison needs only the shared links: union = total(A) + total(B) - shared.
+  const total = new Map(ids.map((id) => { let t = 0; for (const n of sets.get(id)!) t += w(n); return [id, t]; }));
+  return { g, ids, sets, tagSets, byTag, w, total };
 }
 
 function similarityIndex() { return index ??= buildIndex(); }
@@ -53,19 +58,20 @@ export function similarAll(): Map<string, Similar[]> {
 export function similarFor(id: string): Similar[] {
   const hit = recordCache.get(id);
   if (hit) return hit;
-  const { g, ids, sets, tagSets, w } = similarityIndex();
+  const { g, sets, tagSets, byTag, w, total } = similarityIndex();
   if (!sets.has(id)) return [];
   const A = sets.get(id)!, tagsA = tagSets.get(id)!;
   const candidates = new Set<string>();
   for (const n of A) if ((sets.get(n)?.size ?? g.degree(n)) <= HUB) for (const c of sets.get(n) ?? []) if (c !== id && !A.has(c) && sets.has(c)) candidates.add(c);
-  if (tagsA.size) for (const c of ids) if (c !== id && !A.has(c) && [...tagsA].some((t) => tagSets.get(c)!.has(t))) candidates.add(c);
+  for (const t of tagsA) for (const c of byTag.get(t) ?? []) if (c !== id && !A.has(c)) candidates.add(c);
   const scored: Similar[] = [];
   for (const c of candidates) {
     const B = sets.get(c)!, tagsB = tagSets.get(c)!;
-    let inter = 0, union = 0;
+    let inter = 0;
     const shared: string[] = [];
-    for (const n of A) { if (B.has(n)) { inter += w(n); shared.push(n); } union += w(n); }
-    for (const n of B) if (!A.has(n)) union += w(n);
+    if (A.size <= B.size) { for (const n of A) if (B.has(n)) { inter += w(n); shared.push(n); } }
+    else { for (const n of B) if (A.has(n)) shared.push(n); const order = [...A]; shared.sort((x, y) => order.indexOf(x) - order.indexOf(y)); for (const n of shared) inter += w(n); }
+    const union = total.get(id)! + total.get(c)! - inter;
     const sharedTags = [...tagsA].filter((t) => tagsB.has(t));
     const tagUnion = new Set([...tagsA, ...tagsB]).size;
     const score = (union ? inter / union : 0) + 0.5 * (tagUnion ? sharedTags.length / tagUnion : 0);

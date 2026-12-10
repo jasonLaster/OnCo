@@ -447,6 +447,9 @@ export const TrialSchema = Base.extend({
   /** Structured outcomes; values in the arm's unit (months, percent). Enables pictograms and comparisons. */
   outcomes: z.array(z.object({
     endpoint: z.string(),
+    /** Data cutoff and median observation time for the analysis reporting this outcome. */
+    dataCutoff: z.iso.date().optional(),
+    medianFollowUpMonths: z.number().nonnegative().optional(),
     primary: z.boolean().optional(),
     unit: z.string().optional(),
     arms: z.array(z.object({ name: z.string(), n: z.number().int().optional(), value: z.number().optional(), note: z.string().optional() })).min(1),

@@ -55,6 +55,15 @@ const RAW: Record<string, TrialOutcomeIn> = {
       { endpoint: "Progression-free survival (patients without brain metastases)", primary: true, unit: "months", arms: [{ name: "Sacituzumab govitecan", n: 235, value: 5.6 }, { name: "Chemotherapy (TPC)", n: 233, value: 1.7 }], hr: 0.41, ci: [0.32, 0.52], p: "<0.001", source: nejm("NEJMoa2028485") },
       { endpoint: "Overall survival", unit: "months", arms: [{ name: "Sacituzumab govitecan", value: 12.1 }, { name: "Chemotherapy (TPC)", value: 6.7 }], hr: 0.48, ci: [0.38, 0.59], p: "<0.001", source: nejm("NEJMoa2028485") },
       { endpoint: "Objective response rate", unit: "%", arms: [{ name: "Sacituzumab govitecan", value: 35 }, { name: "Chemotherapy (TPC)", value: 5 }], source: nejm("NEJMoa2028485") },
+      {
+        endpoint: "Median duration of response (responders without baseline brain metastases)",
+        unit: "months",
+        arms: [
+          { name: "Sacituzumab govitecan", value: 6.3, note: "95% CI 5.5 to 9.0 months" },
+          { name: "Chemotherapy (TPC)", value: 3.6, note: "95% CI 2.8 months to not estimable" },
+        ],
+        hr: 0.39, ci: [0.14, 1.07], source: nejm("NEJMoa2028485"),
+      },
     ],
     replication: "Consistent with the single-arm IMMU-132-01 basket (ORR 33%) that led to accelerated approval, with TROPiCS-02 in HR+ disease, and with the first-line ASCENT-03/04 results; real-world series report similar PFS.",
   },

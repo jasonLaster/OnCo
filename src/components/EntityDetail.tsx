@@ -555,7 +555,7 @@ function kindTabs(e: Entity): Tab[] {
         </div>),
       ];
     case "paper": {
-      const typeLabel: Record<string, string> = { rct: "Randomised controlled trial", "meta-analysis": "Meta-analysis", observational: "Observational study", "real-world": "Real-world evidence", basic: "Basic science", translational: "Translational study", review: "Review", guideline: "Guideline", methods: "Methods" };
+      const typeLabel: Record<string, string> = { rct: "Randomised controlled trial", "nonrandomized-trial": "Non-randomised clinical trial", "meta-analysis": "Meta-analysis", observational: "Observational study", "real-world": "Real-world evidence", basic: "Basic science", translational: "Translational study", review: "Review", guideline: "Guideline", methods: "Methods" };
       return [
         overview(<div className="grid *:min-w-0 gap-6 mt-8">
           <div className="flex flex-wrap gap-2 items-center text-sm">

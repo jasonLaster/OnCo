@@ -28,6 +28,16 @@ const RAW: Record<string, TrialOutcomeIn> = {
       { endpoint: "Overall survival at 5 years", unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy", value: 86.6 }, { name: "Placebo + chemotherapy", value: 81.7 }], hr: 0.66, ci: [0.50, 0.87], p: "0.002", source: nejm("NEJMoa2409932") },
       { endpoint: "Event-free survival at 7 years", unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy", value: 78.3 }, { name: "Placebo + chemotherapy", value: 69.8 }], source: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
       { endpoint: "Overall survival at 7 years", unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy", value: 85.1 }, { name: "Placebo + chemotherapy", value: 77.2 }], source: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
+      {
+        endpoint: "Breast-conserving surgery among randomized participants", unit: "%",
+        arms: [{ name: "Pembrolizumab + chemotherapy", n: 784, value: 45.2 }, { name: "Placebo + chemotherapy", n: 390, value: 45.6 }],
+        source: "https://pubmed.ncbi.nlm.nih.gov/41739398/",
+      },
+      {
+        endpoint: "Mastectomy among randomized participants", unit: "%",
+        arms: [{ name: "Pembrolizumab + chemotherapy", n: 784, value: 44.0 }, { name: "Placebo + chemotherapy", n: 390, value: 42.6 }],
+        source: "https://pubmed.ncbi.nlm.nih.gov/41739398/",
+      },
     ],
     replication: "Single pivotal trial, but the EFS and OS benefits held through the 5- and 7-year analyses; consistent with IMpassion031 (atezolizumab, pCR only) and with real-world neoadjuvant pembrolizumab series.",
   },

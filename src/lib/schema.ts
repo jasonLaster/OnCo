@@ -40,6 +40,20 @@ export const TimelineEventSchema = z.object({
 });
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>;
 
+/** An indexed article names this subject in its title or has it as a major MeSH topic. */
+export const SubjectArticleSchema = z.object({
+  title: z.string().min(1),
+  pmid: z.string().regex(/^\d+$/).optional(),
+  doi: z.string().optional(),
+  pmcid: z.string().regex(/^PMC\d+$/).optional(),
+  publicationTypes: z.array(z.string()),
+  /** PubMed MeSH descriptors for organisms and research models, as indexed. */
+  indexedStudyTerms: z.array(z.string()).optional(),
+  basis: z.enum(["title", "major-mesh"]),
+  term: z.string().min(1),
+}).refine(article => article.pmid || article.doi, "An article requires a PMID or DOI");
+export type SubjectArticle = z.infer<typeof SubjectArticleSchema>;
+
 const Base = z.object({
   id,
   kind: z.enum(KINDS),
@@ -53,6 +67,7 @@ const Base = z.object({
   asOf: isoDate,
   wikipedia: url.optional(),
   links: z.array(ExternalLinkSchema).default([]),
+  subjectArticles: z.array(SubjectArticleSchema).optional(),
   tags: z.array(z.string()).default([]),
   /** Free-form related entity ids (any kind). */
   related: z.array(id).default([]),
@@ -520,7 +535,23 @@ export const PaperSchema = Base.extend({
   pmid: z.string().optional(),
   /** "Surname A, Surname B, et al." */
   authors: z.string(),
-  paperType: z.enum(["rct", "meta-analysis", "observational", "real-world", "basic", "translational", "review", "guideline", "methods"]),
+  /** Timing of the analysis described in this publication. */
+  analysisTiming: z.union([
+    z.object({ dataCutoff: z.iso.date().optional(), medianFollowUpMonths: z.number().nonnegative() }),
+    z.object({
+      dataCutoff: z.iso.date().optional(),
+      arms: z.array(z.object({ name: z.string(), medianFollowUpMonths: z.number().nonnegative() })).min(2),
+    }),
+  ]).optional(),
+  /** Controlled publication types and registry accessions indexed by PubMed for this article. */
+  pubmedIndex: z.object({
+    pmid: z.string().regex(/^\d+$/),
+    doi: z.string().optional(),
+    publicationTypes: z.array(z.string()),
+    registrations: z.array(z.string().regex(/^NCT\d{8}$/)),
+    pmcid: z.string().regex(/^PMC\d+$/).optional(),
+  }).optional(),
+  paperType: z.enum(["rct", "nonrandomized-trial", "meta-analysis", "observational", "real-world", "basic", "translational", "review", "guideline", "methods"]),
   /** The key results, one per item, with the numbers. */
   findings: z.array(z.string()).default([]),
   /** Plain English: what this changes for patients, clinicians or the field. */

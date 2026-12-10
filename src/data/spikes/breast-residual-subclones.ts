@@ -436,8 +436,8 @@ const papers: PaperInput[] = [
     summary: "Serial plasma from patients with breast cancer was analysed with tumour-informed and tumour-naive assays for structural variants, single-nucleotide variants and copy-number changes, by multiplex PCR, hybrid capture and whole-genome sequencing at different depths. ctDNA dynamics and allele fractions were highly concordant between assays, and tumour-informed assays were the most sensitive at low concentrations. Hybrid capture targeting 1,347 to 7,491 tumour-identified mutations detected ctDNA down to an allele fraction of 0.00024 per cent (2.4 parts per million); multiplex PCR targeting 21 to 47 structural variants detected it down to 0.00047 per cent (4.7 parts per million).",
     journal: "EMBO Molecular Medicine", year: 2023, doi: "10.15252/emmm.202216505", pmid: "37161793", authors: "Santonja A, Cooper WN, Eldridge MD, et al.", paperType: "methods",
     findings: ["Hybrid capture of 1,347 to 7,491 mutations: detection down to 2.4 ppm.", "Multiplex PCR of 21 to 47 structural variants: detection down to 4.7 ppm."],
-    whatItMeans: "Parts-per-million detection in breast cancer needs thousands of tracked mutations or a smaller set of structural variants; detection still pools them all, so it does not say which clone is present.",
-    caveats: ["Lowest detected values, not 95 per cent limits of detection."],
+    whatItMeans: "In this research comparison, tracking thousands of tumour mutations or a smaller set of structural variants detected very low ctDNA levels. The pooled signal alone does not establish which clone is present.",
+    caveats: ["Lowest detected values, not 95 per cent limits of detection.", "Research assays were not developed for clinical diagnosis and require analytical validation; this comparison does not establish that assay-guided treatment improves outcomes."],
     technologies: ["mrd-testing"], cancers: ["breast-cancer"], terms: MRD_TERMS, sections: ["diagnostics"],
     links: ref("Santonja et al., EMBO Mol Med 2023", "10.15252/emmm.202216505", "37161793") }),
 

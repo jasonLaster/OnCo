@@ -69,8 +69,7 @@ describe("paper identifiers resolve to the paper the record describes", () => {
 
 /**
  * paperType "rct" renders as a randomised trial. The same sample found single-arm phase 2 studies (SPEARHEAD-1,
- * KEYNOTE-199, RESTORE, botensilimab) typed "rct", because the enum has no value for a non-randomised trial; adding
- * one is a schema change and waits for the owner. Until then the count is held: a record whose own text says it was
+ * KEYNOTE-199, RESTORE, botensilimab) typed "rct", before a non-randomised trial category was available. The count is held: a record whose own text says it was
  * single-arm or non-randomised, and never says anyone was randomised, should not be typed "rct".
  */
 describe("paper type", () => {
@@ -80,5 +79,36 @@ describe("paper type", () => {
       && /single[- ]arm|non-?randomi[sz]ed|phase 1\b|phase I\b|multicohort|basket/i.test([p.name, p.tldr, p.summary, ...p.caveats].join(" "))
       && !/\brandomi[sz]ed (to|between|1:1|2:1)|randomly assigned|were randomi[sz]ed/i.test([p.name, p.tldr, p.summary].join(" "))).map((p) => p.id);
     expect(bad.length, `typed rct but described as single-arm: ${bad.join(", ")}`).toBeLessThanOrEqual(SINGLE_ARM_AS_RCT_FLOOR);
+  });
+});
+
+describe("publication-specific evidence", () => {
+  it("keeps the interim and final KEYNOTE-355 follow-up separate", () => {
+    expect(papers.find(p => p.pmid === "33278935")?.analysisTiming).toEqual({
+      dataCutoff: "2019-12-11",
+      arms: [
+        { name: "Pembrolizumab plus chemotherapy", medianFollowUpMonths: 25.9 },
+        { name: "Placebo plus chemotherapy", medianFollowUpMonths: 26.3 },
+      ],
+    });
+    expect(papers.find(p => p.pmid === "35857659")?.analysisTiming).toEqual({ medianFollowUpMonths: 44.1 });
+  });
+
+  it("only attaches PubMed indexing to the matching identifier", () => {
+    for (const paper of papers) {
+      if (!paper.pubmedIndex) continue;
+      if (paper.pmid) expect(paper.pubmedIndex.pmid).toBe(paper.pmid);
+      else expect(paper.pubmedIndex.doi).toBe(normaliseDoi(paper.doi!));
+    }
+  });
+});
+
+describe("article subject references", () => {
+  it("preserves the article and the term that linked it to a subject", () => {
+    const cancer = graph().get("tnbc");
+    const citation = cancer?.subjectArticles?.find(article => article.pmid === "32303620");
+    expect(citation?.doi).toBe("10.1136/jitc-2020-000676");
+    expect(citation?.basis).toBe("title");
+    expect(citation?.term.toLowerCase()).toContain("triple");
   });
 });

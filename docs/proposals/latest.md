@@ -1,6 +1,6 @@
-# Change proposals 2026-12-09
+# Change proposals 2026-12-10
 
-Drafted by scripts/propose-updates.ts from: factcheck 2026-12-07, trialChanges 2026-12-07, fda 2026-12-02, regional 2026-12-02.
+Drafted by scripts/propose-updates.ts from: factcheck 2026-12-07, trialChanges 2026-12-07, fda 2026-12-02, regional 2026-12-09.
 
 Review each line against its source. Apply by editing the file named; nothing in this list is applied automatically. EMA rows carry the reason a person is needed; the rows that passed every check were written on the auto branch by scripts/apply-proposals.ts and are listed at the end.
 

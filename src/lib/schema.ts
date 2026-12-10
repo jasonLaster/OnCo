@@ -1,3 +1,4 @@
+import { PaperResultSchema } from "./paper-result";
 import { z } from "zod";
 import { EVIDENCE_TIERS, KINDS, MACHINE_FAMILIES, PROTOCOL_ACTORS, PROTOCOL_DOMAINS, PROTOCOL_PLACES, STATUSES, TARGET_DISTRIBUTIONS, TARGET_ROLES, TARGET_SPECIFICITIES } from "./kinds";
 import { DATE_PRECISIONS, YEAR_EVENT_GROUPS } from "./year-groups";
@@ -552,6 +553,7 @@ export const PaperSchema = Base.extend({
     pmcid: z.string().regex(/^PMC\d+$/).optional(),
   }).optional(),
   paperType: z.enum(["rct", "nonrandomized-trial", "meta-analysis", "observational", "real-world", "basic", "translational", "review", "guideline", "methods"]),
+  reportedResults: z.array(PaperResultSchema).optional(),
   /** The key results, one per item, with the numbers. */
   findings: z.array(z.string()).default([]),
   /** Plain English: what this changes for patients, clinicians or the field. */

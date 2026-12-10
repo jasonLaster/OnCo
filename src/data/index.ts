@@ -2,6 +2,7 @@ import { companiesElicitMap } from "./companies-elicit-map";
 import { SubjectArticleSchema, type Paper, type SubjectArticle } from "@/lib/schema";
 import subjectEvidence from "./article-subject-evidence.json";
 import { articleReviewedFindings } from "./article-reviewed-findings";
+import { paperResults } from "./paper-results";
 import { paperAnalysisTiming } from "./paper-analysis-timing";
 import trialPublicationSources from "./trial-publication-sources.json";
 import paperIndexSnapshot from "./paper-pubmed-index.json";
@@ -963,6 +964,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
       e = {
         ...e, trials: [...trials], pubmedIndex: indexed,
         paperType: reviewed?.paperType ?? e.paperType,
+        reportedResults: e.reportedResults ?? paperResults[indexed.pmid],
         analysisTiming: e.analysisTiming ?? paperAnalysisTiming[indexed.pmid],
         findings: [...new Set([...(e.findings ?? []), ...(reviewed?.findings ?? [])])],
         caveats: [...new Set([...(e.caveats ?? []), ...(reviewed?.caveats ?? [])])],

@@ -1,5 +1,74 @@
 [
  {
+  "id": "paper-garcia-albeniz-screening-colonoscopy-medicare-70-79-ann-intern-med-2017",
+  "kind": "paper",
+  "name": "Effectiveness of screening colonoscopy to prevent colorectal cancer among Medicare beneficiaries aged 70 to 79 years",
+  "tldr": "Using US Medicare records set up to mimic a trial, screening colonoscopy was linked with slightly fewer bowel cancers over eight years in people aged 70 to 74, and little or no difference at 75 to 79. Harms needing hospital care within a month were more common after colonoscopy, especially in the older group.",
+  "summary": "An emulated target trial in Medicare beneficiaries aged 70 to 79 compared screening colonoscopy with no screening. The standardised 8-year risk of colorectal cancer was 2.19% against 2.62% at ages 70 to 74 and 2.84% against 2.97% at ages 75 to 79. Death from colorectal cancer could not be studied.",
+  "asOf": "2026-12-10",
+  "journal": "Annals of internal medicine",
+  "year": 2017,
+  "doi": "10.7326/m16-0758",
+  "pmid": "27669524",
+  "authors": "García-Albéniz X, Hsu J, Bretthauer M, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "sampleFlow": [
+   {
+    "stage": "Medicare beneficiaries reaching age 70, 2004 to 2012",
+    "n": 3586046,
+    "unit": "patients"
+   },
+   {
+    "stage": "Met the history criteria",
+    "n": 674306,
+    "unit": "patients"
+   },
+   {
+    "stage": "Used preventive services and were eligible",
+    "n": 136310,
+    "unit": "patients"
+   },
+   {
+    "stage": "Assigned to colonoscopy, all ages, across emulated trials",
+    "n": 78065
+   },
+   {
+    "stage": "Assigned to no screening, all ages, across emulated trials",
+    "n": 3390836
+   }
+  ],
+  "findings": [
+   "Ages 70 to 74: 8-year colorectal cancer risk 2.19% with colonoscopy and 2.62% without.",
+   "Ages 75 to 79: 2.84% with colonoscopy and 2.97% without; the interval for the difference includes no effect.",
+   "Excess 30-day adverse events per 1,000 people: 5.6 at ages 70 to 74 and 10.3 at ages 75 to 79."
+  ],
+  "whatItMeans": "At older ages the gain from a screening colonoscopy is modest and the chance of a problem rises, so the choice is worth discussing with a doctor.",
+  "caveats": [
+   "Observational data arranged to mimic a trial; unmeasured differences between people can remain.",
+   "Death from colorectal cancer was not available.",
+   "Only people who used preventive services were included."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "terms": [
+   "screening",
+   "colonoscopy",
+   "real-world-evidence"
+  ],
+  "links": [
+   {
+    "label": "Annals of internal medicine 2017",
+    "url": "https://doi.org/10.7326/m16-0758"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27669524/"
+   }
+  ]
+ },
+ {
   "id": "paper-wille-jorgensen-colofol-follow-up-frequency-colorectal-jama-2018",
   "kind": "paper",
   "name": "COLOFOL: more versus less frequent CT and CEA follow-up after surgery for stage II or III colorectal cancer",
@@ -1201,6 +1270,130 @@
   ]
  },
  {
+  "id": "paper-ladabaum-blood-based-crc-screening-cost-effectiveness-gastroenterology-2024",
+  "kind": "paper",
+  "name": "Comparative effectiveness and cost-effectiveness of colorectal cancer screening with blood-based biomarkers versus fecal tests or colonoscopy",
+  "tldr": "A computer model asked what happens if people are screened for bowel cancer with a blood test that only just meets the US Medicare performance bar. It would beat no screening but prevent fewer cancers and deaths than a yearly stool test or regular colonoscopy, and cost more.",
+  "summary": "A Markov model of 100,000 people screened from age 45. A blood test every 3 years with 74% cancer sensitivity and 90% specificity cut colorectal cancer incidence by 40% and deaths by 52% against no screening; annual FIT, colonoscopy every 10 years and stool DNA every 3 years did better at lower cost. The results are model projections, not observed outcomes.",
+  "asOf": "2026-12-10",
+  "journal": "Gastroenterology",
+  "year": 2024,
+  "doi": "10.1053/j.gastro.2024.03.011",
+  "pmid": "38552670",
+  "authors": "Ladabaum U, Mannalithara A, Weng Y, et al.",
+  "paperType": "computational",
+  "findings": [
+   "Blood test at the minimum bar every 3 years: 40% fewer cancers and 52% fewer cancer deaths than no screening.",
+   "Annual FIT: 72% and 76%. Colonoscopy every 10 years: 79% and 81%.",
+   "The blood test cost $28,500 per quality-adjusted life-year against no screening, and was dominated by annual FIT."
+  ],
+  "whatItMeans": "A blood test helps most for people who would otherwise not be screened at all. Swapping it for a stool test or colonoscopy would likely lose benefit.",
+  "caveats": [
+   "Model projections that assume people keep screening as scheduled.",
+   "Test performance for the blood test is a hypothetical minimum, not a measured product.",
+   "US costs; other health systems would get different results.",
+   "Authors report advisory and consulting ties to test developers."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "shield"
+  ],
+  "terms": [
+   "screening",
+   "fit-test",
+   "colonoscopy"
+  ],
+  "technologies": [
+   "liquid-biopsy"
+  ],
+  "journals": [
+   "gastroenterology"
+  ],
+  "links": [
+   {
+    "label": "Gastroenterology 2024",
+    "url": "https://doi.org/10.1053/j.gastro.2024.03.011"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38552670/"
+   }
+  ]
+ },
+ {
+  "id": "paper-doubeni-fit-screening-crc-death-jama-netw-open-2024",
+  "kind": "paper",
+  "name": "Fecal immunochemical test screening and risk of colorectal cancer death",
+  "tldr": "In two large US health systems, people who had done at least one stool blood test (FIT) in the previous five years were less likely to die of bowel cancer than people who had not been screened. The difference was clear for the left side of the bowel and rectum and not for the right side.",
+  "summary": "A nested case-control study in Kaiser Permanente Northern and Southern California compared 1,103 people who died of colorectal cancer from 2011 to 2017 with 9,608 matched people without it. Completing one or more FITs within five years was associated with a 33% lower odds of colorectal cancer death (adjusted odds ratio 0.67). It is observational, so people who choose to screen may differ in other ways.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA network open",
+  "year": 2024,
+  "doi": "10.1001/jamanetworkopen.2024.23671",
+  "pmid": "39028667",
+  "authors": "Doubeni CA, Corley DA, Jensen CD, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 10711,
+  "sampleFlow": [
+   {
+    "stage": "Underlying health plan members",
+    "n": 2127128,
+    "unit": "patients"
+   },
+   {
+    "stage": "Died of colorectal cancer, before exclusions",
+    "n": 1279,
+    "unit": "patients"
+   },
+   {
+    "stage": "Matched people without colorectal cancer, before exclusions",
+    "n": 10226,
+    "unit": "patients"
+   },
+   {
+    "stage": "Case persons analysed",
+    "n": 1103,
+    "unit": "patients"
+   },
+   {
+    "stage": "Control persons analysed",
+    "n": 9608,
+    "unit": "patients"
+   }
+  ],
+  "findings": [
+   "Completing FIT screening: adjusted odds ratio 0.67 (95% CI 0.59 to 0.76) for death from colorectal cancer.",
+   "Right colon 0.83 (0.69 to 1.01); left colon or rectum 0.58 (0.48 to 0.71).",
+   "Lower odds were seen in non-Hispanic Asian, Black and White members; the estimate for Hispanic or Latino members was not significant."
+  ],
+  "whatItMeans": "Doing a home stool test, and following up a positive one with colonoscopy, goes with a lower chance of dying from bowel cancer.",
+  "caveats": [
+   "Observational: healthier screening habits may explain part of the difference.",
+   "The design cannot measure the effect of testing every year.",
+   "Members offered only colonoscopy screening were left out, and ages 45 to 49 were not studied."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "terms": [
+   "screening",
+   "fit-test"
+  ],
+  "links": [
+   {
+    "label": "JAMA network open 2024",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2024.23671"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39028667/"
+   }
+  ]
+ },
+ {
   "id": "paper-nakamura-galaxy-ctdna-mrd-survival-colorectal-nat-med-2024",
   "kind": "paper",
   "name": "GALAXY: tumor-informed ctDNA after surgery and survival in resectable colorectal cancer",
@@ -1632,6 +1825,46 @@
    {
     "label": "PubMed",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41154373/"
+   }
+  ]
+ },
+ {
+  "id": "paper-kanellopoulou-anthropometry-crc-survival-mendelian-randomisation-int-j-epidemiol-2025",
+  "kind": "paper",
+  "name": "Anthropometry and colorectal cancer survival: a two-sample Mendelian randomisation analysis",
+  "tldr": "Researchers used inherited gene variants as a stand-in for body size to ask whether it affects survival after bowel cancer. A genetically larger waist went with a higher chance of dying from the disease, and in stage II to III a higher body mass index and hip size did too. Many comparisons were tested and most were uncertain.",
+  "summary": "A two-sample Mendelian randomisation analysis of seven body measures and colorectal cancer-specific mortality in people of European ancestry with colorectal cancer from 15 studies. Per standard deviation, waist circumference was associated with mortality overall (hazard ratio 1.22), and body mass index (1.5) and hip circumference (1.33) in stages II and III. Estimates for stage IV leaned the other way with wide intervals.",
+  "asOf": "2026-12-10",
+  "journal": "International journal of epidemiology",
+  "year": 2025,
+  "doi": "10.1093/ije/dyaf193",
+  "pmid": "41237309",
+  "authors": "Kanellopoulou A, Bouras E, Chan AT, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 16964,
+  "findings": [
+   "Waist circumference, per 13.4 cm: hazard ratio 1.22 (95% CI 1.02 to 1.47) for colorectal cancer death.",
+   "Stages II to III: body mass index 1.5 (1.15 to 1.95) and hip circumference 1.33 (1.02 to 1.73) per standard deviation.",
+   "Height and birth weight showed no clear association."
+  ],
+  "whatItMeans": "It adds to evidence that excess body fat may worsen outlook after bowel cancer, but it does not show that losing weight after diagnosis changes it.",
+  "caveats": [
+   "Many comparisons without correction for multiple testing.",
+   "Genetic estimates reflect lifelong body size, not weight change after diagnosis.",
+   "European ancestry only; survival and selection bias are possible."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "links": [
+   {
+    "label": "International journal of epidemiology 2025",
+    "url": "https://doi.org/10.1093/ije/dyaf193"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41237309/"
    }
   ]
  },

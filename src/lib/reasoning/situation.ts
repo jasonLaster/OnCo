@@ -117,6 +117,18 @@ export const DIMENSIONS = {
   mismatchRepair: ["deficient", "proficient"],
   /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
   ageBand: ["under-70", "70-or-older"],
+  // Breast local treatment. Separate planned surgery from pathology known only after it.
+  breastProcedure: ["planning", "conservation", "mastectomy"],
+  /** Whether clear margins, acceptable shape and planned radiotherapy are feasible together. */
+  conservationWithRt: ["feasible", "unsuitable"],
+  /** How nodal disease was found matters even at the same node count. Sentinel values follow a clinically negative axilla. */
+  axillaryFinding: ["clinically-negative", "needle-positive", "sentinel-micro", "sentinel-1-2-macro", "sentinel-more-macro"],
+  /** The complete NICE NG101 1.13.7 definition, including margins, age and willingness to take endocrine therapy. */
+  breastRtOmission: ["meets-ng101", "outside-ng101"],
+  /** Findings after primary mastectomy. Involved margins or nodal macrometastases take precedence over T category. */
+  postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear", "low"],
+  /** Whole-breast irradiation with systemic treatment, the setting for the axillary discussion in NG101 1.4.13. */
+  wholeBreastRtWithSystemic: ["planned", "not-planned"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

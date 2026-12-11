@@ -1,0 +1,11 @@
+[
+  { "id": "bsurg-b06", "trial": "nsabp-b06", "n": 1851, "description": "NSABP B-06 analysis with known nodal status and follow-up across all three arms.", "overlapsWith": ["bsurg-ebct"] },
+  { "id": "bsurg-b06-lumpectomy", "trial": "nsabp-b06", "containedIn": "bsurg-b06", "description": "The two lumpectomy groups compared for recurrence in the treated breast." },
+  { "id": "bsurg-milan", "trial": "milan-i", "n": 701, "description": "Milan I randomised women with cancers no larger than 2 cm to quadrantectomy with radiotherapy or radical mastectomy." },
+  { "id": "bsurg-ebct", "n": 10801, "overlapsWith": ["bsurg-b06"], "description": "EBCTCG radiotherapy after conservation, 17 trials. Webtable 1 (https://ars.els-cdn.com/content/image/1-s2.0-S0140673611616292-mmc1.pdf) lists NSABP B-06 (lumpectomy arms only) and INT Milan III, a different study from Milan I." },
+  { "id": "bsurg-z0011", "trial": "acosog-z0011", "n": 856, "description": "Z0011 intent-to-treat analysis, 436 with sentinel node surgery alone and 420 with clearance, from 891 randomised." },
+  { "id": "bsurg-amaros", "trial": "amaros", "n": 1425, "description": "AMAROS positive sentinel node cohort, clinically node-negative at presentation." },
+  { "id": "bsurg-amaros-morbidity", "trial": "amaros", "containedIn": "bsurg-amaros", "description": "AMAROS updated five-year arm morbidity analysis. The abstract gives no assessed denominator." },
+  { "id": "bsurg-disipio-all", "description": "DiSipio review of 72 incidence studies with mixed follow-up." },
+  { "id": "bsurg-disipio-prospective", "containedIn": "bsurg-disipio-all", "description": "The 30 prospective cohort studies in the review." }
+]

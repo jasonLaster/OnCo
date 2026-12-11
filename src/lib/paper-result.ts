@@ -536,7 +536,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       group: label,
       n: count.optional(),
       median: z.union([z.number().nonnegative(), notReached, notEstimable]),
-      confidenceInterval: interval(z.union([z.number(), notReached, notEstimable])).optional(),
+      confidenceInterval: interval(z.union([z.number(), notReached, notEstimable]))
+        .extend({ lower: z.union([z.number(), notEstimable]) }).optional(),
       range: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() }).optional(),
       /** The quartiles printed around the median. A spread of the observed times, not an interval around the estimate. */
       interquartileRange: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() })

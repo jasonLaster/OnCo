@@ -181,6 +181,14 @@ const subgroup = z.strictObject({
   /** Whether the publication says the subgroup was planned before the data were seen. */
   prespecified: z.boolean().optional(),
   /**
+   * When membership of the subgroup was fixed relative to randomization: a stratum measured at baseline (PD-L1, MGMT,
+   * residual disease before an adjuvant trial randomized) was formed before it; a class reached on treatment (pCR or
+   * RCB after randomized neoadjuvant therapy, a response, the treatment actually received) after it. Arms compared
+   * within a group formed after randomization are not protected by it, and a clock started before the group was formed
+   * counts time in which membership was not yet possible (src/lib/reasoning `post-randomization`, `immortal-time`).
+   */
+  formedAt: z.enum(["before-randomization", "after-randomization"]).optional(),
+  /**
    * The larger population this subgroup lies inside, when results are reported for both: PD-L1 CPS of 10 or more
    * inside CPS of 1 or more, patients enrolled in Asia inside the global trial. The two results share patients, so
    * agreement between them is not independent confirmation.
@@ -401,6 +409,13 @@ const clinical = {
   subgroup: subgroup.optional(),
   analysis: analysis.optional(),
   analysisSet: analysisSet.optional(),
+  /**
+   * How the comparison was estimated, when it departs from analysing people as randomized: a per-protocol estimate, or
+   * a model that re-weights or re-times the people who crossed over (inverse probability of censoring weights, a
+   * rank-preserving structural failure time model, a two-stage estimator). A crossover-adjusted estimate answers what
+   * would have happened without crossover, under the model's assumptions; it is not the randomized comparison.
+   */
+  analysisMethod: z.enum(["itt", "per-protocol", "ipcw", "rpsft", "two-stage"]).optional(),
   validation: validation.optional(),
   hypothesisTest: hypothesisTest.optional(),
   /** How many patients (or units) this result analysed, when it is not the whole population label. */
@@ -624,6 +639,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     adjustment: z.enum(["adjusted", "unadjusted"]).optional(),
     /** The model and the covariates the publication lists for it. */
     model: regressionModel.optional(),
+    /**
+     * Whether a hazard ratio's proportional-hazards assumption held, as the publication reports it: "non-proportional"
+     * when it says the assumption was violated or the curves crossed, so that one ratio averages an effect that changed
+     * over time; "not-assessed" when it says it did not check. Omitted when the publication says nothing.
+     */
+    hazards: z.enum(["proportional", "non-proportional", "not-assessed"]).optional(),
     /** Zero is a real estimate when a group had no events, as an odds ratio of 0.00 (0.00 to 1.04) shows. */
     estimate: z.number().nonnegative(),
     confidenceInterval: numericInterval.optional(),
@@ -641,7 +662,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => !(r.confidenceInterval && r.confidenceBound), "Give a two-sided interval or a one-sided bound, not both")
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
-    .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates"),
+    .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates")
+    .refine(r => r.hazards === undefined || r.measure === "hazard-ratio", "Proportional hazards is an assumption of a hazard ratio"),
   /** A cohort's observed deaths or diagnoses divided by the expected count from a standard population. */
   z.strictObject({
     kind: z.literal("standardised-ratio"),

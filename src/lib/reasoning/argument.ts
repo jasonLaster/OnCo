@@ -473,17 +473,33 @@ export class ArgumentGraph {
       for (const g of this.lineGaps(claim, line)) {
         add(`gap-${g.key}`, "undercutting", line, `${g.key} ${g.detail}`, note(g.key), g.advisory);
       }
+      // A non-inferiority comparison is judged against its margin, not against 1: an interval that crosses 1 but stays
+      // inside the margin shows what the trial set out to show (SCOT, PROSPECT, CHHiP), and one that reaches the margin
+      // has not shown it, whether or not it crosses 1 (IDEA high-risk stage II).
+      const ni = line.direction === "supports" ? nonInferiority(r) : undefined;
       if (claim.kind === "effect" && line.direction === "supports" && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-        add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
+        // Inside a met margin the crossing is reported, advisory, and does not count as imprecision (reasoner.gradeClaim).
+        if (ni?.met) add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect but stays inside the non-inferiority margin: ${ni.detail}`, note("imprecise"), true);
+        else add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
       }
+      if (ni && !ni.met) add("ni-margin", "undermining", line, `non-inferiority not shown: ${ni.detail}`, note("ni-margin"), true);
+      const level = line.direction === "supports" ? intervalLevelConcern(r) : undefined;
+      if (level) add("level", "undermining", line, level, note("level"), true);
       if (r.subgroup && r.subgroup.prespecified !== true) add("subgroup", "undermining", line, "subgroup not stated as prespecified", note("subgroup"));
       // Splitting a randomized trial by response (pCR, RCB class) compares arms within groups the treatment itself
       // helped form: more people reach a better class on the better arm, so the classes hold different people. A trial
       // that randomized after surgery (A-BRAVE's residual-disease stratum) formed the group first, and is not affected.
+      // A subgroup typed with `formedAt` says so itself; an untyped one is read from the phase it was randomized in.
       const boundPopulation = this.bindings.get(line.result)?.population;
+      const formedAt = r.subgroup?.formedAt;
       const randomizedBeforeResponse = boundPopulation ? situationBranches(boundPopulation).some(p => p.phase?.includes("neoadjuvant") ?? true) : true;
-      if (claim.kind === "effect" && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "observed-outcome" && randomizedBeforeResponse) {
-        add("post-randomization", "undercutting", line, "arms compared within groups formed by response after randomization; not protected by randomization", note("post-randomization"));
+      const formedAfter = formedAt !== undefined ? formedAt === "after-randomization" : r.subgroup?.basis === "observed-outcome" && randomizedBeforeResponse;
+      if (claim.kind === "effect" && r.groupBasis === "assigned-treatment" && formedAfter) {
+        add("post-randomization", "undercutting", line, `arms compared within groups formed ${formedAt ? "after randomization" : "by response after randomization"}; not protected by randomization`, note("post-randomization"));
+      }
+      // A group formed after the clock started: the time before membership was possible is counted as event-free time.
+      if (claim.kind === "effect" && formedAt === "after-randomization" && r.timeOrigin && CLOCK_BEFORE_RANDOMIZED_GROUPING.has(r.timeOrigin)) {
+        add("immortal-time", "undermining", line, `group formed after randomization but time counted from ${r.timeOrigin}: the time before membership was possible is event-free by construction`, note("immortal-time"), true);
       }
       if (r.analysis === "post-hoc" || r.analysis === "exploratory") add("analysis", "undermining", line, `${r.analysis} analysis`, note("analysis"));
       if (r.analysis === "interim" || r.maturity?.final === false) add("immature", "undermining", line, "interim or immature analysis", note("immature"));
@@ -493,10 +509,40 @@ export class ArgumentGraph {
       }
       const later = this.supersededBy(line.result);
       if (later) add("superseded", "undermining", line, `a later data cut replaces this result (${later})`, note("superseded"));
+      if (line.direction !== "supports") continue;
+      // A crossover-adjusted estimate is a model of the trial, not the trial: it may be reported, not let stand in for it.
+      const method = analysisMethodOf(r);
+      if (method && MODEL_BASED_METHODS.has(method)) {
+        add("model-based", "undermining", line, `${method.toUpperCase()} estimate: what would have happened without crossover, under the model's assumptions; not the randomized comparison`, note("model-based"), true);
+      }
+      // One hazard ratio averages an effect that the publication says changed over time; a landmark or restricted-mean
+      // line from the same people and endpoint shows what the average hides.
+      if ((r as { hazards?: string }).hazards === "non-proportional" && !this.timeResolvedCompanion(claim, line.result)) {
+        add("non-proportional", "undermining", line, "hazards not proportional: one hazard ratio averages an effect that changed over time, and no landmark or restricted-mean line from the same people is cited", note("non-proportional"), true);
+      }
+      if (claim.kind === "effect" && r.endpointType === "surrogate") {
+        add("surrogate", "undercutting", line, `${this.bindings.get(line.result)?.endpoint ?? r.endpoint} is a surrogate: it stands for ${claim.outcome && claim.outcome.endpoint !== this.bindings.get(line.result)?.endpoint ? claim.outcome.endpoint : "survival or symptoms"}, which it does not measure`, note("surrogate"), true);
+      }
+      // Progression read by the investigators who know the arm, with no central reading of the same people cited.
+      if (PROGRESSION_ENDPOINTS.has(this.bindings.get(line.result)?.endpoint ?? "") && assessorOf(r) === "investigator" && !this.centralCompanion(claim, line.result)) {
+        add("unblinded-assessment", "undermining", line, "progression assessed by the investigators, with no blinded independent central review of the same people cited", note("unblinded-assessment"), true);
+      }
+      // A subgroup of a randomized trial carries the test that the effect differs across subgroups, or says it has none.
+      if (claim.kind === "effect" && RANDOMIZED_INFERENCES.has(line.inference) && r.groupBasis === "assigned-treatment" && r.kind !== "interaction-test" && r.subgroup) {
+        const tests = this.interactionTestsFor(line.result);
+        const cited = tests.filter(t => claim.evidence.some(l => l.result === t));
+        const judged = cited.length ? cited : tests;
+        if (!judged.length) {
+          add("interaction-untested", "undermining", line, "no test that the effect differs across these subgroups is recorded for this trial and endpoint", note("interaction-untested"), true);
+        } else if (!judged.some(t => interactionSignificant(this.results.get(t)!.result))) {
+          add("interaction", "undermining", line, `the test for a difference between subgroups did not find one (${judged.map(t => `${t}, ${fmtP(this.results.get(t)!.result)}`).join("; ")}): the subgroup's effect may be the trial's`, note("interaction"), true);
+        }
+      }
     }
     // Randomized evidence made only of subgroups: stated by the lines themselves (their inference or the result's
-    // subgroup), so residual; reported so GRADE can cap the claim and name each line (reasoner.gradeClaim).
-    const randomized = supporting.filter(l => RANDOMIZED_INFERENCES.has(l.inference) && this.results.has(l.result!));
+    // subgroup), so residual; reported so GRADE can cap the claim and name each line (reasoner.gradeClaim). A
+    // crossover-adjusted model of the whole trial is not the whole-trial randomized comparison, so it lifts no cap.
+    const randomized = supporting.filter(l => RANDOMIZED_INFERENCES.has(l.inference) && this.results.has(l.result!) && !isModelBased(this.results.get(l.result!)!.result));
     if (randomized.length && randomized.every(l => this.isSubgroupLine(l))) {
       for (const l of randomized.filter((x, i) => randomized.findIndex(y => y.result === x.result) === i)) {
         add("subgroup-only", "undermining", l, "every randomized line for this claim is a subgroup: no whole-trial randomized line supports it", true, true);
@@ -564,6 +610,62 @@ export class ArgumentGraph {
       }
     }
     return out;
+  }
+
+  /** The endpoint a result measures: its binding's, or read from its own words when it is not bound. */
+  endpointOf(resultId: string): string | undefined {
+    const b = this.bindings.get(resultId);
+    if (b) return b.endpoint;
+    const r = clinical(this.results.get(resultId)?.result);
+    return r ? endpointFromText(r.endpoint) : undefined;
+  }
+
+  /** Whether two results count people under a common root cohort: the same trial population, not merely the same trial page. */
+  shareRoot(a: string, b: string): boolean {
+    const ca = clinical(this.results.get(a)?.result)?.cohort, cb = clinical(this.results.get(b)?.result)?.cohort;
+    if (!ca || !cb) return false;
+    if (this.shareCohort(a, b)) return true;
+    const ra = new Set(this.rootCohorts(ca));
+    return this.rootCohorts(cb).some(x => ra.has(x));
+  }
+
+  /**
+   * The tests that a subgroup line's effect differs across subgroups: interaction-test results under the same root
+   * cohort (not the same trial page: ICON7 and GOG-0218 share one), on the same endpoint, whose modifier or strata name
+   * what the line's subgroup is defined by, and that no later cut replaces.
+   */
+  interactionTestsFor(resultId: string): string[] {
+    const r = clinical(this.results.get(resultId)?.result);
+    if (!r?.subgroup) return [];
+    const words = significantWords(r.subgroup.definition);
+    const endpoint = this.endpointOf(resultId);
+    const out: string[] = [];
+    for (const [tid, c] of this.results) {
+      const t = c.result as { kind?: string; modifier?: string; strata?: string[] };
+      if (t.kind !== "interaction-test" || tid === resultId || this.supersededBy(tid)) continue;
+      if (!this.shareRoot(tid, resultId) || this.endpointOf(tid) !== endpoint) continue;
+      const theirs = significantWords([t.modifier ?? "", ...(t.strata ?? [])].join(" "));
+      if (![...words].some(w => theirs.has(w))) continue;
+      out.push(tid);
+    }
+    return out.sort();
+  }
+
+  /** Whether the claim cites a landmark or restricted-mean line from the same people and endpoint as this hazard ratio. */
+  timeResolvedCompanion(claim: Claim, resultId: string): boolean {
+    const endpoint = this.endpointOf(resultId);
+    return claim.evidence.some(l => {
+      if (!l.result || l.result === resultId) return false;
+      const k = (this.results.get(l.result)?.result as { kind?: string } | undefined)?.kind;
+      return (k === "landmark-rate" || k === "restricted-mean-time") && this.shareCohort(l.result, resultId) && this.endpointOf(l.result) === endpoint;
+    });
+  }
+
+  /** Whether the claim cites a centrally assessed line from the same people and endpoint as this one. */
+  centralCompanion(claim: Claim, resultId: string): boolean {
+    const endpoint = this.endpointOf(resultId);
+    return claim.evidence.some(l => l.result !== undefined && l.result !== resultId && this.shareCohort(l.result, resultId)
+      && this.endpointOf(l.result) === endpoint && assessorOf(this.results.get(l.result)?.result) === "central");
   }
 
   /** A line whose result is a subgroup of its trial: typed as a randomized subgroup, or a result that names one. */
@@ -691,7 +793,7 @@ export class ArgumentGraph {
     const unsourcedValues = input.values.filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f)));
     const chain = [claim.id, ...this.premisesOf(claim.id)];
     const open = chain.flatMap(c => [
-      ...this.doubts(this.claims.get(c)!).filter(d => d.status === "open").map(d => `${c}: ${d.statement}`),
+      ...this.doubts(this.claims.get(c)!).filter(d => d.status === "open" && !REPORTED_ONLY_DOUBTS.has(doubtName(d))).map(d => `${c}: ${d.statement}`),
       ...this.defeatersOn(c).filter(d => d.status === "open").map(d => `${c}: defeater ${d.id}`),
     ]);
     // A defeater on an uncited result reaches the input only when that result shares clinical provenance (cohort,
@@ -769,9 +871,19 @@ export class ArgumentGraph {
     return reasoner.auditCrossTrialFreshness(this);
   }
 
-  /** Uncited strata of a positive effect claim's trials whose interval includes no effect. */
-  citeClosure() {
-    return reasoner.citeClosure(this);
+  /**
+   * Uncited strata of a positive effect claim's trials whose interval includes no effect; with `interactions`, also
+   * the uncited interaction tests of its subgroup lines (`interactionClosure`).
+   */
+  citeClosure(): reasoner.ClosureGap[];
+  citeClosure(options: { interactions: true }): (reasoner.ClosureGap | reasoner.InteractionClosureGap)[];
+  citeClosure(options?: { interactions?: boolean }) {
+    return options?.interactions ? reasoner.citeClosure(this, { interactions: true }) : reasoner.citeClosure(this);
+  }
+
+  /** Options argued for on a surrogate endpoint that do not cite the graph's survival claim on the same comparison. */
+  surrogateClosure(models: readonly DecisionModel[]) {
+    return reasoner.surrogateClosure(this, models);
   }
 
   /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards, inputs and corpus trials. */
@@ -908,4 +1020,152 @@ export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
   for (const p of claim.premises) { const pc = g.claims.get(p); if (pc) statementNumbers(pc.statement).forEach(put); }
   for (const s of claim.searches) { put(s.found); statementNumbers(numericText(s.reading)).forEach(put); }
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Methodological and statistical bias (Eval v4, axis A)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** The name of a doubt: its key after the claim and the line (`imprecise`, `overlap-<result>`, `coverage`). */
+export const doubtName = (d: Doubt) => d.key.split("/").slice(2).join("/");
+
+/**
+ * Advisory doubts about how a result was analysed or read. Reported on the claim and counted by the audits; they do not
+ * contest a model input (`inputStanding`), which traces a number to a claim and is answered by the claim's grade.
+ */
+export const REPORTED_ONLY_DOUBTS: ReadonlySet<string> = new Set([
+  "ni-margin", "level", "interaction", "interaction-untested", "immortal-time", "non-proportional", "model-based", "surrogate", "unblinded-assessment",
+]);
+
+/** Ways of estimating a comparison that model what crossover would have done, rather than compare people as randomized. */
+export const MODEL_BASED_METHODS: ReadonlySet<string> = new Set(["ipcw", "rpsft", "two-stage"]);
+export const analysisMethodOf = (r: PaperResult | undefined): string | undefined => (r as { analysisMethod?: string } | undefined)?.analysisMethod;
+export const isModelBased = (r: PaperResult | undefined) => MODEL_BASED_METHODS.has(analysisMethodOf(r) ?? "");
+
+/** Endpoints whose event is progression as someone read it on a scan or an examination. */
+const PROGRESSION_ENDPOINTS: ReadonlySet<string> = new Set(["progression-free-survival", "radiographic-progression-free-survival", "clinical-progression"]);
+
+/** Time origins that come before a group formed after randomization could be known. */
+const CLOCK_BEFORE_RANDOMIZED_GROUPING: ReadonlySet<string> = new Set(["randomization", "registration", "diagnosis", "start-of-neoadjuvant-therapy", "start-of-treatment"]);
+
+/**
+ * Families of endpoints: a line answers a doubt on another line only when it measures the same kind of outcome. Death,
+ * a disease event (recurrence, progression, metastasis), a response, a harm, a function or symptom, and care given.
+ */
+export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
+  "overall-survival": "death", "breast-cancer-mortality": "death", "prostate-cancer-mortality": "death", "disease-specific-survival": "death",
+  "event-free-survival": "event", "invasive-disease-free-survival": "event", "disease-free-survival": "event", "distant-disease-free-survival": "event",
+  "recurrence-free-survival": "event", "progression-free-survival": "event", "radiographic-progression-free-survival": "event", "local-recurrence": "event",
+  "cns-recurrence": "event", "time-to-recurrence": "event", "distant-metastasis": "event", "clinical-progression": "event",
+  "biochemical-or-clinical-failure": "event", "disease-related-treatment-failure": "event", "tme-free-survival": "event", "local-regrowth": "event",
+  "local-treatment-failure": "event", "local-treatment-success": "event", "second-primary": "event", "port-site-metastasis": "event",
+  "pathologic-complete-response": "response", "major-pathologic-response": "response", "complete-response": "response", "objective-response": "response",
+  "complete-response-or-better": "response", "stringent-complete-response": "response", "mrd-negativity": "response", "mrd-negative-complete-response": "response",
+  "clinical-complete-response": "response", "psa-response": "response", "ctdna-detection": "response",
+  "adverse-event": "harm", "treatment-discontinuation": "harm",
+  "urinary-incontinence": "function", "erectile-function": "function", "faecal-leakage": "function", "cosmetic-outcome": "function", "persistent-symptoms": "function",
+  "treatment-received": "care", "time-to-treatment": "care",
+  "gallbladder-cancer-detection": "detection", "polyp-malignancy": "detection", "polyp-growth": "detection", "polyp-size": "detection",
+};
+export const endpointFamily = (e: string | undefined): string | undefined => (e ? ENDPOINT_FAMILY[e as Endpoint] : undefined);
+
+/** An unbound result's endpoint read from its own words, for the common time-to-event endpoints only. */
+function endpointFromText(text: string): string | undefined {
+  const t = text.toLowerCase();
+  if (/radiographic progression-free|\brpfs\b/.test(t)) return "radiographic-progression-free-survival";
+  if (/progression-free|\bpfs\b/.test(t)) return "progression-free-survival";
+  if (/invasive disease-free|\bidfs\b/.test(t)) return "invasive-disease-free-survival";
+  if (/distant (?:disease|relapse|recurrence)-free|\bd(?:d|r)fs\b/.test(t)) return "distant-disease-free-survival";
+  if (/disease-free|\bdfs\b/.test(t)) return "disease-free-survival";
+  if (/event-free|\befs\b/.test(t)) return "event-free-survival";
+  if (/recurrence-free|\brfs\b/.test(t)) return "recurrence-free-survival";
+  if (/overall survival|\bos\b/.test(t)) return "overall-survival";
+  return undefined;
+}
+
+const STOP_WORDS = new Set(["with", "without", "and", "the", "for", "from", "patients", "group", "groups", "status", "subgroup", "versus", "than", "more", "less", "high", "low", "positive", "negative", "score", "level", "levels", "who", "had", "not", "any"]);
+function significantWords(text: string): Set<string> {
+  return new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !STOP_WORDS.has(w)).map(w => w.replace(/(?:ation|ated|ed|s)$/, "")));
+}
+
+const testOf = (r: PaperResult | undefined) => (r as { hypothesisTest?: { pValue?: number; relation?: string; prespecifiedAlpha?: number; testType?: string; margin?: number; marginScale?: string } } | undefined)?.hypothesisTest;
+const fmtP = (r: PaperResult) => { const t = testOf(r); return t?.pValue === undefined ? "no P" : `P${t.relation === "less-than" ? "<" : t.relation === "greater-than" ? ">" : "="}${t.pValue}`; };
+
+/** Whether an interaction test found that the effect differs: P below its stated alpha, or 0.05. */
+export function interactionSignificant(r: PaperResult): boolean {
+  const t = testOf(r);
+  if (t?.pValue === undefined) return false;
+  const alpha = t.prespecifiedAlpha ?? 0.05;
+  return t.relation === "greater-than" ? false : t.relation === "less-than" ? t.pValue <= alpha : t.pValue < alpha;
+}
+
+const RATIO_SCALES = new Set(["hazard-ratio", "odds-ratio", "ratio"]);
+
+/**
+ * A non-inferiority result judged against its own margin: on a ratio scale, the bound of the interval on the side of
+ * harm must stay inside the margin (the upper bound below a margin above 1, the lower bound above a margin below 1); on
+ * a difference scale, likewise around 0. Undefined when the result states no non-inferiority margin or no interval to
+ * judge it by.
+ */
+export function nonInferiority(r: PaperResult | undefined): { met: boolean; detail: string } | undefined {
+  const t = testOf(r);
+  if (!r || t?.testType !== "non-inferiority" || t.margin === undefined || t.margin === 0) return undefined;
+  const x = r as { kind: string; confidenceInterval?: { lower: number; upper: number; levelPercent?: number }; confidenceBound?: { direction: string; value: number; levelPercent?: number }; difference?: { confidenceInterval?: { lower: number; upper: number; levelPercent?: number }; confidenceBound?: { direction: string; value: number } } };
+  const ratio = t.marginScale ? RATIO_SCALES.has(t.marginScale) : x.kind === "relative-effect";
+  const ci = ratio ? x.confidenceInterval : x.difference?.confidenceInterval ?? (x.kind === "relative-effect" ? undefined : x.confidenceInterval);
+  const bound = ratio ? x.confidenceBound : x.difference?.confidenceBound;
+  const neutral = ratio ? 1 : 0;
+  const harmAbove = t.margin > neutral;
+  const edge = ci ? (harmAbove ? ci.upper : ci.lower) : bound && (bound.direction === "upper") === harmAbove ? bound.value : undefined;
+  if (edge === undefined) return undefined;
+  const met = harmAbove ? edge < t.margin : edge > t.margin;
+  return { met, detail: `the ${harmAbove ? "upper" : "lower"} bound ${edge} ${met ? "stays inside" : "reaches"} the margin ${t.margin}${t.marginScale ? ` (${t.marginScale})` : ""}` };
+}
+
+/** The standard normal quantile, Abramowitz and Stegun 26.2.23 (error below 0.00045): enough to restate an interval. */
+function normalQuantile(p: number): number {
+  const q = p > 0.5 ? 1 - p : p;
+  const t = Math.sqrt(-2 * Math.log(q));
+  const z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+  return p > 0.5 ? z : -z;
+}
+
+/**
+ * A ratio's interval printed at a level below 95% that no stated alpha explains: an 80% interval looks more precise
+ * than the 95% one a reader assumes. Not raised when the test's prespecified one-sided alpha is the level's (alpha 0.10
+ * for an 80% interval). The statement gives the interval restated at 95% on the log scale, as a guide.
+ */
+export function intervalLevelConcern(r: PaperResult | undefined): string | undefined {
+  const x = r as { kind?: string; estimate?: number; confidenceInterval?: { lower: number; upper: number; levelPercent?: number } } | undefined;
+  const ci = x?.confidenceInterval;
+  if (x?.kind !== "relative-effect" || !ci || ci.levelPercent === undefined || ci.levelPercent >= 94.95) return undefined;
+  const alpha = testOf(r)?.prespecifiedAlpha;
+  if (alpha !== undefined && ci.levelPercent + 0.5 >= 100 * (1 - 2 * alpha)) return undefined;
+  let restated = "";
+  if (ci.lower > 0 && ci.upper > 0 && x.estimate && x.estimate > 0) {
+    const se = (Math.log(ci.upper) - Math.log(ci.lower)) / (2 * normalQuantile(0.5 + ci.levelPercent / 200));
+    const lo = Math.exp(Math.log(x.estimate) - 1.959964 * se), hi = Math.exp(Math.log(x.estimate) + 1.959964 * se);
+    restated = `; at 95% about ${lo.toFixed(2)} to ${hi.toFixed(2)}${lo < 1 && hi > 1 ? ", which includes no effect" : ""}`;
+  }
+  return `${ci.levelPercent}% interval with no stated alpha for that level${restated}`;
+}
+
+const CENTRAL_READ = /\b(?:blinded independent|independent (?:central |radiolog\w* )?review|BICR|IRC|central(?:ly)? (?:review|assess)\w*)/i;
+const INVESTIGATOR_READ = /\binvestigator(?:s|-assessed| assessment| review|-reviewed)?\b/i;
+
+/**
+ * Who read progression: `central` (a blinded independent or central review) or `investigator` (the trial's own
+ * investigators, who know the arm). From the result's typed reader, else its endpoint and definition, else its quoted
+ * text when that names one reader and not the other.
+ */
+export function assessorOf(r: PaperResult | undefined): "central" | "investigator" | undefined {
+  const x = r as { reader?: string; endpoint?: string; endpointDefinition?: string; source?: { text?: string } } | undefined;
+  if (!x) return undefined;
+  if (x.reader === "central") return "central";
+  if (x.reader === "local") return "investigator";
+  for (const text of [[x.endpointDefinition, x.endpoint].filter(Boolean).join(" "), x.source?.text ?? ""]) {
+    const c = CENTRAL_READ.test(text), i = INVESTIGATOR_READ.test(text);
+    if (c !== i) return c ? "central" : "investigator";
+  }
+  return undefined;
 }

@@ -1,5 +1,5 @@
 import type { PaperResult } from "@/lib/paper-result";
-import { landmarkOf, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
+import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, dimensionRelation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
@@ -74,16 +74,19 @@ const tierAt = (i: number): GradeTier => GRADE_TIERS[Math.min(GRADE_TIERS.length
 /**
  * Where GRADE starts a line. Randomized comparisons start high. For a prognosis or a rate, a cohort that measured it is
  * the right design and starts high too (GRADE for prognosis, Iorio 2015); for an effect, the same cohort starts low.
- * A cross-trial comparison or a surrogate starts low for any claim.
+ * A cross-trial comparison or a surrogate starts low for any claim. A crossover-adjusted estimate of a randomized trial
+ * (IPCW, RPSFT, two-stage) starts low too: it rests on a model of who crossed over, not on randomization, so it is its
+ * own body of evidence and never joins the randomized one to answer its doubts.
  */
-function lineStart(claim: Claim, line: EvidenceLine): number {
+function lineStart(g: ArgumentGraph, claim: Claim, line: EvidenceLine): number {
+  if (line.result && isModelBased(g.results.get(line.result)?.result)) return 2;
   if (RANDOMIZED.has(line.inference)) return 0;
   if (PROGNOSTIC_KINDS.has(claim.kind) && COHORT_INFERENCES.has(line.inference)) return 0;
   return 2;
 }
 
 const doubtSuffix = (d: Doubt) => d.key.split("/").slice(2).join("/");
-const RISK_OF_BIAS = new Set(["subgroup", "post-randomization", "analysis"]);
+const RISK_OF_BIAS = new Set(["subgroup", "post-randomization", "analysis", "model-based"]);
 const IMPRECISION = new Set(["imprecise", "immature"]);
 const DEFEATER_DOMAIN: Record<Defeater["kind"], GradeDomain> = { undermining: "risk-of-bias", rebutting: "inconsistency", undercutting: "indirectness" };
 
@@ -141,8 +144,8 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
   const gradedPremises = premiseGrades.filter(p => p.tier !== "untested");
 
   const candidates: Candidate[] = [];
-  const starts = [...new Set(supporting.map(l => lineStart(claim, l)))].sort((a, b) => a - b);
-  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(claim, l) === s), resultLines, s, standing.independentCohorts));
+  const starts = [...new Set(supporting.map(l => lineStart(g, claim, l)))].sort((a, b) => a - b);
+  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(g, claim, l) === s), resultLines, s, standing.independentCohorts));
   if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined)) {
     candidates.push(premiseRoute(g, claim, gradedPremises));
   }
@@ -171,7 +174,7 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   const seen = new Set<string>();
   const primary = lines.filter(l => !seen.has(l.result!) && seen.add(l.result!));
   const primaryIds = primary.map(l => l.result!);
-  const basis: ClaimGrade["basis"] = primary.some(l => RANDOMIZED.has(l.inference)) ? "randomized" : start === 0 ? "prognostic-cohort" : "observational";
+  const basis: ClaimGrade["basis"] = primary.some(l => RANDOMIZED.has(l.inference) && lineStart(g, claim, l) === 0) ? "randomized" : start === 0 ? "prognostic-cohort" : "observational";
   const ledger: GradeEntry[] = [{
     domain: "design", steps: 0, basis: primaryIds, keys: [],
     reason: basis === "randomized" ? "randomized evidence starts high"
@@ -181,20 +184,47 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   const doubtsOn = (rid: string) => doubts.filter(d => d.on.result === rid);
   const taken = new Set<GradeDomain>();
 
-  // Each domain lowers the claim only when every primary line carries a concern in it.
-  const judge = (domain: GradeDomain, pick: (d: Doubt) => boolean, label: string) => {
-    const per = primary.map(l => doubtsOn(l.result!).filter(pick));
-    if (!per.length || !per.every(x => x.length > 0)) return;
-    const all = per.flat();
+  // Each domain lowers the claim unless a clean line answers the concern, and a clean line answers it only when it is
+  // evidence the concern does not apply. It must measure the claim's kind of outcome (a grade 3 harm does not answer an
+  // imprecise efficacy ratio), and a concern on a line of another outcome is not the claim's when lines of its own
+  // outcome exist. It must count other people than the concerned line (a 3-year rate from the same patients as an
+  // imprecise hazard ratio is only unmeasured for imprecision, not precise), unless it is a later cut of the same
+  // estimate (more events answer an interim's imprecision) or, for the analysis's limitations, a clean analysis of the
+  // claim's own people (a prespecified whole-trial line answers a post-hoc look at the same trial). A crossover-adjusted
+  // model answers nothing (`model-based`).
+  const family = endpointFamily(claim.outcome?.endpoint);
+  const onFamily = family === undefined ? primary : primary.filter(l => endpointFamily(g.endpointOf(l.result!)) === family);
+  const judged = onFamily.length ? onFamily : primary;
+  const familyBound = onFamily.length > 0 && family !== undefined;
+  const laterCut = (later: string, earlier: string) => {
+    const seenCut = new Set<string>([earlier]);
+    for (let n = g.supersededBy(earlier); n && !seenCut.has(n); n = g.supersededBy(n)) { if (n === later) return true; seenCut.add(n); }
+    return false;
+  };
+  // A copy of a result (same people, kind, endpoint and figures, under another id) is the same estimate as the original.
+  const estimateKey = (rid: string) => { const r = g.results.get(rid)?.result as { cohort?: string; kind?: string } | undefined; return r ? `${r.cohort}|${r.kind}|${g.endpointOf(rid)}|${resultEstimateNumbers(r as PaperResult).join(",")}` : rid; };
+  const direct = (l: EvidenceLine) => !g.lineGaps(claim, l).some(gp => gp.population && !gp.advisory);
+  // The reason names the lines and the doubts; the domain beside it (risk of bias, imprecision) names the concern.
+  const judge = (domain: GradeDomain, pick: (d: Doubt) => boolean) => {
+    const concerned = judged.filter(l => doubtsOn(l.result!).some(pick));
+    if (!concerned.length) return;
+    const clean = judged.filter(l => !concerned.includes(l));
+    const answers = (y: EvidenceLine) => !isModelBased(g.results.get(y.result!)?.result)
+      && (!familyBound || endpointFamily(g.endpointOf(y.result!)) === family)
+      && ((domain === "risk-of-bias" && direct(y)) || concerned.every(x => !g.shareCohort(x.result!, y.result!)
+        || concerned.some(z => estimateKey(z.result!) === estimateKey(x.result!) && laterCut(y.result!, z.result!))));
+    if (clean.some(answers)) return;
+    const all = concerned.flatMap(l => doubtsOn(l.result!).filter(pick));
     ledger.push({
       domain, steps: 1, basis: [...new Set(all.map(d => d.on.result!))], keys: [...new Set(all.map(d => d.key))],
-      reason: `${label} on every primary line: ${[...new Set(all.map(d => d.statement))].sort().slice(0, 3).join("; ")}`,
+      reason: `${clean.length ? `${concerned.length} of ${judged.length} primary lines, with no independent clean line` : "every primary line"}: ${[...new Set(all.map(d => d.statement))].sort().slice(0, 3).join("; ")}`,
       status: all.some(d => d.status === "open") ? "open" : "residual",
     });
     taken.add(domain);
   };
-  judge("risk-of-bias", d => RISK_OF_BIAS.has(doubtSuffix(d)), "limitations of the analysis");
-  judge("imprecision", d => IMPRECISION.has(doubtSuffix(d)), "imprecision or immaturity");
+  judge("risk-of-bias", d => RISK_OF_BIAS.has(doubtSuffix(d)));
+  // An interval that crosses 1 but stays inside its non-inferiority margin is reported (advisory) and not imprecise.
+  judge("imprecision", d => IMPRECISION.has(doubtSuffix(d)) && !(doubtSuffix(d) === "imprecise" && d.advisory));
 
   // Indirectness: two steps when every primary line measured other people or other treatments.
   const gapsPer = primary.map(l => g.lineGaps(claim, l));
@@ -212,7 +242,7 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   }
 
   // Inconsistency: a disputing line at least as strong as the body of evidence.
-  const disputing = resultLines.filter(l => l.direction === "disputes" && lineStart(claim, l) <= start);
+  const disputing = resultLines.filter(l => l.direction === "disputes" && lineStart(g, claim, l) <= start);
   if (disputing.length) {
     ledger.push({ domain: "inconsistency", steps: 1, basis: disputing.map(l => l.result!), keys: disputing.map(l => `${claim.id}/${l.result}/disputes`), reason: `${disputing.length} disputing line(s) of the same or stronger design`, status: "residual" });
     taken.add("inconsistency");
@@ -279,6 +309,12 @@ export type OptionComparison = {
   /** The most certain argument for and against; `untested` when there is none. */
   strongestFor: GradeTier;
   strongestAgainst: GradeTier;
+  /**
+   * The most certain argument for that is an effect claim: a comparison of the option with something else. A rate, a
+   * prognosis, a harm or a practice says what happens on the option, not that it does better than another; `untested`
+   * when no effect claim argues for it.
+   */
+  strongestComparative: GradeTier;
   /** The most independent cohorts behind any one argument for the option. */
   independentCohorts: number;
   openDefeaters: string[];
@@ -286,8 +322,9 @@ export type OptionComparison = {
   /**
    * ineligible: something the patient's situation states rules out every branch of `appliesTo`. undetermined: what
    * would decide eligibility is not yet known. contested: an argument against is at least as certain as the best
-   * argument for. supported: the best argument for is high or moderate and no stated defeater is open. uncertain:
-   * anything else.
+   * argument for. supported: the best argument for, and the best comparative (effect) argument for, are high or
+   * moderate, and no stated defeater is open: a single-arm response rate is not randomized comparative support.
+   * uncertain: anything else.
    */
   verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
   /**
@@ -348,13 +385,14 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
     const against = graded(o.argumentsAgainst);
     const strongestFor = strongest(forArgs);
     const strongestAgainst = strongest(against);
+    const strongestComparative = strongest(forArgs.filter(a => g.claims.get(a.claim)?.kind === "effect"));
     const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
       : o.eligibility === "undetermined" ? "undetermined"
         : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
-          : tierIndex(strongestFor) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
+          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
     return {
       id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
-      for: forArgs, against, strongestFor, strongestAgainst,
+      for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
       openDefeaters: o.openDefeaters, uncertainties: o.uncertainties, verdict, dominatedBy: [],
     };
@@ -932,6 +970,12 @@ export type SupersessionAudit = {
    * is not stale (`auditTrialFreshness`) and an input carried by it is not out of date (`inputStanding`).
    */
   landmarkMismatches: { earlier: string; later: string; earlierLandmark: string; laterLandmark: string }[];
+  /**
+   * Edges whose two results were read by different assessors: a primary analysis by blinded independent central review
+   * followed by a later cut read by the investigators (CROWN). The later cut changes the estimand as well as the date:
+   * it is a later look at a differently measured endpoint, and the earlier reading is not stale for that alone.
+   */
+  assessorMismatches: { earlier: string; later: string; earlierAssessor: string; laterAssessor: string }[];
 };
 
 /**
@@ -986,7 +1030,13 @@ export function auditSupersession(g: ArgumentGraph): SupersessionAudit {
     if (a !== undefined && b !== undefined && a !== b) landmarkMismatches.push({ earlier, later: l, earlierLandmark: a, laterLandmark: b });
   }
   landmarkMismatches.sort((x, y) => x.earlier.localeCompare(y.earlier));
-  return { edges, heads, cycles, branches, cohortMismatches, unnotedCitations, landmarkMismatches };
+  const assessorMismatches: SupersessionAudit["assessorMismatches"] = [];
+  for (const [earlier, ls] of later) for (const l of ls) {
+    const a = assessorOf(g.results.get(earlier)?.result), b = assessorOf(g.results.get(l)?.result);
+    if (a !== undefined && b !== undefined && a !== b) assessorMismatches.push({ earlier, later: l, earlierAssessor: a, laterAssessor: b });
+  }
+  assessorMismatches.sort((x, y) => x.earlier.localeCompare(y.earlier));
+  return { edges, heads, cycles, branches, cohortMismatches, unnotedCitations, landmarkMismatches, assessorMismatches };
 }
 
 export type CrossTrialStaleness = { claim: string; result: string; head: string; trials: string[]; direction: EvidenceLine["direction"] };
@@ -1015,6 +1065,7 @@ export function auditCrossTrialFreshness(g: ArgumentGraph): CrossTrialStaleness[
 }
 
 export type ClosureGap = {
+  kind?: "stratum";
   claim: string;
   /** The positive line whose trial holds the stratum. */
   cited: string;
@@ -1027,6 +1078,21 @@ export type ClosureGap = {
 type Ratio = { kind?: string; measure?: string; groupBasis?: string; subgroup?: unknown; endpoint?: string; confidenceInterval?: { lower: number; upper: number } };
 
 /**
+ * An interaction test a subgroup claim leaves out: the test, under the subgroup line's own root cohort and endpoint,
+ * of whether the effect differs across the subgroups. A claim resting on one subgroup's effect, without the test that
+ * says whether that subgroup differs from the rest, shows the subgroup and not whether it is different.
+ */
+export type InteractionClosureGap = {
+  kind: "interaction";
+  claim: string;
+  /** The subgroup line the test belongs to. */
+  cited: string;
+  /** The uncited interaction test. */
+  interaction: string;
+  significant: boolean;
+};
+
+/**
  * The strata a positive effect claim leaves out. A claim that a drug lowered the hazard, citing a trial's whole
  * population, is closed under its trial only if the trial's published strata whose intervals include no effect are
  * cited too, for or against; otherwise the page shows the benefit and not where it was not seen. Reported for every
@@ -1034,7 +1100,36 @@ type Ratio = { kind?: string; measure?: string; groupBasis?: string; subgroup?: 
  * registry), endpoint, measure and arms that is a subgroup, is the latest cut of its chain, has an interval crossing 1,
  * is typed with a population lying within the positive line's, and is not cited by the claim.
  */
-export function citeClosure(g: ArgumentGraph): ClosureGap[] {
+export function citeClosure(g: ArgumentGraph): ClosureGap[];
+export function citeClosure(g: ArgumentGraph, options: { interactions: true }): (ClosureGap | InteractionClosureGap)[];
+export function citeClosure(g: ArgumentGraph, options: { interactions?: boolean } = {}): (ClosureGap | InteractionClosureGap)[] {
+  const strata = strataClosure(g);
+  return options.interactions ? [...strata, ...interactionClosure(g)] : strata;
+}
+
+/**
+ * Uncited interaction tests of every supporting subgroup line of an effect claim, matched by `interactionTestsFor`: the
+ * same root cohort, not the same trial page, so ICON7's high-risk line is never paired with a GOG-0218 test.
+ */
+export function interactionClosure(g: ArgumentGraph): InteractionClosureGap[] {
+  const out: InteractionClosureGap[] = [];
+  for (const c of g.claims.values()) {
+    if (c.kind !== "effect") continue;
+    const cited = new Set(c.evidence.flatMap(l => (l.result ? [l.result] : [])));
+    const seen = new Set<string>();
+    for (const l of c.evidence) {
+      if (l.direction !== "supports" || !l.result) continue;
+      for (const t of g.interactionTestsFor(l.result)) {
+        if (cited.has(t) || seen.has(t)) continue;
+        seen.add(t);
+        out.push({ kind: "interaction", claim: c.id, cited: l.result, interaction: t, significant: interactionSignificant(g.results.get(t)!.result) });
+      }
+    }
+  }
+  return out;
+}
+
+function strataClosure(g: ArgumentGraph): ClosureGap[] {
   const byTrial = new Map<string, string[]>();
   for (const rid of g.results.keys()) for (const t of trialsOf(g, rid)) byTrial.set(t, [...(byTrial.get(t) ?? []), rid]);
   const ratio = (rid: string) => g.results.get(rid)?.result as Ratio | undefined;
@@ -1069,6 +1164,45 @@ export function citeClosure(g: ArgumentGraph): ClosureGap[] {
         seen.add(s);
         out.push({ claim: c.id, cited: l.result, stratum: s, trials: trials.filter(t => trialsOf(g, s).includes(t)), interval: { lower: ci.lower, upper: ci.upper } });
       }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SURROGATES
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Endpoints that are the outcome itself for a person: death from any cause or from the cancer. */
+const HARD_ENDPOINTS = new Set(["overall-survival", "breast-cancer-mortality", "prostate-cancer-mortality", "disease-specific-survival"]);
+
+export type SurrogateClosureGap = {
+  model: string;
+  option: string;
+  /** The argument for the option measured on an endpoint short of survival. */
+  claim: string;
+  endpoint: string;
+  /** Survival claims of the graph on the same cancer, treatments and people that the option does not cite. */
+  survivalClaims: string[];
+};
+
+/**
+ * Options argued for on an endpoint short of survival (progression, response, PSA, pCR) when the graph holds a
+ * survival claim on the same cancer, the same treatments compared and overlapping people that the option cites neither
+ * for nor against. A surrogate stands for survival; when survival was measured, the option shows it.
+ */
+export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionModel[]): SurrogateClosureGap[] {
+  const out: SurrogateClosureGap[] = [];
+  const survival = [...g.claims.values()].filter(c => c.kind === "effect" && c.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) && c.evidence.some(l => l.result));
+  for (const m of models) for (const o of m.options) {
+    const cited = new Set([...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim));
+    for (const a of o.argumentsFor) {
+      const c = g.claims.get(a.claim);
+      if (!c || c.kind !== "effect" || !c.outcome || HARD_ENDPOINTS.has(c.outcome.endpoint) || !c.intervention.length) continue;
+      const ki = keySet(c.intervention), kc = keySet(c.comparator);
+      const os = survival.filter(s => !cited.has(s.id) && keySet(s.intervention) === ki && keySet(s.comparator) === kc
+        && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation)).map(s => s.id);
+      if (os.length) out.push({ model: m.id, option: o.id, claim: c.id, endpoint: c.outcome.endpoint, survivalClaims: os.sort() });
     }
   }
   return out;

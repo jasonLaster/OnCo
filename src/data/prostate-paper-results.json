@@ -48221,7 +48221,8 @@
    },
    "model": {
     "type": "cox"
-   }
+   },
+   "analysisMethod": "itt"
   },
   {
    "kind": "median-time-to-event",
@@ -48544,7 +48545,8 @@
    "context": {
     "text": "Supplementary OS analyses to correct for the effect of crossover could include, but were not limited to, inverse probability of censoring weighting (IPCW)24 and rank-preserving structure failure time (RPSFT)25 and were selected according to the appropriateness of the data for the assumptions of the methods",
     "location": "Methods, Statistical analyses"
-   }
+   },
+   "analysisMethod": "ipcw"
   },
   {
    "kind": "relative-effect",

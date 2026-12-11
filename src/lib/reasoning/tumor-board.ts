@@ -1,6 +1,6 @@
 import type { ArgumentGraph } from "./argument";
-import { evaluateDecision, minimalMissingDimensions, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation, type PriorLine } from "./decision";
-import { DRUG_CLASSES, interventionDrugs } from "./intervention";
+import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation, type PriorLine } from "./decision";
+import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import { GRADE_TIERS, compareOptions, type GradeTier, type OptionComparison } from "./reasoner";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, cancerAncestors, cancerRelation, type AtomicValues, type Dimension, type Situation,
@@ -347,7 +347,12 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     const ev = evaluated.get(b.id)!;
     const opt = modelOptions.get(b.id)!;
     const prerequisites = opt.requiresPrior.map(r => prerequisiteStatus(r, given));
-    const classRules = ev.criteria.filter(c => c.kind === "requires-prior-line");
+    // With drugs but no lines, a line's outcome is unknown: a class rule that asks for one is pending, not unmet.
+    const classRules = ev.criteria.filter(c => c.kind === "requires-prior-line").map((c, k) => {
+      const req = opt.requiresPriorClass?.[k];
+      const outcomeUnknown = !opts.priorLines && req?.outcome && req.outcome !== "any" && [...(given ?? [])].some(d => lineInClass({ drug: d, outcome: "ongoing" }, req.drugClass));
+      return outcomeUnknown && c.eligibility === "ineligible" ? { ...c, eligibility: "undetermined" as const, detail: `${c.detail}; a ${req!.drugClass} drug was given, with its outcome not recorded` } : c;
+    });
     const otherCriteria = ev.criteria.filter(c => c.kind !== "requires-prior-line");
     const unmet = prerequisites.some(p => p.status === "unmet") || classRules.some(c => c.eligibility === "ineligible");
     const unknownPrior = prerequisites.some(p => p.status === "unknown") || classRules.some(c => c.eligibility === "undetermined");
@@ -364,7 +369,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];
     return {
       ...b, applies: OPEN.includes(verdict), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
-      verdict, dominatedBy: [], prerequisites, criteria: ev.criteria, rechallenge,
+      verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge,
     };
   });
 
@@ -531,18 +536,26 @@ export function validateTrajectory(g: ArgumentGraph, steps: readonly TrajectoryS
     let verdict: BoardVerdict | "unknown-option" = "unknown-option";
     if (!opt) add("unknown-option", "error", `${s.model.id} has no option ${s.option}`);
     else {
+      // The interval runs from the last treatment: stated for this step, or on treatment when the step before it
+      // progressed. It says nothing of drugs from steps further back, which are reported with the interval open.
       const prevStep = i > 0 ? steps[i - 1] : undefined;
       const interval = s.treatmentFreeInterval ?? (prevStep?.outcome === "progressed" ? "on-treatment" : undefined);
       const board = situationConflicts(s.patient, g.cancerParents).length
         ? undefined
-        : compareOptionsForBoard(g, s.model, s.patient, { priorDrugs: given.map(x => x.drug), priorLines: lines, treatmentFreeInterval: interval });
+        : compareOptionsForBoard(g, s.model, s.patient, { priorDrugs: given.map(x => x.drug), priorLines: lines });
       const bo = board?.options.find(o => o.id === s.option);
       if (bo) {
         verdict = bo.verdict;
         if (bo.verdict === "ineligible") add("ineligible", "error", `${s.option} does not apply: ${bo.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "a criterion rules it out"}`);
         if (bo.verdict === "prerequisite-unmet") add("prerequisite-unmet", "error", bo.prerequisites.filter(p => p.status === "unmet").map(p => p.detail).concat(bo.criteria.filter(c => c.kind === "requires-prior-line" && c.eligibility === "ineligible").map(c => c.detail)).join("; "));
         if (bo.verdict === "undetermined") add("undetermined", "warning", `${s.option} turns on ${bo.missingDimensions.join(", ") || "what is not yet known"}`);
-        for (const w of bo.rechallenge) add("prior-exposure", "warning", `${w.detail} (${w.status})`);
+        const last = given.filter(x => x.step === i - 1).map(x => x.drug);
+        const earlier = given.filter(x => x.step !== i - 1 && !last.includes(x.drug)).map(x => x.drug);
+        const warnings = bo.verdict === "ineligible" || bo.verdict === "prerequisite-unmet" ? [] : [
+          ...rechallengeWarnings(g, s.model, opt, last, [], interval),
+          ...rechallengeWarnings(g, s.model, opt, earlier, []),
+        ];
+        for (const w of warnings) add("prior-exposure", "warning", `${w.detail} (${w.status})`);
       }
       const outcome: PriorLine["outcome"] = s.outcome === "completed" ? "completed" : s.outcome ? "progressed" : "completed";
       for (const drug of interventionDrugs(opt.intervention)) {

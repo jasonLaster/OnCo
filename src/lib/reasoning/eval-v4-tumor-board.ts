@@ -138,6 +138,16 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
         }
       }
     }
+    // requiresPriorClass, on a clone (no option of the corpus states one yet): fulvestrant-with-abemaciclib needing
+    // progression on a CDK4/6 inhibitor. Progressed: open. Completed: unmet. Drug with no outcome: pending. None: unmet.
+    const hr = model("metastatic-hrpos-sequencing-decision");
+    const classClone: DecisionModel = { ...hr, options: hr.options.map(o => (o.id === "mhrpos-postmonarch-after-ribociclib" ? { ...o, requiresPrior: [], requiresPriorClass: [{ drugClass: "cdk46-inhibitor", outcome: "progressed" as const }] } : o)) };
+    const later = { cancer: "breast-cancer", receptorStatus: ["hr-positive-her2-negative"], clinicalStage: ["IV"], phase: ["metastatic-later-line"] } as Patient;
+    const v = (opts: TB.BoardOptions) => optionOf(board(classClone, later, opts), "mhrpos-postmonarch-after-ribociclib").verdict;
+    L.check(OPEN.includes(v({ priorLines: [{ drug: "palbociclib", outcome: "progressed" }] })), `class rule: progression on palbociclib gives ${v({ priorLines: [{ drug: "palbociclib", outcome: "progressed" }] })}`);
+    L.check(v({ priorLines: [{ drug: "palbociclib", outcome: "completed" }] }) === "prerequisite-unmet", "class rule: a completed CDK4/6 course met a rule asking for progression");
+    L.check(v({ priorDrugs: ["palbociclib"] }) === "undetermined", "class rule: a CDK4/6 drug with no outcome recorded was settled");
+    L.check(v({ priorDrugs: ["letrozole"] }) === "prerequisite-unmet", "class rule: no CDK4/6 inhibitor at all was not unmet");
     // The case Strategist #4 found: HER2-positive, progressing brain metastases, after THP.
     const m = model("metastatic-her2-decision");
     const p = { cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["IV"], phase: ["metastatic-later-line"], cnsMetastasisStatus: ["active-progressing"] } as Patient;
@@ -393,7 +403,11 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
     L.check(!TB.validateTrajectory(g, [egfr[1]], []).issues.some(i => i.kind === "prior-exposure"), "first-line osimertinib alone carries a prior exposure");
     const cdkRun = TB.validateTrajectory(g, cdk, ["letrozole"]);
     L.check(cdkRun.issues.some(i => i.step === 1 && i.kind === "prior-exposure" && i.detail.includes("ribociclib after abemaciclib")), "adjuvant abemaciclib did not warn on first-line ribociclib");
-    L.check(cdkRun.issues.some(i => i.step === 2 && i.kind === "prior-exposure" && i.detail.includes("(warning)")), "progression on ribociclib did not make the next step's interval on-treatment");
+    L.check(cdkRun.issues.some(i => i.step === 1 && i.detail.includes("ribociclib after abemaciclib") && i.detail.includes("(undetermined)")), "relapse after adjuvant abemaciclib, interval not stated, was not undetermined");
+    // Relapse during adjuvant osimertinib: the interval is on treatment, so the warning is settled.
+    const onTreatment = TB.validateTrajectory(g, [{ ...egfr[0], outcome: "progressed" }, egfr[1]], []);
+    L.check(onTreatment.issues.some(i => i.step === 1 && i.kind === "prior-exposure" && i.detail.includes("(warning)")), "progression on adjuvant osimertinib did not make the next step's interval on-treatment");
+    L.check(withAdj.issues.some(i => i.step === 1 && i.kind === "prior-exposure" && i.detail.includes("(undetermined)")), "relapse after adjuvant osimertinib, interval not stated, was not undetermined");
     // Prerequisites across steps: the later step needs the earlier step's drug.
     const noFirst = TB.validateTrajectory(g, [cdk[0], cdk[2]], ["letrozole"]);
     L.check(noFirst.issues.some(i => i.step === 1 && i.kind === "prerequisite-unmet"), "postMONARCH after ribociclib passed without ribociclib in the trajectory");

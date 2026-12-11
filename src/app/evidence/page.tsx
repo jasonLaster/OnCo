@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { GRADE_TIERS, type GradeTier } from "@/lib/reasoning/reasoner";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { routeFor } from "@/lib/schema";
@@ -20,6 +22,7 @@ export default function EvidencePage() {
       <PageHeader kicker={<GroupKicker id="intel" />} title="Trials by strength of evidence"
         lede="Every trial in OnCo ranked by a disclosed evidence-strength score, with its primary endpoint drawn as people out of 100 or as median months. The score measures how much and what kind of evidence exists, not how large the benefit is." />
       <Container className="pb-16">
+        <ClaimCertainty />
         <details className="card p-4 text-sm mb-8">
           <summary className="cursor-pointer font-medium">How the score is computed</summary>
           <ul className="mt-2 space-y-1 text-muted">
@@ -45,5 +48,76 @@ export default function EvidencePage() {
         <StaticTable rows={table.rows} more={table.more} columns={EVIDENCE_COLUMNS} noun="trials" url defaultSort={{ key: "rank", dir: 1 }} />
       </Container>
     </>
+  );
+}
+
+const tierName: Record<GradeTier, string> = {
+  high: "High", moderate: "Moderate", low: "Low", "very-low": "Very low", untested: "Untested",
+};
+
+// Keep the examples stable as the graph grows. The findings, papers and grades come from the graph.
+const examples = [
+  ["bcc-imi-fu", "Superficial basal cell carcinoma"],
+  ["mnsclc-flaura2-pfs", "First treatment for advanced EGFR-mutated non-small-cell lung cancer"],
+  ["ovarian-paola-os", "First-line maintenance for advanced ovarian cancer"],
+  ["igbc-uk-dfs", "Incidental gallbladder cancer · observational study"],
+] as const;
+
+function ClaimCertainty() {
+  const g = argumentGraph();
+  const grades = Array.from(g.claims.keys(), id => g.gradeClaim(id));
+  return (
+    <section aria-labelledby="claim-certainty" className="mb-10 space-y-4">
+      <h2 id="claim-certainty" className="text-xl font-semibold">GRADE-certainty claims from the argument graph</h2>
+      <p className="max-w-3xl text-sm">
+        How certain is a particular finding? OnCo applies the same GRADE-style rules to {grades.length} claims
+        across {decisionModels.length} decision models. Each grade starts with the study design and accounts for limitations.
+        Untested means there is no evidence grade for that statement. The trial score below uses a separate points formula.
+      </p>
+      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {([...GRADE_TIERS, "untested"] as const).map(tier => (
+          <div key={tier} className="card p-3">
+            <dt className="text-sm text-muted">{tierName[tier]}</dt>
+            <dd className="text-xl font-semibold tabular-nums">{grades.filter(g => g.tier === tier).length}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="card overflow-x-auto">
+        <table className="onco">
+          <caption className="sr-only">Selected claims, their sources and reasons for each certainty grade</caption>
+          <thead><tr><th scope="col">Finding in the study group</th><th scope="col">Certainty</th></tr></thead>
+          <tbody>{examples.map(([id, setting]) => {
+            const claim = g.claims.get(id)!;
+            const grade = g.gradeClaim(id);
+            const pmids = new Set(claim.evidence.flatMap(l => l.result ? [g.results.get(l.result)!.pmid] : []));
+            return (
+              <tr key={id}>
+                <td>
+                  <strong>{setting}</strong>
+                  <p className="mt-1">{claim.statement}</p>
+                  {Array.from(pmids, pmid => <a key={pmid} className="mr-2 underline" href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PubMed {pmid}</a>)}
+                </td>
+                <td className="align-top sm:w-2/5">
+                  <strong>{tierName[grade.tier]}</strong>
+                  <details className="mt-1">
+                    <summary className="cursor-pointer underline">Why this grade?<span className="sr-only"> {setting}</span></summary>
+                    <p className="mt-2">Starting grade · {tierName[grade.start]}</p>
+                    <ol className="mt-2 space-y-2 [overflow-wrap:anywhere]">
+                      {grade.ledger.map((entry, i) => (
+                        <li key={i}>
+                          {entry.steps > 0 && <strong>−{entry.steps} {entry.domain.replaceAll("-", " ")} · </strong>}
+                          {entry.reason}
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                </td>
+              </tr>
+            );
+          })}</tbody>
+        </table>
+      </div>
+      <p className="text-sm text-muted">These findings describe groups. A grade alone cannot tell how much a treatment might help one person.</p>
+    </section>
   );
 }

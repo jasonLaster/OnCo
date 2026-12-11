@@ -12,7 +12,7 @@ describe("metastatic HR-positive sequencing pilot", () => {
   it("carries each first-line history forward without requiring all three inhibitors", () => {
     for (const drug of ["ribociclib", "abemaciclib", "palbociclib"]) {
       expect(check(first, ["first-" + drug]).valid).toBe(true);
-      const prior = model.options.find(o => o.id === "mhrpos-first-" + drug)!.intervention;
+      const prior = model.options.find(o => o.id === "mhrpos-first-" + drug)!.intervention.map(x => (typeof x === "string" ? x : x.id));
       const next = ["elacestrant-after-" + drug];
       expect(check(dual, next, prior).valid).toBe(true);
       expect(check(dual, next, ["letrozole"]).issues.some(i => i.kind === "requires-prior")).toBe(true);
@@ -24,10 +24,16 @@ describe("metastatic HR-positive sequencing pilot", () => {
   it("keeps co-mutation alternatives distinct and never infers a PIK3CA or ESR1 result", () => {
     const prior = ["palbociclib", "letrozole"];
     const options = ["elacestrant", "capivasertib", "alpelisib"].map(id => id + "-after-palbociclib");
-    const matches = (s: Situation) => options.map(id => check(s, [id], prior).valid);
-    expect(matches(dual)).toEqual([true, true, true]);
-    expect(matches({ ...later, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] })).toEqual([false, true, false]);
-    expect(matches(later)).toEqual([false, false, false]);
+    const applies = (s: Situation) =>
+      options.map(id => {
+        const r = check(s, [id], prior);
+        return r.valid && !r.issues.some(i => i.kind === "eligibility-undetermined");
+      });
+    expect(applies(dual)).toEqual([true, true, true]);
+    expect(applies({ ...later, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] })).toEqual([false, true, false]);
+    expect(check({ ...later, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] }, ["elacestrant-after-palbociclib"], prior).issues.some(i => i.kind === "eligibility-undetermined")).toBe(true);
+    expect(check({ ...later, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] }, ["alpelisib-after-palbociclib"], prior).valid).toBe(false);
+    expect(applies(later)).toEqual([false, false, false]);
     expect(check(later, ["postmonarch-after-palbociclib"], prior).valid).toBe(true);
     expect(check(dual, options, prior).issues.some(i => i.kind === "conflict")).toBe(true);
   });

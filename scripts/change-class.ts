@@ -10,8 +10,8 @@
  *   data     a record's content, a generated artefact, a fetcher's output. It changes what the page says.
  *   product  anything that decides what a page shows, in what order, or what it is called. It changes the page.
  *
- * `src/data` is data with one exception that matters: a file there can carry a label or a section title, and
- * `src/lib/i18n` is entirely labels, so it is product. Tests and documents are neither and never gate a deploy.
+ * Decision routing under src/data and reader labels under src/lib/i18n are product.
+ * Tests and documents are neither and never gate a deploy.
  *
  *   npx tsx scripts/change-class.ts <ref>..<ref>     classify a range (defaults to origin/main..HEAD)
  */
@@ -35,6 +35,9 @@ const RULES: Array<[RegExp, ChangeClass]> = [
   // configuration file added here still waits for the owner.
   [/^src\/lib\/github-stars\.json$/, "data"],
   [/^src\/lib\//, "product"],                 // the rest of lib decides what renders
+  // Tool routing and option eligibility decide which clinical cards a reader sees.
+  [/^src\/data\/decision-tools\//, "product"],
+  [/^src\/data\/reasoning\/[^/]+\/decision\.ts$/, "product"],
   [/^src\/data\//, "data"],
   [/^public\//, "data"],
   [/^scripts\//, "neither"],                  // a script is not shipped; what it writes is

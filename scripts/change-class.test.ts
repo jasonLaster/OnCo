@@ -19,6 +19,15 @@ describe("product or data", () => {
     ]) expect(classify(f), f).toBe("product");
   });
 
+  it("requires owner review for tool routing and model rules, including new slices", () => {
+    expect(classify("src/data/decision-tools/gallbladder-polyp.ts")).toBe("product");
+    expect(classify("src/data/decision-tools/shared/routing.ts")).toBe("product");
+    expect(classify("src/data/reasoning/new-slice/decision.ts")).toBe("product");
+    expect(classify("src/data/reasoning/new-slice/claims.ts")).toBe("data");
+    expect(classify("src/data/reasoning/new-slice/decision.test.ts")).toBe("neither");
+    expect(classify("src/data/decision-tools/routing.test.tsx")).toBe("neither");
+  });
+
   it("treats a record's content and a generated artefact as data", () => {
     for (const f of [
       "src/data/spikes/prostate-core.ts",

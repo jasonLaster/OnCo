@@ -6,6 +6,7 @@ import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import * as Data from "@/data/reasoning";
 import * as St from "./statements";
+import * as Td from "./tool-differential";
 import * as A from "./argument";
 import * as D from "./decision";
 import * as I from "./intervention";
@@ -693,5 +694,24 @@ export function runV3Probes(ctx: ProbeContext): void {
     const empty = St.replayRegulatoryAsOf(REGULATORY_RECORDS, "2026-12-11", "2026-12-11");
     L.check(empty.transitions.length === 0, `empty window returned ${empty.transitions.length} transitions`);
     L.note(`${REGULATORY_RECORDS.length} regulatory records; ${recent.transitions.length} transition(s) since 2026-09-24`);
+  });
+
+  // ===================================================================================================================
+  // 13. decide-vs-model-differential (Probe 11)
+  // ===================================================================================================================
+  probe("decisions", "decide-vs-model-differential", "Every answer combination of all 9 decision tools maps to a valid Situation and diffs decide() against evaluateDecision()", L => {
+    const report = Td.diffAllDecisionTools(g);
+    L.check(report.unadapted.length === 0 && report.tools.length === DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${DECISION_TOOLS.length} tools (${report.unadapted.length} unadapted)`);
+    L.check(report.vectors >= 1000, `only ${report.vectors} answer vectors enumerated`);
+    // Machine-catches real routing bugs across tools (gallbladder-polyp, bcc, incidental-gallbladder, breast-surgery, pancreatic).
+    const byTool = new Map(report.tools.map(t => [t.toolId, t]));
+    const hasKind = (toolId: string, kind: Td.MismatchKind) => Boolean(byTool.get(toolId)?.mismatches.some(m => m.kind === kind));
+    L.check(hasKind("gallbladder-polyp", "contradictory-cards"), "gallbladder-polyp contradictory growth+discharge cards missed");
+    L.check(hasKind("gallbladder-polyp", "shown-ineligible"), "gallbladder-polyp shown-ineligible missed");
+    L.check(hasKind("bcc-low-risk-treatment", "shown-ineligible"), "bcc high-risk cream routing missed");
+    L.check(hasKind("incidental-gallbladder-cancer", "shown-ineligible"), "incidental-gallbladder T1b routing missed");
+    L.check(hasKind("breast-surgery-choice", "omitted-eligible"), "breast-surgery RT-omission routing missed");
+    L.check(hasKind("pancreatic-first-treatment", "shown-ineligible"), "pancreatic borderline unfit routing missed");
+    L.note(`${report.tools.length} tools, ${report.vectors} vectors, ${report.mismatches} distinct mismatches (${report.vectorsWithMismatch} vectors with mismatch)`);
   });
 }

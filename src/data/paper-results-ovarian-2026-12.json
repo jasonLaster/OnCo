@@ -76,7 +76,7 @@
    },
    "context": {
     "location": "Table 1",
-    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248)"
+    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248); †Restricted at 5 years."
    },
    "analysis": "secondary",
    "kind": "restricted-mean-time",
@@ -204,7 +204,7 @@
    },
    "context": {
     "location": "Table 1",
-    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248)"
+    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248); †Restricted at 5 years."
    },
    "analysis": "secondary",
    "subgroup": {
@@ -326,7 +326,7 @@
    },
    "context": {
     "location": "Table 1",
-    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248)"
+    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248); †Restricted at 5 years."
    },
    "analysis": "primary",
    "kind": "restricted-mean-time",
@@ -454,7 +454,7 @@
    },
    "context": {
     "location": "Table 1",
-    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248)"
+    "text": "Standard therapy (n=764) | Bevacizumab (n=764) | Standard therapy (n=254) | Bevacizumab (n=248); †Restricted at 5 years."
    },
    "analysis": "primary",
    "subgroup": {
@@ -544,6 +544,10 @@
     "location": "Results",
     "text": "in non-high-risk patients, the restricted mean survival time did not differ significantly between the two treatment groups (49·7 months [95% CI 48·3–51·1]) in the standard chemotherapy group vs 48·4 months [47·0–49·9] in the bevacizumab group; p=0·20)"
    },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "were used to smooth survival curves and estimate survival differences during a 5-year period, which is the approximate follow-up if patients were enrolled midway through the recruitment period and remained in follow-up at the study end."
+   },
    "subgroup": {
     "definition": "Did not meet the high-risk definition",
     "basis": "measured-characteristic",
@@ -612,6 +616,10 @@
     "section": "full-text",
     "location": "Table 2",
     "text": "Clear cell tumours* | Low-stage high-grade tumours | Low-grade serous tumours; Standard therapy (n=77) | Bevacizumab (n=82) | Standard therapy (n=75) | Bevacizumab (n=67) | Standard therapy (n=49) | Bevacizumab (n=31); HR (95% CI) | 1·09 (0·64–1·88) |  | 1·49 (0·53–4·20) |  | 0·78 (0·31–1·97); (Restricted) mean survival time (months; 95% CI)‡ | 48·0 (43·9–52·2) | 47·6 (43·6–51·6) | 56·2 (51·5–60·9) | 57·5 (55·7–59·4) | 50·4 (45·6–55·2) | 50·5 (43·9–57·0)"
+   },
+   "context": {
+    "location": "Table 2, footnote",
+    "text": "‡Restricted at 5 years."
    },
    "subgroup": {
     "definition": "Clear cell histology, any stage, including some mixed tumours",
@@ -685,6 +693,10 @@
     "location": "Table 2",
     "text": "Clear cell tumours* | Low-stage high-grade tumours | Low-grade serous tumours; Standard therapy (n=77) | Bevacizumab (n=82) | Standard therapy (n=75) | Bevacizumab (n=67) | Standard therapy (n=49) | Bevacizumab (n=31); HR (95% CI) | 1·09 (0·64–1·88) |  | 1·49 (0·53–4·20) |  | 0·78 (0·31–1·97); (Restricted) mean survival time (months; 95% CI)‡ | 48·0 (43·9–52·2) | 47·6 (43·6–51·6) | 56·2 (51·5–60·9) | 57·5 (55·7–59·4) | 50·4 (45·6–55·2) | 50·5 (43·9–57·0)"
    },
+   "context": {
+    "location": "Table 2, footnote",
+    "text": "‡Restricted at 5 years."
+   },
    "subgroup": {
     "definition": "Stage I to IIA clear cell or grade 3 carcinoma",
     "basis": "measured-characteristic",
@@ -756,6 +768,10 @@
     "section": "full-text",
     "location": "Table 2",
     "text": "Clear cell tumours* | Low-stage high-grade tumours | Low-grade serous tumours; Standard therapy (n=77) | Bevacizumab (n=82) | Standard therapy (n=75) | Bevacizumab (n=67) | Standard therapy (n=49) | Bevacizumab (n=31); HR (95% CI) | 1·09 (0·64–1·88) |  | 1·49 (0·53–4·20) |  | 0·78 (0·31–1·97); (Restricted) mean survival time (months; 95% CI)‡ | 48·0 (43·9–52·2) | 47·6 (43·6–51·6) | 56·2 (51·5–60·9) | 57·5 (55·7–59·4) | 50·4 (45·6–55·2) | 50·5 (43·9–57·0)"
+   },
+   "context": {
+    "location": "Table 2, footnote",
+    "text": "‡Restricted at 5 years."
    },
    "subgroup": {
     "definition": "Grade 1 serous carcinoma, without central pathology review",
@@ -1781,7 +1797,8 @@
     {
      "term": "Fatigue",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 3
      },
      "counts": [
       {
@@ -1799,7 +1816,8 @@
     {
      "term": "Diarrhoea",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 3
      },
      "counts": [
       {
@@ -1817,7 +1835,8 @@
     {
      "term": "Hypertension",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 3
      },
      "counts": [
       {
@@ -1835,7 +1854,8 @@
     {
      "term": "Nausea",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 3
      },
      "counts": [
       {
@@ -2078,6 +2098,10 @@
     "section": "full-text",
     "location": "Results",
     "text": "Median OS was 10.1 months (95% CI, 8.3 to 14.1; events: n = 131, censored: n = 26) in the nivolumab group compared with 12.1 months (95% CI, 9.3 to 15.3; events: n = 125, censored: n = 34) in the GEM or PLD group (HR, 1.0; 95% CI, 0.8 to 1.3; P = .808)"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The sample size was calculated by a log-rank test at a two-sided significance level of 5% to give approximately 90% power to detect a difference between the groups, with the aim of verifying the superiority of nivolumab over GEM or PLD in OS"
    },
    "analysis": "primary",
    "analysisSet": "intention-to-treat",
@@ -2414,7 +2438,8 @@
     {
      "term": "Any treatment-related adverse event of grade 3 or 4",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -2432,7 +2457,8 @@
     {
      "term": "Anaemia",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -2450,7 +2476,8 @@
     {
      "term": "Neutrophil count decreased",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -5623,6 +5650,10 @@
     "location": "Table 3 image, transcribed",
     "text": "Rucaparib (n = 425), Placebo (n = 110); At least one TEAE 411 (96.7) 257 (60.5) 102 (92.7) 25 (22.7); Nausea 239 (56.2) 8 (1.9) 33 (30.0) 0; Asthenia/fatigue 237 (55.8) 21 (4.9) 41 (37.3) 1 (0.9); Anemia/decreased hemoglobin 198 (46.6) 122 (28.7) 10 (9.1) 0; Increased ALT/AST 181 (42.6) 45 (10.6) 9 (8.2) 1 (0.9); Neutropenia/neutrophil count decreased 118 (27.8) 62 (14.6) 8 (7.3) 1 (0.9); Thrombocytopenia/platelet count decreased 101 (23.8) 30 (7.1) 1 (0.9) 0"
    },
+   "context": {
+    "location": "Table 3, caption and image column heading",
+    "text": "Most Common TEAEs (≥ 10% any grade, and corresponding grade ≥ 3) in the Safety Population; TEAE | Any Grade | Grade ≥ 3 | Any Grade | Grade ≥ 3"
+   },
    "gradingSystem": "CTCAE v5.0",
    "analysisSet": "safety"
   },
@@ -7327,6 +7358,10 @@
     "section": "full-text",
     "location": "Table 2 image, transcribed",
     "text": "Olaparib (n = 260), Placebo (n = 130); Any 256 (98.5) 103 (39.6) 120 (92.3) 26 (20.0); Nausea 202 (77.7) 2 (0.8) 49 (37.7) 0.0; Fatigue or asthenia 167 (64.2) 10 (3.8) 54 (41.5) 2 (1.5); Vomiting 104 (40.0) 1 (0.4) 19 (14.6) 1 (0.8); Anemia 104 (40.0) 57 (21.9) 13 (10.0) 2 (1.5); Diarrhea 90 (34.6) 8 (3.1) 32 (24.6) 0.0; Neutropenia 60 (23.1) 22 (8.5) 15 (11.5) 6 (4.6); Thrombocytopenia 29 (11.2) 2 (0.8) 5 (3.8) 2 (1.5); Leading to dose interruption 137 (52.7) 22 (16.9); Leading to dose reduction 75 (28.8) 4 (3.1); Leading to treatment discontinuation 31 (11.9) 4 (3.1)"
+   },
+   "context": {
+    "location": "Table 2 image, column heading",
+    "text": "Patient With AE | Any Grade | Grade ≥ 3 | Any Grade | Grade ≥ 3"
    },
    "gradingSystem": "CTCAE v4.0",
    "analysisSet": "safety"
@@ -9940,7 +9975,8 @@
     {
      "term": "Any treatment-related adverse event",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -9963,7 +9999,8 @@
     {
      "term": "Blurred vision",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -9986,7 +10023,8 @@
     {
      "term": "Keratopathy",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10009,7 +10047,8 @@
     {
      "term": "Nausea",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10032,7 +10071,8 @@
     {
      "term": "Dry eye",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10055,7 +10095,8 @@
     {
      "term": "Fatigue",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10078,7 +10119,8 @@
     {
      "term": "Diarrhea",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10101,7 +10143,8 @@
     {
      "term": "Peripheral neuropathy",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10124,7 +10167,8 @@
     {
      "term": "Neutropenia",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -10139,6 +10183,10 @@
     "section": "full-text",
     "location": "Table 5 image, transcribed",
     "text": "Patients with any event 91 (86) 31 (29); Blurred vision 43 (41) 6 (6); Keratopathy 31 (29) 9 (9); Nausea 31 (29) 0 (0); Dry eye 26 (25) 2 (2); Fatigue 25 (24) 1 (1); Diarrhea 23 (22) 2 (2); Peripheral neuropathy 14 (13) 0 (0); Neutropenia 14 (13) 2 (2); Safety population, N = 106"
+   },
+   "context": {
+    "location": "Table 5 image, column heading",
+    "text": "TRAEs | All Grades, No. (%) | Grades 3-4, No. (%)"
    },
    "gradingSystem": "CTCAE v5.0",
    "analysisSet": "safety",
@@ -11097,6 +11145,10 @@
     "section": "full-text",
     "location": "Supplementary eTable 7",
     "text": "(N=255) (N=129); Neutrophil count decreasedb 167 (65.5) 44 (17.3) 51 (39.5) 2 (1.6); Anemia 146 (57.3) 46 (18.0) 34 (26.4) 2 (1.6); Platelet count decreasedd 133 (52.2) 36 (14.1) 13 (10.1) 1 (0.8); Nausea 114 (44.7) 1 (0.4) 24 (18.6) 1 (0.8); Insomnia 80 (31.4) 0 14 (10.9) 0; Fatigue 71 (27.8) 2 (0.8) 19 (14.7) 0; Hypertension 43 (16.9) 12 (4.7) 8 (6.2) 0"
+   },
+   "context": {
+    "location": "Supplementary eTable 7, column heading",
+    "text": "Treatment-emergent adverse event, n (%) | Niraparib (N=255) | Placebo (N=129) | Any | Gradea ≥3 | Any | Gradea ≥3"
    },
    "gradingSystem": "CTCAE v4.03",
    "analysisSet": "safety"
@@ -15309,6 +15361,10 @@
     "section": "full-text",
     "location": "Table 1",
     "text": "Positived | – | 10 (31.3) | 10 (32.3); Negativee | – | 6 (18.8) | 8 (25.8); Unknownf | – | 16 (50.0) | 13 (41.9)"
+   },
+   "context": {
+    "location": "Table 1, column heading",
+    "text": "gBRCAm expansion doublet | Non-gBRCAm doublet | Non-gBRCAm triplet; (N = 51) | (N = 32) | (N = 31)"
    },
    "endpointType": "biomarker",
    "biomarker": "Genomic instability status"
@@ -21565,6 +21621,10 @@
     "location": "Table 3",
     "text": "OPAL-A (N = 41); Any TEAE | 41 (100) | 38 (92.7); Fatigue | 30 (73.2) | 7 (17.1); Nausea | 28 (68.3) | 2 (4.9); Hypertension | 21 (51.2) | 11 (26.8); Anemia | 19 (46.3) | 8 (19.5); Platelet count decreased | 17 (41.5) | 6 (14.6); Hyponatremia | 14 (34.1) | 5 (12.2); Thrombocytopenia | 8 (19.5) | 5 (12.2); Small intestinal obstruction | 6 (14.6) | 5 (12.2)"
    },
+   "context": {
+    "location": "Table 3, column heading",
+    "text": "Preferred Term, No. (%) | OPAL-A (N = 41); Any Grade TEAE | Grade ≥3 TEAE"
+   },
    "gradingSystem": "CTCAE v4.03",
    "analysisSet": "safety"
   },
@@ -22967,7 +23027,7 @@
   },
   {
    "kind": "adverse-event-table",
-   "population": "MOCCA treated patients",
+   "population": "MOCCA patients treated in their assigned group, excluding events after crossover from chemotherapy to durvalumab",
    "groupBasis": "assigned-treatment",
    "groups": [
     {
@@ -22983,7 +23043,8 @@
     {
      "term": "Anaemia",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -23014,7 +23075,8 @@
     {
      "term": "Neutropenia",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -23046,7 +23108,8 @@
     {
      "term": "Thrombocytopenia",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -23078,7 +23141,8 @@
     {
      "term": "Fatigue",
      "adverseEventGrade": {
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 4
      },
      "counts": [
       {
@@ -23111,6 +23175,10 @@
     "section": "full-text",
     "location": "Table 3",
     "text": "PCC (n = 16)a | Durvalumab (n = 31)a,b; Anemia | 2 (12.5%) | 3 (18.8%) | 0 | 0; Neutropenia | 4 (25.0%) | 6 (37.5%) | 0 | 1 (3.2%); Thrombocytopenia | 1 (6.2%) | 3 (18.8%) | 0 | 1 (3.2%); Fatigue | 0 | 6 (37.5%) | 0 | 6 (19.4%)"
+   },
+   "context": {
+    "location": "Table 3, column heading and footnote b",
+    "text": "Adverse event | PCC (n = 16)a | Durvalumab (n = 31)a,b; Grade 3/4 | All grades | Grade 3/4 | All grades\nFor patients who crossed over from PCC to durvalumab, TRAEs that started after the crossover are not included in Table 3, namely anemia, body ache, cough, fatigue, hyperthyroidism, hypotension, nausea, skin discoloration, and uveitis."
    },
    "gradingSystem": "CTCAE v4.0"
   },
@@ -23693,6 +23761,10 @@
     "location": "Results",
     "text": "with an AUROC of 0.99 (95% CI, 0.97–1.00; Fig. 4j). At the optimal cut-off of −0.61, the EOC EV SPRI Score achieved a sensitivity of 97% (95% CI, 0.87–1.00) and specificity of 92% (95% CI, 0.84–0.96), with a PPV of 88% and NPV of 96%"
    },
+   "context": {
+    "location": "Results",
+    "text": "Among the six EOC EV subpopulations, the model selected and incorporated FRα+ EOC EVs-MPP1, MSLN+ EOC EVs-MPP1, and TROP2+ EOC EVs-MPP1 for generating the EOC EV SPRI Score"
+   },
    "biomarker": "Extracellular vesicle SPRI score",
    "confidenceInterval": {
     "levelPercent": 95,
@@ -24198,6 +24270,10 @@
     "section": "full-text",
     "location": "Results",
     "text": "EOCEVSPRIScore=−5.340+0.864×[FRα+EOCEVs−MPP1]+0.780×[MSLN+EOCEVs−MPP1]+0.750×[TROP2+EOCEVs−MPP1]"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Among the six EOC EV subpopulations, the model selected and incorporated FRα+ EOC EVs-MPP1, MSLN+ EOC EVs-MPP1, and TROP2+ EOC EVs-MPP1 for generating the EOC EV SPRI Score"
    }
   },
   {

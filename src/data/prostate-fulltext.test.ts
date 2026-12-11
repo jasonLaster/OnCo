@@ -84,4 +84,18 @@ describe("prostate papers read in full", () => {
       confidenceInterval: { levelPercent: 95, lower: 0.83, upper: 1.15 },
     }));
   });
+
+  it("retains all three ProtecT baseline mental-health means and the printed typography", () => {
+    const result = byPmid("27415448").reportedResults?.find(
+      r => r.kind === "continuous-summary" && r.endpoint === "Baseline SF-12 mental health score",
+    );
+    expect(result).toMatchObject({
+      groups: [
+        { group: "Active monitoring", summary: { statistic: "mean", value: 53.4 } },
+        { summary: { statistic: "mean", value: 54.5 } },
+        { summary: { statistic: "mean", value: 53.9 } },
+      ],
+    });
+    expect(result?.source.text).toContain("53. 4 (8.2)");
+  });
 });

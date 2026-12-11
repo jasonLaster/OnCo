@@ -1,0 +1,85 @@
+{
+  "pmid": "31015319",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Olaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaparib",
+      "evidence": "olaparib promoted long-term survival, that was increased 16-fold compared to vehicle (Fig. 1A)."
+    },
+    "Olaparib-treated K14 cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaparib treatment of K14 cells",
+      "evidence": "We observed a 1500-fold increase in cGAS-synthesized cGAMP levels following olaparib treatment of K14 cells (Supplementary Fig. S3A)."
+    },
+    "Olaparib with anti-CD8 antibody": {
+      "decision": "unsure",
+      "note": "The excerpt documents depletion but does not name the antibody-specific experimental condition.",
+      "evidence": "CD8 + T cell depletion, as verified by flow-cytometric analysis (Supplementary Fig. S1B), markedly accelerated tumor growth (Supplementary Fig. S1A) and significantly reduced the median survival of olaparib-treated mice from 241 to 139 days (Fig. 1A)"
+    },
+    "Untreated/vehicle control K14 cells": {
+      "decision": "unsure",
+      "note": "The source excerpt documents the treated cells but does not specify whether the comparator got vehicle.",
+      "evidence": "We observed a 1500-fold increase in cGAS-synthesized cGAMP levels following olaparib treatment of K14 cells (Supplementary Fig. S3A)."
+    },
+    "Vehicle control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "vehicle",
+      "evidence": "olaparib promoted long-term survival, that was increased 16-fold compared to vehicle (Fig. 1A)."
+    },
+    "SCID mice": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "the median survival of olaparib-treated SCID mice was significantly lower (103 days) than the median survival of similarly treated immunocompetent mice (241 days) (Fig. 1A)"
+    },
+    "Immunocompetent mice": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "the median survival of olaparib-treated SCID mice was significantly lower (103 days) than the median survival of similarly treated immunocompetent mice (241 days) (Fig. 1A)"
+    },
+    "BRCA1-deficient KB1P-G3 tumors": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1",
+      "evidence": "Treatment with olaparib caused accumulation of significantly higher  $\\mathrm{CD3^{+}}$ ,  $\\mathrm{CD8^{+}}$  and granzyme B-positive  $\\mathrm{CD8^{+}}$  T cell proportions in BRCA-deficient KB1P-G3 compared to KB1P-G3+BRCA1 tumors (Fig. 1G)."
+    },
+    "BRCA1-proficient KB1P-G3+BRCA1 tumors": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1",
+      "evidence": "Treatment with olaparib caused accumulation of significantly higher  $\\mathrm{CD3^{+}}$ ,  $\\mathrm{CD8^{+}}$  and granzyme B-positive  $\\mathrm{CD8^{+}}$  T cell proportions in BRCA-deficient KB1P-G3 compared to KB1P-G3+BRCA1 tumors (Fig. 1G)."
+    }
+  },
+  "endpoints": {
+    "Survival of olaparib-treated mice": {
+      "decision": "unsure",
+      "note": "The article reports median animal survival. The event definition was not verified.",
+      "evidence": "the median survival of olaparib-treated SCID mice was significantly lower (103 days) than the median survival of similarly treated immunocompetent mice (241 days) (Fig. 1A)"
+    },
+    "Survival of olaparib-treated immunocompetent mice": {
+      "decision": "unsure",
+      "note": "The article reports median animal survival. The event definition was not verified.",
+      "evidence": "CD8 + T cell depletion, as verified by flow-cytometric analysis (Supplementary Fig. S1B), markedly accelerated tumor growth (Supplementary Fig. S1A) and significantly reduced the median survival of olaparib-treated mice from 241 to 139 days (Fig. 1A)"
+    },
+    "cGAS-synthesized cGAMP levels after olaparib treatment": {
+      "decision": "none",
+      "evidence": "We observed a 1500-fold increase in cGAS-synthesized cGAMP levels following olaparib treatment of K14 cells (Supplementary Fig. S3A)."
+    },
+    "Long-term survival of olaparib-treated mice versus vehicle": {
+      "decision": "unsure",
+      "note": "The article reports animal long-term survival. The time and event definitions were not verified.",
+      "evidence": "olaparib promoted long-term survival, that was increased 16-fold compared to vehicle (Fig. 1A)."
+    },
+    "Intratumoral CD3+, CD8+, and granzyme B-positive CD8+ T cell proportions": {
+      "decision": "none",
+      "evidence": "Treatment with olaparib caused accumulation of significantly higher  $\\mathrm{CD3^{+}}$ ,  $\\mathrm{CD8^{+}}$  and granzyme B-positive  $\\mathrm{CD8^{+}}$  T cell proportions in BRCA-deficient KB1P-G3 compared to KB1P-G3+BRCA1 tumors (Fig. 1G)."
+    },
+    "Cytotoxic T cell recruitment and activation": {
+      "decision": "none",
+      "evidence": "Treatment with olaparib caused accumulation of significantly higher  $\\mathrm{CD3^{+}}$ ,  $\\mathrm{CD8^{+}}$  and granzyme B-positive  $\\mathrm{CD8^{+}}$  T cell proportions in BRCA-deficient KB1P-G3 compared to KB1P-G3+BRCA1 tumors (Fig. 1G). Therefore, PARP inhibition potently induces cytotoxic T cell recruitment and activation in BRCA-deficient but not BRCA-proficient TNBC models."
+    }
+  }
+}

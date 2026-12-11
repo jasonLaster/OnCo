@@ -1,0 +1,29 @@
+{
+  "pmid": "39031642",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Lutetium-177 PSMA-617 plus protocol-permitted standard care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "¹⁷⁷Lu-PSMA-617 plus SOC",
+      "evidence": "overall and by randomized treatment arm (¹⁷⁷Lu-PSMA-617 plus SOC, n = 551; SOC, n = 280)"
+    },
+    "Protocol-permitted standard care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SOC",
+      "evidence": "overall and by randomized treatment arm (¹⁷⁷Lu-PSMA-617 plus SOC, n = 551; SOC, n = 280)"
+    }
+  },
+  "endpoints": {
+    "Radiographic progression or death event": {
+      "decision": "canonical",
+      "canonical": "rpfs",
+      "evidence": "rPFS was defined as the time (in months) from the date of randomization to the date of radiographic disease progression based on the central review assessment per the PCWG3 criteria or death due to any cause (whichever occurred first)."
+    },
+    "First symptomatic skeletal event or death": {
+      "decision": "none",
+      "evidence": "Time to SSE was predefined as the time from randomization to the first new symptomatic pathological bone fracture, spinal cord compression, tumor-related orthopedic surgical intervention, requirement for radiation therapy to relieve bone pain, or death from any cause (whichever occurred first). In the 177Lu-PSMA-617 arm there were 256/385 (66.5%) first SSEs (60 SSEs, 196 deaths [PFS-FAS]) and in the SoC arm there were 137/196 (69.9%) first SSEs (34 SSEs, 103 deaths [PFS-FAS]). For this post hoc investigation, SSE data were also analyzed excluding deaths."
+    }
+  }
+}

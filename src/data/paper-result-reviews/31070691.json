@@ -1,0 +1,72 @@
+{
+  "pmid": "31070691",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Stage I": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "In the 122 baseline preoperative plasma samples, ctDNA was detected in 108 of 122 samples (88.5%), with a sensitivity of 40% for stage I disease, 92% for stage II disease, and 90% for stage III disease (eFigure 4 in the Supplement). By contrast, CEA was detected in only 53 of 122 samples (43.3%) (eFigure 4 in the Supplement)."
+    },
+    "Stage II": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "In the 122 baseline preoperative plasma samples, ctDNA was detected in 108 of 122 samples (88.5%), with a sensitivity of 40% for stage I disease, 92% for stage II disease, and 90% for stage III disease (eFigure 4 in the Supplement). By contrast, CEA was detected in only 53 of 122 samples (43.3%) (eFigure 4 in the Supplement)."
+    },
+    "Stage III": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "In the 122 baseline preoperative plasma samples, ctDNA was detected in 108 of 122 samples (88.5%), with a sensitivity of 40% for stage I disease, 92% for stage II disease, and 90% for stage III disease (eFigure 4 in the Supplement). By contrast, CEA was detected in only 53 of 122 samples (43.3%) (eFigure 4 in the Supplement)."
+    },
+    "ctDNA-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Plasma collected at day 30, before the start of ACT, was available for 94 patients. Of these patients, 84 (89.4%) were ctDNA negative, and 10 (10.6%) were positive for ctDNA (eFigure 5 in the Supplement). These ctDNA-positive patients had a significantly higher recurrence rate (70.0%, [7 of 10 patients]; 95% CI, 34.2%-93.1%) compared with those who were ctDNA negative after surgery (11.9% [10 of 84]; 95% CI, 6.3%-20.1%). The presence of ctDNA was associated with a markedly reduced RFS compared with ctDNA-negative patients (hazard ratio [HR], 7.2; 95% CI, 2.7-19.0; P < .001) (Figure 2A)."
+    },
+    "ctDNA-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Plasma collected at day 30, before the start of ACT, was available for 94 patients. Of these patients, 84 (89.4%) were ctDNA negative, and 10 (10.6%) were positive for ctDNA (eFigure 5 in the Supplement). These ctDNA-positive patients had a significantly higher recurrence rate (70.0%, [7 of 10 patients]; 95% CI, 34.2%-93.1%) compared with those who were ctDNA negative after surgery (11.9% [10 of 84]; 95% CI, 6.3%-20.1%). The presence of ctDNA was associated with a markedly reduced RFS compared with ctDNA-negative patients (hazard ratio [HR], 7.2; 95% CI, 2.7-19.0; P < .001) (Figure 2A)."
+    }
+  },
+  "endpoints": {
+    "ctDNA detected before surgery": {
+      "decision": "none",
+      "evidence": "In the 122 baseline preoperative plasma samples, ctDNA was detected in 108 of 122 samples (88.5%), with a sensitivity of 40% for stage I disease, 92% for stage II disease, and 90% for stage III disease (eFigure 4 in the Supplement). By contrast, CEA was detected in only 53 of 122 samples (43.3%) (eFigure 4 in the Supplement)."
+    },
+    "CEA elevated before surgery": {
+      "decision": "none",
+      "evidence": "In the 122 baseline preoperative plasma samples, ctDNA was detected in 108 of 122 samples (88.5%), with a sensitivity of 40% for stage I disease, 92% for stage II disease, and 90% for stage III disease (eFigure 4 in the Supplement). By contrast, CEA was detected in only 53 of 122 samples (43.3%) (eFigure 4 in the Supplement)."
+    },
+    "ctDNA detected at day 30": {
+      "decision": "none",
+      "evidence": "Plasma collected at day 30, before the start of ACT, was available for 94 patients. Of these patients, 84 (89.4%) were ctDNA negative, and 10 (10.6%) were positive for ctDNA (eFigure 5 in the Supplement). These ctDNA-positive patients had a significantly higher recurrence rate (70.0%, [7 of 10 patients]; 95% CI, 34.2%-93.1%) compared with those who were ctDNA negative after surgery (11.9% [10 of 84]; 95% CI, 6.3%-20.1%). The presence of ctDNA was associated with a markedly reduced RFS compared with ctDNA-negative patients (hazard ratio [HR], 7.2; 95% CI, 2.7-19.0; P < .001) (Figure 2A)."
+    },
+    "ctDNA clearance during adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "The ctDNA was cleared in 4 of 8 patients (50.0%) (Figure 2B), whereas in the remaining 4 patients ctDNA status remained positive throughout treatment. Strikingly, all 4 patients who did not clear ctDNA experienced disease recurrence, indicating that residual ctDNA is associated with ACT failing to eliminate the residual disease. Of the 4 patients who cleared ctDNA during treatment, 2 remained ctDNA negative in all post-ACT samples and consistently have not experienced disease recurrence, whereas the other 2 patients regained ctDNA positivity shortly after treatment and relapsed (Figure 2B)."
+    },
+    "Lead time of ctDNA over CT for detecting relapse": {
+      "decision": "none",
+      "evidence": "The mean lead time from ctDNA detection in plasma to relapse detection by standard-of-care computed tomography was 8.7 months (range, 0.8-16.5 months) (Wilcoxon signed rank test; P < .001) (Figure 3A); by contrast, CEA revealed no lead time (eFigure 9 in the Supplement)."
+    },
+    "Time from surgery to relapse detection": {
+      "decision": "canonical",
+      "canonical": "ttr",
+      "evidence": "The mean time from surgery to relapse detection was 5.5 months (range, 0.4-17.7 months) for ctDNA and 14.2 months (range, 5.9-31.1 months for CT)."
+    },
+    "Rise in ctDNA allele fraction before radiologic relapse": {
+      "decision": "none",
+      "evidence": "We observed an increase in the ctDNA variant allele frequency in all patients, up to 300-fold (median, 5; 95% CI, 1.4-174.0), indicating that the tumor burden often increased notably while the patients awaited radiologic detection of the relapse (Figure 3B)."
+    },
+    "Negative ctDNA result": {
+      "decision": "none",
+      "evidence": "Consistent with this theory, 455 of the 456 postoperative serial blood samples (99.8%) from patients without disease relapse were ctDNA negative (eFigure 7 in the Supplement)."
+    },
+    "Actionable mutation detected in plasma": {
+      "decision": "none",
+      "evidence": "For 7 of the 11 patients (63.6%), an actionable mutation was detected already in the first ctDNA-positive sample; when all ctDNA-positive samples were analyzed, 9 of the 11 patients (81.8%) had actionable mutations (Figure 3C). We observed a significant correlation (Spearman ρ = 0.92; R2 = 0.85; P < .001) between the mean ctDNA and actionable mutation allele frequencies (Figure 3D)."
+    }
+  }
+}

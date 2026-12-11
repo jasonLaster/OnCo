@@ -1,0 +1,81 @@
+{
+  "pmid": "36056374",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Lymphocyte-predominant at baseline (sTIL-0 60% or more)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-0",
+      "evidence": "For the cutoff sTIL-0 ≥ 60% (lymphocyte -predominant breast cancer), 13.0% of patients had sTIL-0 above the cutoff (solid curve). Among those patients, the PPV (here, estimated conditional probability of having a pCR, given sTIL-0 ≥ 60%) was 59.3% (dotted curve); the specificity was 88.1% (short-dashed curve); however, the sensitivity was only 31.8% (wide-dashed curve)"
+    },
+    "sTIL-0 below 60%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-0",
+      "evidence": "|   | TIL- | 29.8 | 1.00* |  | 252  | |   | TIL+ | 59.3 | 3.44 [1.92–6.18] | <.001 | 59  |"
+    },
+    "TIL- (sTIL-0 below 60%)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-0",
+      "evidence": "|   | TIL- | 29.8 | 1.00* |  | 252  | |   | TIL+ | 59.3 | 3.44 [1.92–6.18] | <.001 | 59  |"
+    },
+    "TIL+ (sTIL-0 60% or more)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-0",
+      "evidence": "|   | TIL- | 29.8 | 1.00* |  | 252  | |   | TIL+ | 59.3 | 3.44 [1.92–6.18] | <.001 | 59  |"
+    },
+    "3-week sTIL 60% or more (3wTIL+)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-3",
+      "evidence": "the adjusted hazard ratio for 3-week sTILs ≥ 60% (vs. < 60%) was 0.48 [0.23-0.99]."
+    },
+    "3-week sTIL below 60% (3wTIL-)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-3",
+      "evidence": "the adjusted hazard ratio for 3-week sTILs ≥ 60% (vs. < 60%) was 0.48 [0.23-0.99]."
+    },
+    "3-week sTIL 60% or more": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-3",
+      "evidence": "the adjusted hazard ratio for 3-week sTILs ≥ 60% (vs. < 60%) was 0.48 [0.23-0.99]."
+    },
+    "3-week sTIL below 60%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTIL-3",
+      "evidence": "the adjusted hazard ratio for 3-week sTILs ≥ 60% (vs. < 60%) was 0.48 [0.23-0.99]."
+    },
+    "Missing sTIL attributable to low cellularity": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Among the 110 samples with missing sTIL-3 measurements, 63 cases (57.3%) were attributable to “low cellularity.”"
+    }
+  },
+  "endpoints": {
+    "Low cellularity among 3-week biopsies with a missing sTIL value": {
+      "decision": "none",
+      "evidence": "Among the 110 samples with missing sTIL-3 measurements, 63 cases (57.3%) were attributable to “low cellularity.”"
+    },
+    "No pathological complete response at surgery": {
+      "decision": "none",
+      "evidence": "In patients with pCR (n = 110), mean sTIL-0 levels (36.0%) were more than 10% higher than in non-pCR patients (n = 201, mean = 25.7%) (p < .001). Similarly, sTIL-3 levels were more than 13% higher in patients with pCR (n = 63, mean = 47.9%) than in non-pCR patients (n = 160, mean = 34.8%) (p = .002)."
+    },
+    "Baseline stromal TIL level (sTIL-0)": {
+      "decision": "none",
+      "evidence": "In patients with pCR (n = 110), mean sTIL-0 levels (36.0%) were more than 10% higher than in non-pCR patients (n = 201, mean = 25.7%) (p < .001). Similarly, sTIL-3 levels were more than 13% higher in patients with pCR (n = 63, mean = 47.9%) than in non-pCR patients (n = 160, mean = 34.8%) (p = .002)."
+    },
+    "Three-week stromal TIL level (sTIL-3)": {
+      "decision": "none",
+      "evidence": "In patients with pCR (n = 110), mean sTIL-0 levels (36.0%) were more than 10% higher than in non-pCR patients (n = 201, mean = 25.7%) (p < .001). Similarly, sTIL-3 levels were more than 13% higher in patients with pCR (n = 63, mean = 47.9%) than in non-pCR patients (n = 160, mean = 34.8%) (p = .002)."
+    },
+    "Change in stromal TIL level from baseline to 3 weeks": {
+      "decision": "none",
+      "evidence": "The mean increase was 9.20% [6.32--12.09%] (p < .001, paired t-test)."
+    }
+  }
+}

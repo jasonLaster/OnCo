@@ -1,0 +1,76 @@
+{
+  "pmid": "36252167",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Favourable KELIM": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KELIM score",
+      "evidence": "KELIM score (favorable ≥ 1.0, v unfavorable < 1.0; PFS: HR, 0.51; 95% CI, 0.46 to 0.57; OS: HR, 0.55; 95% CI, 0.48 to 0.62), disease stage and quality of debulking surgery, histologic grade, and ascites"
+    },
+    "Unfavourable KELIM": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KELIM score",
+      "evidence": "KELIM score (favorable ≥ 1.0, v unfavorable < 1.0; PFS: HR, 0.51; 95% CI, 0.46 to 0.57; OS: HR, 0.55; 95% CI, 0.48 to 0.62), disease stage and quality of debulking surgery, histologic grade, and ascites"
+    },
+    "Grade 2": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "Table 2 (N = 1,657): KELIM favorable ≥ 1.0 HR 0.55, 0.48 to 0.62; Histologic grade 2 v 1: 1.53, 1.10 to 2.12; grade 3 v 1: 1.54, 1.13 to 2.09; III (suboptimal, > 1 cm) 1.23, 1.08 to 1.41; IV 1.28, 1.10 to 1.49; Ascites 1.30, 1.14 to 1.49; C-index 0.65 (0.61 to 0.70)"
+    },
+    "Grade 1": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "Table 2 (N = 1,657): KELIM favorable ≥ 1.0 HR 0.55, 0.48 to 0.62; Histologic grade 2 v 1: 1.53, 1.10 to 2.12; grade 3 v 1: 1.54, 1.13 to 2.09; III (suboptimal, > 1 cm) 1.23, 1.08 to 1.41; IV 1.28, 1.10 to 1.49; Ascites 1.30, 1.14 to 1.49; C-index 0.65 (0.61 to 0.70)"
+    },
+    "Grade 3": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "Table 2 (N = 1,657): KELIM favorable ≥ 1.0 HR 0.55, 0.48 to 0.62; Histologic grade 2 v 1: 1.53, 1.10 to 2.12; grade 3 v 1: 1.54, 1.13 to 2.09; III (suboptimal, > 1 cm) 1.23, 1.08 to 1.41; IV 1.28, 1.10 to 1.49; Ascites 1.30, 1.14 to 1.49; C-index 0.65 (0.61 to 0.70)"
+    },
+    "Stage III, suboptimal debulking": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "stage III operated with optimal surgery with postoperative residual lesions ≤ 1 cm; stage III operated with suboptimal surgery with postoperative residual lesions > 1 cm, or stage IV"
+    },
+    "Stage III, optimal debulking": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "stage III operated with optimal surgery with postoperative residual lesions ≤ 1 cm; stage III operated with suboptimal surgery with postoperative residual lesions > 1 cm, or stage IV"
+    },
+    "Stage IV": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "stage III operated with optimal surgery with postoperative residual lesions ≤ 1 cm; stage III operated with suboptimal surgery with postoperative residual lesions > 1 cm, or stage IV"
+    },
+    "Ascites": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "ascites (yes or no)"
+    },
+    "No ascites": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "ascites (yes or no)"
+    },
+    "Chemotherapy with bevacizumab, then bevacizumab maintenance": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "arm 3 (bevacizumab-concurrent-maintenance group)",
+      "evidence": "arm 3 (bevacizumab-concurrent-maintenance group) compared with arm 1 (placebo group)"
+    },
+    "Chemotherapy with placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "arm 1 (placebo group)",
+      "evidence": "arm 3 (bevacizumab-concurrent-maintenance group) compared with arm 1 (placebo group)"
+    }
+  },
+  "endpoints": {
+    "KELIM in the assessable population": {
+      "decision": "none",
+      "evidence": "The median value of KELIM was 0.063 days–1 (95% CI, 0.061 to 0.065)."
+    }
+  }
+}

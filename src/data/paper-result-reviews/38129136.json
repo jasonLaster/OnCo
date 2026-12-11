@@ -1,0 +1,37 @@
+{
+  "pmid": "38129136",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Progression-free at 5 years": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "PFS; Events, n (%) 298 (75) 170 (87) 68 (49) 52 (71); Median PFS, months 20.4 14.6 60.7 22.9; HR (95% CI) 0.63 (0.52 to 0.76) 0.53 (0.37 to 0.77); 5-year PFS rate,* % 22 11 52 28"
+    },
+    "Alive at 5 years": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Median OS, months 44.2 42.2 NR NR; HR (95% CI) 0.93 (0.75 to 1.15) 0.66 (0.41 to 1.07)†; 5-year OS rate,* % 39 35 73 58"
+    },
+    "Myelodysplastic syndrome, acute myeloid leukaemia or aplastic anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Intent-to-treat population | n=398 | n=194 | n=137 | n=73; Patients with MDS/AML/AA, n (%) | 7 (1.8) | 4 (2.1) | 2 (1.5) | 2 (2.7)"
+    },
+    "Time to first subsequent therapy or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TFST, time to first subsequent therapy or death."
+    },
+    "Free of subsequent therapy at 5 years": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TFST, time to first subsequent therapy or death.",
+      "note": "The 5-year estimate also requires survival, because death is a TFST event."
+    },
+    "Subsequent PARP inhibitor": {
+      "decision": "none",
+      "evidence": "Patients receiving a PARP inhibitor during any 78 (20) 90 (46) 27 (20) 33 (45)"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "pmid": "42192947",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "FOLFOX": {
+      "decision": "arm",
+      "evidence": "between control and FOLFOX treatments",
+      "record": "article",
+      "arm": "FOLFOX"
+    },
+    "Untreated control": {
+      "decision": "arm",
+      "evidence": "between control and FOLFOX treatments",
+      "record": "article",
+      "arm": "control"
+    },
+    "Organoid sensitive": {
+      "decision": "characteristic",
+      "evidence": "whose PDCOs were sensitive to these treatments",
+      "characteristic": "response"
+    },
+    "Organoid intermediate": {
+      "decision": "characteristic",
+      "evidence": "From the original 20 subjects, an additional seven subjects had an intermediate PDCO response, and 57% were clinically responsive. The remaining six subjects’ PDCOs were resistant to these treatments, and only 33% of cases achieved a clinical response.",
+      "characteristic": "response"
+    },
+    "Organoid resistant": {
+      "decision": "characteristic",
+      "evidence": "From the original 20 subjects, an additional seven subjects had an intermediate PDCO response, and 57% were clinically responsive. The remaining six subjects’ PDCOs were resistant to these treatments, and only 33% of cases achieved a clinical response.",
+      "characteristic": "response"
+    },
+    "Organoid response": {
+      "decision": "characteristic",
+      "evidence": "whose PDCOs had a ΔORR response",
+      "characteristic": "response"
+    }
+  },
+  "endpoints": {
+    "Clinical response, organoids sensitive by diameter change": {
+      "decision": "canonical",
+      "evidence": "all of them had clinical responses, including two with a complete clinical response (CR).",
+      "canonical": "orr"
+    },
+    "Clinical response by organoid diameter change": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Red indicates a patient who had progressive disease (PD), yellow indicates stable disease (SD), and green indicates partial response (PR)."
+    },
+    "Partial response, organoids intermediate by diameter change": {
+      "decision": "none",
+      "evidence": "Of the three patients with PDCO intermediate response, two developed a partial response, with no complete responses."
+    },
+    "Clinical response by organoid redox ratio change": {
+      "decision": "canonical",
+      "evidence": "91% had a clinical partial or complete response.",
+      "canonical": "orr"
+    },
+    "Clinical response by combined diameter and redox assessment": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "This result included 92% of patients achieving a partial or complete response and one subject having stable disease."
+    },
+    "FOLFOX effect in line CRC9 measured by CellTiter-Glo": {
+      "decision": "none",
+      "evidence": "Cell Titer Glo, endpoint diameter, and relative change in diameter had no significant difference between control and FOLFOX treatments (p = 0.42, p = 0.75, p = 0.27, respectively; Figure 3A)."
+    },
+    "FOLFOX effect in line CRC9 measured by endpoint diameter": {
+      "decision": "none",
+      "evidence": "Cell Titer Glo, endpoint diameter, and relative change in diameter had no significant difference between control and FOLFOX treatments (p = 0.42, p = 0.75, p = 0.27, respectively; Figure 3A)."
+    },
+    "FOLFOX effect in line CRC9 measured by change in diameter": {
+      "decision": "none",
+      "evidence": "Cell Titer Glo, endpoint diameter, and relative change in diameter had no significant difference between control and FOLFOX treatments (p = 0.42, p = 0.75, p = 0.27, respectively; Figure 3A)."
+    }
+  }
+}

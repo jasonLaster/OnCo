@@ -702,8 +702,10 @@ export type PaperResultV2 = z.infer<typeof PaperResultV2Schema>;
  *   (clinical benefit), bor (best overall response).
  * - An event counted rather than timed: recurrence, local-recurrence, distant-metastasis, cancer-incidence.
  * - Death: all-cause-mortality, cancer-mortality, other-cause-mortality.
- * - Harm: dlt, adverse-events (with its grade and attribution as modifiers), and treatment stopped, interrupted or
- *   reduced because of adverse events.
+ * - Harm: dlt, adverse-events (any adverse event, with its grade and attribution as modifiers), adverse-event-term
+ *   (one named event, such as neutropenia or a treatment-related death: the label says which), and treatment
+ *   stopped, interrupted or reduced because of adverse events. The two are never pooled: "any grade 3 adverse event"
+ *   and "grade 3 neutropenia" answer different questions.
  */
 export const CANONICAL_ENDPOINTS = [
   "os", "pfs", "rpfs", "pfs2", "dfs", "idfs", "ddfs", "efs", "rfs", "drfs", "lrfs", "mfs", "dmfs", "bcrfs", "ffs", "css",
@@ -711,7 +713,7 @@ export const CANONICAL_ENDPOINTS = [
   "pcr", "mpr", "rcb", "orr", "cr", "dcr", "cbr", "bor",
   "recurrence", "local-recurrence", "distant-metastasis", "cancer-incidence",
   "all-cause-mortality", "cancer-mortality", "other-cause-mortality",
-  "dlt", "adverse-events", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction",
+  "dlt", "adverse-events", "adverse-event-term", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction",
 ] as const;
 
 /**
@@ -781,7 +783,7 @@ export const EndpointSchema = z.strictObject({
 }).refine(e => e.canonical === undefined || e.idFrom !== undefined, "Say where a canonical id came from")
   .refine(e => e.idFrom !== "label" || e.canonical !== undefined, "An id read off the label is an id")
   .refine(e => e.canonical !== undefined || (e.modifiers === undefined && e.grade === undefined && e.scope === undefined), "Modifiers, grade and scope qualify a canonical endpoint")
-  .refine(e => e.grade === undefined || ["adverse-events", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction"].includes(e.canonical!), "Only an adverse-event endpoint has a grade");
+  .refine(e => e.grade === undefined || ["adverse-events", "adverse-event-term", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction"].includes(e.canonical!), "Only an adverse-event endpoint has a grade");
 export const CohortSchema = z.strictObject({
   label,
   /** The `name` of the matching entry in the paper's own `cohorts` list. */

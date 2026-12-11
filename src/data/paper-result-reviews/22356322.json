@@ -1,0 +1,65 @@
+{
+  "pmid": "22356322",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Adenomas removed at colonoscopy": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "There were 12 deaths from colorectal cancer in the adenoma cohort (Table 2), as compared with 25.4 expected deaths from the disease in the general population (standardized incidence-based mortality ratio, 0.47; 95% CI, 0.26 to 0.80) (Table 3), corresponding to an estimated 53% reduction in mortality from colorectal cancer."
+    },
+    "General population expected deaths": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "There were 12 deaths from colorectal cancer in the adenoma cohort (Table 2), as compared with 25.4 expected deaths from the disease in the general population (standardized incidence-based mortality ratio, 0.47; 95% CI, 0.26 to 0.80) (Table 3), corresponding to an estimated 53% reduction in mortality from colorectal cancer."
+    },
+    "Only non-adenomatous polyps": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "patients with nonadenomatous polyps (internal control group)"
+    },
+    "General population (expected from SEER9)": {
+      "decision": "same-as",
+      "sameAs": "General population expected deaths",
+      "evidence": "The cumulative mortality rate in the adenoma cohort at 20 years was 0.8%, as compared with an estimated 1.5% in the general population (on the basis of SEER9 data) (Fig. 2)."
+    }
+  },
+  "endpoints": {
+    "Estimated reduction in colorectal cancer mortality": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "There were 12 deaths from colorectal cancer in the adenoma cohort (Table 2), as compared with 25.4 expected deaths from the disease in the general population (standardized incidence-based mortality ratio, 0.47; 95% CI, 0.26 to 0.80) (Table 3), corresponding to an estimated 53% reduction in mortality from colorectal cancer."
+    },
+    "Estimated reduction in colorectal cancer mortality, 2-year sojourn time": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Sensitivity analyses of 2-year and 5-year cancer sojourn times showed a reduction in mortality from colorectal cancer of 56% (P = 0.003) and 44% (P = 0.04), respectively, for the entire 23 years of follow-up."
+    },
+    "Estimated reduction in colorectal cancer mortality, 5-year sojourn time": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Sensitivity analyses of 2-year and 5-year cancer sojourn times showed a reduction in mortality from colorectal cancer of 56% (P = 0.003) and 44% (P = 0.04), respectively, for the entire 23 years of follow-up."
+    },
+    "Net colorectal cancer mortality": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The cumulative mortality rate in the adenoma cohort at 20 years was 0.8%, as compared with an estimated 1.5% in the general population (on the basis of SEER9 data) (Fig. 2)."
+    },
+    "Had at least one surveillance colonoscopy": {
+      "decision": "none",
+      "evidence": "In the randomized adenoma cohort, 81% of patients underwent one or more surveillance colonoscopies."
+    },
+    "Had an advanced adenoma": {
+      "decision": "none",
+      "evidence": "Advanced** | 1442/2517 (57.3) |  |"
+    },
+    "Had any adenoma in the proximal colon": {
+      "decision": "none",
+      "evidence": "Any proximal | 896/2517 (35.6) |  |"
+    },
+    "Observed deaths from colorectal cancer in the first 10 years": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Mortality from colorectal cancer was similar among patients with adenomas and those with nonadenomatous polyps during the first 10 years after polypectomy"
+    }
+  }
+}

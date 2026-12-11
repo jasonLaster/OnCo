@@ -1,0 +1,84 @@
+{
+  "pmid": "41708895",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Primary tumor sample": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+    },
+    "Baseline metastatic sample": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+    },
+    "Pre-nivolumab sample": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+    },
+    "On-nivolumab sample": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+    },
+    "Responders": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+    },
+    "Nonresponders": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+    },
+    "Cell ratio features": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+    },
+    "Their component cell density features": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+    }
+  },
+  "endpoints": {
+    "Response to nivolumab (best overall response of complete or partial response, RECIST 1.1)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Responders were defined by a best overall response of complete response (CR), or partial response (PR)",
+      "note": "The methods cite both RECIST 1.1 and iRECIST."
+    },
+    "Response to nivolumab (best overall response of complete or partial response)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Responders were defined by a best overall response of complete response (CR), or partial response (PR)"
+    },
+    "PDL1+CD68+ macrophage abundance by response": {
+      "decision": "none",
+      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+    },
+    "Importance score for predicting response": {
+      "decision": "none",
+      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+    },
+    "SpaceCat spatial features varying by tumour compartment": {
+      "decision": "none",
+      "evidence": "In total, $28\\%$ of features varied by compartment (Extended Data Fig. 4c), mainly between tumor and stroma (Extended Data Fig. 4b), highlighting the importance of spatial context."
+    },
+    "Association with outcome at only one time point": {
+      "decision": "none",
+      "evidence": "92 of the top 100 features were associated with outcome at only one time point (Extended Data Fig. 7f) and most (n = 80) came from the on-nivo samples (Fig. 4a,b and Extended Data Fig. 7g)."
+    },
+    "Association at the on-nivolumab time point": {
+      "decision": "none",
+      "evidence": "92 of the top 100 features were associated with outcome at only one time point (Extended Data Fig. 7f) and most (n = 80) came from the on-nivo samples (Fig. 4a,b and Extended Data Fig. 7g)."
+    },
+    "Response to nivolumab": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Responders were defined by a best overall response of complete response (CR), or partial response (PR)"
+    }
+  }
+}

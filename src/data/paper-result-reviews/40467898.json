@@ -1,0 +1,54 @@
+{
+  "pmid": "40467898",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Peri-operative atezolizumab with chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "peri-operative atezolizumab",
+      "evidence": "were randomized 1:1 to receive neoadjuvant chemotherapy with either peri-operative atezolizumab (n = 165) or preoperative placebo (n = 168)."
+    },
+    "Preoperative placebo with chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "preoperative placebo",
+      "evidence": "were randomized 1:1 to receive neoadjuvant chemotherapy with either peri-operative atezolizumab (n = 165) or preoperative placebo (n = 168)."
+    },
+    "Atezolizumab": {
+      "decision": "same-as",
+      "sameAs": "Peri-operative atezolizumab with chemotherapy",
+      "evidence": "were randomized 1:1 to receive neoadjuvant chemotherapy with either peri-operative atezolizumab (n = 165) or preoperative placebo (n = 168)."
+    },
+    "Placebo": {
+      "decision": "same-as",
+      "sameAs": "Preoperative placebo with chemotherapy",
+      "evidence": "were randomized 1:1 to receive neoadjuvant chemotherapy with either peri-operative atezolizumab (n = 165) or preoperative placebo (n = 168)."
+    },
+    "Patients who cleared ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Most patients (87%) had cleared ctDNA at surgery"
+    },
+    "Baseline ctDNA-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "baseline ctDNA-negative status (6%)"
+    }
+  },
+  "endpoints": {
+    "Clearance of circulating tumor DNA": {
+      "decision": "none",
+      "evidence": "Most patients (87%) had cleared ctDNA at surgery"
+    },
+    "Baseline circulating tumor DNA-negative status": {
+      "decision": "none",
+      "evidence": "baseline ctDNA-negative status (6%)"
+    },
+    "Additional adjuvant therapy among patients without pathological complete response": {
+      "decision": "none",
+      "evidence": "14 of 70 (20%) atezolizumab-treated and 33 of 99 (33%) placebo-treated patients received additional adjuvant therapy"
+    }
+  }
+}

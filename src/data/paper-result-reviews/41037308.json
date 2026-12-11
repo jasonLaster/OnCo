@@ -1,0 +1,123 @@
+{
+  "pmid": "41037308",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "PSMA-PET-guided salvage radiotherapy intensification": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PSMAiSRT",
+      "evidence": "PSMA-PET–guided intensification of SRT was associated with significantly improved FFS compared with standard-of-care SRT."
+    },
+    "Standard salvage radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control arm",
+      "evidence": "PSMA-PET–guided intensification of SRT was associated with significantly improved FFS compared with standard-of-care SRT."
+    }
+  },
+  "endpoints": {
+    "Next-line treatment-free survival": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TFS was defined as the time from RT completion to subsequent treatment initiation (hormonal therapy with/without ARPI and/or additional RT)"
+    },
+    "Eugonadal failure-free survival": {
+      "decision": "none",
+      "evidence": "eugonadal FFS, measured from achieving testosterone levels of 5.2 ng/L or higher (to convert to µg/L, multiply by 1) until disease progression. If failure occurred before eugonadal levels, the event was counted at time 0."
+    },
+    "Participants with biochemical relapse": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "the time from treatment completion to the first PSA rise of 0.2 ng/mL or more",
+      "note": "This is the count of biochemical relapses, based on a PSA rise threshold."
+    },
+    "Participants starting a next-line treatment": {
+      "decision": "none",
+      "evidence": "In secondary analysis, differences between groups did not meet conventional levels of statistical significance for biochemical relapse-free survival (control, 18 vs PSMAiSRT, 9 events; P = .06; HR, 0.47; 95% CI, 0.21-1.05). TFS favored PSMAiSRT (control, 12 vs PSMAiSRT, 4 events; HR, 0.32; 95% CI, 0.10-1.00; P = .04)."
+    },
+    "Participants with distant metastasis by conventional imaging": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "No differences were seen in distant metastasis (control, 4 vs PSMAiSRT, 5) or overall survival (1 death per arm)."
+    },
+    "Participants who died": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "No differences were seen in distant metastasis (control, 4 vs PSMAiSRT, 5) or overall survival (1 death per arm)."
+    },
+    "Receipt of pelvic salvage radiotherapy": {
+      "decision": "none",
+      "evidence": "Intensified SRT was delivered to 33 of 64 imaged participants (52%). Before randomization, 19 (30%) experimental patients were planned for pelvic RT, but with PSMA-PET guidance, 35 (55%) received pelvic SRT, compared with 31 (48%) in the control arm (ns)."
+    },
+    "Receipt of intensified salvage radiotherapy": {
+      "decision": "none",
+      "evidence": "Intensified SRT was delivered to 33 of 64 imaged participants (52%). Before randomization, 19 (30%) experimental patients were planned for pelvic RT, but with PSMA-PET guidance, 35 (55%) received pelvic SRT, compared with 31 (48%) in the control arm (ns)."
+    },
+    "Receipt of adjuvant hormone therapy": {
+      "decision": "none",
+      "evidence": "Adjuvant HT was used in 55 (86%) of the control arm and 54 (84%) of the PSMAiSRT arm (ns)."
+    },
+    "Time to first grade 3 or higher toxic event within 6 months": {
+      "decision": "none",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Time to first grade 3 or higher toxic event at the median follow-up": {
+      "decision": "none",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Annual quality-of-life survey completion": {
+      "decision": "none",
+      "evidence": "QoL surveys were completed annually, with a 59% (n = 38) completion rate in the control group and 77% (n = 49) in the experimental arm, due to the lack of follow-up after electronic distribution."
+    },
+    "Radiotherapy-attributed overall toxicity events, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Radiotherapy-attributed overall toxicity events, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Radiotherapy-attributed gastrointestinal toxicity events, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Radiotherapy-attributed gastrointestinal toxicity events, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Radiotherapy-attributed genitourinary toxicity events, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Radiotherapy-attributed genitourinary toxicity events, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Patients with a first overall toxic event, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Patients with a first overall toxic event, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Patients with a first gastrointestinal toxic event, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    },
+    "Patients with a first genitourinary toxic event, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Event-free survival generated with Kaplan-Meier was calculated from the start of RT to the first toxic event, with separate analyses for overall, gastrointestinal, and genitourinary toxic effects."
+    }
+  }
+}

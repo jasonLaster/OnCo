@@ -1,0 +1,51 @@
+{
+  "pmid": "28632865",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Bevacizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "bevacizumab-chemotherapy group",
+      "evidence": "Median overall survival was 30.0 months in the cetuximab-chemotherapy group and 29.0 months in the bevacizumab-chemotherapy group (stratified HR, 0.88; 95% CI, 0.77–1.01; P = .08)."
+    },
+    "Cetuximab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "cetuximab-chemotherapy group",
+      "evidence": "Median overall survival was 30.0 months in the cetuximab-chemotherapy group and 29.0 months in the bevacizumab-chemotherapy group (stratified HR, 0.88; 95% CI, 0.77–1.01; P = .08)."
+    }
+  },
+  "endpoints": {
+    "Deaths": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Of 1137 patients, 874 (76.9%) patients died."
+    },
+    "Disease progression": {
+      "decision": "none",
+      "evidence": "Eighty-two percent of patients (938 of 1137) experienced disease progression."
+    },
+    "Alive and disease free at last data survey": {
+      "decision": "none",
+      "evidence": "The combination of chemotherapy and surgery rendered 140 patients disease free; median overall survival for the bevacizumab group was 62.2 months (95% CI, 49.4 months to not reached) and 64.7 months for the cetuximab group (95% CI, 51.6 months to not reached). Fifty-eight patients remained alive and disease free on the last data survey."
+    },
+    "Rendered temporarily disease free by surgery of all disease sites": {
+      "decision": "none",
+      "evidence": "Twelve percent of patients were rendered temporarily disease free (41% remained without evidence of cancer at a median of 5.5 years’ follow-up) with surgery of all sites of disease."
+    },
+    "Deaths during protocol therapy": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Thirty-one patients died while receiving the protocol therapy: 16, bevacizumab; 15, cetuximab."
+    },
+    "Deaths possibly related to protocol treatment": {
+      "decision": "none",
+      "evidence": "The deaths of 8 patients in the bevacizumab group and 7 in the cetuximab group could possibly be related to the protocol treatment."
+    },
+    "Death within 60 days of starting treatment": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "No significant difference in 60-day mortality was observed (1.4% [8 of 555] for bevacizumab; 2.0% [12 of 571] for cetuximab (Fisher exact test, P = .50)."
+    }
+  }
+}

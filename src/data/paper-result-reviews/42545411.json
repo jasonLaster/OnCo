@@ -1,0 +1,60 @@
+{
+  "pmid": "42545411",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "2010": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "increasing from 29% in 2010 to 50% in 2022 for patients aged  \\( \\leq \\)  45 years"
+    },
+    "2022": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "increasing from 29% in 2010 to 50% in 2022 for patients aged  \\( \\leq \\)  45 years"
+    },
+    "Aged 45 years or younger": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "Median follow-up time was 5.2 years, and 5-year LRFI was 91% in patients aged ≤ 45 years and 92% in patients aged > 45 years. The 5-year OS was 88% in both age groups."
+    },
+    "Older than 45 years": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "than in those > 45 years (36.8% vs 48.5%, p < 0.001)"
+    }
+  },
+  "endpoints": {
+    "Breast-conserving surgery": {
+      "decision": "none",
+      "evidence": "than in those > 45 years (36.8% vs 48.5%, p < 0.001)"
+    },
+    "Mastectomy within triple-negative breast cancer": {
+      "decision": "none",
+      "evidence": "patients aged ≤ 45 years had higher rates of mastectomy than patients aged > 45 years within the HR+HER2- (66.0% vs 53.3%, p < 0.001) and the TNBC (60.3% vs 47.4%, p = 0.002) subtypes."
+    },
+    "Locoregional recurrence-free interval": {
+      "decision": "unsure",
+      "note": "The abstract names LRFI but does not define the events and censoring.",
+      "evidence": "Median follow-up time was 5.2 years, and 5-year LRFI was 91% in patients aged ≤ 45 years and 92% in patients aged > 45 years. The 5-year OS was 88% in both age groups."
+    },
+    "Locoregional recurrence-free interval by breast surgery type": {
+      "decision": "unsure",
+      "note": "The abstract names LRFI but does not define the events and censoring.",
+      "evidence": "There was no significant difference in LRFI by breast surgery type (mastectomy vs. BCS) on multivariate analysis (HR 0.64; 95% CI 0.32–1.31; p = 0.222)"
+    },
+    "Locoregional recurrence-free interval by breast surgery type within triple-negative breast cancer": {
+      "decision": "unsure",
+      "note": "The abstract names LRFI but does not define the events and censoring.",
+      "evidence": "there was no significant difference in LRFI by breast surgery type across the tumor receptor subtypes (HR+HER2-: p = 0.06, TNBC: p = 0.3, and HER2+: p = 0.3) (Fig. 5A)"
+    },
+    "Mean residual cancer burden index by age group": {
+      "decision": "canonical",
+      "canonical": "rcb",
+      "evidence": "| RCB index (mean) | 1.53 (1.43) | 1.52 (1.40) | > 0.9 |"
+    },
+    "Total lymph nodes removed by age group": {
+      "decision": "none",
+      "evidence": "| Number of total nodes removed (mean) | 8.42 ± 8.55 | 8.40 ± 8.13 | 0.6 |"
+    }
+  }
+}

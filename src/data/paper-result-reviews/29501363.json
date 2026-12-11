@@ -1,0 +1,50 @@
+{
+  "pmid": "29501363",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Paclitaxel, carboplatin and veliparib": {
+      "decision": "arm",
+      "record": "brightness",
+      "arm": "Paclitaxel, carboplatin and veliparib, then doxorubicin and cyclophosphamide",
+      "evidence": "Between April 4, 2014, and March 18, 2016, 634 patients were randomly assigned: 316 to paclitaxel plus carboplatin plus veliparib, 160 to paclitaxel plus carboplatin, and 158 to paclitaxel alone."
+    },
+    "Paclitaxel alone": {
+      "decision": "arm",
+      "record": "brightness",
+      "arm": "Paclitaxel with carboplatin placebo and veliparib placebo, then doxorubicin and cyclophosphamide",
+      "evidence": "or paclitaxel plus carboplatin placebo (every 3 weeks for four cycles) plus veliparib placebo. Following segment 1, all patients were assigned to segment 2 in which they received doxorubicin and cyclophosphamide every 2-3 weeks for four cycles."
+    },
+    "Paclitaxel plus carboplatin": {
+      "decision": "arm",
+      "record": "brightness",
+      "arm": "Paclitaxel and carboplatin with veliparib placebo, then doxorubicin and cyclophosphamide",
+      "evidence": "paclitaxel plus carboplatin plus veliparib placebo (twice a day); or paclitaxel plus carboplatin placebo (every 3 weeks for four cycles) plus veliparib placebo. Following segment 1, all patients were assigned to segment 2 in which they received doxorubicin and cyclophosphamide every 2-3 weeks for four cycles."
+    },
+    "All treatment groups": {
+      "decision": "not-an-arm",
+      "evidence": "Efficacy analyses were done by intention to treat and safety analyses included all patients who received at least one dose of study treatment."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients)"
+    },
+    "Grade 3 or 4 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%]), and thrombocytopenia (75 [12%]) through complete treatment, and febrile neutropenia (88 [15%] of 601 patients) during segment 2"
+    },
+    "Grade 3 or 4 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%])"
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients), anaemia (180 [29%]), and thrombocytopenia (75 [12%])"
+    }
+  }
+}

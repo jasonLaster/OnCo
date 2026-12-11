@@ -7,6 +7,7 @@ reads the new schema yet, no page changes, and version 1 (`src/lib/paper-result.
 - Schema: `src/lib/paper-result-v2.ts`
 - Migration: `scripts/migrate-paper-results-v2.ts`
 - Tests: `scripts/migrate-paper-results-v2.test.ts`
+- Review decisions: `src/data/paper-result-reviews/<pmid>.json`, checked by `scripts/check-paper-result-reviews.ts`
 
 ## Why
 
@@ -56,11 +57,15 @@ survival", "Progression or death", "Grade 3 or 4 neutropenia" and "Non-pCR" get 
 ("Progression-free survival and overall survival") gets none and is flagged. An id says which outcome a label names,
 never that two papers defined it the same way; the definition stays on the endpoint.
 
-Of 8,123 results that name an endpoint, 3,820 (47%) now have a canonical id. The first draft gave one to 361 of
-1,080 endpoint entries; this one gives one to 1,132 of 3,888. By the type version 1 records: 1,282 of 2,264 clinical results, 251 of 470 surrogate, 74 of 395 safety, and
-2,150 of 3,911 that record no type. Patient-reported and biomarker endpoints get almost none (one of 1,083); the list
-has no ids for questionnaires or assays yet. 73 endpoints are linked to the paper's own `endpoints` list, by exact name or by
-being the paper's only endpoint with that id.
+`adverse-event-term` is one named event ("Grade 3 or 4 neutropenia", "Febrile neutropenia"), kept apart from
+`adverse-events`, which is any adverse event. The two are never pooled: a paper's neutropenia rate is not its rate of
+adverse events.
+
+Of 8,123 results that name an endpoint, 4,500 (55%) now have a canonical id: 3,758 read from the label and 742
+settled by a review decision (below). By endpoint entry, 1,619 of 3,888 have one: 406 of 680 clinical, 114 of 194
+surrogate, 235 of 343 safety and 863 of 1,928 that record no type. Patient-reported and biomarker endpoints get
+almost none (one of 743); the list has no ids for questionnaires or assays yet. 73 endpoints are linked to the
+paper's own `endpoints` list, by exact name or by being the paper's only endpoint with that id.
 
 **Groups.** A group is linked to a designed arm only when its label is the arm's name, ignoring case, dashes and
 spacing. Arms come from the paper's `studyDesign.arms` or a linked trial's `arms`. A linked group carries the arm and
@@ -68,17 +73,31 @@ the drug ids its regimen links; its designed size stays on the arm and is not co
 characteristic is linked to a biomarker only when its label begins with that biomarker's name ("PD-L1 positive", not
 "No ctDNA detected").
 
-Of 473 groups formed by assignment, 151 are linked to arms and 81 of those carry drug ids. Of 1,038 groups formed by
-a measured characteristic, 27 are linked to a biomarker. The rest are questions:
+**Review decisions.** What the migration could not settle from names alone was settled one paper at a time, by
+someone with the paper open, in a file per paper under `src/data/paper-result-reviews/`. A decision is one of a
+short list: a group is an arm (naming the record and the arm, with the sentence from the paper that says so), the
+same group as another label, not an arm, a characteristic (biomarker, stage, histology, age and so on), or unsure
+with a note; an endpoint gets a canonical id with evidence, none, or unsure. The migration applies the decisions
+and refuses any it cannot verify: a label no result uses, an arm its record does not hold, an id for an endpoint
+that already has one, two groups on one arm, or a `sameAs` that names no group. The checker also refuses drug ids
+outside the corpus and `adverse-events` on a label that names one event. A decision changes registry links only;
+no result, number or quote changes.
 
-| Issue | Papers' entries | What it asks |
-| --- | ---: | --- |
-| arm-not-matched | 104 | An assigned group whose label is no arm's name. The closest arms are listed when they share half their words. |
-| possibly-same-group | 9 | Two labels that may be one arm: "Every-3-week paclitaxel plus carboplatin" and "Paclitaxel every 3 weeks plus carboplatin". |
-| arms-not-recorded | 74 | The paper compares assigned groups, but neither it nor a linked trial records its arms. |
-| trial-arms-unmatched | 17 | A linked trial whose arms no label names. Mostly different wording; see the findings below. |
-| characteristic-not-linked | 1,011 | A measured stratum (a biomarker, a stage, an age) with no biomarker at the start of its label. |
-| endpoint-label-mixed | 1 | An endpoint label that names two outcomes. |
+297 of the 312 papers have a review file. The first pass was made by language-model agents reading each paper;
+a spot-check found the decisions mostly sound, and the specific-event mistake now refused by the checker. The
+files are data and can be corrected one by one.
+
+Of 473 groups formed by assignment, 401 are linked to arms (151 by name, the rest by review) and 110 carry drug
+ids. Of 1,038 groups formed by a measured characteristic, 491 are linked to a biomarker. The questions left:
+
+| Issue | Before review | After | What it asks |
+| --- | ---: | ---: | --- |
+| arm-not-matched | 104 | 3 | An assigned group whose label is no arm's name. The closest arms are listed when they share half their words. |
+| possibly-same-group | 9 | 0 | Two labels that may be one arm: "Every-3-week paclitaxel plus carboplatin" and "Paclitaxel every 3 weeks plus carboplatin". |
+| arms-not-recorded | 74 | 7 | The paper compares assigned groups, but neither it nor a linked trial records its arms. |
+| trial-arms-unmatched | 17 | 6 | A linked trial whose arms no label names. Several are wrong trial links; see the findings below. |
+| characteristic-not-linked | 1,011 | 11 | A measured stratum (a biomarker, a stage, an age) with no biomarker at the start of its label. |
+| endpoint-label-mixed | 1 | 0 | An endpoint label that names two outcomes. |
 
 ## Kind mapping
 
@@ -255,14 +274,28 @@ All 8,472 results convert and validate, and the test checks five things for ever
 - **Two results are exact duplicates** (40152443). The second gets the same id with `-2`.
 - **Three odds ratios compare two groups but say `single-group`** (34253579). Version 2 keeps version 1's rule,
   which did not check this for ratios.
-- **Two papers may be linked to the wrong trial.** 25092775 and 32278621 link KEYNOTE-522, whose arms none of their
-  groups name. The other 15 `trial-arms-unmatched` papers mostly word the arms differently ("Arm A (nab-paclitaxel
-  plus gemcitabine)").
+- **Papers that may be linked to the wrong trial**, found by the migration and confirmed by the reviewers reading
+  each paper. None is changed here; each needs someone to fix the link:
+  - 25092775 (CALGB 40603) and 32278621 (KEYNOTE-173) are both linked to KEYNOTE-522;
+  - 38246194 (KEYNOTE-942) is linked to INTerpath-001;
+  - 39972124 and 37165196 report NCT04161755 but are linked to another trial;
+  - 27384348 is an observational cohort linked to the DYNAMIC trial;
+  - 26115797 is ICON7, linked to a record that combines GOG-0218 and ICON7;
+  - 42545411 is I-SPY2.0, linked to I-SPY2.2.
+- **Stored results the reviewers questioned**, for a human to check against the paper: 39255537 (the two medians may
+  be in the wrong groups against Figure 4's print order), 28734759 (12 deaths or 23), 40160974, 36627285 (the endpoint
+  does not match the quote), and 34764486 (labelled adverse events; the quote is about deaths). Three labels
+  misdescribe their result: 41115454, 39266535 and 38129136.
+- **Papers that contradict themselves.** In 29378733 the odds ratio 0.14 lies outside its own interval, 0.32 to
+  0.64. Reviewers noted other inconsistencies between abstract, text and tables in 26 papers: 41160819, 28270498,
+  37578666, 38345692, 23470965, 32949350, 39801657, 33928486, 31621801, 29310602, 40421023, 33633150, 41708868,
+  28632865, 36446780, 40854410, 33482121, 39606160, 39478493, 26115797, 41154373, 36657089, 33599688, 36646802,
+  40301653 and 27415448. The quotes keep the paper's words either way.
 
 ## What is not yet decided
 
-- **Group facts beyond exact names.** 104 assigned groups and 1,011 measured strata are open questions in `review`.
-  Settling them needs someone, or an agent, with the paper open; the migration will not guess.
+- **The 27 questions still open** in `review`, and the 15 papers with no review file. The review decisions were
+  made by agents; whether to have a person confirm them before a page relies on an arm link is the owner's call.
 - **The canonical list.** It covers time-to-event, response, death, recurrence and harm. Questionnaires, assays and
   measures of care received have no ids yet.
 - **Directions in words stay as words** (`statedDirection`). Whether to add a structured "which group did better"

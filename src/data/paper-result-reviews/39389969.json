@@ -1,0 +1,55 @@
+{
+  "pmid": "39389969",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "68Ga-grazytracer SUVmax above versus at or below 2.3 (direction of ratio not stated)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "SUVmax",
+      "evidence": "In the follow-up studies, patients with an $\\mathrm{SUV}_{\\mathrm{max}}$ of $^{68}\\mathrm{Ga}$-grazytracer $>2.3$ displayed significantly higher PFS than did patients with an $\\mathrm{SUV}_{\\mathrm{max}}$ of $^{68}\\mathrm{Ga}$-grazytracer $\\leq 2.3$ ($P = 0.0009$; hazard ratio, 7.3; 95% CI, 2.7-20.2; Fig. 4d)."
+    },
+    "RECIST 1.1 or Lugano responders versus nonresponders (direction not stated)": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "In contrast, the defined responders (PR and CR) by RECIST 1.1/Lugano showed no superior PFS compared with that of defined nonresponders ($P = 0.80$; hazard ratio, 1.1; 95% CI, 0.4-3.5; Fig. 4e)."
+    },
+    "PERCIST or Lugano metabolic responders versus nonresponders (direction not stated)": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "Patients assessed as the responders (partial metabolic response [PMR] and complete metabolic response [CMR]) using PERCIST/Lugano showed a trend towards improved PFS but no significant differences were observed ($P = 0.11$; hazard ratio, 2.2; 95% CI, 0.8-6.6; Fig. 4f)."
+    },
+    "Immune non-desert": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "was significantly higher in the \"non-desert\" immune phenotype of tumors than in the immune \"desert\" tumors ($P = 0.0017$; Fig. 2h)"
+    },
+    "Immune desert": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "was significantly higher in the \"non-desert\" immune phenotype of tumors than in the immune \"desert\" tumors ($P = 0.0017$; Fig. 2h)"
+    }
+  },
+  "endpoints": {
+    "Complete or partial response (RECIST 1.1 or Lugano) at 6 months": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Complete response (CR) and partial response (PR) were observed in $45.8\\%$ (11/24) of the patients"
+    },
+    "68Ga-grazytracer SUVmax by CD8 immune phenotype": {
+      "decision": "none",
+      "evidence": "was significantly higher in the \"non-desert\" immune phenotype of tumors than in the immune \"desert\" tumors ($P = 0.0017$; Fig. 2h)"
+    },
+    "68Ga-grazytracer SUVmax by overall response at 6 months": {
+      "decision": "none",
+      "evidence": "was significantly higher than that in the patients with PD or SD ($P = 0.0004$; Fig. 3b)"
+    },
+    "Immunotherapy received": {
+      "decision": "none",
+      "evidence": "One participant received durvalumab alone, twenty received anti-PD-1/anti-PD-L1 antibodies with chemotherapy, and three received CAR-T cell therapy (Table 1)."
+    },
+    "Tumor type": {
+      "decision": "none",
+      "evidence": "24 participants (4 women and 20 men; median age, 64 years; interquartile range, 57--70 years) with malignant tumors (21 patients with solid tumors and 3 with lymphomas)"
+    }
+  }
+}

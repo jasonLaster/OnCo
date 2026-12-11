@@ -1,0 +1,38 @@
+{
+  "pmid": "36423745",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Allocated to intervention": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "intervention",
+      "evidence": "ctDNA+ patients were randomised 2 : 1 to intervention : observation."
+    },
+    "ctDNA detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Rate of ctDNA detection by 12 months was 27.3% (44/161, 95% confidence interval 20.6% to 34.9%)"
+    },
+    "Patients with trackable mutations": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "trackable mutations",
+      "evidence": "185 had tumour sequenced, 171 (92.4%) had trackable mutations"
+    }
+  },
+  "endpoints": {
+    "ctDNA detection": {
+      "decision": "none",
+      "evidence": "Rate of ctDNA detection by 12 months was 27.3% (44/161, 95% confidence interval 20.6% to 34.9%)"
+    },
+    "Trackable mutations": {
+      "decision": "none",
+      "evidence": "185 had tumour sequenced, 171 (92.4%) had trackable mutations"
+    },
+    "Metastases on staging at ctDNA detection": {
+      "decision": "none",
+      "evidence": "72% (23/32) had metastases on staging at the time of ctDNA+"
+    }
+  }
+}

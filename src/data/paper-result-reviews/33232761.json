@@ -1,0 +1,49 @@
+{
+  "pmid": "33232761",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "ctDNA positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "At T0, 61 of 84 (73%) patients were ctDNA positive"
+    },
+    "ctDNA positive at T1": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "(83% non-pCR) compared with those who cleared ctDNA (52% non-pCR; odds ratio 4.33, P = 0.012)"
+    },
+    "ctDNA cleared at T1": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "(83% non-pCR) compared with those who cleared ctDNA (52% non-pCR; odds ratio 4.33, P = 0.012)"
+    },
+    "No pCR and ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "outcome",
+      "evidence": "patients who did not achieve pCR but were ctDNA negative (86%) had excellent outcome, similar to those who achieved pCR (HR 1.4; 95% CI 0.15-13.5)"
+    },
+    "Patients who achieved pCR": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "patients who did not achieve pCR but were ctDNA negative (86%) had excellent outcome, similar to those who achieved pCR (HR 1.4; 95% CI 0.15-13.5)"
+    }
+  },
+  "endpoints": {
+    "ctDNA positivity": {
+      "decision": "none",
+      "evidence": "At T0, 61 of 84 (73%) patients were ctDNA positive"
+    },
+    "Residual disease (non-pCR) after neoadjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "(83% non-pCR) compared with those who cleared ctDNA (52% non-pCR; odds ratio 4.33, P = 0.012)"
+    },
+    "Metastatic recurrence": {
+      "decision": "unsure",
+      "note": "This label is used on a time-to-event survival comparison. The excerpt does not establish the event and censoring definition.",
+      "evidence": "patients who did not achieve pCR but were ctDNA negative (86%) had excellent outcome, similar to those who achieved pCR (HR 1.4; 95% CI 0.15-13.5)"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "pmid": "39514406",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "First-line chemotherapy followed by second-line olaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CT followed by olaparib",
+      "evidence": "However, strikingly, we observed an enhanced response to olaparib in tumors that had previously been treated with CT compared with olaparib as a first-line therapy. This finding was substantiated by the mathematical modeling metrics: this sequence of treatment (CT followed by olaparib) was the only scenario in which growth rate under treatment was reduced to 0 (Fig. 6F), and it produced the lowest predicted volume at treatment end than any other cohort (Fig. 6G)."
+    },
+    "First-line olaparib followed by second-line olaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaparib followed by olaparib",
+      "evidence": "After harvesting, tumors from each previous treatment group were reimplanted into mice and randomized to receive either no treatment (untreated), CT, or olaparib."
+    },
+    "First-line untreated followed by second-line olaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "untreated followed by olaparib",
+      "evidence": "After harvesting, tumors from each previous treatment group were reimplanted into mice and randomized to receive either no treatment (untreated), CT, or olaparib."
+    },
+    "Olaparib-treated mice": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "After treatment with olaparib, 5/5 mice demonstrated significantly higher gene expression, and indeed the most highly significant differentially expressed gene between untreated and post-treated tumors was BRCA1 (logFC 9.06; P value 4.99 e-06)"
+    },
+    "Samples that engrafted": {
+      "decision": "characteristic",
+      "characteristic": "outcome",
+      "evidence": "A total of 67 independent samples were implanted, which resulted in 22 engrafted (grown as PDTXs) and 14 established models (successfully passaged)."
+    },
+    "Samples that became established models": {
+      "decision": "characteristic",
+      "characteristic": "outcome",
+      "evidence": "A total of 67 independent samples were implanted, which resulted in 22 engrafted (grown as PDTXs) and 14 established models (successfully passaged)."
+    }
+  },
+  "endpoints": {
+    "Engraftment of patient tumour samples as xenografts": {
+      "decision": "none",
+      "evidence": "A total of 67 independent samples were implanted, which resulted in 22 engrafted (grown as PDTXs) and 14 established models (successfully passaged)."
+    },
+    "Established (successfully passaged) xenograft models": {
+      "decision": "none",
+      "evidence": "A total of 67 independent samples were implanted, which resulted in 22 engrafted (grown as PDTXs) and 14 established models (successfully passaged)."
+    },
+    "Higher BRCA1 expression after olaparib in model 1022": {
+      "decision": "none",
+      "evidence": "After treatment with olaparib, 5/5 mice demonstrated significantly higher gene expression, and indeed the most highly significant differentially expressed gene between untreated and post-treated tumors was BRCA1 (logFC 9.06; P value 4.99 e-06)"
+    },
+    "Four tumour-growth metrics of drug response in PDTX models, pCR versus non-pCR matched patients (trial design 2)": {
+      "decision": "none",
+      "evidence": "Trial design 2 produced statistically significant differences between pCR and non-pCR models using all four metrics (P < 0.05), whereas trial design 1 did not."
+    },
+    "Predicted tumour volume at treatment end, pCR versus non-pCR models (trial design 2)": {
+      "decision": "none",
+      "evidence": "predicted TV at treatment end produced highly significant results for trial design 2 when comparing pCR and non-pCR response groups (P = 1.241e-6)"
+    },
+    "Emergent and depleted mutations after olaparib": {
+      "decision": "none",
+      "evidence": "Thieteen depleted mutations and thirty-three emergent mutations were detected."
+    },
+    "Second-line tumor growth rate and predicted volume at treatment end": {
+      "decision": "none",
+      "evidence": "However, strikingly, we observed an enhanced response to olaparib in tumors that had previously been treated with CT compared with olaparib as a first-line therapy. This finding was substantiated by the mathematical modeling metrics: this sequence of treatment (CT followed by olaparib) was the only scenario in which growth rate under treatment was reduced to 0 (Fig. 6F), and it produced the lowest predicted volume at treatment end than any other cohort (Fig. 6G)."
+    },
+    "Second-line olaparib tumor growth rate and end-of-treatment volume in PDTX model 1040": {
+      "decision": "none",
+      "evidence": "However, strikingly, we observed an enhanced response to olaparib in tumors that had previously been treated with CT compared with olaparib as a first-line therapy. This finding was substantiated by the mathematical modeling metrics: this sequence of treatment (CT followed by olaparib) was the only scenario in which growth rate under treatment was reduced to 0 (Fig. 6F), and it produced the lowest predicted volume at treatment end than any other cohort (Fig. 6G)."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "pmid": "40705396",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "PIK3CA mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA",
+      "evidence": "pathogenic mutations in PIK3CA were conversely associated with longer time to progression amongst tumors from durvalumab-treated patients."
+    },
+    "PIK3CA wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA",
+      "evidence": "pathogenic mutations in PIK3CA were conversely associated with longer time to progression amongst tumors from durvalumab-treated patients."
+    },
+    "PI3K pathway altered": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PI3K pathway",
+      "evidence": "Pathogenic alterations in the PI3K pathway"
+    },
+    "PI3K pathway not altered": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PI3K pathway",
+      "evidence": "Pathogenic alterations in the PI3K pathway"
+    },
+    "ERBB2 amplified": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2",
+      "evidence": "ERBB2 amplification was associated with worse PFS (log-rank HR = 3.87; 95% CI, 2.25–89.94"
+    },
+    "ERBB2 not amplified": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2",
+      "evidence": "ERBB2 amplification was associated with worse PFS (log-rank HR = 3.87; 95% CI, 2.25–89.94"
+    }
+  },
+  "endpoints": {
+    "Progression-free at 6 months": {
+      "decision": "unsure",
+      "note": "The result gives the six-month PFS rate. The final article’s event definition was not verified.",
+      "evidence": "The 6-month PFS rate was 10% (95% CI, 3.0%–28.0%) in the durvalumab group and 38% (95% CI, 20.0%–71.0%) in the PCC group."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "lower incidence of all-grade (35.5% vs. 68.8%; RR, 0.52; 95% CI, 0.29–0.92) TRAEs compared with PCC"
+    },
+    "One prior treatment line": {
+      "decision": "none",
+      "evidence": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47); Number of prior treatment lines; 1 | 12 (75.0%) | 22 (71.0%) | 34 (72.3%); Prior use of bevacizumab; Yes | 4 (25.0%) | 12 (38.7%) | 16 (34.0%)"
+    },
+    "Prior bevacizumab": {
+      "decision": "none",
+      "evidence": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47); Number of prior treatment lines; 1 | 12 (75.0%) | 22 (71.0%) | 34 (72.3%); Prior use of bevacizumab; Yes | 4 (25.0%) | 12 (38.7%) | 16 (34.0%)"
+    },
+    "Chemotherapy regimen received in the control arm": {
+      "decision": "none",
+      "evidence": "Carboplatin/Paclitaxel 1; Carboplatin/Liposomal doxorubicin (PLD) 3; Carboplatin/Gemcitabine 1; Cisplatin/Topotecan 1; PLD 7; Paclitaxel weekly 1; Docetaxel 1; Gemcitabine 1"
+    }
+  }
+}

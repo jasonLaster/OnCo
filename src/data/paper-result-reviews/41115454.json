@@ -1,0 +1,140 @@
+{
+  "pmid": "41115454",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "TP53 mutant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53",
+      "evidence": "TP53-mutant tumours had a numerically higher but not statistically significant response rate than TP53 wild-type (WT) tumours (7 of 20, 35% versus 1 of 11, 9%, respectively; P = 0.20; Extended Data Fig. 3c)."
+    },
+    "TP53 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53",
+      "evidence": "TP53-mutant tumours had a numerically higher but not statistically significant response rate than TP53 wild-type (WT) tumours (7 of 20, 35% versus 1 of 11, 9%, respectively; P = 0.20; Extended Data Fig. 3c)."
+    },
+    "KRAS wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS",
+      "evidence": "a non-significant trend towards increased responses was observed in patients with KRAS WT tumours (5 of 13, 38%) compared with those with KRAS-mutant tumours (3 of 18, 17%; P = 0.23)."
+    },
+    "KRAS mutant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS",
+      "evidence": "a non-significant trend towards increased responses was observed in patients with KRAS WT tumours (5 of 13, 38%) compared with those with KRAS-mutant tumours (3 of 18, 17%; P = 0.23)."
+    },
+    "KRAS G12 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRASG12",
+      "evidence": "NICHE (n = 31) column.\nAPCmt | 29 (94%)\nTP53mt | 20 (65%)\nKRASmt | 18 (58%)\nKRASG12mt | 14 (45%)"
+    },
+    "No KRAS G12 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRASG12",
+      "evidence": "a response was observed in 1 of 14 (7%) tumours with a KRASG12 mutation, whereas 7 of 17 (41%; P = 0.045) KRASG12 WT tumours responded (Fig. 2e)."
+    },
+    "Inflamed-fibrotic": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Inflamed-fibrotic tumours exhibited significantly higher expression of signatures related to fibroblast and T cell TGFβ signalling (P = 1.1 × 10−4 and P = 9.1 × 10−5; Fig. 5d,e)"
+    },
+    "Non-inflamed fibrotic": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Inflamed-fibrotic tumours exhibited significantly higher expression of signatures related to fibroblast and T cell TGFβ signalling (P = 1.1 × 10−4 and P = 9.1 × 10−5; Fig. 5d,e)"
+    },
+    "With celecoxib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Nivolumab/ipilimumab + celecoxib",
+      "evidence": "patients were randomized to additionally receive celecoxib"
+    },
+    "Without celecoxib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Nivolumab/ipilimumab",
+      "evidence": "patients were randomized to additionally receive celecoxib"
+    }
+  },
+  "endpoints": {
+    "Response, pathological or clinical complete": {
+      "decision": "none",
+      "evidence": "Response to treatment was observed in 8 of 31 patients (26%, 95% confidence interval (CI) 12–45%; Fig. 1a), which included one patient with a clinical complete response who did not undergo surgery.",
+      "note": "The label combines a pathological response threshold with clinical complete response in a patient who did not have surgery. The pathological responses include patients with residual viable tumour."
+    },
+    "Pathological response": {
+      "decision": "none",
+      "evidence": "Among the 30 patients who underwent surgery, 7 patients (23%) had a pathological response, defined as 50% or less residual viable tumour (RVT). Six of these 7 patients (6 of 30; 20%) had a major pathological response (MPR; defined as 10% or less RVT), of which 3 (10%) were pathological complete responses (pCR), defined as no RVT in both the primary tumour and the lymph nodes"
+    },
+    "Baseline clinical stage of responders": {
+      "decision": "none",
+      "evidence": "with 4 out of 8 (50%) responders having stage 3, 2 (25%) having stage 2 and 2 (25%) having stage 1 tumours"
+    },
+    "Response by celecoxib allocation": {
+      "decision": "none",
+      "evidence": "Response rates were comparable in patients treated with or without celecoxib (4 of 15 (27%) and 4 of 16 (25%), respectively).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Both cycles of immunotherapy given": {
+      "decision": "none",
+      "evidence": "Both cycles of ICB were administered in 32 of 33 patients (97%)."
+    },
+    "Celecoxib stopped for toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Celecoxib was discontinued in 3 of 16 patients randomized to that arm (19%) after 15, 21 and 24 days due to toxicity that was deemed at least possibly related to this treatment, including dyspepsia, dyspnoea and rash."
+    },
+    "Surgery performed": {
+      "decision": "none",
+      "evidence": "Surgery was performed in 32 of 33 patients (97%) with a median interval of 4.6 weeks (range 3.7–6.0 weeks) between the first cycle of immunotherapy and resection, all without delays and with tumour-free margins."
+    },
+    "Time from first immunotherapy cycle to resection": {
+      "decision": "none",
+      "evidence": "Surgery was performed in 32 of 33 patients (97%) with a median interval of 4.6 weeks (range 3.7–6.0 weeks) between the first cycle of immunotherapy and resection, all without delays and with tumour-free margins."
+    },
+    "Alive and disease-free at last follow-up": {
+      "decision": "none",
+      "evidence": "With a median follow-up of 56 months (range 8–80 months), 25 out of 31 patients in the efficacy analysis (81%) were alive and disease-free, whereas 6 patients (19%) experienced disease recurrence, of which 1 patient died due to disease progression."
+    },
+    "Death from disease progression": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "With a median follow-up of 56 months (range 8–80 months), 25 out of 31 patients in the efficacy analysis (81%) were alive and disease-free, whereas 6 patients (19%) experienced disease recurrence, of which 1 patient died due to disease progression."
+    },
+    "Response by TP53 status": {
+      "decision": "none",
+      "evidence": "TP53-mutant tumours had a numerically higher but not statistically significant response rate than TP53 wild-type (WT) tumours (7 of 20, 35% versus 1 of 11, 9%, respectively; P = 0.20; Extended Data Fig. 3c).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Response by KRAS status": {
+      "decision": "none",
+      "evidence": "a non-significant trend towards increased responses was observed in patients with KRAS WT tumours (5 of 13, 38%) compared with those with KRAS-mutant tumours (3 of 18, 17%; P = 0.23).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Response by KRAS G12 status": {
+      "decision": "none",
+      "evidence": "a response was observed in 1 of 14 (7%) tumours with a KRASG12 mutation, whereas 7 of 17 (41%; P = 0.045) KRASG12 WT tumours responded (Fig. 2e).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Response, TP53 mutant, no KRAS G12 mutation": {
+      "decision": "none",
+      "evidence": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Response, TP53 mutant, KRAS G12 mutation": {
+      "decision": "none",
+      "evidence": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    },
+    "Response, TP53 wild type, KRAS G12 mutation": {
+      "decision": "none",
+      "evidence": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%).",
+      "note": "The article's study response combines a locally defined pathological response with clinical complete response in one patient without resection."
+    }
+  }
+}

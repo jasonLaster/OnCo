@@ -1,0 +1,27 @@
+{
+  "pmid": "40590696",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Radiologic complete response present": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "rCR (OR, 16.72 [95% CI: 6.98, 40.03];  P < .001 ) were identified as independent factors predictive of pCR"
+    },
+    "Radiologic complete response absent": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "rCR (OR, 16.72 [95% CI: 6.98, 40.03];  P < .001 ) were identified as independent factors predictive of pCR"
+    },
+    "Node-negative with Ki-67 above 30%": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "In the external test set, participants with no nodal involvement at baseline US and a baseline Ki-67 index above 30% accounted for 55% of all participants (46 of 84). In this subgroup, the pCR rate increased to 74% (34 of 46). The FDR for rCR was 3.4% (one of 29), including only a tumor classified as RCB-I."
+    }
+  },
+  "endpoints": {
+    "False-discovery rate of radiologic complete response (non-pCR among rCR cases)": {
+      "decision": "none",
+      "evidence": "46% of all participants (81 of 175). In this subgroup, the pCR rate increased to 83% (67 of 81). The performance of rCR for the prediction of pCR is detailed in Table S5. The FDR for rCR was 3.6% (two of 56), including only tumors classified as RCB-I"
+    }
+  }
+}

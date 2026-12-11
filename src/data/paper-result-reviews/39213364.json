@@ -1,0 +1,55 @@
+{
+  "pmid": "39213364",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "UCARTM1": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "UCARTM1",
+      "evidence": "UCARTM1 treatment reduced the tumor size to half or less (compared to the controls, NTD and PBS) in 40% of the tumors while with UCARTM1∆TGFBR2 treatment, 60 to 75% of the tumors were reduced to half the size or lower in two separate experiments using different donors."
+    },
+    "UCARTM1∆TGFBR2": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "UCARTM1∆TGFBR2",
+      "evidence": "Tumor control of UCARTM1∆TGFBR2 showed a trend toward higher efficacy but it was not significant (P value = 0.07) in this model"
+    },
+    "UCARTM1-delta-TGFBR2": {
+      "decision": "same-as",
+      "sameAs": "UCARTM1∆TGFBR2",
+      "evidence": "UCARTM1∆TGFBR2 treatment"
+    },
+    "UCARTM1 intratumoral": {
+      "decision": "unsure",
+      "note": "The passage does not establish whether this group matches the unqualified UCARTM1 label across experiments.",
+      "evidence": "consistently revealed a minimal number of hCD45+ cells (1.1 ± 0.1/μl for all time points) in circulation while the NTD average was 2 ± 2.3"
+    },
+    "Untransduced (NTD) control": {
+      "decision": "unsure",
+      "note": "The comparison mentions an NTD average without specifying the full group designation.",
+      "evidence": "consistently revealed a minimal number of hCD45+ cells (1.1 ± 0.1/μl for all time points) in circulation while the NTD average was 2 ± 2.3"
+    }
+  },
+  "endpoints": {
+    "MUC1 scFv positive staining in breast tumors": {
+      "decision": "none",
+      "evidence": "Ninety-five breast tumor samples, representative of different malignancy stages from IA to IIIC, were included in this array in duplicates. About 95% of the samples showed positive staining with various intensities of staining for the three scFv proteins tested compared to the negative control"
+    },
+    "Circulating human CD45+ cells after intratumoral UCARTM1": {
+      "decision": "none",
+      "evidence": "consistently revealed a minimal number of hCD45+ cells (1.1 ± 0.1/μl for all time points) in circulation while the NTD average was 2 ± 2.3"
+    },
+    "Human immune cell density in treated versus contralateral tumors after intratumoral UCARTM1": {
+      "decision": "none",
+      "evidence": "we recorded 15 hCD45+ cells per 100 EpCAM+ tumor cells per gram of tumor in the UCARTM1-treated tumors, and we observed an average of five hCD45+ cells per 100 EpCAM+ cells in the contralateral tumors treated only with PBS"
+    },
+    "Tumor control with TGFBR2 knockout (intravenous, 50 mm3 tumors)": {
+      "decision": "none",
+      "evidence": "Tumor control of UCARTM1∆TGFBR2 showed a trend toward higher efficacy but it was not significant (P value = 0.07) in this model"
+    },
+    "Tumors reduced to half size or less compared with controls (NTD and PBS)": {
+      "decision": "none",
+      "evidence": "UCARTM1 treatment reduced the tumor size to half or less (compared to the controls, NTD and PBS) in 40% of the tumors while with UCARTM1∆TGFBR2 treatment, 60 to 75% of the tumors were reduced to half the size or lower in two separate experiments using different donors."
+    }
+  }
+}

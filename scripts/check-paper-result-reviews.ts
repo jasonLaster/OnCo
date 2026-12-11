@@ -13,6 +13,9 @@ import { PaperResultSchema } from "../src/lib/paper-result";
 import { PaperResultsV2Schema } from "../src/lib/paper-result-v2";
 import { migratePaper, paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
 
+/** A label that speaks of adverse events, toxicity or complications as a whole, not one named event. */
+export const ANY_ADVERSE_EVENT = /adverse events?|\bAEs?\b|toxic|complications?\b/i;
+
 export async function checkReviews(pmids?: string[]): Promise<string[]> {
   const problems: string[] = [];
   let reviews: ReturnType<typeof readReviews>;
@@ -29,6 +32,9 @@ export async function checkReviews(pmids?: string[]): Promise<string[]> {
     if (!review) { problems.push(`${pmid}: no review file`); continue; }
     if (!all[pmid]) { problems.push(`${pmid}: no results for this paper`); continue; }
     const context = contexts[pmid] ?? {};
+    for (const [label, e] of Object.entries(review.endpoints ?? {})) {
+      if (e.canonical === "adverse-events" && !ANY_ADVERSE_EVENT.test(label)) problems.push(`${pmid} ${label}: names one event, so it is adverse-event-term, not adverse-events`);
+    }
     for (const [label, g] of Object.entries(review.groups ?? {})) {
       for (const d of g.drugIds ?? []) if (graph().get(d)?.kind !== "drug") problems.push(`${pmid} ${label}: ${d} is not a drug in the corpus`);
       if (g.decision === "arm" && g.record !== "paper" && g.record !== "article" && !(context.trials ?? []).includes(g.record!)) {

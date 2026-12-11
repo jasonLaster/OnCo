@@ -1,0 +1,60 @@
+{
+  "pmid": "35123694",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Standard of care (investigator's choice)": {
+      "decision": "arm",
+      "record": "paper",
+      "arm": "Standard of care",
+      "evidence": "or one of five standard-of-care treatment options (standard-of-care group)"
+    },
+    "Weekly paclitaxel": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "with the individual therapies (ORR 14% [six of 44] for letrozole, 9% [one of 11] for paclitaxel, 3% [one of 40] for pegylated liposomal doxorubicin, 0% [none of 27] for tamoxifen, and 0% [none of eight] for topotecan)"
+    },
+    "Letrozole or tamoxifen": {
+      "decision": "not-an-arm",
+      "evidence": "The patients on trametinib reported 0·14 points higher (95% CI, -0·6 to 0·9; p-value = 0·7) on average across assessment times up to 24 weeks (4 weeks post- cycle 6) when compared to those receiving letrozole or tamoxifen in the control group."
+    },
+    "Standard chemotherapy": {
+      "decision": "not-an-arm",
+      "evidence": "The patients on trametinib reported 1·26 points lower (95% CI, -5·2 to 2·7; p-value = 0·5) on average across assessment times up to 24 weeks (4 weeks post-cycle 6) when compared to those who received standard chemotherapy in the control group."
+    },
+    "Patients still at risk": {
+      "decision": "not-an-arm",
+      "evidence": "Table S1. Number needed to treat at various times after starting treatment to prevent one progression/death with trametinib versus SOC. Time for treatment (mos) | Number needed to treat (95% CI) | Number of patients still at risk; 6 | 4·97 (3·89, 7·55) | 166"
+    },
+    "KRAS, BRAF or NRAS mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS, BRAF, or NRAS",
+      "evidence": "Of the 134 patients for whom sequence data was obtained, 44 (33%) had tumours harbouring activating mutations in KRAS, BRAF, or NRAS."
+    },
+    "Wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS, BRAF, or NRAS",
+      "evidence": "Of the 134 patients for whom sequence data was obtained, 44 (33%) had tumours harbouring activating mutations in KRAS, BRAF, or NRAS."
+    }
+  },
+  "endpoints": {
+    "Needed at least one trametinib dose reduction": {
+      "decision": "unsure",
+      "note": "The excerpt reports dose reductions without attributing all of them to adverse events.",
+      "evidence": "90 (70%) patients required at least one dose reduction during the study period."
+    },
+    "Previous lines of systemic therapy": {
+      "decision": "none",
+      "evidence": "Previous lines of systemic therapy†; 1 | 30 (23%) | 29 (22%); 2 | 37 (28%) | 39 (30%); ≥3 | 63 (49%) | 62 (48%); Standard-of-care group (n=130) | Trametinib group (n=130)"
+    },
+    "Relative dose intensity": {
+      "decision": "none",
+      "evidence": "Trametinib 127 75 (59-91) 8 (3-16); Letrozole 44 100 (96-100) 10 (5-16); Tamoxifen 27 82 (64-98) 4 (2-6); PLD 40 100 (88-100) 6 (4-11); Paclitaxel 11 100 (67-100) 4 (2-6); Topotecan 8 98 (83-100) 2 (2-3)"
+    },
+    "Progression or death": {
+      "decision": "none",
+      "evidence": "Table S1. Number needed to treat at various times after starting treatment to prevent one progression/death with trametinib versus SOC. Time for treatment (mos) | Number needed to treat (95% CI) | Number of patients still at risk; 6 | 4·97 (3·89, 7·55) | 166"
+    }
+  }
+}

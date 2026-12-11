@@ -1,0 +1,49 @@
+{
+  "pmid": "36546659",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Time to response": {
+      "decision": "none",
+      "evidence": "The median duration of response was 4.3 months (95% CI, 2.3 to 8.3); the median time to response was 1.5 months (range, 1.2 to 4.4) (Fig. S2A)."
+    },
+    "Duration of treatment": {
+      "decision": "none",
+      "evidence": "the median duration of treatment was 5.9 months (range, 0.6 to 23.8)."
+    },
+    "Started later anticancer therapy": {
+      "decision": "none",
+      "evidence": "At the data-cutoff date, 29 patients (66%) had started subsequent anticancer therapy."
+    },
+    "Discontinuation of adagrasib for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Leading to dose discontinuation |  |  |  |  |  ⏎ Adagrasib | 0 | — | — | — | — ⏎ Cetuximab | 5 (16) | — | — | — | —"
+    },
+    "Discontinuation of cetuximab for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Leading to dose discontinuation |  |  |  |  |  ⏎ Adagrasib | 0 | — | — | — | — ⏎ Cetuximab | 5 (16) | — | — | — | —"
+    },
+    "Dose interruption of adagrasib for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Leading to dose interruption |  |  |  |  |  ⏎ Adagrasib | 14 (44) | — | — | — | — ⏎ Cetuximab | 10 (31) | — | — | — | —"
+    },
+    "Dose interruption of cetuximab for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Leading to dose interruption |  |  |  |  |  ⏎ Adagrasib | 14 (44) | — | — | — | — ⏎ Cetuximab | 10 (31) | — | — | — | —"
+    },
+    "Dose reduction of adagrasib for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Leading to dose reduction |  |  |  |  |  ⏎ Adagrasib | 10 (31) | — | — | — | — ⏎ Cetuximab | 1 (3) | — | — | — | —"
+    },
+    "Dose reduction of cetuximab for a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Leading to dose reduction |  |  |  |  |  ⏎ Adagrasib | 10 (31) | — | — | — | — ⏎ Cetuximab | 1 (3) | — | — | — | —"
+    }
+  }
+}

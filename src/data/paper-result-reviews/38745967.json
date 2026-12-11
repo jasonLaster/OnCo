@@ -1,0 +1,45 @@
+{
+  "pmid": "38745967",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Chemotherapy-free interval": {
+      "decision": "none",
+      "evidence": "In the overall population, median CFI was 19.7 months (95% CI, 15.8–24.5) with niraparib and 10.1 months (95% CI, 8.3–11.3) with placebo (HR, 0.47; 95% CI, 0.34–0.64"
+    },
+    "Time to first subsequent anti-cancer therapy or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "time from randomisation to first subsequent anti-cancer treatment or death, whichever came earlier"
+    },
+    "Treated with niraparib for five years or more": {
+      "decision": "none",
+      "evidence": "In the niraparib group, 17 (9.6%) patients (6 [9.2%] with germline BRCA mutations and 11 [9.8%] without germline BRCA mutations) received niraparib for five or more years."
+    },
+    "Myelodysplastic syndrome or acute myeloid leukaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "MDS/AML was reported in three (1.7%) of 177 niraparib-treated patients and none of placebo-treated patients."
+    },
+    "Previous bevacizumab": {
+      "decision": "none",
+      "evidence": "Previous bevacizumab use, n (%)11 (6)7 (8); Niraparib (n = 177)Placebo (n = 88)"
+    },
+    "Any subsequent anti-cancer therapy": {
+      "decision": "none",
+      "evidence": "At least one subsequent anti-cancer therapy 131 (74·0) 77 (87·5); At least one dose of PARP inhibitor 46 (26·0) 41 (46·6); At least one dose of bevacizumab 43 (24·3) 22 (25·0); At least one dose of chemotherapy 122 (68·9) 68 (77·3); (n=177) (n=88)"
+    },
+    "Subsequent PARP inhibitor": {
+      "decision": "none",
+      "evidence": "At least one subsequent anti-cancer therapy 131 (74·0) 77 (87·5); At least one dose of PARP inhibitor 46 (26·0) 41 (46·6); At least one dose of bevacizumab 43 (24·3) 22 (25·0); At least one dose of chemotherapy 122 (68·9) 68 (77·3); (n=177) (n=88)"
+    },
+    "Subsequent bevacizumab": {
+      "decision": "none",
+      "evidence": "At least one subsequent anti-cancer therapy 131 (74·0) 77 (87·5); At least one dose of PARP inhibitor 46 (26·0) 41 (46·6); At least one dose of bevacizumab 43 (24·3) 22 (25·0); At least one dose of chemotherapy 122 (68·9) 68 (77·3); (n=177) (n=88)"
+    },
+    "Subsequent chemotherapy": {
+      "decision": "none",
+      "evidence": "At least one subsequent anti-cancer therapy 131 (74·0) 77 (87·5); At least one dose of PARP inhibitor 46 (26·0) 41 (46·6); At least one dose of bevacizumab 43 (24·3) 22 (25·0); At least one dose of chemotherapy 122 (68·9) 68 (77·3); (n=177) (n=88)"
+    }
+  }
+}

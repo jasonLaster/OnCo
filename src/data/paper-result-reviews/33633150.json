@@ -1,0 +1,82 @@
+{
+  "pmid": "33633150",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "High CD8 T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8 T cells",
+      "evidence": "(a) TCGA TNBC patients with a higher proportion of CD8 T cells in their tumor have a better OS (p = 0.013 , FDR = 0.24, log rank test) (survival rates high vs. low, 5 year: 96.4% and 71.9% , 10 year: 96.4% and 53.9% )."
+    },
+    "Low CD8 T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8 T cells",
+      "evidence": "(a) TCGA TNBC patients with a higher proportion of CD8 T cells in their tumor have a better OS (p = 0.013 , FDR = 0.24, log rank test) (survival rates high vs. low, 5 year: 96.4% and 71.9% , 10 year: 96.4% and 53.9% )."
+    },
+    "High CD8 and high CD4 memory activated T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8/CD4 (cluster analysis)",
+      "evidence": "|  CD8/CD4 (cluster analysis) |  | 0.21 (0.045-0.97) 0.045 |  | 0.41 (0.16-1.07) 0.068  |"
+    },
+    "Low CD8 and low CD4 memory activated T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8/CD4 (cluster analysis)",
+      "evidence": "|  CD8/CD4 (cluster analysis) |  | 0.21 (0.045-0.97) 0.045 |  | 0.41 (0.16-1.07) 0.068  |"
+    },
+    "High CD8 and high CD4 memory activated T cell cluster": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8/CD4 (cluster analysis)",
+      "evidence": "|  CD8/CD4 (cluster analysis) |  | 0.21 (0.045-0.97) 0.045 |  | 0.41 (0.16-1.07) 0.068  |"
+    },
+    "Low CD8 and low CD4 memory activated T cell cluster": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8/CD4 (cluster analysis)",
+      "evidence": "|  CD8/CD4 (cluster analysis) |  | 0.21 (0.045-0.97) 0.045 |  | 0.41 (0.16-1.07) 0.068  |"
+    },
+    "High CD4 memory activated T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD4 memory activated T cells",
+      "evidence": "have a better DFS (p = 0.034 , FDR = 0.66, log rank test) (survival rates high vs. low, 5 year: 85.9% and 58.2% , 10 year: 57.3% and 58.2% )."
+    },
+    "Low CD4 memory activated T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD4 memory activated T cells",
+      "evidence": "have a better DFS (p = 0.034 , FDR = 0.66, log rank test) (survival rates high vs. low, 5 year: 85.9% and 58.2% , 10 year: 57.3% and 58.2% )."
+    },
+    "High gamma delta T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "gamma delta T cells",
+      "evidence": "For the gamma delta T cells, the 5 year survival rate was 73.9% and 56.6% , the 7 year survival rate was 72.3% and 48.0% , and the 10 year survival rate was 67.3% and 42.0% in the high and low groups, respectively (Table S8)."
+    },
+    "Low gamma delta T cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "gamma delta T cells",
+      "evidence": "For the gamma delta T cells, the 5 year survival rate was 73.9% and 56.6% , the 7 year survival rate was 72.3% and 48.0% , and the 10 year survival rate was 67.3% and 42.0% in the high and low groups, respectively (Table S8)."
+    },
+    "Low CD8": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8",
+      "evidence": "However, two genes, golgin B1 (GOLGB1) and HECT, UBA and WWE domain containing E3 ubiquitin protein ligase 1 (HUWE1), did not follow this trend, with no mutations in these genes in the high CD8 group, but mutation frequencies of  $11.9\\%$  and  $10.4\\%$  in the low CD8 cases, respectively."
+    }
+  },
+  "endpoints": {
+    "GOLGB1 mutation frequency (exploratory, no gene remained significant after multiple testing correction)": {
+      "decision": "none",
+      "evidence": "However, two genes, golgin B1 (GOLGB1) and HECT, UBA and WWE domain containing E3 ubiquitin protein ligase 1 (HUWE1), did not follow this trend, with no mutations in these genes in the high CD8 group, but mutation frequencies of  $11.9\\%$  and  $10.4\\%$  in the low CD8 cases, respectively."
+    },
+    "HUWE1 mutation frequency (exploratory, no gene remained significant after multiple testing correction)": {
+      "decision": "none",
+      "evidence": "However, two genes, golgin B1 (GOLGB1) and HECT, UBA and WWE domain containing E3 ubiquitin protein ligase 1 (HUWE1), did not follow this trend, with no mutations in these genes in the high CD8 group, but mutation frequencies of  $11.9\\%$  and  $10.4\\%$  in the low CD8 cases, respectively."
+    }
+  }
+}

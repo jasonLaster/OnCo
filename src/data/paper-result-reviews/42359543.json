@@ -1,0 +1,20 @@
+{
+  "pmid": "42359543",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Rate of hospital contacts": {
+      "decision": "none",
+      "evidence": "The primary outcome, defined as the mean contact rate (that is the mean number of contact moments per month), was analysed using generalised linear mixed models (GLMMs) with a Poisson distribution and log link. A random intercept for hospital accounted for within-hospital clustering, and fixed effects included treatment group and recruitment interval (calendar quarter) to adjust for temporal trends."
+    },
+    "Death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "In addition, two patients (0.6%) died, one of whom died as a consequence of recurrent disease."
+    },
+    "Received the other follow-up strategy than allocated": {
+      "decision": "none",
+      "evidence": "In the ITT cohort, 175 patients received standard follow-up and 179 patients received PHFU; in the AT cohort, 282 patients received standard follow-up and 72 patients received PHFU. There was considerable crossover between allocated and received follow-up: 10 patients allocated to the control arm received PHFU, whereas 117 patients allocated to PHFU ultimately received standard follow-up."
+    }
+  }
+}

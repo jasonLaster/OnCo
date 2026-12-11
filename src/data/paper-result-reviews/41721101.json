@@ -1,0 +1,79 @@
+{
+  "pmid": "41721101",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Invited to primary colonoscopy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "once-only colonoscopy",
+      "evidence": "to once-only colonoscopy, 2 rounds of two-stool FIT with a low cutoff (10 μg g-1 feces) or usual care (control group)"
+    },
+    "Invited to two rounds of FIT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "2 rounds of two-stool FIT",
+      "evidence": "to once-only colonoscopy, 2 rounds of two-stool FIT with a low cutoff (10 μg g-1 feces) or usual care (control group)"
+    },
+    "Usual care (colonoscopy comparison)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "usual care (control group)",
+      "evidence": "to once-only colonoscopy, 2 rounds of two-stool FIT with a low cutoff (10 μg g-1 feces) or usual care (control group)"
+    },
+    "Usual care (FIT comparison)": {
+      "decision": "not-an-arm",
+      "evidence": "there were 186,671 primary colonoscopy controls, of whom 120,521 were also controls for comparison with the FIT arm",
+      "note": "This is the subset of the usual-care controls used for the FIT comparison."
+    }
+  },
+  "endpoints": {
+    "Colorectal cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Any colorectal cancerb | Primary colonoscopy | Any | 160 | 0.51 | 148,337 | 107.9 | (92.4–125.9) | 1.08 | (0.91–1.28) ⏎  | Yes | 51 | 0.16 |  |  |  |  |  ⏎  | No | 109 | 0.35 |  |  |  |  |  ⏎ Control | No | 889 | 0.48 | 889,774 | 99.9 | (93.6–106.7) | 1.00 | "
+    },
+    "Stage I to II colorectal cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Stage I–IIc | Primary colonoscopy | Any | 87 | 0.28 | 148,337 | 58.7 | (47.5–72.4) | 1.38 | (1.09–1.74) ⏎  | Yes | 35 | 0.11 |  |  |  |  |  ⏎  | No | 52 | 0.17 |  |  |  |  |  ⏎ Control | No | 378 | 0.20 | 889,774 | 42.5 | (38.4–47.0) | 1.00 | "
+    },
+    "Stage III to IV colorectal cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Stage III–IV | Primary colonoscopy | Any | 70 | 0.22 | 148,337 | 47.2 | (37.3–59.6) | 0.86 | (0.67–1.11) ⏎  | Yes | 14 | 0.04 |  |  |  |  |  ⏎  | No | 56 | 0.18 |  |  |  |  |  ⏎ Control | No | 488 | 0.26 | 889,774 | 54.8 | (50.12–59.9) | 1.00 | "
+    },
+    "Screen-detected share of colorectal cancers": {
+      "decision": "none",
+      "evidence": "Any colorectal cancerb | Primary colonoscopy | Any | 160 | 0.51 | 148,337 | 107.9 | (92.4–125.9) | 1.08 | (0.91–1.28) ⏎  | Yes | 51 | 0.16 |  |  |  |  | "
+    },
+    "Cardiovascular event": {
+      "decision": "none",
+      "evidence": "Cardiovascularevent | Primary colonoscopy | 2,111 | 6.8 | 143,037 | 1,475.8 | (1,414.2–1,540.2) | 1.00 | (0.96–1.05) ⏎ Control | 12,662 | 6.8 | 857,987 | 1,475.8 | (1,450.3–1,501.7) | 1.00 | "
+    },
+    "Gastrointestinal event": {
+      "decision": "none",
+      "evidence": "Gastrointestinalevent | Primary colonoscopy | 442 | 1.4 | 147,671 | 299.3 | (272.7–328.6) | 0.99 | (0.89–1.09) ⏎ Control | 2,689 | 1.4 | 885,246 | 303.8 | (292.5–315.5) | 1.00 | "
+    },
+    "Venous thromboembolism": {
+      "decision": "none",
+      "evidence": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+    },
+    "Iatrogenic bleeding": {
+      "decision": "none",
+      "evidence": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+    },
+    "Unspecified gastrointestinal bleeding": {
+      "decision": "none",
+      "evidence": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+    },
+    "Participation in screening": {
+      "decision": "none",
+      "evidence": "the 10,679 (35% of the 30,400 invited) participants in the primary colonoscopy arm was 349 days (interquartile range (IQR): 253–446 days), and the median time from randomization to first FIT in the 33,383 (55% of the 60,137 invited) participants in the FIT×2 arm"
+    },
+    "Cumulative incidence of colorectal cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The corresponding cumulative incidence proportions at the end of follow-up of CRC were 0.69% (95% CI: 0.56–0.81%) in the primary colonoscopy arm, 0.72% (95% CI: 0.66–0.78%) in the control arm, 0.61% (95% CI: 0.54–0.68%) in the FIT×2 arm and 0.73% (95% CI: 0.67–0.79%) in the FIT×2 control arm (Extended Data Fig. 2)."
+    }
+  }
+}

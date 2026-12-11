@@ -1,0 +1,103 @@
+{
+  "pmid": "40334149",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Pathogenic alteration in the HiRi panel": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HiRi mutation",
+      "evidence": "The presence of an HiRi mutation was associated with worse PFS (HR, 5.95 [95% CI, 1.83 to 19.3]; P = .0030) and MFS (HR, 13.1 [95% CI, 2.46 to 69.6]; P = .0026; Fig 3)."
+    },
+    "No pathogenic alteration in the HiRi panel": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HiRi mutation",
+      "evidence": "The presence of an HiRi mutation was associated with worse PFS (HR, 5.95 [95% CI, 1.83 to 19.3]; P = .0030) and MFS (HR, 13.1 [95% CI, 2.46 to 69.6]; P = .0026; Fig 3)."
+    },
+    "High unique productive rearrangement count at three months": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UPRs",
+      "evidence": "High abundance of UPRs at 3 months was associated with improved PFS independent of the random assignment arm (high v low UPR dichotomized at median; aHR, 0.45 [95% CI, 0.21 to 0.96]; P = .040; Fig 4A)."
+    },
+    "Low count at three months": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UPRs",
+      "evidence": "High abundance of UPRs at 3 months was associated with improved PFS independent of the random assignment arm (high v low UPR dichotomized at median; aHR, 0.45 [95% CI, 0.21 to 0.96]; P = .040; Fig 4A)."
+    },
+    "Radium-223 plus stereotactic ablative radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Ra223 plus SABR MDT",
+      "evidence": "Random assignment was nonblinded 1:1 to Ra223 plus SABR MDT or SABR MDT alone."
+    },
+    "Stereotactic ablative radiotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SABR MDT alone",
+      "evidence": "Random assignment was nonblinded 1:1 to Ra223 plus SABR MDT or SABR MDT alone."
+    }
+  },
+  "endpoints": {
+    "Composite progression-free survival": {
+      "decision": "none",
+      "evidence": "The median PFS was 10.5 months for Ra223 plus SABR MDT versus 11.8 months for SABR MDT (aHR, 1.42 [95% CI, 0.79 to 2.56]; P = .24; Fig 2A). The secondary end points of MFS (aHR, 1.09 [95% CI, 0.92 to 2.51]; P = .84) and ADT-free survival (aHR, 1.53 [95% CI, 0.65 to 3.41]; P = .30) were also not significantly different (Fig 2B; Appendix Fig A1A). Furthermore, the addition of Ra223 to SABR MDT did not delay bone PFS (Appendix Fig A1B)."
+    },
+    "Androgen-deprivation-therapy-free survival": {
+      "decision": "none",
+      "evidence": "The median PFS was 10.5 months for Ra223 plus SABR MDT versus 11.8 months for SABR MDT (aHR, 1.42 [95% CI, 0.79 to 2.56]; P = .24; Fig 2A). The secondary end points of MFS (aHR, 1.09 [95% CI, 0.92 to 2.51]; P = .84) and ADT-free survival (aHR, 1.53 [95% CI, 0.65 to 3.41]; P = .30) were also not significantly different (Fig 2B; Appendix Fig A1A). Furthermore, the addition of Ra223 to SABR MDT did not delay bone PFS (Appendix Fig A1B)."
+    },
+    "Baseline and progression imaging: Conventional": {
+      "decision": "none",
+      "evidence": "Conventional | 4 (8.2) | 1 (4.3) | 3 (11.5)"
+    },
+    "Baseline and progression imaging: Non–PSMA-PET": {
+      "decision": "none",
+      "evidence": "Non–PSMA-PET | 7 (14.3) | 3 (13.0) | 4 (15.4)"
+    },
+    "Baseline and progression imaging: PSMA-PET": {
+      "decision": "none",
+      "evidence": "PSMA-PET | 18 (36.7) | 10 (43.5) | 8 (30.8)"
+    },
+    "Baseline and progression imaging: Conventional only initial → progression on PET": {
+      "decision": "none",
+      "evidence": "Conventional only initial → progression on PET | 3 (6.1) | 1 (4.3) | 2 (7.7)"
+    },
+    "Baseline and progression imaging: PET initial → progression without PETa": {
+      "decision": "none",
+      "evidence": "PET initial → progression without PETa | 11 (22.4) | 5 (21.7) | 6 (23)"
+    },
+    "Baseline and progression imaging: Non–PSMA-PET initial → progression on PSMA-PET": {
+      "decision": "none",
+      "evidence": "Non–PSMA-PET initial → progression on PSMA-PET | 3 (6.1) | 1 (4.3) | 2 (7.7)"
+    },
+    "Baseline and progression imaging: PSMA-PET initial → progression on non–PSMA-PET": {
+      "decision": "none",
+      "evidence": "PSMA-PET initial → progression on non–PSMA-PET | 2 (4.1) | 1 (4.3) | 1 (3.8)"
+    },
+    "Baseline and progression imaging: No imaging on progression": {
+      "decision": "none",
+      "evidence": "No imaging on progression | 1 (2.0) | 1 (4.3)b | 0"
+    },
+    "Grade 3 lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Seven patients (11%) experienced grade 3 treatment-related adverse events, 2 of 33 (6%) in the SABR MDT arm and 5 of 30 (17%) in the Ra223 plus SABR MDT arm. The most common grade 3 adverse event was lymphopenia (1 of 33 [3%] patients in SABR MDT v 4 of 30 [13%] in Ra223 plus SABR MDT; P = .15). One patient in each arm exhibited a skeletal related event."
+    },
+    "Skeletal-related event": {
+      "decision": "unsure",
+      "note": "The available passage does not identify the components or establish whether this was assessed as an adverse event.",
+      "evidence": "Seven patients (11%) experienced grade 3 treatment-related adverse events, 2 of 33 (6%) in the SABR MDT arm and 5 of 30 (17%) in the Ra223 plus SABR MDT arm. The most common grade 3 adverse event was lymphopenia (1 of 33 [3%] patients in SABR MDT v 4 of 30 [13%] in Ra223 plus SABR MDT; P = .15). One patient in each arm exhibited a skeletal related event."
+    },
+    "Metastatic disease progression": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "At 12 months, the proportion of patients who developed metastatic disease progression was 6 of 6 (100%) HiRi patients compared with 6 of 17 (35%) non-HiRi patients (P = .014)."
+    },
+    "Bone progression-free survival": {
+      "decision": "none",
+      "evidence": "Bone PFS (probability)\nSABR; Ra223 + SABR\nP = .63"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "pmid": "36646802",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Prior chemotherapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "It is important to note that the lower presurgical ctDNA detection rate for patients with clinical stage IV or recurrent CRC is probably due to prior chemotherapy and other factors, and suggests that NAC may obscure molecular disease in these patients (77.1% (27 out of 35) with prior chemotherapy versus 85.6% (166 out of 194) without chemotherapy)."
+    },
+    "No prior chemotherapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "It is important to note that the lower presurgical ctDNA detection rate for patients with clinical stage IV or recurrent CRC is probably due to prior chemotherapy and other factors, and suggests that NAC may obscure molecular disease in these patients (77.1% (27 out of 35) with prior chemotherapy versus 85.6% (166 out of 194) without chemotherapy)."
+    },
+    "ctDNA positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Among 187 patients who were ctDNA positive 4 weeks after surgery, 61.4% (115 out of 187) experienced recurrence, whereas only 9.5% (81 out of 852) of patients who were ctDNA negative 4 weeks after surgery experienced recurrence (hazard ratio (HR) 10.0, 95% confidence interval (CI) 7.7–14.0, P < 0.0001), demonstrating an 18-month DFS of 38.4% (95% CI 31.4–45.5%) versus 90.5% (95% CI 88.3–92.3%), respectively (Fig. 2a)."
+    },
+    "ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Among 187 patients who were ctDNA positive 4 weeks after surgery, 61.4% (115 out of 187) experienced recurrence, whereas only 9.5% (81 out of 852) of patients who were ctDNA negative 4 weeks after surgery experienced recurrence (hazard ratio (HR) 10.0, 95% confidence interval (CI) 7.7–14.0, P < 0.0001), demonstrating an 18-month DFS of 38.4% (95% CI 31.4–45.5%) versus 90.5% (95% CI 88.3–92.3%), respectively (Fig. 2a)."
+    },
+    "ctDNA positive before surgery": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "By contrast, no significant difference in recurrence risk by presurgical ctDNA status was observed (HR 0.89, 95% CI 0.55–1.4, P = 0.62) across all stages (Extended Data Fig. 4)."
+    },
+    "ctDNA negative before surgery": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "By contrast, no significant difference in recurrence risk by presurgical ctDNA status was observed (HR 0.89, 95% CI 0.55–1.4, P = 0.62) across all stages (Extended Data Fig. 4)."
+    },
+    "ctDNA positive, CEA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Among the discordant cases, 70% (58 out of 83) of the ctDNA-positive (CEA-negative) patients relapsed, compared with 12% (8 out of 67) of the CEA-positive (ctDNA-negative) patients (Fig. 2c)."
+    },
+    "CEA positive, ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Among the discordant cases, 70% (58 out of 83) of the ctDNA-positive (CEA-negative) patients relapsed, compared with 12% (8 out of 67) of the CEA-positive (ctDNA-negative) patients (Fig. 2c)."
+    },
+    "Persistently positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Of the total patients, 10% (n = 84 out of 838) stayed ctDNA positive and 78.8% (n = 660 out of 838) stayed ctDNA negative, whereas 3.8% (n = 32 out of 838) converted from negative to positive and 7.4% (n = 62 out of 838) converted from positive to negative (Fig. 4)."
+    },
+    "Persistently negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Of the total patients, 10% (n = 84 out of 838) stayed ctDNA positive and 78.8% (n = 660 out of 838) stayed ctDNA negative, whereas 3.8% (n = 32 out of 838) converted from negative to positive and 7.4% (n = 62 out of 838) converted from positive to negative (Fig. 4)."
+    },
+    "Negative to positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Of the total patients, 10% (n = 84 out of 838) stayed ctDNA positive and 78.8% (n = 660 out of 838) stayed ctDNA negative, whereas 3.8% (n = 32 out of 838) converted from negative to positive and 7.4% (n = 62 out of 838) converted from positive to negative (Fig. 4)."
+    },
+    "Did not clear ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Furthermore, on comparing the ctDNA clearance status of MRD-positive patients who were treated with ACT, we found that patients who did not achieve clearance exhibited an inferior DFS (adjusted HR 11, 95% CI 5.2–23.0, P < 0.0001) (Fig. 5b)."
+    },
+    "Cleared ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Furthermore, on comparing the ctDNA clearance status of MRD-positive patients who were treated with ACT, we found that patients who did not achieve clearance exhibited an inferior DFS (adjusted HR 11, 95% CI 5.2–23.0, P < 0.0001) (Fig. 5b)."
+    }
+  },
+  "endpoints": {
+    "Received adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Conversely, among 531 patients with high-risk pathological stage II or stage III disease and ctDNA-negative status 4 weeks after surgery, 41.2% (219 out of 531) of patients received ACT."
+    },
+    "ctDNA clearance": {
+      "decision": "none",
+      "evidence": "In this analysis, ACT was associated with a higher estimated cumulative incidence of ctDNA clearance in 68.48% (63 out of 92) of patients by week 24 after surgery compared with 12.2% (11 out of 90) of patients who did not receive ACT (adjusted HR 8.50, 95% CI 4.2–17.3, P < 0.0001; HR was adjusted for sex, age, stage, MSI and performance status) (Fig. 5a)."
+    },
+    "Age under 70 years": {
+      "decision": "none",
+      "evidence": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90"
+    },
+    "ECOG performance status 1": {
+      "decision": "none",
+      "evidence": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90"
+    },
+    "Pathological N1 or N2": {
+      "decision": "none",
+      "evidence": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90"
+    },
+    "Pathological stage III": {
+      "decision": "none",
+      "evidence": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90"
+    }
+  }
+}

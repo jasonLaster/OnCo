@@ -1,0 +1,49 @@
+{
+  "pmid": "31228622",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "EGFR, RB1 and TP53 altered": {
+      "decision": "characteristic",
+      "evidence": "There was enrichment for SCLC transformation in patients whose tumors harbored an EGFR/RB1/TP53-mutant genotype compared to EGFR/TP53-mutant RB1-wiltype (relative risk 3.5, 95% CI 2.1–7.7) and EGFR-mutant RB1/TP53-wildtype (relative risk 2.9, 95% CI 1.8–3.8); p = 0.001 (Supplementary Table S3).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR/RB1/TP53-mutant genotype"
+    },
+    "EGFR and TP53 altered, RB1 wild type": {
+      "decision": "characteristic",
+      "evidence": "There was enrichment for SCLC transformation in patients whose tumors harbored an EGFR/RB1/TP53-mutant genotype compared to EGFR/TP53-mutant RB1-wiltype (relative risk 3.5, 95% CI 2.1–7.7) and EGFR-mutant RB1/TP53-wildtype (relative risk 2.9, 95% CI 1.8–3.8); p = 0.001 (Supplementary Table S3).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR/RB1/TP53-mutant genotype"
+    },
+    "EGFR altered, RB1 and TP53 wild type": {
+      "decision": "characteristic",
+      "evidence": "There was enrichment for SCLC transformation in patients whose tumors harbored an EGFR/RB1/TP53-mutant genotype compared to EGFR/TP53-mutant RB1-wiltype (relative risk 3.5, 95% CI 2.1–7.7) and EGFR-mutant RB1/TP53-wildtype (relative risk 2.9, 95% CI 1.8–3.8); p = 0.001 (Supplementary Table S3).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR/RB1/TP53-mutant genotype"
+    },
+    "All non-small-cell lung cancers (published series)": {
+      "decision": "characteristic",
+      "evidence": "Using 50% as a cutoff, the rate of WGD was elevated at 80% in our cohort compared to 34% of NSCLC (Fisher’s p-value < 5 × 10−9) and 51% of SCLC samples (Fisher’s p-value < 0.002) (Fig. 4B).",
+      "characteristic": "histology"
+    },
+    "All small-cell lung cancers (published series)": {
+      "decision": "characteristic",
+      "evidence": "Using 50% as a cutoff, the rate of WGD was elevated at 80% in our cohort compared to 34% of NSCLC (Fisher’s p-value < 5 × 10−9) and 51% of SCLC samples (Fisher’s p-value < 0.002) (Fig. 4B).",
+      "characteristic": "histology"
+    }
+  },
+  "endpoints": {
+    "Time from first EGFR inhibitor to small-cell transformation": {
+      "decision": "none",
+      "evidence": "The median time to transformation from start of initial EGFR-TKI was 1.1 years (interquartile range of 9 months to 3.6 years)."
+    },
+    "Small-cell transformation": {
+      "decision": "none",
+      "evidence": "Of the patients with lung adenocarcinomas, 18% (7/39) had SCLC transformation during their disease course, and 82% have not had transformation (median follow up 3.2 years)."
+    },
+    "Time to discontinuation of the first EGFR inhibitor": {
+      "decision": "unsure",
+      "evidence": "Time to initial EGFR-TKI discontinuation, which includes treatment beyond radiographic progression",
+      "note": "The article calls this time to discontinuation. The selected evidence does not settle how death or other treatment failure events were handled."
+    }
+  }
+}

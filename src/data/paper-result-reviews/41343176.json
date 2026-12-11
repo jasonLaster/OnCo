@@ -1,0 +1,46 @@
+{
+  "pmid": "41343176",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Celecoxib": {
+      "decision": "not-an-arm",
+      "evidence": "This was a post hoc analysis of the phase 3 Cancer and Leukemia Group B (now Alliance)/Southwest Oncology Group 80702 randomized clinical trial (2010-2015) assessing adjuvant celecoxib vs placebo and 3 vs 6 months of adjuvant 5-fluorouracil, leucovorin, and oxaliplatin for stage III colon cancer. Patients consented to biospecimen collection and had ctDNA analysis performed. Data analysis was performed from September 2024 to June 2025.",
+      "note": "This comparison pools the 3- and 6-month chemotherapy assignments in the factorial design."
+    },
+    "Placebo": {
+      "decision": "not-an-arm",
+      "evidence": "This was a post hoc analysis of the phase 3 Cancer and Leukemia Group B (now Alliance)/Southwest Oncology Group 80702 randomized clinical trial (2010-2015) assessing adjuvant celecoxib vs placebo and 3 vs 6 months of adjuvant 5-fluorouracil, leucovorin, and oxaliplatin for stage III colon cancer. Patients consented to biospecimen collection and had ctDNA analysis performed. Data analysis was performed from September 2024 to June 2025.",
+      "note": "This comparison pools the 3- and 6-month chemotherapy assignments in the factorial design."
+    },
+    "ctDNA positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Across all patients, ctDNA status was highly prognostic of survival. Compared to patients who were ctDNA negative, patients who were ctDNA positive had shorter DFS (adjusted HR [aHR], 6.12; 95% CI, 4.66-8.03) and OS (aHR, 5.86; 95% CI, 4.19-8.19)."
+    },
+    "ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Across all patients, ctDNA status was highly prognostic of survival. Compared to patients who were ctDNA negative, patients who were ctDNA positive had shorter DFS (adjusted HR [aHR], 6.12; 95% CI, 4.66-8.03) and OS (aHR, 5.86; 95% CI, 4.19-8.19)."
+    },
+    "1 or more tumour molecules per mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Compared to MTM/mL concentration of more than 0 but less than 1, MTM/mL concentration of 1 or greater was associated with worsened DFS"
+    },
+    "Above 0 and below 1 tumour molecule per mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Compared to MTM/mL concentration of more than 0 but less than 1, MTM/mL concentration of 1 or greater was associated with worsened DFS"
+    }
+  },
+  "endpoints": {
+    "Assigned to celecoxib": {
+      "decision": "none",
+      "evidence": "Assigned oral agent |  |  |  |  ⏎ Celecoxib | 474 (50.4) | 375 (48.9) | 99 (57.2) | .05"
+    }
+  }
+}

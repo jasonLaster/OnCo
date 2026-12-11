@@ -1,0 +1,65 @@
+{
+  "pmid": "41378992",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Chemotherapy standard of care": {
+      "decision": "unsure",
+      "note": "The randomized SOC arm allowed endocrine therapy as well as chemotherapy. The excerpt does not establish whether this label covers the full arm or only chemotherapy recipients.",
+      "evidence": "median PFS in the trametinib-treated group 6.8 months, 95% CI, 2.5–9.5; median PFS in the chemotherapy-treated group 10.2 months, 95% CI, 3.5–13.3"
+    },
+    "Standard of care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "investigators’ choice SOC",
+      "evidence": "GOG281/LOGS was an international 1:1 randomized open-label phase II/III clinical trial evaluating the efficacy of trametinib versus investigators’ choice SOC"
+    },
+    "Trametinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "trametinib",
+      "evidence": "GOG281/LOGS was an international 1:1 randomized open-label phase II/III clinical trial evaluating the efficacy of trametinib versus investigators’ choice SOC"
+    },
+    "KRAS mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS",
+      "evidence": "The genotype-specific response rate to trametinib in KRAS-, NRAS-, and BRAF-mutant cases was 31.8% (5/16 trametinib-treated KRAS-mutant cases), 100% (4/4 trametinib-treated NRAS-mutant cases), and 100% (2/2 trametinib-treated BRAF-mutant cases). The response rate in the KRAS/NRAS/BRAF-WT cases that received trametinib was 8.3% (4 of 48 cases)."
+    },
+    "NRAS mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "NRAS",
+      "evidence": "The genotype-specific response rate to trametinib in KRAS-, NRAS-, and BRAF-mutant cases was 31.8% (5/16 trametinib-treated KRAS-mutant cases), 100% (4/4 trametinib-treated NRAS-mutant cases), and 100% (2/2 trametinib-treated BRAF-mutant cases). The response rate in the KRAS/NRAS/BRAF-WT cases that received trametinib was 8.3% (4 of 48 cases)."
+    },
+    "BRAF mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRAF",
+      "evidence": "The genotype-specific response rate to trametinib in KRAS-, NRAS-, and BRAF-mutant cases was 31.8% (5/16 trametinib-treated KRAS-mutant cases), 100% (4/4 trametinib-treated NRAS-mutant cases), and 100% (2/2 trametinib-treated BRAF-mutant cases). The response rate in the KRAS/NRAS/BRAF-WT cases that received trametinib was 8.3% (4 of 48 cases)."
+    },
+    "KRAS, BRAF and NRAS wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS/BRAF/NRAS mutation",
+      "evidence": "The genotype-specific response rate to trametinib in KRAS-, NRAS-, and BRAF-mutant cases was 31.8% (5/16 trametinib-treated KRAS-mutant cases), 100% (4/4 trametinib-treated NRAS-mutant cases), and 100% (2/2 trametinib-treated BRAF-mutant cases). The response rate in the KRAS/NRAS/BRAF-WT cases that received trametinib was 8.3% (4 of 48 cases)."
+    },
+    "1p loss": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Chr1p-loss",
+      "evidence": "Chr1p-loss specifically was associated with significantly lower pERK expression (median histoscore 115 vs. 150, P = 0.021; Fig. 2D)"
+    },
+    "1p intact": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Chr1p-loss",
+      "evidence": "Chr1p-loss specifically was associated with significantly lower pERK expression (median histoscore 115 vs. 150, P = 0.021; Fig. 2D)"
+    }
+  },
+  "endpoints": {
+    "Phospho-ERK histoscore by chromosome 1p status": {
+      "decision": "none",
+      "evidence": "Chr1p-loss specifically was associated with significantly lower pERK expression (median histoscore 115 vs. 150, P = 0.021; Fig. 2D)"
+    }
+  }
+}

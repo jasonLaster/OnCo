@@ -1,0 +1,124 @@
+{
+  "pmid": "35598359",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Control (enzalutamide or abiraterone)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control (enzalutamide or abiraterone)",
+      "evidence": "Patients were randomized (2:1) to olaparib tablets (300 mg bid) or control (enzalutamide or abiraterone) until disease progression or unacceptable toxicity."
+    },
+    "Olaparib 300 mg twice daily": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaparib tablets (300 mg bid)",
+      "evidence": "Patients were randomized (2:1) to olaparib tablets (300 mg bid) or control (enzalutamide or abiraterone) until disease progression or unacceptable toxicity."
+    },
+    "Fewer than 10 bone lesions": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "In patients in the olaparib group in PROfound, incidences of anaemia analysed according to the number of bone metastases at baseline (<10 bone lesions compared with ≥10) suggested no increased risk of anaemia in patients with more baseline bone metastases than those with less."
+    },
+    "10 or more bone lesions": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "In patients in the olaparib group in PROfound, incidences of anaemia analysed according to the number of bone metastases at baseline (<10 bone lesions compared with ≥10) suggested no increased risk of anaemia in patients with more baseline bone metastases than those with less."
+    },
+    "Prior taxane": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "The risk of anaemia was also investigated in patients who had or had not received a prior taxane, and again the risk of anaemia was numerically similar between the two groups: 48% versus 52%"
+    },
+    "No prior taxane": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "The risk of anaemia was also investigated in patients who had or had not received a prior taxane, and again the risk of anaemia was numerically similar between the two groups: 48% versus 52%"
+    },
+    "Germline BRCA1 or BRCA2 (n=42)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1 or BRCA2 alteration",
+      "evidence": "among 42 patients in the olaparib arm identified with either a germline BRCA1 or BRCA2 alteration, 26% of these patients had grade ≥3 anaemia. For the 33 patients in the olaparib arm identified with a somatic BRCA1 or BRCA2 alteration, 18% had grade ≥3 anaemia."
+    },
+    "Somatic BRCA1 or BRCA2 (n=33)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1 or BRCA2 alteration",
+      "evidence": "among 42 patients in the olaparib arm identified with either a germline BRCA1 or BRCA2 alteration, 26% of these patients had grade ≥3 anaemia. For the 33 patients in the olaparib arm identified with a somatic BRCA1 or BRCA2 alteration, 18% had grade ≥3 anaemia."
+    }
+  },
+  "endpoints": {
+    "Anaemia, any grade (grouped term)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently observed AE in the olaparib group was anaemia (50% of all patients) of which 23% were Grade ≥3. For the control group, 15% of all patients were observed with anaemia, 5% at Grade ≥3."
+    },
+    "Anaemia, grade 3 or higher (grouped term)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently observed AE in the olaparib group was anaemia (50% of all patients) of which 23% were Grade ≥3. For the control group, 15% of all patients were observed with anaemia, 5% at Grade ≥3."
+    },
+    "Nausea, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea was observed in 43% of all patients in the olaparib group (2% at Grade ≥3) and 21% of all patients in the control (all at Grade 1 or 2)."
+    },
+    "Fatigue or asthenia, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue/asthenia was observed in 42% of all patients in the olaparib group of which 3% were Grade ≥3, and in 33% of all patients in the control, with 5% of patients at Grade ≥3."
+    },
+    "Decreased appetite, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite occurred in 31% of all patients in the olaparib group of which 2% were Grade ≥3, and in 19% of all patients in the control, of which 1% were Grade ≥3"
+    },
+    "Time to first onset of anaemia": {
+      "decision": "none",
+      "evidence": "For patients receiving olaparib, nausea had the shortest median time to first onset (0.5 months) and anaemia the longest (1.9 months)."
+    },
+    "Time to first onset of nausea": {
+      "decision": "none",
+      "evidence": "For patients receiving olaparib, nausea had the shortest median time to first onset (0.5 months) and anaemia the longest (1.9 months)."
+    },
+    "Anaemia managed with dose interruption": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "the most common treatment option was supportive therapy (78/256, 30%), followed by dose interruptions (67/256, 26%) and dose reductions (42/256, 16%)."
+    },
+    "Anaemia managed with dose reduction": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "the most common treatment option was supportive therapy (78/256, 30%), followed by dose interruptions (67/256, 26%) and dose reductions (42/256, 16%)."
+    },
+    "Blood transfusion or anti-anaemia treatment": {
+      "decision": "none",
+      "evidence": "Supportive therapies consisted of 66 (52%) patients receiving between 1 and 20 (median 3) blood transfusions (red blood cell products and whole blood transfusions) as a concomitant medication and 13 (10%) receiving an erythropoiesis-stimulating agent; in total, 71 (56%) patients had a blood transfusion and/or anti-anaemic treatment."
+    },
+    "Anaemia, any grade, by number of bone metastases": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of anaemia (all grades and Grade≥3) was similar between the two groups: 51% versus 47% and 22% versus 24%, respectively."
+    },
+    "Anaemia, any grade, by prior taxane": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The risk of anaemia was also investigated in patients who had or had not received a prior taxane, and again the risk of anaemia was numerically similar between the two groups: 48% versus 52%"
+    },
+    "Grade 3 or higher anaemia by origin of BRCA alteration": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "among 42 patients in the olaparib arm identified with either a germline BRCA1 or BRCA2 alteration, 26% of these patients had grade ≥3 anaemia. For the 33 patients in the olaparib arm identified with a somatic BRCA1 or BRCA2 alteration, 18% had grade ≥3 anaemia."
+    },
+    "Pneumonitis, all causes": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis (all-causality) was reported in five patients (2%) in the olaparib group and two (1.5%) in the control arm."
+    },
+    "Patients with nausea in the first month": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea in the olaparib group peaked in month 1 (72 patients) and resolved quickly with a substantial drop of 85% by month 2."
+    }
+  }
+}

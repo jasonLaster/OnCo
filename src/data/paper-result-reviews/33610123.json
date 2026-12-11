@@ -1,0 +1,25 @@
+{
+  "pmid": "33610123",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Deaths": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "At this point 106/118 (90%) deaths in arm A and 149/164 (91%) in arm C had occurred."
+    },
+    "Time to first subsequent treatment or death": {
+      "decision": "unsure",
+      "note": "The result reports TFST, but the available evidence did not establish the article's event definition.",
+      "evidence": "Cediranib as a maintenance treatment prolonged the median TFST compared with placebo with a difference in RMST of 5.2 months from 13.2 to 18.5 months. An HR of 0.64 (0.49-0.85) was observed, illustrating that patients on cediranib were delayed going onto a subsequent treatment, LR P value = 0.0014"
+    },
+    "Still on trial drug after 12 months": {
+      "decision": "none",
+      "evidence": "Arm A (118) | Arm B (174) | Arm C (164); On treatment >12 months | 22 (19%) | 31 (18%) | 42 (26%); On treatment >18 months | 6 (5%) | 13 (7%) | 18 (11%)"
+    },
+    "Still on trial drug after 18 months": {
+      "decision": "none",
+      "evidence": "Arm A (118) | Arm B (174) | Arm C (164); On treatment >12 months | 22 (19%) | 31 (18%) | 42 (26%); On treatment >18 months | 6 (5%) | 13 (7%) | 18 (11%)"
+    }
+  }
+}

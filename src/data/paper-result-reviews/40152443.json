@@ -1,0 +1,57 @@
+{
+  "pmid": "40152443",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Breast pathologic complete response on image-guided vacuum-assisted biopsy": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "If no invasive or in situ disease was detected, breast surgery was not performed.",
+      "note": "Breast-only assessment by vacuum-assisted biopsy."
+    },
+    "Axillary pathologic complete response at targeted axillary dissection": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "with no residual nodal disease identified",
+      "note": "Axillary-only assessment after targeted dissection."
+    },
+    "Ipsilateral breast tumor recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary outcome was ipsilateral breast tumor recurrence."
+    },
+    "Recommended for image-guided biopsy during follow-up": {
+      "decision": "none",
+      "evidence": "6 monthly protocol-directed imaging identified 11 patients (35.5%) who were recommended breast (n = 9) or nodal (n = 2) biopsy. In each biopsy, no cancer recurrence was identified, and results were histologically benign and concordant with imaging findings. For these 31 patients"
+    },
+    "Complete radiologic response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "17 patients (34%; 95% CI, 21.2%-48.8%) had a complete radiologic response"
+    },
+    "Final tumor size on post-neoadjuvant imaging": {
+      "decision": "none",
+      "evidence": "The mean (SD) final tumor size on post-NST imaging was 0.90 (0.81) cm"
+    },
+    "Decisional Regret Scale score": {
+      "decision": "none",
+      "evidence": "with a mean (SD) baseline Decisional Regret Scale score of 15.2 (15.9) out of 100. Over time, decisional comfort significantly increased. At 5 years, the mean (SD) Decisional Regret Scale score was 2.5 (3.8), significantly lower than baseline."
+    },
+    "FACT-B+4 composite score": {
+      "decision": "none",
+      "evidence": "The mean (SD) FACT-B+4 composite score was 120.7 (14.9) out of 148 at baseline compared with 126.7 (10.6) at 5 years (P = .04)."
+    },
+    "Cosmesis subscore of the Breast Cancer Treatment Outcome Scale": {
+      "decision": "none",
+      "evidence": "with subscores at 5 years indicating greater asymmetry than at baseline (mean [SD], 1.8 [0.6] vs 1.1 [0.2]; P < .001)"
+    },
+    "Circulating tumour cell detection by sampling timepoint": {
+      "decision": "none",
+      "evidence": "CTCs were evaluated in a total of 33 blood samples collected from 13 patients at baseline pCR identification, 6 months, and 12 months. Two patients had CTCs detected at baseline, 2 had CTCs detected at 6 months, and 1 had CTCs detected at 12 months; no patient had CTCs detected at more than 1 point."
+    },
+    "Persistence of TP53 ctDNA at 6 and 12 months": {
+      "decision": "none",
+      "evidence": "ctDNA was measured using targeted sequencing in 30 plasma samples collected from 12 patients at the same points. Two patients had TP53 ctDNA detected at baseline, of whom 1 had an absence and the other persistence of ctDNA at 6 and 12 months. No patient with CTCs detected had ctDNA detected, and vice versa. The detection of CTCs or ctDNA could not be correlated with outcomes, as no patients with a breast pCR had a cancer recurrence."
+    }
+  }
+}

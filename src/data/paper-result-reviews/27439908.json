@@ -1,0 +1,55 @@
+{
+  "pmid": "27439908",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Anti-CD19 CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "anti-CD19 CAR T cells",
+      "evidence": "Infused FRα-specific MOv19-27z CAR T cells mediated significant, albeit modest, reduction in tumor progression compared to the control mice treated with untransduced T cells (p = 0.01) or with anti-CD19 CAR T cells (p = 0.035), as measured by caliper-based tumor size (Fig. 4b)."
+    },
+    "FRα CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "FRα-specific MOv19-27z CAR T cells",
+      "evidence": "Infused FRα-specific MOv19-27z CAR T cells mediated significant, albeit modest, reduction in tumor progression compared to the control mice treated with untransduced T cells (p = 0.01) or with anti-CD19 CAR T cells (p = 0.035), as measured by caliper-based tumor size (Fig. 4b)."
+    },
+    "MDA-231.FRα tumors": {
+      "decision": "not-an-arm",
+      "evidence": "However, the same dose of FRα CAR T cells mediated more effective tumor regression in mice with MDA-231.FRα tumors, despite larger initial tumor burden (Fig. 6c, d)."
+    },
+    "Parental MDA-231 tumors": {
+      "decision": "not-an-arm",
+      "evidence": "BLI confirmed that after treatment with FRα CAR T cells, mice bearing MDA-231.FRα tumors had less residual tumor burden, compared to mice with MDA-231 tumor (Fig. 6b, d), despite beginning therapy with greater tumor burden (Fig. 6b, d)."
+    },
+    "Untransduced T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "untransduced T cells",
+      "evidence": "Infused FRα-specific MOv19-27z CAR T cells mediated significant, albeit modest, reduction in tumor progression compared to the control mice treated with untransduced T cells (p = 0.01) or with anti-CD19 CAR T cells (p = 0.035), as measured by caliper-based tumor size (Fig. 4b)."
+    },
+    "MDA-231.FRα": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "To test this hypothesis, MDA-231 cells were engineered to overexpress human FRα (referred to as MDA-231.FRα)."
+    }
+  },
+  "endpoints": {
+    "Average tumor volume change after FRα CAR T cells": {
+      "decision": "none",
+      "evidence": "On days 60 and 74 after tumor inoculation, the average MDA-231.FRα tumor volume had decreased by 36 and 58 %, respectively, while the average MDA-231 tumor volume increased by 107 and 214 %, respectively (Additional file 4: Figure S4)."
+    },
+    "FRα surface expression after engineered overexpression": {
+      "decision": "none",
+      "evidence": "The MDA-231.FRα cell line exhibited a 19-fold increase in mean fluorescence intensity for FRα expression compared to the parental line (Fig. 5a)."
+    },
+    "Tumor growth by caliper measurement": {
+      "decision": "none",
+      "evidence": "Infused FRα-specific MOv19-27z CAR T cells mediated significant, albeit modest, reduction in tumor progression compared to the control mice treated with untransduced T cells (p = 0.01) or with anti-CD19 CAR T cells (p = 0.035), as measured by caliper-based tumor size (Fig. 4b)."
+    },
+    "Circulating human CD4+ and CD8+ T cells 14 days after the last dose": {
+      "decision": "none",
+      "evidence": "Mice that received FRα-specific MOv19-27z T cells had readily detectable circulating human CD4+ and CD8+ T cells with significantly higher cell counts than those observed in mice treated with anti-CD19 CAR or untransduced T cells (Fig. 4c; p = 0.008 and p = 0.002, respectively)"
+    }
+  }
+}

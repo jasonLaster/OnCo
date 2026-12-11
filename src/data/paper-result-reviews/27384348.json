@@ -1,0 +1,80 @@
+{
+  "pmid": "27384348",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "ctDNA-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "ctDNA was detected postoperatively in 14 of 178 patients (7.9%) not treated with chemotherapy. Radiologic recurrence was detected during follow-up in 11 of these 14 patients (78.6%). Postoperative ctDNA was negative in the remaining 164 of 178 (92.1%) patients, where disease recurrence was documented in 16 (9.8%) patients."
+    },
+    "ctDNA-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "ctDNA was detected postoperatively in 14 of 178 patients (7.9%) not treated with chemotherapy. Radiologic recurrence was detected during follow-up in 11 of these 14 patients (78.6%). Postoperative ctDNA was negative in the remaining 164 of 178 (92.1%) patients, where disease recurrence was documented in 16 (9.8%) patients."
+    },
+    "CEA elevated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CEA",
+      "evidence": "Among all patients not treated with adjuvant chemotherapy, CEA was elevated postoperatively in 2 of 27 cases (7.4%) that recurred and in 5 of 151 cases (3.3%) that did not recur."
+    },
+    "CEA not elevated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CEA",
+      "evidence": "Among all patients not treated with adjuvant chemotherapy, CEA was elevated postoperatively in 2 of 27 cases (7.4%) that recurred and in 5 of 151 cases (3.3%) that did not recur."
+    },
+    "T4": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "T stage, T3 versus T4 | 4.0 | 1.7–9.5 | 0.002 | 8.1 | 3.1–21 | <0.001"
+    },
+    "T3": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "T stage, T3 versus T4 | 4.0 | 1.7–9.5 | 0.002 | 8.1 | 3.1–21 | <0.001"
+    },
+    "High clinicopathologic risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "When considering all pathological factors, patients with high clinicopathologic risk had a worse RFS than patients with low clinicopathologic risk (HR, 3.3; 95% CI, 1.6 to 7.0; P = 0.002) (Fig. 2B)."
+    },
+    "Low clinicopathologic risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "When considering all pathological factors, patients with high clinicopathologic risk had a worse RFS than patients with low clinicopathologic risk (HR, 3.3; 95% CI, 1.6 to 7.0; P = 0.002) (Fig. 2B)."
+    },
+    "ctDNA-positive after chemotherapy": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Overall, ctDNA positivity immediately after completion of chemotherapy was associated with poorer RFS (HR, 11; 95% CI, 1.8 to 68; P = 0.001) (Fig. 3G)."
+    },
+    "ctDNA-negative after chemotherapy": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Overall, ctDNA positivity immediately after completion of chemotherapy was associated with poorer RFS (HR, 11; 95% CI, 1.8 to 68; P = 0.001) (Fig. 3G)."
+    }
+  },
+  "endpoints": {
+    "ctDNA detected after surgery": {
+      "decision": "none",
+      "evidence": "Twenty of these 230 patients (8.7%) harbored the tumor-specific mutation in their plasma (ctDNA-positive) 4 to 10 weeks after surgery, hereafter termed “postoperatively.”"
+    },
+    "CEA elevated after surgery": {
+      "decision": "none",
+      "evidence": "Among all patients not treated with adjuvant chemotherapy, CEA was elevated postoperatively in 2 of 27 cases (7.4%) that recurred and in 5 of 151 cases (3.3%) that did not recur."
+    },
+    "Marker positive up to or at radiologic recurrence": {
+      "decision": "none",
+      "evidence": "ctDNA was more frequently positive (23 of 27) than CEA elevation (11 of 27) at the time of radiologic recurrence (85% versus 41%; P = 0.002). The time between ctDNA detection and radiologic recurrence (median, 167 days; IQR, 81 to 279 days) was significantly longer than the time between CEA elevation and radiologic recurrence (median, 61 days; IQR, 0 to 207 days; P = 0.04) (Fig. 4B)."
+    },
+    "Lead time before radiologic recurrence": {
+      "decision": "none",
+      "evidence": "ctDNA was more frequently positive (23 of 27) than CEA elevation (11 of 27) at the time of radiologic recurrence (85% versus 41%; P = 0.002). The time between ctDNA detection and radiologic recurrence (median, 167 days; IQR, 81 to 279 days) was significantly longer than the time between CEA elevation and radiologic recurrence (median, 61 days; IQR, 0 to 207 days; P = 0.04) (Fig. 4B)."
+    }
+  }
+}

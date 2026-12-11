@@ -1,0 +1,49 @@
+{
+  "pmid": "38055253",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Pegylated liposomal doxorubicin": {
+      "decision": "not-an-arm",
+      "evidence": "Type of chemotherapy; Pegylated liposomal doxorubicin 163 118 0.53 (0.37–0.77) 71 0.60 (0.37–0.96)",
+      "note": "Investigator’s choice chemotherapy subgroup, not separately randomized."
+    },
+    "Paclitaxel": {
+      "decision": "not-an-arm",
+      "evidence": "Type of chemotherapy; Paclitaxel 185 142 0.78 (0.56–1.08) 80 0.85 (0.55–1.32)",
+      "note": "Investigator’s choice chemotherapy subgroup, not separately randomized."
+    },
+    "Topotecan": {
+      "decision": "not-an-arm",
+      "evidence": "Type of chemotherapy; Topotecan 105 82 0.67 (0.43–1.04) 53 0.50 (0.29–0.87)",
+      "note": "Investigator’s choice chemotherapy subgroup, not separately randomized."
+    }
+  },
+  "endpoints": {
+    "CA-125 response": {
+      "decision": "none",
+      "evidence": "Participants with response — no./total no. 105/181 47/155"
+    },
+    "Ocular adverse events, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In the MIRV group, ocular adverse events occurred in 122 participants (56.0%)"
+    },
+    "Discontinued because of ocular adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "A total of 4 participants (1.8%) discontinued MIRV owing to ocular adverse events."
+    },
+    "Previous lines of systemic therapy": {
+      "decision": "none",
+      "evidence": "Previous exposure — no. (%); Bevacizumab 138 (60.8) 143 (63.3); PARP inhibitor 124 (54.6) 127 (56.2); Previous lines of systemic therapy: 1 29 (12.8) 34 (15.0); 2 90 (39.6) 88 (38.9); 3 108 (47.6) 104 (46.0); MIRV (N = 227) Chemotherapy (N = 226)"
+    },
+    "Previous bevacizumab": {
+      "decision": "none",
+      "evidence": "Previous exposure — no. (%); Bevacizumab 138 (60.8) 143 (63.3); PARP inhibitor 124 (54.6) 127 (56.2); Previous lines of systemic therapy: 1 29 (12.8) 34 (15.0); 2 90 (39.6) 88 (38.9); 3 108 (47.6) 104 (46.0); MIRV (N = 227) Chemotherapy (N = 226)"
+    },
+    "Previous PARP inhibitor": {
+      "decision": "none",
+      "evidence": "Previous exposure — no. (%); Bevacizumab 138 (60.8) 143 (63.3); PARP inhibitor 124 (54.6) 127 (56.2); Previous lines of systemic therapy: 1 29 (12.8) 34 (15.0); 2 90 (39.6) 88 (38.9); 3 108 (47.6) 104 (46.0); MIRV (N = 227) Chemotherapy (N = 226)"
+    }
+  }
+}

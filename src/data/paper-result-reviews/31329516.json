@@ -1,0 +1,33 @@
+{
+  "pmid": "31329516",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Radiographic progression or death events": {
+      "decision": "unsure",
+      "note": "This row counts rPFS events. The canonical registry’s radiographic progression-free survival ID describes the time-to-event measure.",
+      "evidence": "At data cutoff, 292 radiographic disease progression events or deaths without radiographic disease progression within 24 weeks of treatment discontinuation had occurred (enzalutamide plus ADT, n = 91 [15.9%]; placebo plus ADT, n = 201 [34.9%]; Table 2)."
+    },
+    "Time to initiation of new antineoplastic therapy": {
+      "decision": "unsure",
+      "note": "The extract describes initiation of a new agent. It does not establish if treatment is the first subsequent systemic therapy.",
+      "evidence": "Although the median time to initiation of a new antineoplastic agent of 30.2 months in the enzalutamide arm is not a reliable estimate because it resulted from an event observed in the only remaining patient at risk, the treatment effect was robust, as evidenced by the HR of 0.28 (95% CI, 0.20 to 0.40; P < .001)."
+    },
+    "Time to PSA progression": {
+      "decision": "none",
+      "evidence": "Median time to PSA progression (months) | NR | NR | 0.19 (0.13 to 0.26) | < .001"
+    },
+    "Time to first symptomatic skeletal event": {
+      "decision": "none",
+      "evidence": "Median time to first SSE, months | NR | NR | 0.52 (0.33 to 0.80) | .0026"
+    },
+    "Time to castration resistance": {
+      "decision": "none",
+      "evidence": "Median time to castration resistance, months | NR | 13.8 | 0.28 (0.22 to 0.36) | < .001"
+    },
+    "PSA below 0.2 ng/mL": {
+      "decision": "none",
+      "evidence": "PSA undetectable (< 0.2 ng/mL) rate | 348 (68.1) | 89 (17.6) | < .001"
+    }
+  }
+}

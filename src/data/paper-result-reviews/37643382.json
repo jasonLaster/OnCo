@@ -1,0 +1,46 @@
+{
+  "pmid": "37643382",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Time to first subsequent therapy or death": {
+      "decision": "unsure",
+      "note": "The result reports TFST, but the available evidence did not establish the article's event definition.",
+      "evidence": "TFST numerically favored atezolizumab in the ITT population (HR, 0.84; 95% CI, 0.70 to 1.01; median 14.6 months with atezolizumab v 12.5 months with placebo) but there was negligible difference in the PD-L1–positive population (HR, 0.97; 95% CI, 0.71 to 1.32; median, 17.5 v 15.2 months"
+    },
+    "Time to second subsequent therapy or death": {
+      "decision": "none",
+      "evidence": "The TSST HR was 0.82 (95% CI, 0.67 to 1.01), with median values of 23.9 versus 21.4 months in the atezolizumab versus placebo arms, respectively."
+    },
+    "Without a second subsequent therapy or death": {
+      "decision": "none",
+      "evidence": "(85% v 83%, respectively, at 1 year; 49% v 43%, respectively, at 2 years; 31% v 19%, respectively, at 3 years)"
+    },
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The frequency of grade ≥3 AEs was similar in the atezolizumab and placebo groups (88% v 87%, respectively); treatment-related grade ≥3 AEs occurred in 33% versus 35%, respectively. AEs were fatal in 14 (3%) atezolizumab-treated patients and five (2%) placebo-treated patients."
+    },
+    "Discontinued atezolizumab or placebo because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "A higher proportion of patients discontinued atezolizumab than placebo because of AEs (25% v 18%, respectively)"
+    },
+    "Previous chemotherapy lines": {
+      "decision": "none",
+      "evidence": "ITT Population: Atezolizumab (n = 410) | Placebo (n = 204); No. of previous chemotherapy lines: 1 307 (75) 147 (72); 2 103 (25) 57 (28); Last line of therapy: Platinum 410 (100) 204 (100); Bevacizumab 203 (50) 107 (52); Maintenance PARP inhibitor 74 (18) 40 (20); Germline/somatic BRCA status: Mutated 40 (10) 32 (16)"
+    },
+    "Bevacizumab in the last line of therapy": {
+      "decision": "none",
+      "evidence": "ITT Population: Atezolizumab (n = 410) | Placebo (n = 204); No. of previous chemotherapy lines: 1 307 (75) 147 (72); 2 103 (25) 57 (28); Last line of therapy: Platinum 410 (100) 204 (100); Bevacizumab 203 (50) 107 (52); Maintenance PARP inhibitor 74 (18) 40 (20); Germline/somatic BRCA status: Mutated 40 (10) 32 (16)"
+    },
+    "Maintenance PARP inhibitor in the last line of therapy": {
+      "decision": "none",
+      "evidence": "ITT Population: Atezolizumab (n = 410) | Placebo (n = 204); No. of previous chemotherapy lines: 1 307 (75) 147 (72); 2 103 (25) 57 (28); Last line of therapy: Platinum 410 (100) 204 (100); Bevacizumab 203 (50) 107 (52); Maintenance PARP inhibitor 74 (18) 40 (20); Germline/somatic BRCA status: Mutated 40 (10) 32 (16)"
+    },
+    "BRCA mutation, germline or somatic": {
+      "decision": "none",
+      "evidence": "ITT Population: Atezolizumab (n = 410) | Placebo (n = 204); No. of previous chemotherapy lines: 1 307 (75) 147 (72); 2 103 (25) 57 (28); Last line of therapy: Platinum 410 (100) 204 (100); Bevacizumab 203 (50) 107 (52); Maintenance PARP inhibitor 74 (18) 40 (20); Germline/somatic BRCA status: Mutated 40 (10) 32 (16)"
+    }
+  }
+}

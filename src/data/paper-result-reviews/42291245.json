@@ -1,0 +1,43 @@
+{
+  "pmid": "42291245",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "High mean expression of the 30-gene panel": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Kaplan-Meier RFS analysis identified better survival with high expression of the gene markers and vice versa. (Figure 5A; log-rank P value = 0.011; HR: 0.52)"
+    },
+    "High FOXM1 expression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "FOXM1",
+      "evidence": "|  FOXM1 | Forkhead box M1 | The protein encoded by this gene is a transcriptional activator involved in cell proliferation. | 1.65 (1.49-1.83) |"
+    },
+    "High CCNB1 expression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CCNB1",
+      "evidence": "|  CCNB1 | Cyclin B1 | The protein encoded by this gene is a regulatory protein involved in mitosis. | 1.52 (1.31-1.78) | 3.8e-08  |"
+    },
+    "High CCNA2 expression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CCNA2",
+      "evidence": "|  CCNA2 | Cyclin A2 | The protein encoded by this gene belongs to the highly conserved cyclin family, whose members function as cell cycle regulators. | 1.77 (1.59-1.96) |"
+    },
+    "High TOP2A expression": {
+      "decision": "unsure",
+      "note": "The available extract shows a gene-level hazard ratio but does not contain the TOP2A stratum heading."
+    },
+    "High BIRC5 expression": {
+      "decision": "unsure",
+      "note": "The available extract shows a gene-level hazard ratio but does not contain the BIRC5 stratum heading."
+    }
+  },
+  "endpoints": {
+    "Expression of the 30 panel genes in chemosensitive versus chemoresistant tumor cells": {
+      "decision": "none",
+      "evidence": "Additionally, the top 30 TIL-based markers established through our rigorous feature selection pipeline showed higher expression in the chemosensitive group of cells than the chemoresistant ones (Figure 5B; Wilcoxon test P value < 0.05)."
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "pmid": "31337882",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "path_MLH1 female carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MLH1"
+    },
+    "path_MLH1 male carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MLH1"
+    },
+    "path_MLH1 carriers, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "There were 2607 (41.1%) path_MLH1 carriers, 2495 (39.3%) path_MSH2, 841 (13.2%) path_MSH6, and 407 (6.4%) path_PMS2 (Table S3)",
+      "biomarker": "path_MLH1"
+    },
+    "path_MSH2 female carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MSH2"
+    },
+    "path_MSH2 male carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MSH2"
+    },
+    "path_MSH2 carriers, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "There were 2607 (41.1%) path_MLH1 carriers, 2495 (39.3%) path_MSH2, 841 (13.2%) path_MSH6, and 407 (6.4%) path_PMS2 (Table S3)",
+      "biomarker": "path_MSH2"
+    },
+    "path_MSH6 female carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MSH6"
+    },
+    "path_MSH6 male carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "biomarker": "path_MSH6"
+    },
+    "path_MSH6 carriers, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "There were 2607 (41.1%) path_MLH1 carriers, 2495 (39.3%) path_MSH2, 841 (13.2%) path_MSH6, and 407 (6.4%) path_PMS2 (Table S3)",
+      "biomarker": "path_MSH6"
+    },
+    "path_PMS2 female carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "path_PMS2",
+      "evidence": "except path_PMS2 where cancer other than gynecological and prostate are combined for both genders"
+    },
+    "path_PMS2 male carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "path_PMS2",
+      "evidence": "except path_PMS2 where cancer other than gynecological and prostate are combined for both genders"
+    },
+    "path_PMS2 carriers, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "There were 2607 (41.1%) path_MLH1 carriers, 2495 (39.3%) path_MSH2, 841 (13.2%) path_MSH6, and 407 (6.4%) path_PMS2 (Table S3)",
+      "biomarker": "path_PMS2"
+    },
+    "Newly recruited validation cohort": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "cohort of 3527 path_MMR carriers newly recruited to PLSD"
+    },
+    "Earlier cohort": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "the original PLSD cohort"
+    },
+    "Male carriers": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "3480 females and 2870 males"
+    },
+    "Female carriers": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "3480 females and 2870 males"
+    }
+  },
+  "endpoints": {
+    "Any first cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Colorectal cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Endometrial cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Ovarian cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Cancer of the stomach, small bowel, bile duct, gallbladder or pancreas": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Cancer of the ureter or kidney": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Urinary bladder cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Prostate cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Breast cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Brain cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (% [95% CI])"
+    },
+    "Crude survival after colon cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after rectal and sigmoid cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after endometrium cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after ovarian cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after ureter and kidney cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after urinary bladder cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after prostate cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after breast cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after stomach cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after small bowel cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after biliary tract cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Crude survival after pancreas cancer": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Survival after cancer was estimated by the Kaplan–Meier survival function as crude survival from age at diagnosis until last observation or death.",
+      "note": "The authors also censored earlier-onset, more frequent cancers at diagnosis of selected less-frequent cancers."
+    },
+    "Any first cancer by age 70, path_MSH6 males against females": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The overall penetrance for path_MSH6 variants was significantly lower in males than females"
+    },
+    "First colorectal cancer, validation cohort": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (%(95% CI))"
+    },
+    "Cumulative colorectal cancer risk for each mismatch repair gene, validation cohort against the earlier cohort": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "cumulative risk for CRC for each MMR gene"
+    },
+    "Organ of cancers detected during prospective observation": {
+      "decision": "none",
+      "evidence": "% of all cancers"
+    },
+    "Annual incidence of first colorectal cancer, attained age 25 to 29 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 30 to 34 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 35 to 39 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 40 to 44 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 45 to 49 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 50 to 54 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 55 to 59 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 60 to 64 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 65 to 69 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 70 to 74 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colorectal cancer, attained age 75 to 79 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "First colorectal cancer, earlier cohort, corrected figures": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Cumulative incidence at age (%(95% CI))"
+    },
+    "Annual incidence of first colon cancer, attained age 25 to 29 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 30 to 34 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 35 to 39 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 40 to 44 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 45 to 49 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 50 to 54 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 55 to 59 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 60 to 64 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 65 to 69 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 70 to 74 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first colon cancer, attained age 75 to 79 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 25 to 29 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 30 to 34 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 35 to 39 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 40 to 44 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 45 to 49 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 50 to 54 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 55 to 59 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 60 to 64 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 65 to 69 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 70 to 74 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    },
+    "Annual incidence of first rectal or sigmoid cancer, attained age 75 to 79 years": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Time to first cancer after inclusion was calculated for each organ or groups of organs."
+    }
+  }
+}

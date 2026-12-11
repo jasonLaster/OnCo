@@ -3974,7 +3974,45 @@
      }
     ],
     "assumption": "Accept with at least 30 responses among 63. At exactly seven responses in stage one, the continuation and stopping rules in the paper conflict."
-   }
+   },
+   "allocation": {
+    "method": "non-randomized",
+    "masking": "open-label",
+    "designType": "single-arm"
+   },
+   "arms": [
+    {
+     "name": "Neoadjuvant paclitaxel and carboplatin followed by dose-dense EC",
+     "role": "single-arm",
+     "kind": "regimen",
+     "regimen": [
+      {
+       "agent": "Paclitaxel",
+       "dose": "80 mg/m²",
+       "schedule": "Weekly for 12 weeks",
+       "timing": "Concurrent with carboplatin"
+      },
+      {
+       "agent": "Carboplatin",
+       "dose": "AUC 2",
+       "schedule": "Weekly for 12 weeks",
+       "timing": "Concurrent with paclitaxel"
+      },
+      {
+       "agent": "Epirubicin",
+       "dose": "90 mg/m²",
+       "schedule": "Every 2 weeks for four cycles",
+       "timing": "After paclitaxel and carboplatin"
+      },
+      {
+       "agent": "Cyclophosphamide",
+       "dose": "600 mg/m²",
+       "schedule": "Every 2 weeks for four cycles",
+       "timing": "After paclitaxel and carboplatin"
+      }
+     ]
+    }
+   ]
   },
   "endpoints": [
    {
@@ -4146,6 +4184,13 @@
   },
   "trials": [
    "nct01815242"
+  ],
+  "unshownClaims": [
+   {
+    "claim": "The authors said analyses of BRCA1 status, BRCA-ness, and PAM-50 subtyping were ongoing at publication.",
+    "status": "planned-not-reported",
+    "quote": "Another limitation of our study is that analysis of BRCA1 status, which is extensively under discussion as a predictive marker for platinum efficacy (28), as well as BRCA-ness status and PAM-50-based subtyping, is still ongoing and will be reported later."
+   }
   ]
  },
  {
@@ -4552,7 +4597,9 @@
    "sampleSize": {
     "margin": -1.9,
     "marginScale": "percentage-points",
-    "sidedness": "one-sided"
+    "sidedness": "one-sided",
+    "target": 212,
+    "assumption": "Lesions required to assess non-inferiority for 16-gauge and coaxial-guided biopsies"
    },
    "allocation": {
     "method": "randomized",
@@ -4574,7 +4621,29 @@
       ]
      }
     ]
-   }
+   },
+   "arms": [
+    {
+     "name": "14-gauge core biopsy with coaxial guidance",
+     "role": "active-comparator",
+     "kind": "procedure"
+    },
+    {
+     "name": "14-gauge core biopsy without coaxial guidance",
+     "role": "active-comparator",
+     "kind": "procedure"
+    },
+    {
+     "name": "16-gauge core biopsy with coaxial guidance",
+     "role": "experimental",
+     "kind": "procedure"
+    },
+    {
+     "name": "16-gauge core biopsy without coaxial guidance",
+     "role": "experimental",
+     "kind": "procedure"
+    }
+   ]
   }
  },
  {
@@ -7633,14 +7702,8 @@
       "label": "Non-TNBC",
       "n": 18
      }
-    ]
-   },
-   {
-    "name": "Breast cancer fresh-tissue sequencing cohort",
-    "role": "study-cohort",
-    "from": "Kyushu University and Fukuoka General Cancer Clinic",
-    "n": 31,
-    "unit": "patients"
+    ],
+    "from": "Kyushu University and Fukuoka General Cancer Clinic"
    },
    {
     "name": "Chemo-refractory metastatic TNBC patient for ex vivo autologous CTL induction",

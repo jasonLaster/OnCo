@@ -24,6 +24,7 @@ import { metastaticProstate } from "./metastatic-prostate";
 import { ovarianMaintenance } from "./ovarian-maintenance";
 import { glioblastomaMgmt } from "./glioblastoma-mgmt";
 import { colonAdjuvant } from "./colon-adjuvant";
+import { myelomaTreatment } from "./myeloma-treatment";
 import { melanomaIo } from "./melanoma-io";
 
 /**
@@ -52,6 +53,7 @@ export const namedSlices = [
   ["incidental-gallbladder", incidentalGallbladder],
   ["glioblastoma-mgmt", glioblastomaMgmt],
   ["melanoma-io", melanomaIo],
+  ["myeloma-treatment", myelomaTreatment],
 ] as const;
 
 const slices = namedSlices.map(([, slice]) => slice);

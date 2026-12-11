@@ -219,6 +219,18 @@ export const DIMENSIONS = {
   psmaPet: ["positive", "negative"],
   /** PROfound cohort A was BRCA1, BRCA2 or ATM. Cohort B had one of twelve other repair genes. */
   hrrAlteration: ["brca1-brca2-atm", "other-hrr", "none-detected"],
+  // Myeloma. Each prior-line count can sit in more than one trial's entry window.
+  myelomaSetting: ["newly-diagnosed", "relapsed-refractory"],
+  myelomaTransplant: ["eligible", "ineligible", "deferred"],
+  myelomaAge: ["18-70", "71-79", "80", "over-80"],
+  myelomaFrailty: ["fit-or-intermediate", "frail"],
+  priorMyelomaLines: ["one", "two", "three", "four", "five-or-more"],
+  lenalidomideRefractory: ["yes", "no"],
+  // All three classes means a proteasome inhibitor, an immunomodulatory drug and an anti-CD38 antibody.
+  myelomaExposure: ["pi-imid-only", "triple-class", "triple-class-refractory", "other"],
+  lastRegimenRefractory: ["yes", "no"],
+  priorBcma: ["none", "car-t", "adc", "car-t-and-adc", "bispecific-or-other"],
+
   // Cutaneous melanoma (src/data/reasoning/melanoma-io). `clinicalStage` and `phase` carry over.
   /** BRAF V600 mutation in the tumour, by the assay each trial required. Untested leaves the dimension open. */
   brafV600: ["mutant", "wild-type"],

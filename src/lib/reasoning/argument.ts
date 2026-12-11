@@ -56,6 +56,8 @@ export const ENDPOINTS = [
   "radiographic-progression-free-survival", "psa-response",
   // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
   "major-pathologic-response",
+  // Myeloma response depth and measurable residual disease have different denominators and criteria.
+  "objective-response", "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

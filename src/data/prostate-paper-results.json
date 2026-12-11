@@ -5143,7 +5143,7 @@
   {
    "kind": "observed-proportion",
    "endpoint": "Disease progression at 6 months, composite",
-   "endpointDefinition": "PSA rise of at least 2 ng (printed as ng/dL) and 25% above nadir, radiologic or symptomatic progression, start of androgen deprivation for any reason, death, or withdrawal",
+   "endpointDefinition": "PSA progression, radiologic or symptomatic progression, start of androgen deprivation for any reason, death, or withdrawal after randomization. PSA rise of at least 25% above nadir and at least 2 ng/mL in the registered protocol, confirmed at least four weeks later. The outcome article prints 2 ng/dL.",
    "endpointType": "clinical",
    "analysis": "primary",
    "assessment": "6 months",
@@ -5180,11 +5180,21 @@
    "source": {
     "section": "full-text",
     "text": "The proportion of men with disease progression by composite end point at 6 months was 7 of 36 patients (19%; 95% CI, 9.6-35.4) treated with SABR and 11 of 18 patients (61%; 95% CI, 38.5-79.6) in the observation arm (P = .005)."
+   },
+   "context": {
+    "text": "a ≥25% increase in PSA from nadir (and by ≥2 ng/mL), requiring confirmation ≥4 weeks later (PCWG2 criteria)",
+    "location": "NCT02680587 registered protocol, §9.6.2"
+   },
+   "sourceConflict": {
+    "text": "a PSA rise of at least 2 ng/dL (to convert to micrograms per liter, multiply by 0.01) and 25% above nadir",
+    "location": "Outcome article, Methods",
+    "note": "The registered protocol gives ng/mL. The published report has a different unit and does not explain the discrepancy."
    }
   },
   {
    "kind": "observed-proportion",
    "endpoint": "PSA progression at 6 months",
+   "endpointDefinition": "PSA rise of at least 25% above nadir and at least 2 ng/mL in the registered protocol, confirmed at least four weeks later. The outcome article prints 2 ng/dL.",
    "endpointType": "surrogate",
    "analysis": "secondary",
    "assessment": "6 months",
@@ -5219,6 +5229,15 @@
    "source": {
     "section": "full-text",
     "text": "The proportion of participants with disease progression by PSA level at 6 months was 4 of 36 patients (11%; 95% CI, 3.9-26.1) treated with SABR and 9 of 18 patients (50%; 95% CI, 29.1-70.9) in the observation arm (P = .005)."
+   },
+   "context": {
+    "text": "a ≥25% increase in PSA from nadir (and by ≥2 ng/mL), requiring confirmation ≥4 weeks later (PCWG2 criteria)",
+    "location": "NCT02680587 registered protocol, §9.6.2"
+   },
+   "sourceConflict": {
+    "text": "a PSA rise of at least 2 ng/dL (to convert to micrograms per liter, multiply by 0.01) and 25% above nadir",
+    "location": "Outcome article, Methods",
+    "note": "The registered protocol gives ng/mL. The published report has a different unit and does not explain the discrepancy."
    }
   },
   {

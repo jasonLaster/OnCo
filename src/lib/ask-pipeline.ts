@@ -10,6 +10,7 @@ import { retrieveIds, type Source } from "./ask";
 import { analyseQuestion, kindPriority, prepareIndex, type Analysis } from "./ask-intent";
 import { batchFromQuestion, composeTemplated, regionDrugs, regionFromQuestion, trialsOf, type AskAnswer, type AskEntityRecord } from "./ask-compose";
 import type { AskIndex, AskIndexEntry } from "./ask-index";
+import { matchReasoningForQuestion, type ReasoningAskIndex } from "./ask-reasoning";
 import type { Region } from "@/data/regional-approvals";
 
 /** Question words that say nothing about which journal is meant. */
@@ -58,6 +59,11 @@ export type AskDeps = {
   pin?: string;
   /** Set false to ignore curated question pairs (used to measure the pipeline without them). Default true. */
   usePairs?: boolean;
+  /**
+   * The structured reasoning index (src/lib/ask-reasoning.ts). Optional: without it Ask answers exactly as before and
+   * nothing about the argument graph is loaded or computed.
+   */
+  reasoning?: ReasoningAskIndex;
   onStep?: (step: string) => void;
 };
 
@@ -183,5 +189,9 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
     pair: a.pair ? { question: a.pair.pair.q, source: a.pair.pair.source === "benchmark" ? "open benchmark" : "questions to ask your oncologist" } : undefined,
   });
   const consulted: Source[] = [...loaded.values()].map((r) => ({ id: r.entity.id, kind: r.entity.kind, name: r.entity.name, route: r.route }));
-  return { ...answer, analysis: a, consulted };
+  // The records the question itself named (not the ones retrieval added) decide whether the reasoning card applies.
+  const reasoning = deps.reasoning
+    ? matchReasoningForQuestion(question, a.entities.filter((r) => r.strong).map((r) => r.entry.id), deps.reasoning, { intent: a.intent })
+    : undefined;
+  return { ...answer, ...(reasoning ? { reasoning } : {}), analysis: a, consulted };
 }

@@ -15,6 +15,7 @@ import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from ".
 import { INTENT_LABEL, type Intent } from "./ask-intent";
 import { GRADE_META, gradeFromTags, type EvidenceGrade } from "./complementary";
 import { tokenize } from "./semantic";
+import type { ReasoningCard } from "./ask-reasoning";
 import type { Kind } from "./kinds";
 import { REGION_META, REGIONS, regionalApprovals, type Region, type RegionalEntry } from "@/data/regional-approvals";
 import { SURVIVAL_SITES } from "@/data/survival-map";
@@ -66,6 +67,12 @@ export type AskAnswer = Answer & {
   /** One line on how the answer was built. */
   method: string;
   pair?: { question: string; source: string };
+  /**
+   * What the argument graph says about the drugs, trials and cancers the question named: certainty, open doubts, the
+   * latest data cut, ongoing trials. Present only when the pipeline was given a reasoning index and the question matched
+   * with high precision; it sits beside the answer and never changes a sentence of it.
+   */
+  reasoning?: ReasoningCard;
 };
 
 export type ComposeInput = {

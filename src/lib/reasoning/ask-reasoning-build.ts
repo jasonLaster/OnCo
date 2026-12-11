@@ -1,0 +1,304 @@
+import type { ArgumentGraph, Claim } from "./argument";
+import type { DecisionModel } from "./decision";
+import { interventionDrugs } from "./intervention";
+import { ASK_ALIASES } from "../ask-lexicon";
+import {
+  OTHER_CANCER, normalise, preparedTerms, scanTerms, tokensOf,
+  type ReasoningAskIndex, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm,
+} from "../ask-reasoning";
+
+/**
+ * Distils the argument graph into the compact index Ask OnCo reads (src/lib/ask-reasoning.ts). Server and build time
+ * only: it takes the graph and the decision models as arguments, so nothing here imports the corpus or the paper
+ * results, and a browser bundle that imports the matcher never reaches this file.
+ *
+ * Nothing in the index is written by hand. Tiers and ledgers are `ArgumentGraph.gradeClaim`; the pairs are
+ * `compareOptions` read for each model's own situation, with the combination warnings of `validatePlan`; the latest
+ * cut of a result is the end of its `supersedes` chain; ongoing trials are those a claim's registry searches recorded.
+ */
+
+/** The fields of a corpus record the builder reads. `graph()` satisfies it. */
+export type CorpusEntity = { id: string; kind: string; name: string; aka?: string[]; brand?: string; code?: string; nct?: string; technologies?: string[]; year?: number; pmid?: string };
+export type ReasoningCorpus = { get(id: string): CorpusEntity | undefined; kind(k: string): CorpusEntity[] };
+
+/** Claim kinds the card can show. Practice claims quote a guideline or a label and carry no certainty of evidence. */
+const SHOWN_KINDS = new Set<Claim["kind"]>(["effect", "absence", "safety", "rate", "prognosis", "translation"]);
+const cap = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…`);
+const unique = <T,>(xs: readonly T[]): T[] => [...new Set(xs)];
+const sortedKey = (xs: readonly string[]) => unique(xs).sort().join("+");
+
+/** Phrases a record is called by: its name, aliases, brand, code and the curated Ask aliases, each with a parenthetical abbreviation split out. */
+function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
+  const raw = [e?.name, ...(e?.aka ?? []), ...(e?.brand?.split(/[,;/]/) ?? []), ...(e?.code?.split(/[,;]/) ?? []), ...(ASK_ALIASES[id] ?? [])].filter((x): x is string => !!x);
+  const out: string[] = [];
+  for (const r of raw) {
+    out.push(r.replace(/\s*\([^)]*\)\s*/g, " ").trim());
+    for (const m of r.matchAll(/\(([^)]+)\)/g)) out.push(m[1]);
+    if (/ \/ | - /.test(r)) out.push(...r.split(/ \/ | - /).map((x) => x.replace(/\s*\([^)]*\)\s*/g, " ").trim()));
+  }
+  return unique(out.map((x) => x.trim()).filter(Boolean));
+}
+
+const STOPPY = /^(?:the|a|an|of|and|or|in|for|with|to|trial|study|cancer|drug|therapy)$/;
+/** A phrase that begins or ends on one of these is a fragment of a longer name ("and adc payloads"), not a name. */
+const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
+
+/**
+ * Trial names that are ordinary English words (or a person's name). Written in lower case in a question they are as
+ * likely to be the word as the trial, so the matcher takes one only when it is spelled as the trial is, or when a drug
+ * or cancer of the trial's own claims stands beside it.
+ */
+const COMMON_TRIAL_WORDS = new Set(["alex", "alina", "alliance", "altair", "ascent", "atomic", "crown", "dynamic", "emerald", "galaxy", "idea", "impact", "mosaic", "pivot", "polo", "prima", "prospect", "protect", "quasar", "scot", "sins", "solo", "stampede", "vega"]);
+
+const CANCER_WORD = /cancer|carcinoma|tumou?r|neoplasm|malignan|leuk|lymphoma|melanoma|sarcoma|blastoma|myeloma|glioma/i;
+const GENERIC_CANCER = new Set(["adenocarcinoma", "carcinoma", "tumor", "tumour", "neoplasm", "cancer", "adult", "malignancy", "sarcoma"]);
+
+/** Lookup rows for one kind: ambiguous phrases (the same words naming two records) are dropped rather than guessed. */
+function termRows(kind: ReasoningTerm[1], records: Array<{ id: string; phrases: string[]; trial?: boolean }>): ReasoningTerm[] {
+  const owner = new Map<string, Set<string>>();
+  const spelled = new Map<string, string>();
+  for (const r of records) {
+    for (const p of r.phrases) {
+      const n = normalise(p);
+      const toks = n.split(" ").filter(Boolean);
+      if (!toks.length || toks.length > 6 || n.length < 3 || toks.every((t) => STOPPY.test(t)) || /^\d+$/.test(n) || CONNECTIVE.test(toks[0]) || CONNECTIVE.test(toks[toks.length - 1])) continue;
+      (owner.get(n) ?? owner.set(n, new Set()).get(n)!).add(r.id);
+      if (!spelled.has(`${n}|${r.id}`)) spelled.set(`${n}|${r.id}`, p);
+    }
+  }
+  const rows: ReasoningTerm[] = [];
+  for (const [phrase, ids] of owner) {
+    if (ids.size !== 1) continue;
+    const id = [...ids][0];
+    const weak = kind === "trial" && /^[a-z]+$/.test(phrase);
+    rows.push(weak ? [phrase, kind, id, COMMON_TRIAL_WORDS.has(phrase) ? 2 : 1, spelled.get(`${phrase}|${id}`)] : [phrase, kind, id]);
+  }
+  return rows;
+}
+
+/**
+ * What a cancer is called in a question: a name or alias that says "cancer" (or is a tumour word), an acronym in capitals,
+ * or a curated Ask alias. A bare "adult" or "adenocarcinoma" in a record's aliases does not name a cancer.
+ */
+function cancerPhrases(e: CorpusEntity | undefined, id: string): string[] {
+  const curated = new Set((ASK_ALIASES[id] ?? []).map(normalise));
+  return phrasesOf(e, id).filter((p) => {
+    const n = normalise(p);
+    if (curated.has(n)) return !GENERIC_CANCER.has(n);
+    if (GENERIC_CANCER.has(n)) return false;
+    const multi = n.includes(" ");
+    return CANCER_WORD.test(p) || (!multi && /^[A-Z][A-Z0-9]{2,5}$/.test(p));
+  });
+}
+
+function foreignRows(records: Array<{ id: string; phrases: string[] }>): ReasoningTerm[] {
+  // One phrase may name two foreign cancers; it still names a foreign cancer, so collapse the owners.
+  return termRows("cancer", records.flatMap((r) => r.phrases.map((p) => ({ id: OTHER_CANCER, phrases: [p] }))));
+}
+
+/** A readable name for display: a record's name without a trailing parenthetical, or the id spaced out. */
+const displayName = (e: CorpusEntity | undefined, id: string) => (e ? e.name.replace(/\s*\([^)]*\)\s*$/, "").trim() : id.replace(/-/g, " "));
+
+/** Walk `supersedes` back from a head result to count the earlier cuts it replaces. */
+function earlierCuts(g: ArgumentGraph, head: string): number {
+  let n = 0;
+  let cur = (g.results.get(head)?.result as { supersedes?: string } | undefined)?.supersedes;
+  const seen = new Set<string>([head]);
+  while (cur && !seen.has(cur)) { n++; seen.add(cur); cur = (g.results.get(cur)?.result as { supersedes?: string } | undefined)?.supersedes; }
+  return n;
+}
+
+const headOf = (g: ArgumentGraph, resultId: string): string => {
+  let cur = resultId;
+  const seen = new Set<string>();
+  for (let next = g.supersededBy(cur); next && !seen.has(next); next = g.supersededBy(cur)) { seen.add(cur); cur = next; }
+  return cur;
+};
+
+function headline(g: ArgumentGraph, resultId: string): string {
+  const r = g.results.get(resultId)?.result as Record<string, unknown> | undefined;
+  if (!r) return resultId;
+  const parts = [String(r.endpoint ?? "Result")];
+  if (r.kind === "relative-effect" && typeof r.estimate === "number") {
+    const ci = r.confidenceInterval as { levelPercent?: number; lower?: number; upper?: number } | undefined;
+    parts.push(`${String(r.measure ?? "estimate").replace(/-/g, " ")} ${r.estimate}${ci && ci.lower !== undefined && ci.upper !== undefined ? ` (${ci.levelPercent ?? 95}% CI ${ci.lower} to ${ci.upper})` : ""}`);
+  }
+  const f = r.followUp as { statistic?: string; value?: number; unit?: string } | undefined;
+  if (f && typeof f.value === "number") parts.push(`${f.statistic ?? "median"} follow-up ${f.value} ${f.unit ?? ""}`.trim());
+  const cohort = typeof r.cohort === "string" ? g.cohorts.get(r.cohort)?.description : undefined;
+  return `${parts.join(", ")}${cohort && cohort.length <= 90 ? ` — ${cohort}` : ""}`;
+}
+
+export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly DecisionModel[], corpus: ReasoningCorpus): ReasoningAskIndex {
+  const entity = (id: string) => corpus.get(id);
+  const paperYear = new Map<string, number>();
+  for (const p of corpus.kind("paper")) if (p.pmid && p.year) paperYear.set(String(p.pmid), p.year);
+
+  const claimsIn = [...g.claims.values()].filter((c) => SHOWN_KINDS.has(c.kind)).sort((a, b) => a.id.localeCompare(b.id));
+
+  /* ---------------------------------------------------------------- the drug vocabulary */
+  const drugIds = new Set<string>();
+  for (const c of g.claims.values()) interventionDrugs([...c.intervention, ...c.comparator]).forEach((d) => drugIds.add(d));
+  for (const b of g.bindings.values()) interventionDrugs([...b.intervention, ...b.comparator]).forEach((d) => drugIds.add(d));
+  for (const m of models) for (const o of m.options) interventionDrugs(o.intervention).forEach((d) => drugIds.add(d));
+  const drugTerms = termRows("drug", [...drugIds].sort().map((id) => ({ id, phrases: phrasesOf(entity(id), id) })));
+  // A drug with no usable term (a record the corpus lacks) is still matched by its id spelled out.
+  const drugPrepared = preparedTerms(drugTerms);
+
+  /* ---------------------------------------------------------------- claims */
+  // The unanswered questions on the options that cite a claim, kept only when they are about a drug the claim gives
+  // and the same cancer: an option's uncertainty about a different drug is not a question about this claim's evidence.
+  const optionUncertainties = new Map<string, Set<string>>();
+  for (const m of models) for (const o of m.options) {
+    for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) {
+      const set = optionUncertainties.get(a.claim) ?? new Set<string>();
+      o.uncertainties.forEach((u) => set.add(u));
+      optionUncertainties.set(a.claim, set);
+    }
+  }
+  const ongoingOf = (c: Claim) => c.searches.flatMap((s) => s.ongoingTrials ?? []);
+  const trialsOfLines = (c: Claim): string[] => c.evidence.flatMap((l) => {
+    const coh = l.result ? (g.results.get(l.result)?.result as { cohort?: string } | undefined)?.cohort : undefined;
+    return coh ? g.cohortChain(coh).map((x) => g.cohorts.get(x)?.trial).filter((t): t is string => !!t) : [];
+  });
+
+  const supersessionByHead = new Map<string, ReasoningSupersession>();
+  const supersessionFor = (head: string): ReasoningSupersession | undefined => {
+    const hit = supersessionByHead.get(head);
+    if (hit) return hit;
+    const earlier = earlierCuts(g, head);
+    const cited = g.results.get(head);
+    if (!earlier || !cited) return undefined;
+    const coh = (cited.result as { cohort?: string }).cohort;
+    const trial = coh ? g.cohortChain(coh).map((x) => g.cohorts.get(x)?.trial).find((t): t is string => !!t) : undefined;
+    const s: ReasoningSupersession = { trialId: trial ?? coh ?? "", headResultId: head, headPmid: cited.pmid, ...(paperYear.has(cited.pmid) ? { headYear: paperYear.get(cited.pmid) } : {}), earlierCount: earlier, headline: headline(g, head) };
+    supersessionByHead.set(head, s);
+    return s;
+  };
+
+  const claims: ReasoningClaim[] = claimsIn.map((c) => {
+    const grade = g.gradeClaim(c.id);
+    const standing = g.standing(c.id);
+    const chain = [c.id, ...g.premisesOf(c.id)];
+    const defeaters = chain.flatMap((id) => g.defeatersOn(id)).filter((d) => d.status === "open");
+    const lines = c.evidence.filter((l) => l.result && g.results.has(l.result));
+    const heads = unique(lines.map((l) => headOf(g, l.result!)));
+    const statementDrugs = scanTerms(tokensOf(c.statement), drugPrepared).filter((h) => h.kind === "drug").map((h) => h.id);
+    const core = unique(interventionDrugs([...c.intervention, ...c.comparator]));
+    const drugs = unique([...core, ...statementDrugs]);
+    const direct = trialsOfLines(c);
+    const trials = unique(direct.length ? direct : g.premisesOf(c.id).flatMap((p) => trialsOfLines(g.claims.get(p)!)));
+    const endpoints = unique([...(c.outcome ? [c.outcome.endpoint] : []), ...lines.map((l) => g.bindings.get(l.result!)?.endpoint).filter((e): e is NonNullable<typeof e> => !!e)]);
+    const given = interventionDrugs(c.intervention);
+    const openQuestions = [...(optionUncertainties.get(c.id) ?? [])].filter((id) => {
+      const u = g.claims.get(id);
+      return !!u && u.id !== c.id && u.kind === "absence" && u.situation.cancer === c.situation.cancer && interventionDrugs(u.intervention).some((d) => given.includes(d));
+    }).sort();
+    const uncertain = openQuestions.flatMap((id) => ongoingOf(g.claims.get(id)!));
+    const replacing = heads.filter((h) => supersessionFor(h));
+    const stale = lines.filter((l) => headOf(g, l.result!) !== l.result).map((l) => `Cites ${l.result}, an earlier cut; the latest is ${headOf(g, l.result!)}.`);
+    return {
+      id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
+      drugs, ...(core.length < drugs.length ? { core } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
+      downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({ domain: e.domain, steps: e.steps, reason: cap(e.reason, 200), ...(e.status ? { status: e.status } : {}) })),
+      openDefeaters: unique(defeaters.map((d) => d.id)).map((id) => ({ id, statement: cap(defeaters.find((d) => d.id === id)!.statement, 260) })),
+      openDoubts: standing.own.open + standing.inherited.open,
+      cohorts: standing.independentCohorts,
+      heads: replacing, headPmids: unique(heads.map((h) => g.results.get(h)?.pmid).filter((p): p is string => !!p)),
+      openQuestions,
+      ongoingTrials: unique([...ongoingOf(c), ...uncertain]),
+      ...(c.kind === "absence" ? { searches: c.searches.map((x) => ({ registry: x.registry, on: x.on, found: x.found })) } : {}),
+      endpoints,
+      ...(stale.length ? { supersededNote: unique(stale).join(" ") } : {}),
+    };
+  });
+
+  /* ---------------------------------------------------------------- comparisons */
+  const comparisons: ReasoningComparison[] = [];
+  for (const m of models) {
+    const byId = new Map(m.options.map((o) => [o.id, o]));
+    const { pairs } = g.compareOptions(m, m.situation);
+    type Group = { a: string; b: string; drugsA: string[]; drugsB: string[]; relation: "head-to-head" | "incomparable"; claims: Set<string>; conflicts: boolean };
+    const groups = new Map<string, Group>();
+    for (const p of pairs) {
+      const oa = byId.get(p.a)!, ob = byId.get(p.b)!;
+      const da = unique(interventionDrugs(oa.intervention)), db = unique(interventionDrugs(ob.intervention));
+      if (!da.length || !db.length) continue;
+      const [ka, kb] = [sortedKey(da), sortedKey(db)];
+      if (ka === kb) continue;
+      const flip = ka > kb;
+      const [x, y, dx, dy] = flip ? [ob, oa, db, da] : [oa, ob, da, db];
+      const key = `${sortedKey(dx)}|${sortedKey(dy)}`;
+      const g0 = groups.get(key) ?? { a: x.id, b: y.id, drugsA: dx, drugsB: dy, relation: "incomparable" as const, claims: new Set<string>(), conflicts: false };
+      if (p.relation === "head-to-head" && g0.relation === "incomparable") { g0.relation = "head-to-head"; g0.a = x.id; g0.b = y.id; }
+      p.claims.forEach((cid) => g0.claims.add(cid));
+      g0.conflicts ||= x.conflictsWith.includes(y.id) || y.conflictsWith.includes(x.id);
+      groups.set(key, g0);
+    }
+    for (const grp of [...groups.values()].sort((u, v) => `${sortedKey(u.drugsA)}|${sortedKey(u.drugsB)}`.localeCompare(`${sortedKey(v.drugsA)}|${sortedKey(v.drugsB)}`))) {
+      const plan = g.validatePlan(m, m.situation, [grp.a, grp.b]);
+      const untested = plan.combinationWarnings.filter((w) => w.kind === "untested-combination");
+      const safety = plan.combinationWarnings.filter((w) => w.kind === "combination-safety-evidence");
+      const shownIds = new Set(claims.map((c) => c.id));
+      comparisons.push({
+        modelId: m.id, cancer: m.situation.cancer, ...(m.situation.receptorStatus ? { receptor: [...m.situation.receptorStatus] } : {}), ...(m.situation.phase ? { phase: [...m.situation.phase] } : {}),
+        drugsA: grp.drugsA, drugsB: grp.drugsB, labelA: byId.get(grp.a)!.label, labelB: byId.get(grp.b)!.label,
+        relation: grp.relation, headToHeadClaims: [...grp.claims].filter((id) => shownIds.has(id)), conflicts: grp.conflicts,
+        ...(untested.length ? { untestedWarning: { claims: unique(untested.flatMap((w) => w.claims)) } } : {}),
+        ...(safety.length ? { safetyClaims: unique(safety.flatMap((w) => w.claims)) } : {}),
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------- terms */
+  const claimCancers = unique([...claims.map((c) => c.cancer), ...comparisons.map((c) => c.cancer)]);
+  const trialIds = unique(claims.flatMap((c) => c.trials)).sort();
+  const trialTerms = termRows("trial", trialIds.map((id) => {
+    const e = entity(id);
+    const extra = [id.replace(/-/g, " "), e?.nct ?? "", /^nct\d{8}$/.test(id) ? id : ""].filter(Boolean);
+    return { id, phrases: [...phrasesOf(e, id), ...extra], trial: true };
+  }));
+
+  const chainOf = (id: string): string[] => { const out = [id]; for (let p = g.cancerParents.get(id); p && !out.includes(p); p = g.cancerParents.get(p)) out.push(p); return out; };
+  const cancerOwner = new Map<string, string>();
+  const cancerRecords = new Map<string, { id: string; phrases: string[] }>();
+  for (const R of claimCancers) cancerRecords.set(R, { id: R, phrases: cancerPhrases(entity(R), R) });
+  for (const x of corpus.kind("cancer")) {
+    const chain = chainOf(x.id);
+    const descendantOf = claimCancers.filter((R) => chain.includes(R));
+    const ancestorOf = claimCancers.filter((R) => chainOf(R).includes(x.id));
+    const target = descendantOf.length ? descendantOf[0] : ancestorOf.length === 1 ? ancestorOf[0] : undefined;
+    if (!target || cancerOwner.has(x.id)) continue;
+    cancerOwner.set(x.id, target);
+    cancerRecords.get(target)!.phrases.push(...cancerPhrases(x, x.id));
+  }
+  // Cancers the graph does not model are still named, so that a question about melanoma is not read as one about lung cancer.
+  const foreign = corpus.kind("cancer").filter((x) => !cancerOwner.has(x.id) && !claimCancers.includes(x.id)).map((x) => ({ id: OTHER_CANCER, phrases: cancerPhrases(x, x.id) }));
+  const mappedCancerTerms = termRows("cancer", [...cancerRecords.values()]);
+  const mappedPhrases = new Set(mappedCancerTerms.map((t) => t[0]));
+  const cancerTerms = mappedCancerTerms.concat(foreignRows(foreign).filter((t) => !mappedPhrases.has(t[0])));
+
+  const technologyMembers = new Map<string, string[]>();
+  for (const id of [...drugIds].sort()) for (const t of entity(id)?.technologies ?? []) technologyMembers.set(t, [...(technologyMembers.get(t) ?? []), id]);
+  const classes: Record<string, string[]> = {};
+  for (const [t, members] of technologyMembers) if (members.length >= 2 && entity(t)) classes[t] = members;
+  const classTerms = termRows("class", Object.keys(classes).sort().map((id) => ({ id, phrases: phrasesOf(entity(id), id) })));
+
+  // A phrase that names a drug, a cancer or a class is never also a trial: "bevacizumab" and "NSCLC" turn up among trial aliases.
+  const taken = new Set([...drugTerms, ...cancerTerms, ...classTerms].map((t) => t[0]));
+  const terms = [...drugTerms, ...cancerTerms, ...classTerms, ...trialTerms.filter((t) => !taken.has(t[0]))].sort((u, v) => u[0].localeCompare(v[0]) || u[1].localeCompare(v[1]));
+
+  /* ---------------------------------------------------------------- names, supersessions */
+  const names: Record<string, string> = {};
+  const nameIds = unique([
+    ...claims.flatMap((c) => [...c.drugs, ...c.trials, c.cancer]),
+    ...comparisons.flatMap((c) => [...c.drugsA, ...c.drugsB, c.cancer]),
+  ]).sort();
+  for (const id of nameIds) names[id] = displayName(entity(id), id);
+  for (const m of models) names[m.id] = m.title;
+
+  const cited = new Set(claims.flatMap((c) => c.heads));
+  const supersessions = [...supersessionByHead.values()].filter((s) => cited.has(s.headResultId)).sort((u, v) => u.headResultId.localeCompare(v.headResultId));
+
+  return { version: 1, terms, names, classes, claims, comparisons, supersessions };
+}

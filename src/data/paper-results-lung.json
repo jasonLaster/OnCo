@@ -7327,6 +7327,507 @@
     "location": "Supplementary Table 4",
     "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. | | | |\nASCL1 | NEUROD1 | Double- | P value\n| dominant | dominant | negative | | | | | | | | |\n(N = 110) | (N = 27) | (N = 22) | | | | | | | | |\nSCLC type | | | |\nPure | 95 (86) | 24 (89) | 12 (55) | 0.004\nCombined | 15 (14) | 3 (11) | 10 (45) |"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Age",
+   "population": "Small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "measure": "Age",
+   "measureUnit": "years",
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "summary": {
+      "statistic": "mean",
+      "value": 67,
+      "spread": {
+       "type": "range",
+       "lower": 41,
+       "upper": 91
+      }
+     }
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "summary": {
+      "statistic": "mean",
+      "value": 70,
+      "spread": {
+       "type": "range",
+       "lower": 57,
+       "upper": 89
+      }
+     }
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "summary": {
+      "statistic": "mean",
+      "value": 67,
+      "spread": {
+       "type": "range",
+       "lower": 53,
+       "upper": 81
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.22
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Age",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nAge |  |  |  | \nMean | 67 | 70 | 67 | 0.22\nRange | 41 – 91 | 57 – 89 | 53-81 | "
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Smoking history",
+   "population": "Small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "measure": "Smoking history",
+   "measureUnit": "pack-years",
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "summary": {
+      "statistic": "mean",
+      "value": 45
+     }
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "summary": {
+      "statistic": "mean",
+      "value": 43
+     }
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "summary": {
+      "statistic": "mean",
+      "value": 42
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.87
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Smoking",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nSmoking | 45 | 43 | 42 | 0.87\nMean pack years |  |  |  | "
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Reported gender",
+   "population": "Small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Male",
+    "Female"
+   ],
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "denominator": 110,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 47,
+       "percent": 43
+      },
+      {
+       "category": "Female",
+       "n": 63,
+       "percent": 57
+      }
+     ]
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 11,
+       "percent": 41
+      },
+      {
+       "category": "Female",
+       "n": 16,
+       "percent": 59
+      }
+     ]
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "denominator": 22,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 10,
+       "percent": 45
+      },
+      {
+       "category": "Female",
+       "n": 12,
+       "percent": 55
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.96,
+    "test": "Likelihood-ratio chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Gender",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nGender |  |  |  | \nM | 47 (43) | 11 (41) | 10 (45) | 0.96\nF | 63 (57) | 16 (59) | 12 (55) | "
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "the likelihood-ratio χ2 test was used for analysis of categorical data."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Specimen type",
+   "population": "Small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Primary resection",
+    "Biopsy",
+    "Fine-needle aspiration cytology"
+   ],
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "denominator": 110,
+     "counts": [
+      {
+       "category": "Primary resection",
+       "n": 27,
+       "percent": 25
+      },
+      {
+       "category": "Biopsy",
+       "n": 66,
+       "percent": 60
+      },
+      {
+       "category": "Fine-needle aspiration cytology",
+       "n": 17,
+       "percent": 15
+      }
+     ]
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Primary resection",
+       "n": 2,
+       "percent": 8
+      },
+      {
+       "category": "Biopsy",
+       "n": 19,
+       "percent": 70
+      },
+      {
+       "category": "Fine-needle aspiration cytology",
+       "n": 6,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "denominator": 22,
+     "counts": [
+      {
+       "category": "Primary resection",
+       "n": 9,
+       "percent": 41
+      },
+      {
+       "category": "Biopsy",
+       "n": 10,
+       "percent": 45
+      },
+      {
+       "category": "Fine-needle aspiration cytology",
+       "n": 3,
+       "percent": 14
+      }
+     ]
+    }
+   ],
+   "analysisUnit": "specimens",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "test": "Likelihood-ratio chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Specimen type",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nSpecimen type |  |  |  | \nPrimary resection | 27 (25) | 2 (8) | 9 (41) | 0.08\nBiopsy | 66 (60) | 19 (70) | 10 (45) | \nCytology (FNA) | 17 (15) | 6 (22) | 3 (14) | "
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "the likelihood-ratio χ2 test was used for analysis of categorical data."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Primary or metastatic specimen site",
+   "population": "Small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Primary",
+    "Metastasis"
+   ],
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "denominator": 110,
+     "counts": [
+      {
+       "category": "Primary",
+       "n": 58,
+       "percent": 53
+      },
+      {
+       "category": "Metastasis",
+       "n": 52,
+       "percent": 47
+      }
+     ]
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Primary",
+       "n": 17,
+       "percent": 63
+      },
+      {
+       "category": "Metastasis",
+       "n": 10,
+       "percent": 37
+      }
+     ]
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "denominator": 22,
+     "counts": [
+      {
+       "category": "Primary",
+       "n": 15,
+       "percent": 68
+      },
+      {
+       "category": "Metastasis",
+       "n": 7,
+       "percent": 32
+      }
+     ]
+    }
+   ],
+   "analysisUnit": "specimens",
+   "hypothesisTest": {
+    "pValue": 0.31,
+    "test": "Likelihood-ratio chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Site",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nSite |  |  |  | \nPrimary | 58 (53) | 17 (63) | 15 (68) | 0.31\nMetastasis | 52 (47) | 10 (37) | 7 (32) | "
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "the likelihood-ratio χ2 test was used for analysis of categorical data."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Site among metastatic specimens",
+   "population": "Metastatic small-cell lung cancer samples grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Lymph node",
+    "Other organ"
+   ],
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "denominator": 52,
+     "counts": [
+      {
+       "category": "Lymph node",
+       "n": 28,
+       "percent": 54
+      },
+      {
+       "category": "Other organ",
+       "n": 24,
+       "percent": 46
+      }
+     ]
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "denominator": 10,
+     "counts": [
+      {
+       "category": "Lymph node",
+       "n": 5,
+       "percent": 50
+      },
+      {
+       "category": "Other organ",
+       "n": 5,
+       "percent": 50
+      }
+     ]
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "denominator": 7,
+     "counts": [
+      {
+       "category": "Lymph node",
+       "n": 4,
+       "percent": 57
+      },
+      {
+       "category": "Other organ",
+       "n": 3,
+       "percent": 43
+      }
+     ]
+    }
+   ],
+   "analysisUnit": "specimens",
+   "hypothesisTest": {
+    "pValue": 0.96,
+    "test": "Likelihood-ratio chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, Metastatic site",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nMetastatic site | N total = 52 | N total = 10 | N total = 7 | \nLymph node | 28 (54) | 5 (50) | 4 (57) | 0.96\nOther organ | 24 (46) | 5 (50) | 3 (43) | "
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "the likelihood-ratio χ2 test was used for analysis of categorical data."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Non-small-cell component in combined small-cell lung cancer",
+   "population": "Combined small-cell lung cancers grouped by ASCL1 and NEUROD1 dominance",
+   "biomarker": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Adenocarcinoma",
+    "Squamous cell carcinoma",
+    "Large cell neuroendocrine carcinoma"
+   ],
+   "groups": [
+    {
+     "group": "ASCL1-dominant",
+     "denominator": 15,
+     "counts": [
+      {
+       "category": "Adenocarcinoma",
+       "n": 5,
+       "percent": 33
+      },
+      {
+       "category": "Squamous cell carcinoma",
+       "n": 2,
+       "percent": 13
+      },
+      {
+       "category": "Large cell neuroendocrine carcinoma",
+       "n": 8,
+       "percent": 54
+      }
+     ]
+    },
+    {
+     "group": "NEUROD1-dominant",
+     "denominator": 3,
+     "counts": [
+      {
+       "category": "Adenocarcinoma",
+       "n": 1,
+       "percent": 33
+      },
+      {
+       "category": "Squamous cell carcinoma",
+       "n": 1,
+       "percent": 33
+      },
+      {
+       "category": "Large cell neuroendocrine carcinoma",
+       "n": 1,
+       "percent": 33
+      }
+     ]
+    },
+    {
+     "group": "ASCL1 and NEUROD1 double-negative",
+     "denominator": 10,
+     "counts": [
+      {
+       "category": "Adenocarcinoma",
+       "n": 2,
+       "percent": 20
+      },
+      {
+       "category": "Squamous cell carcinoma",
+       "n": 2,
+       "percent": 20
+      },
+      {
+       "category": "Large cell neuroendocrine carcinoma",
+       "n": 6,
+       "percent": 60
+      }
+     ]
+    }
+   ],
+   "analysisUnit": "tumours",
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "test": "Likelihood-ratio chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4, NSCLC histotype in combined SCLC",
+    "text": "Supplementary Table 4: Patient and sample characteristics by ASCL1 and NEUROD1-defined groups. |  |  |  | \n | ASCL1 | NEUROD1 | Double- | P value\n | dominant | dominant | negative | \n | (N = 110) | (N = 27) | (N = 22) | \nNSCLC histotype in combined SCLC | N total = 15 | N total = 3 | N total = 10 | \nADC | 5 (33) | 1 (33) | 2 (20) | 0.86\nSqCC | 2 (13) | 1 (33) | 2 (20) | \nLCNEC | 8 (54) | 1 (33) | 6 (60) | \nAbbreviations: ADC adenocarcinoma, LCNEC large cell neuroendocrine carcinoma, SCLC small cell lung carcinoma, SqCC squamous cell carcinoma. |  |  |  | "
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "the likelihood-ratio χ2 test was used for analysis of categorical data."
+   }
   }
  ],
  "36780674": [

@@ -6243,6 +6243,41 @@
     "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
     "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
    }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 to 5 adverse events",
+   "endpointType": "safety",
+   "population": "All TRINITY patients who received at least one dose of rovalpituzumab tesirine",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "assessment": "Study safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Rovalpituzumab tesirine",
+     "percent": 63,
+     "numerator": 213,
+     "denominator": 339
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "location": "Abstract, Results",
+    "text": "Grade 3–5 AEs were seen in 213 (63%) patients."
+   },
+   "context": {
+    "location": "Results, safety-analysis population",
+    "text": "339 (25%) were enrolled, received at least one dose of Rova-T, and were included in all efficacy and safety analyses (Fig. 1)."
+   },
+   "sourceConflict": {
+    "location": "Table 3, treatment-emergent adverse events, Any event row",
+    "text": "Gr 1–2 | Gr 3 | Gr 4 | Gr 5 | Any grade | Gr 3–4; Any event | 122 (36) | 144 (43) | 36 (11) | 34 (10) | 308 (91) | 135 (40)",
+    "note": "The grade 3, 4 and 5 counts in Table 3 sum to 214. The Results report 179 with grade 3 or 4 and 34 with grade 5, consistent with 213 in the abstract. The paper does not explain the discrepancy."
+   }
   }
  ],
  "26168399": [

@@ -56,9 +56,15 @@ describe("what the ovarian full texts added to the result and study types", () =
     expect(PaperResultSchema.safeParse({ ...rm, meanUnit: "years" }).success).toBe(false);
   });
 
-  it("does not give MIRASOL an overall progression-free hazard ratio the paper does not print", () => {
+  it("keeps the printed MIRASOL progression-free hazard ratios scoped to subgroups", () => {
     const pfs = of("38055253", "relative-effect").filter(r => r.endpoint === "Progression-free survival by investigator" && !r.subgroup);
-    expect(pfs).toEqual([]);
+    // Figure 2 prints agent-specific contrasts but omits the overall estimate.
+    expect(pfs.map(r => r.referenceGroup).sort()).toEqual([
+      "Paclitaxel",
+      "Pegylated liposomal doxorubicin",
+      "Topotecan",
+    ]);
+    expect(pfs.every(r => r.analysis === "exploratory" && r.analysisSet === "intention-to-treat")).toBe(true);
   });
 
   it("keeps one entry per publication across the two result files", () => {

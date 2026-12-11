@@ -17510,6 +17510,204 @@
     "text": "Previous exposure — no. (%); Bevacizumab 138 (60.8) 143 (63.3); PARP inhibitor 124 (54.6) 127 (56.2); Previous lines of systemic therapy: 1 29 (12.8) 34 (15.0); 2 90 (39.6) 88 (38.9); 3 108 (47.6) 104 (46.0); MIRV (N = 227) Chemotherapy (N = 226)"
    },
    "endpointType": "clinical"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival by investigator",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: pegylated liposomal doxorubicin",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Pegylated liposomal doxorubicin",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.77
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Pegylated liposomal doxorubicin 163 118 0.53 (0.37–0.77) 71 0.60 (0.37–0.96)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 163,
+   "nEvents": 118,
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: pegylated liposomal doxorubicin",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Pegylated liposomal doxorubicin",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.96
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Pegylated liposomal doxorubicin 163 118 0.53 (0.37–0.77) 71 0.60 (0.37–0.96)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 163,
+   "nEvents": 71,
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival by investigator",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: paclitaxel",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Paclitaxel",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.08
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Paclitaxel 185 142 0.78 (0.56–1.08) 80 0.85 (0.55–1.32)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 185,
+   "nEvents": 142,
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: paclitaxel",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Paclitaxel",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 1.32
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Paclitaxel 185 142 0.78 (0.56–1.08) 80 0.85 (0.55–1.32)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 185,
+   "nEvents": 80,
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival by investigator",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: topotecan",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Topotecan",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 1.04
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Topotecan 105 82 0.67 (0.43–1.04) 53 0.50 (0.29–0.87)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 105,
+   "nEvents": 82,
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Platinum-resistant high-grade serous ovarian cancer, folate receptor alpha-high, one to three prior lines (MIRASOL, intention to treat), chemotherapy selected before randomization: topotecan",
+   "groupBasis": "assigned-treatment",
+   "group": "Mirvetuximab soravtansine",
+   "referenceGroup": "Topotecan",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.87
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2, p. 2168, chemotherapy subgroup",
+    "text": "Type of chemotherapy; Topotecan 105 82 0.67 (0.43–1.04) 53 0.50 (0.29–0.87)"
+   },
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "In each subgroup, the hazard ratio was estimated with the use of an unstratified Cox proportional-hazards model; under the assumption of proportional hazards, a hazard ratio of less than 1 indicates a reduction in the hazard in favor of the MIRV group."
+   },
+   "analysis": "exploratory",
+   "nAnalysed": 105,
+   "nEvents": 53,
+   "analysisSet": "intention-to-treat"
   }
  ],
  "38129136": [

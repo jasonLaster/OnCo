@@ -72465,6 +72465,11 @@
     "section": "full-text",
     "location": "Supplementary Table 2, Time to treatment failure, univariate ARPI choice",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   },
+   "sourceConflict": {
+    "text": "Median TTF, months | 24.2 | 21.9 | 0.05",
+    "location": "Table 3, Median TTF",
+    "note": "Table 3 prints P=0.05 alongside the medians without naming its test. The row keeps the Cox estimate and P=0.98 printed in Supplementary Table 2, Figure 3 and Results."
    }
   },
   {
@@ -72496,6 +72501,11 @@
     "section": "full-text",
     "location": "Supplementary Table 2, Overall survival, univariate ARPI choice",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   },
+   "sourceConflict": {
+    "text": "Median OS, months | 31.6 | 28.2 | 0.19",
+    "location": "Table 3, Median OS",
+    "note": "Table 3 prints P=0.19 alongside the medians without naming its test. The row keeps the Cox estimate and P=0.98 printed in Supplementary Table 2, Figure 3 and Results."
    }
   },
   {
@@ -72797,6 +72807,160 @@
    "context": {
     "text": "*time-to-event outcomes measured from 12-week timepoint for this analysis",
     "location": "Supplementary Table 3 footnote"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to treatment failure",
+   "endpointDefinition": "From treatment start to drug cessation for progression, or to start of next systemic treatment after subsequent progression if the drug was stopped for a different reason.",
+   "endpointType": "clinical",
+   "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "One point higher on the baseline Geriatric Depression Scale",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Univariate Cox proportional hazards"
+   },
+   "estimate": 1.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.05,
+    "upper": 1.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.014
+   },
+   "source": {
+    "text": "Baseline GDS Score* | 1.3 (1.05-1.60) | 0.014 | 1.12 (0.87-1.45) | 0.38",
+    "section": "full-text",
+    "location": "Supplementary Table 2, TTF, univariate baseline GDS",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   },
+   "context": {
+    "text": "*continuous variable",
+    "location": "Supplementary Table 2, footnote on baseline GDS and FRQ"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to treatment failure",
+   "endpointDefinition": "From treatment start to drug cessation for progression, or to start of next systemic treatment after subsequent progression if the drug was stopped for a different reason.",
+   "endpointType": "clinical",
+   "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "One point higher on the baseline Geriatric Depression Scale",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Multivariable Cox proportional hazards"
+   },
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.87,
+    "upper": 1.45
+   },
+   "hypothesisTest": {
+    "pValue": 0.38
+   },
+   "source": {
+    "text": "Baseline GDS Score* | 1.3 (1.05-1.60) | 0.014 | 1.12 (0.87-1.45) | 0.38",
+    "section": "full-text",
+    "location": "Supplementary Table 2, TTF, multivariable baseline GDS",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   },
+   "context": {
+    "text": "Cox proportional hazards univariate and multivariate models were used to analyse the effects of scores and clinical variables on TTF and OS. Variables with a P value of <0.1 on univariate analysis were included in the multivariable model.",
+    "location": "Methods, Cox modeling and selection of covariates"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to treatment failure",
+   "endpointDefinition": "From treatment start to drug cessation for progression, or to start of next systemic treatment after subsequent progression if the drug was stopped for a different reason.",
+   "endpointType": "clinical",
+   "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "One point higher on the baseline Falls Risk Questionnaire",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Multivariable Cox proportional hazards"
+   },
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.14
+   },
+   "hypothesisTest": {
+    "pValue": 0.8
+   },
+   "source": {
+    "text": "Baseline FRQ  score* | 1.12 (1.03-1.22) | 0.012 | 1.02 (0.90-1.14) | 0.80",
+    "section": "full-text",
+    "location": "Supplementary Table 2, TTF, multivariable baseline FRQ",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   },
+   "context": {
+    "text": "Cox proportional hazards univariate and multivariate models were used to analyse the effects of scores and clinical variables on TTF and OS. Variables with a P value of <0.1 on univariate analysis were included in the multivariable model.",
+    "location": "Methods, Cox modeling and selection of covariates"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Falls Risk Questionnaire score",
+   "endpointType": "patient-reported",
+   "population": "REAL-Pro participants with week-12 Falls Risk Questionnaire scores",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "measure": "Mean score",
+   "measureUnit": "points",
+   "timepoint": "Week 12",
+   "groups": [
+    {
+     "group": "Abiraterone",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.0
+     }
+    },
+    {
+     "group": "Enzalutamide",
+     "summary": {
+      "statistic": "mean",
+      "value": 5.6
+     }
+    }
+   ],
+   "patientReported": {
+    "instrument": "Falls Risk Questionnaire",
+    "domain": "Perceived falls risk",
+    "higherIsBetter": false
+   },
+   "difference": {
+    "value": -1.6,
+    "comparison": "Abiraterone minus enzalutamide",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -3.6,
+     "upper": 0.47
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.12
+   },
+   "source": {
+    "section": "full-text",
+    "text": "After 12 weeks, mean FRQ score was numerically higher in those receiving enzalutamide (5.6 versus 4.0; difference −1.6, 95% CI −3.6 to +0.47, P = 0.12).",
+    "location": "Results, week-12 FRQ mean comparison"
    }
   }
  ],

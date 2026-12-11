@@ -535,10 +535,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     ...clinical,
     /** The horizon the mean is restricted to (t-star), with its unit; group means use the same unit. */
     restriction: z.strictObject({ value: z.number().positive(), unit: timeUnit }),
-    groups: groups(z.strictObject({ group: label, mean: z.number().nonnegative(), confidenceInterval: numericInterval.optional() })),
+    /** Set when the means are printed in a different unit from the horizon: a 5-year horizon with means in months. Never converted. */
+    meanUnit: timeUnit.optional(),
+    groups: groups(z.strictObject({ group: label, mean: z.number().nonnegative(), confidenceInterval: numericInterval.optional(), n: count.optional() })),
     difference: z.strictObject({ value: z.number(), confidenceInterval: numericInterval.optional() }).optional(),
   })
-    .refine(r => r.groups.every(g => g.mean <= r.restriction.value), "A restricted mean cannot exceed its horizon")
+    .refine(r => (r.meanUnit !== undefined && r.meanUnit !== r.restriction.unit) || r.groups.every(g => g.mean <= r.restriction.value), "A restricted mean cannot exceed its horizon")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
    * A hazard, odds or risk ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is

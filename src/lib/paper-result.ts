@@ -1311,7 +1311,8 @@ export function numericText(text: string): string {
     // A typeset mean (SD) table cell can contain a space inside its decimal point.
     .replace(/(\|[ \t]*[+-]?\d+)\.[ \t]+(\d+)(?=[ \t]+\(\d+(?:\.\d+)?\)[ \t]*(?:\||$))/g, "$1.$2")
     .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2")
-    .replace(/(\d),(\d{3})(?!\d)/g, "$1$2")
+    // Every group of a long figure is joined, not only the first: "1,576,329" person-years.
+    .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
     .replace(/(\d+(?:\.\d+)?)[eE](-?\d+)\b/g, (m, a, e) => `${m} ${String(Number(`${a}e${e}`))}`)

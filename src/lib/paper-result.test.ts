@@ -1242,3 +1242,10 @@ describe("a number needed to screen, invite, treat or diagnose", () => {
     expect(unsourcedNumbers(PaperResultSchema.parse(screen)).sort()).toEqual([40621, 415].sort());
   });
 });
+
+describe("figures printed with thousands commas", () => {
+  it("joins every group of a figure over a million and leaves a list of small numbers alone", () => {
+    expect(numericText("2,842 | 1,576,329 | 180 (174-187)")).toBe("2842 | 1576329 | 180 (174-187)");
+    expect(numericText("grades 1,2 and 12,34")).toBe("grades 1,2 and 12,34");
+  });
+});

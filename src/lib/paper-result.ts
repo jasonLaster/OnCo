@@ -126,9 +126,34 @@ const adverseEventGrade = z.strictObject({
 const groups = <T extends z.ZodType<{ group: string }>>(group: T) => z.array(group).min(1)
   .refine(gs => new Set(gs.map(g => g.group)).size === gs.length, "Each group label must be distinct");
 
-/** A stated difference between two groups. Either part may be missing; a difference is never computed here. */
-const difference = z.strictObject({ percentagePoints: z.number().optional(), confidenceInterval: numericInterval.optional() })
-  .refine(d => d.percentagePoints !== undefined || d.confidenceInterval, "A difference needs a value or an interval");
+/**
+ * A stated difference between two groups. Any part may be missing; a difference is never computed here.
+ * `confidenceBound` is the single bound of a one-sided interval, as non-inferiority analyses print it ("97.5% one-sided
+ * CI, -3.4% to infinity"), which a two-sided interval cannot hold without inventing the other end.
+ */
+const difference = z.strictObject({
+  percentagePoints: z.number().optional(),
+  confidenceInterval: numericInterval.optional(),
+  confidenceBound: z.strictObject({ levelPercent: z.number().positive().lt(100).optional(), direction: z.enum(["lower", "upper"]), value: z.number() }).optional(),
+})
+  .refine(d => d.percentagePoints !== undefined || d.confidenceInterval || d.confidenceBound, "A difference needs a value, an interval or a bound")
+  .refine(d => !(d.confidenceInterval && d.confidenceBound), "Give a two-sided interval or a one-sided bound, not both");
+
+/**
+ * Which questionnaire a patient-reported result came from, and what counts as a real change on it. The same words,
+ * "time to deterioration", mean different things at 10 points on FACT-P and at 2 points on a pain scale, and a lower
+ * score is better on one and worse on the other.
+ */
+const patientReported = z.strictObject({
+  /** The instrument as the publication names it: "FACT-P", "EORTC QLQ-C30", "BPI-SF", "IPSS". */
+  instrument: label,
+  /** Scale or domain within the instrument: "pain intensity", "urinary incontinence". */
+  domain: label.optional(),
+  /** Direction of the instrument's scale, omitted when the publication does not say. */
+  higherIsBetter: z.boolean().optional(),
+  /** The change the study counted as meaningful, in the instrument's points. */
+  meaningfulChange: z.strictObject({ points: z.number().positive(), direction: z.enum(["deterioration", "improvement", "either"]) }).optional(),
+});
 
 /**
  * The subgroup a result is confined to, and how that subgroup was formed. A randomized comparison inside a biomarker
@@ -341,6 +366,8 @@ const clinical = {
   followUp: followUp.optional(),
   maturity: maturity.optional(),
   multiplicity: multiplicity.optional(),
+  /** The questionnaire, domain and meaningful-change threshold behind a patient-reported result. */
+  patientReported: patientReported.optional(),
   /** How missing outcomes were handled, as stated: "patients without surgery counted as non-responders". */
   missingData: label.optional(),
   comparisonContext: comparisonContext.optional(),
@@ -458,6 +485,11 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       z.strictObject({ value: z.number().positive(), unit: timeUnit }),
       z.literal("time-not-stated"),
     ]),
+    /**
+     * What the percentages count. Absent means survival or event-free, as the kind says; "cumulative-incidence" is
+     * the share who had the event by the landmark, which reads the opposite way round.
+     */
+    estimand: z.enum(["event-free", "cumulative-incidence"]).optional(),
     groups: groups(z.strictObject({
       group: label,
       /** Stated survival or event-free percentage, or "not-estimable" when a stratum is printed as NE. */
@@ -484,6 +516,21 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       range: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() }).optional(),
     })),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
+  /**
+   * Restricted mean time to an event: the average event-free time up to a fixed horizon, with the stated difference
+   * between groups. Reported where hazards are not proportional and a hazard ratio misleads. A mean, so it is never
+   * recorded as a median.
+   */
+  z.strictObject({
+    kind: z.literal("restricted-mean-time"),
+    ...clinical,
+    /** The horizon the mean is restricted to (t-star), with its unit; group means use the same unit. */
+    restriction: z.strictObject({ value: z.number().positive(), unit: timeUnit }),
+    groups: groups(z.strictObject({ group: label, mean: z.number().nonnegative(), confidenceInterval: numericInterval.optional() })),
+    difference: z.strictObject({ value: z.number(), confidenceInterval: numericInterval.optional() }).optional(),
+  })
+    .refine(r => r.groups.every(g => g.mean <= r.restriction.value), "A restricted mean cannot exceed its horizon")
+    .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
    * A hazard or odds ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is
    * per `perUnit` of it instead ("per 10 percentage points of stromal TILs", "per interquartile range").
@@ -649,10 +696,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       /** As printed: a percentage (86 percent) or a proportion (0.86). Never converted from one to the other. */
       percent: percent.optional(),
       proportion: probability.optional(),
+      /** The lowest and highest value across readers, when no single figure is printed. Never collapsed to a midpoint. */
+      percentRange: z.strictObject({ lower: percent, upper: percent }).refine(r => r.lower <= r.upper, "Reversed percent range").optional(),
       numerator: count.optional(),
       denominator: z.number().int().positive().optional(),
       confidenceInterval: z.union([percentInterval, probabilityInterval]).optional(),
-    }).refine(m => (m.percent === undefined) !== (m.proportion === undefined), "Give the measure as a percent or as a proportion, as printed")).min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
+    }).refine(m => [m.percent, m.proportion, m.percentRange].filter(v => v !== undefined).length === 1, "Give the measure as a percent, a proportion or a percent range, as printed")).min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
     ...assayContext,
     multiplicity: multiplicity.optional(),
     source,
@@ -715,7 +764,11 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     events: z.array(z.strictObject({
       term: label,
       adverseEventGrade: adverseEventGrade.optional(),
-      counts: z.array(z.strictObject({ group: label, n: count.optional(), percent: percent.optional() })
+      counts: z.array(z.strictObject({
+        group: label, n: count.optional(), percent: percent.optional(),
+        /** Events per so many patient-years of exposure, as printed, when arms were treated for different lengths. */
+        exposureRate: z.strictObject({ value: z.number().nonnegative(), perPatientYears: z.number().int().positive() }).optional(),
+      })
         .refine(c => c.n !== undefined || c.percent !== undefined, "A cell needs a count or a percent")).min(1),
     })).min(1),
     source,
@@ -998,7 +1051,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("pharmacokinetics"),
     agent: label,
-    parameter: z.enum(["half-life", "cmax", "tmax", "auc", "clearance", "volume-of-distribution", "dosing-interval", "peak-expansion", "persistence", "time-course", "other"]),
+    parameter: z.enum(["half-life", "cmax", "tmax", "auc", "clearance", "volume-of-distribution", "dosing-interval", "peak-expansion", "persistence", "time-course", "absorbed-dose", "other"]),
     /** Qualification of the readout when needed: e.g. "CD8+ EGFRt+ CAR-T cells in blood", "cMET CAR mRNA to CD3 mRNA ratio x 100". */
     measure: label.optional(),
     population: label,
@@ -1117,8 +1170,8 @@ const NUMBER_WORDS: Record<string, number> = {
 export function numericText(text: string): string {
   return text.normalize("NFKC")
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
-    .replace(/·/g, ".")
-    .replace(/[−–]/g, "-")
+    .replace(/[·∙⋅]/g, ".")
+    .replace(/[‒−–]/g, "-")
     .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2")
     .replace(/(\d),(\d{3})(?!\d)/g, "$1$2")
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)

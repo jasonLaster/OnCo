@@ -50,4 +50,12 @@ describe("prostate papers read in full", () => {
     expect((g.must("stampede") as { arms?: unknown[] }).arms).toBeUndefined();
     expect((byPmid("30355464") as { studyDesign?: { arms?: unknown[] } }).studyDesign?.arms?.length).toBe(2);
   });
+
+  it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
+    const bounds = byPmid("36633877").reportedResults?.filter(r => r.kind === "interaction-test");
+    expect(bounds?.map(r => [r.modifier, r.hypothesisTest.relation, r.hypothesisTest.pValue])).toEqual([
+      ["Baseline International Prostate Symptom Score", "greater-than", 0.1],
+      ["Baseline prostate volume", "greater-than", 0.1],
+    ]);
+  });
 });

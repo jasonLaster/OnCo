@@ -7,6 +7,18 @@ const clinical = { endpoint: "Endpoint", population: "Population", groupBasis: "
 const ok = (r: unknown) => PaperResultSchema.safeParse(r).success;
 
 describe("patient-reported, restricted-mean, one-sided and reader-range results", () => {
+  it("preserves a lower bound on a reported interaction p-value", () => {
+    const result = {
+      ...clinical,
+      kind: "interaction-test",
+      contrast: "MRI versus CT guidance",
+      modifier: "Baseline prostate volume",
+      hypothesisTest: { pValue: 0.1, relation: "greater-than" },
+    };
+    expect(PaperResultSchema.parse(result)).toMatchObject({ hypothesisTest: { pValue: 0.1, relation: "greater-than" } });
+    expect(ok({ ...result, hypothesisTest: { pValue: 1.1, relation: "greater-than" } })).toBe(false);
+  });
+
   it("names the questionnaire and the change it counted", () => {
     const r = {
       ...clinical, kind: "median-time-to-event", unit: "months", groups: [{ group: "A", median: 5.7 }, { group: "B", median: 2.2 }],

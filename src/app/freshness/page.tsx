@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { argumentGraph } from "@/data/reasoning";
+import { graph } from "@/lib/graph";
+import { routeFor } from "@/lib/schema";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
@@ -59,6 +62,7 @@ export default function FreshnessPage() {
       <PageHeader kicker={<GroupKicker id="intel" />} title="Re-check dates: how old a record is allowed to get"
         lede="Every record carries the date its facts were last checked. This page defines the maximum acceptable age for each kind of record, assigns it to a review track, and lists what is past due. Critical breaches fail the build once they exceed a limit, so the site cannot quietly go stale." />
       <Container className="pb-16">
+        <TrialUpdates />
         <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 mb-8">
           <Stat label="Records under an SLA" value={f.slas.reduce((n, s) => n + s.checked, 0)} />
           <Stat label="Past due" value={f.stale.length + f.calendarStale.length} tone={f.stale.length + f.calendarStale.length ? "amber" : undefined} />
@@ -104,5 +108,58 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: "ro
       <div className="text-2xl font-semibold tabular-nums">{value}</div>
       <div className="text-xs text-muted">{label}</div>
     </div>
+  );
+}
+
+function TrialUpdates() {
+  const corpus = graph();
+  const g = argumentGraph();
+  const audit = g.auditSupersession();
+  const flags = g.auditTrialFreshness(corpus);
+  const trials = [...new Set(flags.map(f => f.trial))];
+  const figures = flags.filter(f => f.status === "stale-figures").length;
+  return (
+    <section aria-labelledby="trial-updates" className="mb-10 space-y-3">
+      <h2 className="text-xl font-semibold" id="trial-updates">Content-based trial freshness &amp; supersession chains</h2>
+      <p className="max-w-3xl text-sm">
+        A recent review can still leave an older figure on a trial page. OnCo follows each study result through later reports.
+        The latest report here is the latest in the graph. A matching number can also describe a different outcome or a historical result,
+        so each flag needs review.
+      </p>
+      <p className="text-sm tabular-nums">
+        {audit.edges} updates · {audit.heads.length} latest results · {trials.length} trial records flagged
+      </p>
+      <details className="card p-4 text-sm">
+        <summary className="cursor-pointer font-medium">Review trial records · {figures} earlier figure matches · {flags.length - figures} missing paper links</summary>
+        <p className="my-3 text-muted">
+          Chain checks · {audit.cycles.length} loops · {audit.branches.length} competing updates · {audit.cohortMismatches.length} mismatched groups
+          {" · "}{audit.unnotedCitations.length} earlier citations without an explanation
+        </p>
+        <ul className="divide-y divide-border">
+          {trials.map(id => {
+            const trial = corpus.get(id)!;
+            return (
+              <li className="py-3 space-y-2" key={id}>
+                <a className="font-semibold underline" href={routeFor(trial)}>{trial.name}</a>
+                {flags.filter(f => f.trial === id).map(f => {
+                  const paper = f.latestPaper && corpus.get(f.latestPaper);
+                  const pmid = g.results.get(f.latest)!.pmid;
+                  return (
+                    <div className="[overflow-wrap:anywhere]" key={f.latest + f.status}>
+                      <p>{f.status === "stale-figures" ? `Earlier figure match · ${f.detail}`
+                        : paper ? "The trial’s key papers omit the latest report." : "OnCo has no paper record for the latest report."}</p>
+                      <p className="text-muted">{[...f.earlier].reverse().join(" → ")} → {f.latest}</p>
+                      <a className="underline" href={paper ? routeFor(paper) : `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>
+                        Latest report{f.latestYear && ` (${f.latestYear})`} · PMID {pmid}
+                      </a>
+                    </div>
+                  );
+                })}
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    </section>
   );
 }

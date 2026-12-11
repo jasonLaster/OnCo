@@ -16,6 +16,10 @@ import { describe, expect, it } from "vitest";
 const FORBIDDEN: Record<string, string> = {
   "src/lib/graph.ts": "the corpus graph",
   "src/data/index.ts": "every record in the corpus",
+  "src/data/reasoning/index.ts": "all reasoning slices and the argument graph",
+  "src/lib/reasoning/argument.ts": "argument schemas and graph traversal",
+  "src/lib/reasoning/reasoner.ts": "server-side grading and audits",
+  "src/data/paper-results.ts": "the publication result extractions",
   "src/data/schematics.ts": "every schematic scene and its aliases; load it with import() after idle, as TechThumb does",
   "public/structures/index.json": "the full structure index; MoleculeSlot and MoleculeThumb use src/lib/structure-ids.ts",
 };

@@ -75,6 +75,32 @@ describe("prostate papers read in full", () => {
     }));
   });
 
+  it("carries source-backed study methods through the public graph", () => {
+    const depromp = byPmid("41198235");
+    expect(depromp.studyDesign?.allocation).toMatchObject({
+      method: "randomized", unitRandomized: "Assessor teams",
+    });
+    expect(depromp.endpoints).toContainEqual(expect.objectContaining({
+      name: "Diagnostic accuracy for clinically significant prostate cancer",
+      definition: "The clinically significant cancer threshold was Gleason score 7a or higher.",
+    }));
+    expect(byPmid("39262180").endpoints).toContainEqual(expect.objectContaining({
+      name: "Biochemical recurrence-free survival",
+      clockStart: "Radical prostatectomy",
+      components: expect.arrayContaining(["Salvage or adjuvant treatment", "Death from another cause"]),
+      stoppingRule: "Patients without a recorded event were censored at the last recorded PSA test.",
+    }));
+    const irstb = byPmid("37866028");
+    expect(irstb.biomarkerDefinitions).toContainEqual(expect.objectContaining({
+      method: expect.stringContaining("duplex digital PCR"),
+      positivity: "Mean copy number greater than 2.01",
+    }));
+    expect(irstb.endpoints).toContainEqual(expect.objectContaining({
+      name: "Overall survival by treatment line", clockStart: "Start of each treatment line",
+    }));
+    expect(byPmid("42941658").summary).toContain("slope fixed at one");
+  });
+
   it("keeps published arm and threshold discrepancies on the affected estimates", () => {
     expect(byPmid("41349040").reportedResults).toContainEqual(expect.objectContaining({
       endpoint: "Time to resumption of any hormonal therapy after suspension", kind: "landmark-rate",

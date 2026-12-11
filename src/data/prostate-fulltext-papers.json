@@ -1326,14 +1326,10 @@
    "mp-mri"
   ],
   "tldr": "Adding PSMA PET/CT and targeted biopsy changed the masked assessors’ proposed management for 66 of 230 men.",
-  "summary": "In this two-site phase 2 trial, men undergoing initial prostate cancer workup received both imaging tests and triple biopsy. Randomly assigned assessor teams reviewed standard information with or without the added PET pathway and independently proposed management. For a patient to count as having a changed plan, both PET-informed assessors had to propose differently from the assessors who lacked PET information.",
+  "summary": "In this two-site phase 2 trial, men undergoing initial prostate cancer workup received MRI, systematic 12-core biopsy and MRI-targeted biopsy. They also received PSMA PET/CT and PET-targeted biopsy. Four urologists in two randomly assigned assessor teams independently proposed management for each patient.",
   "findings": [
    "Planned management differed for 46 of 137 participants with diagnosed prostate cancer. Changes included radiotherapy fields in 38, nerve-sparing in 24 and lymph node dissection in 22.",
    "Pathology-referenced results depend on the positivity threshold and on whether triple biopsy or prostatectomy was the reference. The supplement identifies the bounds as 95% confidence intervals."
-  ],
-  "methods": [
-   "Standard assessment used MRI, systematic 12-core biopsy and MRI-targeted cores. The added information used PSMA PET/CT and PET-targeted cores. The same patients contributed to both pathways.",
-   "Clinically significant prostate cancer was defined as Gleason score 7a or higher. Four urologists supplied independent plans in two teams per patient."
   ],
   "whatItMeans": "The study measures how extra imaging and biopsy information changed proposed plans in this workup. It leaves treatment delivered and longer-term patient outcomes unanswered.",
   "links": [
@@ -1356,6 +1352,25 @@
    {
     "label": "German Clinical Trials Register DRKS00024134",
     "url": "https://drks.de/search/en/trial/DRKS00024134"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "unitRandomized": "Assessor teams",
+    "assignmentNote": "Each patient's case was reviewed by one assessor pair with standard imaging and biopsy information and one pair with additional PSMA PET/CT and PET-targeted biopsy information."
+   }
+  },
+  "endpoints": [
+   {
+    "name": "Change in intended treatment strategy with additional PET information",
+    "role": "primary",
+    "definition": "Both PET-informed assessors proposed management different from the assessors who lacked PET information for the same patient."
+   },
+   {
+    "name": "Diagnostic accuracy for clinically significant prostate cancer",
+    "role": "secondary",
+    "definition": "The clinically significant cancer threshold was Gleason score 7a or higher."
    }
   ]
  },
@@ -1381,14 +1396,10 @@
    "mp-mri"
   ],
   "tldr": "In two surgical cohorts, intraprostatic PSMA uptake changed some modelled recurrence estimates. External predictive accuracy was similar with and without SUVmax.",
-  "summary": "Retrospective model development in Brisbane and external calibration in Amsterdam. Cox models combined clinical and MRI or surgical pathology data with intraprostatic PSMA PET SUVmax. Model probabilities describe illustrative patient profiles.",
+  "summary": "Retrospective model development in Brisbane and external calibration in Amsterdam. Cox models combined prespecified presurgical clinical and MRI variables or postsurgical pathology variables with intraprostatic PSMA PET SUVmax. The models included interactions between log2 SUVmax and each other covariate except age. Model probabilities describe illustrative patient profiles.",
   "findings": [
    "The AIC for the presurgical model was 2639 with SUVmax and 2650 without. The corresponding postsurgical values were 2527 and 2530.",
    "At 36 months in Amsterdam, the reported Index of Prediction Accuracy was 27.9% for the full postsurgical model, 27.8% without SUVmax and 18.6% for the comparison CAPRA-S model."
-  ],
-  "methods": [
-   "The Cox models used prespecified pre- or postsurgical covariates. Log2 SUVmax was fitted with interactions with each other covariate except age.",
-   "The follow-up endpoint included a rising PSA above 0.2 ng/mL on two occasions, salvage or adjuvant treatment, or death from other causes. Follow-up without an event ended at the last recorded PSA."
   ],
   "whatItMeans": "Calibration differed between the cohorts and prognosis groups. These probabilities are model outputs, and the incremental external accuracy from adding SUVmax was small.",
   "caveats": [
@@ -1419,6 +1430,20 @@
     "label": "Supplementary calibration plots and cohort table",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11603102/supplementaryFiles"
    }
+  ],
+  "endpoints": [
+   {
+    "name": "Biochemical recurrence-free survival",
+    "role": "primary",
+    "clockStart": "Radical prostatectomy",
+    "definition": "Time without biochemical recurrence, salvage or adjuvant treatment, or death from another cause.",
+    "components": [
+     "Serum PSA above 0.2 ng/mL and rising on two separate occasions",
+     "Salvage or adjuvant treatment",
+     "Death from another cause"
+    ],
+    "stoppingRule": "Patients without a recorded event were censored at the last recorded PSA test."
+   }
   ]
  },
  {
@@ -1446,16 +1471,11 @@
    "embark"
   ],
   "tldr": "The EMBARK secondary analysis reports randomized monotherapy outcomes including distant metastasis, symptom progression and sexual activity.",
-  "summary": "This report compares the 355 patients randomized to open-label enzalutamide monotherapy and 358 randomized to leuprolide alone. The third arm of the trial was outside this comparison. Conventional imaging found no distant metastases at study entry. OS is reported at the interim cutoff.",
+  "summary": "This report compares the 355 patients randomized to open-label enzalutamide monotherapy and 358 randomized to leuprolide alone. The third arm of the trial was outside this comparison. Conventional imaging found no distant metastases at study entry. OS is reported at the interim cutoff. Time-to-event estimates used Kaplan-Meier curves and stratified Cox models. The reported P values for non-key secondary outcomes are nominal.",
   "findings": [
    "At five years the estimated rate free of distant metastasis was 86.8% versus 81.5%. The endpoint differs from the earlier metastasis-free survival composite.",
    "The analysis among patients who suspended treatment found shorter time to restarting hormonal therapy after enzalutamide. Eligibility for suspension depended on an on-treatment PSA value.",
    "Confirmed sexual activity deterioration favored enzalutamide in the post hoc comparison. The first unconfirmed deterioration hazard ratio was 0.92 with a 95% CI of 0.76 to 1.11."
-  ],
-  "methods": [
-   "A PSA doubling time of nine months or less defined high-risk biochemical recurrence. Treatment could be suspended at week 37 for PSA below 0.2 ng/mL at week 36, then resumed at protocol-defined thresholds.",
-   "Time-to-event endpoints used Kaplan–Meier estimates and stratified Cox models. Non-key secondary outcomes had nominal P values. Sexual activity was measured with QLQ-PR25.",
-   "The publisher’s Figure 2D correction measures time from treatment suspension at week 37."
   ],
   "whatItMeans": "The treatment comparisons describe this trial’s biochemical recurrence population. Results after suspension describe a selected subset. The interim survival estimates have separate mature follow-up.",
   "caveats": [
@@ -1482,6 +1502,27 @@
    {
     "label": "Publisher erratum for Figure 2D",
     "url": "https://www.auajournals.org/doi/10.1097/JU.0000000000005076"
+   }
+  ],
+  "studyDesign": {
+   "eligibility": {
+    "diseaseDefinition": "High-risk biochemical recurrence with PSA doubling time of nine months or less and no evidence of distant metastatic disease on conventional imaging."
+   }
+  },
+  "endpoints": [
+   {
+    "name": "Resumption of any hormonal therapy after treatment suspension",
+    "role": "secondary",
+    "clockStart": "Treatment suspension at week 37, as corrected by the publisher for Figure 2D",
+    "population": "Participants who suspended treatment at week 37 after PSA below 0.2 ng/mL at week 36.",
+    "definition": "Protocol restart thresholds were central laboratory PSA of at least 2.0 ng/mL after prostatectomy or at least 5.0 ng/mL without prior prostatectomy."
+   },
+   {
+    "name": "First confirmed deterioration of sexual activity",
+    "role": "post-hoc",
+    "endpointType": "patient-reported",
+    "definition": "Sexual activity domain of the Quality of Life Questionnaire-Prostate 25 (QLQ-PR25).",
+    "assessmentWindow": "Baseline and every 12 weeks until disease progression or completion of data collection."
    }
   ]
  },
@@ -1512,14 +1553,10 @@
    "chaarted"
   ],
   "tldr": "CHAARTED’s mature follow-up reports ten-year survival after randomization and a separate analysis from the six-month PSA landmark.",
-  "summary": "Final overall survival sweep of randomized androgen deprivation with or without docetaxel. Baseline disease volume and prior local therapy defined prespecified treatment strata. A separate six-month landmark compares patients by achieved PSA.",
+  "summary": "Final overall survival sweep of randomized androgen deprivation with or without docetaxel. The prespecified prognostic subgroups used baseline disease volume and prior local therapy. A separate six-month landmark compares patients by achieved PSA. Ten-year survival rates used Kaplan-Meier estimates and treatment comparisons used Cox models stratified by baseline factors. The landmark analysis assessed achieved PSA alongside treatment assignment, disease volume, performance status, Gleason score and prior local therapy.",
   "findings": [
    "Overall ten-year survival was 25.9% with docetaxel plus androgen deprivation and 22.5% with androgen deprivation alone. The synchronous high-volume subgroup had a hazard ratio of 0.65, with 95% CI 0.52 to 0.82.",
    "A PSA below 0.2 ng/mL at six months was prognostic in the landmark analysis. The adjusted hazard ratio was 0.41 with 95% CI 0.32 to 0.53, based on 678 patients."
-  ],
-  "methods": [
-   "Ten-year randomized survival rates were Kaplan–Meier estimates. Treatment hazard ratios used Cox models stratified by baseline factors.",
-   "The landmark included patients alive beyond six months and measured survival from that time. The adjusted model incorporated treatment assignment, disease volume, performance status, Gleason score and prior local treatment."
   ],
   "whatItMeans": "The trial estimates a long-term randomized docetaxel effect. The six-month PSA association supports further study of response-guided treatment.",
   "caveats": [
@@ -1541,6 +1578,15 @@
    {
     "label": "ClinicalTrials.gov NCT00309985",
     "url": "https://clinicaltrials.gov/study/NCT00309985"
+   }
+  ],
+  "endpoints": [
+   {
+    "name": "Overall survival from the six-month PSA landmark",
+    "endpointType": "clinical",
+    "clockStart": "Six months after randomization",
+    "population": "Patients alive beyond six months after randomization.",
+    "stoppingRule": "Patients without a death were censored at the last date known alive."
    }
   ]
  },
@@ -1572,10 +1618,6 @@
   "findings": [
    "AR copy-number gain was detected in 10, 15 and 20 of the 40 patients before the first, second and third lines. Nineteen changed status at least once.",
    "Table 2 associates copy-number gain with adjusted overall survival hazards after each treatment line starts. The table and Results prose give different first-line P values."
-  ],
-  "methods": [
-   "Pretreatment plasma AR copy number was measured by duplex digital PCR. Gain was defined as the mean of the two assays exceeding 2.01.",
-   "The OS and PFS clocks reset at each treatment line. Tables separate line-specific marker associations from the choice of treatment."
   ],
   "whatItMeans": "The study supports a prognostic association in the sampled patients. Nonrandomized treatment selection and the serial-sample inclusion requirement limit treatment comparisons.",
   "biomarkerDefinitions": [
@@ -1612,6 +1654,19 @@
   ],
   "caveats": [
    "Supplementary Table 1 and the Results prognostic section give first-line treatment medians that differ from the first-line assessment paragraph. The source table’s treatment-class comparisons are unadjusted."
+  ],
+  "endpoints": [
+   {
+    "name": "Overall survival by treatment line",
+    "endpointType": "clinical",
+    "clockStart": "Start of each treatment line",
+    "definition": "Time to death from any cause, with censoring at last follow-up."
+   },
+   {
+    "name": "Progression-free survival by treatment line",
+    "clockStart": "Start of each treatment line",
+    "definition": "Time to radiological, clinical or biochemical progression, with censoring at the last tumor evaluation."
+   }
   ]
  },
  {
@@ -1631,14 +1686,10 @@
    "prostate"
   ],
   "tldr": "In the Canary PASS active surveillance cohort, ten-year estimated treatment incidence was 49% and metastasis incidence was 1.4%.",
-  "summary": "Prospective, multisite active surveillance cohort with protocol-directed PSA and repeat biopsy. Most participants had Grade Group 1 localized prostate cancer. A subcohort entered before the confirmatory biopsy.",
+  "summary": "Prospective, multisite active surveillance cohort with protocol-directed PSA and repeat biopsy. Most participants had Grade Group 1 localized prostate cancer. A subcohort entered before the confirmatory biopsy. The PASS end points committee independently reviewed metastasis and cause of death.",
   "findings": [
    "At ten years, estimated grade reclassification was 43%, reclassification to Grade Group 3 or above was 14%, and prostate cancer-specific mortality was 0.1%.",
    "Biopsy and treatment follow different time clocks. The post-treatment recurrence incidences at five years were 11% after early treatment and 8% after treatment following a later biopsy."
-  ],
-  "methods": [
-   "Grade reclassification meant a higher Grade Group on surveillance biopsy. Treatment before reclassification was treated as a competing event. Follow-up for surveillance outcomes began at diagnosis and for recurrence began at primary treatment.",
-   "Independent outcome review adjudicated metastasis and cause of death. Recurrence criteria depended on whether the participant had surgery or radiation."
   ],
   "caveats": [
    "Later treatment groups were selected during follow-up. Differences between timing groups carry the limits of observational comparisons and cannot test the effect of delaying treatment.",
@@ -1661,6 +1712,24 @@
    {
     "label": "ClinicalTrials.gov NCT00756665",
     "url": "https://clinicaltrials.gov/study/NCT00756665"
+   }
+  ],
+  "endpoints": [
+   {
+    "name": "Biopsy grade reclassification",
+    "clockStart": "Diagnosis",
+    "definition": "Any increase in Grade Group on surveillance biopsy.",
+    "stoppingRule": "Treatment before reclassification was treated as a competing event."
+   },
+   {
+    "name": "Recurrence after prostatectomy",
+    "clockStart": "Primary treatment",
+    "definition": "Two PSA values of at least 0.2 ng/mL, secondary treatment with rising PSA, or PSA that never fell to undetectable levels after surgery."
+   },
+   {
+    "name": "Recurrence after radiation therapy",
+    "clockStart": "Primary treatment",
+    "definition": "PSA greater than nadir plus 2 ng/mL, or secondary treatment more than six months after radiation with rising PSA or a positive prostate biopsy."
    }
   ]
  },
@@ -1691,15 +1760,11 @@
    "psma-pet"
   ],
   "tldr": "PSMAfore’s final randomized survival comparison remained uncertain. Separate model estimates accounted for frequent protocol crossover.",
-  "summary": "Final overall survival analysis of randomized lutetium-177 PSMA-617 versus switching to another androgen receptor pathway inhibitor after progression on one prior inhibitor, before taxane chemotherapy. The protocol allowed crossover once central review confirmed radiographic progression.",
+  "summary": "Final overall survival analysis of randomized lutetium-177 PSMA-617 versus switching to another androgen receptor pathway inhibitor after progression on one prior inhibitor, before taxane chemotherapy. The protocol allowed crossover once central review confirmed radiographic progression. The main survival analysis used stratified Cox models and Kaplan-Meier estimates. Supplementary analyses used inverse probability of censoring weighting and rank-preserving structural failure time models to account for crossover. Crude adverse-event counts and incidence per 100 patient-treatment years use different denominators.",
   "findings": [
    "The final intention-to-treat overall survival HR was 0.91 with 95% CI 0.72 to 1.14. Protocol crossover occurred in 141 of 234 patients assigned to switch inhibitor.",
    "The full IPCW model highlighted in the Results gave an OS HR of 0.59 with 95% CI 0.38 to 0.91. The rank-preserving structural failure-time estimate was 0.84 with 95% CI 0.55 to 1.28.",
    "Grade 3 or higher treatment-emergent adverse events were recorded at 60.8 per 100 patient-treatment years with radioligand therapy and 85.1 with the inhibitor switch."
-  ],
-  "methods": [
-   "Randomized comparisons used stratified Cox and Kaplan–Meier methods. The exploratory crossover adjustments used IPCW models and rank-preserving structural failure time.",
-   "Exposure-adjusted safety uses the time at risk for each reported event. The reported patient counts and rates carry different denominators."
   ],
   "whatItMeans": "The randomized comparison describes the assigned strategies including allowed crossover. Crossover-adjusted estimates depend on additional model assumptions.",
   "links": [
@@ -1723,6 +1788,22 @@
     "label": "Supplementary Methods and efficacy figures",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12399216/supplementaryFiles"
    }
+  ],
+  "endpoints": [
+   {
+    "name": "Overall survival",
+    "role": "secondary",
+    "endpointType": "clinical",
+    "clockStart": "Randomization",
+    "definition": "Time to death from any cause.",
+    "stoppingRule": "Participants not known to have died were censored at the last date known alive."
+   },
+   {
+    "name": "Exposure-adjusted incidence of treatment-emergent adverse events",
+    "endpointType": "safety",
+    "population": "Randomized participants who received at least one dose of the assigned treatment.",
+    "definition": "The paper reports event incidence per 100 patient-treatment years and uses treatment exposure as the denominator."
+   }
   ]
  },
  {
@@ -1745,15 +1826,11 @@
    "mp-mri"
   ],
   "tldr": "The two MRI risk calculators had similar discrimination in the shared cohort and systematically different predicted risks.",
-  "summary": "Retrospective external validation in Salzburg comparing model-specific cases and a 97-person cohort eligible for both calculators. The endpoint was grade group 2 or higher at combined MRI-targeted and systematic biopsy. The Radtke and Alberts models were used without recalibration.",
+  "summary": "Retrospective external validation in Salzburg comparing model-specific cases and a 97-person cohort eligible for both calculators. The endpoint was grade group 2 or higher at combined MRI-targeted and systematic biopsy. The Radtke and Alberts models were used without recalibration. In the shared cohort, the study compared paired AUCs with DeLong's method and used patient-level bootstrap intervals for incremental net benefit. Calibration-in-the-large used logistic regression with the slope fixed at one. Separate models freely estimated the calibration slope.",
   "findings": [
    "In the common cohort, observed significant cancer prevalence was 35.1%. The mean predictions were 48.2% for Radtke and 18.0% for Alberts.",
    "The paired AUC difference was 0.006 with a 95% confidence interval from −0.028 to 0.040. Only the selected Radtke comparison at the 20% threshold had an incremental net benefit confidence interval above zero.",
    "Fifty of 164 patients with an evaluable biopsy outcome were outside Alberts input limits, including 43 for age, six for prostate volume and one for PSA."
-  ],
-  "methods": [
-   "Ages and biopsy baseline characteristics differed in overlapping calculator-specific cohorts. The head-to-head comparison used paired AUCs and patient-level bootstrap confidence intervals for incremental net benefit.",
-   "A logistic model with the slope fixed at one estimated calibration-in-the-large. A separate model estimated the freely fitted calibration slope."
   ],
   "whatItMeans": "Similar discrimination leaves room for materially different risk estimates and biopsy decisions. This retrospective cohort provides no direct measure of biopsies avoided in practice.",
   "caveats": [
@@ -1771,6 +1848,12 @@
    {
     "label": "Full article",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13706581/fullTextXML"
+   }
+  ],
+  "endpoints": [
+   {
+    "name": "Clinically significant prostate cancer",
+    "definition": "Grade Group 2 or higher on combined MRI-targeted and systematic biopsy."
    }
   ]
  },
@@ -1794,10 +1877,7 @@
    "erspc"
   ],
   "tldr": "Long-term ERSPC follow-up found fewer prostate cancer deaths and more diagnoses after invitation to repeat PSA screening.",
-  "summary": "Mature analysis of the core trial population aged 55 to 69 when randomized, comparing an invitation to PSA screening with no invitation. Follow-up was truncated at 23 years or the calendar cutoff, whichever came first. The reported 23-year median applies to survivors. The median for all participants was 21 years.",
-  "methods": [
-   "Poisson regression estimated rate ratios per person-time under intention to screen. Competing-risk estimates for prostate cancer diagnoses and deaths accounted for death from other causes. A post hoc cohort was defined by remaining alive and undiagnosed up to the site-specific stopping age."
-  ],
+  "summary": "Mature analysis of the core trial population aged 55 to 69 when randomized, comparing an invitation to PSA screening with no invitation. Follow-up was truncated at 23 years or the calendar cutoff, whichever came first. The reported 23-year median applies to survivors. The median for all participants was 21 years. The intention-to-screen rate ratios used Poisson regression with person-time. Cumulative prostate cancer diagnosis and mortality estimates treated death from other causes as a competing event.",
   "findings": [
    "At 23 years, prostate cancer mortality was 1.4% in the screening-invitation group and 1.6% in the control group. The rate ratio was 0.87.",
    "At 23 years the numbers needed to invite and diagnose to avoid one prostate cancer death were 456 and 12. At 16 years they were 628 and 18 respectively."
@@ -1827,6 +1907,15 @@
     "label": "Trial registration ISRCTN49127736",
     "url": "https://www.isrctn.com/ISRCTN49127736"
    }
+  ],
+  "endpoints": [
+   {
+    "name": "Prostate cancer mortality after active screening",
+    "role": "post-hoc",
+    "endpointType": "clinical",
+    "clockStart": "Center-specific screening age limit, with one year added in the analysis to account for late screening",
+    "population": "Men in either group who were alive and without a prostate cancer diagnosis when they reached the center-specific upper age limit."
+   }
   ]
  },
  {
@@ -1853,11 +1942,7 @@
    "arches"
   ],
   "tldr": "The ARCHES exploratory analysis compares assigned enzalutamide treatment across enrollment PSA strata and separately describes associations with on-treatment PSA.",
-  "summary": "Post hoc analysis of the randomized ARCHES trial in metastatic hormone-sensitive prostate cancer. PSA at entry followed prior androgen deprivation for the baseline-stratum comparisons. Other analyses grouped patients by PSA values achieved during assigned treatment.",
-  "methods": [
-   "The trial compared enzalutamide plus ongoing androgen deprivation with placebo plus ongoing androgen deprivation. Baseline PSA strata were defined before randomization but after prior androgen deprivation.",
-   "The investigators used Cox estimates and performed separate rank-preserving crossover sensitivity analyses and a six-month landmark analysis."
-  ],
+  "summary": "Post hoc analysis of the randomized ARCHES trial in metastatic hormone-sensitive prostate cancer. PSA at entry followed prior androgen deprivation for the baseline-stratum comparisons. Other analyses grouped patients by PSA values achieved during assigned treatment. Randomized groups received enzalutamide plus ongoing androgen deprivation or placebo plus ongoing androgen deprivation. The investigators used Cox estimates, prespecified rank-preserving structural failure time sensitivity analyses for crossover, and a separate six-month PSA landmark analysis of radiographic progression-free survival and overall survival.",
   "findings": [
    "Among enzalutamide and placebo recipients with detectable baseline PSA and a six-month measurement, 278 of 465 versus 68 of 441 had a PSA below 0.2 ng/mL at six months.",
    "Within each assigned group, lower achieved PSA at six months was associated with better radiographic progression-free and overall survival. The cohort report describes a similar pattern using the separate six-month landmark."
@@ -1886,6 +1971,14 @@
    {
     "label": "Supplement 2, landmark and patient-reported outcomes",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12059972/supplementaryFiles"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PSA at study enrollment",
+    "method": "PSA concentration in ng/mL",
+    "timepoint": "After prior androgen deprivation and before randomization",
+    "cohort": "Participants who had received prior androgen deprivation"
    }
   ]
  }

@@ -108,7 +108,7 @@ export const MACHINE = {
   triples: "/api/v1/onco.nt",
   llms: "/llms.txt",
   mcp: { command: "npx -y onco-mcp", tools: ["search", "get_entity", "list_kind", "ask", "context", "compare"] },
-  webmcp: { tools: ["onco_search", "onco_get_entity"] },
+  webmcp: { tools: ["onco_search", "onco_get_entity", "onco_reason_decision", "onco_grade_claim", "onco_open_questions"] },
 } as const;
 
 /** Metadata for an entity page. */

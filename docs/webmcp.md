@@ -1,11 +1,14 @@
 # WebMCP in the web app
 
-The app progressively exposes two read-only tools to a WebMCP-capable browser:
+The app progressively exposes five read-only tools to a WebMCP-capable browser:
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
 | `onco_search` | `query` (1–300 characters), optional `kind`, optional `limit` (1–20, default 10) | Lexical matches from the same MiniSearch index as the search UI, with IDs, summaries, status and same-origin page URLs. |
 | `onco_get_entity` | Exact kebab-case `id` from search | Full static API record, dated facts and source links, neighbours, and page URL. Missing IDs return `found: false`. |
+| `onco_reason_decision` | Optional decision-model `id`, or optional `cancer` to list models | One structured decision model from `/api/v1/reasoning/decisions/<id>.json`: options with eligibility, GRADE tier for and against with the downgrade ledger, head-to-head versus incomparable pairs, conflicts, prerequisites, uncertainties and ongoing NCT trials. Without an `id`, the list of models. A missing ID returns `found: false` and the IDs that exist. |
+| `onco_grade_claim` | Any of `id`, `query` (keywords, all must match), `cancer`, `tier`, `openDefeaters`; `limit` (1–50, default 10) | Claims from `/api/v1/reasoning/claims.json` with GRADE tier, downgrades, open defeaters, premises, PubMed and ClinicalTrials.gov links. |
+| `onco_open_questions` | Optional `cancer`, `limit` (1–25, default 10) | Open defeaters and ongoing trials from `/api/v1/reasoning/index.json`, ranked by how many options, claims and model inputs an answer would move. |
 
 Every result includes the data attribution and an orientation/not-medical-advice disclaimer. Tools do not change user settings, navigate, submit forms, access accounts, or provide personalised medical advice. Search is lexical; the full search page also supports concept search. The existing stdio MCP servers remain available independently.
 

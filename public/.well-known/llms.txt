@@ -27,7 +27,7 @@
 - [OpenAPI 3.1](https://onco.cc/api/v1/openapi.json): machine-readable description of every route
 - [RDF N-Triples](https://onco.cc/api/v1/onco.nt): a record's IRI is its page URL; owl:sameAs links to Wikidata
 - [RDF Turtle per record](https://onco.cc/api/v1/rdf/tnbc.ttl): /api/v1/rdf/<id>.ttl, one small file with the record's own triples, its outgoing relations and its owl:sameAs, prefixes declared once
-- MCP: `npx -y onco-mcp` (tools search, get_entity, list_kind, ask, context, compare). WebMCP: browsers with a model context get onco_search and onco_get_entity on every page.
+- MCP: `npx -y onco-mcp` (tools search, get_entity, list_kind, ask, context, compare). WebMCP: browsers with a model context get onco_search, onco_get_entity, onco_reason_decision, onco_grade_claim and onco_open_questions on every page.
 - Every record page carries <link rel="alternate"> tags to its Markdown, JSON and Turtle twins, schema.org JSON-LD (typed by kind, with a BreadcrumbList), and a hidden navigation landmark labelled "Machine-readable versions" whose links carry data-onco-id, data-onco-kind and data-onco-format; <main> carries data-onco-id and data-onco-kind.
 - Language is a reader-side toggle on the same URL, so there is one URL per record and no hreflang variants.
 

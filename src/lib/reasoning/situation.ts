@@ -115,6 +115,14 @@ export const DIMENSIONS = {
   stageIIRisk: ["high-risk", "low-risk"],
   /** Mismatch repair status of the tumour; deficient repair and high microsatellite instability are read as one, as each source defines it. */
   mismatchRepair: ["deficient", "proficient"],
+  // Rectal trial criteria overlap. Meeting one set does not imply meeting or failing either of the others.
+  rectalRapidoRisk: ["high-on-mri", "other"],
+  rectalProdige23: ["eligible", "outside-criteria"],
+  rectalProspect: ["eligible", "outside-criteria"],
+  /** Clinical restaging after neoadjuvant therapy, before any decision to defer surgery. */
+  rectalResponse: ["complete", "near-complete", "incomplete"],
+  /** Pathologic stage III at resection, split by preoperative exposure for NG151 1.3.15. */
+  rectalStageIIIPreop: ["none", "short-course-rt-alone", "long-course-crt", "tnt"],
   /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
   ageBand: ["under-70", "70-or-older"],
   // Breast local treatment. Separate planned surgery from pathology known only after it.

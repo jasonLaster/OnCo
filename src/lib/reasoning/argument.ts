@@ -40,6 +40,7 @@ export const ENDPOINTS = [
   "local-treatment-success", "local-treatment-failure", "cosmetic-outcome", "second-primary",
   // Localised prostate cancer. Progression and metastasis counts exclude deaths without the event.
   "prostate-cancer-mortality", "distant-metastasis", "clinical-progression", "biochemical-or-clinical-failure",
+  "disease-related-treatment-failure", "tme-free-survival", "clinical-complete-response", "local-regrowth",
   "urinary-incontinence", "erectile-function", "faecal-leakage",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];

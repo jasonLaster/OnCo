@@ -1,0 +1,17 @@
+[
+  { "id": "rapido-randomized", "trial": "rapido", "n": 920, "description": "RAPIDO randomized population. The five-year composite is reported separately from the eligibility counts for pelvic failure." },
+  { "id": "rapido-eligible", "trial": "rapido", "n": 912, "containedIn": "rapido-randomized", "description": "Eligible at the primary analysis, 462 versus 450." },
+  { "id": "rapido-safety", "trial": "rapido", "containedIn": "rapido-eligible", "description": "Preoperative diarrhoea denominators in the primary report, 460 versus 441." },
+  { "id": "rapido-lrf-eligible", "trial": "rapido", "n": 906, "containedIn": "rapido-randomized", "overlapsWith": ["rapido-eligible"], "description": "Eligible for locoregional failure analysis at the update, 460 versus 446." },
+  { "id": "rapido-lrr-analysis", "trial": "rapido", "containedIn": "rapido-lrf-eligible", "description": "R0 or R1 resections plus two unoperated patients with progression. The reported recurrence comparison uses 431 versus 428." },
+  { "id": "prodige23-itt", "trial": "prodige-23", "n": 461, "description": "PRODIGE 23 randomized patients, 231 assigned induction and 230 standard care." },
+  { "id": "opra-itt", "trial": "opra", "n": 324, "description": "OPRA randomized 158 to induction and 166 to consolidation." },
+  { "id": "opra-ww", "trial": "opra", "containedIn": "opra-itt", "description": "Patients entering watch and wait after restaging, 105 after induction and 120 after consolidation." },
+  { "id": "opra-regrowths", "trial": "opra", "n": 81, "containedIn": "opra-ww", "description": "OPRA patients with regrowth during watch and wait." },
+  { "id": "prospect-itt", "trial": "prospect", "n": 1194, "description": "All patients randomized in PROSPECT." },
+  { "id": "prospect-treated", "trial": "prospect", "n": 1128, "containedIn": "prospect-itt", "description": "Patients who began treatment, the primary per-protocol population." },
+  { "id": "prospect-folfox", "trial": "prospect", "n": 585, "containedIn": "prospect-treated", "description": "Patients who began treatment in the selective chemoradiotherapy arm." },
+  { "id": "cercek-rectal", "n": 50, "description": "NCT04165772, rectal cohort only (Table 1 of the update). AZUR-1 is a separate trial." },
+  { "id": "cercek-completers", "n": 49, "containedIn": "cercek-rectal", "description": "Rectal cohort completing dostarlimab by the updated analysis." },
+  { "id": "cercek-first", "n": 12, "containedIn": "cercek-completers", "description": "First consecutive patients completing dostarlimab with at least six months of follow-up." }
+]

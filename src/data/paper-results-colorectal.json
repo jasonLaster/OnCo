@@ -62009,6 +62009,9 @@
  "35660797": [
   {
    "kind": "reported-percentage",
+   "id": "cercek-ccr-2022",
+   "cohort": "cercek-first",
+   "timeOrigin": "end-of-neoadjuvant-therapy",
    "endpoint": "Clinical complete response",
    "endpointType": "surrogate",
    "endpointDefinition": "No residual disease on digital and endoscopic rectal examination and on rectal MRI",
@@ -62286,6 +62289,9 @@
   },
   {
    "kind": "event-count",
+   "id": "cercek-sustained-2022",
+   "cohort": "cercek-first",
+   "timeOrigin": "end-of-neoadjuvant-therapy",
    "endpoint": "Clinical complete response sustained for one year",
    "endpointType": "surrogate",
    "population": "Patients with mismatch repair-deficient stage II or III rectal adenocarcinoma who had completed six months of dostarlimab",
@@ -64487,6 +64493,10 @@
  "36661037": [
   {
    "kind": "landmark-rate",
+   "id": "rapido-drtf-5y",
+   "cohort": "rapido-randomized",
+   "timeOrigin": "randomization",
+   "supersedes": "rapido-drtf-3y",
    "endpoint": "Disease-related treatment failure",
    "estimand": "cumulative-incidence",
    "sourceConflict": {
@@ -64764,6 +64774,9 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "rapido-lrf",
+   "cohort": "rapido-lrf-eligible",
+   "timeOrigin": "randomization",
    "endpoint": "Locoregional failure",
    "population": "906 patients eligible for locoregional failure analysis",
    "assessment": "At a median follow-up of 5.6 years",
@@ -64833,6 +64846,8 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "rapido-lrr",
+   "cohort": "rapido-lrr-analysis",
    "endpoint": "Locoregional recurrence after R0 or R1 resection",
    "population": "Patients with an R0 or R1 resection, plus two unoperated patients who later progressed",
    "assessment": "At a median follow-up of 5.6 years",
@@ -69827,6 +69842,9 @@
  "37272534": [
   {
    "kind": "relative-effect",
+   "id": "prospect-dfs-hr",
+   "cohort": "prospect-treated",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival",
    "endpointDefinition": "Survival free from disease recurrence or death from any cause",
@@ -69865,6 +69883,9 @@
   },
   {
    "kind": "relative-effect",
+   "id": "prospect-dfs-hr-itt",
+   "cohort": "prospect-itt",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival, all randomized patients",
    "population": "All 1194 randomized patients",
@@ -69881,7 +69902,13 @@
    },
    "hypothesisTest": {
     "pValue": 0.004,
-    "testType": "non-inferiority"
+    "testType": "non-inferiority",
+    "marginScale": "hazard-ratio",
+    "margin": 1.29
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Noninferiority of the intervention could be claimed if the upper limit of the two-sided 90.2% confidence interval of the hazard ratio for disease recurrence or death did not exceed the 1.29 noninferiority margin."
    },
    "source": {
     "section": "full-text",
@@ -69891,6 +69918,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "prospect-dfs-5y",
+   "cohort": "prospect-treated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "population": "1128 patients who started treatment (585 FOLFOX, 543 chemoradiotherapy), stage cT2 node-positive or cT3 rectal cancer suitable for sphincter-sparing surgery",
    "groupBasis": "assigned-strategy",
@@ -70123,6 +70153,8 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "prospect-crt-preop",
+   "cohort": "prospect-folfox",
    "endpoint": "Preoperative chemoradiotherapy given in the chemotherapy-first group",
    "population": "FOLFOX group, per-protocol",
    "assessment": "Before surgery",
@@ -70142,6 +70174,8 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "prospect-crt-any",
+   "cohort": "prospect-folfox",
    "endpoint": "Any chemoradiotherapy, before or after surgery, in the chemotherapy-first group",
    "population": "FOLFOX group, per-protocol",
    "assessment": "Whole treatment course",
@@ -70346,6 +70380,10 @@
  "37883738": [
   {
    "kind": "landmark-rate",
+   "id": "opra-dfs-5y",
+   "cohort": "opra-itt",
+   "timeOrigin": "randomization",
+   "supersedes": "opra-dfs-3y",
    "endpoint": "Disease-free survival",
    "endpointDefinition": "From randomization to locoregional failure, distant recurrence, a new invasive colorectal primary or death",
    "endpointType": "clinical",
@@ -70567,6 +70605,10 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "opra-tme-free-5y",
+   "cohort": "opra-itt",
+   "timeOrigin": "randomization",
+   "supersedes": "opra-tme-free-3y",
    "endpoint": "TME-free survival (organ preservation)",
    "endpointDefinition": "From randomization to total mesorectal excision, to regrowth in patients who refused or could not have surgery, or to last follow-up",
    "endpointType": "clinical",
@@ -70648,6 +70690,9 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "opra-regrowth",
+   "cohort": "opra-ww",
+   "timeOrigin": "post-treatment",
    "endpoint": "Tumour regrowth",
    "population": "Patients who entered watch-and-wait",
    "groupBasis": "assigned-treatment",
@@ -70699,6 +70744,9 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "opra-regrowth-timing",
+   "cohort": "opra-regrowths",
+   "timeOrigin": "post-treatment",
    "endpoint": "Timing of tumour regrowth: within 2 years of restaging",
    "population": "81 patients with regrowth during watch-and-wait",
    "groupBasis": "single-group",

@@ -30,12 +30,29 @@ import { colonAdjuvant } from "./colon-adjuvant";
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-const slices = [
-  tnbcResidual, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, metastaticNsclc, hrPositiveCdk46, metastaticHrpos,
-  { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
-  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
-  glioblastomaMgmt, metastaticProstate,
-];
+export const namedSlices = [
+  ["tnbc-residual", tnbcResidual],
+  ["metastatic-tnbc", metastaticTnbc],
+  ["her2-residual", her2Residual],
+  ["metastatic-her2", metastaticHer2],
+  ["nsclc-resected", nsclcResected],
+  ["metastatic-nsclc", metastaticNsclc],
+  ["hr-positive-cdk46", hrPositiveCdk46],
+  ["metastatic-hrpos", metastaticHrpos],
+  ["colon-adjuvant", { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) }],
+  ["rectal-neoadjuvant", rectalNeoadjuvant],
+  ["breast-surgery", breastSurgery],
+  ["bcc-treatment", bccTreatment],
+  ["prostate-localised", prostateLocalised],
+  ["metastatic-prostate", metastaticProstate],
+  ["pancreatic-first", pancreaticFirst],
+  ["gallbladder-polyp", gallbladderPolyp],
+  ["ovarian-maintenance", ovarianMaintenance],
+  ["incidental-gallbladder", incidentalGallbladder],
+  ["glioblastoma-mgmt", glioblastomaMgmt],
+] as const;
+
+const slices = namedSlices.map(([, slice]) => slice);
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {

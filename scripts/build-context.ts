@@ -131,7 +131,7 @@ const llms: string[] = [
   `- [OpenAPI 3.1](${SITE}${MACHINE.openapi}): machine-readable description of every route`,
   `- [RDF N-Triples](${SITE}${MACHINE.triples}): a record's IRI is its page URL; owl:sameAs links to Wikidata`,
   `- [RDF Turtle per record](${SITE}/api/v1/rdf/tnbc.ttl): /api/v1/rdf/<id>.ttl, one small file with the record's own triples, its outgoing relations and its owl:sameAs, prefixes declared once`,
-  `- MCP: \`${MACHINE.mcp.command}\` (tools ${MACHINE.mcp.tools.join(", ")}). WebMCP: browsers with a model context get ${MACHINE.webmcp.tools.join(" and ")} on every page.`,
+  `- MCP: \`${MACHINE.mcp.command}\` (tools ${MACHINE.mcp.tools.join(", ")}). WebMCP: browsers with a model context get ${MACHINE.webmcp.tools.slice(0, -1).join(", ")} and ${MACHINE.webmcp.tools.at(-1)} on every page.`,
   `- Every record page carries <link rel="alternate"> tags to its Markdown, JSON and Turtle twins, schema.org JSON-LD (typed by kind, with a BreadcrumbList), and a hidden navigation landmark labelled "Machine-readable versions" whose links carry data-onco-id, data-onco-kind and data-onco-format; <main> carries data-onco-id and data-onco-kind.`,
   `- Language is a reader-side toggle on the same URL, so there is one URL per record and no hreflang variants.`,
   "",

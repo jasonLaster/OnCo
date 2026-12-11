@@ -130,6 +130,8 @@ export type YieldReport = {
   itemCoverage: { id: ItemId; label: string; applicable: number; mean: number }[];
 };
 
+/** A result read by field name across every kind of PaperResult; the checklist asks about fields a kind may not have. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type R = Record<string, any>;
 
 const CLINICAL_TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);

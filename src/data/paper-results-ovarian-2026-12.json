@@ -22056,6 +22056,225 @@
     "text": "Previous lines of therapy, No. (%); 1 | 18 (43.9); 2 | 23 (56.1); Previous bevacizumab, No. (%); Yes | 18 (43.9); OPAL-A (N = 41)"
    },
    "endpointType": "clinical"
+  },
+  {
+   "kind": "pathway-enrichment",
+   "assay": "Whole-transcriptome sequencing (ImmunoID NeXT, Personalis)",
+   "database": "Hallmark gene sets",
+   "comparison": "On-treatment versus baseline tumour samples (gene set enrichment analysis)",
+   "population": "OPAL cohort A participants with paired on-treatment biopsies for transcriptome sequencing: 17 (one responder, 15 non-responders, one not evaluable)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "pathways": [
+    {
+     "name": "Interferon gamma response",
+     "direction": "enriched"
+    },
+    {
+     "name": "Interferon alpha response",
+     "direction": "enriched"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Paired on-treatment biopsies were available from 17 participants (one responder, 15 nonresponders [12 SD, three PD], and one NE). Interferon (IFN)-gamma response was the most significantly enriched pathway in on-treatment versus baseline samples; IFN-alpha response was also significantly enriched on treatment (Fig 3)."
+   },
+   "context": {
+    "location": "Figure 3 caption",
+    "text": "Pathways with significant differences (P adj ≤.05) are given in blue; pathways with nonsignificant differences (P adj >.05) are given in pink."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "CD3+ T cells within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "CD3+CD8+ cytotoxic T cells within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "CD3+CD4+ helper T cells within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "CD3+/CD8+/granzyme B+ cytotoxic T cells within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "CD163+ M2 macrophage marker within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "Percentage of M2 macrophages within the tumour, on treatment versus baseline",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with paired samples for multiplex immunofluorescence (11 with stable disease, three with progressive disease)",
+   "analysisUnit": "patients",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "groups": [
+    {
+     "group": "Baseline",
+     "n": 14
+    },
+    {
+     "group": "On treatment",
+     "n": 14
+    }
+   ],
+   "direction": "Significantly higher within the tumour on treatment than at baseline",
+   "testNamed": "Paired Wilcoxon test",
+   "numbersIn": "Figure 3B box plots and cited Supplementary Table S8",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the multiplex immunofluorescence analysis, the paired Wilcoxon test was applied to 14 participants with paired samples (11 SD, three PD). On treatment, T cells (cluster of differentiation [CD]3+), cytotoxic T cells (CD3+CD8+), helper T cells (CD3+CD4+), granzyme B+ cytotoxic T cells (CD3+/CD8+/granzyme B+), and M2 macrophage markers (CD163+ and percent M2 macrophages) were significantly increased within the tumor (Data Supplement, Table S8, Fig 3) after treatment."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "Immune cell markers at baseline and their change on treatment, by clinical benefit",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with biopsies analysed by multiplex immunofluorescence",
+   "analysisUnit": "patients",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Clinical benefit"
+    },
+    {
+     "group": "No clinical benefit"
+    }
+   ],
+   "direction": "The authors report no association with clinical benefit",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Neither baseline immune cell markers nor changes in immune cell markers on treatment were associated with clinical benefit (data not shown)."
+   }
   }
  ],
  "38755585": [

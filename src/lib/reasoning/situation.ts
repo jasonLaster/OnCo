@@ -225,6 +225,14 @@ export const DIMENSIONS = {
   melanomaNodalPresentation: ["clinically-detected", "sentinel-node-only"],
   /** Where the primary arose. Acral melanoma counts as cutaneous here. Trials that exclude only uveal disease admit mucosal. */
   melanomaPrimary: ["cutaneous", "unknown-primary", "mucosal", "uveal"],
+  /*
+   * Added for renal cell carcinoma (src/data/reasoning/rcc-treatment). First-line trials report the same comparison
+   * separately by IMDC risk group, and the adjuvant trials differ in which histologies they admitted.
+   */
+  /** IMDC (Heng) prognostic group at the start of first-line systemic treatment: no, one or two, or three or more risk factors. */
+  imdcRisk: ["favorable", "intermediate", "poor"],
+  /** Histology of the tumour: clear-cell, or any other (papillary, chromophobe, unclassified), which the first-line and adjuvant trials largely excluded. */
+  rccHistology: ["clear-cell", "non-clear-cell"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -283,6 +291,7 @@ const OVARIAN = ["ovarian"] as const;
 const GALLBLADDER = ["gallbladder"] as const;
 const GBM = ["brain-tumours"] as const;
 const MELANOMA = ["melanoma"] as const;
+const RCC = ["rcc"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -377,6 +386,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   brafV600: { cancers: ["melanoma", "colorectal", "lung-cancer", "thyroid"] },
   melanomaNodalPresentation: { cancers: MELANOMA },
   melanomaPrimary: { cancers: MELANOMA },
+  imdcRisk: { cancers: RCC },
+  rccHistology: { cancers: RCC },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

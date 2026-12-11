@@ -1,4 +1,5 @@
 import { incidentalGallbladder } from "./incidental-gallbladder";
+import { rccTreatment } from "./rcc-treatment";
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
@@ -52,6 +53,7 @@ export const namedSlices = [
   ["incidental-gallbladder", incidentalGallbladder],
   ["glioblastoma-mgmt", glioblastomaMgmt],
   ["melanoma-io", melanomaIo],
+  ["rcc-treatment", rccTreatment],
 ] as const;
 
 const slices = namedSlices.map(([, slice]) => slice);

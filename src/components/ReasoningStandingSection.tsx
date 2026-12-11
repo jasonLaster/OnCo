@@ -88,15 +88,22 @@ function Claim({ c }: { c: ClaimView }) {
   );
 }
 
-function ClaimList({ title, claims, cap = 6, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; level?: 3 | 4 }) {
+function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; maxRest?: number; level?: 3 | 4 }) {
   if (!claims.length) return null;
-  const shown = claims.slice(0, cap), rest = claims.slice(cap);
+  const shown = claims.slice(0, cap), restAll = claims.slice(cap);
+  const rest = restAll.slice(0, maxRest), hidden = restAll.length - rest.length;
   const H = `h${level}` as "h3" | "h4";
   return (
     <div>
       <H className="kicker mb-2">{title} <span className="tabular-nums font-normal">({claims.length})</span></H>
       <ul className="space-y-2">{shown.map((c) => <Claim key={c.id} c={c} />)}</ul>
-      {rest.length > 0 && <details className="mt-2"><summary className="cursor-pointer text-xs text-muted">{rest.length} more {rest.length === 1 ? "claim" : "claims"}</summary><ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</li>)}</ul></details>}
+      {restAll.length > 0 && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-xs text-muted">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
+          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</li>)}</ul>}
+          {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>}
+        </details>
+      )}
     </div>
   );
 }
@@ -188,9 +195,12 @@ function TrialStanding({ v, name }: { v: TrialReasoningView; name: string }) {
 // DRUG
 // ---------------------------------------------------------------------------------------------------------------------
 
-function CancerGroup({ c }: { c: DrugCancerView }) {
+function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: boolean }) {
   const record = graph().get(c.cancer);
   const total = c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length;
+  const effCap = compact ? 1 : 4;
+  const safeCap = compact ? 1 : 3;
+  const maxRest = compact ? 0 : Infinity;
   return (
     <div className="card p-4">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -198,10 +208,10 @@ function CancerGroup({ c }: { c: DrugCancerView }) {
         <span className="text-xs text-muted tabular-nums">{total} {total === 1 ? "claim" : "claims"}</span>
       </div>
       <div className="space-y-4">
-        <ClaimList title="Efficacy" claims={c.efficacy} cap={4} />
-        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={4} />
-        <ClaimList title="Safety" claims={c.safety} cap={3} />
-        <ClaimList title="Not yet tested" claims={c.absence} cap={3} />
+        <ClaimList title="Efficacy" claims={c.efficacy} cap={effCap} maxRest={maxRest} />
+        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={effCap} maxRest={maxRest} />
+        <ClaimList title="Safety" claims={c.safety} cap={safeCap} maxRest={maxRest} />
+        <ClaimList title="Not yet tested" claims={c.absence} cap={safeCap} maxRest={maxRest} />
         {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Ongoing registered trials</span>{c.ongoingTrials.map(nctLink)}</div>}
       </div>
     </div>
@@ -210,10 +220,11 @@ function CancerGroup({ c }: { c: DrugCancerView }) {
 
 function DrugStanding({ v, name }: { v: DrugReasoningView; name: string }) {
   const cancers = v.byCancer.length;
+  const compact = cancers >= 3;
   return (
     <Frame kind="drug" title={`The evidence profile of ${name}`}
       lede={`${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"} in ${cancers} ${cancers === 1 ? "cancer" : "cancers"}, each graded for how far the evidence can be trusted, with the questions no trial has answered kept in view.`}>
-      {v.byCancer.map((c) => <CancerGroup key={c.cancer} c={c} />)}
+      {v.byCancer.map((c) => <CancerGroup key={c.cancer} c={c} compact={compact} />)}
       <ModelList models={v.decisionModels} />
     </Frame>
   );

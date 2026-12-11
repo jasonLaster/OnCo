@@ -1,0 +1,95 @@
+[
+ {
+  "id": "kn564-itt",
+  "description": "KEYNOTE-564 randomized population: clear-cell renal-cell carcinoma at high risk of recurrence after nephrectomy, with or without metastasectomy; pembrolizumab or placebo for up to 17 cycles, double-blind",
+  "n": 994,
+  "trial": "keynote-564"
+ },
+ {
+  "id": "kn564-safety",
+  "description": "KEYNOTE-564 participants whose adverse events are reported in the overall survival publication",
+  "containedIn": "kn564-itt",
+  "trial": "keynote-564"
+ },
+ {
+  "id": "imm010-itt",
+  "description": "IMmotion010 randomized population: renal cell carcinoma with a clear cell or sarcomatoid component at increased risk of recurrence after nephrectomy, atezolizumab or placebo for 16 cycles or 1 year, double-blind",
+  "n": 778
+ },
+ {
+  "id": "cm914-part-a",
+  "description": "CheckMate 914 part A: localised clear cell renal cell carcinoma at high risk of relapse after nephrectomy, nivolumab plus ipilimumab or placebo, double-blind",
+  "n": 816
+ },
+ {
+  "id": "cm914-part-b",
+  "description": "CheckMate 914 part B: a population mutually exclusive with part A, randomized 2:1:1 to nivolumab, placebo or nivolumab plus ipilimumab; the nivolumab against placebo comparison is the primary analysis",
+  "n": 825
+ },
+ {
+  "id": "cm214-itt",
+  "description": "CheckMate 214 randomized population: previously untreated advanced clear-cell renal-cell carcinoma of any IMDC risk, nivolumab plus ipilimumab or sunitinib, open-label",
+  "n": 1096,
+  "trial": "checkmate-214"
+ },
+ {
+  "id": "cm214-intermediate-poor",
+  "description": "CheckMate 214 patients at IMDC intermediate or poor risk, the coprimary population for overall survival",
+  "containedIn": "cm214-itt",
+  "trial": "checkmate-214"
+ },
+ {
+  "id": "cm214-favorable",
+  "description": "CheckMate 214 patients at IMDC favorable risk, an exploratory population",
+  "containedIn": "cm214-itt",
+  "trial": "checkmate-214"
+ },
+ {
+  "id": "kn426-itt",
+  "description": "KEYNOTE-426 randomized population: previously untreated advanced clear-cell renal-cell carcinoma of any IMDC risk, pembrolizumab plus axitinib or sunitinib, open-label",
+  "n": 861,
+  "trial": "keynote-426"
+ },
+ {
+  "id": "cm9er-itt",
+  "description": "CheckMate 9ER randomized population: previously untreated advanced clear-cell renal-cell carcinoma of any IMDC risk, nivolumab plus cabozantinib or sunitinib, open-label",
+  "n": 651,
+  "trial": "checkmate-9er"
+ },
+ {
+  "id": "cm9er-imdc-intermediate",
+  "description": "CheckMate 9ER patients at IMDC intermediate risk",
+  "containedIn": "cm9er-imdc-intermediate-poor",
+  "trial": "checkmate-9er"
+ },
+ {
+  "id": "cm9er-imdc-poor",
+  "description": "CheckMate 9ER patients at IMDC poor risk",
+  "containedIn": "cm9er-imdc-intermediate-poor",
+  "trial": "checkmate-9er"
+ },
+ {
+  "id": "cm9er-imdc-intermediate-poor",
+  "description": "CheckMate 9ER patients at IMDC intermediate or poor risk",
+  "containedIn": "cm9er-itt",
+  "trial": "checkmate-9er"
+ },
+ {
+  "id": "cm9er-imdc-favorable",
+  "description": "CheckMate 9ER patients at IMDC favorable risk",
+  "containedIn": "cm9er-itt",
+  "trial": "checkmate-9er"
+ },
+ {
+  "id": "clear-itt",
+  "description": "CLEAR randomized population: previously untreated advanced renal cell carcinoma of any IMDC risk, randomized 1:1:1 to lenvatinib plus pembrolizumab, lenvatinib plus everolimus or sunitinib, open-label",
+  "n": 1069,
+  "trial": "clear"
+ },
+ {
+  "id": "clear-imdc-intermediate-poor",
+  "description": "CLEAR patients at IMDC intermediate or poor risk; IMDC risk was not a stratification factor and its data were derived programmatically",
+  "containedIn": "clear-itt",
+  "trial": "clear"
+ }
+]

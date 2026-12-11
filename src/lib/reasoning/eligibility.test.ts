@@ -14,7 +14,7 @@ describe("browser eligibility", () => {
 
   it("reports every dimension in schema order, regardless of branch order", () => {
     const patient = { cancer: "test" };
-    const rules = [...DIMENSION_NAMES].reverse().map(d => ({ ...patient, [d]: DIMENSIONS[d] }));
+    const rules = [...DIMENSION_NAMES].reverse().map(d => ({ ...patient, [d]: [DIMENSIONS[d][0]] }));
     expect(evaluateEligibilityLite(rules, patient).missingDimensions).toEqual(DIMENSION_NAMES);
   });
 

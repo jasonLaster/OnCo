@@ -126,6 +126,9 @@ const adverseEventGrade = z.strictObject({
 const groups = <T extends z.ZodType<{ group: string }>>(group: T) => z.array(group).min(1)
   .refine(gs => new Set(gs.map(g => g.group)).size === gs.length, "Each group label must be distinct");
 
+/** The single bound of a one-sided interval, in the unit of the figure it sits beside. The other side was not estimated. */
+const confidenceBound = z.strictObject({ levelPercent: z.number().positive().lt(100).optional(), direction: z.enum(["lower", "upper"]), value: z.number() });
+
 /**
  * A stated difference between two groups. Any part may be missing; a difference is never computed here.
  * `confidenceBound` is the single bound of a one-sided interval, as non-inferiority analyses print it ("97.5% one-sided
@@ -134,7 +137,7 @@ const groups = <T extends z.ZodType<{ group: string }>>(group: T) => z.array(gro
 const difference = z.strictObject({
   percentagePoints: z.number().optional(),
   confidenceInterval: numericInterval.optional(),
-  confidenceBound: z.strictObject({ levelPercent: z.number().positive().lt(100).optional(), direction: z.enum(["lower", "upper"]), value: z.number() }).optional(),
+  confidenceBound: confidenceBound.optional(),
 })
   .refine(d => d.percentagePoints !== undefined || d.confidenceInterval || d.confidenceBound, "A difference needs a value, an interval or a bound")
   .refine(d => !(d.confidenceInterval && d.confidenceBound), "Give a two-sided interval or a one-sided bound, not both");
@@ -476,7 +479,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     /** A posterior probability the publication states, such as the probability that the arm is superior in phase 3. */
     posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
-  /** Survival or event-free probability at a fixed time or with the time point unspecified, usually a Kaplan-Meier estimate. */
+  /** Probability at a fixed time or with the time point unspecified: survival or event-free (usually Kaplan-Meier), or the cumulative incidence of an event. */
   z.strictObject({
     kind: z.literal("landmark-rate"),
     ...clinical,
@@ -490,6 +493,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
      * the share who had the event by the landmark, which reads the opposite way round.
      */
     estimand: z.enum(["event-free", "cumulative-incidence"]).optional(),
+    /** Events the analysis treated as competing with the one counted, as stated: "death without recurrence". */
+    competingRisks: label.optional(),
     groups: groups(z.strictObject({
       group: label,
       /** Stated percentage for the estimand, or "not-estimable" when the publication prints NE. */
@@ -504,7 +509,9 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       .refine(g => g.percent !== "not-estimable" || g.confidenceInterval === undefined, "A not-estimable rate has no confidence interval")
       .refine(g => g.proportion === undefined || !g.confidenceInterval || (g.confidenceInterval.upper <= 1), "A proportion takes proportion bounds")),
     difference: difference.optional(),
-  }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
+  })
+    .refine(r => r.competingRisks === undefined || r.estimand === "cumulative-incidence", "Competing risks apply to a cumulative incidence")
+    .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
    * Median time to an event per group. "not-reached" when fewer than half the group had the event. `estimator` is
    * "observed" when the median is the middle of a handful of individual times rather than a Kaplan-Meier estimate.
@@ -567,12 +574,18 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     /** Zero is a real estimate when a group had no events, as an odds ratio of 0.00 (0.00 to 1.04) shows. */
     estimate: z.number().nonnegative(),
     confidenceInterval: numericInterval.optional(),
+    /**
+     * A one-sided confidence bound, as non-inferiority analyses print it: "one-sided 95% CI, not applicable to 1.11".
+     * The other side was not estimated, so it is not an interval.
+     */
+    confidenceBound: confidenceBound.optional(),
     /** A Bayesian analysis's credible interval, kept apart from a frequentist confidence interval. */
     credibleInterval: numericInterval.optional(),
     /** A posterior probability the publication states, such as the probability of a beneficial effect. */
     posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   })
-    .refine(r => r.confidenceInterval || r.credibleInterval || r.hypothesisTest, "A ratio needs a confidence or credible interval, or a hypothesis test")
+    .refine(r => r.confidenceInterval || r.confidenceBound || r.credibleInterval || r.hypothesisTest, "A ratio needs a confidence or credible interval, a one-sided bound, or a hypothesis test")
+    .refine(r => !(r.confidenceInterval && r.confidenceBound), "Give a two-sided interval or a one-sided bound, not both")
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
     .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates"),
@@ -624,7 +637,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     measureUnit: label.optional(),
     timepoint: label.optional(),
     model: regressionModel.optional(),
-    /** Optional only when the publication reports a model-adjusted difference without separate group summaries. */
+    /** Optional only when the publication reports a difference without separate group summaries: a model-adjusted one, or the gap between two arms' rates when it prints neither rate. */
     groups: groups(z.strictObject({
       group: label,
       n: count.optional(),
@@ -785,6 +798,13 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     groupBasis,
     /** "CTCAE v5.0", "ASTCT consensus grading". */
     gradingSystem: label.optional(),
+    /**
+     * Whose events the rows count. A safety paper often prints treatment-related and any-cause tables for the same
+     * patients and the figures differ several-fold. Only set when the table or its text says which.
+     */
+    attribution: z.enum(["any-cause", "treatment-related"]).optional(),
+    /** Set when the rows count only events that had this consequence: patients who stopped treatment, not patients with the event. */
+    leadingTo: z.enum(["dose-reduction", "dose-interruption", "discontinuation", "death"]).optional(),
     groups: groups(z.strictObject({ group: label, denominator: z.number().int().positive().optional() })),
     events: z.array(z.strictObject({
       term: label,
@@ -1187,6 +1207,8 @@ const NUMBER_WORDS: Record<string, number> = {
   nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
 
+const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+
 /**
  * A source sentence in the form numbers can be found in. Publications print 0·56 and .006 for 0.56 and 0.006, 1,047
  * for 1047, 7.1 × 10^-3 or 7.1e-3 for 0.0071, and "six of 13" or "Twenty-seven" in words; thin spaces separate digits from units.
@@ -1195,6 +1217,9 @@ const NUMBER_WORDS: Record<string, number> = {
 export function numericText(text: string): string {
   return text.normalize("NFKC")
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
+    // Toxicity grades printed as Roman numerals: "grade III-IV", "grade III+".
+    .replace(/\b(grades?\s+)(IV|I{1,3}|V)((?:\s*(?:-|–|to|or)\s*(?:IV|I{1,3}|V))?)(?![A-Za-z])/gi,
+      (_, grade, low, rest) => grade + ROMAN[low.toUpperCase()] + rest.replace(/\b(?:IV|I{1,3}|V)\b/gi, (r: string) => String(ROMAN[r.toUpperCase()])))
     .replace(/[·∙⋅]/g, ".")
     .replace(/[‒−–]/g, "-")
     // A typeset mean (SD) table cell can contain a space inside its decimal point.

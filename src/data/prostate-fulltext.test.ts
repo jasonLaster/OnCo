@@ -158,6 +158,26 @@ describe("prostate papers read in full", () => {
     ]);
   });
 
+  it("distinguishes the PSMAfore dry-mouth safety topic from its individual term", () => {
+    const tables = byPmid("40680993").reportedResults?.filter(
+      r => r.kind === "adverse-event-table" && r.source.location?.startsWith("Table 3,"),
+    );
+    expect(tables).toHaveLength(2);
+    expect(tables).toMatchObject([138, 2].map((groupedCount, index) => ({
+      context: { location: "Table 3, safety-topic grouping footnote" },
+      events: expect.arrayContaining([
+        expect.objectContaining({
+          term: "Dry mouth (grouped safety topic)",
+          counts: expect.arrayContaining([{ group: "177Lu-PSMA-617", n: groupedCount, percent: index === 0 ? 60.8 : 0.9 }]),
+        }),
+        expect.objectContaining({
+          term: "Dry mouth (individual term)",
+          counts: expect.arrayContaining([{ group: "177Lu-PSMA-617", n: index === 0 ? 135 : 2, percent: index === 0 ? 59.5 : 0.9 }]),
+        }),
+      ]),
+    })));
+  });
+
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
     const bounds = byPmid("36633877").reportedResults?.filter(r => r.kind === "interaction-test");
     expect(bounds?.map(r => [r.modifier, r.hypothesisTest.relation, r.hypothesisTest.pValue])).toEqual([

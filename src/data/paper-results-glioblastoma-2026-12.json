@@ -1,0 +1,811 @@
+{
+  "15758009": [
+    {
+      "id": "gbm-stupp-early",
+      "cohort": "gbm-stupp",
+      "endpoint": "Overall survival",
+      "population": "EORTC-NCIC histologically confirmed glioblastoma, age 18 to 70 by protocol (NCT00006353). The registry lists 575 enrolled. Both publications count 573 randomised. No IDH restriction in the protocol.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus temozolomide",
+      "referenceGroup": "Radiotherapy",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.75
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "abstract",
+        "text": "The unadjusted hazard ratio for death in the radiotherapy-plus-temozolomide group was 0.63 (95 percent confidence interval, 0.52 to 0.75; P<0.001 by the log-rank test)."
+      }
+    },
+    {
+      "id": "gbm-stupp-median",
+      "cohort": "gbm-stupp",
+      "endpoint": "Overall survival",
+      "population": "EORTC-NCIC histologically confirmed glioblastoma, age 18 to 70 by protocol (NCT00006353). The registry lists 575 enrolled. Both publications count 573 randomised. No IDH restriction in the protocol.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Radiotherapy plus temozolomide",
+          "median": 14.6
+        },
+        {
+          "group": "Radiotherapy",
+          "median": 12.1
+        }
+      ],
+      "context": {
+        "text": "Patients with newly diagnosed, histologically confirmed glioblastoma were randomly assigned to receive radiotherapy alone (fractionated focal irradiation in daily fractions of 2 Gy given 5 days per week for 6 weeks, for a total of 60 Gy) or radiotherapy plus continuous daily temozolomide (75 mg per square meter of body-surface area per day, 7 days per week from the first to the last day of radiotherapy), followed by six cycles of adjuvant temozolomide (150 to 200 mg per square meter for 5 days during each 28-day cycle). The primary end point was overall survival."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 28 months, the median survival was 14.6 months with radiotherapy plus temozolomide and 12.1 months with radiotherapy alone."
+      }
+    }
+  ],
+  "19269895": [
+    {
+      "id": "gbm-stupp-final",
+      "cohort": "gbm-stupp",
+      "endpoint": "Overall survival",
+      "population": "EORTC-NCIC histologically confirmed glioblastoma, age 18 to 70 by protocol (NCT00006353). The registry lists 575 enrolled. Both publications count 573 randomised. No IDH restriction in the protocol.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus temozolomide",
+      "referenceGroup": "Radiotherapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.7
+      },
+      "supersedes": "gbm-stupp-early",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was 27.2% (95% CI 22.2-32.5) at 2 years, 16.0% (12.0-20.6) at 3 years, 12.1% (8.5-16.4) at 4 years, and 9.8% (6.4-14.0) at 5 years with temozolomide, versus 10.9% (7.6-14.8), 4.4% (2.4-7.2), 3.0% (1.4-5.7), and 1.9% (0.6-4.4) with radiotherapy alone (hazard ratio 0.6, 95% CI 0.5-0.7; p<0.0001)."
+      }
+    },
+    {
+      "id": "gbm-stupp-five",
+      "cohort": "gbm-stupp",
+      "endpoint": "Overall survival",
+      "population": "EORTC-NCIC histologically confirmed glioblastoma, age 18 to 70 by protocol (NCT00006353). The registry lists 575 enrolled. Both publications count 573 randomised. No IDH restriction in the protocol.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy plus temozolomide",
+          "percent": 9.8
+        },
+        {
+          "group": "Radiotherapy",
+          "percent": 1.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was 27.2% (95% CI 22.2-32.5) at 2 years, 16.0% (12.0-20.6) at 3 years, 12.1% (8.5-16.4) at 4 years, and 9.8% (6.4-14.0) at 5 years with temozolomide, versus 10.9% (7.6-14.8), 4.4% (2.4-7.2), 3.0% (1.4-5.7), and 1.9% (0.6-4.4) with radiotherapy alone (hazard ratio 0.6, 95% CI 0.5-0.7; p<0.0001)."
+      }
+    }
+  ],
+  "15758010": [
+    {
+      "id": "gbm-hegi-prognosis",
+      "cohort": "gbm-hegi",
+      "endpoint": "Overall survival",
+      "population": "Patients with assessable MGMT promoter status in the EORTC-NCIC tissue study.",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Methylated MGMT promoter",
+      "referenceGroup": "Unmethylated MGMT promoter",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.61
+      },
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "context": {
+        "text": "The MGMT promoter was methylated in 45 percent of 206 assessable cases."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Irrespective of treatment, MGMT promoter methylation was an independent favorable prognostic factor (P<0.001 by the log-rank test; hazard ratio, 0.45; 95 percent confidence interval, 0.32 to 0.61)."
+      }
+    },
+    {
+      "id": "gbm-hegi-m",
+      "cohort": "gbm-hegi-m",
+      "endpoint": "Overall survival",
+      "population": "Hegi, methylated MGMT promoter (Figure 2).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus temozolomide",
+      "referenceGroup": "Radiotherapy",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.84
+      },
+      "subgroup": {
+        "definition": "Methylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Figure 3 legend",
+        "text": "The Kaplan–Meier estimates for overall survival indicate that the group of patients with a methylated MGMT promoter who were randomly assigned to temozolomide and radiotherapy (46 patients, 40 of whom had progression and 27 of whom died) had a 49 percent risk reduction (hazard ratio for death, 0.51; 95 percent confidence interval, 0.31 to 0.84), as compared with the group with a methylated MGMT promoter who were randomly assigned to radiotherapy only (46 patients, 45 of whom had progression and 38 of whom died) (Panel A)."
+      }
+    },
+    {
+      "id": "gbm-hegi-u",
+      "cohort": "gbm-hegi-u",
+      "endpoint": "Overall survival",
+      "population": "Hegi, unmethylated MGMT promoter (Figure 2).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus temozolomide",
+      "referenceGroup": "Radiotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.02
+      },
+      "subgroup": {
+        "definition": "Unmethylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Figure 3 legend",
+        "text": "An unmethylated MGMT promoter and random assignment to temozolomide and radiotherapy (60 patients, 53 of whom had progression and 52 of whom died) yielded a risk reduction of 31 percent (hazard ratio for death, 0.69; 95 percent confidence interval, 0.47 to 1.02), as compared with an unmethylated MGMT promoter and random assignment to radiotherapy only (54 patients, all of whom had progression and 53 of whom died)."
+      }
+    },
+    {
+      "id": "gbm-hegi-interaction",
+      "cohort": "gbm-hegi",
+      "endpoint": "Overall survival",
+      "population": "Patients with assessable MGMT promoter status in the EORTC-NCIC tissue study.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "interaction-test",
+      "contrast": "Adding temozolomide to radiotherapy",
+      "modifier": "MGMT promoter methylation",
+      "strata": [
+        "Methylated MGMT promoter",
+        "Unmethylated MGMT promoter"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.29
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, page 1000",
+        "text": "The interaction between the magnitude of the treatment effect and MGMT promoter methylation status with respect to overall survival was not statistically significant, according to the Cox proportional-hazards model (P=0.29) (Table 2). However, this result was not unexpected, since neither the clinical trial nor this study was powered to test the interaction."
+      }
+    }
+  ],
+  "28296618": [
+    {
+      "id": "gbm-perry-os",
+      "cohort": "gbm-perry",
+      "endpoint": "Overall survival",
+      "population": "CE.6, age 65 or older. NCT00482677 required ECOG 0 to 2 and unsuitability for conventional six-week chemoradiation.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Short-course radiation plus temozolomide",
+      "referenceGroup": "Short-course radiation",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.8
+      },
+      "context": {
+        "text": "We conducted a trial involving patients 65 years of age or older with newly diagnosed glioblastoma. Patients were randomly assigned to receive either radiotherapy alone (40 Gy in 15 fractions) or radiotherapy with concomitant and adjuvant temozolomide."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was longer with radiotherapy plus temozolomide than with radiotherapy alone (9.3 months vs. 7.6 months; hazard ratio for death, 0.67; 95% confidence interval [CI], 0.56 to 0.80; P<0.001), as was the median progression-free survival (5.3 months vs. 3.9 months; hazard ratio for disease progression or death, 0.50; 95% CI, 0.41 to 0.60; P<0.001)."
+      }
+    },
+    {
+      "id": "gbm-perry-m",
+      "cohort": "gbm-perry-m",
+      "endpoint": "Overall survival",
+      "population": "CE.6, methylated MGMT promoter.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Short-course radiation plus temozolomide",
+      "referenceGroup": "Short-course radiation",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.73
+      },
+      "subgroup": {
+        "definition": "Methylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among 165 patients with methylated O6-methylguanine-DNA methyltransferase (MGMT) status, the median overall survival was 13.5 months with radiotherapy plus temozolomide and 7.7 months with radiotherapy alone (hazard ratio for death, 0.53; 95% CI, 0.38 to 0.73; P<0.001)."
+      }
+    },
+    {
+      "id": "gbm-perry-u",
+      "cohort": "gbm-perry-u",
+      "endpoint": "Overall survival",
+      "population": "CE.6, unmethylated MGMT promoter.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Short-course radiation plus temozolomide",
+      "referenceGroup": "Short-course radiation",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.01
+      },
+      "subgroup": {
+        "definition": "Unmethylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among 189 patients with unmethylated MGMT status, the median overall survival was 10.0 months with radiotherapy plus temozolomide and 7.9 months with radiotherapy alone (hazard ratio for death, 0.75; 95% CI, 0.56 to 1.01; P=0.055; P=0.08 for interaction)."
+      }
+    },
+    {
+      "id": "gbm-perry-interaction",
+      "cohort": "gbm-perry-tested",
+      "endpoint": "Overall survival",
+      "population": "CE.6 interaction by MGMT status in the two reported biomarker groups.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "interaction-test",
+      "contrast": "Adding temozolomide to short-course radiation",
+      "modifier": "MGMT promoter methylation",
+      "strata": [
+        "Methylated MGMT promoter",
+        "Unmethylated MGMT promoter"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.08
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among 189 patients with unmethylated MGMT status, the median overall survival was 10.0 months with radiotherapy plus temozolomide and 7.9 months with radiotherapy alone (hazard ratio for death, 0.75; 95% CI, 0.56 to 1.01; P=0.055; P=0.08 for interaction)."
+      }
+    }
+  ],
+  "22578793": [
+    {
+      "id": "gbm-noa-os",
+      "cohort": "gbm-noa",
+      "endpoint": "Overall survival",
+      "population": "NOA-08, age over 65, Karnofsky score at least 60, glioblastoma or anaplastic astrocytoma. Of 412 enrolled, 373 started treatment. Both clocks start at surgery (NCT01502241).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "surgery",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Temozolomide",
+      "referenceGroup": "Radiotherapy",
+      "estimate": 1.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.42
+      },
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "testType": "non-inferiority"
+      },
+      "context": {
+        "text": "373 patients (195 randomly allocated to the temozolomide group and 178 to the radiotherapy group) received at least one dose of treatment and were included in efficacy analyses."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 8·6 months (95% CI 7·3-10·2) in the temozolomide group versus 9·6 months (8·2-10·8) in the radiotherapy group (hazard ratio [HR] 1·09, 95% CI 0·84-1·42, p(non-inferiority)=0·033)."
+      }
+    },
+    {
+      "id": "gbm-noa-m",
+      "cohort": "gbm-noa-m",
+      "endpoint": "Event-free survival",
+      "population": "NOA-08 with methylated MGMT promoter.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "surgery",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Temozolomide",
+          "median": 8.4
+        },
+        {
+          "group": "Radiotherapy",
+          "median": 4.6
+        }
+      ],
+      "subgroup": {
+        "definition": "Methylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "EFS was longer in patients with MGMT promoter methylation who received temozolomide than in those who underwent radiotherapy (8·4 months [95e% CI 5·5-11·7] vs 4·6 [4·2-5·0]), whereas the opposite was true for patients with no methylation of the MGMT promoter (3·3 months [3·0-3·5] vs 4·6 months [3·7-6·3])."
+      }
+    },
+    {
+      "id": "gbm-noa-u",
+      "cohort": "gbm-noa-u",
+      "endpoint": "Event-free survival",
+      "population": "NOA-08 with unmethylated MGMT promoter.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "surgery",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Temozolomide",
+          "median": 3.3
+        },
+        {
+          "group": "Radiotherapy",
+          "median": 4.6
+        }
+      ],
+      "subgroup": {
+        "definition": "Unmethylated MGMT promoter",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "EFS was longer in patients with MGMT promoter methylation who received temozolomide than in those who underwent radiotherapy (8·4 months [95e% CI 5·5-11·7] vs 4·6 [4·2-5·0]), whereas the opposite was true for patients with no methylation of the MGMT promoter (3·3 months [3·0-3·5] vs 4·6 months [3·7-6·3])."
+      }
+    }
+  ],
+  "22877848": [
+    {
+      "id": "gbm-nordic-os",
+      "cohort": "gbm-nordic-short",
+      "endpoint": "Overall survival",
+      "population": "Nordic comparison of temozolomide with short-course radiation across both randomisation schemes.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Temozolomide",
+      "referenceGroup": "Hypofractionated radiotherapy",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.06
+      },
+      "source": {
+        "section": "abstract",
+        "text": "For all patients who received temozolomide or hypofractionated radiotherapy (n=242) overall survival was similar (8·4 months [7·3-9·4; n=119] vs 7·4 months [6·4-8·4; n=123]; HR 0·82, 95% CI 0·63-1·06; p=0·12)."
+      }
+    },
+    {
+      "id": "gbm-nordic-tmz",
+      "cohort": "gbm-nordic-tmz",
+      "endpoint": "Overall survival",
+      "population": "Nordic temozolomide arm with MGMT results.",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Methylated MGMT promoter",
+      "referenceGroup": "Unmethylated MGMT promoter",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.93
+      },
+      "biomarkerRole": {
+        "supports": "single-regimen-association"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Patients treated with temozolomide who had tumour MGMT promoter methylation had significantly longer survival than those without MGMT promoter methylation (9·7 months [95% CI 8·0-11·4] vs 6·8 months [5·9-7·7]; HR 0·56 [95% CI 0·34-0·93], p=0·02), but no difference was noted between those with methylated and unmethylated MGMT promoter treated with radiotherapy (HR 0·97 [95% CI 0·69-1·38]; p=0·81)."
+      }
+    },
+    {
+      "id": "gbm-nordic-rt",
+      "cohort": "gbm-nordic-rt",
+      "endpoint": "Overall survival",
+      "population": "Nordic radiation recipients with MGMT results. The abstract gives no split by radiation schedule.",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Methylated MGMT promoter",
+      "referenceGroup": "Unmethylated MGMT promoter",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.38
+      },
+      "biomarkerRole": {
+        "supports": "single-regimen-association"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Patients treated with temozolomide who had tumour MGMT promoter methylation had significantly longer survival than those without MGMT promoter methylation (9·7 months [95% CI 8·0-11·4] vs 6·8 months [5·9-7·7]; HR 0·56 [95% CI 0·34-0·93], p=0·02), but no difference was noted between those with methylated and unmethylated MGMT promoter treated with radiotherapy (HR 0·97 [95% CI 0·69-1·38]; p=0·81)."
+      }
+    }
+  ],
+  "29260225": [
+    {
+      "id": "gbm-ef-os",
+      "cohort": "gbm-ef",
+      "endpoint": "Overall survival",
+      "population": "EF-14 after chemoradiation, without progression and with Karnofsky score at least 70 (NCT00916409).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TTFields plus maintenance temozolomide",
+      "referenceGroup": "Maintenance temozolomide",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.76
+      },
+      "context": {
+        "text": "In this randomized, open-label trial, 695 patients with glioblastoma whose tumor was resected or biopsied and had completed concomitant radiochemotherapy (median time from diagnosis to randomization, 3.8 months) were enrolled at 83 centers (July 2009-2014) and followed up through December 2016. A preliminary report from this trial was published in 2015; this report describes the final analysis."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 20.9 months in the TTFields-temozolomide group vs 16.0 months in the temozolomide-alone group (HR, 0.63; 95% CI, 0.53-0.76; P < .001)."
+      }
+    },
+    {
+      "id": "gbm-ef-pfs",
+      "cohort": "gbm-ef",
+      "endpoint": "Progression-free survival",
+      "population": "EF-14 after chemoradiation, without progression and with Karnofsky score at least 70 (NCT00916409).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TTFields plus maintenance temozolomide",
+      "referenceGroup": "Maintenance temozolomide",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.76
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival from randomization was 6.7 months in the TTFields-temozolomide group and 4.0 months in the temozolomide-alone group (HR, 0.63; 95% CI, 0.52-0.76; P < .001)."
+      }
+    },
+    {
+      "id": "gbm-ef-skin",
+      "cohort": "gbm-ef-skin",
+      "endpoint": "Mild to moderate skin toxicity under the arrays",
+      "population": "EF-14 safety comparison. The abstract does not specify the skin assessment denominators.",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "TTFields plus maintenance temozolomide",
+          "percent": 52
+        }
+      ],
+      "context": {
+        "text": "Patients were randomized 2:1 to TTFields plus maintenance temozolomide chemotherapy (n = 466) or temozolomide alone (n = 229). The TTFields, consisting of low-intensity, 200 kHz frequency, alternating electric fields, was delivered (≥ 18 hours/d) via 4 transducer arrays on the shaved scalp and connected to a portable device. Temozolomide was administered to both groups (150-200 mg/m2) for 5 days per 28-day cycle (6-12 cycles)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Mild to moderate skin toxicity underneath the transducer arrays occurred in 52% of patients who received TTFields-temozolomide vs no patients who received temozolomide alone."
+      }
+    }
+  ],
+  "30782343": [
+    {
+      "id": "gbm-ceteg-os",
+      "cohort": "gbm-ceteg-treated",
+      "endpoint": "Overall survival",
+      "population": "CeTeG modified intention to treat, patients starting assigned chemotherapy.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lomustine and temozolomide with radiation",
+      "referenceGroup": "Standard temozolomide with radiation",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 1.03
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0492,
+        "test": "Stratified log-rank"
+      },
+      "context": {
+        "text": "Between June 17, 2011, and April 8, 2014, 141 patients were randomly assigned to the treatment groups; 129 patients (63 in the temozolomide and 66 in the lomustine-temozolomide group) constituted the modified intention-to-treat population."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was improved from 31·4 months (95% CI 27·7-47·1) with temozolomide to 48·1 months (32·6 months-not assessable) with lomustine-temozolomide (hazard ratio [HR] 0·60, 95% CI 0·35-1·03; p=0·0492 for log-rank analysis)."
+      }
+    },
+    {
+      "id": "gbm-ceteg-tox",
+      "cohort": "gbm-ceteg-treated",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "CeTeG modified intention to treat, patients starting assigned chemotherapy.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Lomustine and temozolomide with radiation",
+          "percent": 59
+        },
+        {
+          "group": "Standard temozolomide with radiation",
+          "percent": 51
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grade 3 or higher were observed in 32 (51%) of 63 patients in the temozolomide group and 39 (59%) of 66 patients in the lomustine-temozolomide group."
+      }
+    }
+  ],
+  "24552318": [
+    {
+      "id": "gbm-ava-pfs",
+      "cohort": "gbm-ava",
+      "endpoint": "Progression-free survival",
+      "population": "AVAglio, supratentorial glioblastoma, 458 and 463 assigned. Clocks from NCT00943826.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.74
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was longer in the bevacizumab group than in the placebo group (10.6 months vs. 6.2 months; stratified hazard ratio for progression or death, 0.64; 95% confidence interval [CI], 0.55 to 0.74; P<0.001)."
+      }
+    },
+    {
+      "id": "gbm-ava-os",
+      "cohort": "gbm-ava",
+      "endpoint": "Overall survival",
+      "population": "AVAglio, supratentorial glioblastoma, 458 and 463 assigned. Clocks from NCT00943826.",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.02
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival did not differ significantly between groups (stratified hazard ratio for death, 0.88; 95% CI, 0.76 to 1.02; P=0.10)."
+      }
+    }
+  ],
+  "24552317": [
+    {
+      "id": "gbm-rtog-os",
+      "cohort": "gbm-rtog",
+      "endpoint": "Overall survival",
+      "population": "RTOG 0825 (NCT00884741), final analysis from 637 randomised (Gilbert et al., Results).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.93,
+        "upper": 1.37
+      },
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "test": "Log-rank",
+        "prespecifiedAlpha": 0.046,
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "text": "the threshold for statistical significance was set at a two-sided P value of 0.046 for overall survival and 0.004 for progression-free survival."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Primary Analysis",
+        "text": "The median overall survival was 15.7 months (95% confidence interval [CI], 14.2 to 16.8) in the bevacizumab group and 16.1 months (95% CI, 14.8 to 18.7) in the placebo group (hazard ratio for death in the bevacizumab group, 1.13; 95% CI, 0.93 to 1.37; P = 0.21 by the log-rank test) (Fig. 2A)."
+      }
+    },
+    {
+      "id": "gbm-rtog-pfs",
+      "cohort": "gbm-rtog",
+      "endpoint": "Progression-free survival",
+      "population": "RTOG 0825 (NCT00884741), final analysis from 637 randomised (Gilbert et al., Results).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "test": "Log-rank",
+        "prespecifiedAlpha": 0.004,
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "text": "the threshold for statistical significance was set at a two-sided P value of 0.046 for overall survival and 0.004 for progression-free survival."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Primary Analysis",
+        "text": "The median duration of progression-free survival was 10.7 months (95% CI, 10.0 to 12.2) in the bevacizumab group as compared with 7.3 months (95% CI, 5.9 to 7.9) in the placebo group (hazard ratio for progression or death, 0.79; 95% CI, 0.66 to 0.94; P = 0.007 by the log-rank test) (Fig. 2B)."
+      }
+    }
+  ],
+  "35419607": [
+    {
+      "id": "gbm-cm498-os",
+      "cohort": "gbm-cm498",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 498, MGMT unmethylated (NCT02617589).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab with radiation",
+      "referenceGroup": "Radiotherapy plus temozolomide",
+      "estimate": 1.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.09,
+        "upper": 1.58
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median OS (mOS) was 13.4 months (95% CI, 12.6 to 14.3) with NIVO + RT and 14.9 months (95% CI, 13.3 to 16.1) with TMZ + RT (hazard ratio [HR], 1.31; 95% CI, 1.09 to 1.58; P = .0037)."
+      }
+    },
+    {
+      "id": "gbm-cm498-pfs",
+      "cohort": "gbm-cm498",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 498, MGMT unmethylated (NCT02617589).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab with radiation",
+      "referenceGroup": "Radiotherapy plus temozolomide",
+      "estimate": 1.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 1.65
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 6.0 months (95% CI, 5.7 to 6.2) with NIVO + RT and 6.2 months (95% CI, 5.9 to 6.7) with TMZ + RT (HR, 1.38; 95% CI, 1.15 to 1.65)."
+      }
+    }
+  ],
+  "35511454": [
+    {
+      "id": "gbm-cm548-os",
+      "cohort": "gbm-cm548",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 548, all randomised, including indeterminate MGMT (NCT02667587).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 1.3
+      },
+      "context": {
+        "text": "NIVO added to RT + TMZ did not improve survival in patients with newly diagnosed glioblastoma with methylated or indeterminate MGMT promoter. No new safety signals were observed."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of December 22, 2020, median (m)PFS (blinded independent central review) was 10.6 months (95% CI, 8.9-11.8) with NIVO + RT + TMZ vs 10.3 months (95% CI, 9.7-12.5) with PBO + RT + TMZ (HR, 1.1; 95% CI, 0.9-1.3) and mOS was 28.9 months (95% CI, 24.4-31.6) vs 32.1 months (95% CI, 29.4-33.8), respectively (HR, 1.1; 95% CI, 0.9-1.3)."
+      }
+    },
+    {
+      "id": "gbm-cm548-pfs",
+      "cohort": "gbm-cm548",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 548, all randomised, including indeterminate MGMT (NCT02667587).",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab with chemoradiation",
+      "referenceGroup": "Placebo with chemoradiation",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 1.3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of December 22, 2020, median (m)PFS (blinded independent central review) was 10.6 months (95% CI, 8.9-11.8) with NIVO + RT + TMZ vs 10.3 months (95% CI, 9.7-12.5) with PBO + RT + TMZ (HR, 1.1; 95% CI, 0.9-1.3) and mOS was 28.9 months (95% CI, 24.4-31.6) vs 32.1 months (95% CI, 29.4-33.8), respectively (HR, 1.1; 95% CI, 0.9-1.3)."
+      }
+    }
+  ]
+}

@@ -1613,5 +1613,280 @@
   "caveats": [
    "Supplementary Table 1 and the Results prognostic section give first-line treatment medians that differ from the first-line assessment paragraph. The source table’s treatment-class comparisons are unadjusted."
   ]
+ },
+ {
+  "id": "paper-canary-pass-protocol-surveillance-long-term-jama-2024",
+  "kind": "paper",
+  "name": "Long-Term Outcomes in Patients Using Protocol-Directed Active Surveillance for Prostate Cancer",
+  "asOf": "2026-12-11",
+  "pmid": "38814624",
+  "journal": "JAMA",
+  "year": 2024,
+  "doi": "10.1001/jama.2024.6695",
+  "authors": "Newcomb LF, Schenk JM, Zheng Y, et al.",
+  "paperType": "observational",
+  "studyRole": "updated-analysis",
+  "participants": 2155,
+  "cancers": [
+   "prostate"
+  ],
+  "tldr": "In the Canary PASS active surveillance cohort, ten-year estimated treatment incidence was 49% and metastasis incidence was 1.4%.",
+  "summary": "Prospective, multisite active surveillance cohort with protocol-directed PSA and repeat biopsy. Most participants had Grade Group 1 localized prostate cancer. A subcohort entered before the confirmatory biopsy.",
+  "findings": [
+   "At ten years, estimated grade reclassification was 43%, reclassification to Grade Group 3 or above was 14%, and prostate cancer-specific mortality was 0.1%.",
+   "Biopsy and treatment follow different time clocks. The post-treatment recurrence incidences at five years were 11% after early treatment and 8% after treatment following a later biopsy."
+  ],
+  "methods": [
+   "Grade reclassification meant a higher Grade Group on surveillance biopsy. Treatment before reclassification was treated as a competing event. Follow-up for surveillance outcomes began at diagnosis and for recurrence began at primary treatment.",
+   "Independent outcome review adjudicated metastasis and cause of death. Recurrence criteria depended on whether the participant had surgery or radiation."
+  ],
+  "caveats": [
+   "Later treatment groups were selected during follow-up. Differences between timing groups carry the limits of observational comparisons and cannot test the effect of delaying treatment.",
+   "Figure 1 gives 325 patients treated after a subsequent biopsy. The Results and Table 2 print 396 for the total treated cohort."
+  ],
+  "whatItMeans": "The observed outcomes apply to patients selected for surveillance and monitored in this cohort. They describe the strategy across follow-up, including when participants changed to active treatment.",
+  "links": [
+   {
+    "label": "JAMA",
+    "url": "https://doi.org/10.1001/jama.2024.6695"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38814624/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11140579/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00756665",
+    "url": "https://clinicaltrials.gov/study/NCT00756665"
+   }
+  ]
+ },
+ {
+  "id": "paper-psmafore-final-os-safety-annoncol-2025",
+  "kind": "paper",
+  "name": "Final overall survival and safety analyses of the phase III PSMAfore trial of [177Lu]Lu-PSMA-617 versus change of androgen receptor pathway inhibitor in taxane-naive patients with metastatic castration-resistant prostate cancer",
+  "asOf": "2026-12-11",
+  "pmid": "40680993",
+  "journal": "Annals of oncology : official journal of the European Society for Medical Oncology",
+  "year": 2025,
+  "doi": "10.1016/j.annonc.2025.07.003",
+  "authors": "Fizazi K, Chi KN, Shore ND, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 468,
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "pluvicto"
+  ],
+  "trials": [
+   "psmafore"
+  ],
+  "technologies": [
+   "psma-pet"
+  ],
+  "tldr": "PSMAfore’s final randomized survival comparison remained uncertain. Separate model estimates accounted for frequent protocol crossover.",
+  "summary": "Final overall survival analysis of randomized lutetium-177 PSMA-617 versus switching to another androgen receptor pathway inhibitor after progression on one prior inhibitor, before taxane chemotherapy. The protocol allowed crossover once central review confirmed radiographic progression.",
+  "findings": [
+   "The final intention-to-treat overall survival HR was 0.91 with 95% CI 0.72 to 1.14. Protocol crossover occurred in 141 of 234 patients assigned to switch inhibitor.",
+   "The full IPCW model highlighted in the Results gave an OS HR of 0.59 with 95% CI 0.38 to 0.91. The rank-preserving structural failure-time estimate was 0.84 with 95% CI 0.55 to 1.28.",
+   "Grade 3 or higher treatment-emergent adverse events were recorded at 60.8 per 100 patient-treatment years with radioligand therapy and 85.1 with the inhibitor switch."
+  ],
+  "methods": [
+   "Randomized comparisons used stratified Cox and Kaplan–Meier methods. The exploratory crossover adjustments used IPCW models and rank-preserving structural failure time.",
+   "Exposure-adjusted safety uses the time at risk for each reported event. The reported patient counts and rates carry different denominators."
+  ],
+  "whatItMeans": "The randomized comparison describes the assigned strategies including allowed crossover. Crossover-adjusted estimates depend on additional model assumptions.",
+  "links": [
+   {
+    "label": "Annals of Oncology",
+    "url": "https://doi.org/10.1016/j.annonc.2025.07.003"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40680993/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12399216/fullTextXML"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04689828",
+    "url": "https://clinicaltrials.gov/study/NCT04689828"
+   },
+   {
+    "label": "Supplementary Methods and efficacy figures",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12399216/supplementaryFiles"
+   }
+  ]
+ },
+ {
+  "id": "paper-radtke-alberts-mri-risk-calibration-jcm-2026",
+  "kind": "paper",
+  "name": "External Validation of MRI-Based Prostate Cancer Risk Calculators in a Contemporary Pre-Biopsy mpMRI Cohort",
+  "asOf": "2026-12-11",
+  "pmid": "42941658",
+  "journal": "Journal of clinical medicine",
+  "year": 2026,
+  "doi": "10.3390/jcm15208146",
+  "authors": "Grießner H, Luck SK, Peters JK, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 164,
+  "cancers": [
+   "prostate"
+  ],
+  "technologies": [
+   "mp-mri"
+  ],
+  "tldr": "The two MRI risk calculators had similar discrimination in the shared cohort and systematically different predicted risks.",
+  "summary": "Retrospective external validation in Salzburg comparing model-specific cases and a 97-person cohort eligible for both calculators. The endpoint was grade group 2 or higher at combined MRI-targeted and systematic biopsy. The Radtke and Alberts models were used without recalibration.",
+  "findings": [
+   "In the common cohort, observed significant cancer prevalence was 35.1%. The mean predictions were 48.2% for Radtke and 18.0% for Alberts.",
+   "The paired AUC difference was 0.006 with a 95% confidence interval from −0.028 to 0.040. Only the selected Radtke comparison at the 20% threshold had an incremental net benefit confidence interval above zero.",
+   "Fifty of 164 patients with an evaluable biopsy outcome were outside Alberts input limits, including 43 for age, six for prostate volume and one for PSA."
+  ],
+  "methods": [
+   "Ages and biopsy baseline characteristics differed in overlapping calculator-specific cohorts. The head-to-head comparison used paired AUCs and patient-level bootstrap confidence intervals for incremental net benefit.",
+   "A logistic model with the slope fixed at one estimated calibration-in-the-large. A separate model estimated the freely fitted calibration slope."
+  ],
+  "whatItMeans": "Similar discrimination leaves room for materially different risk estimates and biopsy decisions. This retrospective cohort provides no direct measure of biopsies avoided in practice.",
+  "caveats": [
+   "The shared cohort is selected by both calculators’ eligibility. The study lacked power to establish equivalence."
+  ],
+  "links": [
+   {
+    "label": "Journal of Clinical Medicine",
+    "url": "https://doi.org/10.3390/jcm15208146"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42941658/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13706581/fullTextXML"
+   }
+  ]
+ },
+ {
+  "id": "paper-erspc-twenty-three-year-follow-up-nejm-2025",
+  "kind": "paper",
+  "name": "European Study of Prostate Cancer Screening - 23-Year Follow-up",
+  "asOf": "2026-12-11",
+  "pmid": "41160819",
+  "journal": "The New England journal of medicine",
+  "year": 2025,
+  "doi": "10.1056/NEJMoa2503223",
+  "authors": "Roobol MJ, de Vos II, Månsson M, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 162236,
+  "cancers": [
+   "prostate"
+  ],
+  "trials": [
+   "erspc"
+  ],
+  "tldr": "Long-term ERSPC follow-up found fewer prostate cancer deaths and more diagnoses after invitation to repeat PSA screening.",
+  "summary": "Mature analysis of the core trial population aged 55 to 69 when randomized, comparing an invitation to PSA screening with no invitation. Follow-up was truncated at 23 years or the calendar cutoff, whichever came first. The reported 23-year median applies to survivors. The median for all participants was 21 years.",
+  "methods": [
+   "Poisson regression estimated rate ratios per person-time under intention to screen. Competing-risk estimates for prostate cancer diagnoses and deaths accounted for death from other causes. A post hoc cohort was defined by remaining alive and undiagnosed up to the site-specific stopping age."
+  ],
+  "findings": [
+   "At 23 years, prostate cancer mortality was 1.4% in the screening-invitation group and 1.6% in the control group. The rate ratio was 0.87.",
+   "At 23 years the numbers needed to invite and diagnose to avoid one prostate cancer death were 456 and 12. At 16 years they were 628 and 18 respectively."
+  ],
+  "caveats": [
+   "Screening protocols and stopping ages varied by center. The absolute difference’s 23-year bounds differ between Table 2 and the main text. The publisher corrected the post-screening endpoint to prostate cancer mortality."
+  ],
+  "whatItMeans": "The study measures long-term outcomes of the trial’s screening invitations and historical care pathways. Effects depend on follow-up and the prevention of cancer deaths accompanied more diagnoses.",
+  "links": [
+   {
+    "label": "New England Journal of Medicine",
+    "url": "https://doi.org/10.1056/NEJMoa2503223"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41160819/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://pure.eur.nl/ws/portalfiles/portal/212967818/NEJMoa2503223.pdf"
+   },
+   {
+    "label": "Publisher correction of the Additional Analysis endpoint",
+    "url": "https://doi.org/10.1056/NEJMx250018"
+   },
+   {
+    "label": "Trial registration ISRCTN49127736",
+    "url": "https://www.isrctn.com/ISRCTN49127736"
+   }
+  ]
+ },
+ {
+  "id": "paper-arches-enzalutamide-psa-response-jamanetworkopen-2025",
+  "kind": "paper",
+  "name": "Enzalutamide and Prostate-Specific Antigen Levels in Metastatic Prostate Cancer: A Secondary Analysis of the ARCHES Randomized Clinical Trial",
+  "asOf": "2026-12-11",
+  "pmid": "40332939",
+  "journal": "JAMA network open",
+  "year": 2025,
+  "doi": "10.1001/jamanetworkopen.2025.8751",
+  "authors": "Azad AA, Petrylak DP, Iguchi T, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 1150,
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "drugs": [
+   "enzalutamide"
+  ],
+  "trials": [
+   "arches"
+  ],
+  "tldr": "The ARCHES exploratory analysis compares assigned enzalutamide treatment across enrollment PSA strata and separately describes associations with on-treatment PSA.",
+  "summary": "Post hoc analysis of the randomized ARCHES trial in metastatic hormone-sensitive prostate cancer. PSA at entry followed prior androgen deprivation for the baseline-stratum comparisons. Other analyses grouped patients by PSA values achieved during assigned treatment.",
+  "methods": [
+   "The trial compared enzalutamide plus ongoing androgen deprivation with placebo plus ongoing androgen deprivation. Baseline PSA strata were defined before randomization but after prior androgen deprivation.",
+   "The investigators used Cox estimates and performed separate rank-preserving crossover sensitivity analyses and a six-month landmark analysis."
+  ],
+  "findings": [
+   "Among enzalutamide and placebo recipients with detectable baseline PSA and a six-month measurement, 278 of 465 versus 68 of 441 had a PSA below 0.2 ng/mL at six months.",
+   "Within each assigned group, lower achieved PSA at six months was associated with better radiographic progression-free and overall survival. The cohort report describes a similar pattern using the separate six-month landmark."
+  ],
+  "caveats": [
+   "The archived primary report is an exploratory post hoc analysis. Associations with PSA measured during treatment can reflect baseline prognosis and event-free time before the PSA response."
+  ],
+  "whatItMeans": "An on-treatment PSA result describes prognosis in the analyzed subgroups. This analysis did not randomly assign patients to treatment changes based on PSA response.",
+  "links": [
+   {
+    "label": "JAMA Network Open",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2025.8751"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40332939/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12059972/fullTextXML"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02677896",
+    "url": "https://clinicaltrials.gov/study/NCT02677896"
+   },
+   {
+    "label": "Supplement 2, landmark and patient-reported outcomes",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12059972/supplementaryFiles"
+   }
+  ]
  }
 ]

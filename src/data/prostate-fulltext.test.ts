@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
+import { PaperResultSchema } from "@/lib/paper-result";
 import { paperResults } from "./paper-results";
 import { applyProstateReading, prostateFulltextPapers } from "./prostate-fulltext";
 import readings from "./prostate-fulltext-readings.json";
@@ -11,6 +12,7 @@ const followUpPmids = new Set([
   "29552975", "35671327", "41896701", "38440792", "39031642",
   "39413377", "39266383", "38261983", "38043558", "36353661",
   "41198235", "39262180", "41349040", "40854410", "37866028",
+  "38814624", "40680993", "42941658", "41160819", "40332939",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -88,6 +90,40 @@ describe("prostate papers read in full", () => {
     expect(byPmid("37866028").reportedResults).toContainEqual(expect.objectContaining({
       endpoint: "First-line OS", kind: "relative-effect", group: "Plasma AR copy-number gain", estimate: 4.14,
       hypothesisTest: { pValue: 0.003 }, sourceConflict: expect.objectContaining({ text: expect.stringContaining("P = 0.03") }),
+    }));
+  });
+
+  it("keeps calibration results on the model and cohort evaluated", () => {
+    const result = byPmid("42941658").reportedResults?.find(
+      r => r.kind === "model-calibration" && r.model === "Radtke-RC" && r.n === 97,
+    );
+    if (result?.kind !== "model-calibration") throw new Error("Expected calibration for the shared biopsy-naïve cohort");
+
+    expect(result).toMatchObject({
+      observedPercent: 35.1, meanPredictedPercent: 48.2,
+      measures: [
+        { measure: "observed-to-expected-ratio", estimate: 0.727 },
+        { measure: "calibration-in-the-large", estimate: -0.657, confidenceInterval: { lower: -1.114, upper: -0.2 } },
+        { measure: "calibration-slope", estimate: 1.217, confidenceInterval: { lower: 0.638, upper: 1.797 } },
+      ],
+    });
+    expect(PaperResultSchema.safeParse({ ...result, measures: [result.measures[0], result.measures[0]] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...result, measures: [{ ...result.measures[0], estimate: -0.01 }] }).success).toBe(false);
+  });
+
+  it("keeps an inestimable confidence bound and the corrected ERSPC endpoint", () => {
+    expect(byPmid("40680993").reportedResults).toContainEqual(expect.objectContaining({
+      kind: "median-time-to-event", endpoint: "Soft tissue progression",
+      groups: expect.arrayContaining([expect.objectContaining({
+        median: 19.65, confidenceInterval: { levelPercent: 95, lower: 14.49, upper: "not-estimable" },
+      })]),
+    }));
+    expect(byPmid("41160819").reportedResults).toContainEqual(expect.objectContaining({
+      kind: "relative-effect", endpoint: "Prostate cancer mortality at 23 years", measure: "rate-ratio", estimate: 0.87,
+    }));
+    expect(byPmid("41160819").reportedResults).toContainEqual(expect.objectContaining({
+      kind: "landmark-rate", endpoint: "Prostate cancer mortality after the active screening phase",
+      landmark: { value: 12, unit: "years" }, sourceConflict: expect.objectContaining({ location: "Publisher correction, N Engl J Med 2026;394:1144" }),
     }));
   });
 

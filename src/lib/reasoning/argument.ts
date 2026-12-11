@@ -34,6 +34,9 @@ export const ENDPOINTS = [
   // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
   // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
   "time-to-recurrence", "treatment-received",
+  // Localised prostate cancer. Progression and metastasis counts exclude deaths without the event.
+  "prostate-cancer-mortality", "distant-metastasis", "clinical-progression", "biochemical-or-clinical-failure",
+  "urinary-incontinence", "erectile-function", "faecal-leakage",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

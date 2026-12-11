@@ -1,5 +1,6 @@
 import type { EntityInput, PaperInput, RoadmapInput } from "@/lib/schema";
 import type { Spike } from "./index";
+import { localisedPilotPapers } from "./prostate-localised-papers";
 import { PROSTATE } from "./prostate-evidence-shared";
 import { prostateAndrogenPapers, prostateArpiPapers, prostateChemotherapyPapers, prostateSchedulePapers } from "./prostate-evidence-papers-hormonal";
 import { prostateImagingPapers, prostateLocalisedPapers, prostatePolicyPapers, prostatePsaPapers, prostateRiskPapers, prostateScreeningTrialPapers } from "./prostate-evidence-papers-screening";
@@ -34,6 +35,7 @@ import { PROSTATE_IDEAS, prostateIdeas, prostateRoadmap } from "./prostate-evide
  */
 
 export const prostateEvidencePapers: PaperInput[] = [
+  ...localisedPilotPapers,
   ...prostateAndrogenPapers, ...prostateChemotherapyPapers, ...prostateArpiPapers, ...prostateSchedulePapers,
   ...prostatePsaPapers, ...prostateScreeningTrialPapers, ...prostatePolicyPapers, ...prostateLocalisedPapers,
   ...prostateImagingPapers, ...prostateRiskPapers,

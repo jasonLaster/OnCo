@@ -117,6 +117,10 @@ export const DIMENSIONS = {
   mismatchRepair: ["deficient", "proficient"],
   /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
   ageBand: ["under-70", "70-or-older"],
+  /** Cambridge Prognostic Group assigned by the team (NG131 table 1). Other risk systems stay unclassified here. */
+  prostateCpg: ["1", "2", "3", "4", "5"],
+  /** The aid distinguishes declining immediate treatment from ruling out curative treatment altogether. */
+  radicalTreatment: ["considering", "prefer-avoid", "not-suitable"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -15600,6 +15600,3918 @@
    "population": "Eligible randomized patients with stage IIIA or IIIB non-small-cell lung cancer (modified intention to treat)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "modified-intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "74 Gy",
+   "referenceGroup": "60 Gy",
+   "estimate": 1.34,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 1.73
+   },
+   "hypothesisTest": {
+    "pValue": 0.0213,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nRadiation Level Standard Dose (RL) vs. High Dose 121/208 136/199 1.34 (1.04, 1.73) 0.0213"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Maximum related oesophagitis or dysphagia grade 3 or higher",
+   "referenceGroup": "Maximum related oesophagitis or dysphagia grade below 3",
+   "estimate": 1.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.11,
+    "upper": 2.15
+   },
+   "hypothesisTest": {
+    "pValue": 0.0102,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nMaximum related Maximum grade < 3 (RL) vs. 210/349 47/58 1.54 (1.11, 2.15) 0.0102\nesophagitis/dysphagia Maximum grade ≥ 3\ngrade"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "perUnit": "Planning target volume (continuous, model increment not reported)",
+   "nEvents": 257,
+   "estimate": 1.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 1.001
+   },
+   "hypothesisTest": {
+    "pValue": 0.0729,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nVolume of PTV Continuous 257/407 1.000 (1.000, 1.001) 0.0729"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   },
+   "sourceConflict": {
+    "location": "Results, multivariable analyses",
+    "text": "On multivariate analyses, factors predicting overall survival were radiation dose (60 Gy), maximum oesophagitis grade, planning target volume, and heart V5 and V30.",
+    "note": "The Results call planning target volume a predictor. This appendix model reports P = 0.0729 for that term."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "perUnit": "Heart V5 (continuous, model increment not reported)",
+   "nEvents": 257,
+   "estimate": 1.007,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.002,
+    "upper": 1.011
+   },
+   "hypothesisTest": {
+    "pValue": 0.0035,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHeart V5 Continuous 257/407 1.007 (1.002, 1.011) 0.0035"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Zubrod performance status 1",
+   "referenceGroup": "Zubrod performance status 0",
+   "estimate": 1.14,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.47
+   },
+   "hypothesisTest": {
+    "pValue": 0.3045,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 151/240 106/167 1.14 (0.89, 1.47) 0.3045"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "PET staging performed",
+   "referenceGroup": "PET staging not performed",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 1.13
+   },
+   "hypothesisTest": {
+    "pValue": 0.1766,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 30/39 227/368 0.77 (0.52, 1.13) 0.1766"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Female",
+   "referenceGroup": "Male",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.26
+   },
+   "hypothesisTest": {
+    "pValue": 0.7975,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 153/240 104/167 0.97 (0.74, 1.26) 0.7975"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Squamous histology",
+   "referenceGroup": "Nonsquamous histology",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.31
+   },
+   "hypothesisTest": {
+    "pValue": 0.938,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 146/228 111/179 1.01 (0.78, 1.31) 0.9380"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Former heavy or current smoker",
+   "referenceGroup": "Nonsmoker or former light smoker",
+   "estimate": 1.14,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8,
+    "upper": 1.63
+   },
+   "hypothesisTest": {
+    "pValue": 0.4617,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 206/328 1.14 (0.80, 1.63) 0.4617"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the radiotherapy-dose overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 407,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "RT Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Unknown smoking history",
+   "referenceGroup": "Nonsmoker or former light smoker",
+   "estimate": 1.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 2.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.2776,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 6, printed page 10",
+    "text": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nUnknown 12/19 1.44 (0.74, 2.80) 0.2776"
+   },
+   "context": {
+    "location": "Appendix 6, printed page 10, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n17 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "74 Gy",
+   "referenceGroup": "60 Gy",
+   "estimate": 1.31,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.02,
+    "upper": 1.67
+   },
+   "hypothesisTest": {
+    "pValue": 0.0325,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nRadiation Level Standard Dose (RL) vs. High Dose 144/258 125/184 1.31 (1.02, 1.67) 0.0325"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "No cetuximab",
+   "referenceGroup": "Cetuximab",
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 1.34
+   },
+   "hypothesisTest": {
+    "pValue": 0.7013,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nCetuximab Assignment Cetuximab (RL) vs. No Cetuximab 134/224 135/218 1.05 (0.82, 1.34) 0.7013"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Maximum related oesophagitis or dysphagia grade 3 or higher",
+   "referenceGroup": "Maximum related oesophagitis or dysphagia grade below 3",
+   "estimate": 1.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.09,
+    "upper": 2.07
+   },
+   "hypothesisTest": {
+    "pValue": 0.0128,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nMaximum related Maximum grade < 3 (RL) vs. 219/378 50/64 1.50 (1.09, 2.07) 0.0128\nesophagitis/dysphagia Maximum grade ≥ 3\ngrade"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "perUnit": "Planning target volume (continuous, model increment not reported)",
+   "nEvents": 269,
+   "estimate": 1.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 1.001
+   },
+   "hypothesisTest": {
+    "pValue": 0.1563,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nVolume of PTV Continuous 269/442 1.000 (1.000, 1.001) 0.1563"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   },
+   "sourceConflict": {
+    "location": "Results, multivariable analyses",
+    "text": "On multivariate analyses, factors predicting overall survival were radiation dose (60 Gy), maximum oesophagitis grade, planning target volume, and heart V5 and V30.",
+    "note": "The Results call planning target volume a predictor. This appendix model reports P = 0.1563 for that term."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "perUnit": "Heart V5 (continuous, model increment not reported)",
+   "nEvents": 269,
+   "estimate": 1.006,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.001,
+    "upper": 1.01
+   },
+   "hypothesisTest": {
+    "pValue": 0.0086,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHeart V5 Continuous 269/442 1.006 (1.001, 1.010) 0.0086"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Zubrod performance status 1",
+   "referenceGroup": "Zubrod performance status 0",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.4699,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 155/251 114/191 1.09 (0.86, 1.40) 0.4699"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "PET staging performed",
+   "referenceGroup": "PET staging not performed",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 1.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.1684,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 29/40 240/402 0.76 (0.51, 1.12) 0.1684"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Female",
+   "referenceGroup": "Male",
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.19
+   },
+   "hypothesisTest": {
+    "pValue": 0.5067,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 166/264 103/178 0.92 (0.71, 1.19) 0.5067"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Squamous histology",
+   "referenceGroup": "Nonsquamous histology",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.38
+   },
+   "hypothesisTest": {
+    "pValue": 0.5804,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 148/247 121/195 1.07 (0.84, 1.38) 0.5804"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Former heavy or current smoker",
+   "referenceGroup": "Nonsmoker or former light smoker",
+   "estimate": 1.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.72
+   },
+   "hypothesisTest": {
+    "pValue": 0.3213,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 37/63 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 215/356 1.20 (0.84, 1.72) 0.3213"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from randomization to death",
+   "population": "Eligible RTOG 0617 patients with data for the cetuximab overall survival Cox model",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "nAnalysed": 442,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival"
+   },
+   "group": "Unknown smoking history",
+   "referenceGroup": "Nonsmoker or former light smoker",
+   "estimate": 2.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.26,
+    "upper": 4.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.0064,
+    "sidedness": "two-sided",
+    "test": "Log-rank, as labelled in the appendix"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The Cox estimates for baseline or on-treatment characteristics are associations in the modelled cohort."
+   },
+   "missingData": "The model excludes patients missing dose-volume or smoking history information, as stated in the appendix.",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix 7, printed page 11",
+    "text": "Cetuximab Endpoint: Multivariate Cox Model of Overall Survival\n(n=442)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 37/63 -- --\n(RL) vs.\nUnknown 17/23 2.28 (1.26, 4.12) 0.0064"
+   },
+   "context": {
+    "location": "Appendix 7, printed page 11, notes",
+    "text": "RL = reference level, HR = hazard ratio, CI = confidence interval\n*Two-sided log-rank p-value\n23 patients are missing dose-volume and/or smoking history information and are excluded from this model"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Eligible RTOG 0617 patients by assigned arm with acute toxicity assessment. The 60 Gy groups include patients enrolled after high-dose randomization closed.",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v3.0",
+   "groups": [
+    {
+     "group": "60 Gy without cetuximab",
+     "denominator": 151
+    },
+    {
+     "group": "74 Gy without cetuximab",
+     "denominator": 107
+    },
+    {
+     "group": "60 Gy plus cetuximab",
+     "denominator": 137
+    },
+    {
+     "group": "74 Gy plus cetuximab",
+     "denominator": 100
+    }
+   ],
+   "events": [
+    {
+     "term": "Acne",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 7,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 47,
+       "percent": 34
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 20,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "Acne",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 49,
+       "percent": 36
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 39,
+       "percent": 39
+      }
+     ]
+    },
+    {
+     "term": "Acne",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 12,
+       "percent": 9
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 9,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Acne",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Acne",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatitis radiation",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 32,
+       "percent": 21
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 21,
+       "percent": 20
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 25,
+       "percent": 18
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 26,
+       "percent": 26
+      }
+     ]
+    },
+    {
+     "term": "Dermatitis radiation",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 9,
+       "percent": 6
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 12,
+       "percent": 11
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 16,
+       "percent": 12
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 10,
+       "percent": 10
+      }
+     ]
+    },
+    {
+     "term": "Dermatitis radiation",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Dermatitis radiation",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatitis radiation",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 31,
+       "percent": 21
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 13,
+       "percent": 12
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 35,
+       "percent": 26
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 22,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 34,
+       "percent": 23
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 24,
+       "percent": 22
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 27,
+       "percent": 20
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 19,
+       "percent": 19
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 4,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 11,
+       "percent": 10
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 13,
+       "percent": 13
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Oesophagitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 23,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 12,
+       "percent": 11
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 10,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 10,
+       "percent": 10
+      }
+     ]
+    },
+    {
+     "term": "Oesophagitis",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 36,
+       "percent": 24
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 30,
+       "percent": 28
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 41,
+       "percent": 30
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 25,
+       "percent": 25
+      }
+     ]
+    },
+    {
+     "term": "Oesophagitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 11,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 16,
+       "percent": 15
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 8,
+       "percent": 6
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 19,
+       "percent": 19
+      }
+     ]
+    },
+    {
+     "term": "Oesophagitis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Oesophagitis",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Hypo-magnesaemia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 14,
+       "percent": 9
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 11,
+       "percent": 10
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 38,
+       "percent": 28
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 33,
+       "percent": 33
+      }
+     ]
+    },
+    {
+     "term": "Hypo-magnesaemia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 20,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 12,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Hypo-magnesaemia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 7,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 5,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Hypo-magnesaemia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Hypo-magnesaemia",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 16,
+       "percent": 11
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 9,
+       "percent": 8
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 10,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 22,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 19,
+       "percent": 18
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 19,
+       "percent": 14
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 14,
+       "percent": 14
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 37,
+       "percent": 25
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 28,
+       "percent": 26
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 27,
+       "percent": 20
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 29,
+       "percent": 29
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 5,
+       "percent": 5
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 15,
+       "percent": 11
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 8,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 7,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 8,
+       "percent": 7
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 6,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 18,
+       "percent": 12
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 13,
+       "percent": 9
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 11,
+       "percent": 11
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 20,
+       "percent": 13
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 26,
+       "percent": 19
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 24,
+       "percent": 24
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 16,
+       "percent": 11
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 30,
+       "percent": 22
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 22,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 6,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 10,
+       "percent": 9
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 7,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 10,
+       "percent": 10
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 6,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 9,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 5,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, selected acute terms",
+    "text": "Most frequently reported adverse events by term, definitely, probably, or possibly related to protocol treatment\n| 60 Gy (acute n=151; late n=131) | 74 Gy (acute n=107; late n=93) | 60 Gy plus cetuximab (acute n=137; laten=112) | 74 Gy plus cetuximab (acute n=100;late n=86)\n| Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5\nAcute adverse events\nAcne | 7 (5%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 4 (4%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 47 (34%) | 49 (36%) | 12 (9%) | 0 (0%) | 0 (0%) | 20 (20%) | 39 (39%) | 9 (9%) | 0 (0%) | 0 (0%)\nDermatitis radiation | 32 (21%) | 9 (6%) | 1 (<1%) | 0 (0%) | 0 (0%) | 21 (20%) | 12 (11%) | 2 (2%) | 0 (0%) | 0 (0%) | 25 (18%) | 16 (12%) | 2 (1%) | 0 (0%) | 0 (0%) | 26 (26%) | 10 (10%) | 3 (3%) | 0 (0%) | 0 (0%)\nDysphagia | 31 (21%) | 34 (23%) | 4 (3%) | 0 (0%) | 0 (0%) | 13 (12%) | 24 (22%) | 11 (10%) | 0 (0%) | 0 (0%) | 35 (26%) | 27 (20%) | 5 (4%) | 0 (0%) | 0 (0%) | 22 (22%) | 19 (19%) | 13 (13%) | 1 (1%) | 0 (0%)\nOesophagitis | 23 (15%) | 36 (24%) | 11 (7%) | 0 (0%) | 0 (0%) | 12 (11%) | 30 (28%) | 16 (15%) | 0 (0%) | 0 (0%) | 10 (7%) | 41 (30%) | 8 (6%) | 1 (<1%) | 0 (0%) | 10 (10%) | 25 (25%) | 19 (19%) | 0 (0%) | 0 (0%)\nHypo-magnesaemia | 14 (9%) | 1 (<1%) | 0 (0%) | 0 (0%) | 0 (0%) | 11 (10%) | 1 (<1%) | 0 (0%) | 1 (<1%) | 0 (0%) | 38 (28%) | 20 (15%) | 7 (5%) | 2 (1%) | 0 (0%) | 33 (33%) | 12 (12%) | 5 (5%) | 0 (0%) | 0 (0%)\nLeukopenia | 16 (11%) | 22 (15%) | 37 (25%) | 5 (3%) | 0 (0%) | 9 (8%) | 19 (18%) | 28 (26%) | 5 (5%) | 0 (0%) | 10 (7%) | 19 (14%) | 27 (20%) | 15 (11%) | 0 (0%) | 3 (3%) | 14 (14%) | 29 (29%) | 8 (8%) | 0 (0%)\nNeutrophil count decreased | 7 (5%) | 18 (12%) | 20 (13%) | 16 (11%) | 0 (0%) | 8 (7%) | 14 (13%) | 14 (13%) | 14 (13%) | 0 (0%) | 6 (4%) | 13 (9%) | 26 (19%) | 30 (22%) | 0 (0%) | 2 (2%) | 11 (11%) | 24 (24%) | 22 (22%) | 0 (0%)\nPneumonitis | 2 (1%) | 6 (4%) | 6 (4%) | 1 (<1%) | 0 (0%) | 2 (2%) | 10 (9%) | 0 (0%) | 1 (<1%) | 0 (0%) | 0 (0%) | 7 (5%) | 9 (7%) | 0 (0%) | 1 (<1%) | 1 (1%) | 10 (10%) | 5 (5%) | 1 (1%) | 0 (0%)"
+   },
+   "context": {
+    "location": "Table 3, notes and Appendix 4",
+    "text": "Adverse events were graded with CTCAE version 3.0. Acute adverse events are those arising within 90 days of completion of all protocol treatment. Late adverse events are those arising after 90 days of completion of all protocol treatment. Limited to acute adverse events arising in at least 10% of patients and late adverse events arising in at least 5% of patients.\nEndpoints of toxicity and outcome, including local failure and cause of death determinations, were based on institutional reporting, without central review monitoring."
+   },
+   "attribution": "treatment-related"
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Eligible RTOG 0617 patients by assigned arm with late toxicity assessment. The 60 Gy groups include patients enrolled after high-dose randomization closed.",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v3.0",
+   "groups": [
+    {
+     "group": "60 Gy without cetuximab",
+     "denominator": 131
+    },
+    {
+     "group": "74 Gy without cetuximab",
+     "denominator": 93
+    },
+    {
+     "group": "60 Gy plus cetuximab",
+     "denominator": 112
+    },
+    {
+     "group": "74 Gy plus cetuximab",
+     "denominator": 86
+    }
+   ],
+   "events": [
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 6,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 6,
+       "percent": 7
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dysphagia",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 11,
+       "percent": 8
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary fibrosis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 10,
+       "percent": 8
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary fibrosis",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary fibrosis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary fibrosis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary fibrosis",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, selected late terms",
+    "text": "Most frequently reported adverse events by term, definitely, probably, or possibly related to protocol treatment\n| 60 Gy (acute n=151; late n=131) | 74 Gy (acute n=107; late n=93) | 60 Gy plus cetuximab (acute n=137; laten=112) | 74 Gy plus cetuximab (acute n=100;late n=86)\n| Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5\nLate adverse events\nDysphagia | 5 (4%) | 2 (2%) | 1 (<1%) | 0 (0%) | 0 (0%) | 2 (2%) | 1 (1%) | 1 (1%) | 0 (0%) | 0 (0%) | 6 (5%) | 2 (2%) | 0 (0%) | 0 (0%) | 0 (0%) | 6 (7%) | 3 (3%) | 0 (0%) | 0 (0%) | 0 (0%)\nPneumonitis | 5 (4%) | 11 (8%) | 1 (<1%) | 0 (0%) | 1 (<1%) | 2 (2%) | 1 (1%) | 2 (2%) | 0 (0%) | 0 (0%) | 2 (2%) | 2 (2%) | 2 (2%) | 0 (0%) | 0 (0%) | 1 (1%) | 1 (1%) | 0 (0%) | 0 (0%) | 0 (0%)\nPulmonary fibrosis | 10 (8%) | 3 (2%) | 0 (0%) | 0 (0%) | 0 (0%) | 4 (4%) | 3 (3%) | 0 (0%) | 0 (0%) | 0 (0%) | 3 (3%) | 0 (0%) | 1 (<1%) | 0 (0%) | 0 (0%) | 3 (3%) | 1 (1%) | 0 (0%) | 0 (0%) | 0 (0%)"
+   },
+   "context": {
+    "location": "Table 3, notes and Appendix 4",
+    "text": "Adverse events were graded with CTCAE version 3.0. Acute adverse events are those arising within 90 days of completion of all protocol treatment. Late adverse events are those arising after 90 days of completion of all protocol treatment. Limited to acute adverse events arising in at least 10% of patients and late adverse events arising in at least 5% of patients.\nEndpoints of toxicity and outcome, including local failure and cause of death determinations, were based on institutional reporting, without central review monitoring."
+   },
+   "attribution": "treatment-related"
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Eligible RTOG 0617 patients by assigned arm with acute toxicity assessment. The 60 Gy groups include patients enrolled after high-dose randomization closed.",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v3.0",
+   "groups": [
+    {
+     "group": "60 Gy without cetuximab",
+     "denominator": 151
+    },
+    {
+     "group": "74 Gy without cetuximab",
+     "denominator": 107
+    },
+    {
+     "group": "60 Gy plus cetuximab",
+     "denominator": 137
+    },
+    {
+     "group": "74 Gy plus cetuximab",
+     "denominator": 100
+    }
+   ],
+   "events": [
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 12,
+       "percent": 8
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 4,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 23,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 23,
+       "percent": 21
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 20,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 12,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 50,
+       "percent": 33
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 23,
+       "percent": 21
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 36,
+       "percent": 26
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 34,
+       "percent": 34
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 28,
+       "percent": 19
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 24,
+       "percent": 22
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 37,
+       "percent": 27
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 27,
+       "percent": 27
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology or skin",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 54,
+       "percent": 36
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 32,
+       "percent": 30
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 35,
+       "percent": 26
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 20,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "Dermatology or skin",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 36,
+       "percent": 24
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 27,
+       "percent": 25
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 68,
+       "percent": 50
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 52,
+       "percent": 52
+      }
+     ]
+    },
+    {
+     "term": "Dermatology or skin",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 22,
+       "percent": 16
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 17,
+       "percent": 17
+      }
+     ]
+    },
+    {
+     "term": "Dermatology or skin",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology or skin",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 45,
+       "percent": 30
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 21,
+       "percent": 20
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 24,
+       "percent": 18
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 18,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 54,
+       "percent": 36
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 41,
+       "percent": 38
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 63,
+       "percent": 46
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 37,
+       "percent": 37
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 29,
+       "percent": 19
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 27,
+       "percent": 25
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 28,
+       "percent": 20
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 37,
+       "percent": 37
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Metabolic or laboratory",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 37,
+       "percent": 25
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 21,
+       "percent": 20
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 33,
+       "percent": 24
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 28,
+       "percent": 28
+      }
+     ]
+    },
+    {
+     "term": "Metabolic or laboratory",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 16,
+       "percent": 11
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 7,
+       "percent": 7
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 23,
+       "percent": 17
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 19,
+       "percent": 19
+      }
+     ]
+    },
+    {
+     "term": "Metabolic or laboratory",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 14,
+       "percent": 9
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 28,
+       "percent": 20
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 18,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Metabolic or laboratory",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 4,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Metabolic or laboratory",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 31,
+       "percent": 21
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 32,
+       "percent": 30
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 29,
+       "percent": 21
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 22,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 26,
+       "percent": 17
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 23,
+       "percent": 21
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 23,
+       "percent": 17
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 18,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 20,
+       "percent": 13
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 9,
+       "percent": 8
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 20,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 13,
+       "percent": 13
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 4,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, selected acute categories",
+    "text": "Most frequently reported adverse events by category, definitely, probably, or possibly related to protocol treatment\n| 60 Gy (acute n=151; late n=131) | 74 Gy (acute n=107; late n=93) | 60 Gy plus cetuximab (acute n=137; laten=112) | 74 Gy plus cetuximab (acute n=100; laten=86)\n| Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5\nAcute adverse events\nBlood or bone marrow | 12 (8%) | 23 (15%) | 50 (33%) | 28 (19%) | 0 (0%) | 14 (13%) | 23 (21%) | 23 (21%) | 24 (22%) | 0 (0%) | 5 (4%) | 20 (15%) | 36 (26%) | 37 (27%) | 0 (0%) | 4 (4%) | 12 (12%) | 34 (34%) | 27 (27%) | 0 (0%)\nDermatology or skin | 54 (36%) | 36 (24%) | 2 (1%) | 0 (0%) | 0 (0%) | 32 (30%) | 27 (25%) | 4 (4%) | 0 (0%) | 0 (0%) | 35 (26%) | 68 (50%) | 22 (16%) | 0 (0%) | 0 (0%) | 20 (20%) | 52 (52%) | 17 (17%) | 0 (0%) | 0 (0%)\nGastro-intestinal | 45 (30%) | 54 (36%) | 29 (19%) | 0 (0%) | 0 (0%) | 21 (20%) | 41 (38%) | 27 (25%) | 0 (0%) | 0 (0%) | 24 (18%) | 63 (46%) | 28 (20%) | 3 (2%) | 0 (0%) | 18 (18%) | 37 (37%) | 37 (37%) | 3 (3%) | 0 (0%)\nMetabolic or laboratory | 37 (25%) | 16 (11%) | 14 (9%) | 3 (2%) | 0 (0%) | 21 (20%) | 7 (7%) | 14 (13%) | 4 (4%) | 0 (0%) | 33 (24%) | 23 (17%) | 28 (20%) | 4 (3%) | 0 (0%) | 28 (28%) | 19 (19%) | 18 (18%) | 1 (1%) | 0 (0%)\nPulmonary or upper respiratory | 31 (21%) | 26 (17%) | 20 (13%) | 3 (2%) | 0 (0%) | 32 (30%) | 23 (21%) | 9 (8%) | 1 (<1%) | 1 (<1%) | 29 (21%) | 23 (17%) | 20 (15%) | 3 (2%) | 2 (1%) | 22 (22%) | 18 (18%) | 13 (13%) | 4 (4%) | 0 (0%)"
+   },
+   "context": {
+    "location": "Table 4, notes and Appendix 4",
+    "text": "Adverse events were graded with CTCAE version 3.0. Acute adverse events are those arising within 90 days of completion of all protocol treatment. Late adverse events are those arising after 90 days of completion of all protocol treatment. Limited to acute adverse events arising in at least 10% of patients and late adverse events arising in at least 5% of patients.\nEndpoints of toxicity and outcome, including local failure and cause of death determinations, were based on institutional reporting, without central review monitoring."
+   },
+   "attribution": "treatment-related"
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Eligible RTOG 0617 patients by assigned arm with late toxicity assessment. The 60 Gy groups include patients enrolled after high-dose randomization closed.",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v3.0",
+   "groups": [
+    {
+     "group": "60 Gy without cetuximab",
+     "denominator": 131
+    },
+    {
+     "group": "74 Gy without cetuximab",
+     "denominator": 93
+    },
+    {
+     "group": "60 Gy plus cetuximab",
+     "denominator": 112
+    },
+    {
+     "group": "74 Gy plus cetuximab",
+     "denominator": 86
+    }
+   ],
+   "events": [
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 9,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 6,
+       "percent": 6
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 6,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Blood or bone marrow",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology/skin",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 12,
+       "percent": 11
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 7,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Dermatology/skin",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology/skin",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology/skin",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Dermatology/skin",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 6,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 8,
+       "percent": 7
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 9,
+       "percent": 10
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 6,
+       "percent": 6
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 3,
+       "percent": 3
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 5,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 4,
+       "percent": 4
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 2,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Gastro-intestinal",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 18,
+       "percent": 14
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 13,
+       "percent": 14
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 14,
+       "percent": 13
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 4,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 19,
+       "percent": 15
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 5,
+       "percent": 5
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 11,
+       "percent": 13
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 5,
+       "percent": 4
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 7,
+       "percent": 8
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 6,
+       "percent": 5
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 6,
+       "percent": 7
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Pulmonary or upper respiratory",
+     "adverseEventGrade": {
+      "minimum": 5,
+      "maximum": 5
+     },
+     "counts": [
+      {
+       "group": "60 Gy without cetuximab",
+       "n": 1
+      },
+      {
+       "group": "74 Gy without cetuximab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "60 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "group": "74 Gy plus cetuximab",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, selected late categories",
+    "text": "Most frequently reported adverse events by category, definitely, probably, or possibly related to protocol treatment\n| 60 Gy (acute n=151; late n=131) | 74 Gy (acute n=107; late n=93) | 60 Gy plus cetuximab (acute n=137; laten=112) | 74 Gy plus cetuximab (acute n=100; laten=86)\n| Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5 | Grade1 | Grade2 | Grade3 | Grade4 | Grade5\nLate adverse events\nBlood or bone marrow | 9 (7%) | 5 (4%) | 0 (0%) | 0 (0%) | 0 (0%) | 6 (6%) | 3 (3%) | 1 (1%) | 0 (0%) | 0 (0%) | 6 (5%) | 3 (3%) | 1 (<1%) | 0 (0%) | 0 (0%) | 3 (3%) | 1 (1%) | 1 (1%) | 0 (0%) | 0 (0%)\nDermatology/skin | 2 (2%) | 3 (2%) | 0 (0%) | 0 (0%) | 0 (0%) | 4 (4%) | 1 (1%) | 0 (0%) | 0 (0%) | 0 (0%) | 12 (11%) | 2 (2%) | 0 (0%) | 0 (0%) | 0 (0%) | 7 (8%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%)\nGastro-intestinal | 6 (5%) | 5 (4%) | 1 (<1%) | 1 (<1%) | 0 (0%) | 3 (3%) | 6 (6%) | 4 (4%) | 0 (0%) | 1 (1%) | 8 (7%) | 3 (3%) | 0 (0%) | 0 (0%) | 0 (0%) | 9 (10%) | 5 (6%) | 2 (2%) | 1 (1%) | 1 (1%)\nPulmonary or upper respiratory | 18 (14%) | 19 (15%) | 5 (4%) | 1 (<1%) | 1 (<1%) | 13 (14%) | 5 (5%) | 7 (8%) | 0 (0%) | 1 (1%) | 14 (13%) | 5 (4%) | 6 (5%) | 0 (0%) | 0 (0%) | 4 (5%) | 11 (13%) | 6 (7%) | 0 (0%) | 0 (0%)"
+   },
+   "context": {
+    "location": "Table 4, notes and Appendix 4",
+    "text": "Adverse events were graded with CTCAE version 3.0. Acute adverse events are those arising within 90 days of completion of all protocol treatment. Late adverse events are those arising after 90 days of completion of all protocol treatment. Limited to acute adverse events arising in at least 10% of patients and late adverse events arising in at least 5% of patients.\nEndpoints of toxicity and outcome, including local failure and cause of death determinations, were based on institutional reporting, without central review monitoring."
+   },
+   "attribution": "treatment-related"
   }
  ],
  "27604504": [

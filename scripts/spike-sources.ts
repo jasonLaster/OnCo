@@ -144,8 +144,8 @@ export const NON_SPIKE_FILES = ["index", "gap-cancers",
   "breast-treatment-shared", "breast-treatment-trials-surgery", "breast-treatment-trials-radiotherapy", "breast-treatment-trials-reconstruction",
   // Helpers of the skin-treatment spike: shared constants and the hand-written trial lists.
   "skin-treatment-shared", "skin-treatment-trials-local", "skin-treatment-trials-advanced",
-  // Helper of the tnbc-evidence spike: the residual-disease argument pilot's papers, spread into its paper list.
-  "tnbc-residual-adjuvant-papers",
+  // Paper helpers spread into the tnbc-evidence spike.
+  "tnbc-residual-adjuvant-papers", "metastatic-tnbc-papers",
   // Helper of the dipg-treatment spike: shared constants, the new drug records and the supplements.
   "dipg-treatment-drugs",
   // Helper of the lymphoma-treatment spikes: shared constants, source DOIs and the cancer-id map.

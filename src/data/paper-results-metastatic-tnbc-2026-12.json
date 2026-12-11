@@ -1,0 +1,309 @@
+{
+ "41937088": [
+  {
+   "id": "mtnbc-tropion-pfs",
+   "cohort": "mtnbc-tropion-breast02",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer ineligible for immunotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 99,
+    "lower": 0.44,
+    "upper": 0.73
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median PFS was 10.8 months [95% confidence interval (CI) 8.6-13.0] with Dato-DXd and 5.6 months (95% CI 5.0-7.0) with chemotherapy [hazard ratio 0.57 (99% CI 0.44-0.73); P < 0.0001]."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mtnbc-tropion-os",
+   "cohort": "mtnbc-tropion-breast02",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer ineligible for immunotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95.01,
+    "lower": 0.64,
+    "upper": 0.98
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was 23.7 months (95% CI 19.8-25.6) and 18.7 months (95% CI 16.0-21.8) with Dato-DXd and chemotherapy, respectively [hazard ratio 0.79 (95.01% CI 0.64-0.98); P = 0.029]."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "28578601": [
+  {
+   "id": "mtnbc-olympiad-pfs",
+   "cohort": "mtnbc-olympiad",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.8
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the olaparib group than in the standard-therapy group (7.0 months vs. 4.2 months; hazard ratio for disease progression or death, 0.58; 95% confidence interval, 0.43 to 0.80; P<0.001)."
+   }
+  }
+ ],
+ "30689707": [
+  {
+   "id": "mtnbc-olympiad-os-planned",
+   "cohort": "mtnbc-olympiad",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.66,
+    "upper": 1.23
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 64% data maturity, median OS was 19.3 months with olaparib versus 17.1 months with TPC (HR 0.90, 95% CI 0.66-1.23; P = 0.513); median follow-up was 25.3 and 26.3 months, respectively."
+   }
+  }
+ ],
+ "36893711": [
+  {
+   "id": "mtnbc-olympiad-os",
+   "cohort": "mtnbc-olympiad",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.18
+   },
+   "analysis": "post-hoc",
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population (302 patients; 76.8% maturity), median OS was 19.3 months for olaparib and 17.1 months for TPC (hazard ratio 0.89, 95% confidence interval 0.67-1.18); median follow-up was 18.9 and 15.5 months, respectively."
+   },
+   "supersedes": "mtnbc-olympiad-os-planned"
+  }
+ ],
+ "30110579": [
+  {
+   "id": "mtnbc-embraca-pfs",
+   "cohort": "mtnbc-embraca",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Talazoparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.71
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the talazoparib group than in the standard-therapy group (8.6 months vs. 5.6 months; hazard ratio for disease progression or death, 0.54; 95% confidence interval [CI], 0.41 to 0.71; P<0.001)."
+   }
+  }
+ ],
+ "32828825": [
+  {
+   "id": "mtnbc-embraca-os",
+   "cohort": "mtnbc-embraca",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Talazoparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.848,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.073
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "HR for OS with talazoparib versus chemotherapy was 0.848 (95% CI 0.670-1.073; P = 0.17); median (95% CI) 19.3 months (16.6-22.5 months) versus 19.5 months (17.4-22.4 months)."
+   }
+  }
+ ],
+ "41062831": [
+  {
+   "id": "mtnbc-db04-pfs",
+   "cohort": "mtnbc-db04-hr-negative",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "Previously treated HER2-low advanced breast cancer, corrected hormone receptor-negative subgroup",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.57
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "text": "Median PFS by investigator in the HR− cohort was 6.3 months (95% CI, 4.2–8.5) for T-DXd versus 2.9 months (95% CI, 1.4–4.2) for TPC (hazard ratio 0.29; 95% CI 0.15–0.57) (Extended Data Fig. 3b).",
+    "location": "Results, Extended Data Fig. 3b",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/"
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-negative after correction for misstratification",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "mtnbc-db04-os",
+   "cohort": "mtnbc-db04-hr-negative",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Previously treated HER2-low advanced breast cancer, corrected hormone receptor-negative subgroup",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 1.08
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "text": "In the HR− cohort, median OS was 17.1 months (95% CI 13.6–23.0) in the T-DXd arm and 8.3 months (95% CI 5.6–20.4) in the TPC arm (hazard ratio 0.58; 95% CI 0.31–1.08) (Fig. 2b).",
+    "location": "Results, Fig. 2b",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/"
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-negative after correction for misstratification",
+    "basis": "measured-characteristic"
+   }
+  }
+ ],
+ "38918555": [
+  {
+   "id": "mtnbc-adc-low-pfs",
+   "cohort": "mtnbc-adc-low",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival from starting the second ADC",
+   "population": "HER2-low metastatic breast cancer treated with both ADCs",
+   "groupBasis": "received-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan second",
+     "median": 3.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.6,
+      "upper": 3.6
+     }
+    },
+    {
+     "group": "Sacituzumab govitecan second",
+     "median": 2.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 2.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figure 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333747/",
+    "text": "Median PFS2 (mPFS2) was 2.7 months (95% CI: 2.4–3.3) in the whole population, 3.1 months (95% CI: 2.6–3.6) with T-DXd as ADC2, and 2.2 months (95% CI: 1.9–2.7) with SG as ADC2 (n = 64, Fig. 1a)."
+   },
+   "context": {
+    "text": "The primary endpoint was PFS with ADC2 (PFS2), defined as the time from initiating ADC2 until documented PD or death. Patients alive and progression-free at data cut-off were excluded."
+   }
+  },
+  {
+   "id": "mtnbc-adc-low-tnbc-sg-first-pfs",
+   "cohort": "mtnbc-adc-low-tnbc-sg-first",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival from starting the second ADC",
+   "population": "HER2-low metastatic TNBC treated with sacituzumab govitecan first",
+   "groupBasis": "received-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan second",
+     "median": 3.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.6,
+      "upper": 3.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figure 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333747/",
+    "text": "For patients with TNBC receiving SG as ADC1 and those with HR+ disease receiving T-DXd first, mPFS2 was, respectively, 3.2 months (95% CI: 2.6–3.8) and 2.3 months (95% CI: 1.8–2.8) (Fig. 1b)."
+   },
+   "context": {
+    "text": "The primary endpoint was PFS with ADC2 (PFS2), defined as the time from initiating ADC2 until documented PD or death. Patients alive and progression-free at data cut-off were excluded."
+   }
+  }
+ ]
+}

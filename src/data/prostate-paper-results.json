@@ -19731,7 +19731,7 @@
     "text": "177Lu-PSMA-617 | 198/234 | 5·03 (4·40–6·80)\nARPI change | 205/234 | 3·65 (3·09–4·37)\nHazard ratio for worsening of score, clinical disease progression, or death, 0·72 (95% CI: 0·59–0·88)",
     "location": "Figure 2D (printed labels, transcribed)"
    },
-   "endpointDefinition": "Time from randomisation to a deterioration of at least two points in BPI-SF pain intensity, clinical progression or death",
+   "endpointDefinition": "Time from randomisation to an increase of at least 30% or 2 points in BPI-SF pain intensity, clinical progression excluding radiographic and PSA progression, or death",
    "patientReported": {
     "instrument": "Brief Pain Inventory Short Form (BPI-SF)",
     "domain": "pain intensity",
@@ -19742,8 +19742,8 @@
     }
    },
    "context": {
-    "text": "Panel D shows the time to worsening of 2 points or greater in BPI-SF pain intensity scale",
-    "location": "Figure 2 legend"
+    "text": "Time to worsening in BPI-SF pain intensity was defined as time from randomisation to an increase of 30% or more, an increase of 2 points or more, clinical disease progression (excluding radiographic and PSA progression), or death.",
+    "location": "Publisher Appendix, statistical analyses of patient-reported outcomes"
    }
   },
   {
@@ -19754,7 +19754,7 @@
    "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, intention to treat",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
-   "endpointDefinition": "Time from randomisation to a deterioration of at least two points in BPI-SF pain intensity, clinical progression or death",
+   "endpointDefinition": "Time from randomisation to an increase of at least 30% or 2 points in BPI-SF pain intensity, clinical progression excluding radiographic and PSA progression, or death",
    "unit": "months",
    "patientReported": {
     "instrument": "Brief Pain Inventory Short Form (BPI-SF)",
@@ -19793,8 +19793,8 @@
     "location": "Figure 2D (printed labels, transcribed)"
    },
    "context": {
-    "text": "Panel D shows the time to worsening of 2 points or greater in BPI-SF pain intensity scale",
-    "location": "Figure 2 legend"
+    "text": "Time to worsening in BPI-SF pain intensity was defined as time from randomisation to an increase of 30% or more, an increase of 2 points or more, clinical disease progression (excluding radiographic and PSA progression), or death.",
+    "location": "Publisher Appendix, statistical analyses of patient-reported outcomes"
    }
   },
   {
@@ -20407,6 +20407,450 @@
    "context": {
     "text": "Patients with treatment-emergent adverse events – no. (%) | 177Lu-PSMA-617 (n=227) | ARPI change (n=232)",
     "location": "Table 2 header"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "PSMAfore treated patients, drug-related adverse events",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "gradingSystem": "CTCAE v5.0",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "denominator": 227
+    },
+    {
+     "group": "Change of androgen receptor pathway inhibitor",
+     "denominator": 232
+    }
+   ],
+   "events": [
+    {
+     "term": "Any drug-related",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 199,
+       "percent": 88
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 148,
+       "percent": 64
+      }
+     ]
+    },
+    {
+     "term": "Any drug-related",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 27,
+       "percent": 12
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 29,
+       "percent": 13
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Serious drug-related",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 6,
+       "percent": 3
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Serious drug-related",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 5,
+       "percent": 2
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Publisher Appendix Table S7",
+    "text": "S7 | Any drug-related | 199 (88) | 27 (12) | 148 (64) | 29 (13)\nS7 | Serious drug-related | 6 (3) | 5 (2) | 6 (3) | 6 (3)"
+   },
+   "context": {
+    "text": "177Lu-PSMA-617 (n=227) | ARPI change (n=232) | Any grade and Grade ≥3 by arm"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "PSMAfore treated patients, grouped safety topics of interest",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "gradingSystem": "CTCAE v5.0",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "denominator": 227
+    },
+    {
+     "group": "Change of androgen receptor pathway inhibitor",
+     "denominator": 232
+    }
+   ],
+   "events": [
+    {
+     "term": "Dry mouth",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 138,
+       "percent": 61
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Dry mouth",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Myelosuppression",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 86,
+       "percent": 38
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 54,
+       "percent": 23
+      }
+     ]
+    },
+    {
+     "term": "Myelosuppression",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 30,
+       "percent": 13
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 20,
+       "percent": 9
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Hepatotoxicity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 30,
+       "percent": 13
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 31,
+       "percent": 13
+      }
+     ]
+    },
+    {
+     "term": "Hepatotoxicity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 13,
+       "percent": 6
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 11,
+       "percent": 5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Renal toxicity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 15,
+       "percent": 7
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 18,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Renal toxicity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 3,
+       "percent": 1
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 7,
+       "percent": 3
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Dry eye",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 14,
+       "percent": 6
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 2,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Dry eye",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Fractures",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 9,
+       "percent": 4
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 18,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Fractures",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 11,
+       "percent": 5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "QT prolongation",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 4,
+       "percent": 2
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "QT prolongation",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 4,
+       "percent": 2
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Second primary malignancies",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 4,
+       "percent": 2
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 3,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Second primary malignancies",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 2,
+       "percent": 1
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Intracranial haemorrhage",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 3,
+       "percent": 1
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0
+      }
+     ]
+    },
+    {
+     "term": "Intracranial haemorrhage",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Publisher Appendix Table S8",
+    "text": "S8 | Dry mouth | 138 (61) | 2 (1) | 6 (3) | 0\nS8 | Myelosuppression | 86 (38) | 30 (13) | 54 (23) | 20 (9)\nS8 | Hepatoxicity | 30 (13) | 13 (6) | 31 (13) | 11 (5)\nS8 | Renal toxicity | 15 (7) | 3 (1) | 18 (8) | 7 (3)\nS8 | Dry eye | 14 (6) | 0 | 2 (1) | 0\nS8 | Fractures | 9 (4) | 2 (1) | 18 (8) | 11 (5)\nS8 | QT prolongation | 4 (2) | 1 (0) | 6 (3) | 4 (2)\nS8 | Second primary malignancies | 4 (2) | 2 (1) | 3 (1) | 2 (1)\nS8 | Intracranial haemorrhage | 3 (1) | 1 (0) | 1 (0) | 1 (0)"
+   },
+   "context": {
+    "text": "177Lu-PSMA-617 (n=227) | ARPI change (n=232) | Any grade and Grade ≥3 by arm"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 5 treatment-related adverse event",
+   "endpointType": "safety",
+   "population": "PSMAfore randomized patients who received study treatment",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "assessment": "Treatment-emergent adverse event window",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "numerator": 0,
+     "denominator": 227
+    },
+    {
+     "group": "Change of androgen receptor pathway inhibitor",
+     "numerator": 1,
+     "denominator": 232
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "There were no grade 5 treatment-related adverse events in the 177Lu-PSMA-617 group (0/227 patients) and one in the ARPI change group (1/232 patients; cerebrovascular accident).",
+    "location": "Publisher Appendix, grade 5 treatment-related adverse events"
    }
   }
  ],

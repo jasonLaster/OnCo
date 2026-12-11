@@ -1602,6 +1602,10 @@
     "section": "full-text",
     "text": "Baseline CRP | | | (mg l-1, median, range) | 7 (5-238) | | Post-treatment CRP | | | (mg l-1, median, range) | 10 (5-175)",
     "location": "Table 1"
+   },
+   "context": {
+    "location": "Table 1 title",
+    "text": "Demographic features of 38 patients including summary of the IL-6, CRP and GM-CSF levels pre- and post-chemotherapy"
    }
   },
   {
@@ -5611,11 +5615,11 @@
    "measures": [
     {
      "measure": "sensitivity",
-     "percent": 86
+     "proportion": 0.86
     },
     {
      "measure": "specificity",
-     "percent": 90
+     "proportion": 0.9
     }
    ],
    "source": {
@@ -13305,10 +13309,6 @@
    "events": [
     {
      "term": "Neutropenia",
-     "adverseEventGrade": {
-      "minimum": 1,
-      "maximum": 5
-     },
      "counts": [
       {
        "group": "All cohorts",
@@ -13319,10 +13319,6 @@
     },
     {
      "term": "Nausea",
-     "adverseEventGrade": {
-      "minimum": 1,
-      "maximum": 5
-     },
      "counts": [
       {
        "group": "All cohorts",
@@ -13333,10 +13329,6 @@
     },
     {
      "term": "Anemia",
-     "adverseEventGrade": {
-      "minimum": 1,
-      "maximum": 5
-     },
      "counts": [
       {
        "group": "All cohorts",
@@ -25112,6 +25104,10 @@
    "source": {
     "section": "full-text",
     "text": "WES studies allowed us to identify a median of 60 mutations (range 19-103) that corresponded to a median TMB of 1.68 Muts/Mb"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "By using whole exome sequencing, RNAseq and HLA binding algorithms of tumor samples from a cohort of eight TNBC patients, we identified a median of 60 mutations/patient, which originated a putative median number of 98 HLA class I-restricted neoAgs."
    }
   },
   {
@@ -25135,6 +25131,10 @@
    "source": {
     "section": "full-text",
     "text": "WES studies allowed us to identify a median of 60 mutations (range 19-103) that corresponded to a median TMB of 1.68 Muts/Mb"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "By using whole exome sequencing, RNAseq and HLA binding algorithms of tumor samples from a cohort of eight TNBC patients, we identified a median of 60 mutations/patient, which originated a putative median number of 98 HLA class I-restricted neoAgs."
    }
   },
   {
@@ -25156,7 +25156,7 @@
    ],
    "source": {
     "section": "abstract",
-    "text": "we identified a median of 60 mutations/patient, which originated a putative median number of 98 HLA class I-restricted neoAgs"
+    "text": "By using whole exome sequencing, RNAseq and HLA binding algorithms of tumor samples from a cohort of eight TNBC patients, we identified a median of 60 mutations/patient, which originated a putative median number of 98 HLA class I-restricted neoAgs."
    }
   },
   {
@@ -28741,6 +28741,10 @@
     "section": "full-text",
     "text": "Neutropenia, n (%) | 47 (64.4) | 11 (15.1) | 27 (37) | 8 (11)",
     "location": "Table 4"
+   },
+   "context": {
+    "location": "Table 4 column headers",
+    "text": "Paclitaxel + carboplatin | Paclitaxel | Adverse event | G1–2 | G ≥ 3 | G1–2 | G ≥ 3"
    }
   },
   {
@@ -28767,6 +28771,10 @@
     "section": "full-text",
     "text": "Neuropathy, n (%) | 31 (42.5) | 4 (5.5) | 31 (42.5) | 0",
     "location": "Table 4"
+   },
+   "context": {
+    "location": "Table 4 column headers",
+    "text": "Paclitaxel + carboplatin | Paclitaxel | Adverse event | G1–2 | G ≥ 3 | G1–2 | G ≥ 3"
    }
   },
   {
@@ -53454,7 +53462,7 @@
    ],
    "source": {
     "section": "full-text",
-    "text": "OS was also better, but the difference was not statistically significant (64% vs. 48% , capecitabine vs. no capecitabine, respectively; HR, 0.51; 95% CI, 0.22-1.14; P = 0.072 ; Supplementary Fig. S3)."
+    "text": "Consistent with the findings of the CREATE-X trial (4), patients receiving capecitabine had a better 5-year RFS (66% vs. 41%, capecitabine vs. no capecitabine, respectively; HR, 0.47; 95% CI, 0.23–0.96; P = 0.02). OS was also better, but the difference was not statistically significant (64% vs. 48%, capecitabine vs. no capecitabine, respectively; HR, 0.51; 95% CI, 0.22–1.14; P = 0.072; Supplementary Fig. S3)."
    }
   },
   {
@@ -54895,7 +54903,11 @@
     "text": "Pyrexia | 5 | 33% | 8 | 53% | 2 | 13% | . | . | 15 | 100%"
    },
    "analysisUnit": "patients",
-   "analysisSet": "safety"
+   "analysisSet": "safety",
+   "context": {
+    "location": "Extended Data Table 2 column headers",
+    "text": "MedDRA preferred term | Grade 1 | Grade 2 | Grade 3 | Grade ≥4 | Total (N=15)"
+   }
   },
   {
    "kind": "observed-proportion",
@@ -54918,7 +54930,11 @@
     "text": "Pyrexia | 5 | 33% | 8 | 53% | 2 | 13% | . | . | 15 | 100%"
    },
    "analysisUnit": "patients",
-   "analysisSet": "safety"
+   "analysisSet": "safety",
+   "context": {
+    "location": "Extended Data Table 2 column headers",
+    "text": "MedDRA preferred term | Grade 1 | Grade 2 | Grade 3 | Grade ≥4 | Total (N=15)"
+   }
   },
   {
    "kind": "observed-proportion",

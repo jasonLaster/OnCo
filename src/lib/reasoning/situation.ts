@@ -174,6 +174,13 @@ export const DIMENSIONS = {
   ovarianGrade: ["high-grade", "low-grade"],
   /** Surgical entry criterion for stage III PRIMA (NCT02655016). Stage IV was eligible regardless. */
   ovarianSurgery: ["upfront-complete", "upfront-residual", "interval", "inoperable"],
+  /** Incidental gallbladder cancer. The duct margin belongs to the index specimen, even after completion surgery. */
+  gallbladderT: ["tis", "t1a", "t1b", "t2", "t3", "t4", "tx"],
+  cysticDuctMargin: ["clear", "involved", "unknown"],
+  gallbladderOperation: ["after-cholecystectomy", "after-definitive-resection"],
+  /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
+  gallbladderInvasion: ["present", "absent", "unknown"],
+  gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

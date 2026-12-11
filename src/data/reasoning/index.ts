@@ -1,3 +1,4 @@
+import { incidentalGallbladder } from "./incidental-gallbladder";
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
 import {
@@ -25,7 +26,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
 const slices = [
   tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46,
   { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
-  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance,
+  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
 ];
 
 /** Every publication result that carries an id, by id. */

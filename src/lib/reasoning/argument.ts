@@ -44,6 +44,8 @@ export const ENDPOINTS = [
   "urinary-incontinence", "erectile-function", "faecal-leakage",
   // Cancer detected in a person differs from malignancy within a sampled polyp.
   "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
+  // Death from the index cancer excludes other causes. Port-site deposits are specific to surgical access sites.
+  "disease-specific-survival", "port-site-metastasis",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

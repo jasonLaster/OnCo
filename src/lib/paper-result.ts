@@ -550,13 +550,13 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => (r.meanUnit !== undefined && r.meanUnit !== r.restriction.unit) || r.groups.every(g => g.mean <= r.restriction.value), "A restricted mean cannot exceed its horizon")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
-   * A hazard, odds or risk ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is
+   * A hazard, odds, risk or rate ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is
    * per `perUnit` of it instead ("per 10 percentage points of stromal TILs", "per interquartile range").
    */
   z.strictObject({
     kind: z.literal("relative-effect"),
-    /** "risk-ratio" is a ratio of proportions (relative risk), which a publication may report beside or instead of odds. */
-    measure: z.enum(["hazard-ratio", "odds-ratio", "risk-ratio"]),
+    /** "risk-ratio" is a ratio of proportions (relative risk), which a publication may report beside or instead of odds. "rate-ratio" is a ratio of rates per person-time. */
+    measure: z.enum(["hazard-ratio", "odds-ratio", "risk-ratio", "rate-ratio"]),
     ...clinical,
     group: label.optional(),
     /** "not-stated" when the publication gives a ratio without naming its comparator. */
@@ -970,6 +970,16 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     ...clinical,
     groups: groups(z.strictObject({ group: label, events: count })),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
+  /**
+   * Events per so much person-time, as printed: "107.9 per 100,000 person-years". A rate, not the proportion of people
+   * affected or the risk by a landmark. The event count and person-time are kept only when the publication prints them.
+   */
+  z.strictObject({
+    kind: z.literal("incidence-rate"),
+    ...clinical,
+    perPersonYears: z.number().int().positive(),
+    groups: groups(z.strictObject({ group: label, rate: z.number().nonnegative(), confidenceInterval: numericInterval.optional(), events: count.optional(), personYears: z.number().positive().optional() })),
+  }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /** Ranked predictor importances or linear model weights from a model or feature screen, such as mean absolute SHAP values, composite importance scores or regression coefficients. */
   z.strictObject({
     kind: z.literal("feature-importance"),
@@ -1219,7 +1229,10 @@ const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
  * The words become digits here so that a count written in words can be checked, never so that one can be invented.
  */
 export function numericText(text: string): string {
-  return text.normalize("NFKC")
+  return text
+    // Some journals group thousands with a punctuation, thin or narrow space ("25 413"). Joined before NFKC turns it into a plain one.
+    .replace(/(?<=\d)[\u2008\u2009\u202f](?=\d{3}(?!\d))/g, "")
+    .normalize("NFKC")
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
     // Toxicity grades printed as Roman numerals: "grade III-IV", "grade III+".
     .replace(/\b(grades?\s+)(IV|I{1,3}|V)((?:\s*(?:-|–|to|or)\s*(?:IV|I{1,3}|V))?)(?![A-Za-z])/gi,

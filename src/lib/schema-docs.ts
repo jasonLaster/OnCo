@@ -204,6 +204,7 @@ const KIND_FALLBACK: Record<string, string> = {
     "externalComparator identifies the outside benchmark, its basis, value or range, unit, target and stated differences and the authors' conclusion.",
     "A landmark rate can say whether it is event-free or a cumulative incidence. Percent-agreement measures compare a test with another test, not with the truth.",
     "A landmark cumulative incidence can name the competingRisks the analysis accounted for.",
+    "An incidence rate keeps the printed events per person-years, and a ratio of two such rates is a rate-ratio.",
     "A relative-effect can give a one-sided confidenceBound, as non-inferiority analyses print it.",
     "An adverse-event table can record attribution (treatment-related or any cause) and leadingTo (dose reduction, interruption, discontinuation or death).",
   ].join(" "),

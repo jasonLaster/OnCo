@@ -1155,6 +1155,17 @@ describe("shapes the colorectal full texts needed", () => {
     expect(find("41154373", "median-time-to-event", r => r.endpoint === "Duration of response").population).toContain("complete or partial response");
   });
 
+  it("keeps a rate per person-years apart from a proportion, and reads its spaced thousands", () => {
+    const source = { section: "full-text" as const, text: "All cause | 26 409 | 1483 (1465–1501) per 100 000 person-years" };
+    const rate = { kind: "incidence-rate", endpoint: "All-cause mortality", population: "P", groupBasis: "single-group", perPersonYears: 100000, groups: [{ group: "A", rate: 1483, events: 26409, confidenceInterval: { lower: 1465, upper: 1501 } }], source };
+    expect(unsourcedNumbers(PaperResultSchema.parse(rate))).toEqual([]);
+    expect(PaperResultSchema.safeParse({ ...rate, perPersonYears: 0 }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...rate, groups: [{ group: "A", events: 26409 }] }).success).toBe(false);
+    // A plain space still separates two numbers.
+    expect(numericText("26 409")).toBe("26 409");
+    expect(PaperResultSchema.safeParse({ kind: "relative-effect", measure: "rate-ratio", endpoint: "E", population: "P", groupBasis: "assigned-treatment", group: "A", referenceGroup: "B", estimate: 1.08, confidenceInterval: { lower: 0.91, upper: 1.28 }, source }).success).toBe(true);
+  });
+
   it("keeps a yearly difference whose arms were not printed apart from a rate", () => {
     const early = find("33271092", "continuous-summary", r => r.endpoint === "Disease-free survival" && r.timepoint === "3 years");
     expect(early.groups).toBeUndefined();

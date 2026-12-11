@@ -1,0 +1,71 @@
+import type { ModelInputInput } from "@/lib/reasoning/argument";
+
+/**
+ * The numbers the decision tool for early-stage lung cancer shows a reader (src/data/decision-tools/lung-early-stage.ts),
+ * each traced to the claim that carries it, and the numbers a plan for treatment around surgery would need, including
+ * those the graph cannot carry. The cards quote NICE NG122 and show no trial figure, so every card number is a
+ * guideline threshold; the trial numbers are under `lung-adjuvant-planning`.
+ */
+const card = (c: string) => `lung-early-stage#${c}`;
+const PLAN = "lung-adjuvant-planning";
+
+export const inputs: ModelInputInput[] = [
+  { id: "lung-card-perioperative-tumour-size", use: card("perioperative-treatment"), label: "Tumour size at or above which NICE recommends neoadjuvant immunotherapy (cm)",
+    values: [4], basis: "claim", claim: "nsclc-ng122-neoadjuvant-immunotherapy" },
+  { id: "lung-card-perioperative-performance-status", use: card("perioperative-treatment"), label: "WHO performance status for which NICE offers postoperative systemic treatment",
+    values: [0, 1], basis: "claim", claim: "nsclc-ng122-adjuvant-chemotherapy" },
+  { id: "lung-card-perioperative-trimodality-weeks", use: card("perioperative-treatment"), label: "Weeks from the end of chemoradiotherapy to surgery, stage 3a N2",
+    values: [3, 5], basis: "claim", claim: "nsclc-ng122-trimodality-timing" },
+  { id: "lung-card-declining-surgery-pdl1", use: card("chemoradiotherapy-if-declining-surgery"), label: "PD-L1 on tumour cells (%) for durvalumab after chemoradiotherapy",
+    values: [1], basis: "claim", claim: "nsclc-ng122-durvalumab-after-chemoradiotherapy" },
+  { id: "lung-card-unresectable-pdl1", use: card("chemoradiotherapy-then-durvalumab"), label: "PD-L1 on tumour cells (%) for durvalumab after chemoradiotherapy",
+    values: [1], basis: "claim", claim: "nsclc-ng122-durvalumab-after-chemoradiotherapy" },
+  { id: "lung-card-radiotherapy-schedules", use: card("radical-radiotherapy-alternative"), label: "Radical radiotherapy schedules: dose (Gy), fractions, weeks",
+    values: [55, 20, 4, 60, 66, 30, 33, 6, 6.5], basis: "claim", claim: "nsclc-ng122-radiotherapy-schedules" },
+  { id: "lung-card-predicted-postoperative-function", use: card("predicted-postop-low"), label: "Predicted postoperative FEV1 or TLCO (%) and shuttle walk distance (m)",
+    values: [30, 400], basis: "claim", claim: "nsclc-ng122-lung-function-thresholds" },
+  { id: "lung-card-exercise-test", use: card("lung-function-tests"), label: "Oxygen uptake cut-off for good function (ml/kg/minute)",
+    values: [15], basis: "claim", claim: "nsclc-ng122-lung-function-thresholds" },
+  { id: "lung-card-cardiac", use: card("thoracoscore-consent"), label: "Days after myocardial infarction to avoid surgery; cardiac risk factors prompting review",
+    values: [30, 3], basis: "claim", claim: "nsclc-ng122-cardiac-thresholds",
+    note: "The card's meaning states the 30 days, but none of its quotes holds it; NG122 1.4.2 does." },
+
+  { id: "plan-osimertinib-os", use: PLAN, label: "Overall survival with and without adjuvant osimertinib, EGFR stage IB to IIIA: hazard ratio, 8-year rates (post hoc), 5-year rates (planned)",
+    values: [0.52, 79, 64, 0.49, 88, 78], basis: "claim", claim: "nsclc-osimertinib-os-egfr" },
+  { id: "plan-osimertinib-dfs-stage-iiia", use: PLAN, label: "48-month disease-free survival, stage IIIA, osimertinib against placebo",
+    values: [65, 14, 0.20], basis: "claim", claim: "nsclc-osimertinib-dfs-by-stage" },
+  { id: "plan-osimertinib-dfs-after-chemotherapy", use: PLAN, label: "Disease-free survival hazard ratio for osimertinib after adjuvant chemotherapy",
+    values: [0.16], basis: "claim", claim: "nsclc-osimertinib-dfs-after-chemotherapy" },
+  { id: "plan-osimertinib-os-by-chemotherapy", use: PLAN, label: "Overall survival hazard ratio for osimertinib with and without prior adjuvant chemotherapy",
+    basis: "unsourced", note: "Printed only in a forest plot of the 2023 overall survival paper, which is not open access; not read, so not carried." },
+  { id: "plan-alectinib-dfs", use: PLAN, label: "Disease-free survival with alectinib against chemotherapy, ALK stage IB to IIIA: hazard ratio and 2-year rates",
+    values: [0.24, 93.6, 63.7], basis: "claim", claim: "nsclc-alectinib-dfs-alk" },
+  { id: "plan-alectinib-os", use: PLAN, label: "Overall survival hazard ratio for adjuvant alectinib",
+    basis: "unsourced", note: "Immature at the 2024 report and not reported since (nsclc-no-reported-os-benefit-adjuvant-alectinib)." },
+  { id: "plan-atezolizumab-dfs-pdl1-1", use: PLAN, label: "Disease-free survival hazard ratio, atezolizumab, stage II to IIIA PD-L1 1% or more, final analysis",
+    values: [0.70], basis: "claim", claim: "nsclc-atezolizumab-dfs-pdl1-1" },
+  { id: "plan-atezolizumab-os-pdl1-50", use: PLAN, label: "Overall survival hazard ratio, atezolizumab, stage II to IIIA PD-L1 50% or more without EGFR or ALK",
+    values: [0.44], basis: "claim", claim: "nsclc-atezolizumab-os-pdl1-50" },
+  { id: "plan-atezolizumab-dfs-itt-interim", use: PLAN, label: "Disease-free survival hazard ratio, atezolizumab, whole trial, as first published (superseded)",
+    values: [0.81], basis: "claim", claim: "nsclc-atezolizumab-dfs-all-comers-lost-significance",
+    note: "Carried only as the superseded interim estimate; the final estimate is 0.85 and not significant." },
+  { id: "plan-pembrolizumab-dfs-after-chemotherapy", use: PLAN, label: "Disease-free survival hazard ratio for adjuvant pembrolizumab after adjuvant chemotherapy (US label)",
+    values: [0.73], basis: "claim", claim: "nsclc-pembrolizumab-adjuvant-after-chemotherapy" },
+  { id: "plan-pembrolizumab-adjuvant-os", use: PLAN, label: "Overall survival hazard ratio for adjuvant pembrolizumab",
+    basis: "unsourced", note: "Not mature in the label (42% of events) and not reported in a paper found." },
+  { id: "plan-perioperative-pembrolizumab-os", use: PLAN, label: "Overall survival with perioperative pembrolizumab: hazard ratio and 5-year rates",
+    values: [0.74, 64.6, 53.6], basis: "claim", claim: "nsclc-perioperative-pembrolizumab-os" },
+  { id: "plan-perioperative-pembrolizumab-os-24m", use: PLAN, label: "24-month overall survival with perioperative pembrolizumab (2023 first interim analysis)",
+    values: [80.9, 77.6], basis: "claim", claim: "nsclc-perioperative-pembrolizumab-os",
+    note: "A first-interim time point the claim does not cite; superseded in practice by the 36-month and 5-year rates." },
+  { id: "plan-neoadjuvant-nivolumab-os", use: PLAN, label: "Overall survival with neoadjuvant nivolumab: hazard ratio and 5-year rates",
+    values: [0.72, 65.4, 55.0], basis: "claim", claim: "nsclc-neoadjuvant-nivolumab-os" },
+  { id: "plan-perioperative-durvalumab-os", use: PLAN, label: "Overall survival hazard ratio, perioperative durvalumab, interim",
+    values: [0.89], basis: "claim", claim: "nsclc-perioperative-durvalumab-efs" },
+  { id: "plan-cisplatin-os", use: PLAN, label: "Overall survival with cisplatin-based adjuvant chemotherapy: hazard ratio and 5-year absolute benefit (%)",
+    values: [0.89, 5.4], basis: "claim", claim: "nsclc-cisplatin-adjuvant-os" },
+  { id: "plan-cisplatin-absolute-benefit-by-stage", use: PLAN, label: "5-year absolute survival benefit from cisplatin-based chemotherapy by stage",
+    basis: "unsourced", note: "The LACE abstract gives only the pooled 5.4% and hazard ratios by stage; absolute benefits by stage are in the full text, which was not read." },
+  { id: "plan-adjuvant-phase-after-neoadjuvant-io", use: PLAN, label: "Effect of the adjuvant immunotherapy year after neoadjuvant chemo-immunotherapy",
+    basis: "unsourced", note: "No randomized trial has reported it (nsclc-no-rct-adjuvant-phase-after-neoadjuvant-io); any number would be a cross-trial guess." },
+];

@@ -1,0 +1,2757 @@
+{
+ "32955177": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-stage-ii-iiia-2020",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "endpointDefinition": "Disease recurrence or death, investigator assessed",
+   "analysis": "primary",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.17,
+   "confidenceInterval": {
+    "levelPercent": 99.06,
+    "lower": 0.11,
+    "upper": 0.26
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, 90% of the patients with stage II to IIIA disease in the osimertinib group (95% confidence interval [CI], 84 to 93) and 44% of those in the placebo group (95% CI, 37 to 51) were alive and disease-free (overall hazard ratio for disease recurrence or death, 0.17; 99.06% CI, 0.11 to 0.26; P<0.001)."
+   },
+   "context": {
+    "text": "In this double-blind, phase 3 trial, we randomly assigned patients with completely resected EGFR mutation-positive NSCLC in a 1:1 ratio to receive either osimertinib (80 mg once daily) or placebo for 3 years. The primary end point was disease-free survival among patients with stage II to IIIA disease (according to investigator assessment). The secondary end points included disease-free survival in the overall population of patients with stage IB to IIIA disease, overall survival, and safety."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-24m-stage-ii-iiia-2020",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 90,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 84,
+      "upper": 93
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 44,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 51
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, 90% of the patients with stage II to IIIA disease in the osimertinib group (95% confidence interval [CI], 84 to 93) and 44% of those in the placebo group (95% CI, 37 to 51) were alive and disease-free (overall hazard ratio for disease recurrence or death, 0.17; 99.06% CI, 0.11 to 0.26; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-itt-2020",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.2,
+   "confidenceInterval": {
+    "levelPercent": 99.12,
+    "lower": 0.14,
+    "upper": 0.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, 89% of the patients in the osimertinib group (95% CI, 85 to 92) and 52% of those in the placebo group (95% CI, 46 to 58) were alive and disease-free at 24 months (overall hazard ratio for disease recurrence or death, 0.20; 99.12% CI, 0.14 to 0.30; P<0.001)."
+   },
+   "context": {
+    "text": "In this double-blind, phase 3 trial, we randomly assigned patients with completely resected EGFR mutation-positive NSCLC in a 1:1 ratio to receive either osimertinib (80 mg once daily) or placebo for 3 years. The primary end point was disease-free survival among patients with stage II to IIIA disease (according to investigator assessment). The secondary end points included disease-free survival in the overall population of patients with stage IB to IIIA disease, overall survival, and safety."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-24m-itt-2020",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 89,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85,
+      "upper": 92
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 52,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46,
+      "upper": 58
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, 89% of the patients in the osimertinib group (95% CI, 85 to 92) and 52% of those in the placebo group (95% CI, 46 to 58) were alive and disease-free at 24 months (overall hazard ratio for disease recurrence or death, 0.20; 99.12% CI, 0.14 to 0.30; P<0.001)."
+   }
+  },
+  {
+   "kind": "event-count",
+   "id": "adaura-deaths-itt-2020",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Deaths (overall survival immature)",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "maturity": {
+    "final": false,
+    "note": "The authors call overall survival data immature at this analysis."
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "events": 9
+    },
+    {
+     "group": "Placebo",
+     "events": 20
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival data were immature; 29 patients died (9 in the osimertinib group and 20 in the placebo group)."
+   }
+  }
+ ],
+ "34740861": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-with-adjuvant-chemo",
+   "cohort": "adaura-adjuvant-chemotherapy",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients (stage IB to IIIA) who had adjuvant chemotherapy before randomization",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Received adjuvant chemotherapy before randomization (physician and patient choice)",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "ADAURA overall population"
+   },
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.16,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 0.26
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A DFS benefit favoring osimertinib versus placebo was observed in patients with (DFS hazard ratio = 0.16, 95% confidence interval: 0.10-0.26) and without adjuvant chemotherapy (hazard ratio = 0.23, 95% confidence interval: 0.13-0.40), regardless of disease stage."
+   },
+   "context": {
+    "text": "Adjuvant chemotherapy before randomization was not mandatory, per physician and patient choice. DFS in the overall population (IB-IIIA), with and without adjuvant chemotherapy, was a prespecified analysis."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-without-adjuvant-chemo",
+   "cohort": "adaura-no-adjuvant-chemotherapy",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients (stage IB to IIIA) who did not have adjuvant chemotherapy before randomization",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "No adjuvant chemotherapy before randomization (physician and patient choice)",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "ADAURA overall population"
+   },
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A DFS benefit favoring osimertinib versus placebo was observed in patients with (DFS hazard ratio = 0.16, 95% confidence interval: 0.10-0.26) and without adjuvant chemotherapy (hazard ratio = 0.23, 95% confidence interval: 0.13-0.40), regardless of disease stage."
+   },
+   "context": {
+    "text": "Adjuvant chemotherapy before randomization was not mandatory, per physician and patient choice. DFS in the overall population (IB-IIIA), with and without adjuvant chemotherapy, was a prespecified analysis."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "adaura-adjuvant-chemo-use-by-stage",
+   "cohort": "adaura-itt",
+   "endpoint": "Adjuvant chemotherapy before randomization",
+   "population": "ADAURA randomized patients, by stage",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Before randomization",
+   "groups": [
+    {
+     "group": "Stage II to IIIA",
+     "numerator": 352,
+     "denominator": 466
+    },
+    {
+     "group": "Stage IB",
+     "numerator": 57,
+     "denominator": 216
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall, 410 of 682 patients (60%) received adjuvant chemotherapy (osimertinib, n = 203; placebo, n = 207) for a median duration of 4.0 cycles. Adjuvant chemotherapy use was more frequent in patients: aged less than 70 years (338 of 509; 66%) versus more than or equal to 70 years (72 of 173; 42%); with stages II to IIIA (352 of 466; 76%) versus stage IB (57 of 216; 26%); and enrolled in Asia (268 of 414; 65%) versus outside of Asia (142 of 268; 53%)."
+   }
+  }
+ ],
+ "36720083": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-stage-ii-iiia-2022",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "supersedes": "adaura-dfs-hr-stage-ii-iiia-2020",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.18,
+    "upper": 0.3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "in stage II-IIIA disease, median follow-up was 44.2 months (osimertinib) and 19.6 months (placebo); the DFS HR was 0.23 (95% CI, 0.18 to 0.30); 4-year DFS rate was 70% (osimertinib) and 29% (placebo)."
+   },
+   "context": {
+    "text": "We report an updated exploratory analysis of final DFS data."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-4y-stage-ii-iiia-2022",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 70
+    },
+    {
+     "group": "Placebo",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "in stage II-IIIA disease, median follow-up was 44.2 months (osimertinib) and 19.6 months (placebo); the DFS HR was 0.23 (95% CI, 0.18 to 0.30); 4-year DFS rate was 70% (osimertinib) and 29% (placebo)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-itt-2022",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "supersedes": "adaura-dfs-hr-itt-2020",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.27,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.34
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, DFS HR was 0.27 (95% CI, 0.21 to 0.34); 4-year DFS rate was 73% (osimertinib) and 38% (placebo)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-4y-itt-2022",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 73
+    },
+    {
+     "group": "Placebo",
+     "percent": 38
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, DFS HR was 0.27 (95% CI, 0.21 to 0.34); 4-year DFS rate was 73% (osimertinib) and 38% (placebo)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-stage-ib-2022",
+   "cohort": "adaura-stage-ib",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage IB disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IB (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.69
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-48m-stage-ib-2022",
+   "cohort": "adaura-stage-ib",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage IB disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IB (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 80,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70,
+      "upper": 87
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 59,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48,
+      "upper": 68
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1).",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-stage-ii-2022",
+   "cohort": "adaura-stage-ii",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage II disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.52
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-48m-stage-ii-2022",
+   "cohort": "adaura-stage-ii",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage II disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 74,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64,
+      "upper": 82
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 42,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": 51
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1).",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-dfs-hr-stage-iiia-2022",
+   "cohort": "adaura-stage-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage IIIA disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IIIA (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.14,
+    "upper": 0.29
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-dfs-48m-stage-iiia-2022",
+   "cohort": "adaura-stage-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients with stage IIIA disease (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IIIA (AJCC/UICC seventh edition)",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54,
+      "upper": 74
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": 22
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Among patients with stage IB disease, the percentages alive and disease-free at 48 months were 80% (95% CI, 70 to 87) for osimertinib and 59% (95% CI, 48 to 68) for placebo; the DFS HR was 0.41 (95% CI, 0.23 to 0.69; Table 1). Among those with stage II disease, these percentages were 74% (95% CI, 64 to 82) and 42% (95% CI, 33 to 51), respectively (DFS HR, 0.34; 95% CI, 0.23 to 0.52); among those with stage IIIA disease, these percentages were 65% (95% CI, 54 to 74) and 14% (95% CI, 8 to 22), respectively (DFS HR, 0.20; 95% CI, 0.14 to 0.29; Table 1).",
+    "location": "Results",
+    "url": "https://europepmc.org/article/PMC/PMC10082285"
+   }
+  }
+ ],
+ "37272535": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-stage-ii-iiia-2023",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95.03,
+    "lower": 0.33,
+    "upper": 0.73
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with stage II to IIIA disease, the 5-year overall survival was 85% in the osimertinib group and 73% in the placebo group (overall hazard ratio for death, 0.49; 95.03% confidence interval [CI], 0.33 to 0.73; P<0.001)."
+   },
+   "context": {
+    "text": "We report the results of the planned final analysis of overall survival."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-os-5y-stage-ii-iiia-2023",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 85
+    },
+    {
+     "group": "Placebo",
+     "percent": 73
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with stage II to IIIA disease, the 5-year overall survival was 85% in the osimertinib group and 73% in the placebo group (overall hazard ratio for death, 0.49; 95.03% confidence interval [CI], 0.33 to 0.73; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-itt-2023",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95.03,
+    "lower": 0.34,
+    "upper": 0.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population (patients with stage IB to IIIA disease), the 5-year overall survival was 88% in the osimertinib group and 78% in the placebo group (overall hazard ratio for death, 0.49; 95.03% CI, 0.34 to 0.70; P<0.001)."
+   },
+   "context": {
+    "text": "We report the results of the planned final analysis of overall survival."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-os-5y-itt-2023",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 88
+    },
+    {
+     "group": "Placebo",
+     "percent": 78
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population (patients with stage IB to IIIA disease), the 5-year overall survival was 88% in the osimertinib group and 78% in the placebo group (overall hazard ratio for death, 0.49; 95.03% CI, 0.34 to 0.70; P<0.001)."
+   }
+  }
+ ],
+ "42732874": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-stage-ii-iiia-2026",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "supersedes": "adaura-os-hr-stage-ii-iiia-2023",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.75
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the current DCO, in the stage II-IIIA population, the OS hazard ratio (HR) was 0.53 (95% confidence interval [CI]: 0.38-0.75); the 8-year OS rates were 74% (osimertinib) versus 58% (placebo); the median follow-up was 92.0 versus 68.5 months."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-os-8y-stage-ii-iiia-2026",
+   "cohort": "adaura-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "landmark": {
+    "value": 8,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 74
+    },
+    {
+     "group": "Placebo",
+     "percent": 58
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the current DCO, in the stage II-IIIA population, the OS hazard ratio (HR) was 0.53 (95% confidence interval [CI]: 0.38-0.75); the 8-year OS rates were 74% (osimertinib) versus 58% (placebo); the median follow-up was 92.0 versus 68.5 months."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-itt-2026",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "supersedes": "adaura-os-hr-itt-2023",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.71
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the stage IB-IIIA population, the OS HR was 0.52 (95% CI: 0.39-0.71); the 8-year OS rates were 79% (osimertinib) versus 64% (placebo); the median follow-up was 93.3 versus 79.6 months."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-os-8y-itt-2026",
+   "cohort": "adaura-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "landmark": {
+    "value": 8,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 79
+    },
+    {
+     "group": "Placebo",
+     "percent": 64
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the stage IB-IIIA population, the OS HR was 0.52 (95% CI: 0.39-0.71); the 8-year OS rates were 79% (osimertinib) versus 64% (placebo); the median follow-up was 93.3 versus 79.6 months."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-ex19del-2026",
+   "cohort": "adaura-ex19del",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients (stage IB to IIIA) with EGFR Ex19del",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "EGFR Ex19del",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "post-hoc",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.68
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The OS HRs according to EGFR Ex19del and L858R mutations were 0.45 (95% CI: 0.29-0.68) and 0.72 (95% CI: 0.46-1.11), respectively."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-os-hr-l858r-2026",
+   "cohort": "adaura-l858r",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ADAURA patients (stage IB to IIIA) with EGFR L858R",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "EGFR L858R",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population"
+   },
+   "analysis": "post-hoc",
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The OS HRs according to EGFR Ex19del and L858R mutations were 0.45 (95% CI: 0.29-0.68) and 0.72 (95% CI: 0.46-1.11), respectively."
+   },
+   "context": {
+    "text": "Updated survival data were collected from 431 of 558 patients alive at the planned final OS analysis (data cutoff [DCO], January 27, 2023) through yearly follow-up until the current DCO (May 4, 2026) or from accessible records or information from the last contact date after January 27, 2023. Patients without additional follow-up remained censored, with survival time unchanged from the planned final OS analysis DCO (n = 127)."
+   }
+  }
+ ],
+ "38598794": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "alina-dfs-hr-stage-ii-iiia",
+   "cohort": "alina-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected ALK-positive stage II or IIIA non-small-cell lung cancer (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "endpointDefinition": "Disease recurrence or death",
+   "analysis": "primary",
+   "group": "Alectinib",
+   "referenceGroup": "Platinum-based chemotherapy",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.45
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients alive and disease-free at 2 years was 93.8% in the alectinib group and 63.0% in the chemotherapy group among patients with stage II or IIIA disease (hazard ratio for disease recurrence or death, 0.24; 95% confidence interval [CI], 0.13 to 0.45; P<0.001) and 93.6% and 63.7%, respectively, in the intention-to-treat population (hazard ratio, 0.24; 95% CI, 0.13 to 0.43; P<0.001)."
+   },
+   "context": {
+    "text": "were randomly assigned in a 1:1 ratio to receive oral alectinib (600 mg twice daily) for 24 months or intravenous platinum-based chemotherapy in four 21-day cycles."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "alina-dfs-2y-stage-ii-iiia",
+   "cohort": "alina-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected ALK-positive stage II or IIIA non-small-cell lung cancer (AJCC/UICC seventh edition)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Alectinib",
+     "percent": 93.8
+    },
+    {
+     "group": "Platinum-based chemotherapy",
+     "percent": 63.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients alive and disease-free at 2 years was 93.8% in the alectinib group and 63.0% in the chemotherapy group among patients with stage II or IIIA disease (hazard ratio for disease recurrence or death, 0.24; 95% confidence interval [CI], 0.13 to 0.45; P<0.001) and 93.6% and 63.7%, respectively, in the intention-to-treat population (hazard ratio, 0.24; 95% CI, 0.13 to 0.43; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "alina-dfs-hr-itt",
+   "cohort": "alina-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected ALK-positive stage IB (tumours 4 cm or more) to IIIA non-small-cell lung cancer (AJCC/UICC seventh edition), intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "group": "Alectinib",
+   "referenceGroup": "Platinum-based chemotherapy",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.43
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients alive and disease-free at 2 years was 93.8% in the alectinib group and 63.0% in the chemotherapy group among patients with stage II or IIIA disease (hazard ratio for disease recurrence or death, 0.24; 95% confidence interval [CI], 0.13 to 0.45; P<0.001) and 93.6% and 63.7%, respectively, in the intention-to-treat population (hazard ratio, 0.24; 95% CI, 0.13 to 0.43; P<0.001)."
+   },
+   "context": {
+    "text": "were randomly assigned in a 1:1 ratio to receive oral alectinib (600 mg twice daily) for 24 months or intravenous platinum-based chemotherapy in four 21-day cycles."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "alina-dfs-2y-itt",
+   "cohort": "alina-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected ALK-positive stage IB (tumours 4 cm or more) to IIIA non-small-cell lung cancer (AJCC/UICC seventh edition), intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Alectinib",
+     "percent": 93.6
+    },
+    {
+     "group": "Platinum-based chemotherapy",
+     "percent": 63.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients alive and disease-free at 2 years was 93.8% in the alectinib group and 63.0% in the chemotherapy group among patients with stage II or IIIA disease (hazard ratio for disease recurrence or death, 0.24; 95% confidence interval [CI], 0.13 to 0.45; P<0.001) and 93.6% and 63.7%, respectively, in the intention-to-treat population (hazard ratio, 0.24; 95% CI, 0.13 to 0.43; P<0.001)."
+   }
+  }
+ ],
+ "34555333": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2021",
+   "cohort": "impower010-stage-ii-iiia-pdl1-1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 1% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 stage II-IIIA"
+   },
+   "analysis": "interim",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.88
+   },
+   "hypothesisTest": {
+    "pValue": 0.0039,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 32·2 months (IQR 27·4-38·3) in the stage II-IIIA population, atezolizumab treatment improved disease-free survival compared with best supportive care in patients in the stage II-IIIA population whose tumours expressed PD-L1 on 1% or more of tumour cells (HR 0·66; 95% CI 0·50-0·88; p=0·0039) and in all patients in the stage II-IIIA population (0·79; 0·64-0·96; p=0·020)."
+   },
+   "context": {
+    "text": "The primary endpoint, investigator-assessed disease-free survival, was tested hierarchically first in the stage II-IIIA population subgroup whose tumours expressed PD-L1 on 1% or more of tumour cells (SP263), then all patients in the stage II-IIIA population, and finally the intention-to-treat (ITT) population (stage IB-IIIA)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-2021",
+   "cohort": "impower010-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 intention-to-treat population"
+   },
+   "analysis": "interim",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 0.96
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 32·2 months (IQR 27·4-38·3) in the stage II-IIIA population, atezolizumab treatment improved disease-free survival compared with best supportive care in patients in the stage II-IIIA population whose tumours expressed PD-L1 on 1% or more of tumour cells (HR 0·66; 95% CI 0·50-0·88; p=0·0039) and in all patients in the stage II-IIIA population (0·79; 0·64-0·96; p=0·020)."
+   },
+   "context": {
+    "text": "The primary endpoint, investigator-assessed disease-free survival, was tested hierarchically first in the stage II-IIIA population subgroup whose tumours expressed PD-L1 on 1% or more of tumour cells (SP263), then all patients in the stage II-IIIA population, and finally the intention-to-treat (ITT) population (stage IB-IIIA)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-itt-2021",
+   "cohort": "impower010-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 intention-to-treat population: completely resected stage IB (4 cm or more) to IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 0.99
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the ITT population, HR for disease-free survival was 0·81 (0·67-0·99; p=0·040)."
+   },
+   "context": {
+    "text": "The primary endpoint, investigator-assessed disease-free survival, was tested hierarchically first in the stage II-IIIA population subgroup whose tumours expressed PD-L1 on 1% or more of tumour cells (SP263), then all patients in the stage II-IIIA population, and finally the intention-to-treat (ITT) population (stage IB-IIIA)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "impower010-grade-3-4-trae-2021",
+   "cohort": "impower010-safety",
+   "endpoint": "Atezolizumab-related grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "population": "IMpower010 patients randomized to atezolizumab who received treatment",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "numerator": 53,
+     "denominator": 495
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Atezolizumab-related grade 3 and 4 adverse events occurred in 53 (11%) of 495 patients and grade 5 events in four patients (1%)."
+   }
+  }
+ ],
+ "37467930": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-itt-2023",
+   "cohort": "impower010-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 intention-to-treat population: completely resected stage IB (4 cm or more) to IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "eventsObserved": 251,
+    "final": false,
+    "note": "First prespecified interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.995,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.28
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS in the ITT population was not estimable; the stratified hazard ratio (HR) was 0.995 [95% confidence interval (CI) 0.78-1.28]. The stratified OS HRs (95% CI) were 0.95 (0.74-1.24) in the stage II-IIIA (n = 882), 0.71 (0.49-1.03) in the stage II-IIIA PD-L1 tumour cell (TC) ≥1% (n = 476), and 0.43 (95% CI 0.24-0.78) in the stage II-IIIA PD-L1 TC ≥50% (n = 229) populations."
+   },
+   "context": {
+    "text": "The first pre-specified interim analysis of OS was conducted after 251 deaths in the ITT population. Exploratory analyses included OS by baseline PD-L1 expression level (SP263 assay)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-2023",
+   "cohort": "impower010-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 intention-to-treat population"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "eventsObserved": 251,
+    "final": false,
+    "note": "First prespecified interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.24
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS in the ITT population was not estimable; the stratified hazard ratio (HR) was 0.995 [95% confidence interval (CI) 0.78-1.28]. The stratified OS HRs (95% CI) were 0.95 (0.74-1.24) in the stage II-IIIA (n = 882), 0.71 (0.49-1.03) in the stage II-IIIA PD-L1 tumour cell (TC) ≥1% (n = 476), and 0.43 (95% CI 0.24-0.78) in the stage II-IIIA PD-L1 TC ≥50% (n = 229) populations."
+   },
+   "context": {
+    "text": "The first pre-specified interim analysis of OS was conducted after 251 deaths in the ITT population. Exploratory analyses included OS by baseline PD-L1 expression level (SP263 assay)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-pdl1-1-2023",
+   "cohort": "impower010-stage-ii-iiia-pdl1-1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 1% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 stage II-IIIA"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "eventsObserved": 251,
+    "final": false,
+    "note": "First prespecified interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 1.03
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS in the ITT population was not estimable; the stratified hazard ratio (HR) was 0.995 [95% confidence interval (CI) 0.78-1.28]. The stratified OS HRs (95% CI) were 0.95 (0.74-1.24) in the stage II-IIIA (n = 882), 0.71 (0.49-1.03) in the stage II-IIIA PD-L1 tumour cell (TC) ≥1% (n = 476), and 0.43 (95% CI 0.24-0.78) in the stage II-IIIA PD-L1 TC ≥50% (n = 229) populations."
+   },
+   "context": {
+    "text": "The first pre-specified interim analysis of OS was conducted after 251 deaths in the ITT population. Exploratory analyses included OS by baseline PD-L1 expression level (SP263 assay)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-pdl1-50-2023",
+   "cohort": "impower010-stage-ii-iiia-pdl1-50",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 50% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more"
+   },
+   "analysis": "exploratory",
+   "maturity": {
+    "eventsObserved": 251,
+    "final": false,
+    "note": "First prespecified interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.24,
+    "upper": 0.78
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS in the ITT population was not estimable; the stratified hazard ratio (HR) was 0.995 [95% confidence interval (CI) 0.78-1.28]. The stratified OS HRs (95% CI) were 0.95 (0.74-1.24) in the stage II-IIIA (n = 882), 0.71 (0.49-1.03) in the stage II-IIIA PD-L1 tumour cell (TC) ≥1% (n = 476), and 0.43 (95% CI 0.24-0.78) in the stage II-IIIA PD-L1 TC ≥50% (n = 229) populations."
+   },
+   "context": {
+    "text": "The first pre-specified interim analysis of OS was conducted after 251 deaths in the ITT population. Exploratory analyses included OS by baseline PD-L1 expression level (SP263 assay)."
+   }
+  }
+ ],
+ "40446184": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-itt-2025",
+   "cohort": "impower010-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 intention-to-treat population: completely resected stage IB (4 cm or more) to IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "supersedes": "impower010-dfs-hr-itt-2021",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.01
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-2025",
+   "cohort": "impower010-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 intention-to-treat population"
+   },
+   "analysis": "primary",
+   "supersedes": "impower010-dfs-hr-stage-ii-iiia-2021",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.0
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 1% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 stage II-IIIA"
+   },
+   "analysis": "primary",
+   "supersedes": "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2021",
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.91
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-itt-2025",
+   "cohort": "impower010-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 intention-to-treat population: completely resected stage IB (4 cm or more) to IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "supersedes": "impower010-os-hr-itt-2023",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.22
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations. Stratified HRs (95% CI) for OS were 0.97 (95% CI, 0.78 to 1.22), 0.94 (95% CI, 0.75 to 1.19), and 0.77 (95% CI, 0.56 to 1.06), respectively."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-2025",
+   "cohort": "impower010-stage-ii-iiia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 intention-to-treat population"
+   },
+   "analysis": "interim",
+   "supersedes": "impower010-os-hr-stage-ii-iiia-2023",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 1.19
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations. Stratified HRs (95% CI) for OS were 0.97 (95% CI, 0.78 to 1.22), 0.94 (95% CI, 0.75 to 1.19), and 0.77 (95% CI, 0.56 to 1.06), respectively."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-pdl1-1-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 1% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "IMpower010 stage II-IIIA"
+   },
+   "analysis": "interim",
+   "supersedes": "impower010-os-hr-stage-ii-iiia-pdl1-1-2023",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.06
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At clinical cutoff (January 26, 2024), stratified hazard ratios (HRs; 95% CI) for DFS were 0.85 (95% CI, 0.71 to 1.01; P =.07) in the intention-to-treat (n = 1,005), 0.83 (95% CI, 0.69 to 1.00) in the all-randomized stage II-IIIA (n = 882), and 0.70 (95% CI, 0.55 to 0.91) in stage II-IIIA PD-L1 tumor cell (TC) ≥1% (n = 476) populations. Stratified HRs (95% CI) for OS were 0.97 (95% CI, 0.78 to 1.22), 0.94 (95% CI, 0.75 to 1.19), and 0.77 (95% CI, 0.56 to 1.06), respectively."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-pdl1-50-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-50",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 50% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more"
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 0.72
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The unstratified HRs (95% CI) in the stage II-IIIA PD-L1 TC ≥50% population (n = 229) were 0.48 (95% CI, 0.32 to 0.72) for DFS and 0.47 (95% CI, 0.28 to 0.77) for OS, and the unstratified HRs in the stage II-IIIA PD-L1 TC ≥50% without EGFR / ALK alterations (n = 209) population were 0.49 (95% CI, 0.32 to 0.75) and 0.44 (95% CI, 0.26 to 0.74)."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-pdl1-50-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-50",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 50% or more of tumour cells (SP263), after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more"
+   },
+   "supersedes": "impower010-os-hr-stage-ii-iiia-pdl1-50-2023",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.77
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The unstratified HRs (95% CI) in the stage II-IIIA PD-L1 TC ≥50% population (n = 229) were 0.48 (95% CI, 0.32 to 0.72) for DFS and 0.47 (95% CI, 0.28 to 0.77) for OS, and the unstratified HRs in the stage II-IIIA PD-L1 TC ≥50% without EGFR / ALK alterations (n = 209) population were 0.49 (95% CI, 0.32 to 0.75) and 0.44 (95% CI, 0.26 to 0.74)."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-dfs-hr-stage-ii-iiia-pdl1-50-no-egfr-alk-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-50-no-egfr-alk",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 50% or more of tumour cells (SP263), without EGFR or ALK alterations, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more and no EGFR or ALK alteration",
+    "basis": "measured-characteristic",
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more"
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 0.75
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The unstratified HRs (95% CI) in the stage II-IIIA PD-L1 TC ≥50% population (n = 229) were 0.48 (95% CI, 0.32 to 0.72) for DFS and 0.47 (95% CI, 0.28 to 0.77) for OS, and the unstratified HRs in the stage II-IIIA PD-L1 TC ≥50% without EGFR / ALK alterations (n = 209) population were 0.49 (95% CI, 0.32 to 0.75) and 0.44 (95% CI, 0.26 to 0.74)."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "impower010-os-hr-stage-ii-iiia-pdl1-50-no-egfr-alk-2025",
+   "cohort": "impower010-stage-ii-iiia-pdl1-50-no-egfr-alk",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "IMpower010 stage II-IIIA, PD-L1 on 50% or more of tumour cells (SP263), without EGFR or ALK alterations, after adjuvant platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more and no EGFR or ALK alteration",
+    "basis": "measured-characteristic",
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis of overall survival."
+   },
+   "group": "Atezolizumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 0.74
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The unstratified HRs (95% CI) in the stage II-IIIA PD-L1 TC ≥50% population (n = 229) were 0.48 (95% CI, 0.32 to 0.72) for DFS and 0.47 (95% CI, 0.28 to 0.77) for OS, and the unstratified HRs in the stage II-IIIA PD-L1 TC ≥50% without EGFR / ALK alterations (n = 209) population were 0.49 (95% CI, 0.32 to 0.75) and 0.44 (95% CI, 0.26 to 0.74)."
+   },
+   "context": {
+    "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
+   }
+  }
+ ],
+ "36108662": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-091-dfs-hr-itt-2022",
+   "cohort": "keynote-091-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IB (4 cm or more) to IIIA non-small-cell lung cancer (AJCC seventh edition), any PD-L1, adjuvant chemotherapy considered or recommended by stage; intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis."
+   },
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.91
+   },
+   "hypothesisTest": {
+    "pValue": 0.0014,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, median disease-free survival was 53·6 months (95% CI 39·2 to not reached) in the pembrolizumab group versus 42·0 months (31·3 to not reached) in the placebo group (HR 0·76 [95% CI 0·63-0·91], p=0·0014)."
+   },
+   "context": {
+    "text": "Here we report results of the second interim analysis, prespecified to occur when approximately 118 disease-free survival events had occurred in the PD-L1 TPS of 50% or greater population."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "keynote-091-dfs-median-itt-2022",
+   "cohort": "keynote-091-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IB (4 cm or more) to IIIA non-small-cell lung cancer (AJCC seventh edition), any PD-L1, adjuvant chemotherapy considered or recommended by stage; intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 53.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.2,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Placebo",
+     "median": 42.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.3,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the overall population, median disease-free survival was 53·6 months (95% CI 39·2 to not reached) in the pembrolizumab group versus 42·0 months (31·3 to not reached) in the placebo group (HR 0·76 [95% CI 0·63-0·91], p=0·0014)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-091-dfs-hr-tps-50-2022",
+   "cohort": "keynote-091-tps-50",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PEARLS/KEYNOTE-091 participants with PD-L1 tumour proportion score 50% or greater",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "PD-L1 TPS 50% or greater (dual primary population)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "PEARLS/KEYNOTE-091 intention to treat"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis."
+   },
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 1.18
+   },
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the PD-L1 TPS of 50% or greater population, median disease-free survival was not reached in either the pembrolizumab group (95% CI 44·3 to not reached) or the placebo group (95% CI 35·8 to not reached; HR 0·82 [95% CI 0·57-1·18]; p=0·14)."
+   },
+   "context": {
+    "text": "Here we report results of the second interim analysis, prespecified to occur when approximately 118 disease-free survival events had occurred in the PD-L1 TPS of 50% or greater population."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "keynote-091-grade-3-ae-2022",
+   "cohort": "keynote-091-safety",
+   "endpoint": "Grade 3 or worse adverse events (any cause)",
+   "endpointType": "safety",
+   "population": "PEARLS/KEYNOTE-091 participants who received at least one dose",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 198,
+     "denominator": 580
+    },
+    {
+     "group": "Placebo",
+     "numerator": 150,
+     "denominator": 581
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or worse adverse events occurred in 198 (34%) of 580 participants who received pembrolizumab and 150 (26%) of 581 participants who received placebo."
+   }
+  }
+ ],
+ "35403841": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-816-efs-hr-2022",
+   "cohort": "checkmate-816-concurrent",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "endpointDefinition": "Disease progression, disease recurrence, or death; blinded independent review",
+   "analysis": "primary",
+   "group": "Nivolumab plus chemotherapy",
+   "referenceGroup": "Chemotherapy alone",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 97.38,
+    "lower": 0.43,
+    "upper": 0.91
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P = 0.005)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "checkmate-816-efs-median-2022",
+   "cohort": "checkmate-816-concurrent",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus chemotherapy",
+     "median": 31.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.2,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Chemotherapy alone",
+     "median": 20.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.0,
+      "upper": 26.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P = 0.005)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "checkmate-816-pcr-2022",
+   "cohort": "checkmate-816-concurrent",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "0% viable tumor in resected lung and lymph nodes, blinded independent review",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Nivolumab plus chemotherapy",
+     "percent": 24.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.0,
+      "upper": 31.0
+     }
+    },
+    {
+     "group": "Chemotherapy alone",
+     "percent": 2.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.6,
+      "upper": 5.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with a pathological complete response was 24.0% (95% CI, 18.0 to 31.0) and 2.2% (95% CI, 0.6 to 5.6), respectively (odds ratio, 13.94; 99% CI, 3.49 to 55.75; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-816-os-hr-interim-2022",
+   "cohort": "checkmate-816-concurrent",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "First prespecified interim analysis; did not meet the criterion for significance."
+   },
+   "group": "Nivolumab plus chemotherapy",
+   "referenceGroup": "Chemotherapy alone",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 99.67,
+    "lower": 0.3,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the first prespecified interim analysis, the hazard ratio for death was 0.57 (99.67% CI, 0.30 to 1.07) and did not meet the criterion for significance."
+   }
+  }
+ ],
+ "40454642": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-816-os-hr-final-2025",
+   "cohort": "checkmate-816-concurrent",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "supersedes": "checkmate-816-os-hr-interim-2022",
+   "group": "Nivolumab plus chemotherapy",
+   "referenceGroup": "Chemotherapy alone",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.523,
+    "upper": 0.998
+   },
+   "hypothesisTest": {
+    "pValue": 0.048,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The final analysis of overall survival significantly favored neoadjuvant nivolumab plus chemotherapy over chemotherapy (hazard ratio for death, 0.72; 95% confidence interval [CI], 0.523 to 0.998; P = 0.048)."
+   },
+   "context": {
+    "text": "A total of 358 patients were concurrently assigned to receive nivolumab plus chemotherapy (179 patients) or chemotherapy alone (179 patients)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "checkmate-816-os-5y-2025",
+   "cohort": "checkmate-816-concurrent",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus chemotherapy",
+     "percent": 65.4
+    },
+    {
+     "group": "Chemotherapy alone",
+     "percent": 55.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 68.4 months, the 5-year overall survival was 65.4% with nivolumab plus chemotherapy and 55.0% with chemotherapy alone, with consistency across most subgroups."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "checkmate-816-os-5y-by-pcr-nivolumab-arm-2025",
+   "cohort": "checkmate-816-nivolumab-arm",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 816 patients assigned nivolumab plus chemotherapy, by pathological complete response",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pathological complete response",
+     "percent": 95.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 82.7,
+      "upper": 98.8
+     }
+    },
+    {
+     "group": "No pathological complete response",
+     "percent": 55.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.9,
+      "upper": 63.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In exploratory analyses, the 5-year overall survival in the nivolumab-plus-chemotherapy group was 95.3% (95% CI, 82.7 to 98.8) among the patients with a pathological complete response and 55.7% (95% CI, 46.9 to 63.7) among those without such a response;"
+   }
+  }
+ ],
+ "39288781": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-671-os-hr-itt-2024",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; the one-sided boundary was crossed."
+   },
+   "group": "Pembrolizumab group",
+   "referenceGroup": "Placebo group",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.93
+   },
+   "hypothesisTest": {
+    "pValue": 0.0052,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "36-month overall survival estimates were 71% (95% CI 66-76) in the pembrolizumab group and 64% (58-69) in the placebo group (hazard ratio 0·72 [95% CI 0·56-0·93]; one-sided p=0·0052; threshold, one-sided p=0·0054)."
+   },
+   "context": {
+    "text": "Median study follow-up at the second interim analysis was 36·6 months (IQR 27·6-47·8)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "keynote-671-os-36m-itt-2024",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab group",
+     "percent": 71,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 66,
+      "upper": 76
+     }
+    },
+    {
+     "group": "Placebo group",
+     "percent": 64,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 58,
+      "upper": 69
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "36-month overall survival estimates were 71% (95% CI 66-76) in the pembrolizumab group and 64% (58-69) in the placebo group (hazard ratio 0·72 [95% CI 0·56-0·93]; one-sided p=0·0052; threshold, one-sided p=0·0054)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-671-efs-hr-itt-2024",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "supersedes": "keynote-671-efs-hr-itt-2023",
+   "group": "Pembrolizumab group",
+   "referenceGroup": "Placebo group",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.72
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median event-free survival was 47·2 months (95% CI 32·9 to not reached) in the pembrolizumab group and 18·3 months (14·8-22·1) in the placebo group (hazard ratio 0·59 [95% CI 0·48-0·72])."
+   },
+   "context": {
+    "text": "Median study follow-up at the second interim analysis was 36·6 months (IQR 27·6-47·8)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "keynote-671-efs-median-itt-2024",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "supersedes": "keynote-671-efs-median-itt-2023",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Pembrolizumab group",
+     "median": 47.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.9,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Placebo group",
+     "median": 18.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.8,
+      "upper": 22.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median event-free survival was 47·2 months (95% CI 32·9 to not reached) in the pembrolizumab group and 18·3 months (14·8-22·1) in the placebo group (hazard ratio 0·59 [95% CI 0·48-0·72])."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "keynote-671-grade-3-5-trae-2024",
+   "cohort": "keynote-671-as-treated",
+   "endpoint": "Grade 3-5 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "KEYNOTE-671 as-treated population",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Neoadjuvant and adjuvant phases",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab group",
+     "numerator": 179,
+     "denominator": 396
+    },
+    {
+     "group": "Placebo group",
+     "numerator": 151,
+     "denominator": 399
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the as-treated population, grade 3-5 treatment-related adverse events occurred in 179 (45%) of 396 participants in the pembrolizumab group and in 151 (38%) of 399 participants in the placebo group."
+   }
+  }
+ ],
+ "42628840": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-671-efs-hr-itt-2026",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "keynote-671-efs-hr-itt-2024",
+   "group": "Pembrolizumab group",
+   "referenceGroup": "Placebo group",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.69
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Five-year EFS was 49.9% [95% confidence interval (CI) 44.6-55.0] in the pembrolizumab arm and 26.5% (95% CI 21.7-31.5) in the placebo arm [hazard ratio (HR) 0.58, 95% CI 0.48-0.69]; 5-year OS was 64.6% (95% CI 59.5-69.2) and 53.6% (95% CI 48.3-58.6), respectively (HR 0.74, 95% CI 0.59-0.92)."
+   },
+   "context": {
+    "text": "Median time from randomization to data cut-off (3 July 2025) was 60.4 (range 42.6-85.8) months."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "keynote-671-efs-5y-itt-2026",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab group",
+     "percent": 49.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.6,
+      "upper": 55.0
+     }
+    },
+    {
+     "group": "Placebo group",
+     "percent": 26.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.7,
+      "upper": 31.5
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five-year EFS was 49.9% [95% confidence interval (CI) 44.6-55.0] in the pembrolizumab arm and 26.5% (95% CI 21.7-31.5) in the placebo arm [hazard ratio (HR) 0.58, 95% CI 0.48-0.69]; 5-year OS was 64.6% (95% CI 59.5-69.2) and 53.6% (95% CI 48.3-58.6), respectively (HR 0.74, 95% CI 0.59-0.92)."
+   },
+   "context": {
+    "text": "Median time from randomization to data cut-off (3 July 2025) was 60.4 (range 42.6-85.8) months."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "keynote-671-os-hr-itt-2026",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "keynote-671-os-hr-itt-2024",
+   "group": "Pembrolizumab group",
+   "referenceGroup": "Placebo group",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Five-year EFS was 49.9% [95% confidence interval (CI) 44.6-55.0] in the pembrolizumab arm and 26.5% (95% CI 21.7-31.5) in the placebo arm [hazard ratio (HR) 0.58, 95% CI 0.48-0.69]; 5-year OS was 64.6% (95% CI 59.5-69.2) and 53.6% (95% CI 48.3-58.6), respectively (HR 0.74, 95% CI 0.59-0.92)."
+   },
+   "context": {
+    "text": "Median time from randomization to data cut-off (3 July 2025) was 60.4 (range 42.6-85.8) months."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "keynote-671-os-5y-itt-2026",
+   "cohort": "keynote-671-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab group",
+     "percent": 64.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59.5,
+      "upper": 69.2
+     }
+    },
+    {
+     "group": "Placebo group",
+     "percent": 53.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48.3,
+      "upper": 58.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five-year EFS was 49.9% [95% confidence interval (CI) 44.6-55.0] in the pembrolizumab arm and 26.5% (95% CI 21.7-31.5) in the placebo arm [hazard ratio (HR) 0.58, 95% CI 0.48-0.69]; 5-year OS was 64.6% (95% CI 59.5-69.2) and 53.6% (95% CI 48.3-58.6), respectively (HR 0.74, 95% CI 0.59-0.92)."
+   },
+   "context": {
+    "text": "Median time from randomization to data cut-off (3 July 2025) was 60.4 (range 42.6-85.8) months."
+   }
+  }
+ ],
+ "37870974": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "aegean-efs-hr-mitt-2023",
+   "cohort": "aegean-mitt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II to IIIB (N2) non-small-cell lung cancer (AJCC eighth edition), modified intention to treat excluding documented EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.88
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The duration of event-free survival was significantly longer with durvalumab than with placebo; the stratified hazard ratio for disease progression, recurrence, or death was 0.68 (95% confidence interval [CI], 0.53 to 0.88; P = 0.004) at the first interim analysis."
+   },
+   "context": {
+    "text": "Data from 62 patients with documented EGFR or ALK alterations were excluded from the efficacy analyses in the modified intention-to-treat population."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "aegean-efs-12m-mitt-2023",
+   "cohort": "aegean-mitt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II to IIIB (N2) non-small-cell lung cancer (AJCC eighth edition), modified intention to treat excluding documented EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 73.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 67.9,
+      "upper": 78.1
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 64.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 58.8,
+      "upper": 69.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the 12-month landmark analysis, event-free survival was observed in 73.4% of the patients who received durvalumab (95% CI, 67.9 to 78.1), as compared with 64.5% of the patients who received placebo (95% CI, 58.8 to 69.6)."
+   },
+   "context": {
+    "text": "Data from 62 patients with documented EGFR or ALK alterations were excluded from the efficacy analyses in the modified intention-to-treat population."
+   }
+  }
+ ],
+ "42664473": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "aegean-efs-hr-mitt-2026",
+   "cohort": "aegean-mitt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II to IIIB (N2) non-small-cell lung cancer (AJCC eighth edition), modified intention to treat excluding documented EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "supersedes": "aegean-efs-hr-mitt-2023",
+   "maturity": {
+    "final": false,
+    "note": "Second planned interim analysis of event-free survival."
+   },
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.88
+   },
+   "source": {
+    "section": "abstract",
+    "text": "As of May 10, 2024 (median follow-up, 25.9 months [censored patients]), EFS benefit favoring the durvalumab arm remained consistent (hazard ratio [HR], 0.69 [95% CI, 0.55 to 0.88])."
+   },
+   "context": {
+    "text": "Efficacy was analyzed in the modified intention-to-treat population (n = 740; for DFS, its resected subpopulation), which excluded patients with documented EGFR / ALK aberrations."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "aegean-dfs-hr-resected-2026",
+   "cohort": "aegean-mitt-resected",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "AEGEAN modified intention-to-treat patients who had resection",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis of disease-free survival."
+   },
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Numerical improvement in DFS (HR, 0.66 [95% CI, 0.47 to 0.92]) and OS (HR, 0.89 [95% CI, 0.70 to 1.14]) favored the durvalumab arm."
+   },
+   "context": {
+    "text": "Efficacy was analyzed in the modified intention-to-treat population (n = 740; for DFS, its resected subpopulation), which excluded patients with documented EGFR / ALK aberrations."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "aegean-os-hr-mitt-2026",
+   "cohort": "aegean-mitt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Resectable stage II to IIIB (N2) non-small-cell lung cancer (AJCC eighth edition), modified intention to treat excluding documented EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis of overall survival."
+   },
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.14
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Numerical improvement in DFS (HR, 0.66 [95% CI, 0.47 to 0.92]) and OS (HR, 0.89 [95% CI, 0.70 to 1.14]) favored the durvalumab arm."
+   },
+   "context": {
+    "text": "Efficacy was analyzed in the modified intention-to-treat population (n = 740; for DFS, its resected subpopulation), which excluded patients with documented EGFR / ALK aberrations."
+   }
+  }
+ ],
+ "42224490": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "anvil-dfs-hr-itt-2026",
+   "cohort": "anvil-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Resected non-small-cell lung cancer (tumour 4 cm or more and/or N1/N2) after planned standard adjuvant therapy; adenocarcinoma without sensitizing EGFR or ALK variants, or squamous cell carcinoma; intention to treat",
+   "groupBasis": "assigned-treatment",
+   "maturity": {
+    "final": true,
+    "note": "Stopped for futility at 75% information."
+   },
+   "group": "Nivolumab",
+   "referenceGroup": "Standard care observation",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.17
+   },
+   "hypothesisTest": {
+    "pValue": 0.39,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the intention-to-treat population, median disease-free survival was 71.3 months with nivolumab and 68.8 months with observation (hazard ratio for progression or death, 0.97 [97% CI, 0.79-1.20]; [95% CI, 0.81-1.17]; 1-sided P =.39)."
+   },
+   "context": {
+    "text": "Those with resected tumors at least 4 cm and/or who were lymph node positive (N1/N2) were eligible for inclusion after completion of planned standard adjuvant therapy if the tumor was adenocarcinoma without sensitizing sequence variants in EGFR and ALK or squamous cell carcinoma."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "anvil-dfs-hr-pdl1-50-2026",
+   "cohort": "anvil-pdl1-50",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "ANVIL participants with tumour PD-L1 expression of at least 50%",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Tumour PD-L1 at least 50% (co-primary population)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "ANVIL intention to treat"
+   },
+   "group": "Nivolumab",
+   "referenceGroup": "Standard care observation",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 1.25
+   },
+   "hypothesisTest": {
+    "pValue": 0.22,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the subset of participants with PD-L1 of at least 50%, median disease-free survival was 89.8 months with nivolumab and 78.5 months with observation (hazard ratio for progression or death, 0.86 [98% CI, 0.55-1.34]; [95% CI, 0.59-1.25]; 1-sided P =.22)."
+   },
+   "context": {
+    "text": "Those with resected tumors at least 4 cm and/or who were lymph node positive (N1/N2) were eligible for inclusion after completion of planned standard adjuvant therapy if the tumor was adenocarcinoma without sensitizing sequence variants in EGFR and ALK or squamous cell carcinoma."
+   }
+  }
+ ],
+ "18506026": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "lace-os-hr-all",
+   "cohort": "lace-pooled",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Completely resected non-small-cell lung cancer in the five largest cisplatin-based adjuvant trials after 1995, individual patient data",
+   "groupBasis": "assigned-treatment",
+   "group": "Cisplatin-based chemotherapy",
+   "referenceGroup": "No chemotherapy (observation)",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 0.96
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up time of 5.2 years, the overall HR of death was 0.89 (95% CI, 0.82 to 0.96; P =.005), corresponding to a 5-year absolute benefit of 5.4% from chemotherapy."
+   },
+   "context": {
+    "text": "Individual patient data were collected and pooled from the five largest trials (4,584 patients) of cisplatin-based chemotherapy in completely resected patients that were conducted after the 1995 NSCLC meta-analysis. The interactions between patient subgroups or treatment types and chemotherapy effect on OS were analyzed using hazard ratios (HRs) and log-rank tests stratified by trial."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "lace-os-hr-stage-ia",
+   "cohort": "lace-stage-ia",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LACE pooled patients with stage IA disease",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IA",
+    "basis": "measured-characteristic",
+    "containedIn": "LACE pooled population"
+   },
+   "group": "Cisplatin-based chemotherapy",
+   "referenceGroup": "No chemotherapy (observation)",
+   "estimate": 1.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.95,
+    "upper": 2.06
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The benefit varied with stage (test for trend, P =.04; HR for stage IA = 1.40; 95% CI, 0.95 to 2.06; HR for stage IB = 0.93; 95% CI, 0.78 to 1.10; HR for stage II = 0.83; 95% CI, 0.73 to 0.95; and HR for stage III = 0.83; 95% CI, 0.72 to 0.94)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "lace-os-hr-stage-ib",
+   "cohort": "lace-stage-ib",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LACE pooled patients with stage IB disease",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage IB",
+    "basis": "measured-characteristic",
+    "containedIn": "LACE pooled population"
+   },
+   "group": "Cisplatin-based chemotherapy",
+   "referenceGroup": "No chemotherapy (observation)",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.1
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The benefit varied with stage (test for trend, P =.04; HR for stage IA = 1.40; 95% CI, 0.95 to 2.06; HR for stage IB = 0.93; 95% CI, 0.78 to 1.10; HR for stage II = 0.83; 95% CI, 0.73 to 0.95; and HR for stage III = 0.83; 95% CI, 0.72 to 0.94)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "lace-os-hr-stage-ii",
+   "cohort": "lace-stage-ii",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LACE pooled patients with stage II disease",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II",
+    "basis": "measured-characteristic",
+    "containedIn": "LACE pooled population"
+   },
+   "group": "Cisplatin-based chemotherapy",
+   "referenceGroup": "No chemotherapy (observation)",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The benefit varied with stage (test for trend, P =.04; HR for stage IA = 1.40; 95% CI, 0.95 to 2.06; HR for stage IB = 0.93; 95% CI, 0.78 to 1.10; HR for stage II = 0.83; 95% CI, 0.73 to 0.95; and HR for stage III = 0.83; 95% CI, 0.72 to 0.94)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "lace-os-hr-stage-iii",
+   "cohort": "lace-stage-iii",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LACE pooled patients with stage III disease",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage III",
+    "basis": "measured-characteristic",
+    "containedIn": "LACE pooled population"
+   },
+   "group": "Cisplatin-based chemotherapy",
+   "referenceGroup": "No chemotherapy (observation)",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 0.94
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The benefit varied with stage (test for trend, P =.04; HR for stage IA = 1.40; 95% CI, 0.95 to 2.06; HR for stage IB = 0.93; 95% CI, 0.78 to 1.10; HR for stage II = 0.83; 95% CI, 0.73 to 0.95; and HR for stage III = 0.83; 95% CI, 0.72 to 0.94)."
+   }
+  }
+ ]
+}

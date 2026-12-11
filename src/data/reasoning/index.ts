@@ -4,6 +4,7 @@ import {
   ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { her2Residual } from "./her2-residual";
+import { nsclcResected } from "./nsclc-resected";
 import { tnbcResidual } from "./tnbc-residual";
 
 /**
@@ -11,7 +12,7 @@ import { tnbcResidual } from "./tnbc-residual";
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-const slices = [tnbcResidual, her2Residual];
+const slices = [tnbcResidual, her2Residual, nsclcResected];
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {

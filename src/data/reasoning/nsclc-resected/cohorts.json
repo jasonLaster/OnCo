@@ -1,0 +1,218 @@
+[
+ {
+  "id": "adaura-itt",
+  "description": "ADAURA randomized population: completely resected EGFR-mutated (exon 19 deletion or L858R) stage IB to IIIA NSCLC (AJCC/UICC seventh edition), osimertinib (339) or placebo (343) for 3 years",
+  "n": 682,
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-stage-ii-iiia",
+  "description": "ADAURA patients with stage II to IIIA disease, the primary-endpoint population",
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-stage-ib",
+  "description": "ADAURA patients with stage IB disease",
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-stage-ii",
+  "description": "ADAURA patients with stage II disease",
+  "containedIn": "adaura-stage-ii-iiia",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-stage-iiia",
+  "description": "ADAURA patients with stage IIIA disease",
+  "containedIn": "adaura-stage-ii-iiia",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-adjuvant-chemotherapy",
+  "description": "ADAURA patients who had adjuvant chemotherapy before randomization, by physician and patient choice (osimertinib 203, placebo 207)",
+  "n": 410,
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-no-adjuvant-chemotherapy",
+  "description": "ADAURA patients who did not have adjuvant chemotherapy before randomization",
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-ex19del",
+  "description": "ADAURA patients with EGFR exon 19 deletion",
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "adaura-l858r",
+  "description": "ADAURA patients with EGFR L858R",
+  "containedIn": "adaura-itt",
+  "trial": "adaura"
+ },
+ {
+  "id": "alina-itt",
+  "description": "ALINA randomized population: completely resected ALK-positive stage IB (4 cm or more) to IIIA NSCLC (AJCC/UICC seventh edition), alectinib (130) or platinum-based chemotherapy (127)",
+  "n": 257,
+  "trial": "alina"
+ },
+ {
+  "id": "alina-stage-ii-iiia",
+  "description": "ALINA patients with stage II or IIIA disease, the first population in the hierarchical test",
+  "containedIn": "alina-itt",
+  "trial": "alina"
+ },
+ {
+  "id": "impower010-itt",
+  "description": "IMpower010 randomized population: completely resected stage IB (4 cm or more) to IIIA NSCLC (seventh edition) after one to four cycles of adjuvant platinum-based chemotherapy, atezolizumab (507) or best supportive care (498)",
+  "n": 1005,
+  "trial": "nct02486718"
+ },
+ {
+  "id": "impower010-stage-ii-iiia",
+  "description": "IMpower010 patients with stage II to IIIA disease",
+  "n": 882,
+  "containedIn": "impower010-itt",
+  "trial": "nct02486718"
+ },
+ {
+  "id": "impower010-stage-ii-iiia-pdl1-1",
+  "description": "IMpower010 stage II to IIIA patients with PD-L1 on 1% or more of tumour cells (SP263)",
+  "n": 476,
+  "containedIn": "impower010-stage-ii-iiia",
+  "trial": "nct02486718"
+ },
+ {
+  "id": "impower010-stage-ii-iiia-pdl1-50",
+  "description": "IMpower010 stage II to IIIA patients with PD-L1 on 50% or more of tumour cells (SP263)",
+  "n": 229,
+  "containedIn": "impower010-stage-ii-iiia-pdl1-1",
+  "trial": "nct02486718"
+ },
+ {
+  "id": "impower010-stage-ii-iiia-pdl1-50-no-egfr-alk",
+  "description": "IMpower010 stage II to IIIA patients with PD-L1 on 50% or more of tumour cells and no EGFR or ALK alteration",
+  "n": 209,
+  "containedIn": "impower010-stage-ii-iiia-pdl1-50",
+  "trial": "nct02486718"
+ },
+ {
+  "id": "impower010-safety",
+  "description": "IMpower010 patients randomized to atezolizumab who received it",
+  "n": 495,
+  "containedIn": "impower010-itt",
+  "trial": "nct02486718"
+ },
+ {
+  "id": "keynote-091-itt",
+  "description": "PEARLS/KEYNOTE-091 randomized population: completely resected stage IB (4 cm or more) to IIIA NSCLC (AJCC seventh edition), pembrolizumab (590) or placebo (587), adjuvant chemotherapy optional",
+  "n": 1177,
+  "trial": "keynote-091"
+ },
+ {
+  "id": "keynote-091-tps-50",
+  "description": "PEARLS/KEYNOTE-091 participants with PD-L1 tumour proportion score 50% or greater (pembrolizumab 168, placebo 165)",
+  "containedIn": "keynote-091-itt",
+  "trial": "keynote-091"
+ },
+ {
+  "id": "keynote-091-safety",
+  "description": "PEARLS/KEYNOTE-091 participants who received at least one dose (pembrolizumab 580, placebo 581)",
+  "containedIn": "keynote-091-itt",
+  "trial": "keynote-091"
+ },
+ {
+  "id": "keynote-091-adjuvant-chemotherapy",
+  "description": "PEARLS/KEYNOTE-091 patients who had adjuvant platinum-based chemotherapy after resection (US label)",
+  "n": 1010,
+  "containedIn": "keynote-091-itt",
+  "trial": "keynote-091"
+ },
+ {
+  "id": "checkmate-816-concurrent",
+  "description": "CheckMate 816 patients concurrently randomized to three cycles of nivolumab plus chemotherapy (179) or chemotherapy alone (179) before surgery, stage IB to IIIA",
+  "n": 358,
+  "trial": "checkmate-816"
+ },
+ {
+  "id": "checkmate-816-nivolumab-arm",
+  "description": "CheckMate 816 patients assigned nivolumab plus chemotherapy",
+  "n": 179,
+  "containedIn": "checkmate-816-concurrent",
+  "trial": "checkmate-816"
+ },
+ {
+  "id": "keynote-671-itt",
+  "description": "KEYNOTE-671 randomized population: resectable stage II, IIIA or IIIB (N2) NSCLC, neoadjuvant pembrolizumab (397) or placebo (400) with cisplatin-based chemotherapy, then adjuvant pembrolizumab or placebo",
+  "n": 797,
+  "trial": "keynote-671"
+ },
+ {
+  "id": "keynote-671-as-treated",
+  "description": "KEYNOTE-671 participants who received at least one dose (pembrolizumab 396, placebo 399)",
+  "containedIn": "keynote-671-itt",
+  "trial": "keynote-671"
+ },
+ {
+  "id": "aegean-randomized",
+  "description": "AEGEAN randomized population: resectable stage II to IIIB (N2) NSCLC (AJCC eighth edition), durvalumab (400) or placebo (402) with neoadjuvant platinum chemotherapy, then adjuvant durvalumab or placebo",
+  "n": 802,
+  "trial": "nct03800134"
+ },
+ {
+  "id": "aegean-mitt",
+  "description": "AEGEAN modified intention-to-treat population, excluding patients with documented EGFR or ALK alterations",
+  "n": 740,
+  "containedIn": "aegean-randomized",
+  "trial": "nct03800134"
+ },
+ {
+  "id": "aegean-mitt-resected",
+  "description": "AEGEAN modified intention-to-treat patients who had resection, the disease-free survival population",
+  "containedIn": "aegean-mitt",
+  "trial": "nct03800134"
+ },
+ {
+  "id": "anvil-itt",
+  "description": "ANVIL (NCT02595944) randomized population: resected NSCLC, tumour 4 cm or more and/or N1-N2, after planned standard adjuvant therapy; adenocarcinoma without sensitizing EGFR or ALK variants, or squamous; nivolumab (466) or observation (469)"
+ },
+ {
+  "id": "anvil-pdl1-50",
+  "description": "ANVIL participants with tumour PD-L1 at least 50%",
+  "containedIn": "anvil-itt"
+ },
+ {
+  "id": "lace-pooled",
+  "description": "LACE: individual patient data from the five largest cisplatin-based adjuvant trials in completely resected NSCLC after the 1995 meta-analysis",
+  "n": 4584,
+  "trial": "lace-pooled-analysis"
+ },
+ {
+  "id": "lace-stage-ia",
+  "description": "LACE pooled patients with stage IA disease",
+  "containedIn": "lace-pooled",
+  "trial": "lace-pooled-analysis"
+ },
+ {
+  "id": "lace-stage-ib",
+  "description": "LACE pooled patients with stage IB disease",
+  "containedIn": "lace-pooled",
+  "trial": "lace-pooled-analysis"
+ },
+ {
+  "id": "lace-stage-ii",
+  "description": "LACE pooled patients with stage II disease",
+  "containedIn": "lace-pooled",
+  "trial": "lace-pooled-analysis"
+ },
+ {
+  "id": "lace-stage-iii",
+  "description": "LACE pooled patients with stage III disease",
+  "containedIn": "lace-pooled",
+  "trial": "lace-pooled-analysis"
+ }
+]

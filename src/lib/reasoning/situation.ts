@@ -68,6 +68,24 @@ export const DIMENSIONS = {
    * cohort was treated with.
    */
   adjuvantHer2Therapy: ["trastuzumab", "trastuzumab-pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan"],
+  /*
+   * Added for resected non-small-cell lung cancer (src/data/reasoning/nsclc-resected), where the plan around surgery
+   * turns on a driver alteration, PD-L1, the stage group and chemotherapy already given, not on receptor status.
+   * `clinicalStage` is too coarse there: the adjuvant trials enrol IB to IIIA, which cuts across its I and III.
+   */
+  /** EGFR exon 19 deletion or L858R, ALK rearrangement, or tested and carrying neither. */
+  driverAlteration: ["egfr-sensitizing", "alk-rearranged", "no-egfr-alk"],
+  /**
+   * PD-L1 on tumour cells, in the bands lung trials use. The assays differ (IMpower010 SP263 tumour cells, PEARLS
+   * 22C3 tumour proportion score); a claim that names a band says whose.
+   */
+  pdl1TumourCells: ["below-1", "1-to-49", "50-or-more"],
+  /** Lung cancer stage group at resection, in the edition `stagingEdition` names. IIIB here is T3-4 N2 (eighth edition). */
+  lungStage: ["IA", "IB", "II", "IIIA", "IIIB"],
+  /** The AJCC/UICC edition a stage was assigned in: the same label holds different people in the seventh and eighth. */
+  stagingEdition: ["ajcc-7", "ajcc-8"],
+  /** Platinum-based adjuvant chemotherapy after resection, before the treatment the statement is about. */
+  adjuvantChemotherapy: ["given", "not-given"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

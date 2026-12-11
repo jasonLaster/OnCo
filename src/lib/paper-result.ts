@@ -493,6 +493,11 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
      * the share who had the event by the landmark, which reads the opposite way round.
      */
     estimand: z.enum(["event-free", "cumulative-incidence"]).optional(),
+    /**
+     * Set when the landmark is an age, not a time since entry: a mutation carrier's risk of cancer by age 75. Without
+     * it "75 years" reads as 75 years of follow-up.
+     */
+    timeScale: z.literal("attained-age").optional(),
     /** Events the analysis treated as competing with the one counted, as stated: "death without recurrence". */
     competingRisks: label.optional(),
     groups: groups(z.strictObject({
@@ -511,6 +516,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     difference: difference.optional(),
   })
     .refine(r => r.competingRisks === undefined || r.estimand === "cumulative-incidence", "Competing risks apply to a cumulative incidence")
+    .refine(r => r.timeScale === undefined || (r.landmark !== "time-not-stated" && r.landmark.unit === "years"), "An attained age is a number of years")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
    * Median time to an event per group. "not-reached" when fewer than half the group had the event. `estimator` is

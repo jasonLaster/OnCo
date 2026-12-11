@@ -1033,6 +1033,17 @@ describe("shapes added by the lung full-text reviews", () => {
     expect(PaperResultSchema.safeParse({ ...failure, estimand: "survival" }).success).toBe(false);
   });
 
+  it("marks a risk by attained age apart from a risk by time since entry", () => {
+    const risk = {
+      kind: "landmark-rate", endpoint: "Colorectal cancer", population: "Synthetic carriers", groupBasis: "single-group",
+      landmark: { value: 75, unit: "years" }, timeScale: "attained-age", estimand: "cumulative-incidence",
+      groups: [{ group: "Carriers", percent: 40 }], source: { section: "full-text", text: "40% by age 75" },
+    };
+    expect(PaperResultSchema.safeParse(risk).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...risk, landmark: { value: 900, unit: "months" } }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...risk, landmark: "time-not-stated" }).success).toBe(false);
+  });
+
   it("preserves restricted mean survival and the randomized arm sizes in KEYNOTE-671", () => {
     const result = find("37272513", r => r.kind === "restricted-mean-time");
     expect(result).toMatchObject({

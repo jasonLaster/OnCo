@@ -60,6 +60,17 @@ describe("patient-reported, restricted-mean, one-sided and reader-range results"
     expect(ok({ ...result, measures: [{ ...measure, percent: undefined, proportion: 0.6 }] })).toBe(false);
   });
 
+  it("checks that regular diagnostic confidence bounds use the point estimate's scale", () => {
+    const result = { kind: "diagnostic-accuracy", test: "PET", referenceStandard: "Histology", population: "P", source };
+    const percentBounds = { measure: "sensitivity", percent: 60, confidenceInterval: { lower: 44, upper: 76 } };
+    const proportionBounds = { measure: "sensitivity", proportion: 0.6, confidenceInterval: { lower: 0.44, upper: 0.76 } };
+    expect(ok({ ...result, measures: [percentBounds] })).toBe(true);
+    expect(ok({ ...result, measures: [proportionBounds] })).toBe(true);
+    expect(ok({ ...result, measures: [{ ...percentBounds, confidenceInterval: proportionBounds.confidenceInterval }] })).toBe(false);
+    expect(ok({ ...result, measures: [{ ...proportionBounds, confidenceInterval: percentBounds.confidenceInterval }] })).toBe(false);
+    expect(ok({ ...result, measures: [{ ...percentBounds, percent: 0.6, confidenceInterval: proportionBounds.confidenceInterval }] })).toBe(true);
+  });
+
   it("reads a figure dash and a dot operator as the minus sign and decimal point they stand for", () => {
     expect(numericText("‒6.3 and p=0∙0018")).toBe("-6.3 and p=0.0018");
     const r = PaperResultSchema.parse({ ...clinical, kind: "score-difference", instrument: "Q", group: "A", referenceGroup: "B", difference: -6.3, source: { ...source, text: "‒6.3 points" } });

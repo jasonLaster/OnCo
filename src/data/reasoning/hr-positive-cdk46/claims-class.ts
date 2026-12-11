@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { NODE_POSITIVE, RESIDUAL_GBRCA } from "./situations";
+import { AFTER_SURGERY, HR_POS, NODE_POSITIVE, RESIDUAL_GBRCA } from "./situations";
 
 /**
  * What can and cannot be said of the CDK4/6 inhibitors as a class in the adjuvant setting. Two trials found a benefit
@@ -34,6 +34,24 @@ export const classClaims: ClaimInput[] = [
           imprecise: "The 95% CI (0.74 to 1.17) crosses 1, which is why PENELOPE-B disputes a class-wide effect.",
         } },
     ],
+  },
+  {
+    id: "hrpos-cdk46-class-os",
+    statement: "Overall survival improved with abemaciclib in monarchE, favoured ribociclib in a descriptive analysis of NATALEE and showed no significant benefit with palbociclib in PALLAS or PENELOPE-B.",
+    kind: "effect",
+    situation: { ...HR_POS, phase: AFTER_SURGERY },
+    outcome: { endpoint: "overall-survival" },
+    intervention: ["abemaciclib", "ribociclib", "palbociclib"],
+    premises: ["hrpos-abemaciclib-os-node-positive", "hrpos-ribociclib-os-stage-ii-iii", "hrpos-palbociclib-os-pallas", "hrpos-palbociclib-os-penelope-b"],
+  },
+  {
+    id: "hrpos-cdk46-indirect-comparison",
+    statement: "For someone who meets both sets of entry criteria, monarchE and NATALEE show what each drug added to endocrine therapy but cannot establish which drug prevents more recurrences.",
+    kind: "translation",
+    situation: NODE_POSITIVE,
+    intervention: ["abemaciclib", "ribociclib"],
+    premises: ["hrpos-no-cdk46-head-to-head", "hrpos-abemaciclib-idfs-node-positive", "hrpos-ribociclib-idfs-stage-ii-iii"],
+    assumption: "Applying both trials to the same person assumes each effect carries over to the overlapping population despite differences in risk, endocrine therapy and treatment duration.",
   },
   {
     id: "hrpos-cdk46-after-olaparib-gbrca",

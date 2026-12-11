@@ -18,7 +18,8 @@ export const prognosisClaims: ClaimInput[] = [
       { result: "symmans-rfs-10y-by-rcb-class-hr-positive", direction: "supports", inference: "prognostic-association",
         applicability: { phase: "Followed from diagnosis, before neoadjuvant T/FAC.", pathologicResponse: "Rates are given by class, complete response included." } },
       { result: "yau-efs-hr-per-rcb-unit-hr-positive-adjusted", direction: "supports", inference: "prognostic-association",
-        applicability: { phase: "Clock from the start of neoadjuvant treatment.", pathologicResponse: INCLUDES_PCR } },
+        applicability: { phase: "Clock from the start of neoadjuvant treatment.", pathologicResponse: INCLUDES_PCR },
+        overlapNote: "Symmans reported 10-year relapse-free survival by RCB class in the MD Anderson T/FAC series. Yau pooled 12 cohorts, including MD Anderson patients from that series, to estimate the adjusted event-free survival hazard ratio per unit of continuous RCB. The estimates answer different questions and share patients, so they cannot count as independent confirmation." },
     ],
   },
   {

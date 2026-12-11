@@ -29,7 +29,7 @@ export const absenceClaims: ClaimInput[] = [
         reading: "None compares the drugs' effect on recurrence after surgery. NCT05826964 and SERENA-6 are metastatic trials; ORACLE-RIPA (NCT05766410) is a 60-patient phase 2 neoadjuvant study of immune changes with all three drugs, status unknown; NCT07706933 (not yet recruiting) compares dalpiciclib with abemaciclib or ribociclib for tolerability." },
       { registry: "clinicaltrials.gov", query: "condition: breast cancer; intervention: abemaciclib AND ribociclib; terms: adjuvant; randomized allocation",
         url: ctgov("breast cancer", "abemaciclib AND ribociclib", "adjuvant", true), on: ON, found: 5,
-        reading: "NAVIGATE (NCT07984769), SENIOR (NCT07005557), NCT06065748, NCT07706933 and NCT04802759: none randomizes one CDK4/6 inhibitor against another for invasive disease-free survival." },
+        reading: "NAVIGATE (NCT07984769), SENIOR (NCT07005557), NCT06065748 and NCT04802759 do not randomize the choice of adjuvant CDK4/6 inhibitor. NCT07706933 lists invasive disease-free survival as a secondary outcome but groups abemaciclib and ribociclib in the same arm, with the choice left to the investigator." },
       { registry: "pubmed", query: H2H_PUBMED, url: pubmed(H2H_PUBMED), on: ON, found: 2,
         reading: "A risk-group analysis (PMID 42185928) and a metastatic trial (PMID 31464525); neither is a head-to-head comparison in early disease." },
     ],
@@ -43,6 +43,7 @@ export const absenceClaims: ClaimInput[] = [
     searches: [
       { registry: "clinicaltrials.gov", query: "condition: breast cancer; intervention: olaparib AND (abemaciclib OR ribociclib OR palbociclib); terms: adjuvant; any allocation",
         url: ctgov("breast cancer", "olaparib AND (abemaciclib OR ribociclib OR palbociclib)", "adjuvant", false), on: ON, found: 5,
+        ongoingTrials: ["NCT07151911"],
         reading: "ROYAL (NCT07151911, recruiting) is observational: patients receiving abemaciclib, olaparib and endocrine therapy. NCT07475923 was withdrawn. AMENDER (NCT05345860), I-SPY (NCT01042379) and PETREMAC (NCT02624973) do not randomize the sequence or the combination." },
       { registry: "pubmed", query: OLAPARIB_PUBMED, url: pubmed(OLAPARIB_PUBMED), on: ON, found: 26,
         reading: "Reviews and commentaries, a real-world study of men (PMID 38472501) and a policy analysis (PMID 40064292); no trial of the sequence or the combination." },

@@ -66,7 +66,7 @@ export const inputs: ModelInputInput[] = [
     values: [84.2, 82.4, 0.88, 0.77, 1.01], basis: "claim", claim: "hrpos-palbociclib-no-idfs-benefit-pallas" },
   { id: "hrpos-input-palbociclib-pallas-os-5y", use: model("palbociclib-null"),
     label: "PALLAS 5-year overall survival with and without palbociclib and hazard ratio",
-    values: [92.6, 93.2, 1.09, 0.89, 1.33], basis: "claim", claim: "hrpos-palbociclib-no-idfs-benefit-pallas" },
+    values: [92.6, 93.2, 1.09, 0.89, 1.33], basis: "claim", claim: "hrpos-palbociclib-os-pallas" },
   { id: "hrpos-input-palbociclib-pallas-discontinuation", use: model("palbociclib-null"),
     label: "PALLAS early discontinuation (overall and for adverse effects) and weighted per-protocol hazard ratio",
     values: [42.2, 27.2, 0.89, 0.72, 1.11], basis: "claim", claim: "hrpos-palbociclib-discontinuation-does-not-explain-null" },

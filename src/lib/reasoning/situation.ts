@@ -122,6 +122,16 @@ export const DIMENSIONS = {
   /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
   ageBand: ["under-70", "70-or-older"],
   // Breast local treatment. Separate planned surgery from pathology known only after it.
+  // Clinical response on examination and pathological response at surgery are separate observations.
+  baselineNodalStatus: ["cN0", "cN1", "cN2-3"],
+  postNeoadjuvantClinicalNodes: ["ycN0", "ycN-positive"],
+  postNeoadjuvantPathNodes: ["ypN0", "ypN-itc", "ypN-micro", "ypN-macro"],
+  axillaryStagingMethod: ["slnb-standard", "slnb-3plus-dual-tracer", "targeted-axillary-dissection", "alnd"],
+  /** Verify operable, non-inflammatory cT1–3 M0 with needle-proven N1, preoperative chemotherapy,
+   * clear margins and pathological staging by at least two sentinel nodes or dissection per B-51. */
+  breastB51Criteria: ["meets", "outside"],
+  /** SUPREMO pathology after primary surgery. pT1–2N1, pT3N0 or pT2N0 with grade 3 or lymphovascular invasion. */
+  breastSupremoRisk: ["intermediate", "outside"],
   breastProcedure: ["planning", "conservation", "mastectomy"],
   /** Whether clear margins, acceptable shape and planned radiotherapy are feasible together. */
   conservationWithRt: ["feasible", "unsuitable"],
@@ -373,6 +383,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   rectalResponse: { cancers: COLORECTAL },
   rectalStageIIIPreop: { cancers: COLORECTAL },
   ageBand: { cancers: "all", exhaustive: true },
+  baselineNodalStatus: { cancers: BREAST },
+  postNeoadjuvantClinicalNodes: { cancers: BREAST },
+  postNeoadjuvantPathNodes: { cancers: BREAST },
+  axillaryStagingMethod: { cancers: BREAST },
+  breastB51Criteria: { cancers: BREAST },
+  breastSupremoRisk: { cancers: BREAST },
   breastProcedure: { cancers: BREAST },
   conservationWithRt: { cancers: BREAST },
   axillaryFinding: { cancers: BREAST },

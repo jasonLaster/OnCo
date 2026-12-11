@@ -38,6 +38,8 @@ export const ENDPOINTS = [
   "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
   // Appended for the HER2-positive residual slice: KATHERINE reports the brain as the site of first recurrence.
   "cns-recurrence",
+  // Nodal sampling accuracy, specific sites of relapse and the B-51 composite have different denominators.
+  "false-negative-rate", "axillary-recurrence", "locoregional-recurrence", "invasive-breast-cancer-recurrence-free-interval",
   // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
   // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
   // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.

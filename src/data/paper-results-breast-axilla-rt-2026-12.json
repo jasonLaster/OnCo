@@ -1,0 +1,624 @@
+{
+  "24101169": [
+    {
+      "id": "axrt-z1071",
+      "cohort": "axrt-z1071",
+      "kind": "reported-percentage",
+      "endpoint": "False-negative rate",
+      "population": "Biopsy-proven cN1 with at least two sentinel nodes examined and residual nodal disease",
+      "groupBasis": "single-group",
+      "assessment": "At surgery after chemotherapy, with axillary dissection as the reference",
+      "groups": [
+        {
+          "group": "Sentinel node surgery",
+          "percent": 12.6,
+          "numerator": 39
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Of the remaining 525 patients with 2 or more SLNs removed, no cancer was identified in the axillary lymph nodes of 215 patients, yielding a pathological complete nodal response of 41.0% (95% CI, 36.7%-45.3%). In 39 patients, cancer was not identified in the SLNs but was found in lymph nodes obtained with ALND, resulting in an FNR of 12.6% (90% Bayesian credible interval, 9.85%-16.05%)."
+      }
+    }
+  ],
+  "26811528": [
+    {
+      "id": "axrt-tad",
+      "cohort": "axrt-tad",
+      "kind": "reported-percentage",
+      "endpoint": "False-negative rate",
+      "population": "Residual nodal disease in the targeted dissection group with completion dissection",
+      "groupBasis": "single-group",
+      "assessment": "At surgery after chemotherapy, with axillary dissection as the reference",
+      "groups": [
+        {
+          "group": "Targeted axillary dissection",
+          "percent": 2,
+          "numerator": 1,
+          "denominator": 50,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.05,
+            "upper": 10.7
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "TAD followed by ALND was performed in 85 patients, with an FNR of 2.0% (1 of 50; 95% CI, 0.05 to 10.7)."
+      }
+    },
+    {
+      "id": "axrt-clip",
+      "cohort": "axrt-clip",
+      "kind": "reported-percentage",
+      "endpoint": "False-negative rate",
+      "population": "Residual disease in the sentinel surgery and dissection comparison",
+      "groupBasis": "single-group",
+      "assessment": "At surgery after chemotherapy, with axillary dissection as the reference",
+      "groups": [
+        {
+          "group": "Sentinel nodes plus clipped node assessment",
+          "percent": 1.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.03,
+            "upper": 7.3
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In patients undergoing SLND and ALND (n = 118), the FNR was 10.1% (95% CI, 4.2 to 19.8), which included seven false-negative events in 69 patients with residual disease. Adding evaluation of the clipped node reduced the FNR to 1.4% (95% CI, 0.03 to 7.3; P = .03)."
+      }
+    }
+  ],
+  "23683750": [
+    {
+      "id": "axrt-sentina",
+      "cohort": "axrt-sentina",
+      "kind": "reported-percentage",
+      "endpoint": "False-negative rate",
+      "population": "SENTINA arm C, initially node-positive and clinically negative after chemotherapy, with residual disease",
+      "groupBasis": "single-group",
+      "assessment": "At surgery after chemotherapy, with axillary dissection as the reference",
+      "groups": [
+        {
+          "group": "Sentinel biopsy",
+          "percent": 14.2,
+          "numerator": 32,
+          "denominator": 226,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.9,
+            "upper": 19.4
+          }
+        }
+      ],
+      "analysisSet": "per-protocol",
+      "source": {
+        "section": "abstract",
+        "text": "In patients who converted after neoadjuvant chemotherapy from cN+ to ycN0 (arm C), the detection rate was 80.1% (95% CI 76.6-83.2; 474 of 592) and false-negative rate was 14.2% (95% CI 9.9-19.4; 32 of 226)."
+      }
+    }
+  ],
+  "34617979": [
+    {
+      "id": "axrt-barrio",
+      "cohort": "axrt-barrio",
+      "kind": "event-count",
+      "endpoint": "Axillary nodal recurrence",
+      "population": "Initially cN1, clinically negative after chemotherapy with at least three negative sentinel nodes",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dual-tracer sentinel biopsy without dissection",
+          "events": 1
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 40,
+        "unit": "months"
+      },
+      "nAnalysed": 234,
+      "source": {
+        "section": "abstract",
+        "text": "Most (212 [91%]) received doxorubicin-based NAC; 205 (88%) received adjuvant radiotherapy (RT), and 164 (70%) also received nodal RT. At a median follow-up of 40 months, there was 1 axillary nodal recurrence synchronous with local recurrence in a patient who refused RT."
+      },
+      "context": {
+        "text": "Of 610 patients with cN1 breast cancer treated with NAC, 555 (91%) converted to cN0 and underwent SLNB; 234 (42%) had 3 or more negative SLNs and had SLNB alone."
+      }
+    }
+  ],
+  "38662396": [
+    {
+      "id": "axrt-oma",
+      "cohort": "axrt-oma",
+      "kind": "landmark-rate",
+      "endpoint": "Any axillary recurrence",
+      "population": "Biopsy-proven node-positive disease downstaged to ypN0 after chemotherapy",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Sentinel or targeted surgery without dissection",
+          "percent": 1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.49,
+            "upper": 2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The 5-year rates of any axillary, locoregional, and any invasive recurrence in the entire cohort were 1.0% (95% CI, 0.49%-2.0%), 2.7% (95% CI, 1.6%-4.1%), and 10% (95% CI, 8.3%-13%), respectively."
+      },
+      "context": {
+        "text": "TAD patients were more likely to receive nodal radiation therapy (85% vs 78%; P = .01)."
+      }
+    }
+  ],
+  "39509672": [
+    {
+      "id": "axrt-icaro",
+      "cohort": "axrt-icaro",
+      "kind": "landmark-rate",
+      "endpoint": "Any axillary recurrence",
+      "population": "Isolated tumour cells after neoadjuvant chemotherapy",
+      "groupBasis": "single-group",
+      "timeOrigin": "surgery",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "With and without completion dissection combined",
+          "percent": 2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.95,
+            "upper": 3.6
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Additional positive nodes were found at ALND in 30% of patients, but only 5% had macrometastases. The 3-year rates of any axillary and any invasive recurrence were 2% (95% CI, 0.95 to 3.6) and 11% (95% CI, 8 to 14), respectively, with no statistical difference by type of axillary surgery."
+      },
+      "context": {
+        "text": "In total, 583 patients were included, of whom 182 (31%) had completion ALND and 401 (69%) did not."
+      }
+    }
+  ],
+  "38598571": [
+    {
+      "id": "axrt-senomac",
+      "cohort": "axrt-senomac",
+      "kind": "relative-effect",
+      "endpoint": "Recurrence or death",
+      "population": "Clinically node-negative with one or two sentinel macrometastases",
+      "groupBasis": "assigned-treatment",
+      "group": "Sentinel biopsy only",
+      "referenceGroup": "Completion dissection",
+      "measure": "hazard-ratio",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.19
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "adjustment": "adjusted",
+      "source": {
+        "section": "abstract",
+        "text": "The estimated 5-year recurrence-free survival was 89.7% (95% confidence interval [CI], 87.5 to 91.9) in the sentinel-node biopsy-only group and 88.7% (95% CI, 86.3 to 91.1) in the dissection group, with a country-adjusted hazard ratio for recurrence or death of 0.89 (95% CI, 0.66 to 1.19), which was significantly (P<0.001) below the prespecified noninferiority margin."
+      },
+      "context": {
+        "text": "Radiation therapy including nodal target volumes was administered to 1192 of 1326 patients (89.9%) in the sentinel-node biopsy-only group and to 1058 of 1197 (88.4%) in the dissection group."
+      }
+    }
+  ],
+  "37733364": [
+    {
+      "id": "axrt-sound",
+      "cohort": "axrt-sound",
+      "kind": "landmark-rate",
+      "endpoint": "Distant disease-free survival",
+      "population": "Small tumours with negative axillary ultrasound",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "No axillary surgery",
+          "percent": 98
+        },
+        {
+          "group": "Sentinel biopsy",
+          "percent": 97.7
+        }
+      ],
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "pValue": 0.02
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Five-year distant DDFS was 97.7% in the SLNB group and 98.0% in the no axillary surgery group (log-rank P = .67; hazard ratio, 0.84; 90% CI, 0.45-1.54; noninferiority P = .02)."
+      },
+      "context": {
+        "text": "The primary end point of the study was distant disease-free survival (DDFS) at 5 years, analyzed as intention to treat."
+      }
+    }
+  ],
+  "39665649": [
+    {
+      "id": "axrt-insema",
+      "cohort": "axrt-insema",
+      "kind": "relative-effect",
+      "endpoint": "Invasive disease or death",
+      "population": "Clinically node-negative T1 or T2 disease scheduled for breast conservation",
+      "groupBasis": "assigned-treatment",
+      "group": "Omit axillary surgery",
+      "referenceGroup": "Sentinel biopsy",
+      "measure": "hazard-ratio",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.14
+      },
+      "timeOrigin": "not-stated",
+      "analysisSet": "per-protocol",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The estimated 5-year invasive disease-free survival rate was 91.9% (95% confidence interval [CI], 89.9 to 93.5) among patients in the surgery-omission group and 91.7% (95% CI, 90.8 to 92.6) among patients in the surgery group, with a hazard ratio of 0.91 (95% CI, 0.73 to 1.14), which was below the prespecified noninferiority margin."
+      }
+    }
+  ],
+  "40466065": [
+    {
+      "id": "axrt-b51",
+      "cohort": "axrt-b51",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence-free interval",
+      "population": "Biopsy-proven cT1–3 N1 M0 disease with ypN0 after neoadjuvant chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regional nodal irradiation",
+      "referenceGroup": "No regional nodal irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.28
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "nEvents": 109,
+      "followUp": {
+        "statistic": "median",
+        "value": 59.5,
+        "unit": "months"
+      },
+      "nAnalysed": 1556,
+      "hypothesisTest": {
+        "pValue": 0.51
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A total of 1641 patients were enrolled in the trial; 1556 were included in the primary-event analysis: 772 in the irradiation group and 784 in the no-irradiation group. After a median follow-up of 59.5 months, 109 primary end-point events (50 in the irradiation group and 59 in the no-irradiation group) had occurred. Regional nodal irradiation did not significantly increase the invasive breast cancer recurrence-free interval (hazard ratio, 0.88; 95% confidence interval, 0.60 to 1.28; P = 0.51)."
+      },
+      "context": {
+        "location": "Full text, randomisation and radiation fields",
+        "text": "randomly assigned to undergo regional nodal irradiation (chest-wall irradiation plus regional nodal irradiation after mastectomy or the addition of regional nodal irradiation to whole-breast irradiation after lumpectomy) or to omit regional nodal irradiation (with no irradiation after mastectomy or whole-breast irradiation only after lumpectomy) (Figure S1 in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "axrt-b51-tnbc",
+      "cohort": "axrt-b51-tnbc",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence-free interval",
+      "population": "Biopsy-proven cT1–3 N1 M0 disease with ypN0 after neoadjuvant chemotherapy, triple-negative subgroup",
+      "groupBasis": "assigned-treatment",
+      "group": "Regional nodal irradiation",
+      "referenceGroup": "No regional nodal irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 2.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1,
+        "upper": 5.25
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Triple-negative breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "axrt-b51"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, subgroup analyses, Figure 3B",
+        "text": "In an exploratory analysis, the effect of regional nodal irradiation was examined according to age, race, breast cancer subtype, and the type of axillary surgery (Figure 3B); the results indicated potential differences in the effect of regional nodal irradiation among patients with cancer that was triple negative (hazard ratio for primary end point event, 2.30; 95% CI, 1.00 to 5.25) or hormone receptor positive and HER2 negative (hazard ratio, 0.41; 95% CI, 0.17 to 0.99)."
+      }
+    }
+  ],
+  "35952707": [
+    {
+      "id": "axrt-rapchem",
+      "cohort": "axrt-rapchem",
+      "kind": "landmark-rate",
+      "endpoint": "Locoregional recurrence",
+      "population": "cT1–2 N1 after primary chemotherapy and surgery across all risk groups",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "All eligible registry patients",
+          "percent": 2.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 3.4
+          }
+        }
+      ],
+      "nAnalysed": 838,
+      "source": {
+        "section": "abstract",
+        "text": "838 patients were eligible for 5-year follow-up analyses: 291 in the low-risk group, 370 in the intermediate-risk group, and 177 in the high-risk group. The 5-year locoregional recurrence rate in all patients was 2·2% (95% CI 1·4-3·4)."
+      }
+    }
+  ],
+  "41191939": [
+    {
+      "id": "axrt-supremo",
+      "cohort": "axrt-supremo",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Intermediate risk after mastectomy, axillary surgery and systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Chest-wall irradiation",
+      "referenceGroup": "No chest-wall irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.3
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.8
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was 81.4% with chest-wall irradiation and 81.9% with no chest-wall irradiation according to 10-year Kaplan-Meier estimates (hazard ratio for death, 1.04; 95% confidence interval [CI], 0.82 to 1.30; P = 0.80)."
+      }
+    },
+    {
+      "id": "axrt-supremo-local",
+      "cohort": "axrt-supremo",
+      "kind": "reported-percentage",
+      "endpoint": "Chest-wall recurrence",
+      "population": "Intermediate risk after mastectomy",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During trial follow-up",
+      "groups": [
+        {
+          "group": "Chest-wall irradiation",
+          "percent": 1.1,
+          "numerator": 9
+        },
+        {
+          "group": "No chest-wall irradiation",
+          "percent": 2.5,
+          "numerator": 20
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "A total of 29 patients had a chest-wall recurrence - 9 (1.1%) in the irradiation group and 20 (2.5%) in the no-irradiation group (between-group difference, <2 percentage points; hazard ratio, 0.45; 95% CI, 0.20 to 0.99)."
+      }
+    }
+  ],
+  "26200977": [
+    {
+      "id": "axrt-ma20",
+      "cohort": "axrt-ma20",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "population": "Node-positive or high-risk node-negative after breast conservation",
+      "groupBasis": "assigned-treatment",
+      "group": "Regional and whole-breast irradiation",
+      "referenceGroup": "Whole-breast irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.94
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.01
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the 10-year follow-up, there was no significant between-group difference in survival, with a rate of 82.8% in the nodal-irradiation group and 81.8% in the control group (hazard ratio, 0.91; 95% confidence interval [CI], 0.72 to 1.13; P=0.38). The rates of disease-free survival were 82.0% in the nodal-irradiation group and 77.0% in the control group (hazard ratio, 0.76; 95% CI, 0.61 to 0.94; P=0.01)."
+      }
+    },
+    {
+      "id": "axrt-ma20-arm",
+      "cohort": "axrt-ma20",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 2 or worse lymphoedema",
+      "population": "Node-positive or high-risk node-negative after breast conservation",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Regional and whole-breast irradiation",
+          "percent": 8.4
+        },
+        {
+          "group": "Whole-breast irradiation",
+          "percent": 4.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Patients in the nodal-irradiation group had higher rates of grade 2 or greater acute pneumonitis (1.2% vs. 0.2%, P=0.01) and lymphedema (8.4% vs. 4.5%, P=0.001)."
+      }
+    }
+  ],
+  "26200978": [
+    {
+      "id": "axrt-eortc",
+      "cohort": "axrt-eortc",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Central or medial primary, or lateral primary with involved nodes",
+      "groupBasis": "assigned-treatment",
+      "group": "Internal mammary and medial supraclavicular irradiation",
+      "referenceGroup": "No additional regional irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.06
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At 10 years, overall survival was 82.3% in the nodal-irradiation group and 80.7% in the control group (hazard ratio for death with nodal irradiation, 0.87; 95% confidence interval [CI], 0.76 to 1.00; P=0.06)."
+      }
+    }
+  ],
+  "26598752": [
+    {
+      "id": "axrt-dbcg",
+      "cohort": "axrt-dbcg",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Unilateral node-positive early breast cancer",
+      "groupBasis": "received-treatment",
+      "group": "Right-sided, internal mammary irradiation",
+      "referenceGroup": "Left-sided, no internal mammary irradiation",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 0.94
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "confounders": [
+          "Tumour laterality determined allocation"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.005
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a median of 8.9 years of follow-up time, the 8-year overall survival rates were 75.9% with IMNI versus 72.2% without IMNI. The adjusted hazard ratio (HR) for death was 0.82 (95% CI, 0.72 to 0.94; P = .005)."
+      }
+    }
+  ],
+  "24656685": [
+    {
+      "id": "axrt-pmrt",
+      "cohort": "axrt-pmrt",
+      "kind": "relative-effect",
+      "endpoint": "Breast cancer mortality",
+      "population": "One to three positive nodes at axillary dissection after primary surgery",
+      "groupBasis": "assigned-treatment",
+      "group": "Chest wall and regional radiation",
+      "referenceGroup": "No radiation",
+      "measure": "rate-ratio",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 1314,
+      "hypothesisTest": {
+        "pValue": 0.01
+      },
+      "source": {
+        "section": "abstract",
+        "text": "For 1314 women with axillary dissection and one to three positive nodes, radiotherapy reduced locoregional recurrence (2p<0·00001), overall recurrence (RR 0·68, 95% CI 0·57-0·82, 2p=0·00006), and breast cancer mortality (RR 0·80, 95% CI 0·67-0·95, 2p=0·01)."
+      }
+    }
+  ],
+  "37931633": [
+    {
+      "id": "axrt-nodes",
+      "cohort": "axrt-nodes",
+      "kind": "relative-effect",
+      "endpoint": "Breast cancer mortality",
+      "population": "Newer studies of regional irradiation in early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "group": "Regional node irradiation",
+      "referenceGroup": "No regional node irradiation",
+      "measure": "rate-ratio",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 0.94
+      },
+      "timeOrigin": "not-stated",
+      "comparisonContext": {
+        "attributionLimit": "The review allowed a study allocating irradiation by laterality."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the eight newer trials (12 167 patients), which started during 1989-2008, regional node radiotherapy significantly reduced recurrence (rate ratio 0·88, 95% CI 0·81-0·95; p=0·0008). The main effect was on distant recurrence as few regional node recurrences were reported. Radiotherapy significantly reduced breast cancer mortality (RR 0·87, 95% CI 0·80-0·94; p=0·0010), with no significant effect on non-breast-cancer mortality (0·97, 0·84-1·11; p=0·63), leading to significantly reduced all-cause mortality (0·90, 0·84-0·96; p=0·0022)."
+      }
+    }
+  ]
+}

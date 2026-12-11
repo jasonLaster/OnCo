@@ -3,10 +3,13 @@
  *
  *   npx tsx scripts/reasoning/report.ts                 every claim: its lines, doubts and standing
  *   npx tsx scripts/reasoning/report.ts --inputs        the model-input table: one row per quantitative claim
- *   npx tsx scripts/reasoning/report.ts --impact <id>   what rests on a result: claims, defeaters, page cards
+ *   npx tsx scripts/reasoning/report.ts --impact <id>   what rests on a result: claims, defeaters, page cards, inputs, trials
+ *   npx tsx scripts/reasoning/report.ts --stale         open defeaters, superseded cited cuts, and non-traceable inputs
+ *   npx tsx scripts/reasoning/report.ts --decisions     structured decision models and their options' live standing
  *   npx tsx scripts/reasoning/report.ts --json          the same as data, for a modeller's own tools
  */
-import { argumentGraph } from "../../src/data/reasoning";
+import { argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { evaluateDecision } from "../../src/lib/reasoning/decision";
 import { describeSituation } from "../../src/lib/reasoning/situation";
 
 const g = argumentGraph();
@@ -33,6 +36,28 @@ function estimateOf(resultId: string): string {
 
 if (args[0] === "--impact") {
   console.log(JSON.stringify(g.impactOfResult(args[1]), null, 2));
+} else if (args[0] === "--stale") {
+  const openDefeaters = g.defeaters.filter(d => d.status === "open");
+  const supersededCited = [...g.claims.values()].flatMap(c =>
+    c.evidence.filter(l => l.result && g.supersededBy(l.result)).map(l => `${c.id} cites superseded ${l.result} -> ${g.supersededBy(l.result!)}`),
+  );
+  const weakInputs = g.inputs
+    .map(i => ({ input: i, standing: g.inputStanding(i) }))
+    .filter(({ standing }) => standing.verdict !== "traceable" && standing.verdict !== "judgment");
+  console.log(`Open defeaters (${openDefeaters.length}):`);
+  for (const d of openDefeaters) console.log(`  [${d.kind}] ${d.id}: ${d.statement}`);
+  console.log(`\nSuperseded results still cited (${supersededCited.length}):`);
+  for (const s of supersededCited) console.log(`  ${s}`);
+  console.log(`\nContested, unsourced, or mismatched inputs (${weakInputs.length}):`);
+  for (const { input, standing } of weakInputs) console.log(`  ${standing.verdict.padEnd(15)} ${input.use} :: ${input.id}`);
+} else if (args[0] === "--decisions") {
+  for (const m of decisionModels) {
+    console.log(`\n## ${m.id}: ${m.title}\n  situation: ${describeSituation(m.situation)}`);
+    for (const opt of evaluateDecision(g, m, m.situation)) {
+      const f = opt.argumentsFor.length, a = opt.argumentsAgainst.length, u = opt.uncertainties.length;
+      console.log(`  - ${opt.label} (${opt.applies ? "applies broadly" : "subgroup-restricted"}): ${f} for, ${a} against, ${u} uncertainties${opt.openDefeaters.length ? `, open defeaters: ${opt.openDefeaters.join(", ")}` : ""}`);
+    }
+  }
 } else if (args[0] === "--inputs" || args[0] === "--json") {
   const rows = [...g.claims.values()].filter(c => ["effect", "prognosis", "rate", "safety", "translation"].includes(c.kind)).map(c => {
     const s = g.standing(c.id);

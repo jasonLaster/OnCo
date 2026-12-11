@@ -54,16 +54,23 @@ export const ResultBindingSchema = z.strictObject({
 export type ResultBinding = z.infer<typeof ResultBindingSchema>;
 export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
 
-/** A named group of patients and the group it lies inside. Results from nested cohorts share people. */
+/** A named group of patients and the group(s) it lies inside or overlaps. Results from nested or overlapping cohorts share people. */
 export const CohortSchema = z.strictObject({
   id,
   description: z.string().min(1),
   n: z.number().int().positive().optional(),
-  containedIn: id.optional(),
+  /** Parent cohort(s) this cohort lies strictly inside (single id or multiple when a trial enters several pooled analyses). */
+  containedIn: z.union([id, z.array(id).min(1)]).optional(),
+  /** Cohorts that share some patients with this one without strict containment (e.g. SCOT and IDEA; Symmans and Yau). */
+  overlapsWith: z.array(id).min(1).optional(),
   /** Corpus trial id when the cohort is a trial's population or part of it. */
   trial: id.optional(),
 });
 export type Cohort = z.infer<typeof CohortSchema>;
+
+/** Parent cohort ids declared via `containedIn` (handles both single-parent and multi-parent DAGs). */
+export const cohortParents = (c: Cohort | undefined): string[] =>
+  !c?.containedIn ? [] : Array.isArray(c.containedIn) ? c.containedIn : [c.containedIn];
 
 /**
  * The kind of step from a result to a claim. It decides which doubts apply: a cross-trial comparison is never
@@ -106,6 +113,8 @@ export const SearchSchema = z.strictObject({
   /** Records returned, and what reading them found. */
   found: z.number().int().nonnegative(),
   reading: z.string().min(1),
+  /** Ongoing ClinicalTrials.gov registry ids (NCT...) found by this search that could eventually answer the question. */
+  ongoingTrials: z.array(z.string().regex(/^NCT\d{8}$/, "ClinicalTrials.gov NCT id")).min(1).optional(),
 });
 
 export const CLAIM_KINDS = ["effect", "prognosis", "rate", "safety", "absence", "practice", "translation"] as const;
@@ -198,7 +207,7 @@ export type Doubt = {
 };
 
 type Clinical = Extract<PaperResult, { endpoint: string }>;
-const clinical = (r: PaperResult): Clinical | undefined => ("endpoint" in r ? r as Clinical : undefined);
+const clinical = (r: PaperResult | undefined): Clinical | undefined => (r && "endpoint" in r ? r as Clinical : undefined);
 
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
@@ -218,18 +227,60 @@ export class ArgumentGraph {
     this.consumers = data.consumers;
   }
 
-  /** The chain of cohorts a cohort lies inside, itself first. */
+  /** All cohorts a cohort lies inside (BFS across multi-parent `containedIn`), itself first. */
   cohortChain(cohort: string): string[] {
     const out: string[] = [];
-    for (let c: string | undefined = cohort; c && !out.includes(c); c = this.cohorts.get(c)?.containedIn) out.push(c);
+    const queue = [cohort];
+    const seen = new Set<string>([cohort]);
+    while (queue.length) {
+      const cur = queue.shift()!;
+      out.push(cur);
+      for (const p of cohortParents(this.cohorts.get(cur))) {
+        if (!seen.has(p)) { seen.add(p); queue.push(p); }
+      }
+    }
     return out;
   }
 
-  /** Whether two results count some of the same people: same cohort, or one cohort inside the other. */
+  /** True when `containedIn` edges from this cohort reach back to itself. */
+  cohortHasCycle(cohort: string): boolean {
+    const visit = (cur: string, path: Set<string>): boolean => {
+      for (const p of cohortParents(this.cohorts.get(cur))) {
+        if (p === cohort) return true;
+        if (!path.has(p) && visit(p, new Set([...path, p]))) return true;
+      }
+      return false;
+    };
+    return visit(cohort, new Set([cohort]));
+  }
+
+  /** Whether two results count some of the same people: same cohort, strict containment (multi-parent), or declared overlap. */
   shareCohort(a: string, b: string): boolean {
-    const ca = clinical(this.results.get(a)!.result)?.cohort, cb = clinical(this.results.get(b)!.result)?.cohort;
+    const ra = this.results.get(a)?.result, rb = this.results.get(b)?.result;
+    const ca = ra && clinical(ra)?.cohort, cb = rb && clinical(rb)?.cohort;
     if (!ca || !cb) return false;
-    return this.cohortChain(ca).includes(cb) || this.cohortChain(cb).includes(ca);
+    const ancA = new Set(this.cohortChain(ca));
+    const ancB = new Set(this.cohortChain(cb));
+    if (ancA.has(cb) || ancB.has(ca)) return true;
+    for (const x of ancA) if (this.cohorts.get(x)?.overlapsWith?.some(y => ancB.has(y))) return true;
+    for (const y of ancB) if (this.cohorts.get(y)?.overlapsWith?.some(x => ancA.has(x))) return true;
+    return false;
+  }
+
+  /** True when two results belong to the same clinical provenance (shared cohort/overlap, same trial, or same PMID). */
+  sameProvenance(a: string, b: string): boolean {
+    if (a === b || this.shareCohort(a, b)) return true;
+    const ca = this.results.get(a), cb = this.results.get(b);
+    if (!ca || !cb) return false;
+    if (ca.pmid === cb.pmid) return true;
+    const trialsOf = (r: PaperResult) => {
+      const coh = clinical(r)?.cohort;
+      if (!coh) return new Set<string>();
+      return new Set(this.cohortChain(coh).map(id => this.cohorts.get(id)?.trial).filter((t): t is string => Boolean(t)));
+    };
+    const ta = trialsOf(ca.result), tb = trialsOf(cb.result);
+    for (const t of ta) if (tb.has(t)) return true;
+    return false;
   }
 
   /** The ways a line's result departs from its claim, computed: population, treatments, endpoint, clock. */
@@ -270,7 +321,7 @@ export class ArgumentGraph {
       for (const g of this.lineGaps(claim, line)) {
         add(`gap-${g.key}`, "undercutting", line, `${g.key} ${g.detail}`, note(g.key));
       }
-      if (claim.kind === "effect" && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
+      if (claim.kind === "effect" && line.direction === "supports" && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
         add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
       }
       if (r.subgroup && r.subgroup.prespecified !== true) add("subgroup", "undermining", line, "subgroup not stated as prespecified", note("subgroup"));
@@ -340,13 +391,28 @@ export class ArgumentGraph {
     const inherited = this.premisesOf(claimId).flatMap(p => [...this.doubts(this.claims.get(p)!).map(d => d.status), ...this.defeatersOn(p).map(d => d.status)]);
     const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
     const supporting = claim.evidence.filter(l => l.direction === "supports" && l.result);
-    const roots = new Set(supporting.map(l => { const c = clinical(this.results.get(l.result!)!.result)?.cohort; return c ? this.cohortChain(c).at(-1) : l.result; }));
+    const seen = new Set<number>();
+    let independentCohorts = 0;
+    for (let i = 0; i < supporting.length; i++) {
+      if (seen.has(i)) continue;
+      independentCohorts++;
+      const stack = [i];
+      seen.add(i);
+      while (stack.length) {
+        const cur = stack.pop()!;
+        for (let j = 0; j < supporting.length; j++) {
+          if (seen.has(j)) continue;
+          const a = supporting[cur].result!, b = supporting[j].result!;
+          if (a === b || this.shareCohort(a, b)) { seen.add(j); stack.push(j); }
+        }
+      }
+    }
     return {
       lines: claim.evidence.length,
       supports: claim.evidence.filter(l => l.direction === "supports").length,
       disputes: claim.evidence.filter(l => l.direction === "disputes").length,
       byInference: Object.fromEntries(INFERENCES.map(i => [i, claim.evidence.filter(l => l.inference === i).length]).filter(([, n]) => n)),
-      independentCohorts: roots.size,
+      independentCohorts,
       own: count(own),
       inherited: count(inherited),
       assumption: claim.assumption !== undefined,
@@ -371,19 +437,25 @@ export class ArgumentGraph {
       ...this.doubts(this.claims.get(c)!).filter(d => d.status === "open").map(d => `${c}: ${d.statement}`),
       ...this.defeatersOn(c).filter(d => d.status === "open").map(d => `${c}: defeater ${d.id}`),
     ]);
-    // A defeater on a result that states one of the input's values reaches the input, cited by the claim or not.
+    // A defeater on an uncited result reaches the input only when that result shares clinical provenance (cohort,
+    // trial or PMID) with a result cited by the claim or its premises AND states one of the input's values.
+    // Scoping by provenance prevents bare numeric collisions across unrelated cancers or trials (e.g. a 3-year
+    // breast landmark contesting a 3-year colon follow-up guideline, or 83.6% on monarchE contesting NATALEE).
+    const citedIds = chain.flatMap(c => this.claims.get(c)!.evidence.filter(l => l.result).map(l => l.result!));
     const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
     for (const d of this.defeaters) {
       if (d.status !== "open" || !("result" in d.target) || open.some(o => o.endsWith(`defeater ${d.id}`))) continue;
-      const r = this.results.get(d.target.result)?.result;
-      if (r && resultNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${d.target.result}: defeater ${d.id}`);
+      const targetResult = d.target.result;
+      if (!citedIds.some(cid => this.sameProvenance(targetResult, cid))) continue;
+      const r = this.results.get(targetResult)?.result;
+      if (r && resultNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${targetResult}: defeater ${d.id}`);
     }
     const verdict = unsourcedValues.length && !input.derivation ? "unsourced-value" as const
       : open.length ? "contested" as const : "traceable" as const;
     return { verdict, unsourcedValues, open };
   }
 
-  /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards. */
+  /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards, inputs and corpus trials. */
   impactOfResult(resultId: string) {
     const direct = [...this.claims.values()].filter(c => c.evidence.some(l => l.result === resultId)).map(c => c.id);
     const viaDefeaters = this.defeaters.filter(d => "result" in d.basis && d.basis.result === resultId || "result" in d.target && d.target.result === resultId).map(d => d.id);
@@ -394,26 +466,29 @@ export class ArgumentGraph {
       for (const c of this.claims.values()) if (!claims.has(c.id) && c.premises.some(p => claims.has(p))) { claims.add(c.id); grew = true; }
     }
     const cards = this.consumers.filter(u => u.claims.some(c => claims.has(c))).map(u => `${u.tool}#${u.card}`);
-    return { direct, transitive: [...claims].filter(c => !direct.includes(c)), defeaters: viaDefeaters, cards };
+    const inputs = this.inputs.filter(i => i.claim && claims.has(i.claim)).map(i => i.id);
+    const coh = clinical(this.results.get(resultId)?.result as PaperResult)?.cohort;
+    const trials = coh ? [...new Set(this.cohortChain(coh).map(id => this.cohorts.get(id)?.trial).filter((t): t is string => Boolean(t)))] : [];
+    return { direct, transitive: [...claims].filter(c => !direct.includes(c)), defeaters: viaDefeaters, cards, inputs, trials };
   }
 }
 
 const fmt = (v: readonly string[] | "any") => (v === "any" ? "any" : v.join("|") || "none");
 
 /**
- * Numbers written in a statement, ignoring those inside names such as KEYNOTE-522 or ASCENT-05 and the labels of a
- * scale ("grade 3 or higher", "phase 1"), which classify and are not figures.
+ * Numbers written in a statement, ignoring those inside names such as KEYNOTE-522, ASCENT-05 or CDK4/6 and the labels
+ * of a scale or group ("grade 3 or higher", "phase 1", "exon 19", "cohort 2"), which classify and are not figures.
  */
 export function statementNumbers(text: string): number[] {
   const normalized = text.replace(/[‒−–]/g, "-").replace(/(\d),(?=\d{3}\b)/g, "$1")
-    .replace(/\b(grades?|phase|stage)\s+\d+(?:\s*(?:or|to|and|-)\s*\d+)?/gi, "$1");
-  return [...normalized.matchAll(/(?<![A-Za-z]-|[A-Za-z0-9.])(\d+(?:\.\d+)?)/g)].map(m => Number(m[1]));
+    .replace(/\b(grades?|phase|stage|exon|cohort)\s+\d+(?:\s*(?:or|to|and|-)\s*\d+)?/gi, "$1");
+  return [...normalized.matchAll(/(?<![A-Za-z]-|[A-Za-z0-9.]|[A-Za-z]\d+\/)(\d+(?:\.\d+)?)/g)].map(m => Number(m[1]));
 }
 
 /**
  * The numbers a claim may state: those in the results it cites, in the sentences those results quote (source and
  * context, with numbers written in words read as digits) and the unit a per-unit estimate is per, in its premises'
- * statements, and in its quotes.
+ * statements, in its quotes, and in its recorded searches (`found` and `reading`).
  */
 export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
   const out = new Set<string>();
@@ -432,6 +507,6 @@ export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
     if (l.quote) statementNumbers(l.quote.text).forEach(put);
   }
   for (const p of claim.premises) { const pc = g.claims.get(p); if (pc) statementNumbers(pc.statement).forEach(put); }
-  for (const s of claim.searches) put(s.found);
+  for (const s of claim.searches) { put(s.found); statementNumbers(numericText(s.reading)).forEach(put); }
   return out;
 }

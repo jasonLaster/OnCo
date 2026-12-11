@@ -1,0 +1,155 @@
+import type { ArgumentGraph, EvidenceLine } from "./argument";
+
+/**
+ * ARGUMENT PATTERNS AND TRIAL-LEVEL DEFAULTS (Strategy 11).
+ *
+ * Across all five pilot slices, the same authoring boilerplate and the same structural completeness questions
+ * recurred:
+ * 1. Repeating identical trial-level applicability notes across 6-10 lines of the same trial (`withLineDefaults`).
+ * 2. Checking whether every drug with an adjuvant efficacy claim also accounts for overall survival (an OS claim or
+ *    an explicit OS absence claim) and safety/discontinuation (`adjuvant-drug-evidence`).
+ * 3. Checking whether absence claims record ongoing registry trials or pair with a translation claim (`absence-bridge`).
+ * 4. Checking whether linked decision-tool cards have any contested, unsourced, or wrong-population inputs
+ *    (`decision-card-integrity`).
+ *
+ * Unfilled pattern slots become named gaps automatically rather than silent omissions.
+ */
+
+export type LineDefaults = {
+  applicability?: Record<string, string>;
+  overlapNote?: string;
+};
+
+/**
+ * Attach shared trial-level applicability or overlap notes to a list of evidence lines.
+ * Line-specific keys override shared defaults; keys set to `undefined` in `overrides` are omitted cleanly.
+ */
+export function withLineDefaults<T extends Partial<EvidenceLine>>(
+  defaults: LineDefaults,
+  lines: T[],
+): (T & { applicability: Record<string, string>; overlapNote?: string })[] {
+  return lines.map(line => ({
+    ...line,
+    applicability: { ...(defaults.applicability ?? {}), ...(line.applicability ?? {}) },
+    ...(defaults.overlapNote && line.overlapNote === undefined ? { overlapNote: defaults.overlapNote } : {}),
+  }));
+}
+
+export type PatternGap = {
+  pattern: "adjuvant-drug-evidence" | "absence-bridge" | "decision-card-integrity";
+  subject: string;
+  slot: string;
+  detail: string;
+};
+
+export type PatternAudit = {
+  /** Drug/cancer pairs audited by `adjuvant-drug-evidence`. */
+  drugsAudited: number;
+  /** Absence claims audited by `absence-bridge`. */
+  absencesAudited: number;
+  /** Consumer cards audited by `decision-card-integrity`. */
+  cardsAudited: number;
+  gaps: PatternGap[];
+};
+
+/** Run the three cross-slice completeness patterns over an `ArgumentGraph`. */
+export function auditPatterns(g: ArgumentGraph): PatternAudit {
+  const claims = [...g.claims.values()];
+  const gaps: PatternGap[] = [];
+
+  // Pattern 1: adjuvant-drug-evidence
+  // Group effect claims by (cancer, intervention key).
+  const byDrug = new Map<string, { cancer: string; drugs: string[]; claims: typeof claims }>();
+  for (const c of claims) {
+    if (c.intervention.length === 0) continue;
+    const key = `${c.situation.cancer}:${[...c.intervention].sort().join("+")}`;
+    const entry = byDrug.get(key) ?? { cancer: c.situation.cancer, drugs: [...c.intervention].sort(), claims: [] };
+    entry.claims.push(c);
+    byDrug.set(key, entry);
+  }
+
+  let drugsAudited = 0;
+  for (const [key, group] of byDrug) {
+    const effects = group.claims.filter(c => c.kind === "effect");
+    if (effects.length === 0) continue;
+    drugsAudited++;
+
+    const hasOsEffect = effects.some(c => c.outcome?.endpoint === "overall-survival");
+    const hasOsAbsence = group.claims.some(
+      c => c.kind === "absence" && /\b(overall survival|survival|os)\b/i.test(`${c.id} ${c.statement}`),
+    );
+    if (!hasOsEffect && !hasOsAbsence) {
+      gaps.push({
+        pattern: "adjuvant-drug-evidence",
+        subject: key,
+        slot: "overall-survival",
+        detail: "Has an efficacy claim but neither an overall-survival claim nor an absence claim stating OS is unreported/immature.",
+      });
+    }
+
+    const hasSafety = group.claims.some(
+      c => c.kind === "safety" || c.outcome?.endpoint === "adverse-event" || c.outcome?.endpoint === "treatment-discontinuation",
+    );
+    // Also check if any single drug in a combo or superset has a safety claim in the same cancer.
+    const anyDrugSafety = hasSafety || group.drugs.some(d =>
+      claims.some(c => c.situation.cancer === group.cancer && c.intervention.includes(d)
+        && (c.kind === "safety" || c.outcome?.endpoint === "adverse-event" || c.outcome?.endpoint === "treatment-discontinuation")),
+    );
+    if (!anyDrugSafety) {
+      gaps.push({
+        pattern: "adjuvant-drug-evidence",
+        subject: key,
+        slot: "safety-or-discontinuation",
+        detail: "Has an efficacy claim but no safety, adverse-event, or treatment-discontinuation claim for this regimen in this cancer.",
+      });
+    }
+  }
+
+  // Pattern 2: absence-bridge
+  const absences = claims.filter(c => c.kind === "absence");
+  for (const a of absences) {
+    const hasOngoing = a.searches.some(s => (s.ongoingTrials?.length ?? 0) > 0);
+    const hasTranslation = claims.some(c => c.kind === "translation" && c.premises.includes(a.id));
+    if (!hasOngoing && !hasTranslation) {
+      gaps.push({
+        pattern: "absence-bridge",
+        subject: a.id,
+        slot: "ongoing-or-translation",
+        detail: "Absence claim has no structured ongoingTrials (NCT ids) and no downstream translation claim stating how clinicians bridge the gap.",
+      });
+    }
+  }
+
+  // Pattern 3: decision-card-integrity
+  const cardUses = new Set(g.consumers.map(u => `${u.tool}#${u.card}`));
+  for (const cardUse of cardUses) {
+    const inputs = g.inputs.filter(i => i.use === cardUse);
+    if (inputs.length === 0) {
+      gaps.push({
+        pattern: "decision-card-integrity",
+        subject: cardUse,
+        slot: "model-inputs",
+        detail: "Consumer card is linked to claims but has no ModelInput entries tracing its printed numbers.",
+      });
+      continue;
+    }
+    for (const inp of inputs) {
+      const s = g.inputStanding(inp);
+      if (s.verdict !== "traceable" && s.verdict !== "judgment") {
+        gaps.push({
+          pattern: "decision-card-integrity",
+          subject: cardUse,
+          slot: `${inp.id}:${s.verdict}`,
+          detail: s.open[0] ?? (s.unsourcedValues.length ? `not carried by claim: ${s.unsourcedValues.join(", ")}` : inp.note ?? s.verdict),
+        });
+      }
+    }
+  }
+
+  return {
+    drugsAudited,
+    absencesAudited: absences.length,
+    cardsAudited: cardUses.size,
+    gaps,
+  };
+}

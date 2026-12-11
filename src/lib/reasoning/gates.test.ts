@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
-import { argumentData, argumentGraph } from "@/data/reasoning";
-import { allowedNumbers, statementNumbers, type Claim } from "./argument";
+import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
+import { allowedNumbers, cohortParents, statementNumbers, type Claim } from "./argument";
+import { evaluateDecision, optionSituations } from "./decision";
+import { auditPatterns, withLineDefaults } from "./patterns";
 import { situationGaps } from "./situation";
 
 /**
@@ -46,7 +48,11 @@ describe("argument graph: identity and references", () => {
       if (!cohort) bad.push(`${b.result}: no cohort`);
       else if (!g.cohorts.has(cohort)) bad.push(`${b.result}: cohort ${cohort} not registered`);
     }
-    for (const c of argumentData.cohorts) if (c.containedIn && !g.cohorts.has(c.containedIn)) bad.push(`${c.id} inside unknown ${c.containedIn}`);
+    for (const c of argumentData.cohorts) {
+      for (const p of cohortParents(c)) if (!g.cohorts.has(p)) bad.push(`${c.id} inside unknown ${p}`);
+      for (const o of c.overlapsWith ?? []) if (!g.cohorts.has(o)) bad.push(`${c.id} overlaps unknown ${o}`);
+      if (g.cohortHasCycle(c.id)) bad.push(`${c.id} has a containedIn cycle`);
+    }
     expect(bad).toEqual([]);
   });
 
@@ -144,8 +150,35 @@ describe("situation arithmetic", () => {
 });
 
 describe("graph rules", () => {
-  it("reads figures in a statement and skips trial names and the labels of a scale", () => {
+  it("reads figures in a statement and skips trial names, slash drug-class tokens and scale labels", () => {
     expect(statementNumbers("KEYNOTE-522 grade 3 or 4 events in 12.5% (95% CI 1,174 to 2.0), phase 1, I-SPY2")).toEqual([12.5, 95, 1174, 2.0]);
+    expect(statementNumbers("CDK4/6 inhibitor in exon 19 cohort 2: 41/147 patients")).toEqual([41, 147]);
+  });
+
+  it("detects multi-parent cohort containment and declared partial overlap without conflating disjoint siblings", () => {
+    // Multi-parent DAG: MOSAIC stage III lies inside both mosaic-itt and accent-mosaic-c07-stage3.
+    expect(g.cohortChain("mosaic-stage3")).toContain("accent-mosaic-c07");
+    expect(g.cohortChain("mosaic-stage3")).toContain("accent-oxaliplatin-trials");
+    expect(g.shareCohort("mosaic-os-10y-stage3-2015", "accent-oxaliplatin-os-hr-stage3-2024")).toBe(true);
+    // Declared partial overlap: SCOT overlaps IDEA, and Symmans MDACC overlaps Yau pooled RCB.
+    expect(g.shareCohort("scot-dfs-5y-itt-2026", "idea-dfs-hr-mitt-2020")).toBe(true);
+    expect(g.shareCohort("symmans-rfs-10y-by-rcb-class-her2-htfec", "yau-efs-hr-per-rcb-unit-hrpos-her2pos-targeted-adjusted")).toBe(true);
+    // Disjoint sibling subgroups of one parent do not share patients.
+    expect(g.shareCohort("katherine-idfs-hr-anthracycline-nact", "katherine-idfs-hr-non-anthracycline-nact")).toBe(false);
+    // Connected-component independentCohorts counts overlapping Symmans + Yau as 1 shared cohort component.
+    expect(g.standing("rcb-separates-outcome-without-io").independentCohorts).toBe(1);
+  });
+
+  it("does not fire an imprecise doubt on a disputing null randomized line", () => {
+    const doubts = g.doubts(g.claims.get("hrpos-cdk46-class-idfs")!);
+    expect(doubts.some(d => d.key.endsWith("/imprecise") && (d.on.result === "pallas-idfs-hr-5y-2026" || d.on.result === "penelope-b-idfs-hr-final-2025"))).toBe(false);
+  });
+
+  it("reports affected inputs and corpus trials in impactOfResult", () => {
+    const impact = g.impactOfResult("katherine-idfs-hr-itt-2025");
+    expect(impact.direct).toContain("her2-tdm1-idfs-residual");
+    expect(impact.inputs).toContain("her2-tdm1-idfs-hr");
+    expect(impact.trials).toContain("katherine");
   });
 
   it("flags every earlier cut in a supersedes chain, not only the first", () => {
@@ -174,9 +207,61 @@ describe("model inputs", () => {
     expect(g.inputs.filter(i => tools.has(i.use.split("#")[0]) && !cards.has(i.use)).map(i => i.id)).toEqual([]);
   });
 
-  it("lets an open defeater on a result reach an input that uses its numbers", () => {
-    const s = g.inputStanding(g.inputs.find(i => i.id === "tnbc-card-capecitabine-os")!);
-    expect(s.verdict).toBe("contested");
-    expect(s.open.some(o => o.includes("create-x-subgroup-rates-have-no-time-point"))).toBe(true);
+  it("lets an open defeater on a result reach an input in the same provenance family, not across unrelated slices", () => {
+    const tnbc = g.inputStanding(g.inputs.find(i => i.id === "tnbc-card-capecitabine-os")!);
+    expect(tnbc.verdict).toBe("contested");
+    expect(tnbc.open.some(o => o.includes("create-x-subgroup-rates-have-no-time-point"))).toBe(true);
+    // Breast A-BRAVE's 3-year landmark defeater must not leak onto lung or colon inputs that happen to contain 3.
+    const lungWeeks = g.inputStanding(g.inputs.find(i => i.id === "lung-card-perioperative-trimodality-weeks")!);
+    expect(lungWeeks.verdict).toBe("traceable");
+    const colonFollowup = g.inputStanding(g.inputs.find(i => i.id === "crc-card-followup-years")!);
+    expect(colonFollowup.verdict).toBe("traceable");
+  });
+});
+
+describe("decisions as data and argument patterns", () => {
+  it("resolves every claim, drug, cancer and conflict reference in every decision model", () => {
+    const bad: string[] = [];
+    const modelIds = decisionModels.map(m => m.id);
+    expect(modelIds.filter((x, i) => modelIds.indexOf(x) !== i)).toEqual([]);
+    for (const m of decisionModels) {
+      if (!corpus.get(m.situation.cancer)) bad.push(`${m.id} cancer ${m.situation.cancer}`);
+      const optIds = new Set(m.options.map(o => o.id));
+      for (const o of m.options) {
+        for (const s of optionSituations(o)) if (!corpus.get(s.cancer)) bad.push(`${m.id}/${o.id} cancer ${s.cancer}`);
+        for (const d of [...o.intervention, ...o.requiresPrior]) if (corpus.get(d)?.kind !== "drug") bad.push(`${m.id}/${o.id} drug ${d}`);
+        for (const c of [...o.argumentsFor, ...o.argumentsAgainst]) if (!g.claims.has(c.claim)) bad.push(`${m.id}/${o.id} claim ${c.claim}`);
+        for (const u of o.uncertainties) {
+          if (g.claims.get(u)?.kind !== "absence") bad.push(`${m.id}/${o.id} uncertainty ${u} not an absence claim`);
+        }
+        for (const conflict of o.conflictsWith) if (!optIds.has(conflict)) bad.push(`${m.id}/${o.id} unknown conflict ${conflict}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("evaluates disjunctive eligibility (ypN+ OR stage III) on the HER2 decision model", () => {
+    const her2 = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
+    const base = { cancer: "breast-cancer", receptorStatus: ["her2-positive" as const], phase: ["post-neoadjuvant" as const], pathologicResponse: ["rcb-ii" as const], neoadjuvantHer2Therapy: ["dual" as const] };
+    const ypNPos = evaluateDecision(g, her2, { ...base, residualNodes: ["ypn-positive"] });
+    const stageIII = evaluateDecision(g, her2, { ...base, clinicalStage: ["III"], residualNodes: ["ypn0"] });
+    const lowRiskYpN0 = evaluateDecision(g, her2, { ...base, clinicalStage: ["II"], residualNodes: ["ypn0"] });
+    expect(ypNPos.find(o => o.id === "opt-her2-tdxd")?.applies).toBe(true);
+    expect(stageIII.find(o => o.id === "opt-her2-tdxd")?.applies).toBe(true);
+    expect(lowRiskYpN0.find(o => o.id === "opt-her2-tdxd")?.applies).toBe(false);
+    expect(lowRiskYpN0.find(o => o.id === "opt-her2-tdm1")?.applies).toBe(true);
+  });
+
+  it("audits argument patterns and merges trial-level line defaults cleanly", () => {
+    const audit = auditPatterns(g);
+    expect(audit.drugsAudited).toBeGreaterThan(10);
+    expect(audit.absencesAudited).toBeGreaterThan(10);
+    expect(audit.cardsAudited).toBeGreaterThan(10);
+    const merged = withLineDefaults(
+      { applicability: { cancer: "shared note", endpoint: "default endpoint" }, overlapNote: "same trial" },
+      [{ result: "r1", applicability: { endpoint: "override" } }],
+    );
+    expect(merged[0].applicability).toEqual({ cancer: "shared note", endpoint: "override" });
+    expect(merged[0].overlapNote).toBe("same trial");
   });
 });

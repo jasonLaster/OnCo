@@ -1,7 +1,9 @@
 [
  {
   "id": "idea-stage3-mitt",
-  "description": "IDEA stage III modified intention-to-treat population: stage III colon cancer randomized to 3 or 6 months of FOLFOX or CAPOX in six trials (12,834 patients in the 2018 report, 12,835 in the 2020 report). SCOT and TOSCA contributed patients, so this population shares people with scot-itt, which a single parent cannot record",
+  "description": "IDEA stage III modified intention-to-treat population: stage III colon cancer randomized to 3 or 6 months of FOLFOX or CAPOX in six trials (12,834 patients in the 2018 report, 12,835 in the 2020 report). SCOT and TOSCA contributed patients, so this population overlaps scot-itt and lies inside the ACCENT/IDEA pooled stage III cohort.",
+  "containedIn": "accent-idea-oxaliplatin-stage3",
+  "overlapsWith": ["scot-itt"],
   "trial": "idea-collaboration"
  },
  {
@@ -54,8 +56,9 @@
  },
  {
   "id": "idea-high-risk-stage2",
-  "description": "IDEA high-risk stage II population: high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials; SCOT and TOSCA contributed patients, so it shares people with scot-itt",
+  "description": "IDEA high-risk stage II population: high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials; SCOT and TOSCA contributed patients, so it overlaps scot-itt",
   "n": 3273,
+  "overlapsWith": ["scot-itt"],
   "trial": "idea-collaboration"
  },
  {
@@ -85,18 +88,20 @@
   "id": "mosaic-itt",
   "description": "MOSAIC: stage II or III colon cancer after curative resection, randomized to six months of fluorouracil and leucovorin with or without oxaliplatin",
   "n": 2246,
+  "containedIn": ["accent-oxaliplatin-trials", "accent-mosaic-c07"],
+  "overlapsWith": ["accent-msi-stage3-fp-vs-fpox", "accent-fpox-stage3"],
   "trial": "mosaic"
  },
  {
   "id": "mosaic-stage3",
   "description": "MOSAIC patients with stage III colon cancer",
-  "containedIn": "mosaic-itt",
+  "containedIn": ["mosaic-itt", "accent-mosaic-c07-stage3"],
   "trial": "mosaic"
  },
  {
   "id": "mosaic-stage2",
   "description": "MOSAIC patients with stage II colon cancer",
-  "containedIn": "mosaic-itt",
+  "containedIn": ["mosaic-itt", "accent-mosaic-c07-stage2"],
   "trial": "mosaic"
  },
  {

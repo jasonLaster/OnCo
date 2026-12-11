@@ -1,7 +1,9 @@
 import type { ClaimInput, Cohort, Defeater, ModelInputInput, ResultBindingInput } from "@/lib/reasoning/argument";
+import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { bindings } from "./bindings";
 import { claims } from "./claims";
 import { cohorts } from "./cohorts";
+import { decisions } from "./decision";
 import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
 
@@ -22,9 +24,11 @@ export const her2Residual: {
   cohorts: Cohort[];
   consumers: { tool: string; card: string; claims: string[] }[];
   inputs: ModelInputInput[];
+  decisions: DecisionModelInput[];
 } = {
   claims,
   inputs,
+  decisions,
   defeaters,
   bindings,
   cohorts,

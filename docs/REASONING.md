@@ -8,18 +8,17 @@ the subgroup was formed after randomization, a later data cut moved the number. 
 down as data, so a program can find the ones nobody stated.
 
 It borrows from assurance cases (GSN, NASA's AdvoCATE), eliminative argumentation (a claim is as strong as the doubts
-it has answered), GRADE's indirectness, and CIViC's evidence lines. The first slice is
-`src/data/reasoning/tnbc-residual/`: triple-negative disease with residual cancer after neoadjuvant chemotherapy with
-pembrolizumab, the setting of the decision tool `tnbc-after-chemotherapy`.
+it has answered), GRADE's indirectness, and CIViC's evidence lines. Five slices currently exercise distinct evidence
+shapes across breast, lung, and colorectal cancers (`tnbc-residual`, `her2-residual`, `nsclc-resected`,
+`hr-positive-cdk46`, and `colon-adjuvant`); see `docs/REASONING-STRATEGY-REVIEW.md` for the five-run strategy review.
 
 ## The parts
 
 - **Result** (`src/lib/paper-result.ts`): unchanged in kind, now addressable. A cited result has an `id`, a `cohort`
-  (a named group of patients, nested by `containedIn`), a `timeOrigin` where its clock starts, and `supersedes` when it
-  is a later data cut of an earlier estimate.
-- **Situation** (`src/lib/reasoning/situation.ts`): the people a statement is about, in a controlled vocabulary:
-  receptor status, stage, phase, pathologic response, neoadjuvant immunotherapy, platinum, germline BRCA, basal or
-  non-basal, residual LVI, nodes, ctDNA, adjuvant treatment. An absent dimension is unrestricted.
+  (a named group of patients, supporting multi-parent `containedIn` DAGs and symmetric `overlapsWith` partial overlaps),
+  a `timeOrigin` where its clock starts, and `supersedes` when it is a later data cut of an earlier estimate.
+- **Situation** (`src/lib/reasoning/situation.ts`): the people a statement is about, in a controlled vocabulary across
+  breast, lung, and colorectal dimensions. An absent dimension is unrestricted.
 - **Binding** (`bindings.ts`): a result's population as a situation, with its endpoint and the treatments compared.
   A dimension is set only where the paper or its registry says so; where a paper is silent the dimension stays open.
 - **Claim** (`claims-*.ts`): one sentence, a kind (effect, prognosis, rate, safety, absence, practice, translation), the
@@ -27,11 +26,16 @@ pembrolizumab, the setting of the decision tool `tnbc-after-chemotherapy`.
   claim, names the inference (randomized comparison, randomized subgroup, observational comparison, prognostic
   association, cross-trial, ...), and carries an applicability note for every way the result departs from the claim.
 - **Absence claim**: that no trial has reported something, with the registry and literature searches that looked, the
-  number of records found, and what reading them showed.
+  number of records found, what reading them showed, and optional `ongoingTrials` (NCT ids).
 - **Translation claim**: a claim borrowed from another setting, resting on premises and a stated `assumption`.
 - **Defeater** (`defeaters.ts`): a reason to doubt a claim or result that the program cannot find itself, with what it
   rests on and whether it is open, resolved or accepted.
 - **Consumer**: a decision-tool card and the claims it rests on.
+- **Decision model** (`src/lib/reasoning/decision.ts`): options as data with disjunctive `appliesTo`, claim-backed
+  `argumentsFor`/`argumentsAgainst`, `uncertainties` (absence claims), and sequencing constraints (`requiresPrior`,
+  `conflictsWith`).
+- **Argument patterns** (`src/lib/reasoning/patterns.ts`): reusable trial-level defaults (`withLineDefaults`) and
+  automated slot audits (`adjuvant-drug-evidence`, `absence-bridge`, `decision-card-integrity`).
 
 ## What the program computes
 
@@ -60,14 +64,18 @@ Doubts on observational lines may stay open: that is what makes them observation
 
 - `npx tsx scripts/reasoning/lint.ts [prefix]`: what each claim still owes, line by line.
 - `npx tsx scripts/reasoning/report.ts`: every claim's standing (lines, independent cohorts, doubts by status).
-  `--impact <result-id>`: the claims, defeaters and cards a change to that result moves.
+  - `--impact <result-id>`: the claims, defeaters, cards, inputs, and corpus trials a change to that result moves.
+  - `--stale`: open defeaters, superseded results still cited, and non-traceable model inputs across the graph.
+  - `--decisions`: every structured decision model and its options' live standing.
+- `npx tsx scripts/reasoning/patterns.ts [pattern]`: unfilled slots across `adjuvant-drug-evidence`, `absence-bridge`,
+  and `decision-card-integrity`.
 - `npx tsx scripts/reasoning/check-results.ts <file.json>`: validate extracted results before merging them.
 - `npx tsx scripts/reasoning/inputs.ts [use]`: the model-inputs scorecard. Each slice's `inputs.ts` lists the
   numbers a decision card shows or a planning model needs, each resting on a claim, declared a judgment, or named as
   unsourced. A claim input is `traceable` when the claim carries every value (or a `derivation` explains it) and
-  nothing beneath it is open, `contested` when a doubt or defeater is open (including one on any result that states
-  the value), and `unsourced-value` when the number on the card is not one the claim carries: usually a figure from a
-  different population or analysis than the claim's.
+  nothing beneath it is open, `contested` when a doubt or defeater is open (including one on any result in the same
+  cohort/trial/PMID provenance that states the value), and `unsourced-value` when the number on the card is not one
+  the claim carries: usually a figure from a different population or analysis than the claim's.
 
 ## Writing a claim
 

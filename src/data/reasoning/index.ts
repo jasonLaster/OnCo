@@ -3,6 +3,7 @@ import { paperResults } from "@/data/paper-results";
 import {
   ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
+import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { her2Residual } from "./her2-residual";
 import { nsclcResected } from "./nsclc-resected";
 import { hrPositiveCdk46 } from "./hr-positive-cdk46";
@@ -38,6 +39,10 @@ export const argumentData = {
   consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };
+
+export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(
+  slices.flatMap(s => ("decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [])),
+);
 
 let cached: ArgumentGraph | undefined;
 export function argumentGraph(): ArgumentGraph {

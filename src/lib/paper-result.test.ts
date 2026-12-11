@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
+import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
@@ -74,7 +75,7 @@ describe("publication results", () => {
     const kinds = new Set(all.map(({ r }) => r.kind));
     for (const k of ["comparison-test", "interaction-test", "continuous-summary", "correlation", "diagnostic-accuracy", "adverse-event-table", "categorical-distribution", "dose-response"] as const) expect(kinds.has(k), k).toBe(true);
     // A randomized contrast inside a measured stratum says that the stratum itself was not randomized.
-    expect(all.some(({ r }) => "subgroup" in r && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "measured-characteristic")).toBe(true);
+    expect(all.some(({ r }) => "groupBasis" in r && "subgroup" in r && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "measured-characteristic")).toBe(true);
   });
 
   it("keeps a safety table's counts inside its own groups", () => {
@@ -83,8 +84,933 @@ describe("publication results", () => {
     expect(PaperResultSchema.safeParse(stray).success).toBe(false);
   });
 
+  it("holds paired and serial measurements, bounds, ranges without a centre, and associations without a coefficient", () => {
+    const src = { section: "full-text" as const, text: "illustrative" };
+    const serial = {
+      kind: "continuous-summary", endpoint: "CAR-positive T cells", measure: "CAR-positive T cells", measureUnit: "percent",
+      population: "One culture", groupBasis: "repeated-measurement", analysisUnit: "cell-products", source: src,
+      groups: [
+        { group: "Day 5", summary: { statistic: "observed", value: 30, relation: "approximately" } },
+        { group: "Day 14", summary: { statistic: "observed", value: 60, relation: "greater-than" } },
+      ],
+    };
+    expect(PaperResultSchema.safeParse(serial).success).toBe(true);
+    // A range printed with no central value, as in "1.6-fold to 6.4-fold".
+    const rangeOnly = { ...serial, groups: [{ group: "On treatment versus baseline", n: 2, summary: { spread: { type: "range", lower: 1.6, upper: 6.4 } } }] };
+    expect(PaperResultSchema.safeParse(rangeOnly).success).toBe(true);
+    // A statistic needs its value, a bound needs a value, and a summary needs a value or a printed range.
+    expect(PaperResultSchema.safeParse({ ...serial, groups: [{ group: "A", summary: { statistic: "median" } }] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...serial, groups: [{ group: "A", summary: { relation: "greater-than", spread: { type: "range", lower: 1, upper: 2 } } }] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...serial, groups: [{ group: "A", summary: { spread: { type: "sd", value: 2 } } }] }).success).toBe(false);
+
+    const association = {
+      kind: "correlation", variables: ["Baseline TILs", "Serum TNF-alpha"], population: "Patients with paired samples", coefficient: "not-stated",
+      direction: "positive", hypothesisTest: { pValue: 0.0043 }, multiplicity: { adjusted: true }, source: src,
+    };
+    expect(PaperResultSchema.safeParse(association).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...association, hypothesisTest: undefined }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...association, coefficient: "spearman", value: -0.4 }).success).toBe(false);
+    const cramers = { ...association, variables: ["TmS class", "TNBCType-4 subtype"], coefficient: "cramers-v", value: 0.21, direction: undefined };
+    expect(PaperResultSchema.safeParse(cramers).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...cramers, value: -0.21 }).success).toBe(false);
+    expect(numericText("fivefold")).toBe("5fold");
+  });
+
   it("records how KEYNOTE-173 allocated patients, as its paper states it", () => {
     const k173 = graph().get("nct02622074") as { allocation?: { method: string } } | undefined;
     expect(k173?.allocation?.method).toBe("partly-randomized");
+  });
+
+  it("carries biomarker definition metadata, result compartments/readers and qualitative assay scales", () => {
+    const basePaper = graph().kind("paper")[0];
+    expect(PaperSchema.safeParse({
+      ...basePaper,
+      biomarkerDefinitions: [{
+        name: "Ki-67 proliferation index",
+        method: "Immunohistochemistry, central pathology review",
+        biomarkerId: "ki-67-index",
+        technologyId: "histopathology-ihc",
+        panelSize: 26,
+        specimen: "FFPE core biopsy",
+        cohort: "Discovery cohort",
+        reader: "central",
+        compartments: ["tumour", "stroma"],
+        sampling: "Pathologist-selected 1.5 mm TMA cores; does not guarantee proportional cell representation",
+        cutoffBasis: "qualitative",
+      }],
+    }).success).toBe(true);
+
+    const auroc = all.map(({ r }) => r).find((r): r is Extract<PaperResult, { kind: "model-discrimination" }> => r.kind === "model-discrimination")!;
+    expect(PaperResultSchema.safeParse({ ...auroc, biomarker: "CD11c to CD3 ratio", compartment: "stroma", reader: "automated" }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...auroc, compartment: "not-a-compartment" }).success).toBe(false);
+
+    const qual = {
+      kind: "qualitative-assay" as const,
+      marker: "CD8+ T cells",
+      assay: "Single-pathologist immunohistochemistry",
+      scale: ["0", "+", "++", "+++"],
+      population: "Paired pre- and post-infusion tumour biopsies",
+      groupBasis: "repeated-measurement" as const,
+      reader: "central" as const,
+      observations: [
+        { subject: "Subject 56", timepoint: "Preinfusion", value: "0" },
+        { subject: "Subject 56", timepoint: "Postinfusion", value: "+" },
+      ],
+      source: { section: "full-text" as const, location: "Table 5", text: "CD8 0 +" },
+    };
+    expect(PaperResultSchema.safeParse(qual).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      ...qual,
+      observations: [{ subject: "Subject 56", timepoint: "Postinfusion", value: "++++" }],
+    }).success).toBe(false);
+  });
+
+  it("supports non-inferiority tests, dose-escalation, comparison context, maturity and multiplicity", () => {
+    const ni = {
+      kind: "observed-proportion" as const,
+      endpoint: "Diagnostic accuracy",
+      population: "Core needle breast biopsies",
+      analysisUnit: "lesions" as const,
+      groupBasis: "assigned-treatment" as const,
+      assessment: "histopathologic confirmation",
+      groups: [
+        { group: "16-gauge", numerator: 520, denominator: 530 },
+        { group: "14-gauge", numerator: 525, denominator: 535 },
+      ],
+      hypothesisTest: {
+        pValue: 0.0022,
+        sidedness: "one-sided" as const,
+        testType: "non-inferiority" as const,
+        margin: -1.9,
+        marginScale: "percentage-points" as const,
+      },
+      source: { section: "full-text" as const, text: "520 of 530 vs 525 of 535; one-sided noninferiority margin -1.9%, p = 0.0022" },
+    };
+    expect(PaperResultSchema.safeParse(ni).success).toBe(true);
+    expect(unsourcedNumbers(ni)).toEqual([]);
+
+    const dlt = {
+      kind: "dose-escalation" as const,
+      endpoint: "Dose-limiting toxicities and RP2D",
+      population: "Phase 1 solid tumour patients",
+      groupBasis: "single-group" as const,
+      design: "mTPI-2",
+      dltWindow: "28 days after prime and 28 days after boost",
+      doseLevels: [
+        { level: "DL 1", nEvaluable: 2, nWithDlt: 0 },
+        { level: "DLs 2-4", nEvaluable: 17, nWithDlt: 2, dlts: ["grade 4 AST elevation", "grade 3 rhabdomyolysis"] },
+      ],
+      rp2d: "10^12 VPs ChAd68 and 30 ug samRNA",
+      source: { section: "full-text" as const, text: "DL 1 (n = 2): 0 DLTs; DLs 2-4 (2 of 17): 2 DLTs; RP2D 10^12 VPs and 30 ug." },
+    };
+    expect(PaperResultSchema.safeParse(dlt).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...dlt, doseLevels: [{ level: "DL 1", nTreated: 2, nWithDlt: 0 }] }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...dlt, doseLevels: [{ level: "DL 1", nWithDlt: 0 }] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...dlt, doseLevels: [{ level: "DL 1", nEvaluable: 2, nWithDlt: 3 }] }).success).toBe(false);
+
+    const confounded = {
+      ...pick("35139274", "relative-effect"),
+      nEvents: 13,
+      maturity: { eventsObserved: 13, eventsPlanned: 50, final: false },
+      comparisonContext: {
+        comparatorKind: "mixed-era" as const,
+        adjustment: { status: "matched" as const, method: "1:1 nearest-neighbor propensity score matching", covariates: ["age", "stage"], balance: "SMD < 0.1" },
+        coInterventions: [{ phase: "adjuvant" as const, group: "Immunotherapy", treatment: "adjuvant systemic therapy", percent: 83.1 }],
+        confounders: ["historical comparator era"],
+        unmeasuredConfounders: ["germline BRCA status"],
+        comparatorDrift: { variable: "capecitabine uptake", earlyPercent: 11.1, latePercent: 79.4 },
+        clustering: { clusterUnit: "patients" as const, nClusters: 12 },
+        robustness: [{ method: "leave-k-out" as const, iterations: 100 }],
+      },
+    };
+    expect(PaperResultSchema.safeParse(confounded).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...confounded, comparisonContext: {} }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...confounded, maturity: {} }).success).toBe(false);
+
+    const auroc = {
+      kind: "model-discrimination" as const,
+      model: "CD11c/CD3 ratio",
+      predictionTask: "pCR",
+      evaluationPopulation: "20 patients",
+      evaluationUnit: "patients",
+      auroc: 0.75,
+      multiplicity: { tests: 75, reported: 6, adjusted: false, selectionRule: "95% CI did not cross 0.5" },
+      source: { section: "full-text" as const, text: "6 of 75 pairs had AUROC 0.75 with 95% CI not crossing 0.5" },
+    };
+    expect(PaperResultSchema.safeParse(auroc).success).toBe(true);
+    expect(unsourcedNumbers(auroc)).toEqual([]);
+  });
+
+  it("supports non-NCT registrations, paper-level studyDesign, eligibility, cohort overlap and follow-up spread", () => {
+    const samplePaper = {
+      id: "paper-test-design",
+      kind: "paper" as const,
+      name: "Test design paper",
+      tldr: "A plain summary.",
+      summary: "Technical summary.",
+      asOf: "2026-12-10",
+      journal: "Test Journal",
+      year: 2025,
+      authors: "Test A, et al.",
+      paperType: "case-report" as const,
+      whatItMeans: "Meaning.",
+      analysisTiming: {
+        method: "reverse-kaplan-meier" as const,
+        population: "Matched cohort",
+        arms: [
+          { name: "Control", medianFollowUpMonths: 74.2, spread: { type: "iqr" as const, lower: 22.9, upper: 76.1 } },
+          { name: "Immunotherapy", medianFollowUpMonths: 29.2, spread: { type: "iqr" as const, lower: 24.9, upper: 33.4 } },
+        ],
+      },
+      registrations: [
+        { registry: "ISRCTN", id: "ISRCTN4382138", relation: "primary-study" as const },
+        { registry: "ClinicalTrials.gov", id: "NCT06347068", relation: "preclinical-basis" as const },
+      ],
+      cohorts: [
+        { name: "Discovery", role: "study-cohort" as const, n: 31, period: "2015 to 2019", composition: "18 non-TNBC, 13 TNBC", subgroups: [{ label: "TNBC", n: 13 }] },
+      ],
+      studyDesign: {
+        allocation: {
+          method: "randomized" as const,
+          ratio: "1:1:1",
+          masking: "open-label" as const,
+          designType: "factorial" as const,
+          factors: [{ name: "Needle", levels: ["16G", "14G"] }],
+          unitRandomized: "biopsies",
+          sites: 51,
+          country: "United Kingdom",
+          window: { duration: "12 to 14 days", priorTo: "surgery" },
+        },
+        arms: [
+          { name: "Tailored therapy", role: "experimental" as const, kind: "strategy" as const, description: "Molecularly guided therapy", crossover: { allowed: true, trigger: "progression" } },
+        ],
+        sampleSize: {
+          target: 63,
+          powerPercent: 80,
+          alpha: 0.05,
+          design: "optimal Simon two-stage",
+          nullRatePercent: 30,
+          alternativeRatePercent: 47,
+          stages: [{ n: 21, minResponders: 7 }, { n: 63, minResponders: 30 }],
+          margin: -1.9,
+          marginScale: "percentage-points" as const,
+        },
+        eligibility: {
+          scope: "tumor-agnostic" as const,
+          ageRange: { min: 18 },
+          inclusion: ["Advanced solid tumours"],
+          exclusion: ["Prior anti-CD19 therapy"],
+          relevantSubgroupReported: false,
+          cancerMix: [{ cancer: "Breast cancer", n: 40 }],
+        },
+        unmeasuredConfounders: ["germline BRCA status"],
+        protocolDeviations: [{ item: "Carboplatin every 3 weeks instead of weekly", sharePercent: 97 }],
+      },
+      riskSets: [{ endpoint: "Overall survival", location: "Figure 2B", timeUnit: "months", groups: [
+        { name: "Comparator", observations: [{ time: 0, nAtRisk: 28 }, { time: 72, nAtRisk: 0 }] },
+      ] }],
+      cohortOverlap: [{ paper: "Musall et al.", nPatients: 45, percent: 17 }],
+    };
+    expect(PaperSchema.safeParse(samplePaper).success).toBe(true);
+    expect(PaperSchema.safeParse({
+      ...samplePaper,
+      analysisTiming: { medianFollowUpMonths: 19.6, spread: { type: "range", lower: 27.4, upper: 4.0 } },
+    }).success).toBe(false);
+
+    const sampleTrial = {
+      id: "trial-test-rio",
+      kind: "trial" as const,
+      name: "RIO trial",
+      tldr: "Plain summary.",
+      summary: "Summary.",
+      asOf: "2026-12-10",
+      phase: "2" as const,
+      setting: "Primary TNBC window of opportunity",
+      registrations: [{ registry: "EudraCT", id: "2014-003319-12" }],
+      eligibility: { scope: "single-tumor-type" as const, diseaseDefinition: "Primary TNBC or BRCA1/2 mutant breast cancer" },
+    };
+    expect(TrialSchema.safeParse(sampleTrial).success).toBe(true);
+  });
+
+  it("supports time-not-stated rates, not-estimable strata, censored bounds, event counts, score differences and paper endpoint metadata", () => {
+    expect(numericText("no dose-limiting toxicities")).toContain("0");
+    expect(numericText("no evidence of benefit")).not.toContain("0");
+    const src = { section: "full-text" as const, text: "96.8% vs 78.8%, n = 5, 64 events, >24 months, 2.7 points (-5.44 to 0.02; P = 0.02), MID 5.2 to 7.8, scale 0 to 4, 66.6% (n = 2), 10 years." };
+    expect(PaperResultSchema.safeParse({
+      kind: "landmark-rate",
+      endpoint: "Disease-free survival",
+      endpointType: "clinical",
+      population: "Cohort",
+      groupBasis: "measured-characteristic",
+      landmark: "time-not-stated",
+      followUp: { statistic: "maximum", value: 10, unit: "years" },
+      groups: [
+        { group: "Carrier", percent: 96.8 },
+        { group: "Score 1", percent: "not-estimable", n: 5 },
+      ],
+      source: src,
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      kind: "landmark-rate",
+      endpoint: "Disease-free survival",
+      population: "Cohort",
+      groupBasis: "single-group",
+      landmark: "time-not-stated",
+      groups: [{ group: "Score 1", percent: "not-estimable", confidenceInterval: { lower: 10, upper: 20 } }],
+      source: src,
+    }).success).toBe(false);
+
+    expect(PaperResultSchema.safeParse({
+      kind: "duration-bound",
+      endpoint: "Duration of response",
+      population: "Patients with CR",
+      groupBasis: "single-group",
+      unit: "months",
+      value: 24, relation: "greater-than",
+      source: src,
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      kind: "duration-bound",
+      endpoint: "Duration of response",
+      population: "Patients with CR",
+      groupBasis: "single-group",
+      unit: "months",
+      value: "not-reached", relation: "greater-than",
+      source: src,
+    }).success).toBe(false);
+
+    expect(PaperResultSchema.safeParse({
+      kind: "reported-percentage",
+      endpoint: "pCR",
+      endpointType: "surrogate",
+      population: "BRCA carriers",
+      groupBasis: "measured-characteristic",
+      assessment: "At surgery",
+      groups: [{ group: "BL1", percent: 66.6, numerator: 2 }],
+      source: src,
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      kind: "reported-percentage",
+      endpoint: "pCR",
+      population: "BRCA carriers",
+      groupBasis: "single-group",
+      assessment: "At surgery",
+      groups: [{ group: "BL1", percent: 66.6, numerator: 5, denominator: 2 }],
+      source: src,
+    }).success).toBe(false);
+
+    expect(PaperResultSchema.safeParse({
+      kind: "score-difference",
+      endpoint: "Health-related quality of life",
+      endpointType: "patient-reported",
+      population: "Patients evaluable for PROs",
+      groupBasis: "assigned-treatment",
+      instrument: "FACT-O TOI",
+      measureUnit: "points",
+      timepoint: "After 6 cycles",
+      itemScale: { min: 0, max: 4, higherIsBetter: true },
+      group: "Weekly paclitaxel",
+      referenceGroup: "Every-3-week paclitaxel",
+      difference: 2.7,
+      direction: "decrease",
+      confidenceInterval: { levelPercent: 97.5, lower: -5.44, upper: 0.02 },
+      minimalImportantDifference: { lower: 5.2, upper: 7.8 },
+      model: { type: "linear mixed-effects model", covariates: ["baseline score", "age"] },
+      hypothesisTest: { pValue: 0.02, relation: "equal" },
+      source: src,
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      kind: "score-difference",
+      endpoint: "QoL",
+      population: "Cohort",
+      groupBasis: "single-group",
+      instrument: "FACT-O TOI",
+      group: "A",
+      referenceGroup: "B",
+      difference: 2.7,
+      source: src,
+    }).success).toBe(false);
+
+    expect(PaperResultSchema.safeParse({
+      kind: "event-count", endpoint: "Overall survival", population: "Variant carriers",
+      groupBasis: "single-group", groups: [{ group: "Variant carriers", events: 6 }], source: src,
+    }).success).toBe(true);
+
+    const paper = graph().kind("paper")[0];
+    expect(PaperSchema.safeParse({
+      ...paper,
+      endpoints: [
+        { name: "pCR", role: "primary", endpointType: "surrogate", surrogateFor: "Event-free survival", definedBy: "prespecified", definition: "ypT0/is ypN0" },
+        { name: "EFS", role: "not-assessed", rationale: "Not yet mature at this analysis" },
+      ],
+      analysisStatus: { interim: true, prespecified: false, amendedAfterEnrolment: true, note: "Non-prespecified interim readout" },
+      safetyReporting: { status: "in-supplement", note: "Counts in Supplementary Table 1" },
+    }).success).toBe(true);
+  });
+
+  it("holds regression model details on tests and longitudinal summaries, clustering, decision curves, feature importances and cohort settings", () => {
+    const src = { section: "full-text" as const, text: "Adjusted p = 0.008; threshold probabilities exceeding 25%; PE reduction 0.286, ETS 0.233; 38,706 features from 14 patients; repeated 100 times." };
+
+    const adjustedTest = {
+      kind: "comparison-test" as const,
+      endpoint: "Pathological complete response",
+      population: "TNBC cohort",
+      groupBasis: "measured-characteristic" as const,
+      validation: "external" as const,
+      groups: ["LAR", "BL1"],
+      adjustment: "adjusted" as const,
+      model: { type: "logistic" as const, covariates: ["tumor size", "nodal involvement"] },
+      hypothesisTest: { pValue: 0.008, relation: "equal" as const },
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(adjustedTest).success).toBe(true);
+
+    const interaction = {
+      kind: "interaction-test" as const,
+      endpoint: "Pathological complete response",
+      population: "TNBC cohort",
+      groupBasis: "assigned-treatment" as const,
+      contrast: "Bevacizumab versus no bevacizumab",
+      modifier: "BRCA1/2 mutation status",
+      model: { type: "logistic" as const, covariates: ["BRCA1/2 mutation status", "treatment arm"], interactionTerms: ["BRCA1/2 mutation status by treatment arm"] },
+      hypothesisTest: { pValue: 0.008, relation: "equal" as const },
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(interaction).success).toBe(true);
+
+    const longitudinal = {
+      kind: "continuous-summary" as const,
+      endpoint: "QLQ-C30 global health status",
+      population: "KEYNOTE-522 PRO set",
+      groupBasis: "assigned-treatment" as const,
+      measure: "LS mean change",
+      model: { type: "longitudinal" as const, name: "constrained longitudinal data analysis", covariates: ["stratification stratum"], interactionTerms: ["treatment by time point"] },
+      groups: [{ group: "Pembrolizumab", summary: { statistic: "mean" as const, value: 0.286 } }],
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(longitudinal).success).toBe(true);
+
+    const clusteredCorr = {
+      kind: "correlation" as const,
+      variables: ["ESTIMATE immune score", "ESTIMATE stromal score"] as [string, string],
+      population: "Spatial features",
+      analysisUnit: "features" as const,
+      clustering: { within: "patients" as const, count: 14, accountedFor: false },
+      coefficient: "not-stated" as const,
+      value: 0.286,
+      n: 38706,
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(clusteredCorr).success).toBe(true);
+    expect(unsourcedNumbers(clusteredCorr)).toEqual([]);
+
+    const dcaModel = {
+      kind: "model-discrimination" as const,
+      model: "MRI nomogram",
+      predictionTask: "pCR",
+      evaluationPopulation: "External test set",
+      evaluationUnit: "patient",
+      auroc: 0.286,
+      validation: "external" as const,
+      development: { resamples: 100 },
+      decisionCurve: { thresholdPercentMin: 25, minExclusive: true, outperforms: "treat-all and treat-none" },
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(dcaModel).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...dcaModel, decisionCurve: { outperforms: "treat-all" } }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...dcaModel, decisionCurve: { thresholdPercentMin: 50, thresholdPercentMax: 25, outperforms: "treat-all" } }).success).toBe(false);
+
+    expect(PaperResultSchema.safeParse({ ...dcaModel, decisionCurve: { minExclusive: true, thresholdPercentMax: 25, outperforms: "treat-all" } }).success).toBe(false);
+
+    const shap = {
+      kind: "feature-importance" as const,
+      model: "MRI nomogram",
+      predictionTask: "pCR",
+      population: "Training set",
+      method: "mean absolute SHAP value",
+      featuresEvaluated: 14,
+      features: [
+        { feature: "PE reduction", value: 0.286 },
+        { feature: "ETS", value: 0.233 },
+      ],
+      source: src,
+    };
+    expect(PaperResultSchema.safeParse(shap).success).toBe(true);
+    expect(unsourcedNumbers(shap)).toEqual([]);
+    expect(PaperResultSchema.safeParse({ ...shap, features: [{ feature: "PE reduction" }] }).success).toBe(false);
+
+    const cohortShape = PaperSchema.shape.cohorts.safeParse([
+      { name: "Discovery cohort", role: "discovery", n: 100, setting: "neoadjuvant" },
+      { name: "METABRIC", role: "external-validation", from: "METABRIC", setting: "adjuvant" },
+    ]);
+    expect(cohortShape.success).toBe(true);
+  });
+
+  it("validates differential-expression and pathway-enrichment results, including double-hyphen scientific notation", () => {
+    const de = {
+      kind: "differential-expression" as const,
+      assay: "rna-seq" as const,
+      comparison: "Y641-F mutant EZH2 versus control 4T-1 cells",
+      population: "4T-1 murine TNBC cell line",
+      analysisUnit: "cell-lines" as const,
+      groupBasis: "assigned-treatment" as const,
+      featuresTested: 21044,
+      totalSignificant: 2142,
+      upregulated: 805,
+      downregulated: 1337,
+      thresholds: "Log2FC +1, -1",
+      highlightedFeatures: [{ feature: "KRT14", direction: "up" as const, validated: true }],
+      source: {
+        section: "full-text" as const,
+        text: "a total of 21044 common genes were mapped... Volcano plot analysis of the differentially expressed genes (DEGs) with (Log2FC +1, -1, and p > 0.05) criteria revealed 2142 significant DEGs... Out of 2142 DEGs, 805 genes were significantly upregulated, and 1337 genes were significantly downregulated",
+      },
+    };
+    expect(PaperResultSchema.safeParse(de).success).toBe(true);
+    expect(unsourcedNumbers(de)).toEqual([]);
+    // Reject empty differential-expression (neither counts nor highlighted features)
+    expect(PaperResultSchema.safeParse({
+      ...de,
+      featuresTested: undefined,
+      totalSignificant: undefined,
+      upregulated: undefined,
+      downregulated: undefined,
+      highlightedFeatures: undefined,
+    }).success).toBe(false);
+    // Reject significant count exceeding tested count
+    expect(PaperResultSchema.safeParse({ ...de, featuresTested: 100, totalSignificant: 200 }).success).toBe(false);
+
+    const pe = {
+      kind: "pathway-enrichment" as const,
+      assay: "AmpliSeq RNA-seq",
+      comparison: "differential expression associated with pCR",
+      population: "eTNBC patients with baseline transcriptome profiling in WSG-ADAPT-TN",
+      groupBasis: "observed-outcome" as const,
+      geneSetSize: 121,
+      pathways: [
+        { name: "immune system processes", direction: "enriched" as const, adjustedP: 2.74e-10, adjustedPRelation: "equal" as const },
+        { name: "regulation of viral processes", direction: "enriched" as const, adjustedP: 3.09e-4, adjustedPRelation: "equal" as const },
+      ],
+      source: {
+        section: "full-text" as const,
+        text: "A gene network analysis on 121 genes whose differential expression was associated with pCR returned significant enrichment for immune system processes (adjusted p = 2.74 × 10^{--10}), regulation of viral processes (adjusted p = 3.09 × 10^{--4})",
+      },
+    };
+    expect(PaperResultSchema.safeParse(pe).success).toBe(true);
+    expect(unsourcedNumbers(pe)).toEqual([]);
+    expect(numericText("adjusted p = 2.74 × 10^{--10}")).toContain("2.74e-10");
+  });
+
+  it("validates geneSignatures, molecularClassifications and reanalysis cohorts on PaperSchema", () => {
+    const basePaper = {
+      id: "paper-test-omics",
+      kind: "paper" as const,
+      name: "Test omics paper",
+      tldr: "Short summary.",
+      summary: "Technical summary.",
+      asOf: "2026-12-10",
+      journal: "Example journal",
+      year: 2026,
+      authors: "Author A, et al.",
+      paperType: "translational" as const,
+      whatItMeans: "Meaning for readers.",
+      cohorts: [
+        { name: "Primary cohort", role: "discovery" as const, n: 65, unit: "patients" as const },
+        {
+          name: "Public TNBC scRNA-seq cohort",
+          role: "reanalysis" as const,
+          from: "Zhang et al., Cancer Cell 2021",
+          accession: "GSE169246",
+          repository: "GEO",
+          description: "Patients with TNBC undergoing anti-PD-L1 plus paclitaxel.",
+        },
+      ],
+      geneSignatures: [{
+        name: "PS:pCR",
+        geneCount: 5,
+        genes: ["APOBEC3C", "APOBEC3D", "LOC285972", "IL15", "UBN2"],
+        purpose: "Predict pCR after de-escalated neoadjuvant chemotherapy in early TNBC",
+        validatedIn: ["WSG-ADAPT-TN validation set (n = 68)"],
+      }],
+      molecularClassifications: [{
+        name: "TNBC tumour archetypes",
+        level: "tumour-subtype" as const,
+        basis: "pseudo-bulk cancer-cell scRNA-seq",
+        classCount: 4,
+        classes: [{
+          id: "ARC3",
+          label: "Interferon responsive",
+          markers: ["IFI27", "CXCL10", "HLA-DRA"],
+          targetIds: ["cxcl10", "hla-dra"],
+          mapsTo: "Lehmann immunomodulatory (IM)",
+          clinicalAssociation: "Associated with higher pCR and longer overall survival in METABRIC",
+        }],
+        validatedIn: ["METABRIC", "BrighTNess", "I-SPY2"],
+      }],
+    };
+    expect(PaperSchema.safeParse(basePaper).success).toBe(true);
+    const externalDataset = basePaper.cohorts[1];
+    expect(PaperSchema.safeParse({ ...basePaper, cohorts: [externalDataset] }).success).toBe(true);
+    expect(PaperSchema.safeParse({ ...basePaper, cohorts: [basePaper.cohorts[0]] }).success).toBe(false);
+    expect(PaperSchema.safeParse({
+      ...basePaper,
+      cohorts: [externalDataset, { name: "Training", role: "training" }],
+    }).success).toBe(false);
+    // Reject molecularClassification with neither classCount nor classes
+    expect(PaperSchema.safeParse({
+      ...basePaper,
+      molecularClassifications: [{ name: "Empty", level: "other", basis: "scRNA-seq" }],
+    }).success).toBe(false);
+  });
+
+  it("validates relative changes, pharmacokinetics, perturbations, tissue-area units and preclinical paper specifications", () => {
+    const fold = {
+      kind: "relative-change" as const,
+      endpoint: "Granzyme B PET mean standardized uptake value",
+      population: "4T1 orthotopic tumours in BALB/c mice",
+      analysisUnit: "tumours" as const,
+      groupBasis: "observed-outcome" as const,
+      measure: "SUVmean",
+      scale: "fold-change" as const,
+      direction: "increase" as const,
+      value: 3,
+      group: "Responding tumours",
+      comparator: "Non-responding tumours",
+      timepoint: "Day 6",
+      hypothesisTest: { pValue: 0.03, relation: "equal" as const },
+      source: { section: "full-text" as const, text: "By day six, in 4T1 tumors, SUVmean was 3x higher (p = 0.03)" },
+    };
+    expect(PaperResultSchema.safeParse(fold).success).toBe(true);
+    expect(unsourcedNumbers(fold)).toEqual([]);
+
+    const pkRange = {
+      kind: "pharmacokinetics" as const,
+      agent: "CD276 mAb-MMAF/IMQ",
+      parameter: "half-life" as const,
+      population: "4T1 xenografted BALB/cJ mice",
+      analysisUnit: "animals" as const,
+      dose: "6.48 to 16.66 mg/kg",
+      range: { lower: 1.21, upper: 2.99 },
+      unit: "days",
+      source: { section: "full-text" as const, text: "The calculated PK values include t1/2 = 1.21 to 2.99 days" },
+    };
+    expect(PaperResultSchema.safeParse(pkRange).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...pkRange, unit: undefined }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pkRange, range: undefined }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pkRange, range: { lower: 3, upper: 1 } }).success).toBe(false);
+
+    const pkCourse = {
+      kind: "pharmacokinetics" as const,
+      agent: "cMET CAR T cells",
+      parameter: "time-course" as const,
+      measure: "cMET CAR mRNA to CD3 mRNA ratio x 100",
+      population: "Treated trial patients",
+      specimen: "peripheral blood",
+      unit: "ratio x 100",
+      timeCourse: [
+        { timepoint: "Day 0 Pre", subject: "1", detected: false },
+        { timepoint: "Day 0 1h Post", subject: "1", value: 0.06, detected: true },
+        { timepoint: "Day 25", detectable: 0, evaluable: 4 },
+      ],
+      source: { section: "full-text" as const, location: "Table 4", text: "Subject 1: Pre ND, 1h Post 0.06; Day 25: 0 of 4 detectable" },
+    };
+    expect(PaperResultSchema.safeParse(pkCourse).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      ...pkCourse, timeCourse: [{ timepoint: "Day 25", detectable: 5, evaluable: 4 }],
+    }).success).toBe(false);
+
+    const perturbed = {
+      ...pick("32644110", "median-time-to-event"),
+      perturbation: [{ group: "Depleted", target: "CD8+ T cells", method: "antibody-depletion" as const, role: "loss-of-function" as const }],
+    };
+    expect(PaperResultSchema.safeParse(perturbed).success).toBe(true);
+
+    const tissueDist = {
+      kind: "categorical-distribution" as const,
+      endpoint: "ATP5A1 IHC staining",
+      population: "MDA-MB-231 xenograft sections",
+      analysisUnit: "tissue-area" as const,
+      groupBasis: "assigned-treatment" as const,
+      categories: ["High positive or positive", "Low positive or negative"],
+      ordered: true,
+      groups: [{ group: "DET", counts: [{ category: "High positive or positive", percent: 8.9 }, { category: "Low positive or negative", percent: 91.1 }] }],
+      source: { section: "full-text" as const, text: "8.9% and 91.1% for DET" },
+    };
+    expect(PaperResultSchema.safeParse(tissueDist).success).toBe(true);
+
+    const paperCheck = PaperSchema.safeParse({
+      id: "paper-test-preclinical",
+      kind: "paper",
+      name: "Test preclinical paper",
+      tldr: "Short summary.",
+      summary: "Technical summary.",
+      status: "established",
+      asOf: "2026-12-10",
+      journal: "Test Journal",
+      year: 2025,
+      authors: "Author A, et al.",
+      paperType: "basic",
+      whatItMeans: "Shows the schema accepts preclinical specifications.",
+      productSpecifications: [{
+        name: "Test CAR-T",
+        modality: "car-t",
+        targets: ["ROR1"],
+        binder: "R12 rabbit scFv",
+        domains: ["4-1BB", "CD3zeta"],
+        vectorOrConjugation: "lentivirus",
+        cellSource: "autologous 1:1 CD8:CD4 T cells",
+        modifications: ["EGFRt"],
+      }],
+      mechanisticClaims: [{
+        from: "Olaparib",
+        to: "cGAS/STING pathway",
+        relation: "activates",
+        evidence: ["knockout", "pharmacological"],
+        model: "K14 murine TNBC cells",
+      }],
+      preclinicalSafety: [{
+        agent: "mCAR.SynNotch",
+        model: "B-hTROP2 humanized mice",
+        readouts: ["body weight", "lung histopathology"],
+        outcome: "no-toxicity-observed",
+        finding: "No weight loss or lung inflammation observed.",
+        onTargetOffTumourAssessed: true,
+      }],
+    });
+    expect(paperCheck.success).toBe(true);
+  });
+
+  it("holds paper-level provenance: sponsor roles, competing interests, data access, registrations, related trials, unshown claims and limitations", () => {
+    const basePaper = {
+      id: "paper-provenance-test",
+      kind: "paper" as const,
+      name: "Provenance test article",
+      tldr: "Plain summary.",
+      summary: "Technical summary.",
+      asOf: "2026-12-10",
+      journal: "Test Journal",
+      year: 2025,
+      authors: "Author A, et al.",
+      paperType: "basic" as const,
+      whatItMeans: "What it means.",
+    };
+    expect(PaperSchema.safeParse({
+      ...basePaper,
+      fundedBy: {
+        sources: ["Sponsor Co"],
+        industry: true,
+        sponsorRole: { involved: true, roles: ["design", "analysis", "writing", "proprietary-platform"], note: "Sponsor employees designed and analysed the study." },
+      },
+      dataAvailability: "not-shared",
+      dataAccess: { restrictionReason: "Industry alliance restricts sharing raw data.", materialsAvailability: "mta-required" },
+      competingInterests: {
+        status: "declared",
+        items: [{ kind: "patent", party: "Sponsor Co", companyId: "gritstone", authors: "Author A", scope: "this-study", detail: "Pending patent on platform." }],
+      },
+      registrations: [
+        { id: "NCT03060356", registry: "ClinicalTrials.gov", statedIn: "abstract", conflictsWith: "NCT01837602" },
+        { id: "NCT01837602", registry: "ClinicalTrials.gov", statedIn: "methods", conflictsWith: "NCT03060356", note: "Abstract and Methods cite different NCT identifiers." },
+      ],
+      relatedTrials: [{ registration: "NCT06082557", relation: "warns", note: "Preclinical humanized-mouse model showed lethal lung toxicity." }],
+      unshownClaims: [{ claim: "Anti-PD1 did not improve in vivo efficacy in a pilot experiment.", status: "data-not-shown", quote: "anti-PD1 blocking antibody in vivo did not enhance the efficacy (data not shown)." }],
+      studyLimitations: [{ kind: "retrospective" }, { kind: "regimen-generalizability", detail: "Not tested with checkpoint-inhibitor chemoimmunotherapy." }],
+    }).success).toBe(true);
+
+    expect(PaperSchema.safeParse({ ...basePaper, dataAvailability: "in-article", competingInterests: { status: "none-declared" }, fundedBy: { sources: ["Public Grant"], industry: false, sponsorRole: { involved: false } } }).success).toBe(true);
+
+    // Refinements reject inconsistent provenance states.
+    expect(PaperSchema.safeParse({ ...basePaper, fundedBy: { sources: ["Public Grant"], industry: false, sponsorRole: { involved: false, roles: ["design"] } } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, competingInterests: { status: "declared" } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, competingInterests: { status: "none-declared", items: [{ kind: "patent" }] } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, dataAccess: {} }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, relatedTrials: [{ relation: "warns", note: "Missing trial link." }] }).success).toBe(false);
+  });
+
+  it("supports schema-friction extensions for continuous summaries, comparison tests, diagnostic subgroups and cohort composition", () => {
+    // 1. continuous-summary: unsigned change direction, per-group hypothesis tests and difference-only model summaries.
+    const cs = pick("38211606", "continuous-summary") ?? all.map(({ r }) => r).find((r): r is Extract<PaperResult, { kind: "continuous-summary" }> => r.kind === "continuous-summary")!;
+    expect(PaperResultSchema.safeParse({
+      ...cs,
+      groupBasis: "assigned-treatment",
+      referenceGroup: "Control",
+      groups: [
+        { group: "Control", summary: { statistic: "mean", value: 100 } },
+        { group: "Vaccine", summary: { statistic: "mean", value: 36, direction: "decrease" }, hypothesisTest: { pValue: 0.0001, relation: "less-than" } },
+      ],
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({
+      ...cs,
+      groupBasis: "assigned-treatment",
+      referenceGroup: "Missing group",
+      groups: [{ group: "Control", summary: { statistic: "mean", value: 100 } }],
+    }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({
+      ...cs,
+      groupBasis: "assigned-treatment",
+      groups: undefined,
+      difference: { value: 2.7, direction: "decrease", comparison: "Weekly versus every 3 weeks", confidenceInterval: { levelPercent: 97.5, lower: -5.44, upper: 0.02 } },
+      hypothesisTest: { pValue: 0.02, relation: "equal" },
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...cs, groups: undefined, difference: undefined }).success).toBe(false);
+
+    // 2. comparison-test: referenceGroup and groupSizes must name compared groups.
+    const ct = all.map(({ r }) => r).find((r): r is Extract<PaperResult, { kind: "comparison-test" }> => r.kind === "comparison-test")!;
+    expect(PaperResultSchema.safeParse({
+      ...ct,
+      groups: ["Control", "Treated"],
+      referenceGroup: "Control",
+      groupSizes: [{ group: "Control", n: 6 }, { group: "Treated", n: 6 }],
+    }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...ct, groups: ["Control", "Treated"], referenceGroup: "Other" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...ct, groups: ["Control", "Treated"], groupSizes: [{ group: "Other", n: 6 }] }).success).toBe(false);
+
+    // 3. diagnostic-accuracy: optional subgroup with formation basis.
+    const da = all.map(({ r }) => r).find((r): r is Extract<PaperResult, { kind: "diagnostic-accuracy" }> => r.kind === "diagnostic-accuracy")!;
+    expect(PaperResultSchema.safeParse({
+      ...da,
+      subgroup: { definition: "Residual cancer burden category 3", basis: "observed-outcome" },
+    }).success).toBe(true);
+
+    // 4. PaperSchema: cohorts[].role "study" and populationComposition.
+    const samplePaper = graph().kind("paper")[0];
+    expect(PaperSchema.safeParse({
+      ...samplePaper,
+      cohorts: [
+        { name: "Phase Ib trial cohort", role: "study-cohort", n: 29 },
+        { name: "Contemporaneous ESBC cohort", role: "comparison", n: 29 },
+      ],
+      populationComposition: [
+        { label: "ERBB2-positive invasive breast cancer", n: 29, percent: 58, cancerId: "breast-her2-positive" },
+        { label: "Triple-negative invasive breast cancer", n: 21, percent: 42, cancerId: "tnbc" },
+      ],
+    }).success).toBe(true);
+    expect(PaperSchema.safeParse({
+      ...samplePaper,
+      populationComposition: [{ label: "Only one group", n: 10 }],
+    }).success).toBe(false);
+  });
+
+  it("holds effect-modification claims and stated comparisons without overstating them", () => {
+    // Synthetic schema fixtures exercise combinations of fields.
+    const claim = {
+      kind: "effect-modification-claim",
+      endpoint: "Pathological complete response",
+      population: "Stage I to III triple-negative breast cancer",
+      groupBasis: "received-treatment",
+      contrast: "Carboplatin versus platinum-free neoadjuvant chemotherapy",
+      modifier: "Deleterious germline BRCA1/2 mutation",
+      modifierBasis: "measured-characteristic",
+      strata: ["BRCA1/2 mutation", "No BRCA1/2 mutation"],
+      claim: "differs",
+      support: "separate-stratum-tests",
+      subgroup: { definition: "Germline BRCA1/2 carriers", basis: "measured-characteristic", containedIn: "Stage I to III triple-negative breast cancer" },
+      source: { section: "full-text", text: "Among patients with a deleterious germline BRCA1/2 mutation, 17 (65.4%) out of 26 patients who received carboplatin achieved pCR." },
+    };
+    expect(PaperResultSchema.safeParse(claim).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...claim, statedSignificance: "significant" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...claim, groupBasis: "single-group" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...claim, hypothesisTest: { pValue: 0.2 } }).success).toBe(false);
+
+    const stated = {
+      kind: "stated-comparison",
+      endpoint: "Immune cluster area",
+      population: "Spatial transcriptomics cohort",
+      groupBasis: "measured-characteristic",
+      groupAscertainment: "self-reported",
+      groups: [{ group: "Caucasian samples", n: 7 }, { group: "African American samples", n: 7 }],
+      direction: "Higher IC3 area in Caucasian samples",
+      statedSignificance: "significant",
+      numbersIn: "Figure 7B",
+      testNamed: "Wilcoxon rank-sum test",
+      source: { section: "full-text", text: "Furthermore, Caucasian samples contained significantly more IC3 by area, whereas AA samples contained more IC5 by area (Fig. 7B)." },
+    };
+    expect(PaperResultSchema.safeParse(stated).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...stated, groups: [stated.groups[0]] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...stated, hypothesisTest: { pValue: 0.01 } }).success).toBe(false);
+  });
+
+  it("distinguishes biomarker roles, external comparators, unstated ratio directions, group sizes and percentage ranges", () => {
+    const pcr = {
+      kind: "reported-percentage",
+      endpoint: "Pathologic complete response",
+      population: "Evaluable patients",
+      groupBasis: "single-group",
+      assessment: "At surgery",
+      groups: [{ group: "Chemoimmunotherapy", percent: 58 }],
+      biomarkerRole: { supports: "single-regimen-association", describedAs: "predictive", limitStated: true },
+      externalComparator: {
+        description: "Historical chemotherapy control",
+        basis: "assumed-in-design",
+        value: 50,
+        unit: "percent",
+        targetDifference: 15,
+        statedDifference: 8,
+        authorsConclusion: "target-not-met",
+      },
+      source: { section: "full-text", text: "pCR was 58% versus 50% historical control; 8% improvement did not reach the 15% target." },
+    } as const;
+    expect(PaperResultSchema.safeParse(pcr).success).toBe(true);
+    expect(unsourcedNumbers(PaperResultSchema.parse(pcr))).toEqual([]);
+    expect(PaperResultSchema.safeParse({
+      ...pcr, externalComparator: { ...pcr.externalComparator, range: { lower: 40, upper: 60 } },
+    }).success).toBe(false);
+
+    const rangePct = {
+      kind: "reported-percentage",
+      endpoint: "Tumor reduced to half size or less",
+      population: "Xenografted tumors",
+      groupBasis: "assigned-treatment",
+      assessment: "Across two donor experiments",
+      groups: [
+        { group: "UCARTM1", percent: 40 },
+        { group: "UCARTM1-delta-TGFBR2", percentRange: { lower: 60, upper: 75 } },
+      ],
+      source: { section: "full-text", text: "40% of tumors versus 60 to 75% of tumors." },
+    };
+    expect(PaperResultSchema.safeParse(rangePct).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...rangePct, groups: [{ group: "UCARTM1", percent: 40, percentRange: { lower: 40, upper: 50 } }] }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...rangePct, groups: [{ group: "UCARTM1", percentRange: { lower: 75, upper: 60 } }] }).success).toBe(false);
+
+    const hr = {
+      ...pick("35139274", "relative-effect"),
+      group: "SUVmax > 2.3 versus <= 2.3 (reference not stated)",
+      referenceGroup: "not-stated",
+      direction: "Higher PFS with SUVmax > 2.3",
+    };
+    expect(PaperResultSchema.safeParse(hr).success).toBe(true);
+
+    const cmp = {
+      kind: "comparison-test",
+      endpoint: "Alteration frequency",
+      population: "Metastatic versus primary TNBC",
+      groupBasis: "measured-characteristic",
+      groups: ["Metastatic cfDNA", "Primary TNBC"],
+      groupSizes: [{ group: "Metastatic cfDNA", n: 101 }, { group: "Primary TNBC", n: 433 }],
+      hypothesisTest: { pValue: 0.05, relation: "less-than", test: "Fisher's exact test" },
+      source: { section: "full-text", text: "101 metastatic versus 433 primary tumors, Fisher's exact P < 0.05." },
+    };
+    expect(PaperResultSchema.safeParse(cmp).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...cmp, groupSizes: [{ group: "Other", n: 10 }] }).success).toBe(false);
+
+    const diag = {
+      kind: "diagnostic-accuracy",
+      test: "ddPCR ctDNA at T1",
+      referenceStandard: "Relapse",
+      population: "RCB 3 patients",
+      subgroup: { definition: "RCB 3", basis: "measured-characteristic", containedIn: "All T1 patients" },
+      measures: [{ measure: "sensitivity", percent: 100 }],
+      source: { section: "full-text", text: "100% sensitivity in RCB 3." },
+    };
+    expect(PaperResultSchema.safeParse(diag).success).toBe(true);
+
+    const corr = {
+      kind: "correlation",
+      variables: ["TmS", "Immune score"],
+      population: "TCGA TNBC",
+      subgroup: { definition: "European ancestry only", basis: "measured-characteristic", containedIn: "TCGA TNBC" },
+      coefficient: "spearman",
+      value: 0.5,
+      source: { section: "full-text", text: "Spearman r = 0.50 in TCGA European ancestry." },
+    };
+    expect(PaperResultSchema.safeParse(corr).success).toBe(true);
   });
 });

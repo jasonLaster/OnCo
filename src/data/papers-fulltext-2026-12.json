@@ -322,6 +322,18 @@
   ],
   "journals": [
    "jco-precision-oncology"
+  ],
+  "cohortOverlap": [
+   {
+    "paper": "Musall et al.",
+    "nPatients": 45,
+    "percent": 17
+   },
+   {
+    "paper": "Panthi et al.",
+    "nPatients": 85,
+    "percent": 32
+   }
   ]
  },
  {
@@ -457,7 +469,20 @@
     "Cancer Research UK and the British Columbia Cancer Agency Branch (METABRIC data)"
    ],
    "industry": false
-  }
+  },
+  "mechanisticClaims": [
+   {
+    "from": "Immunoproteasome subunit PSMB8 (beta-5i) dependence",
+    "to": "Sensitivity of basal-like i-proteasome-high TNBC cell lines to proteasome inhibition and PSMB8 depletion",
+    "relation": "requires",
+    "evidence": [
+     "knockdown",
+     "pharmacological",
+     "correlative"
+    ],
+    "model": "Panel of basal-like and luminal breast cancer cell lines (48 h PSMB8 versus PSMB5 siRNA and bortezomib/carfilzomib)"
+   }
+  ]
  },
  {
   "id": "paper-aguilar-mahecha-pre-post-neoadjuvant-mutational-spectrum-genes-2023",
@@ -481,7 +506,8 @@
    "TP53 was mutated in 84% of patients (22/26); the next most mutated genes, MAGI2 and NOTCH1, were mutated in four patients each.",
    "Among 10 matched pairs, 83% of variants were shared, 10% were lost and 7% were gained between pre- and post-chemotherapy samples.",
    "Responder tumors lost or gained an average 12% of variants versus 2% for non-responders (p < 0.05, unpaired t-test).",
-   "In four patients, post-chemotherapy tumors contained an average 87% of the variants seen in metastases, versus 74% for pre-chemotherapy tumors."
+   "In four patients, post-chemotherapy tumors contained an average 87% of the variants seen in metastases, versus 74% for pre-chemotherapy tumors.",
+   "In pretreatment tumours, the authors found recurrent COL1A2 and PRMD15 mutations in the chemosensitive group. They also reported PALB2 among sensitive tumours and BRCA1, ATR, ARID1A and XRCC3 among resistant tumours. These are exploratory group observations."
   ],
   "whatItMeans": "Exome-level DNA changes did not provide a simple marker of chemotherapy resistance and changed little during treatment, which argues against new resistance mutations as the main mechanism. A residual tumor may be a better guide to a later metastasis than the original biopsy, but this rests on four patients.",
   "caveats": [
@@ -572,13 +598,24 @@
    "arms": [
     {
      "name": "No immunotherapy",
-     "medianFollowUpMonths": 74.2
+     "medianFollowUpMonths": 74.2,
+     "spread": {
+      "type": "iqr",
+      "lower": 22.9,
+      "upper": 76.1
+     }
     },
     {
      "name": "Immunotherapy",
-     "medianFollowUpMonths": 29.2
+     "medianFollowUpMonths": 29.2,
+     "spread": {
+      "type": "iqr",
+      "lower": 24.9,
+      "upper": 33.4
+     }
     }
-   ]
+   ],
+   "method": "reverse-kaplan-meier"
   },
   "findings": [
    "pCR was 66.2% (43 of 65) with neoadjuvant pembrolizumab plus chemotherapy versus 9.2% (6 of 65) with chemotherapy alone, p < 0.001.",
@@ -661,6 +698,27 @@
     "No external funding"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "retrospective": true,
+    "assignmentNote": "A comparator group of patients treated with standard neoadjuvant chemotherapy alone was selected from earlier years (2015--2019) and overlapping years (2019--2022)."
+   },
+   "arms": [
+    {
+     "name": "Chemotherapy alone",
+     "role": "active-comparator",
+     "description": "Anthracycline and taxane chemotherapy",
+     "period": "2015 to 2019 and 2019 to 2022"
+    },
+    {
+     "name": "Pembrolizumab plus chemotherapy",
+     "role": "experimental",
+     "description": "Carboplatin and paclitaxel followed by anthracycline-based therapy, with pembrolizumab across phases"
+    }
+   ]
   }
  },
  {
@@ -792,13 +850,15 @@
    "A 30-gene TIL-derived panel gave AUROC 0.771 in internal cross-validation on 170 patients (GSE25066) and 0.772 on a combined 194-patient microarray validation set.",
    "Performance varied by dataset: AUROC 0.64 on GSE106977 (119 patients) and 0.736 on the RNA-seq set GSE163882 (90 patients), where the best model differed from the derivation model.",
    "Five hub genes (FOXM1, CCNB1, CCNA2, TOP2A, BIRC5) were associated with poorer relapse-free survival when highly expressed, e.g. FOXM1 hazard ratio 1.65 (95% CI 1.49-1.83).",
-   "High mean expression of the 30-gene panel was associated with better relapse-free survival in 220 TNBC patients (HR 0.52, log-rank P = 0.011)."
+   "High mean expression of the 30-gene panel was associated with better relapse-free survival in 220 TNBC patients (HR 0.52, log-rank P = 0.011).",
+   "The authors used the Matthews correlation coefficient to tune the classifier and its threshold. They used 1000 iterations of sampling with replacement for validation intervals."
   ],
   "whatItMeans": "Immune-cell genes measured before chemotherapy carry some signal about chemotherapy response in triple-negative breast cancer, and the signal is modest and varies by dataset. The panel is a research hypothesis, not a test, until it is validated on new patients with a fixed model.",
   "caveats": [
    "Training signature came from only 8 patients' single cells, and the gene panel was selected in one microarray dataset and then validated in four to five others with different platforms and regimens.",
    "The best model was selected among 252 combinations, and for the RNA-seq set a different model was reported as best on that same validation set, which inflates apparent external performance.",
-   "The full text read is the bioRxiv preprint; the published abstract describes an 80-gene signature and eleven cohorts, so numbers may differ in the final version."
+   "The full text read is the bioRxiv preprint; the published abstract describes an 80-gene signature and eleven cohorts, so numbers may differ in the final version.",
+   "The external survival analysis reports opposite directions for the panel and individual hub genes. The panel estimate has no stated interval or reference group."
   ],
   "sampleFlow": [
    {
@@ -909,7 +969,57 @@
   "technologies": [
    "rna-seq"
   ],
-  "journals": []
+  "journals": [],
+  "geneSignatures": [
+   {
+    "name": "30-gene chemotherapy response panel",
+    "geneCount": 30,
+    "genes": [
+     "NOL7",
+     "HAT1",
+     "VEGFA",
+     "NFIB",
+     "S100B",
+     "DEPDC1",
+     "STAT3",
+     "S100P",
+     "NPY1R",
+     "GSR",
+     "SEC13",
+     "TFG",
+     "CCT5",
+     "CRIM1",
+     "SFRP1",
+     "GNG12",
+     "TMEM14B",
+     "PTPRC",
+     "CDKN2A",
+     "E2F3",
+     "IGFBP4",
+     "CLDN3",
+     "RPL31",
+     "MCM3",
+     "SAA1",
+     "CXCL11",
+     "LY6E",
+     "DEK",
+     "HLA-DPA1",
+     "CBX6"
+    ],
+    "targetIds": [
+     "nfib",
+     "s100b",
+     "stat3",
+     "gsr",
+     "tfg",
+     "ptprc",
+     "cdkn2a",
+     "dek"
+    ],
+    "purpose": "Model response to neoadjuvant chemotherapy in TNBC",
+    "derivation": "Single-cell analysis of samples from 8 patients. Intersection with 579 literature-derived genes yielded 226 candidates. Cross-validation and rank aggregation selected the stable panel."
+   }
+  ]
  },
  {
   "id": "paper-bassiouni-spatial-transcriptomics-tnbc-architecture-cancer-res-2023",
@@ -935,7 +1045,8 @@
   "caveats": [
    "Small cohort (14 patients in the reference set); 11 of 14 reference tumours had no neoadjuvant treatment while 6 of 8 validation tumours did.",
    "Authors note that socioeconomic and environmental factors are not considered and that the validation cohort was entirely African American, so race differences were not tested there.",
-   "Each spatial feature covers about 5 to 10 cells, so cell type composition is inferred computationally."
+   "Each spatial feature covers about 5 to 10 cells, so cell type composition is inferred computationally.",
+   "The Welch comparison of hypoxia scores counts spatial features within patients. Its sample sizes describe features, and the figure legend gives no patient-level adjustment."
   ],
   "sampleFlow": [
    {
@@ -1028,7 +1139,76 @@
     "National Cancer Institute (J.D. Carpten)"
    ],
    "industry": true
-  }
+  },
+  "studyDesign": {
+   "sampleSize": {
+    "multiplicityControl": "Spatial join-count analysis used no multiplicity correction and applied a stringent z-score cutoff of ±3."
+   }
+  },
+  "molecularClassifications": [
+   {
+    "name": "Integrated clusters",
+    "level": "spatial-cluster",
+    "basis": "Graph-based clustering of integrated spatial transcriptomic features",
+    "classCount": 9,
+    "classes": [
+     {
+      "id": "IC1",
+      "label": "Tumour",
+      "markers": [
+       "ribosomal genes"
+      ]
+     },
+     {
+      "id": "IC2",
+      "label": "Tumour",
+      "markers": [
+       "mitochondrial genes"
+      ]
+     },
+     {
+      "id": "IC3",
+      "label": "Likely stromal-immune",
+      "markers": [
+       "immunoglobulin genes"
+      ]
+     },
+     {
+      "id": "IC4",
+      "label": "Tumour"
+     },
+     {
+      "id": "IC5",
+      "label": "Tumour",
+      "markers": [
+       "NDRG1"
+      ]
+     },
+     {
+      "id": "IC6",
+      "label": "Likely stromal-immune"
+     },
+     {
+      "id": "IC7",
+      "label": "Likely stromal-immune",
+      "markers": [
+       "collagens"
+      ]
+     },
+     {
+      "id": "IC8",
+      "label": "Tumour"
+     },
+     {
+      "id": "IC9",
+      "label": "Tumour",
+      "markers": [
+       "IFIT1"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "paper-blenman-durvalumab-nab-paclitaxel-predictive-markers-basal-tnbc-clin-cancer-res-2022",
@@ -1138,7 +1318,89 @@
     "H.W. & J. Hector Foundation (M82)"
    ],
    "industry": false
-  }
+  },
+  "sampleFlow": [
+   {
+    "stage": "Leading-edge genes with expression data in GeparNuevo",
+    "n": 36,
+    "unit": "features"
+   }
+  ],
+  "dataAccess": {
+   "accessions": [
+    "dbGaP PRJNA558949"
+   ],
+   "restrictionReason": "Yale clinical trial whole-exome and transcriptomic data are in controlled-access dbGaP; GeparNuevo data require application through the German Breast Group."
+  },
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "personal-fees",
+     "party": "AstraZeneca",
+     "companyId": "astrazeneca",
+     "authors": "A. Silber",
+     "scope": "this-study",
+     "detail": "Personal fees from AstraZeneca during the conduct of the study."
+    },
+    {
+     "kind": "research-funding",
+     "party": "AstraZeneca",
+     "companyId": "astrazeneca",
+     "authors": "L. Pusztai",
+     "scope": "this-study",
+     "detail": "Grants and personal fees from AstraZeneca during the conduct of the study; personal fees and other support from Pfizer, Merck, Novartis, Bristol-Myers Squibb, Genentech, Seagen, Syndax, Personalis and Natera outside the submitted work."
+    },
+    {
+     "kind": "consulting-or-advisory",
+     "party": "CDI Labs",
+     "authors": "K.R.M. Blenman",
+     "detail": "Scientific advisory board membership at CDI Labs."
+    },
+    {
+     "kind": "patent",
+     "authors": "T. Karn",
+     "detail": "Patent EP18209672 pending."
+    },
+    {
+     "kind": "patent",
+     "authors": "C. Denkert",
+     "detail": "Patent WO2020109570A1 pending; personal fees from MSD Oncology, Daiichi Sankyo, Molecular Health, AstraZeneca, Merck, Roche and Eli Lilly and Company, and grants from Myriad and German Breast Group outside the submitted work."
+    },
+    {
+     "kind": "patent",
+     "authors": "B.V. Sinn",
+     "detail": "Patent PCT/EP2019/083124 pending."
+    },
+    {
+     "kind": "royalties",
+     "party": "Rarecyte",
+     "authors": "D.L. Rimm",
+     "scope": "outside-submitted-work",
+     "detail": "Patent for Rarecyte with royalties paid; grants and personal fees from Amgen, AstraZeneca, Cepheid, Konica-Minolta, Eli Lilly and Company, NexiCure and other diagnostic and pharmaceutical companies outside the submitted work."
+    },
+    {
+     "kind": "patent",
+     "authors": "S. Loibl",
+     "scope": "outside-submitted-work",
+     "detail": "Pending and issued patents (EP14153692.0, EP21152186.9, EP15702464.7, EP19808852.8) and Digital Ki67 Evaluator with royalties paid; grants and support from AstraZeneca, AbbVie, Celgene, Daiichi Sankyo, Gilead, Novartis, Pfizer, Roche and others outside the submitted work."
+    }
+   ]
+  },
+  "registrations": [
+   {
+    "id": "NCT02489448",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "methods",
+    "note": "Yale single-arm discovery trial."
+   },
+   {
+    "id": "NCT02685059",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "methods",
+    "note": "GeparNuevo randomized validation trial."
+   }
+  ]
  },
  {
   "id": "paper-botticelli-rome-tissue-liquid-biopsy-concordance-clin-cancer-res-2025",
@@ -1254,6 +1516,56 @@
   },
   "trials": [
    "nct04591431"
+  ],
+  "studyDesign": {
+   "sampleSize": {
+    "prespecified": false,
+    "assumption": "Exploratory subgroup analysis without predefined power calculations or significance thresholds"
+   },
+   "eligibility": {
+    "scope": "tumor-agnostic",
+    "stage": "Advanced or metastatic",
+    "ageRange": {
+     "min": 18
+    },
+    "inclusion": [
+     "Inoperable solid tumors regardless of histology"
+    ],
+    "relevantSubgroupReported": false,
+    "cancerMix": [
+     {
+      "cancer": "Breast cancer",
+      "n": 40
+     }
+    ]
+   },
+   "arms": [
+    {
+     "name": "Tailored treatment",
+     "role": "experimental",
+     "kind": "strategy",
+     "description": "Targeted therapy or immunotherapy selected by molecular target",
+     "crossover": {
+      "allowed": true,
+      "trigger": "Progression on initial treatment"
+     }
+    },
+    {
+     "name": "Standard care",
+     "role": "active-comparator",
+     "kind": "strategy",
+     "crossover": {
+      "allowed": true,
+      "trigger": "Progression on initial treatment"
+     }
+    }
+   ]
+  },
+  "endpoints": [
+   {
+    "name": "Objective response rate",
+    "definition": "Eligibility required measurable or evaluable disease under RECIST v1.1 or immune-related response criteria. The publication does not identify the criterion applied to each response."
+   }
   ]
  },
  {
@@ -1341,6 +1653,30 @@
   },
   "trials": [
    "nct01167712"
+  ],
+  "endpoints": [
+   {
+    "name": "Progression-free survival",
+    "role": "primary",
+    "endpointType": "clinical",
+    "definition": "Disease progression by RECIST 1.1, deterioration or CA-125 rise by Gynecologic Cancer Inter-Group criteria, or death"
+   },
+   {
+    "name": "Overall survival",
+    "role": "secondary",
+    "endpointType": "clinical"
+   },
+   {
+    "name": "Health-related quality of life (FACT-O TOI)",
+    "role": "secondary",
+    "endpointType": "patient-reported",
+    "definition": "FACT-O Trial Outcome Index (minimal important difference 5.2 to 7.8 units)"
+   },
+   {
+    "name": "Patient-reported neuropathy and abdominal discomfort (FACT/GOG-NTX, FACT-GOG-AD)",
+    "role": "secondary",
+    "endpointType": "patient-reported"
+   }
   ]
  },
  {
@@ -1429,6 +1765,65 @@
   ],
   "institutions": [
    "sysucc"
+  ],
+  "studyDesign": {
+   "eligibility": {
+    "exclusion": [
+     "Only one cycle of neoadjuvant chemoimmunotherapy",
+     "Distant metastasis",
+     "Inflammatory breast cancer",
+     "Progression or recurrence during neoadjuvant treatment"
+    ],
+    "selectionRisks": [
+     "On-treatment progression removes patients from this surgical cohort"
+    ]
+   }
+  },
+  "registrations": [
+   {
+    "registry": "Chinese medical research registry",
+    "id": "MR-44-24-046099",
+    "relation": "primary-study"
+   },
+   {
+    "id": "MR-44-24-046099",
+    "registry": "Chinese Medical Research Registration and Filing Information System (medicalresearch.org.cn)",
+    "statedIn": "trial-registration"
+   }
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Natural Science Foundation of China (81972459)",
+    "Guangdong Basic and Applied Basic Research Foundation (2023A1515110177)"
+   ],
+   "industry": false
+  },
+  "dataAvailability": "on-request",
+  "competingInterests": {
+   "status": "none-declared"
+  },
+  "studyLimitations": [
+   {
+    "kind": "retrospective"
+   },
+   {
+    "kind": "single-centre"
+   },
+   {
+    "kind": "selection-bias",
+    "detail": "Authors state selection bias is inevitable in a retrospective single-center study."
+   },
+   {
+    "kind": "small-sample"
+   },
+   {
+    "kind": "short-follow-up",
+    "detail": "Limited follow-up period constrained capture of long-term prognostic outcomes."
+   },
+   {
+    "kind": "no-external-validation",
+    "detail": "External validation in multicenter cohorts is needed before clinical adoption."
+   }
   ]
  },
  {
@@ -1486,21 +1881,33 @@
     "specimen": "Baseline tumor biopsy",
     "timepoint": "Baseline",
     "positivity": "HRDetect score above 0.70",
-    "cutoffBasis": "established"
+    "cutoffBasis": "established",
+    "biomarkerId": "hrd-positive",
+    "technologyId": "hrd-genomic-scar-scores"
    },
    {
     "name": "RAD51 foci deficiency",
     "method": "Novel RAD51 immunohistochemistry co-stained with geminin",
     "specimen": "End of treatment tumor biopsy",
     "timepoint": "After 12 to 14 days of rucaparib",
-    "positivity": "Fewer than 20 percent of geminin-positive cells with RAD51 foci"
+    "positivity": "Fewer than 20 percent of geminin-positive cells with RAD51 foci",
+    "technologyId": "rad51-foci-assay"
    },
    {
     "name": "ctDNA suppression",
     "method": "Personalised digital PCR on plasma ctDNA",
     "specimen": "Plasma",
     "timepoint": "Baseline versus end of treatment",
-    "positivity": "ctDNA ratio (CDR) below 0.25"
+    "positivity": "ctDNA ratio (CDR) below 0.25",
+    "biomarkerId": "ctdna-mrd-positive",
+    "technologyId": "digital-pcr-platforms"
+   },
+   {
+    "name": "Tumour RNA sequencing differential expression and pathway enrichment",
+    "method": "RNA sequencing (STAR, htseq) with DESeq2 differential expression and fgsea pathway enrichment",
+    "technologyId": "rna-seq",
+    "specimen": "Paired baseline and end-of-treatment tumour biopsies",
+    "timepoint": "Baseline versus after 12 to 14 days of rucaparib"
    }
   ],
   "links": [
@@ -1540,6 +1947,82 @@
     "NIHR Royal Marsden Biomedical Research Centre"
    ],
    "industry": true
+  },
+  "registrations": [
+   {
+    "registry": "EudraCT",
+    "id": "2014-003319-12",
+    "relation": "primary-study"
+   },
+   {
+    "registry": "Cancer Research UK",
+    "id": "CRUK/12/034",
+    "relation": "primary-study"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "window-of-opportunity",
+    "masking": "open-label",
+    "window": {
+     "duration": "12 to 14 days",
+     "priorTo": "Primary chemotherapy or surgery"
+    }
+   },
+   "arms": [
+    {
+     "name": "Rucaparib",
+     "role": "single-arm",
+     "regimen": [
+      {
+       "agent": "Rucaparib",
+       "dose": "600 mg",
+       "schedule": "Twice daily",
+       "duration": "12 to 14 days"
+      }
+     ]
+    }
+   ]
+  },
+  "endpoints": [
+   {
+    "name": "Ki67 suppression at end of treatment biopsy",
+    "role": "primary",
+    "endpointType": "biomarker",
+    "definition": "Fall in Ki67 on end-of-treatment biopsy after 2 weeks of rucaparib (and 50% drop threshold)",
+    "definedBy": "prespecified",
+    "assessmentWindow": "2 weeks"
+   },
+   {
+    "name": "Circulating tumour DNA (ctDNA) dynamics",
+    "role": "exploratory",
+    "endpointType": "biomarker",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "RAD51 foci reduction and apoptosis induction",
+    "role": "exploratory",
+    "endpointType": "biomarker"
+   },
+   {
+    "name": "Pathological complete response (pCR)",
+    "role": "not-assessed",
+    "endpointType": "surrogate",
+    "rationale": "The two-week preoperative window was considered too short to assess pathological complete response"
+   },
+   {
+    "name": "HR deficiency by mutational signature",
+    "role": "secondary"
+   },
+   {
+    "name": "Interferon response gene expression in HR-deficient cancers",
+    "role": "post-hoc"
+   }
+  ],
+  "safetyReporting": {
+   "status": "in-supplement",
+   "note": "Main text states rucaparib was well tolerated with an adverse-effect profile similar to previous clinical studies; tabulated adverse-event counts are in Supplementary Table 1."
   }
  },
  {
@@ -1634,6 +2117,30 @@
   ],
   "trials": [
    "nct02734290"
+  ],
+  "studyDesign": {
+   "arms": [
+    {
+     "name": "Early-stage ddAC comparator",
+     "role": "active-comparator",
+     "description": "Contemporaneously sampled early-stage breast cancer including non-TNBC subtypes treated with the same ddAC dose and schedule"
+    }
+   ]
+  },
+  "cohorts": [
+   {
+    "name": "Phase Ib metastatic TNBC trial cohort (pembrolizumab plus capecitabine or paclitaxel)",
+    "role": "study-cohort",
+    "n": 29,
+    "unit": "patients"
+   },
+   {
+    "name": "Contemporaneous early-stage breast cancer biospecimen cohort (ddAC)",
+    "role": "comparison",
+    "from": "Providence Cancer Institute biospecimen collection protocol",
+    "n": 29,
+    "unit": "patients"
+   }
   ]
  },
  {
@@ -1654,7 +2161,8 @@
    "In TCGA, H&E scored TILs were not associated with overall survival (continuous HR 0.80, 95% CI 0.52-1.22) or disease-free survival (HR 0.88, 95% CI 0.60-1.28).",
    "High CD8 T cells by CIBERSORT had better overall survival (log rank p=0.013, FDR 0.24), with 5 year survival of 96.4% versus 71.9% and 10 year survival of 96.4% versus 53.9% in the high versus low group.",
    "In METABRIC, high gamma delta T cells had better overall survival (p=0.0059, FDR 0.12), but high CD8 T cells did not (p=0.98).",
-   "CIBERSORT TIL scores correlated weakly with pathologist TIL scores (Spearman 0.34, p=0.0004)."
+   "CIBERSORT TIL scores correlated weakly with pathologist TIL scores (Spearman 0.34, p=0.0004).",
+   "GOLGB1 and HUWE1 mutations occurred in the low CD8 group and were absent from the high CD8 group. No gene-level difference remained significant after correction for multiple testing."
   ],
   "whatItMeans": "Estimating which immune cell types are present from tumour gene expression may carry prognostic information in triple-negative breast cancer that a single slide-based TIL percentage does not. The CD8 finding did not replicate in the second dataset, so it should be treated as a hypothesis.",
   "caveats": [
@@ -1701,14 +2209,18 @@
     "role": "discovery",
     "from": "TCGA (Genomic Data Commons)",
     "n": 133,
-    "unit": "patients"
+    "unit": "patients",
+    "regimen": "Chemotherapy in 77%",
+    "composition": "Positive lymph nodes in 37%"
    },
    {
     "name": "METABRIC TNBC",
     "role": "validation",
     "from": "METABRIC (cBioPortal)",
     "n": 196,
-    "unit": "patients"
+    "unit": "patients",
+    "regimen": "Chemotherapy in 59%",
+    "composition": "Positive lymph nodes in 50%"
    }
   ],
   "biomarkerDefinitions": [
@@ -1923,7 +2435,8 @@
   "findings": [
    "In the responding patient, PD-1 high T cells decreased from 16.3% at baseline to 5.0% after nab-paclitaxel plus pembrolizumab, and tumor and epithelial cells from 14.8% to 3.8%.",
    "In the progressing patient, myeloid cells were 66.4% of cells at baseline (29.6% in the responder), and CD14+ cells increased to 50.8% after treatment.",
-   "Resident memory T cells (CD8+ CD103+) were present in the responder at baseline and expanded after cycle 2, and were not detected in the progressor."
+   "Resident memory T cells (CD8+ CD103+) were present in the responder at baseline and expanded after cycle 2, and were not detected in the progressor.",
+   "The responding patient maintained a partial response for one year."
   ],
   "whatItMeans": "Serial biopsy single-cell sequencing is feasible during chemo-immunotherapy for metastatic triple-negative breast cancer and generates hypotheses about T cell and myeloid markers of response. With two patients at different biopsy sites, nothing here establishes a predictive biomarker.",
   "caveats": [
@@ -1970,7 +2483,17 @@
     "method": "10x Chromium single-cell RNA sequencing, Seurat clustering on tSNE; marker genes CD2, PDCD1, CD3D",
     "specimen": "Fresh tumor core biopsy",
     "timepoint": "Baseline and day 15 to 20 of cycle 2",
-    "cutoffBasis": "data-derived"
+    "cutoffBasis": "data-derived",
+    "technologyId": "single-cell-spatial",
+    "reader": "automated"
+   },
+   {
+    "name": "CD8+ CD103+ tissue-resident memory T cells (TRM)",
+    "method": "10x Chromium single-cell RNA sequencing, CD8 and CD103 (ITGAE) expression per sample",
+    "technologyId": "single-cell-spatial",
+    "specimen": "Fresh tumour core biopsy",
+    "timepoint": "Baseline and post cycle 2",
+    "cutoffBasis": "qualitative"
    }
   ],
   "dataAvailability": "on-request",
@@ -2039,7 +2562,13 @@
   "studyRole": "biomarker-substudy",
   "participants": 20,
   "analysisTiming": {
-   "medianFollowUpMonths": 19.6
+   "medianFollowUpMonths": 19.6,
+   "population": "60 patients enrolled across all cohorts",
+   "spread": {
+    "type": "range",
+    "lower": 4,
+    "upper": 27.4
+   }
   },
   "findings": [
    "Six of 75 immune subset and compartment pairs had baseline AUROC 95% CIs not crossing 0.5 for pCR, led by tumour CD11c+ cells (AUROC 0.85, 95% CI 0.63-1.00).",
@@ -2068,13 +2597,23 @@
     "name": "Immune cell subsets by multiplex immunohistochemistry",
     "method": "Three six-plex immunohistochemistry panels (natural killer cell, activated T-cell, myeloid cell), Vectra 3 imaging, Halo analysis; cells per mm2 in tumour, stromal and total compartments",
     "specimen": "FFPE tumour tissue",
-    "timepoint": "Baseline and after 1 cycle of pembrolizumab"
+    "timepoint": "Baseline and after 1 cycle of pembrolizumab",
+    "technologyId": "histopathology-ihc",
+    "reader": "automated",
+    "compartments": [
+     "tumour",
+     "stroma",
+     "total-tumour"
+    ]
    },
    {
     "name": "T-cell-inflamed gene expression profile",
     "method": "18-gene signature from NanoString Pan Cancer Immune Panel, applied to RNA sequencing data",
     "specimen": "Tumour tissue",
-    "timepoint": "Baseline"
+    "timepoint": "Baseline",
+    "technologyId": "rna-seq",
+    "panelSize": 18,
+    "reader": "automated"
    }
   ],
   "dataAvailability": "on-request",
@@ -2127,6 +2666,15 @@
   },
   "trials": [
    "nct02622074"
+  ],
+  "endpoints": [
+   {
+    "name": "Pooled responder status",
+    "components": [
+     "Pathological complete response",
+     "Radiographic complete or partial response"
+    ]
+   }
   ]
  },
  {
@@ -2366,18 +2914,24 @@
   ],
   "cohorts": [
    {
-    "name": "Milan neoadjuvant chemotherapy cohort",
-    "role": "discovery",
-    "from": "Fondazione IRCCS Istituto Nazionale dei Tumori institutional registry",
+    "name": "Neoadjuvant chemotherapy cohort",
+    "role": "study-cohort",
     "n": 19,
-    "unit": "patients"
-   },
-   {
-    "name": "TCGA triple-negative breast cancer cases",
-    "role": "comparison",
-    "from": "The Cancer Genome Atlas",
-    "n": 100,
-    "unit": "patients"
+    "unit": "patients",
+    "subgroups": [
+     {
+      "label": "Doxorubicin and paclitaxel then CMF",
+      "n": 11
+     },
+     {
+      "label": "Doxorubicin and paclitaxel then eribulin",
+      "n": 5
+     },
+     {
+      "label": "Other",
+      "n": 3
+     }
+    ]
    }
   ],
   "biomarkerDefinitions": [
@@ -2417,7 +2971,15 @@
   ],
   "journals": [
    "cancers-mdpi"
-  ]
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "sampling": "registry",
+    "sites": 1
+   }
+  }
  },
  {
   "id": "paper-dugo-determaio-27-gene-signature-neotrip-clin-cancer-res-2024",
@@ -2563,7 +3125,19 @@
     "Celgene, a Bristol Myers Squibb company (parent trial)"
    ],
    "industry": true
-  }
+  },
+  "endpoints": [
+   {
+    "name": "Pathological complete response",
+    "endpointType": "surrogate",
+    "surrogateFor": "Survival"
+   },
+   {
+    "name": "Event-free survival",
+    "role": "not-assessed",
+    "rationale": "EFS results were unavailable for this analysis."
+   }
+  ]
  },
  {
   "id": "paper-echavarria-lehmann-subtypes-carboplatin-docetaxel-ccr-2018",
@@ -2721,7 +3295,8 @@
   "caveats": [
    "Overall take-rate was 23% and mid-NACT and post-NACT groups were small (41 and 13 biopsies), so rates there are imprecise.",
    "Gene expression analyses were exploratory and p values were not corrected for multiple comparisons.",
-   "The predictive model is moderate (AUROC 0.7) and was not externally validated."
+   "The predictive model is moderate (AUROC 0.7) and was not externally validated.",
+   "Statistically significant differences in ssGSEA Hallmark pathway scores (glycolysis and MTORC1 signaling) were small in absolute magnitude relative to within-group variation."
   ],
   "sampleFlow": [
    {
@@ -2756,19 +3331,26 @@
     "method": "TNBCtype applied to Affymetrix gene expression microarray",
     "specimen": "Pre-NACT biopsy",
     "timepoint": "Before neoadjuvant chemotherapy",
-    "cutoffBasis": "established"
+    "cutoffBasis": "established",
+    "technologyId": "rna-seq",
+    "reader": "automated"
    },
    {
     "name": "Ki67 percent positive cells",
     "method": "Immunohistochemistry",
     "specimen": "Diagnostic FFPE biopsy",
-    "timepoint": "Before neoadjuvant chemotherapy"
+    "timepoint": "Before neoadjuvant chemotherapy",
+    "biomarkerId": "ki-67-index",
+    "technologyId": "histopathology-ihc"
    },
    {
     "name": "Hallmark pathway scores",
     "method": "Single sample gene set enrichment analysis (ssGSEA) of 50 Hallmark gene sets",
     "specimen": "Pre-NACT biopsy microarray",
-    "timepoint": "Before neoadjuvant chemotherapy"
+    "timepoint": "Before neoadjuvant chemotherapy",
+    "technologyId": "rna-seq",
+    "panelSize": 50,
+    "reader": "automated"
    }
   ],
   "experimentalModels": [
@@ -2821,7 +3403,15 @@
   },
   "trials": [
    "nct02276443"
-  ]
+  ],
+  "studyDesign": {
+   "sampleSize": {
+    "powerPercent": 80,
+    "sidedness": "two-sided",
+    "assumption": "Detect a standardized effect size of 0.45 at 5% alpha",
+    "multiplicityControl": "Uncorrected exploratory comparisons"
+   }
+  }
  },
  {
   "id": "paper-eikesdal-olaparib-monotherapy-unselected-tnbc-petremac-ann-oncol-2021",
@@ -2964,13 +3554,16 @@
    "About 95% of the 95 breast tumor samples in the tissue microarray showed positive staining with various intensities for the three scFv proteins tested.",
    "UCARTM1 without armoring did not reduce tumors efficiently when given intravenously, whereas UCARTM1∆PD1/IL12, UCARTM2∆PD1/IL12, and UCARTM4∆PD1/IL12 clear the tumors in 3 to 4 weeks.",
    "Intratumoral treatment was superior to intravenous treatment at the same 5 million cell dose in both tumor growth and tumor weight.",
-   "UCARTM1∆PD1/IL12; ∆TGFBR2 reduced both treated and contralateral 450 mm3 tumors, with significantly fewer hCD45+ cells in peripheral blood than the PD1/IL-12 product."
+   "UCARTM1∆PD1/IL12; ∆TGFBR2 reduced both treated and contralateral 450 mm3 tumors, with significantly fewer hCD45+ cells in peripheral blood than the PD1/IL-12 product.",
+   "The authors report longer survival in the doubly edited treatment cohort than in the other mouse cohorts."
   ],
   "whatItMeans": "Combining local delivery with several edits may let off-the-shelf CAR T cells act on large triple-negative tumors and a distant lesion while limiting circulating cells and IL-12, but this is mouse work with human xenografts and no human data.",
   "caveats": [
    "Immunodeficient mice with xenografts cannot model graft versus host disease, human immune responses or on-target off-tumor toxicity of MUC1.",
    "Group sizes were small (often 2 to 6 animals), with results from one or two donors.",
-   "The study was funded and run by the company that holds the editing technology, and safety was inferred from circulating cell counts and cytokines, not toxicity studies."
+   "The study was funded and run by the company that holds the editing technology, and safety was inferred from circulating cell counts and cytokines, not toxicity studies.",
+   "Tumour growth curves, tumour weights and per-comparison p-values for the intratumoral versus intravenous delivery-route comparison (Figure 3D-E) appear only in figures, so they are not recorded as quantitative results.",
+   "Engineered cell materials are shared only under a negotiated material transfer agreement, although all study data are in the paper and supplement."
   ],
   "experimentalModels": [
    {
@@ -3017,7 +3610,52 @@
     "Cellectis"
    ],
    "industry": true
-  }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "TGFBR2 knockout functional confirmation",
+    "method": "In vitro TGFB1 stimulation followed by SMAD2/3 phosphorylation analysis",
+    "specimen": "UCARTM1 and UCARTM1-deltaTGFBR2 allogeneic CAR-T cells",
+    "positivity": "Higher than 90% TGFBR2 knockout efficiency",
+    "cutoffBasis": "not-stated"
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "UCARTM1 (unarmored and multi-armored UCARTM1deltaPD1/IL12; deltaTGFBR2)",
+    "modality": "car-t",
+    "targets": [
+     "Tumour-associated MUC1"
+    ],
+    "binder": "Anti-tumour-associated MUC1 scFv",
+    "domains": [
+     "CD8alpha hinge and transmembrane domain",
+     "4-1BB costimulatory domain",
+     "CD3zeta activation domain"
+    ],
+    "vectorOrConjugation": "Lentiviral vector plus TALEN multiplex gene editing",
+    "cellSource": "Allogeneic healthy donor T cells (non-alloreactive via TRAC knockout)",
+    "modifications": [
+     "Two CD20 mimotopes (R2) for rituximab detection/depletion",
+     "TALEN TRAC knockout",
+     "TALEN PDCD1 knockout with IL-12 knock-in",
+     "TALEN TGFBR2 knockout"
+    ]
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "UCARTM1 (intratumoral versus intravenous)",
+    "model": "NSG mice bearing orthotopic HCC70-GFP xenografts",
+    "readouts": [
+     "animal health and body weight",
+     "circulating human CD45+ CAR-T levels"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "Animal health and weight were unaffected aside from one donor-2 outlier, and intratumoral delivery limited circulating CAR-T cells; immunodeficient NSG xenografts cannot assess GvHD or human on-target off-tumour MUC1 toxicity.",
+    "onTargetOffTumourAssessed": false
+   }
+  ]
  },
  {
   "id": "paper-fasching-brca-bevacizumab-geparquinto-tnbc-jco-2018",
@@ -3208,10 +3846,21 @@
   ],
   "fundedBy": {
    "sources": [
-    "National Institute of Allergy and Infectious Diseases, National Institutes of Health"
+    "National Institute of Allergy and Infectious Diseases, National Institutes of Health (UM1AI068635, UM1AI068618)"
    ],
    "industry": false
-  }
+  },
+  "competingInterests": {
+   "status": "not-stated"
+  },
+  "registrations": [
+   {
+    "id": "NCT00095576",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "methods",
+    "note": "Parent Step Study (Merck V520-023/HVTN 502) from which the 20 participant PBMC samples were drawn."
+   }
+  ]
  },
  {
   "id": "paper-fontaine-weekly-carboplatin-bsmo-phase-2-tnbc-brest-2019",
@@ -3307,6 +3956,54 @@
   ],
   "journals": [
    "breast-cancer-research-and-treatment"
+  ],
+  "studyDesign": {
+   "sampleSize": {
+    "target": 63,
+    "powerPercent": 80,
+    "alpha": 0.05,
+    "design": "Optimal Simon two-stage design",
+    "nullRatePercent": 30,
+    "alternativeRatePercent": 47,
+    "stages": [
+     {
+      "n": 21
+     },
+     {
+      "n": 42
+     }
+    ],
+    "assumption": "Accept with at least 30 responses among 63. At exactly seven responses in stage one, the continuation and stopping rules in the paper conflict."
+   }
+  },
+  "endpoints": [
+   {
+    "name": "Pathological complete response (pCR)",
+    "role": "primary",
+    "endpointType": "surrogate",
+    "surrogateFor": "Disease-free survival and overall survival",
+    "definition": "No invasive cancer in the breast and resected axillary lymph nodes (ypT0/is ypN0)",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Event-free survival (EFS)",
+    "role": "secondary",
+    "endpointType": "clinical",
+    "definition": "Time between initiation of neoadjuvant chemotherapy and local or distant recurrence or new primary breast cancer",
+    "clockStart": "initiation of neoadjuvant chemotherapy",
+    "components": [
+     "local recurrence",
+     "distant recurrence",
+     "new primary breast cancer"
+    ]
+   },
+   {
+    "name": "Overall survival (OS)",
+    "role": "secondary",
+    "endpointType": "clinical",
+    "definition": "Time between treatment initiation and death from any cause, censored at last visit or loss to follow-up",
+    "clockStart": "treatment initiation"
+   }
   ]
  },
  {
@@ -3371,7 +4068,44 @@
     "name": "Early response",
     "method": "Three-week serial biopsy after the first therapy cycle: Ki-67 decrease or low invasive tumor cell count",
     "timepoint": "Three weeks, after cycle 1",
-    "positivity": "Ki-67 decrease above 30% or fewer than 500 invasive tumor cells"
+    "positivity": "Ki-67 decrease above 30% or fewer than 500 invasive tumor cells",
+    "biomarkerId": "ki-67-index",
+    "technologyId": "histopathology-ihc",
+    "reader": "central"
+   },
+   {
+    "name": "Tumour grade (central pathology)",
+    "method": "Central pathology review",
+    "technologyId": "histopathology-ihc",
+    "specimen": "Baseline primary tumour biopsy",
+    "timepoint": "Baseline",
+    "reader": "central"
+   },
+   {
+    "name": "Tumour grade (local pathology)",
+    "method": "Local site pathology review",
+    "technologyId": "histopathology-ihc",
+    "specimen": "Baseline primary tumour biopsy",
+    "timepoint": "Baseline",
+    "reader": "local"
+   },
+   {
+    "name": "Ki-67 proliferation index (central pathology)",
+    "method": "Central laboratory immunohistochemistry",
+    "biomarkerId": "ki-67-index",
+    "technologyId": "histopathology-ihc",
+    "specimen": "Baseline primary tumour biopsy",
+    "timepoint": "Baseline",
+    "reader": "central"
+   },
+   {
+    "name": "Ki-67 proliferation index (local pathology)",
+    "method": "Local site immunohistochemistry",
+    "biomarkerId": "ki-67-index",
+    "technologyId": "histopathology-ihc",
+    "specimen": "Baseline primary tumour biopsy",
+    "timepoint": "Baseline",
+    "reader": "local"
    }
   ],
   "links": [
@@ -3581,7 +4315,15 @@
     "specimen": "Core needle biopsy, stroma and tumour compartments",
     "timepoint": "Baseline and after 3 weeks of neoadjuvant chemotherapy",
     "positivity": "Cold below the cohort median at baseline; hot above the median; altered below median in tumour and above median in stroma",
-    "cutoffBasis": "cohort-percentile"
+    "cutoffBasis": "cohort-percentile",
+    "technologyId": "histopathology-ihc",
+    "panelSize": 7,
+    "reader": "automated",
+    "compartments": [
+     "tumour",
+     "stroma",
+     "total-tumour"
+    ]
    }
   ],
   "dataAvailability": "on-request",
@@ -3685,7 +4427,18 @@
     "name": "SpaceCat spatial tumour microenvironment features",
     "method": "Multiplexed ion beam imaging with a 37-plex antibody panel on 1.5 mm tissue microarray cores; 903 features from the SpaceCat pipeline",
     "specimen": "Primary tumour, metastatic baseline, pre-nivolumab and on-nivolumab biopsies",
-    "timepoint": "Primary, baseline, pre-nivolumab, on-nivolumab"
+    "timepoint": "Primary, baseline, pre-nivolumab, on-nivolumab",
+    "technologyId": "spatial-biology-instruments",
+    "panelSize": 37,
+    "reader": "automated",
+    "compartments": [
+     "whole-image",
+     "cancer-core",
+     "cancer-border",
+     "stroma-border",
+     "stroma-core"
+    ],
+    "sampling": "Pathologist-selected 1.5 mm tissue microarray cores (23 TMAs, excluding fat, fibrosis and in situ cancer) chosen to maximize TME diversity; does not guarantee proportional representation of all phenotypes or support strong claims about absolute cell abundance"
    }
   ],
   "dataAvailability": "public-repository",
@@ -3739,7 +4492,8 @@
    "Diagnostic accuracy was 88.37% for 16-gauge versus 93.77% for 14-gauge needles (difference -5.40, 95% CI -8.83 to -1.93; noninferiority p = 0.0022), in both intention-to-treat and per-protocol analysis.",
    "Coaxial versus non-coaxial guidance: 91.70% versus 90.33% accuracy (difference 1.37, 95% CI -2.12 to 4.85).",
    "To exceed 99% cumulative accuracy, 14-gauge needles needed 2 passes (with or without coaxial guidance), 16-gauge non-coaxial needed 3 passes and 16-gauge coaxial needed 5 passes.",
-   "Median pain score was 1.5 on a 0 to 10 scale with no difference between arms (p = 0.61); complications occurred in two cases."
+   "Median pain score was 1.5 on a 0 to 10 scale with no difference between arms (p = 0.61); complications occurred in two cases.",
+   "For 99% diagnostic yield/accuracy of malignancy, 14-gauge needles required 1 pass (with or without coaxial guidance), 16-gauge non-coaxial required 3 passes, and 16-gauge coaxial required 5 passes."
   ],
   "whatItMeans": "For ultrasound-guided breast biopsy, a 14-gauge needle with at least two passes is a safe default, and a 16-gauge needle needs more passes to reach the same reliability. Pain and complications did not differ, so the thicker needle did not show a cost in this trial.",
   "caveats": [
@@ -3793,7 +4547,35 @@
   "cancers": [],
   "terms": [
    "core-needle-biopsy"
-  ]
+  ],
+  "studyDesign": {
+   "sampleSize": {
+    "margin": -1.9,
+    "marginScale": "percentage-points",
+    "sidedness": "one-sided"
+   },
+   "allocation": {
+    "method": "randomized",
+    "designType": "factorial",
+    "masking": "open-label",
+    "factors": [
+     {
+      "name": "Needle gauge",
+      "levels": [
+       "14",
+       "16"
+      ]
+     },
+     {
+      "name": "Coaxial guidance",
+      "levels": [
+       "With",
+       "Without"
+      ]
+     }
+    ]
+   }
+  }
  },
  {
   "id": "paper-hammerl-spatial-immunophenotypes-anti-pd1-tnbc-nat-commun-2021",
@@ -3814,7 +4596,9 @@
    "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9).",
    "The negative predictive value (NPV) of the inflamed phenotype to therapy response is 0.9, while the positive predictive value (PPV) is 0.6.",
    "Areas under the curve were 0.72, 0.73 and 0.75 for the excluded, inflamed and combined gene-sets, compared with 0.66 for PD-L1 expression on immune cells.",
-   "Spatial phenotypes did not differ in BRCA1 or BRCA2 germline mutation frequency, tumor mutational burden or predicted neoantigens, but did differ in mutational signatures and TCR clonality."
+   "Spatial phenotypes did not differ in BRCA1 or BRCA2 germline mutation frequency, tumor mutational burden or predicted neoantigens, but did differ in mutational signatures and TCR clonality.",
+   "COL10A1 expression tracked with TGFB and VEGF signaling in excluded tumors. WNT signaling was inversely associated with CD163 expression in ignored tumors.",
+   "In TONIC, the proportion of tumors classified as inflamed increased after induction with cisplatin or doxorubicin."
   ],
   "whatItMeans": "How T cells are arranged in a triple-negative tumor may predict response to anti-PD1 better than PD-L1 testing, and each arrangement points to a different resistance mechanism that could be targeted. The treatment prediction rests on 53 metastatic patients in a single phase 2 trial.",
   "caveats": [
@@ -3991,6 +4775,20 @@
     "National Science Foundation for Young Scientists of China"
    ],
    "industry": false
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "NKG2D ligand (NKG2DL) surface expression",
+    "method": "Flow cytometry using recombinant human NKG2D-IgG1 Fc fusion protein and antibodies against MICA/B (clone 6D4), ULBP-1 (clone 170818), ULBP-2/5/6 (clone 165903), ULBP-3 (clone 2F9) and ULBP-4",
+    "technologyId": "flow-cytometers",
+    "panelSize": 5,
+    "specimen": "Human TNBC cell lines (MDA-MB-231, MDA-MB-436, MDA-MB-468, MDA-MB-453, BT549), MCF7 positive control and AE17 negative control",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed",
+   "note": "In vivo toxicity of NKG2D CAR T cells was not assessed in this study; discussion cites external murine toxicity from VanSeggelen et al. [36] as construct- and strain-dependent and worsened by lymphodepletion."
   }
  },
  {
@@ -4105,7 +4903,29 @@
   ],
   "institutions": [
    "institut-curie"
-  ]
+  ],
+  "studyDesign": {
+   "protocolDeviations": [
+    {
+     "item": "Carboplatin every three weeks",
+     "sharePercent": 97,
+     "referenceTrial": "keynote-522"
+    },
+    {
+     "item": "Weekly carboplatin",
+     "sharePercent": 3,
+     "referenceTrial": "keynote-522"
+    },
+    {
+     "item": "No dose-dense AC",
+     "referenceTrial": "keynote-522"
+    },
+    {
+     "item": "Growth factor at investigator discretion",
+     "referenceTrial": "keynote-522"
+    }
+   ]
+  }
  },
  {
   "id": "paper-ho-pearl-preoperative-radiation-pembrolizumab-jco-2024",
@@ -4302,7 +5122,63 @@
     "Falk Catalyst Award"
    ],
    "industry": false
-  }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "CAR1 protein expression in NK-92MI cells",
+    "method": "Paired factor VII antibody ELISA on RIPA and M-PER whole-cell lysates and culture supernatants",
+    "biomarkerId": "tissue-factor-expression",
+    "specimen": "Transduced NK-92MI CAR1 dimer and monomer cell lysates and culture supernatants",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "TF-targeting CAR1 NK cells (NK-CAR1 monomer and dimer)",
+    "modality": "car-nk",
+    "targets": [
+     "Tissue factor (F3)"
+    ],
+    "binder": "Human factor VII (fVII) light chain (with or without human IgG1 hinge)",
+    "domains": [
+     "Human IgG1 hinge (dimer only; omitted in monomer)",
+     "Human CD28 transmembrane and cytoplasmic domains",
+     "Human 4-1BB cytoplasmic domain",
+     "Human CD3zeta cytoplasmic domain"
+    ],
+    "vectorOrConjugation": "Lentiviral vector under MSCV promoter (Lenti-CAR1 monomer and dimer)",
+    "cellSource": "Immortalised NK92MI cell line stably transfected with human CD16 (NK92MI/fCD16)",
+    "modifications": [
+     "Full-length CD16 (FcgammaRIII) co-expression for ADCC with L-ICON",
+     "Puromycin selection (2.5 ug/mL)"
+    ],
+    "manufacturing": "Lentiviral transduction (~10% initial efficiency) followed by puromycin selection for stable cell lines",
+    "designVariants": [
+     "CAR1 monomer (no IgG1 hinge) versus CAR1 dimer (with 16-aa IgG1 hinge)"
+    ]
+   }
+  ],
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "patent",
+     "authors": "Z.H. (sole author)",
+     "scope": "this-study",
+     "detail": "Inventor of a PCT/U.S. patent pending on Tissue Factor-Targeting CAR-NK and CAR-T Cell Therapy."
+    }
+   ]
+  },
+  "studyLimitations": [
+   {
+    "kind": "small-sample",
+    "detail": "Four to five mice per group, with two control mice dying on days 0 and 1 leaving two control tumours for weight analysis."
+   },
+   {
+    "kind": "preclinical-model-mismatch",
+    "detail": "Uses an immortalised NK92MI cell line rather than primary human NK cells in immunodeficient NSG mice."
+   }
+  ]
  },
  {
   "id": "paper-im-keynote-355-asia-subgroup-npj-breast-cancer-2024",
@@ -4396,6 +5272,24 @@
   ],
   "terms": [
    "health-disparities"
+  ],
+  "analysisStatus": {
+   "amendedAfterEnrolment": true,
+   "note": "The global trial added CPS 10 or higher after enrollment and the first interim analysis were complete. This paper reports an Asian subgroup."
+  },
+  "endpoints": [
+   {
+    "name": "Progression-free survival",
+    "role": "primary",
+    "definedBy": "amended",
+    "population": "Global trial participants with tumor PD-L1 CPS of 10 or higher"
+   },
+   {
+    "name": "Overall survival",
+    "role": "primary",
+    "definedBy": "amended",
+    "population": "Global trial participants with tumor PD-L1 CPS of 10 or higher"
+   }
   ]
  },
  {
@@ -4563,7 +5457,8 @@
    "Treatment was well tolerated apart from one dose-limiting toxicity at dose level 4 in a patient with advanced NSCLC; CRS occurred in 16 patients and immune effector cell-associated neurotoxicity syndrome in two.",
    "Two of three patients with CLL (66%) had a partial response; in cohort B, 16 of 18 (88%) had stable disease at day 28 and 1 of 18 (5.5%) achieved a partial response by RECIST 1.1.",
    "In cohort B, CAR-T cells were detected in tumour biopsies from only two of the seven patients who had a posttreatment biopsy.",
-   "Anti-CAR T-cell immune responses were seen in seven patients (six after oxaliplatin and cyclophosphamide, one after cyclophosphamide and fludarabine), and CAR-T cells became undetectable in all seven."
+   "Anti-CAR T-cell immune responses were seen in seven patients (six after oxaliplatin and cyclophosphamide, one after cyclophosphamide and fludarabine), and CAR-T cells became undetectable in all seven.",
+   "One transient CLL response was attributed to emergence of ROR1-negative tumor cells. Another patient relapsed with ROR1-positive CLL 11 months after a second infusion."
   ],
   "whatItMeans": "ROR1-directed CAR-T cells did not produce meaningful responses in triple-negative breast cancer in this first trial, mainly because the cells did not reach or persist in the tumour. Better trafficking, resistance to exhaustion, and avoiding an immune reaction to the CAR itself are the problems to solve.",
   "caveats": [
@@ -4655,6 +5550,33 @@
   },
   "trials": [
    "nct02706392"
+  ],
+  "endpoints": [
+   {
+    "name": "Response assessment",
+    "assessmentWindow": "Days 28 to 35 after infusion",
+    "definition": "Bone marrow biopsy and/or radiographic imaging, using iwCLL criteria for CLL and RECIST 1.1 for solid tumors."
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "ROR1-specific CAR-T cells (R12)",
+    "modality": "car-t",
+    "targets": [
+     "ROR1"
+    ],
+    "binder": "R12 rabbit anti-ROR1 scFv",
+    "domains": [
+     "4-1BB costimulatory domain",
+     "CD3zeta signaling domain"
+    ],
+    "vectorOrConjugation": "Lentiviral vector",
+    "cellSource": "Autologous T cells enriched via CliniMACS Plus, formulated at a 1:1 CD8:CD4 EGFRt+ ratio",
+    "modifications": [
+     "Truncated EGFR (EGFRt) transduction marker"
+    ],
+    "manufacturing": "Activated 5 days with anti-CD3/CD28 Dynabeads (3:1 bead:T-cell ratio) in IL-2 (50 U/mL), lentivirally transduced 24 hours after activation, and expanded for 14 days"
+   }
   ]
  },
  {
@@ -4679,7 +5601,9 @@
    "Of 90 patients in KORNELIA (TNBC, n = 45; luminal, n = 45), 65 had paired peripheral blood samples (TNBC, n = 35; luminal, n = 30), with 10 and 16 responders respectively.",
    "Chemoimmunotherapy increased the proportion of circulating Treg and Ki-67+ Treg in both subtypes, mainly the Foxp3hi CD45RA- suppressive subset.",
    "In TNBC the frequency of Ki-67+ cells among Treg increased after treatment in nonresponders but not responders; this was not seen in luminal breast cancer.",
-   "TCR sequencing in three patients with TNBC showed an increased cumulative frequency of tumour-existing clonotypes among circulating Treg after treatment."
+   "TCR sequencing in three patients with TNBC showed an increased cumulative frequency of tumour-existing clonotypes among circulating Treg after treatment.",
+   "Among circulating Treg, the tumor-existing clonotype ratio rose in TNBC patient 1 and fell in patients 2 and 4. Cumulative frequency increased in all three.",
+   "The pretreatment tumor signature for activated suppressive TNFR-positive Treg correlated positively with the increase in circulating Ki-67-positive Treg only in TNBC."
   ],
   "whatItMeans": "A rise in circulating regulatory T cells that carry tumour-related receptors one week after starting anti-PD-1 therapy may mark triple-negative cancers that resist it, which could guide combinations that target regulatory T cells. The marker needs validation in larger, independent cohorts.",
   "caveats": [
@@ -4745,6 +5669,15 @@
   },
   "trials": [
    "nct04061863"
+  ],
+  "cohorts": [
+   {
+    "name": "Public TNBC immune-cell dataset",
+    "role": "reanalysis",
+    "accession": "GSE169246",
+    "repository": "Gene Expression Omnibus",
+    "description": "Single-cell RNA sequencing of immune cells during anti-PD-L1 plus paclitaxel, used to examine circulating regulatory T cells."
+   }
   ]
  },
  {
@@ -4770,7 +5703,8 @@
    "pCR was 35 of 96 (36%) with everolimus and 24 of 49 (48%) with placebo; near-pCR 15 of 96 (16%) and 5 of 49 (10%) (p=0.4084).",
    "Everolimus raised oral mucositis (39 vs. 20%, p=0.03) and transaminase elevation (63 vs. 18%, p=0.0001); treatment discontinuation was 21 vs. 6%.",
    "About 50% of patients in both arms had a complete imaging response before surgery (p=0.43), and 40% and 32% had breast conservation surgery in the everolimus and placebo arms.",
-   "At a median of 42 months, 95% of patients with pCR or near-pCR were alive without recurrence vs. 68% of patients with no-pCR."
+   "At a median of 42 months, 95% of patients with pCR or near-pCR were alive without recurrence vs. 68% of patients with no-pCR.",
+   "The authors reported higher p73 expression in cycle 1 biopsies in two response and treatment subgroups. They also reported a decrease in pS6 at cycle 1."
   ],
   "whatItMeans": "Everolimus at this dose added toxicity without improving response, so it does not look like a useful addition to platinum and taxane chemotherapy in unselected triple-negative breast cancer. The biomarker findings are hypothesis-generating and suggest that DNA repair gene alterations, high Ki67 and AR-negative status mark tumours more likely to respond to platinum.",
   "caveats": [
@@ -4812,25 +5746,34 @@
     "method": "OncoGxOne Breast Cancer Discovery panel, 278 genes, targeted DNA sequencing",
     "specimen": "FFPE core biopsy",
     "timepoint": "Baseline",
-    "positivity": "At least one mutation among BRCA1, BRCA2, PALB2, ATM, NBN, SMARCA4, POT1 and BRIP1"
+    "positivity": "At least one mutation among BRCA1, BRCA2, PALB2, ATM, NBN, SMARCA4, POT1 and BRIP1",
+    "biomarkerId": "brca-somatic",
+    "technologyId": "wes-wgs",
+    "panelSize": 278,
+    "sampling": "FFPE core biopsy sections 10 to 60 um depending on tumour cellularity; Agilent SureSelect enrichment on Illumina HiSeq 2500"
    },
    {
     "name": "TNBC subtype (TNBCtype)",
     "method": "RNA sequencing with TNBCtype subtyping",
     "specimen": "Fresh frozen core biopsy",
-    "timepoint": "Baseline"
+    "timepoint": "Baseline",
+    "technologyId": "rna-seq",
+    "sampling": "Fresh frozen core biopsy sections 15 to 30 um depending on tumour cellularity"
    },
    {
     "name": "Androgen receptor protein",
     "method": "Immunohistochemistry (Dako M3562)",
     "specimen": "FFPE biopsy",
-    "timepoint": "Baseline"
+    "timepoint": "Baseline",
+    "technologyId": "histopathology-ihc"
    },
    {
     "name": "Ki67",
     "method": "Immunohistochemistry (Dako M7240), percentage of tumour cells with nuclear staining in hot spots",
     "specimen": "FFPE biopsy",
-    "timepoint": "Baseline, cycle 1 and surgery"
+    "timepoint": "Baseline, cycle 1 and surgery",
+    "biomarkerId": "ki-67-index",
+    "technologyId": "histopathology-ihc"
    }
   ],
   "links": [
@@ -4865,6 +5808,33 @@
   ],
   "trials": [
    "nct00930930"
+  ],
+  "endpoints": [
+   {
+    "name": "Pathological complete response (pCR)",
+    "role": "primary",
+    "endpointType": "surrogate",
+    "surrogateFor": "Disease-free survival and overall survival",
+    "definition": "Absence of invasive carcinoma in the breast and axillary lymph nodes",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Near pathological complete response (near-pCR)",
+    "role": "secondary",
+    "endpointType": "surrogate",
+    "definition": "The table defines near-pCR as residual invasive carcinoma of 0.5 cm or less with negative lymph nodes. The methods use less than 0.5 cm.",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Disease-free survival (DFS)",
+    "endpointType": "clinical",
+    "definition": "Interval between initial diagnosis and evidence of loco-regional or distant disease recurrence",
+    "clockStart": "initial diagnosis",
+    "components": [
+     "loco-regional disease recurrence",
+     "distant disease recurrence"
+    ]
+   }
   ]
  },
  {
@@ -4892,7 +5862,8 @@
    "AUC for pCR was 0.600 [0.531-0.668] for sTIL-0 and 0.628 [0.545-0.712] for sTIL-3; AUC for sTIL-3 was 0.711 in the nab-paclitaxel/gemcitabine arm and 0.584 in the carboplatin arm.",
    "Lymphocyte-predominant status (sTIL-0 60% or more) had PPV 59.3% for pCR and covered 13.0% of patients; sTIL-0 10% or less had PPV 69.5% for non-pCR and addressed 33.8%.",
    "Adjusted hazard ratio for 3-week sTILs 60% or more vs less than 60% was 0.48 [0.23-0.99]; low cellularity at 3 weeks was the strongest predictor of pCR but not of iDFS.",
-   "Mean sTIL levels rose by 9.20% [6.32-12.09%] from baseline to 3 weeks (paired r = 0.655)."
+   "Mean sTIL levels rose by 9.20% [6.32-12.09%] from baseline to 3 weeks (paired r = 0.655).",
+   "In the mediation analysis, the hazard ratio for invasive disease-free survival was 0.42 before adjustment for pathologic complete response and 0.48 after adjustment."
   ],
   "whatItMeans": "Immune infiltration seems to carry survival information beyond whether the tumor disappears, and a 3-week biopsy may add to baseline readings, which could eventually inform choosing less or more treatment. The signal is moderate and a single trial with short follow-up, so sTILs are not yet a stand-alone decision tool.",
   "caveats": [
@@ -5005,7 +5976,8 @@
   "caveats": [
    "Only 135 of the 336 randomized patients had transcriptome data, split into training (67) and validation (68) sets within the same trial, with cut-offs chosen at the best sensitivity and specificity combination.",
    "The scores were not tested in patients receiving KEYNOTE-522 style chemotherapy with pembrolizumab, limiting generalizability.",
-   "The iDFS score had modest accuracy (AUC 64%), few events (30), and a multivariate association with a nominal P of 0.049."
+   "The iDFS score had modest accuracy (AUC 64%), few events (30), and a multivariate association with a nominal P of 0.049.",
+   "The authors describe these analyses as hypothesis-generating and call for confirmation in further clinical trials."
   ],
   "sampleFlow": [
    {
@@ -5106,10 +6078,56 @@
     "Australian National Breast Cancer Foundation (NBCF)",
     "National Health and Medical Research Council (NHMRC)"
    ],
-   "industry": false
+   "industry": false,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "writing"
+    ],
+    "note": "Medical writing and editorial support were funded by the West German Study Group."
+   }
   },
   "trials": [
    "nct01815242"
+  ],
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "board-or-leadership",
+     "party": "West German Study Group",
+     "authors": "O.G., U.N., S.K.",
+     "scope": "this-study",
+     "detail": "Co-director positions at West German Study Group; S.K. also reports ownership interests in West German Study Group."
+    },
+    {
+     "kind": "consulting-or-advisory",
+     "authors": "O.G., U.N., S.K.",
+     "scope": "outside-submitted-work",
+     "detail": "Honoraria, consulting or advisory roles, travel support and institutional research funding from multiple diagnostic and pharmaceutical companies outside the submitted work."
+    }
+   ]
+  },
+  "registrations": [
+   {
+    "id": "NCT01815242",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "trial-registration"
+   }
+  ],
+  "studyLimitations": [
+   {
+    "kind": "regimen-generalizability",
+    "detail": "Derived in an anthracycline-free, checkpoint-inhibitor-free regimen (WSG-ADAPT-TN); not tested in patients receiving the current standard-of-care KEYNOTE-522 pembrolizumab plus chemotherapy regimen."
+   },
+   {
+    "kind": "no-external-validation",
+    "detail": "Training (n = 67) and validation (n = 68) sets were split within the same 135-patient trial subset."
+   },
+   {
+    "kind": "hypothesis-generating",
+    "detail": "Authors state the analysis is hypothesis-generating and should be confirmed in further clinical trials."
+   }
   ]
  },
  {
@@ -5140,7 +6158,8 @@
   "caveats": [
    "Small single-arm trial with limited follow-up (55.4 months median) and stringent eligibility.",
    "HER2-positive hormone receptor-positive cancers may recur later, as the authors note is also true with standard surgery.",
-   "Only 31 of 50 patients omitted breast surgery, and the trial pools triple-negative and HER2-positive cancers."
+   "Only 31 of 50 patients omitted breast surgery, and the trial pools triple-negative and HER2-positive cancers.",
+   "Exploratory CTC (13 patients) and ctDNA (12 patients) detection could not be correlated with recurrence because no patient with a breast pCR had a cancer recurrence."
   ],
   "sampleFlow": [
    {
@@ -5165,7 +6184,25 @@
     "method": "Image-guided vacuum-assisted core biopsy of the tumor bed (9G needle, minimum 12 cores), stereotactic or ultrasonography guided",
     "specimen": "Residual breast lesion under 2 cm after neoadjuvant systemic therapy",
     "timepoint": "After neoadjuvant systemic therapy",
-    "positivity": "No invasive or in situ disease detected"
+    "positivity": "No invasive or in situ disease detected",
+    "technologyId": "vacuum-assisted-breast-biopsy"
+   },
+   {
+    "name": "Circulating tumour cells (CTCs)",
+    "method": "CellSearch System (Menarini-Silicon Biosystems)",
+    "technologyId": "cellsearch-ctc-count",
+    "specimen": "Peripheral blood (33 samples from 13 patients)",
+    "timepoint": "Baseline pCR identification, 6 months and 12 months",
+    "cohort": "MD Anderson Texas Medical Center pCR subset"
+   },
+   {
+    "name": "Circulating tumour DNA (ctDNA)",
+    "method": "Targeted sequencing (Thermo Fisher Scientific)",
+    "biomarkerId": "ctdna-mrd-positive",
+    "technologyId": "liquid-biopsy",
+    "specimen": "Plasma (30 samples from 12 patients)",
+    "timepoint": "Baseline pCR identification, 6 months and 12 months",
+    "cohort": "MD Anderson Texas Medical Center pCR subset"
    }
   ],
   "links": [
@@ -5210,6 +6247,32 @@
   },
   "trials": [
    "nct02945579"
+  ],
+  "studyDesign": {
+   "eligibility": {
+    "ageRange": {
+     "min": 40
+    },
+    "stage": "cT1-2N0-1M0",
+    "diseaseDefinition": "ERBB2-positive or triple-negative invasive breast cancer",
+    "inclusion": [
+     "Women with a residual lesion under 2 cm on post-treatment imaging"
+    ]
+   }
+  },
+  "populationComposition": [
+   {
+    "label": "ERBB2-positive invasive breast cancer",
+    "n": 29,
+    "percent": 58,
+    "cancerId": "breast-her2-positive"
+   },
+   {
+    "label": "Triple-negative invasive breast cancer",
+    "n": 21,
+    "percent": 42,
+    "cancerId": "tnbc"
+   }
   ]
  },
  {
@@ -5238,7 +6301,9 @@
   "caveats": [
    "Mouse models only; the peptides were selected partly for murine-human sequence similarity and no human data are shown.",
    "Several safety findings (organ histology) are stated as data not shown, and toxicity groups had 5 mice each.",
-   "Vaccine was given to tumour-free or pre-tumour mice, so any effect on established tumours is not tested."
+   "Vaccine was given to tumour-free or pre-tumour mice, so any effect on established tumours is not tested.",
+   "The endpoint flow cytometry legend lists the sign, Wilcoxon signed-rank and Kruskal-Wallis tests without assigning a test to each contrast.",
+   "Serum ALT/AST values, flow cytometry percentages and CyTOF tumor-infiltrating lymphocyte profiling (n = 3 per group) appear only in figures without printed per-marker values or exact p-values."
   ],
   "experimentalModels": [
    {
@@ -5281,7 +6346,36 @@
     "Division of Cancer Prevention, National Cancer Institute (PREVENT Program)"
    ],
    "industry": false
-  }
+  },
+  "productSpecifications": [
+   {
+    "name": "TNBCvax",
+    "modality": "vaccine",
+    "targets": [
+     "TOP2A",
+     "HIF-1alpha",
+     "IGF-1R"
+    ],
+    "binder": "Eight MHC class II-binding peptides spanning TOP2A, HIF-1alpha and IGF-1R",
+    "modifications": [
+     "CpG adjuvant"
+    ]
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "TNBCvax and single-antigen peptide vaccines (versus CpG control)",
+    "model": "C3(1)/Tag transgenic mice (n = 5 per group at 24 weeks)",
+    "readouts": [
+     "serum ALT",
+     "serum AST",
+     "organ histology (brain, kidney, liver, lung, heart)"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "No significant changes in serum ALT or AST levels across all vaccination groups compared with CpG control (Figures 4E-F, values shown only in figures); no vaccine-associated toxicities observed in major organ histology (data not shown).",
+    "onTargetOffTumourAssessed": true
+   }
+  ]
  },
  {
   "id": "paper-liu-baseline-early-mri-model-pcr-chemoimmunotherapy-tnbc-ajr-2025",
@@ -5437,7 +6531,8 @@
   "caveats": [
    "Tumour injection of NK cells into small mouse groups was used; the authors say EGFR is also expressed in normal tissues and that treatment should be given locally rather than intravenously.",
    "Effect sizes are shown mainly in figures, and the patient-derived xenograft used cells from one patient sample.",
-   "No data on persistence, antigen escape or tumour penetration beyond a seven-day imaging of NK cells in the tumour core."
+   "No data on persistence, antigen escape or tumour penetration beyond a seven-day imaging of NK cells in the tumour core.",
+   "Mouse survival comparisons (EGFR-CAR NK or si-EGFR versus Con-CAR NK) appear only in Supplementary Figure S5 with no printed medians, hazard ratios, group sizes or p-values."
   ],
   "experimentalModels": [
    {
@@ -5491,7 +6586,90 @@
     "China Postdoctoral Science Foundation"
    ],
    "industry": false
-  }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "EGFR protein expression",
+    "method": "Western blotting and flow cytometry (total and cell-membrane EGFR)",
+    "technologyId": "flow-cytometers",
+    "specimen": "Human TNBC cell lines (HS578T, MDA-MB-468, MDA-MB-231) and non-TNBC cell line (MCF7)",
+    "positivity": "Qualitative comparison showing higher EGFR expression in TNBC lines than MCF7; no quantitative eligibility cutoff stated",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "studyDesign": {
+   "arms": [
+    {
+     "name": "Cell-line xenograft treatment",
+     "role": "single-arm",
+     "description": "Intratumoral NK-cell injections on days 14, 21, 28 and 35"
+    },
+    {
+     "name": "Patient-derived xenograft treatment",
+     "role": "single-arm",
+     "description": "Intratumoral NK-cell injections at weeks 1, 2 and 3"
+    }
+   ]
+  },
+  "productSpecifications": [
+   {
+    "name": "EGFR-CAR-1 and EGFR-CAR-2 NK cells",
+    "modality": "car-nk",
+    "targets": [
+     "EGFR"
+    ],
+    "binder": "Anti-EGFR scFv (construct 1 or construct 2)",
+    "domains": [
+     "CD8 hinge",
+     "CD28 transmembrane domain",
+     "4-1BB intracellular signaling domain",
+     "CD3zeta intracellular signaling domain",
+     "Third-generation CAR"
+    ],
+    "vectorOrConjugation": "Lentiviral vector (Lenti-EF1a-scFv-3rd-CAR)",
+    "cellSource": "Primary human NK cells activated and isolated from PBMCs (day 14 NK-specific culture)",
+    "manufacturing": "Approximately 75% of transduced NK cells labelled with EGFR-FITC",
+    "designVariants": [
+     "EGFR-CAR-1 versus EGFR-CAR-2 scFv constructs (similar cytotoxicity, IFN-gamma release and xenograft activity)"
+    ]
+   }
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "EGFR expression on target breast cancer cells",
+    "to": "EGFR-CAR NK cell recognition, IFN-gamma release and tumour cell lysis",
+    "relation": "requires",
+    "evidence": [
+     "knockdown",
+     "correlative"
+    ],
+    "model": "HS578T, MDA-MB-468 and MDA-MB-231 (with EGFR siRNA knockdown) and low-EGFR MCF7 cells in vitro and in nude mouse xenografts",
+    "note": "EGFR siRNA knockdown sharply reduced specific lysis and IFN-gamma secretion, and low-EGFR MCF7 tumours were not suppressed."
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "EGFR-CAR-1 and EGFR-CAR-2 NK cells",
+    "model": "Female nude mice with TNBC CLDX and PDX xenografts (intratumoral injection on days 14, 21, 28, 35)",
+    "readouts": [
+     "mouse body weight"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "Mouse body weights were not affected by EGFR-CAR-1, EGFR-CAR-2 or Con-CAR NK cells in either xenograft model (Figures 4D, H, L, P and 5F, figure-only); human on-target off-tumour toxicity against normal EGFR-expressing tissues was not tested in vivo.",
+    "onTargetOffTumourAssessed": false
+   },
+   {
+    "agent": "EGFR-CAR-1 and EGFR-CAR-2 NK cells",
+    "model": "Low-EGFR MCF7 breast cancer cells (in vitro LDH assay and nude mouse xenograft)",
+    "readouts": [
+     "specific lysis (LDH)",
+     "xenograft tumour volume"
+    ],
+    "outcome": "minimal-normal-cell-activity",
+    "finding": "Low-EGFR MCF7 cells showed limited in vitro lysis (mean 29.2% and 29.09% vs 19.76% control) and no xenograft tumour growth suppression (Figure 4M-O, figure-only).",
+    "onTargetOffTumourAssessed": false
+   }
+  ]
  },
  {
   "id": "paper-lopez-autogene-cevumeran-atezolizumab-solid-tumors-nat-med-2025",
@@ -5512,7 +6690,9 @@
    "Neoantigen-specific T cell responses were detected ex vivo in 64 of 90 patients (71%), in 11 of 15 (73%) monotherapy and 53 of 75 (71%) combination patients.",
    "Infusion-related reaction occurred in 56.7% (monotherapy) and 59.6% (combination) and cytokine release syndrome in 30% and 20.8%; one dose-limiting toxicity of grade 3 cytokine release syndrome occurred at 100 micrograms.",
    "Post-in vitro stimulation ELISpot found responses against 52% (121 of 234) of vaccine neoantigens in 17 patients.",
-   "Neoantigen-specific T cell receptors were tracked in on-treatment tumour biopsies of 8 of 10 evaluable patients (75 of 89 receptors)."
+   "Neoantigen-specific T cell receptors were tracked in on-treatment tumour biopsies of 8 of 10 evaluable patients (75 of 89 receptors).",
+   "The number of recognized neoantigens and the magnitude of the response to each appeared similar across vaccine doses and with or without combination therapy.",
+   "Neoantigen-specific CD8 T cells typically became detectable around three weeks after vaccination began. Responses were detectable up to 23 months after treatment began."
   ],
   "whatItMeans": "An mRNA neoantigen vaccine of this design can be made within weeks for most screened patients, is tolerable with a checkpoint inhibitor and reliably primes new T cells that reach tumours. Clinical benefit is unproven in this uncontrolled phase 1 study.",
   "caveats": [
@@ -5619,6 +6799,24 @@
   },
   "trials": [
    "nct03289962"
+  ],
+  "analysisStatus": {
+   "interim": true,
+   "prespecified": false
+  },
+  "endpoints": [
+   {
+    "name": "Safety and tolerability",
+    "role": "primary"
+   },
+   {
+    "name": "Preliminary antitumor activity",
+    "role": "exploratory"
+   },
+   {
+    "name": "Immunogenicity",
+    "role": "exploratory"
+   }
   ]
  },
  {
@@ -5646,7 +6844,8 @@
   "caveats": [
    "Single-centre trial of 37 patients with mixed diseases and no control arm.",
    "The optimal cord blood criteria came from exploratory Bayesian analyses in a small sample from a single cord blood bank, which the authors say limits generalisability.",
-   "Trogocytosis analyses were post hoc."
+   "Trogocytosis analyses were post hoc.",
+   "Laboratory validation readouts (long-term rechallenge cytotoxicity, polyfunctional strength index, mitochondrial oxidative phosphorylation, CyTOF, RNA-seq, ATAC-seq and mouse xenograft survival curves) are shown only in figures without printed summary values."
   ],
   "sampleFlow": [
    {
@@ -5698,6 +6897,12 @@
     "specimen": "Cord blood unit",
     "positivity": "Nucleated red blood cells of 8 x 10^7 or fewer and collection-to-cryopreservation time of 24 hours or less",
     "cutoffBasis": "data-derived"
+   },
+   {
+    "name": "CAR19/IL-15 NK cell persistence",
+    "method": "Quantitative PCR (qPCR) measuring CAR copy number in serial peripheral blood samples",
+    "specimen": "Serial peripheral blood",
+    "timepoint": "Post-infusion serial monitoring"
    }
   ],
   "experimentalModels": [
@@ -5751,6 +6956,76 @@
   ],
   "trials": [
    "nct03056339"
+  ],
+  "studyDesign": {
+   "eligibility": {
+    "ageRange": {
+     "min": 7,
+     "max": 80
+    },
+    "performanceStatus": "Karnofsky score above 70%",
+    "diseaseDefinition": "Relapsed or refractory CD19-positive B cell malignancies",
+    "inclusion": [
+     "Adequate organ function"
+    ],
+    "exclusion": [
+     "Prior CD19-directed therapy"
+    ]
+   }
+  },
+  "productSpecifications": [
+   {
+    "name": "CAR19/IL-15 NK cells (clinical and validation product)",
+    "modality": "car-nk",
+    "targets": [
+     "CD19"
+    ],
+    "domains": [
+     "Anti-CD19 CAR",
+     "IL-15 transgene"
+    ],
+    "vectorOrConjugation": "Retroviral vector",
+    "cellSource": "Allogeneic banked cord blood unit (CBU)-derived NK cells",
+    "modifications": [
+     "IL-15 expression for expansion and persistence",
+     "Inducible caspase-9 (iC9) safety switch"
+    ]
+   },
+   {
+    "name": "CAR70/IL-15 and CAR-TROP2/IL-15 NK cells (preclinical validation constructs)",
+    "modality": "car-nk",
+    "targets": [
+     "CD70",
+     "TROP2"
+    ],
+    "domains": [
+     "Anti-CD70 or anti-TROP2 CAR",
+     "IL-15 transgene"
+    ],
+    "vectorOrConjugation": "Retroviral vector",
+    "cellSource": "Allogeneic banked cord blood unit (CBU)-derived NK cells (Opt-C versus Sub-C)"
+   }
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "Optimal cord blood units (Opt-Cs: low NRBCs and shorter collection-to-cryopreservation time)",
+    "to": "Higher NK-cell polyfunctional strength index, mitochondrial oxidative phosphorylation, long-term rechallenge cytotoxicity and in vivo tumour control",
+    "relation": "promotes",
+    "evidence": [
+     "correlative"
+    ],
+    "model": "12 validation cord blood units in vitro and Raji, MM1S and SKOV3 mouse xenografts",
+    "note": "Confirmed in both CAR-transduced and non-transduced NK cells, showing the effect is intrinsic to CBU quality rather than CAR expression."
+   },
+   {
+    "from": "Suboptimal cord blood units (Sub-Cs)",
+    "to": "Higher trogocytosis-mediated CD19 acquisition, inflammatory/hypoxia/apoptosis gene signatures and loss of tumour control upon rechallenge",
+    "relation": "promotes",
+    "evidence": [
+     "correlative"
+    ],
+    "model": "Clinical CAR19/IL-15 NK products, 9-CBU bulk RNA-seq/ATAC-seq and Raji/MM1S/SKOV3 xenografts"
+   }
   ]
  },
  {
@@ -5765,20 +7040,23 @@
   "doi": "10.3389/fonc.2025.1623402",
   "pmid": "41889691",
   "authors": "Martinez-Enriquez LC, Bernal-Estévez DA, Alzate D, et al.",
-  "paperType": "observational",
+  "paperType": "case-report",
   "studyRole": "primary-report",
   "participants": 1,
   "findings": [
-   "Vaccination was followed by increases in IFN-gamma and TNF-alpha secretion and CD69 and CD154 expression, peaking after the sixth dose and declining one year after immunization.",
+   "In this patient, CD69 expression peaked after dose three. CD154 expression and secretion of IFN-gamma and TNF-alpha peaked after dose six and declined at one year.",
    "A response to a non-vaccine neoantigen (Pep-2) was already detectable in post-chemotherapy cells, so the authors state epitope spreading cannot be confirmed.",
    "Germline exome sequencing identified a pathogenic ATM splice-altering variant (c.2250G>A, p.Lys750=); somatic mutations were found in TP53, NF1 and PIK3CA.",
-   "7.74% of Pep-2 restimulated cells co-expressed IFN-gamma and TNF-alpha."
+   "7.74% of Pep-2 restimulated cells co-expressed IFN-gamma and TNF-alpha.",
+   "At the time of the report there were no signs of local or regional recurrence. The authors discuss drug evidence for the somatic variants in other indications. Its relevance to this tumour type was unestablished."
   ],
   "whatItMeans": "The report shows a workable pipeline from sequencing to a dendritic cell neoantigen vaccine and measurable T cell responses in one patient, but it cannot show clinical benefit or that the vaccine caused the responses. It is hypothesis-generating only.",
   "caveats": [
    "One patient, with no control, no clinical efficacy or relapse outcome beyond 'no signs of local or regional recurrence', and no pre-chemotherapy sample for the non-vaccine peptide.",
    "Immune assays used in vitro expanded cultures and indirect evidence for TCR specificity (no tetramer), and baseline responses in post-chemotherapy cells confound attribution to vaccination.",
-   "Only one of six predicted neoantigens (the class II peptide) was made for the vaccine because of budget limits."
+   "Only one of six predicted neoantigens (the class II peptide) was made for the vaccine because of budget limits.",
+   "Neoantigen specificity of the 70 peptide-restimulated TCR-CDR3 clonotypes is indirect; no tetramer confirmation or direct cytotoxicity assay was performed.",
+   "Pep-2 reactivity preceded vaccination. Without a pre-chemotherapy sample, its origin cannot be determined."
   ],
   "sampleFlow": [
    {
@@ -5813,7 +7091,17 @@
     "method": "pVAC-seq prediction with NetMHCpan, NetMHC and NetMHCIIpan from tumor exome and RNA sequencing",
     "specimen": "Tru-Cut tumor biopsy before neoadjuvant chemotherapy",
     "timepoint": "Before neoadjuvant chemotherapy",
-    "positivity": "Binding IC50 below 500 nM across multiple algorithms, mutated transcript FPKM above 1, and NetMHCstab half-life above 1 hour"
+    "positivity": "Binding IC50 below 500 nM across multiple algorithms, mutated transcript FPKM above 1, and NetMHCstab half-life above 1 hour",
+    "technologyId": "wes-wgs"
+   },
+   {
+    "name": "TCR-Vbeta CDR3 repertoire profiling",
+    "method": "ImmunoSEQ TCRB sequencing (Adaptive Biotechnologies) on PBMC DNA and TRUST4 CDR3 deconvolution from tumour RNA-seq",
+    "biomarkerId": "ig-tcr-clonality",
+    "technologyId": "rna-seq",
+    "specimen": "Serial PBMCs (Before, NAC, Post 3, Post 6 unstimulated and peptide-stimulated) and pre/post-treatment tumour biopsies",
+    "timepoint": "Before chemotherapy, after 3 cycles NAC, Post 3 and Post 6 vaccine doses",
+    "sampling": "Single-patient report; candidate neoantigen specificity inferred indirectly from TCR-CDR3 expansion after peptide restimulation without tetramer confirmation"
    }
   ],
   "dataAvailability": "restricted",
@@ -5875,7 +7163,8 @@
    "Pathologic complete response was 202 of 386 (52.3%) in PAM50 basal-like versus 34 of 96 (35.4%) in nonbasal-like tumors (P = .003); carboplatin benefit did not differ between them (P = .80 for interaction).",
    "In multivariable models, proliferation (0.36; 95% CI 0.21-0.61) and immune (0.62; 95% CI 0.49-0.79) scores were independently associated with pCR.",
    "Tumors above the median for both signatures had 84 of 125 (67%) pCR; those below the median for both had 42 of 125 (34%).",
-   "Among TNBCtype subtypes, immunomodulatory had the highest pCR rate (70 of 109, 64.2%) and luminal androgen receptor the lowest (8 of 29, 27.6%)."
+   "Among TNBCtype subtypes, immunomodulatory had the highest pCR rate (70 of 109, 64.2%) and luminal androgen receptor the lowest (8 of 29, 27.6%).",
+   "Exploratory analyses linked higher inferred CD8 T cell infiltration to greater odds of pCR with added carboplatin. Higher inferred macrophage infiltration was associated with greater odds of pCR with T-AC."
   ],
   "whatItMeans": "RNA-based proliferation and immune scores sorted patients by chance of pCR better than molecular subtype did, but subtype did not pick out who gains from carboplatin. The CD8 T-cell signal for carboplatin benefit is a hypothesis for validation, not a basis for withholding carboplatin.",
   "caveats": [
@@ -6148,6 +7437,111 @@
     "KAEL-GemVax"
    ],
    "industry": true
+  },
+  "registrations": [
+   {
+    "registry": "ISRCTN",
+    "id": "ISRCTN4382138",
+    "relation": "primary-study"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "Disease stage",
+     "ECOG performance status"
+    ],
+    "sites": 51,
+    "country": "UK"
+   },
+   "arms": [
+    {
+     "name": "Chemotherapy alone",
+     "role": "active-comparator",
+     "regimen": [
+      {
+       "agent": "Gemcitabine",
+       "dose": "1000 mg/m²",
+       "route": "Intravenous infusion over 30 minutes",
+       "schedule": "Days 1, 8 and 15 every 28 days"
+      },
+      {
+       "agent": "Capecitabine",
+       "dose": "830 mg/m²",
+       "route": "Oral",
+       "schedule": "Twice daily for 21 days every 28 days"
+      }
+     ],
+     "n": 358
+    },
+    {
+     "name": "Sequential chemoimmunotherapy",
+     "role": "experimental",
+     "n": 350,
+     "regimen": [
+      {
+       "agent": "Gemcitabine",
+       "dose": "1000 mg/m²",
+       "route": "Intravenous infusion over 30 minutes",
+       "schedule": "Days 1, 8 and 15 every 28 days"
+      },
+      {
+       "agent": "Capecitabine",
+       "dose": "830 mg/m²",
+       "route": "Oral",
+       "schedule": "Twice daily for 21 days every 28 days"
+      },
+      {
+       "agent": "GV1001",
+       "dose": "0.56 mg",
+       "route": "Intradermal",
+       "timing": "After two chemotherapy cycles",
+       "schedule": "Days 1, 3 and 5 in week one, then weeks 2, 3, 4 and 6, then monthly"
+      },
+      {
+       "agent": "GM-CSF",
+       "dose": "75 μg",
+       "route": "Intradermal",
+       "timing": "Before GV1001"
+      }
+     ]
+    },
+    {
+     "name": "Concurrent chemoimmunotherapy",
+     "role": "experimental",
+     "n": 354,
+     "regimen": [
+      {
+       "agent": "Gemcitabine",
+       "dose": "1000 mg/m²",
+       "route": "Intravenous infusion over 30 minutes",
+       "schedule": "Days 1, 8 and 15 every 28 days"
+      },
+      {
+       "agent": "Capecitabine",
+       "dose": "830 mg/m²",
+       "route": "Oral",
+       "schedule": "Twice daily for 21 days every 28 days"
+      },
+      {
+       "agent": "GV1001",
+       "dose": "0.56 mg",
+       "route": "Intradermal",
+       "timing": "From the start of chemotherapy",
+       "schedule": "Days 1, 3 and 5 in week one, then weeks 2, 3, 4 and 6, then monthly"
+      },
+      {
+       "agent": "GM-CSF",
+       "dose": "75 μg",
+       "route": "Intradermal",
+       "timing": "Before GV1001"
+      }
+     ]
+    }
+   ]
   }
  },
  {
@@ -6222,7 +7616,40 @@
     "Grant-in-Aid for Scientific Research (KAKENHI)"
    ],
    "industry": false
-  }
+  },
+  "cohorts": [
+   {
+    "name": "Histologically confirmed breast cancer",
+    "role": "study-cohort",
+    "n": 31,
+    "unit": "patients",
+    "composition": "Mixed stages and specimen sites including breast, abdominal wall, liver and lung",
+    "subgroups": [
+     {
+      "label": "TNBC",
+      "n": 13
+     },
+     {
+      "label": "Non-TNBC",
+      "n": 18
+     }
+    ]
+   },
+   {
+    "name": "Breast cancer fresh-tissue sequencing cohort",
+    "role": "study-cohort",
+    "from": "Kyushu University and Fukuoka General Cancer Clinic",
+    "n": 31,
+    "unit": "patients"
+   },
+   {
+    "name": "Chemo-refractory metastatic TNBC patient for ex vivo autologous CTL induction",
+    "role": "study-cohort",
+    "from": "Kyushu University",
+    "n": 1,
+    "unit": "patients"
+   }
+  ]
  },
  {
   "id": "paper-mukund-spatial-landscapes-prognosis-tnbc-cell-rep-2026",
@@ -6324,6 +7751,14 @@
     "National Cancer Institute (P20 CA233374)"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "case-control",
+    "sampling": "extreme-outcome",
+    "assignmentNote": "Selection by survival over 15 years or under 3 years"
+   }
   }
  },
  {
@@ -6417,6 +7852,25 @@
     "No funds, grants or other support received; open access funding provided by Hebrew University of Jerusalem"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "period": "October 2014 to March 2020"
+   },
+   "eligibility": {
+    "inclusion": [
+     "Adult women with early TNBC and known BRCA status who received AC, carboplatin and taxane chemotherapy"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Neoadjuvant chemotherapy",
+     "role": "single-arm",
+     "description": "Pembrolizumab was also given to 12 patients, six in each BRCA group."
+    }
+   ]
   }
  },
  {
@@ -6501,6 +7955,15 @@
   "technologies": [
    "granzyme-b-pet",
    "pet-ct"
+  ],
+  "endpoints": [
+   {
+    "name": "Treatment response (responder vs non-responder)",
+    "endpointType": "preclinical",
+    "definition": "Threshold calculation using the mean tumour volume of the control group on day 30 minus one standard deviation",
+    "definedBy": "data-derived",
+    "assessmentWindow": "Day 30"
+   }
   ]
  },
  {
@@ -6591,6 +8054,27 @@
     "None; the authors received no financial support"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "retrospective": true,
+    "period": "2013 to 2023",
+    "sites": 1
+   },
+   "eligibility": {
+    "inclusion": [
+     "TNBC treated with neoadjuvant chemotherapy"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Neoadjuvant chemotherapy",
+     "role": "single-arm",
+     "description": "Approximately 20% received additional carboplatin."
+    }
+   ]
   }
  },
  {
@@ -6706,6 +8190,27 @@
   },
   "trials": [
    "nct03639714"
+  ],
+  "endpoints": [
+   {
+    "name": "Safety, tolerability and dose-limiting toxicity (DLT)",
+    "role": "primary",
+    "endpointType": "safety",
+    "definedBy": "prespecified",
+    "definition": "Modified toxicity probability interval-2 (mTPI-2) targeting the highest vaccine dose with DLT rate below 30%"
+   },
+   {
+    "name": "Recommended phase 2 dose (RP2D)",
+    "role": "primary",
+    "endpointType": "safety",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Immunogenicity (neoantigen-specific T-cell responses)",
+    "role": "secondary",
+    "endpointType": "biomarker",
+    "definedBy": "prespecified"
+   }
   ]
  },
  {
@@ -6725,7 +8230,8 @@
    "Across all breast tumor samples in the TCGA, ROR1 did not significantly predict survival with a hazard ratio of 1.33 (p = 0.14); higher ROR1 predicted shorter distal metastasis free survival in 1746 breast cancers (p = 0.0036).",
    "Only ROR1+ cells formed palpable tumors in a patient-derived xenograft (p = 0.028), and both ROR1-knockout MDA-MB-231 clones failed to grow tumors up to 3 months (p < 0.001).",
    "ROR1 knockout lost FGFR1 protein but not mRNA, and chloroquine mostly restored FGFR1 expression.",
-   "ROR1-IT completely halted tumor growth from Hs578T xenografts up to 3 weeks of treatment (p < 0.05)."
+   "ROR1-IT completely halted tumor growth from Hs578T xenografts up to 3 weeks of treatment (p < 0.05).",
+   "In the TCGA Cox analysis of ROR1 mRNA, the reported hazard ratios were 4.49 for kidney papillary cancer and 3.95 for low-grade glioma."
   ],
   "whatItMeans": "ROR1 may mark tumor-initiating cells in basal-like breast cancer and could help identify tumors whose FGFR signalling is active even without FGFR gene changes. All of this is cell-line and mouse work with very small groups.",
   "caveats": [
@@ -6739,7 +8245,16 @@
     "method": "KM Plotter, Affymetrix probe 205805_s_at",
     "specimen": "Breast tumor gene expression",
     "positivity": "optimal cutoff",
-    "cutoffBasis": "data-derived"
+    "cutoffBasis": "data-derived",
+    "technologyId": "rna-seq"
+   },
+   {
+    "name": "ROR1-associated GSEA pathway enrichment",
+    "method": "Gene set enrichment analysis (GSEA) comparing top 77 ROR1-high versus bottom 77 ROR1-low samples across GSE76275 (TNBC) and TCGA (OV, PRAD, STAD, LUAD)",
+    "technologyId": "rna-seq",
+    "specimen": "Public microarray and RNA-seq tumour datasets (GSE76275, TCGA)",
+    "positivity": "False discovery rate (FDR) less than 0.25",
+    "cutoffBasis": "established"
    }
   ],
   "experimentalModels": [
@@ -6818,7 +8333,8 @@
   "whatItMeans": "In these models, part of how PARP inhibitors work depends on tumour-intrinsic STING signalling and on T cells, which supports testing PARP inhibitors together with immunotherapy in BRCA-deficient triple-negative breast cancer. Mouse data do not show that the same sequence operates or helps in patients.",
   "caveats": [
    "Mouse models and cell lines only; no patient data.",
-   "Resistance to olaparib developed between 100 and 300 days in immunocompetent mice, and STING depletion by itself delayed tumour growth, suggesting STING may also have a pro-tumorigenic role."
+   "Resistance to olaparib developed between 100 and 300 days in immunocompetent mice, and STING depletion by itself delayed tumour growth, suggesting STING may also have a pro-tumorigenic role.",
+   "Tumour growth curves, in vitro phospho-TBK1/IRF3/cytokine fold changes and STING/cGAS CRISPR-knockout infiltration plots appear only in figures without printed group summary values."
   ],
   "experimentalModels": [
    {
@@ -6891,7 +8407,47 @@
     "European Research Council"
    ],
    "industry": true
-  }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "TBK1 phosphorylation (pTBK1)",
+    "method": "Immunoblot (Western blot) of phospho-TBK1 following olaparib treatment normalized to each cell line's 7-day IC50 or at matched doses",
+    "specimen": "Human TNBC cell lines (MDA-MB-436, HCC1937, MDA-MB-231)",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "Olaparib (PARP inhibition)",
+    "to": "cGAS-synthesized cGAMP and intratumoral STING/TBK1/IRF3 pathway activation",
+    "relation": "activates",
+    "evidence": [
+     "pharmacological",
+     "knockout"
+    ],
+    "model": "BRCA1-deficient K14 and KB1P-G3 murine TNBC cells and human MDA-MB-436 cells"
+   },
+   {
+    "from": "Intratumoral STING pathway activation",
+    "to": "CCL5/CXCL10 proinflammatory signaling and CD8+ T-cell infiltration in vivo",
+    "relation": "requires",
+    "evidence": [
+     "knockout"
+    ],
+    "model": "K14-Cre Brca1 f/f Tp53 f/f syngeneic tumours with CRISPR STING knockout",
+    "note": "CRISPR knockout of STING in cancer cells prevents proinflammatory signaling and abolishes olaparib-induced T-cell infiltration in vivo."
+   },
+   {
+    "from": "CD8+ T cells",
+    "to": "Olaparib anti-tumour survival efficacy in BRCA1-deficient TNBC",
+    "relation": "requires",
+    "evidence": [
+     "depletion"
+    ],
+    "model": "Immunocompetent FVB/129P2 mice versus SCID mice and anti-CD8 antibody depletion",
+    "note": "Anti-CD8 antibody depletion reduced median survival on olaparib from 241 to 139 days."
+   }
+  ]
  },
  {
   "id": "paper-panthi-functional-tumor-volume-dce-mri-tnbc-cancers-2023",
@@ -6991,8 +8547,79 @@
    "sources": [
     "NIH/NCI (P30CA016672)"
    ],
-   "industry": false
-  }
+   "industry": false,
+   "sponsorRole": {
+    "involved": false,
+    "note": "Funders had no role in study design, data collection, analysis or interpretation, manuscript writing, or the decision to publish."
+   }
+  },
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "consulting-or-advisory",
+     "party": "C4 Imaging L.L.C.",
+     "authors": "J.M.",
+     "detail": "Consultant of C4 Imaging L.L.C."
+    },
+    {
+     "kind": "patent",
+     "party": "Siemens Healthineers",
+     "companyId": "siemens-healthineers",
+     "authors": "J.M.",
+     "detail": "Inventor of United States patents licensed to Siemens Healthineers."
+    },
+    {
+     "kind": "patent",
+     "party": "GE Healthcare",
+     "companyId": "ge-healthcare",
+     "authors": "J.M.",
+     "detail": "Inventor of United States patents licensed to GE Healthcare."
+    },
+    {
+     "kind": "research-funding",
+     "party": "Siemens Healthineers",
+     "companyId": "siemens-healthineers",
+     "authors": "K.H.",
+     "detail": "Current research funding from Siemens Healthineers and prior research funding from GE Healthcare."
+    },
+    {
+     "kind": "research-funding",
+     "party": "GE Healthcare",
+     "companyId": "ge-healthcare",
+     "authors": "G.M.R.",
+     "detail": "Research funding from GE Healthcare."
+    },
+    {
+     "kind": "consulting-or-advisory",
+     "party": "AstraZeneca",
+     "companyId": "astrazeneca",
+     "authors": "K.K.H., D.T.",
+     "detail": "Medical advisory board and consulting roles for AstraZeneca, ArmadaHealth, GSK, OncoPep, Gilead, Novartis, Pfizer, Personalis and Sermonix; research funding from Cairn Surgical, Eli Lilly and Company, Lumicell, Pfizer, Novartis and Ployphor."
+    },
+    {
+     "kind": "speaker",
+     "authors": "J.K.L.",
+     "detail": "Speaker's Bureau participation, research grants from multiple pharmaceutical companies and royalties from UpToDate."
+    },
+    {
+     "kind": "royalties",
+     "party": "Elsevier",
+     "authors": "W.Y.",
+     "detail": "Royalties from Elsevier; spouse of A.T. works for Eli Lilly and Company."
+    }
+   ]
+  },
+  "studyLimitations": [
+   {
+    "kind": "single-centre",
+    "detail": "Single institution and a single 3.0 T MRI scanner platform."
+   },
+   {
+    "kind": "no-external-validation",
+    "detail": "Percentage enhancement and signal enhancement ratio thresholds were chosen to maximize AUC in the same 100-patient cohort with no separate validation set."
+   }
+  ]
  },
  {
   "id": "paper-pavese-brca-status-neoadjuvant-chemotherapy-tnbc-cancers-2022",
@@ -7076,6 +8703,27 @@
     "No external funding"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "arms": [
+    {
+     "name": "Anthracycline and cyclophosphamide followed by weekly paclitaxel",
+     "role": "active-comparator",
+     "description": "Paclitaxel 80 mg/m² weekly for twelve weeks"
+    },
+    {
+     "name": "Carboplatin and paclitaxel followed by anthracycline and cyclophosphamide",
+     "role": "experimental",
+     "description": "Weekly carboplatin AUC 1.5 and paclitaxel 80 mg/m² for twelve weeks, then epirubicin 90 mg/m² or adriamycin 60 mg/m² with cyclophosphamide 600 mg/m² every two to three weeks for four cycles"
+    }
+   ],
+   "eligibility": {
+    "diseaseDefinition": "ER and PR staining below 1%, and HER2 IHC 0 to 1+ or no HER2 amplification by FISH"
+   }
+  },
+  "safetyReporting": {
+   "status": "not-reported",
+   "note": "No adverse events or toxicity outcomes are reported for platinum versus non-platinum neoadjuvant chemotherapy regimens."
   }
  },
  {
@@ -7252,6 +8900,51 @@
   },
   "trials": [
    "nct00195091"
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "SOX2/OCT4+ metastatic cancer cell subpopulation",
+    "method": "Lentiviral SOX2/OCT4-GFP promoter-reporter lineage tracing with FACS gating (CD45- CD44+ mCherry+ GFP+ in LM2, CD45- mCherry+ GFP+ in ML1; FlowJo v10.6)",
+    "technologyId": "flow-cytometers",
+    "specimen": "Primary tumour cells from LM2 and ML1 preclinical TNBC models",
+    "cohort": "Preclinical LM2 and ML1 mouse models",
+    "positivity": "GFP-positive reporter subpopulation by FACS gating",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "Copper depletion by tetrathiomolybdate (TM)",
+    "to": "Mitochondrial Complex IV activity and oxidative phosphorylation (OXPHOS)",
+    "relation": "inhibits",
+    "evidence": [
+     "pharmacological",
+     "knockdown"
+    ],
+    "model": "MDA-MB-231-LM2, EO771.ML1 and MDA-MB-468 TNBC cells and mouse metastasis models",
+    "note": "COX17 shRNA knockdown phenocopies copper depletion by lowering Complex IV activity and reducing lung metastases."
+   },
+   {
+    "from": "Reduced mitochondrial OXPHOS after copper depletion",
+    "to": "AMPK activation",
+    "relation": "activates",
+    "evidence": [
+     "pharmacological",
+     "knockdown"
+    ],
+    "model": "TNBC cell lines"
+   },
+   {
+    "from": "AMPK activation",
+    "to": "mTORC1 signaling (P70S6K phosphorylation) and TNBC cell invasion and metastasis",
+    "relation": "inhibits",
+    "evidence": [
+     "pharmacological",
+     "rescue"
+    ],
+    "model": "TNBC cell lines and mouse lung metastasis models",
+    "note": "AMPK inhibition rescues tetrathiomolybdate-mediated loss of invasion phenotypes."
+   }
   ]
  },
  {
@@ -7350,7 +9043,61 @@
     "Agence Nationale de la Recherche (ANR-23-IAHU-0006), Women's Cancer Institute of Institut Curie core grant"
    ],
    "industry": false
-  }
+  },
+  "studyDesign": {
+   "eligibility": {
+    "exclusion": [
+     "Did not consent",
+     "Lost to follow-up",
+     "No post-treatment contrast-enhanced MRI",
+     "No subsequent breast surgery"
+    ]
+   }
+  },
+  "sampleFlow": [
+   {
+    "stage": "Center 1 before exclusions (Figure 1)",
+    "n": 270,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Declined consent",
+      "n": 2
+     },
+     {
+      "reason": "Lost to follow-up",
+      "n": 1
+     },
+     {
+      "reason": "No post-treatment DCE-MRI",
+      "n": 90
+     },
+     {
+      "reason": "No breast surgery",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "stage": "Centers 2 and 3 before exclusions (Figure 1)",
+    "n": 126,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Declined consent",
+      "n": 1
+     },
+     {
+      "reason": "Lost to follow-up",
+      "n": 2
+     },
+     {
+      "reason": "No post-treatment DCE-MRI",
+      "n": 39
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "paper-rappaport-slate-shared-neoantigen-vaccine-nat-med-2024",
@@ -7491,6 +9238,77 @@
   ],
   "trials": [
    "nct03953235"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Gritstone bio, Inc."
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "data-collection",
+     "analysis",
+     "writing",
+     "proprietary-platform",
+     "drug-supply"
+    ],
+    "note": "Gritstone bio sponsored and funded the trial; employees received salaries for conceptualization, design, data analyses and manuscript preparation, generated and analysed immunogenicity data, and selected neoantigens with its proprietary EDGE neural network model. Bristol Myers Squibb provided ipilimumab and nivolumab."
+   }
+  },
+  "dataAccess": {
+   "restrictionReason": "Deidentified individual participant clinical data require a signed Data Transfer Agreement approved by the principal investigator and transferred via Gritstone Secure File Transfer Service within 60 days."
+  },
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "employment",
+     "party": "Gritstone bio, Inc.",
+     "companyId": "gritstone",
+     "authors": "27 authors (A.R.R., K.J., et al.)",
+     "scope": "this-study",
+     "detail": "Current or previous employees of the study sponsor Gritstone bio, Inc."
+    },
+    {
+     "kind": "equity",
+     "party": "Gritstone bio, Inc.",
+     "companyId": "gritstone",
+     "authors": "27 authors (A.R.R., K.J., et al.)",
+     "scope": "this-study",
+     "detail": "Stockholders of Gritstone bio, Inc."
+    },
+    {
+     "kind": "patent",
+     "party": "Gritstone bio, Inc.",
+     "companyId": "gritstone",
+     "authors": "27 authors (A.R.R., K.J., et al.)",
+     "scope": "this-study",
+     "detail": "May be listed as co-inventors on pending patent applications related to the vaccine platform presented in this study."
+    },
+    {
+     "kind": "research-funding",
+     "party": "Gritstone bio, Inc.",
+     "companyId": "gritstone",
+     "authors": "C.K.",
+     "detail": "Research funding from Gritstone bio, Bristol Myers Squibb, Merus and Acrivon; consulting for Scenic Immunology BV."
+    },
+    {
+     "kind": "consulting-or-advisory",
+     "party": "Gritstone bio, Inc.",
+     "companyId": "gritstone",
+     "authors": "A.I.S.",
+     "detail": "Consultant or advisory role for Gritstone bio and multiple other pharmaceutical companies; leadership role at NEXT Oncology Virginia and Eli Lilly stockholder."
+    }
+   ]
+  },
+  "registrations": [
+   {
+    "id": "NCT03953235",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "methods"
+   }
   ]
  },
  {
@@ -7610,6 +9428,564 @@
   },
   "trials": [
    "nct01815242"
+  ],
+  "riskSets": [
+   {
+    "location": "Figure 2A",
+    "endpoint": "Invasive disease-free survival",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "BRCA1/2-WT, carboplatin",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 94
+       },
+       {
+        "time": 12,
+        "nAtRisk": 91
+       },
+       {
+        "time": 24,
+        "nAtRisk": 80
+       },
+       {
+        "time": 36,
+        "nAtRisk": 68
+       },
+       {
+        "time": 48,
+        "nAtRisk": 61
+       },
+       {
+        "time": 60,
+        "nAtRisk": 40
+       },
+       {
+        "time": 72,
+        "nAtRisk": 4
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-WT, gemcitabine",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 130
+       },
+       {
+        "time": 12,
+        "nAtRisk": 119
+       },
+       {
+        "time": 24,
+        "nAtRisk": 102
+       },
+       {
+        "time": 36,
+        "nAtRisk": 90
+       },
+       {
+        "time": 48,
+        "nAtRisk": 83
+       },
+       {
+        "time": 60,
+        "nAtRisk": 50
+       },
+       {
+        "time": 72,
+        "nAtRisk": 9
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, carboplatin",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 14
+       },
+       {
+        "time": 12,
+        "nAtRisk": 13
+       },
+       {
+        "time": 24,
+        "nAtRisk": 12
+       },
+       {
+        "time": 36,
+        "nAtRisk": 12
+       },
+       {
+        "time": 48,
+        "nAtRisk": 11
+       },
+       {
+        "time": 60,
+        "nAtRisk": 6
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, gemcitabine",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 28
+       },
+       {
+        "time": 12,
+        "nAtRisk": 27
+       },
+       {
+        "time": 24,
+        "nAtRisk": 21
+       },
+       {
+        "time": 36,
+        "nAtRisk": 20
+       },
+       {
+        "time": 48,
+        "nAtRisk": 17
+       },
+       {
+        "time": 60,
+        "nAtRisk": 7
+       },
+       {
+        "time": 72,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "location": "Figure 2B",
+    "endpoint": "Overall survival",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "BRCA1/2-WT, carboplatin",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 94
+       },
+       {
+        "time": 12,
+        "nAtRisk": 92
+       },
+       {
+        "time": 24,
+        "nAtRisk": 85
+       },
+       {
+        "time": 36,
+        "nAtRisk": 77
+       },
+       {
+        "time": 48,
+        "nAtRisk": 66
+       },
+       {
+        "time": 60,
+        "nAtRisk": 42
+       },
+       {
+        "time": 72,
+        "nAtRisk": 5
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-WT, gemcitabine",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 130
+       },
+       {
+        "time": 12,
+        "nAtRisk": 124
+       },
+       {
+        "time": 24,
+        "nAtRisk": 106
+       },
+       {
+        "time": 36,
+        "nAtRisk": 97
+       },
+       {
+        "time": 48,
+        "nAtRisk": 90
+       },
+       {
+        "time": 60,
+        "nAtRisk": 54
+       },
+       {
+        "time": 72,
+        "nAtRisk": 11
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, carboplatin",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 14
+       },
+       {
+        "time": 12,
+        "nAtRisk": 14
+       },
+       {
+        "time": 24,
+        "nAtRisk": 12
+       },
+       {
+        "time": 36,
+        "nAtRisk": 12
+       },
+       {
+        "time": 48,
+        "nAtRisk": 11
+       },
+       {
+        "time": 60,
+        "nAtRisk": 7
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, gemcitabine",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 28
+       },
+       {
+        "time": 12,
+        "nAtRisk": 27
+       },
+       {
+        "time": 24,
+        "nAtRisk": 25
+       },
+       {
+        "time": 36,
+        "nAtRisk": 24
+       },
+       {
+        "time": 48,
+        "nAtRisk": 19
+       },
+       {
+        "time": 60,
+        "nAtRisk": 9
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "location": "Figure 3A",
+    "endpoint": "Invasive disease-free survival",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "BRCA1/2-WT, non-pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 147
+       },
+       {
+        "time": 12,
+        "nAtRisk": 134
+       },
+       {
+        "time": 24,
+        "nAtRisk": 112
+       },
+       {
+        "time": 36,
+        "nAtRisk": 92
+       },
+       {
+        "time": 48,
+        "nAtRisk": 82
+       },
+       {
+        "time": 60,
+        "nAtRisk": 51
+       },
+       {
+        "time": 72,
+        "nAtRisk": 9
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-WT, pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 77
+       },
+       {
+        "time": 12,
+        "nAtRisk": 76
+       },
+       {
+        "time": 24,
+        "nAtRisk": 70
+       },
+       {
+        "time": 36,
+        "nAtRisk": 66
+       },
+       {
+        "time": 48,
+        "nAtRisk": 62
+       },
+       {
+        "time": 60,
+        "nAtRisk": 39
+       },
+       {
+        "time": 72,
+        "nAtRisk": 4
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, non-pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 23
+       },
+       {
+        "time": 12,
+        "nAtRisk": 22
+       },
+       {
+        "time": 24,
+        "nAtRisk": 16
+       },
+       {
+        "time": 36,
+        "nAtRisk": 15
+       },
+       {
+        "time": 48,
+        "nAtRisk": 13
+       },
+       {
+        "time": 60,
+        "nAtRisk": 7
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 19
+       },
+       {
+        "time": 12,
+        "nAtRisk": 18
+       },
+       {
+        "time": 24,
+        "nAtRisk": 17
+       },
+       {
+        "time": 36,
+        "nAtRisk": 17
+       },
+       {
+        "time": 48,
+        "nAtRisk": 15
+       },
+       {
+        "time": 60,
+        "nAtRisk": 6
+       },
+       {
+        "time": 72,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "location": "Figure 3B",
+    "endpoint": "Overall survival",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "BRCA1/2-WT, non-pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 147
+       },
+       {
+        "time": 12,
+        "nAtRisk": 140
+       },
+       {
+        "time": 24,
+        "nAtRisk": 121
+       },
+       {
+        "time": 36,
+        "nAtRisk": 107
+       },
+       {
+        "time": 48,
+        "nAtRisk": 93
+       },
+       {
+        "time": 60,
+        "nAtRisk": 56
+       },
+       {
+        "time": 72,
+        "nAtRisk": 11
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-WT, pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 77
+       },
+       {
+        "time": 12,
+        "nAtRisk": 76
+       },
+       {
+        "time": 24,
+        "nAtRisk": 70
+       },
+       {
+        "time": 36,
+        "nAtRisk": 67
+       },
+       {
+        "time": 48,
+        "nAtRisk": 63
+       },
+       {
+        "time": 60,
+        "nAtRisk": 40
+       },
+       {
+        "time": 72,
+        "nAtRisk": 5
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, non-pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 23
+       },
+       {
+        "time": 12,
+        "nAtRisk": 23
+       },
+       {
+        "time": 24,
+        "nAtRisk": 19
+       },
+       {
+        "time": 36,
+        "nAtRisk": 18
+       },
+       {
+        "time": 48,
+        "nAtRisk": 14
+       },
+       {
+        "time": 60,
+        "nAtRisk": 8
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "BRCA1/2-tPV, pCR",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 19
+       },
+       {
+        "time": 12,
+        "nAtRisk": 18
+       },
+       {
+        "time": 24,
+        "nAtRisk": 18
+       },
+       {
+        "time": 36,
+        "nAtRisk": 18
+       },
+       {
+        "time": 48,
+        "nAtRisk": 16
+       },
+       {
+        "time": 60,
+        "nAtRisk": 8
+       },
+       {
+        "time": 72,
+        "nAtRisk": 1
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -7709,6 +10085,13 @@
     "Jewish General Hospital Foundation"
    ],
    "industry": true
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "assignmentNote": "Treatment decisions were independent of ctDNA findings. Adjuvant capecitabine became standard care during enrollment in May 2016."
+   }
   }
  },
  {
@@ -7737,7 +10120,8 @@
    "The results of the 251 mutations used for vaccination across 8 patients identified specific T cells against 44 (51.8%) of these mutations; 28 of 44 were recognized by CD4+ T cells, 9 of 44 by CD8+ cytotoxic lymphocytes and 7 of 44 by both.",
    "De novo induced mutation-specific CD8+ T cells reached a median frequency of 6.58% (range: 0.5-17.5%) among all circulating CD8+ T cells after the final vaccination.",
    "At the February 2025 data point, 10 of 14 patients remained relapse-free with a median follow-up of 5 years (median 62 months, range 15-80 months) after the last vaccine dose.",
-   "The average turnaround time for vaccine production was 69 days (range: 34-125 days); pyrexia occurred in 15 of 15 patients, grade 3 in 2."
+   "The average turnaround time for vaccine production was 69 days (range: 34-125 days); pyrexia occurred in 15 of 15 patients, grade 3 in 2.",
+   "The authors describe distinct recurrence histories: remission after subsequent anti-PD-1 therapy in the patient with the weakest vaccine-induced T cell response, outgrowth of cells lacking MHC class I in another tumour, and a genetically distinct primary tumour in the third case."
   ],
   "whatItMeans": "A personalized mRNA neoantigen vaccine can be manufactured in about ten weeks and induces durable, functional T cell responses in nearly all patients with early triple-negative breast cancer. Whether it reduces recurrence is not shown by this small single-arm study.",
   "caveats": [
@@ -7998,7 +10382,8 @@
   "caveats": [
    "Phase II with 71 and 73 randomized patients, powered for a hazard ratio of 0.5, with arm B drug choice and duration drifting toward longer capecitabine courses over time.",
    "The sequencing platform relied heavily on gene expression, did not include germline variation, and matched therapies (for example olaparib for non-BRCA alterations) may not have been the best biomarker-drug pairs.",
-   "Drug-specific and capecitabine versus no-therapy comparisons were exploratory, not randomized, and toxicity was not captured for arm B."
+   "Drug-specific and capecitabine versus no-therapy comparisons were exploratory, not randomized, and toxicity was not captured for arm B.",
+   "For the primary randomized comparison (arm A versus arm B), distant disease-free survival, overall survival and hazard ratios are shown only in Figure 2 without printed estimates or p-values in the text."
   ],
   "sampleFlow": [
    {
@@ -8088,7 +10473,55 @@
     "Indiana University Grand Challenge Precision Health Initiative"
    ],
    "industry": false
-  }
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "partly-randomized",
+    "assignmentNote": "Patients with an actionable target could be randomized. Patients without a target entered arm B directly."
+   }
+  },
+  "cohorts": [
+   {
+    "name": "Randomly allocated",
+    "n": 144,
+    "role": "study-cohort",
+    "unit": "patients"
+   },
+   {
+    "name": "All enrolled",
+    "n": 193,
+    "role": "study-cohort",
+    "unit": "patients"
+   }
+  ],
+  "endpoints": [
+   {
+    "name": "2-year disease-free survival (DFS)",
+    "role": "primary",
+    "endpointType": "clinical",
+    "population": "Randomly allocated patients (arm A versus arm B)",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Distant disease-free survival (DDFS)",
+    "role": "secondary",
+    "endpointType": "clinical",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Overall survival (OS)",
+    "role": "secondary",
+    "endpointType": "clinical",
+    "definedBy": "prespecified"
+   },
+   {
+    "name": "Toxicity assessment",
+    "role": "secondary",
+    "endpointType": "safety",
+    "population": "Arm A only (not captured for arm B)",
+    "definedBy": "prespecified"
+   }
+  ]
  },
  {
   "id": "paper-shah-rna-cmet-car-t-melanoma-breast-cancer-cancer-res-commun-2023",
@@ -8144,13 +10577,27 @@
     "specimen": "Primary or metastatic tumour sample (screening biopsy or archival slides)",
     "timepoint": "Prescreening",
     "positivity": "cMET in at least 30% of tumour cells",
-    "cutoffBasis": "prespecified"
+    "cutoffBasis": "prespecified",
+    "biomarkerId": "met-overexpression",
+    "technologyId": "histopathology-ihc",
+    "reader": "central"
    },
    {
     "name": "CAR T cell mRNA signal",
     "method": "RT-PCR of cMET CAR mRNA relative to CD3 mRNA",
     "specimen": "Peripheral blood and post-infusion tumour",
     "timepoint": "Before and after each infusion, day +1 and day +25"
+   },
+   {
+    "name": "Paired tumour immune and proliferation immunohistochemistry panel",
+    "method": "Single-pathologist semiquantitative IHC for CD3, CD4, CD8, Ki67, Foxp3, pS6, PD1, PD-L1, CD163, granzyme B and cMET",
+    "technologyId": "histopathology-ihc",
+    "panelSize": 11,
+    "specimen": "Paired preinfusion and postinfusion tumour biopsies from 3 subjects",
+    "timepoint": "Preinfusion and postinfusion",
+    "reader": "central",
+    "positivity": "Staining intensity graded 0, low (+), moderate (++), or high (+++)",
+    "cutoffBasis": "qualitative"
    }
   ],
   "links": [
@@ -8189,6 +10636,121 @@
   ],
   "trials": [
    "nct03060356"
+  ],
+  "endpoints": [
+   {
+    "name": "Treatment-limiting toxicity (TLT)",
+    "role": "primary",
+    "endpointType": "safety",
+    "definition": "Any new grade 3 non-hematologic toxicity developing within 14 days of final T-cell administration and at least possibly related to CAR T cells (plus grade 2+ autoimmune or grade 3+ allergic reactions; excluding events resolving to grade 1 to 2 within 7 days, electrolyte disturbances, nausea, vomiting, diarrhea or fatigue)",
+    "definedBy": "prespecified",
+    "assessmentWindow": "Within 14 days of final CAR T-cell administration",
+    "stoppingRule": "After every 3 subjects, suspend study if significant evidence shows the TLT rate exceeds the protocol maximum acceptable rate"
+   },
+   {
+    "name": "Overall response rate (RECIST 1.1)",
+    "role": "secondary",
+    "endpointType": "surrogate",
+    "assessmentWindow": "Day +25 (+/- 5 days)"
+   },
+   {
+    "name": "Progression-free survival and overall survival",
+    "role": "secondary",
+    "endpointType": "clinical"
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "RNA-electroporated cMET-directed CAR T cells",
+    "modality": "car-t",
+    "targets": [
+     "cMET (MET)"
+    ],
+    "binder": "Codon-optimized scFv derived from Genentech 5D5 anti-cMET antibody",
+    "domains": [
+     "IgG4 hinge",
+     "Human CD8alpha transmembrane domain",
+     "4-1BB costimulatory module",
+     "CD3zeta signaling domain"
+    ],
+    "vectorOrConjugation": "mRNA electroporation (MaxCyte GT Flow Transfection System) for transient CAR expression",
+    "cellSource": "Autologous peripheral blood lymphocytes (leukapheresis)",
+    "manufacturing": "Expanded 9 days with anti-CD3/CD28 Dynabeads in modified XVIVO-15 media (static flasks then WAVE Bioreactor), electroporated with cMET CAR mRNA on day 10, recovered 4 hours and cryopreserved"
+   }
+  ],
+  "fundedBy": {
+   "sources": [
+    "Breast Cancer Research Foundation",
+    "National Cancer Institute, National Institutes of Health"
+   ],
+   "industry": false
+  },
+  "dataAvailability": "in-article",
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "patent",
+     "authors": "C.H. June",
+     "detail": "Patents in the field of CAR T cells pending, issued, licensed and with royalties paid; advisory board and personal fees from Novartis and multiple biotech companies and grants from Tmunity outside the submitted work."
+    },
+    {
+     "kind": "patent",
+     "authors": "S.F. Lacey",
+     "scope": "outside-submitted-work",
+     "detail": "Patent on CAR-T and biomarkers of CRS issued; grants from Cabaletta Therapeutics and Tmunity Therapeutics outside the submitted work."
+    },
+    {
+     "kind": "patent",
+     "authors": "E.J. Wherry",
+     "scope": "outside-submitted-work",
+     "detail": "Patent on the PD-1 pathway issued; personal fees, grants and other support from multiple biotechnology and pharmaceutical companies outside the submitted work."
+    },
+    {
+     "kind": "personal-fees",
+     "authors": "P.D. Shah, A.C. Huang, X. Xu, R. Orlowski, R.K. Amaravadi, T.C. Mitchell",
+     "scope": "outside-submitted-work",
+     "detail": "Personal fees, grants or other support from Gilead, Immunai, Incyte, CureBiotech, Merck Sharp & Dohme, Pinpoint Therapeutics, Deciphera, Tasca, BMS, OncoSec and GigaGen outside the submitted work."
+    }
+   ]
+  },
+  "registrations": [
+   {
+    "id": "NCT03060356",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "abstract",
+    "conflictsWith": "NCT01837602",
+    "note": "Cited in the abstract and indexed by PubMed; matches the intravenous cMET CAR-T study title on ClinicalTrials.gov."
+   },
+   {
+    "id": "NCT01837602",
+    "registry": "ClinicalTrials.gov",
+    "statedIn": "methods",
+    "conflictsWith": "NCT03060356",
+    "note": "Cited in Methods for the same study, conflicting with NCT03060356 printed in the abstract."
+   }
+  ],
+  "studyLimitations": [
+   {
+    "kind": "small-sample",
+    "detail": "Only 7 subjects were treated across metastatic melanoma and mTNBC, and paired tumour biopsies were available for 3 subjects."
+   },
+   {
+    "kind": "short-follow-up",
+    "detail": "No peripheral blood was collected after day +25, so longer-term CAR-T persistence was not assessed."
+   }
+  ],
+  "populationComposition": [
+   {
+    "label": "Triple-negative breast cancer",
+    "n": 4,
+    "cancerId": "tnbc"
+   },
+   {
+    "label": "Melanoma",
+    "n": 3,
+    "cancerId": "melanoma"
+   }
   ]
  },
  {
@@ -8222,7 +10784,8 @@
   "caveats": [
    "Single-group design with no randomized comparator; the authors note the pCR gain over a 50% historical control was 8 points, below the 15 point target.",
    "Median follow-up of 27.4 months and few patients at risk at 3 years; adjuvant therapy was at physician discretion.",
-   "Biomarker associations cannot show preferential benefit from immunotherapy in a single-group trial."
+   "Biomarker associations cannot show preferential benefit from immunotherapy in a single-group trial.",
+   "The authors report that the biomarker associations with pathologic complete response persisted after adjustment for T stage and nodal status. They refer to eTable 1 in Supplement 2 for the adjusted estimates."
   ],
   "sampleFlow": [
    {
@@ -8353,7 +10916,8 @@
   "caveats": [
    "Only 8 models were used and the matched clinical comparison was binary (pathological complete response or not), with the anthracycline phase of the patient regimen omitted in mice.",
    "NSG mice lack an immune system, so responses to immune-dependent therapies cannot be tested, and engraftment was only about 33%, possibly selecting for more aggressive tumours.",
-   "High variability between replicate mice and between models constrained interpretation, and PARP and WEE1 inhibitors used here are not standard of care."
+   "High variability between replicate mice and between models constrained interpretation, and PARP and WEE1 inhibitors used here are not standard of care.",
+   "The four response metrics were derived from a linear mixed-effects model of log tumor volume with time, treatment and their interaction, and a random intercept and slope for each mouse."
   ],
   "sampleFlow": [
    {
@@ -8387,7 +10951,15 @@
     "name": "Tumour gene expression and mutations",
     "method": "Bulk RNA-seq (TruSeq Stranded mRNA) and whole exome sequencing (Nextera Flex, NovaSeq 6000, about 100x coverage)",
     "specimen": "PDTX tumours",
-    "timepoint": "Untreated, end of treatment and at size limit"
+    "timepoint": "Untreated, end of treatment and at size limit",
+    "technologyId": "wes-wgs"
+   },
+   {
+    "name": "Ex vivo PDTX high-throughput drug screen",
+    "method": "Ex vivo drug sensitivity screening across 12 compounds (PARP, ATM, ATR, DNA-PK, WEE1, CHEK1/2 inhibitors, paclitaxel, carboplatin, epirubicin, JQ1, AZD8055) on dissociated post-treatment PDTX cells (276 in vivo/ex vivo combinations), quantified by AUC shift",
+    "panelSize": 12,
+    "specimen": "Dissociated post-treatment PDTX tumour cells (models 1006, 1040, 1022, 1141)",
+    "cohort": "Four PDTX models across six in vivo treatment cohorts"
    }
   ],
   "experimentalModels": [
@@ -8582,7 +11154,24 @@
     "name": "ATP synthase subunit expression in tumour",
     "method": "IHC for ATP5A1 (GTX101741, 1:200) and ATP5C1 (GTX114275, 1:200), scored by ImageJ IHC Profiler into negative, low positive, positive and high positive",
     "specimen": "FFPE xenograft tumour sections",
-    "timepoint": "Experimental endpoint"
+    "timepoint": "Experimental endpoint",
+    "technologyId": "histopathology-ihc",
+    "reader": "automated",
+    "cutoffBasis": "qualitative"
+   },
+   {
+    "name": "Mitochondrial quantitative proteomics",
+    "method": "iTRAQ-based LC-MS/MS proteomics on sucrose-gradient purified mitochondrial fractions",
+    "technologyId": "proteomics",
+    "specimen": "MDA-MB-231 TNBC cells treated with DET or DETD-35 for 1 and 4 hours"
+   },
+   {
+    "name": "Primary metabolomics",
+    "method": "GC-TOF/MS primary metabolite profiling with Mass Profiler Professional and PLS-DA",
+    "panelSize": 74,
+    "specimen": "shLacZ and shPRKCA MDA-MB-231 TNBC cells treated with DET or DETD-35 for 8 hours",
+    "positivity": "Fold-change ratio >= 2.14 or <= 0.47 (log2 FC >= 1.1 or <= -1.1)",
+    "cutoffBasis": "prespecified"
    }
   ],
   "experimentalModels": [
@@ -8659,7 +11248,7 @@
     "host": "NSG mice"
    }
   ],
-  "dataAvailability": "restricted",
+  "dataAvailability": "not-shared",
   "links": [
    {
     "label": "Journal of hematology & oncology 2016",
@@ -8693,7 +11282,27 @@
     "Bethesda Foundation"
    ],
    "industry": false
-  }
+  },
+  "dataAccess": {
+   "restrictionReason": "Internal policy and an alliance between Novartis and the University of Pennsylvania on CAR T cells in oncology prohibit sharing raw data."
+  },
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "patent",
+     "authors": "DJP",
+     "scope": "this-study",
+     "detail": "Holds patents in the area of CAR T cell therapy for oncology; remaining authors declared no competing interests."
+    }
+   ]
+  },
+  "studyLimitations": [
+   {
+    "kind": "preclinical-model-mismatch",
+    "detail": "Subcutaneous xenografts in immunodeficient mice using one engineered cell line; human FR-alpha CAR does not cross-react with mouse receptor, so normal-tissue toxicity could not be assessed."
+   }
+  ]
  },
  {
   "id": "paper-stover-cfdna-tumor-fraction-scna-mtnbc-jco-2018",
@@ -8833,7 +11442,8 @@
   "caveats": [
    "Mouse and cell-line experiments used small groups (4 to 6 mice per group) and immune-deficient hosts, so on-target off-tumour toxicity in people is not assessed.",
    "Gene and protein expression were not measured in the same samples, and the authors note RNA and protein correlated only moderately for B7-H3.",
-   "Median follow-up in mice and the tumour-free durations are limited to the experiment length (84 to 113 days)."
+   "Median follow-up in mice and the tumour-free durations are limited to the experiment length (84 to 113 days).",
+   "Per-arm tumour volume curves, exact counts of mice achieving tumour clearance, and residual in vitro tumour cell counts appear only in figures, so only printed p-values and the greater-than-85% iC9 safety-switch bound are recorded as results."
   ],
   "sampleFlow": [
    {
@@ -8934,7 +11544,70 @@
     "NCI Cancer Center Core Support Grant P30-CA016086-40"
    ],
    "industry": false
-  }
+  },
+  "registrations": [
+   {
+    "registry": "ClinicalTrials.gov",
+    "id": "NCT06347068",
+    "relation": "preclinical-basis"
+   },
+   {
+    "registry": "ClinicalTrials.gov",
+    "id": "NCT06096038",
+    "relation": "sister-trial"
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "B7-H3.CAR-T (CD28zeta and 41BBzeta)",
+    "modality": "car-t",
+    "targets": [
+     "B7-H3 (CD276)"
+    ],
+    "binder": "376.96-derived anti-B7-H3 scFv",
+    "domains": [
+     "CD28 or 4-1BB costimulatory endodomain",
+     "CD3zeta signaling domain"
+    ],
+    "vectorOrConjugation": "SFG retroviral vector (2A cassette)",
+    "cellSource": "Healthy donor PBMCs activated with agonistic anti-CD3/CD28 antibodies",
+    "modifications": [
+     "Inducible caspase-9 (iC9) safety switch"
+    ],
+    "manufacturing": "Expanded in RPMI 1640/Click medium with IL-7 (10 ng/mL) and IL-15",
+    "designVariants": [
+     "CD28zeta versus 4-1BBzeta costimulatory domain (CD28zeta superior under tumour stress in PDX models)"
+    ]
+   },
+   {
+    "name": "Dual B7-H3/CSPG4 CAR-T (DCAR1 and DCAR2)",
+    "modality": "car-t",
+    "targets": [
+     "B7-H3 (CD276)",
+     "CSPG4"
+    ],
+    "binder": "376.96 anti-B7-H3 scFv and 763.74 anti-CSPG4 scFv",
+    "domains": [
+     "Split CD28 and 4-1BB costimulatory endodomains in trans",
+     "Shared CD3zeta chain"
+    ],
+    "vectorOrConjugation": "SFG retroviral vector",
+    "cellSource": "Healthy donor PBMCs"
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "B7-H3.CAR-T (CD28zeta and 41BBzeta with iC9)",
+    "model": "In vitro dimerizer activation (0.5 nM CID, n = 3) and NSG mouse PDX xenografts",
+    "readouts": [
+     "iC9 safety-switch CAR-T elimination",
+     "NSG mouse tumour monitoring"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "Inducible caspase-9 safety switch eliminated more than 85% of CAR-T cells within 24 hours in vitro (p < 0.0001); immunodeficient NSG xenografts cannot assess human on-target off-tumour toxicity.",
+    "onTargetOffTumourAssessed": false
+   }
+  ]
  },
  {
   "id": "paper-subham-egfr806-car-t-brain-metastases-brctr-2023",
@@ -9028,7 +11701,36 @@
     "University of Kansas Cancer Center"
    ],
    "industry": false
-  }
+  },
+  "productSpecifications": [
+   {
+    "name": "EGFR806 CAR T cells",
+    "modality": "car-t",
+    "targets": [
+     "EGFR (mAb806 tumour-restricted epitope)"
+    ],
+    "binder": "mAb806 tumour-specific anti-EGFR scFv",
+    "domains": [
+     "4-1BB costimulatory domain",
+     "CD3zeta signaling domain",
+     "Second-generation CAR"
+    ],
+    "vectorOrConjugation": "Lentiviral vector",
+    "cellSource": "CD4+ human T cells only"
+   }
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "EGFR expression on TNBC cells",
+    "to": "EGFR806 CAR T cell cytolytic killing",
+    "relation": "requires",
+    "evidence": [
+     "knockout"
+    ],
+    "model": "MDA-MB-231 scramble control versus EGFR CRISPR-Cas9 knockout cells (Figure 4A-B)",
+    "note": "Cytolytic ability was lost upon EGFR CRISPR-Cas9 knockout."
+   }
+  ]
  },
  {
   "id": "paper-sun-trop2-car-t-lung-toxicity-synnotch-jitc-2025",
@@ -9118,7 +11820,7 @@
     "host": "C57BL/6 background"
    }
   ],
-  "dataAvailability": "not-stated",
+  "dataAvailability": "not-shared",
   "links": [
    {
     "label": "Journal for immunotherapy of cancer 2025",
@@ -9155,8 +11857,135 @@
     "Second Affiliated Hospital of Xi'an Jiaotong University",
     "Shenzhen Fundamental Research Program"
    ],
-   "industry": false
-  }
+   "industry": false,
+   "sponsorRole": {
+    "involved": false,
+    "note": "Study sponsors were not involved in study design, data collection, analysis or interpretation, writing of the report, or the decision to submit for publication."
+   }
+  },
+  "endpoints": [
+   {
+    "name": "Mouse survival",
+    "endpointType": "preclinical",
+    "population": "MDA-MB-231",
+    "definition": "Censoring threshold: 200 mm3"
+   },
+   {
+    "name": "Mouse survival",
+    "endpointType": "preclinical",
+    "population": "MDA-MB-468",
+    "definition": "Censoring threshold: 65 mm3"
+   },
+   {
+    "name": "Mouse survival",
+    "endpointType": "preclinical",
+    "population": "HCC1937",
+    "definition": "Censoring threshold: 27 mm3"
+   },
+   {
+    "name": "Mouse survival",
+    "endpointType": "preclinical",
+    "population": "Patient-derived xenograft",
+    "definition": "Censoring threshold: 800 mm3"
+   },
+   {
+    "name": "Mouse survival",
+    "endpointType": "preclinical",
+    "population": "Bioluminescence-monitored mouse model",
+    "definition": "Censoring threshold: Death from tumor or luciferase signal reaching 3 × 10^9 photons/s/cm2/sr"
+   }
+  ],
+  "productSpecifications": [
+   {
+    "name": "CAR.TROP2 (human and murine mCAR.TROP2)",
+    "modality": "car-t",
+    "targets": [
+     "TROP2 (TACSTD2)"
+    ],
+    "binder": "Humanized sacituzumab-derived anti-TROP2 scFv",
+    "domains": [
+     "CD28 costimulatory domain",
+     "CD3zeta signaling endodomain",
+     "Second-generation CAR backbone"
+    ],
+    "vectorOrConjugation": "SFG gamma-retroviral vector",
+    "cellSource": "Healthy donor human PBMCs (activated with plate-bound anti-CD3/CD28, expanded in IL-7/IL-15 for 12 days) or C57BL/6 mouse splenic T cells for mCAR.TROP2",
+    "designVariants": [
+     "VH-VL versus VL-VH scFv orientation (comparable transduction, 12-day expansion, TROP2-Fc binding and in vitro functionality)"
+    ]
+   },
+   {
+    "name": "CAR.SynNotch (B7-H3/TROP2 AND logic-gated CAR-T; murine mCAR.SynNotch)",
+    "modality": "car-t",
+    "targets": [
+     "B7-H3 (CD276)",
+     "TROP2 (TACSTD2)"
+    ],
+    "binder": "Anti-B7-H3 SynNotch receptor inducing sacituzumab anti-TROP2 CAR",
+    "domains": [
+     "SynNotch receptor with VP64 transcriptional domain",
+     "UAS-inducible TROP2 CAR (CD28, CD3zeta)",
+     "AND logic gate"
+    ],
+    "vectorOrConjugation": "Dual retroviral co-transduction (SynNotch + Inducer vectors)",
+    "cellSource": "Primary human T cells (healthy donor PBMCs) or C57BL/6 mouse T cells for mCAR.SynNotch",
+    "modifications": [
+     "Truncated NGFR reporter (SynNotch vector)",
+     "mCherry reporter (Inducer vector)"
+    ],
+    "manufacturing": "Double-transduction efficiency greater than 90% in primary human T cells"
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "mCAR.TROP2 (constitutive TROP2 CAR-T)",
+    "model": "B-hTROP2 humanized immunocompetent C57BL/6 mice (human TACSTD2 knock-in)",
+    "readouts": [
+     "body weight",
+     "lung histopathology",
+     "peripheral blood immune cell composition",
+     "systemic IL-6 and IFN-gamma"
+    ],
+    "outcome": "severe-or-lethal-toxicity",
+    "finding": "Infusion of constitutive mCAR.TROP2 caused rapid weight loss, severe lung damage and inflammation, altered peripheral blood immune composition and systemic IL-6/IFN-gamma release (Figures 5 and 6F-I, figure-only).",
+    "onTargetOffTumourAssessed": true
+   },
+   {
+    "agent": "mCAR.SynNotch (B7-H3/TROP2 AND-gated CAR-T)",
+    "model": "B-hTROP2 humanized immunocompetent C57BL/6 mice (human TACSTD2 knock-in)",
+    "readouts": [
+     "body weight",
+     "lung inflammation",
+     "systemic cytokines"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "Well tolerated with no weight loss or inflammatory symptoms (Figure 6F-I, figure-only).",
+    "onTargetOffTumourAssessed": true
+   }
+  ],
+  "dataAccess": {
+   "restrictionReason": "Article data availability statement states no data are available."
+  },
+  "competingInterests": {
+   "status": "not-stated"
+  },
+  "relatedTrials": [
+   {
+    "registration": "NCT06082557",
+    "relation": "warns",
+    "note": "Humanized TROP2 mouse model showed lethal inflammatory lung toxicity with direct TROP2 CAR-T targeting; the authors warn against direct targeting and advise careful monitoring for Phase I trial NCT06082557."
+   }
+  ],
+  "studyLimitations": [
+   {
+    "kind": "unblinded-or-unrandomized",
+    "detail": "Authors state no randomization or blinding was used and group allocation was known to handlers."
+   },
+   {
+    "kind": "small-sample",
+    "detail": "Humanized mouse safety group was very small (2 control and 4 treated mice)."
+   }
+  ]
  },
  {
   "id": "paper-telli-tils-hrd-brca-pooled-analysis-ccr-2020",
@@ -9260,7 +12089,16 @@
    "nct00580333",
    "nct00813956",
    "nct01372579"
-  ]
+  ],
+  "studyDesign": {
+   "arms": [
+    {
+     "name": "Pooled neoadjuvant regimens",
+     "role": "single-arm",
+     "description": "No anthracyclines. Taxane use varied across regimens."
+    }
+   ]
+  }
  },
  {
   "id": "paper-tseng-surgical-management-young-women-ispy2-ann-surg-oncol-2026",
@@ -9320,7 +12158,9 @@
     "method": "MammaPrint 70-gene assay (Agendia), FDA-approved prognostic signature",
     "specimen": "Tumour",
     "timepoint": "Trial screening",
-    "cutoffBasis": "established"
+    "cutoffBasis": "established",
+    "technologyId": "gene-expression-prognostic-assays",
+    "panelSize": 70
    }
   ],
   "links": [
@@ -9362,6 +12202,13 @@
     "Safeway Foundation"
    ],
    "industry": false
+  },
+  "studyDesign": {
+   "unmeasuredConfounders": [
+    "Germline genetic mutation results",
+    "Adjuvant radiation",
+    "Adjuvant systemic therapy"
+   ]
   }
  },
  {
@@ -9551,6 +12398,50 @@
   ],
   "terms": [
    "epigenetic-marks"
+  ],
+  "mechanisticClaims": [
+   {
+    "from": "EZH2 catalytic activity (H3K27me3)",
+    "to": "SP1 transcriptional repressor binding at the KRT14 promoter",
+    "relation": "inhibits",
+    "evidence": [
+     "overexpression",
+     "chip"
+    ],
+    "model": "4T-1 and HCC1806 TNBC cells (Y641-F hyperactive versus EZH2-deltaSET catalytically inactive mutants)",
+    "note": "Rather than direct H3K27me3 repression, hyperactive EZH2 attenuates SP1 repressor binding at the KRT14 promoter."
+   },
+   {
+    "from": "EZH2-mediated attenuation of SP1 binding",
+    "to": "KRT14 transcription",
+    "relation": "promotes",
+    "evidence": [
+     "overexpression",
+     "chip",
+     "knockdown",
+     "pharmacological"
+    ],
+    "model": "4T-1 and HCC1806 TNBC cells and human TNBC metastasis pairs"
+   },
+   {
+    "from": "KRT14 expression",
+    "to": "TNBC migration, invasion and peritoneal (splenic) metastasis",
+    "relation": "promotes",
+    "evidence": [
+     "knockdown"
+    ],
+    "model": "4T-1 and HCC1806 cells and Balb/c nude mouse models"
+   },
+   {
+    "from": "EZH2 knockdown or H3K27me3 inhibition by EPZ6438 (tazemetostat)",
+    "to": "TNBC peritoneal metastasis",
+    "relation": "suppresses",
+    "evidence": [
+     "knockdown",
+     "pharmacological"
+    ],
+    "model": "4T-1 nude mouse xenografts"
+   }
   ]
  },
  {
@@ -9575,13 +12466,17 @@
    "Of 148 tissue features, 112 were predictive of immunotherapy response and 26 of chemotherapy response; 70 were found at baseline and 42 on-treatment.",
    "The proliferative fraction of CD8+TCF1+ T cells was the strongest predictor of immunotherapy response (P_interaction = 8 x 10^-5, FDR = 0.003), followed by MHCIIa cancer cells (P_interaction = 0.004, FDR = 0.04).",
    "Mean AUC was 0.77 for baseline and on-treatment multivariate models and 0.82 when both timepoints were combined.",
-   "On-treatment, responsive tumors had abundant granzyme B+ T cells, whereas resistant tumors were characterized by CD15+ cancer cells."
+   "On-treatment, responsive tumors had abundant granzyme B+ T cells, whereas resistant tumors were characterized by CD15+ cancer cells.",
+   "Immune cell fractions rose on treatment and fell afterward. The early rise was greatest in immunotherapy responders.",
+   "The importance analysis identified 14 baseline predictors and 12 on-treatment predictors of immunotherapy response."
   ],
   "whatItMeans": "How tumor and immune cells are arranged and how active they are, and not just how many T cells are present, appears to shape who benefits from atezolizumab, and a biopsy early in treatment adds information. These are single-trial associations that need independent confirmation before they guide treatment decisions.",
   "caveats": [
    "Features were derived and tested in the same trial, with false discovery rates above 0.1 for several findings and no external validation cohort.",
    "Imaging mass cytometry samples small regions (three 500 by 500 micrometer regions per biopsy), so heterogeneity within a tumor can limit what is seen.",
-   "The endpoint is pathological complete response, not long-term survival."
+   "The endpoint is pathological complete response, not long-term survival.",
+   "The imaging analysis evaluated 148 tissue features. The authors describe better performance in the immunotherapy arm, but the sentence reporting the mean AUCs does not explicitly identify an arm. The confidence limits appear as figure error bars.",
+   "In situ imaging mass cytometry detection of carboplatin (platinum) accumulation in macrophages (Extended Data Figure 3) is reported qualitatively without printed summary values or hypothesis tests."
   ],
   "sampleFlow": [
    {
@@ -9844,6 +12739,19 @@
     "XMU Training Program of Innovation and Entrepreneurship for Undergraduates"
    ],
    "industry": false
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "EGFR CAR-T cell persistence (CAR gene copy number)",
+    "method": "Quantitative PCR measuring CAR gene copy number per microgram genomic DNA",
+    "specimen": "Peripheral blood mononuclear cells (PBMCs) of recipient xenograft mice",
+    "timepoint": "Day 3 and day 20 after EGFR CAR-T cell infusion",
+    "cohort": "MDA-MB-231 xenograft mice"
+   }
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "In mice, high CD8 staining was seen in treated tumors and was absent in lungs and liver. The authors interpreted this as suggesting minimal off-target toxicity."
   }
  },
  {
@@ -9868,7 +12776,8 @@
    "The pathologic complete response rate was 40.0% (42/105).",
    "PD-L1-positive tumors were more likely to reach pathologic complete response (OR 2.91, 95% CI 1.18-7.16, P = 0.02); higher TCR clonality (median 0.20 vs 0.10, P = 0.03) and closer tumor to CD3+ cell distance (median 19.26 vs 21.94 micrometers) were also associated with response.",
    "Cell densities of CD3+, CD3+CD8+ and CD68+ cells were not significantly associated with response alone, but the CD3+:CD68+ ratio was (median 14.70 vs 8.20, P = 0.0128).",
-   "ROC area under the curve was 63% for clinical stage alone, 68% with PD-L1, 72% with tumor to CD3+ distance and 74% with both; larger tumor to CD3+ distance was independently associated with shorter event-free survival (adjusted HR 1.03, 95% CI 1.01-1.06, P = 0.0037)."
+   "ROC area under the curve was 63% for clinical stage alone, 68% with PD-L1, 72% with tumor to CD3+ distance and 74% with both; larger tumor to CD3+ distance was independently associated with shorter event-free survival (adjusted HR 1.03, 95% CI 1.01-1.06, P = 0.0037).",
+   "Immune cell densities measured by multiplex immunofluorescence showed no statistically significant association with response to neoadjuvant treatment."
   ],
   "whatItMeans": "How close T cells sit to tumor cells and the balance of T cells to macrophages may say more about chemotherapy response than counting lymphocytes. These are retrospective associations in a single center and would need validation, including in patients treated with immunotherapy.",
   "caveats": [
@@ -10071,6 +12980,120 @@
   ],
   "journals": [
    "nature"
+  ],
+  "cohorts": [
+   {
+    "name": "Single-cell and spatial transcriptomics cohort",
+    "role": "discovery",
+    "n": 108,
+    "unit": "patients"
+   },
+   {
+    "name": "METABRIC",
+    "role": "external-validation",
+    "setting": "Adjuvant chemotherapy, overall survival"
+   },
+   {
+    "name": "SCAN-B",
+    "role": "external-validation",
+    "setting": "Chemotherapy, overall survival"
+   },
+   {
+    "name": "BrighTNess",
+    "role": "external-validation",
+    "setting": "Neoadjuvant therapy, pathologic response"
+   },
+   {
+    "name": "I-SPY2",
+    "role": "external-validation",
+    "setting": "Neoadjuvant therapy, pathologic response"
+   }
+  ],
+  "molecularClassifications": [
+   {
+    "name": "TNBC tumour archetypes",
+    "level": "tumour-subtype",
+    "basis": "Cancer-cell gene expression",
+    "classCount": 4,
+    "classes": [
+     {
+      "id": "ARC1",
+      "label": "Archetype 1",
+      "mapsTo": "Mesenchymal",
+      "markers": [
+       "CCND1",
+       "MYC"
+      ],
+      "targetIds": [
+       "ccnd1",
+       "myc-gene"
+      ]
+     },
+     {
+      "id": "ARC2",
+      "label": "Archetype 2",
+      "mapsTo": "Basal",
+      "markers": [
+       "MTDH"
+      ],
+      "clinicalAssociation": "Associated with residual disease and with shorter overall survival in METABRIC."
+     },
+     {
+      "id": "ARC3",
+      "label": "Archetype 3",
+      "mapsTo": "Immunomodulatory",
+      "markers": [
+       "IFI27",
+       "CXCL10",
+       "HLA-DRA",
+       "CDKN2A",
+       "CKS1B",
+       "GADD45A"
+      ],
+      "targetIds": [
+       "cxcl10",
+       "hla-dra",
+       "cdkn2a",
+       "gadd45a"
+      ],
+      "clinicalAssociation": "Associated with pCR and with longer overall survival in METABRIC."
+     },
+     {
+      "id": "ARC4",
+      "label": "Archetype 4",
+      "mapsTo": "Luminal androgen receptor",
+      "markers": [
+       "GATA3"
+      ],
+      "targetIds": [
+       "gata3"
+      ]
+     }
+    ],
+    "validatedIn": [
+     "METABRIC",
+     "BrighTNess",
+     "I-SPY2"
+    ]
+   },
+   {
+    "name": "Metaprograms",
+    "level": "cell-program",
+    "basis": "Cancer-cell transcriptional heterogeneity",
+    "classCount": 13
+   },
+   {
+    "name": "Immune and stromal states",
+    "level": "cell-state",
+    "basis": "Single-cell transcriptomes",
+    "classCount": 49
+   },
+   {
+    "name": "Microenvironment ecotypes",
+    "level": "ecotype",
+    "basis": "Cell-state co-occurrence",
+    "classCount": 8
+   }
   ]
  },
  {
@@ -10171,7 +13194,8 @@
   "findings": [
    "Single-cell analysis of 22,106 cells from four triple-negative breast cancers identified 116 B cell marker genes.",
    "A nine-gene BCMG score separated TCGA patients into higher and lower groups with different survival (P < 0.05), validated in the GSE58812 cohort.",
-   "The BCMG score was the only independent prognostic factor in multivariate Cox regression (P < 0.001) and the higher group had higher TIDE scores, read by the authors as less likely immunotherapy benefit."
+   "The BCMG score was the only independent prognostic factor in multivariate Cox regression (P < 0.001) and the higher group had higher TIDE scores, read by the authors as less likely immunotherapy benefit.",
+   "The authors linked higher HSPA6 expression to poorer prognosis and cited a study reporting the opposite direction."
   ],
   "whatItMeans": "This generates a hypothesis that B cell related gene expression carries prognostic information in triple-negative breast cancer. It does not show that the score predicts immunotherapy response, since no immunotherapy-treated cohort was analyzed.",
   "caveats": [
@@ -10246,7 +13270,31 @@
     "Renmin Hospital of Wuhan University Cross-Innovation Talent Project (JCRCWL-2022-003)"
    ],
    "industry": false
-  }
+  },
+  "cohorts": [
+   {
+    "name": "Single-cell discovery samples",
+    "role": "discovery",
+    "n": 4,
+    "unit": "patients",
+    "dataType": "Single-cell RNA sequencing",
+    "accession": "GSM4909281 to GSM4909284"
+   },
+   {
+    "name": "TCGA TNBC training set",
+    "role": "training",
+    "n": 160,
+    "unit": "patients",
+    "from": "TCGA"
+   },
+   {
+    "name": "GSE58812 testing set",
+    "role": "external-validation",
+    "n": 107,
+    "unit": "patients",
+    "accession": "GSE58812"
+   }
+  ]
  },
  {
   "id": "paper-zhou-cd276-dual-payload-adc-tnbc-cancer-res-2024",
@@ -10345,6 +13393,47 @@
   ],
   "institutions": [
    "osu-james"
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "In mice, the authors described minimal systemic toxicity at 8 to 24 mg/kg. Serum CCL4 increased at 16 and 24 mg/kg of DualADC and CXCL1 increased at 24 mg/kg."
+  },
+  "productSpecifications": [
+   {
+    "name": "CD276 mAb-MMAF/IMQ DualADC (and single-payload CD276 mAb-MMAF)",
+    "modality": "adc",
+    "targets": [
+     "CD276 (B7-H3)"
+    ],
+    "binder": "Humanized anti-CD276 monoclonal antibody targeting the extracellular domain",
+    "vectorOrConjugation": "Site-specific cysteine cross-linking via bifunctional dibromomaleimide (DBM) linker for MMAF, plus random lysine conjugation via NHS-phosphine/NHS-azide click chemistry for imiquimod",
+    "payloads": [
+     {
+      "drug": "Monomethyl auristatin F (MMAF, cytotoxic tubulin inhibitor)",
+      "linker": "Bifunctional dibromomaleimide (DBM) interchain cysteine cross-linker",
+      "drugAntibodyRatio": "3 to 4 (site-specific, 95% to 100% purity)"
+     },
+     {
+      "drug": "Imiquimod (IMQ, TLR7/8 agonist)",
+      "linker": "NHS-phosphine / NHS-azide click linker",
+      "drugAntibodyRatio": "7 to 14 (random conjugation; optimized condition 8 to 12)"
+     }
+    ]
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "CD276 mAb-MMAF/IMQ DualADC",
+    "model": "4T1 xenografted BALB/cJ mice (doses 6.48 to 16.66 mg/kg)",
+    "readouts": [
+     "body weight",
+     "survival",
+     "general health (water intake, breathing, locomotion)"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "None of the tested DualADC doses apparently affected mouse body weight, survival or general health; maximal toxic dose was not reached. Normal human tissue microarray showed weak or positive CD276 staining in some normal tissues.",
+    "onTargetOffTumourAssessed": false
+   }
   ]
  },
  {
@@ -10372,7 +13461,8 @@
   "caveats": [
    "Only 6 patients had single-cell sequencing and the group was heterogeneous in subtype; only one had triple-negative breast cancer.",
    "Surgery followed within two weeks of ablation, so only short-term immune response was measured.",
-   "The synergy with checkpoint inhibitors was shown only in cultured blood cells, and the anti-tumour activity of the combination is unknown."
+   "The synergy with checkpoint inhibitors was shown only in cultured blood cells, and the anti-tumour activity of the combination is unknown.",
+   "Subgroup analyses by hormone-receptor status, HER2 status and age were not performed due to limited sample size, and null changes in peripheral CD8+ T-cell and NK-cell frequencies are stated without printed p-values."
   ],
   "sampleFlow": [
    {
@@ -10455,7 +13545,43 @@
     "Priority Academic Program Development of Jiangsu higher Education Institutions"
    ],
    "industry": false
-  }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "Peripheral blood immune single-cell transcriptomics and AUCell signature scores",
+    "method": "Single-cell RNA sequencing (t-SNE clustering across 25 immune cell clusters) with AUCell v1.0 gene-set scoring for cytotoxic, naive, activation, inhibitory, regulatory, co-stimulatory and antigen-presentation signatures",
+    "technologyId": "single-cell-spatial",
+    "specimen": "Peripheral blood mononuclear cells (PBMCs)",
+    "timepoint": "Before and 1 week after microwave ablation",
+    "reader": "automated",
+    "sampling": "82,473 cells passed quality control across 6 patients; 2,227 undefined cells excluded leaving 80,246 classified profiles"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "window-of-opportunity",
+    "window": {
+     "duration": "Within two weeks after ablation",
+     "priorTo": "Prescheduled surgery"
+    },
+    "assignmentNote": "Single-arm study with paired blood samples before and one week after ablation"
+   },
+   "arms": [
+    {
+     "name": "Microwave ablation",
+     "role": "single-arm",
+     "kind": "procedure"
+    }
+   ]
+  },
+  "registrations": [
+   {
+    "registry": "ChiCTR",
+    "id": "ChiCTR2000029155",
+    "relation": "primary-study"
+   }
+  ]
  },
  {
   "id": "paper-zhou-muc1-car-t-hcc70-xenograft-front-immunol-2019",
@@ -10528,7 +13654,111 @@
     "Department of Defense W81XWH-18-1-0711"
    ],
    "industry": false
-  }
+  },
+  "studyDesign": {
+   "arms": [
+    {
+     "name": "MUC28z CAR T cells",
+     "role": "experimental",
+     "regimen": [
+      {
+       "agent": "MUC28z CAR T cells",
+       "dose": "1 × 10^7 cells in 200 μl PBS",
+       "route": "Intravenous",
+       "schedule": "Single injection after tumor establishment"
+      }
+     ]
+    },
+    {
+     "name": "PBS",
+     "role": "placebo-comparator",
+     "description": "Vehicle control, 200 μl PBS"
+    }
+   ]
+  },
+  "productSpecifications": [
+   {
+    "name": "MUC28z CAR T cells",
+    "modality": "car-t",
+    "targets": [
+     "Tumour-associated MUC1 (tMUC1)"
+    ],
+    "binder": "TAB004-derived anti-tMUC1 scFv",
+    "domains": [
+     "CD28 transmembrane and intracellular domains",
+     "CD3zeta intracellular domain",
+     "Second-generation CAR"
+    ],
+    "vectorOrConjugation": "SFG-based retroviral vector (VSV-G pseudotyped)",
+    "cellSource": "Unfractionated healthy donor human PBMCs (mixed CD4+ and CD8+ T cells)",
+    "modifications": [
+     "Myc epitope tag for CAR expression tracking"
+    ]
+   }
+  ],
+  "preclinicalSafety": [
+   {
+    "agent": "MUC28z CAR T cells",
+    "model": "Normal human breast epithelial cell line hTERT-HME1 (in vitro co-culture, E:T 2:1, 24 h)",
+    "readouts": [
+     "IFN-gamma secretion by ELISA"
+    ],
+    "outcome": "minimal-normal-cell-activity",
+    "finding": "Minimal IFN-gamma production upon co-culture with normal breast epithelial line hTERT-HME1 expressing minimal tMUC1 (Figure 4B, concentration shown only in bar chart).",
+    "onTargetOffTumourAssessed": true
+   },
+   {
+    "agent": "MUC28z CAR T cells",
+    "model": "Female NSG mice bearing orthotopic HCC70 xenografts (single i.v. injection of 1 x 10^7 cells)",
+    "readouts": [
+     "mortality",
+     "clinical illness"
+    ],
+    "outcome": "no-toxicity-observed",
+    "finding": "No mouse death or significant illness observed aside from heavy tumour burden in controls; immunodeficient NSG xenografts cannot evaluate human on-target off-tumour toxicity.",
+    "onTargetOffTumourAssessed": false
+   }
+  ],
+  "competingInterests": {
+   "status": "declared",
+   "items": [
+    {
+     "kind": "board-or-leadership",
+     "party": "OncoTab, Inc.",
+     "authors": "PM",
+     "scope": "this-study",
+     "detail": "Board member of OncoTab, Inc.; remaining authors declared no commercial or financial relationships."
+    }
+   ]
+  },
+  "unshownClaims": [
+   {
+    "claim": "In a pilot experiment, anti-PD1 blocking antibody in vivo did not enhance the efficacy of MUC28z CAR T cells despite some efficacy of the combination in vitro.",
+    "status": "data-not-shown",
+    "quote": "However, in a pilot experiment, anti-PD1 blocking antibody in vivo did not enhance the efficacy of MUC28z CAR T cells even though there was some efficacy of the combination in vitro (data not shown)."
+   },
+   {
+    "claim": "In a preliminary study, PD-L1 increased on HCC70 cells after co-culture with MUC28z CAR T cells in vitro.",
+    "status": "data-not-shown",
+    "quote": "Further, in a preliminary study, we detected an increased level of PD-L1 on HCC70 cells post co-culture with MUC28z CAR T cells in vitro (data not shown)."
+   },
+   {
+    "claim": "A COX-2-specific inhibitor showed additive reduction of tumor cell growth with MUC28z CAR T cells in vitro.",
+    "status": "data-not-shown",
+    "quote": "The COX-2-specific inhibitor showed additive reduction of tumor cell growth in the presence of MUC28z CAR T cells in vitro (data not shown)."
+   },
+   {
+    "claim": "CD25 and CD11c expression on MUC28z CAR T cells was further upregulated after recognition of tMUC1.",
+    "status": "data-not-shown",
+    "quote": "After the recognition of tMUC1, the levels of CD25 and CD11c were further upregulated (data not shown)."
+   }
+  ],
+  "studyLimitations": [
+   {
+    "kind": "preclinical-model-mismatch",
+    "detail": "Immunodeficient NSG mice carrying one human cell-line xenograft (HCC70) cannot evaluate on-target off-tumor toxicity or cytokine release syndrome."
+   }
+  ]
  },
  {
   "id": "paper-zhu-spatial-omics-black-white-american-tnbc-nat-commun-2025",
@@ -10549,12 +13779,14 @@
    "Race alone was not significantly associated with overall survival in the discovery cohort (HR 1.55, P = 0.5) or the Roswell Park cohort (HR 1.61, P = 0.264).",
    "Adjusting for age, race and stage, the BA-communities-all score was associated with overall survival in the discovery cohort (HR 5.35, P = 0.037) and Roswell Park cohort (HR 3.75, P = 0.032).",
    "The WA-communities-all score was associated with overall survival in the Roswell Park cohort (adjusted HR 6.11, P = 0.025) but not the discovery cohort (adjusted HR 1.21, P = 0.397).",
-   "Spatial transcriptomics in BSW2 and Georgia cohorts and GeoMx on 26 BA and 31 WA tumours supported higher expression of BA-niche genes in BA tumours and WA-niche genes in WA tumours."
+   "Spatial transcriptomics in BSW2 and Georgia cohorts and GeoMx on 26 BA and 31 WA tumours supported higher expression of BA-niche genes in BA tumours and WA-niche genes in WA tumours.",
+   "The authors found no statistically significant difference in overall survival by race in the discovery cohort."
   ],
   "whatItMeans": "Spatial arrangement of cells, rather than how many of each cell type are present, separated these tumours and tracked with survival, suggesting race-associated tumour niches that could guide therapy choices. These are associations from small retrospective cohorts and do not show that race itself, or any single niche, causes outcome differences.",
   "caveats": [
    "Retrospective cohorts of 57, 46 and 10 patients for IMC and 39 for spatial transcriptomics, with only 26 BA patients in the discovery cohort; no significant overall survival difference by race itself in these cohorts.",
-   "Race was self-reported, IMC covered only 26 protein markers (neutrophils were added only in validation panels), and the WA community was prognostic in only one cohort."
+   "Race was self-reported, IMC covered only 26 protein markers (neutrophils were added only in validation panels), and the WA community was prognostic in only one cohort.",
+   "The published Figure 5d comparison uses a t-test on the number of co-localized Visium spots per sample, with 10 samples in each group."
   ],
   "cohorts": [
    {
@@ -10594,7 +13826,28 @@
     "method": "Imaging mass cytometry spatial cell-cell interaction scores summed across the BA or WA communities per patient",
     "specimen": "Tumour tissue microarray regions of interest",
     "positivity": "High or low relative to the average score across patients (Kaplan-Meier stratification)",
-    "cutoffBasis": "cohort-percentile"
+    "cutoffBasis": "cohort-percentile",
+    "technologyId": "imaging-mass-cytometry",
+    "panelSize": 26,
+    "cohort": "Discovery and IMC validation cohorts",
+    "reader": "automated",
+    "sampling": "3 mm tissue microarray cores with pathologist-selected tumour-centre and periphery regions of interest (over 270,000 single cells segmented); 26-antibody discovery panel could not measure neutrophils"
+   },
+   {
+    "name": "Spatial transcriptomics (10x Visium)",
+    "method": "10x Genomics Visium spatial transcriptomics",
+    "technologyId": "spatial-transcriptomics",
+    "specimen": "TNBC tumour sections",
+    "cohort": "BSW2 and Georgia validation cohorts (10 samples: 6 BA, 4 WA)",
+    "reader": "automated"
+   },
+   {
+    "name": "Region-of-interest spatial transcriptomics (NanoString GeoMx)",
+    "method": "NanoString GeoMx Digital Spatial Profiler",
+    "technologyId": "spatial-biology-instruments",
+    "specimen": "Regions of interest from TNBC tissue microarray tumours (26 BA and 31 WA)",
+    "cohort": "GeoMx validation subset",
+    "reader": "automated"
    }
   ],
   "links": [

@@ -1,0 +1,2193 @@
+{
+ "34891224": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "zuma7-efs-hr-itt-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.9,
+    "unit": "months"
+   },
+   "group": "Axicabtagene ciloleucel",
+   "referenceGroup": "Standard care",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.51
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 24.9 months, the median event-free survival was 8.3 months in the axi-cel group and 2.0 months in the standard-care group, and the 24-month event-free survival was 41% and 16%, respectively (hazard ratio for event or death, 0.40; 95% confidence interval, 0.31 to 0.51; P<0.001)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "zuma7-efs-median-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "median": 8.3
+    },
+    {
+     "group": "Standard care",
+     "median": 2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 24.9 months, the median event-free survival was 8.3 months in the axi-cel group and 2.0 months in the standard-care group, and the 24-month event-free survival was 41% and 16%, respectively (hazard ratio for event or death, 0.40; 95% confidence interval, 0.31 to 0.51; P<0.001)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "zuma7-efs-24m-itt-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 41
+    },
+    {
+     "group": "Standard care",
+     "percent": 16
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 24.9 months, the median event-free survival was 8.3 months in the axi-cel group and 2.0 months in the standard-care group, and the 24-month event-free survival was 41% and 16%, respectively (hazard ratio for event or death, 0.40; 95% confidence interval, 0.31 to 0.51; P<0.001)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "zuma7-response-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Response",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "assessment": "Best response",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 83
+    },
+    {
+     "group": "Standard care",
+     "percent": 50
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A response occurred in 83% of the patients in the axi-cel group and in 50% of those in the standard-care group (with a complete response in 65% and 32%, respectively)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "zuma7-cr-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "assessment": "Best response",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 65
+    },
+    {
+     "group": "Standard care",
+     "percent": 32
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A response occurred in 83% of the patients in the axi-cel group and in 50% of those in the standard-care group (with a complete response in 65% and 32%, respectively)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "zuma7-os-2y-interim-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 61
+    },
+    {
+     "group": "Standard care",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In an interim analysis, the estimated overall survival at 2 years was 61% in the axi-cel group and 52% in the standard-care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "zuma7-ae-grade3plus-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "assessment": "During study treatment and follow-up",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 91
+    },
+    {
+     "group": "Standard care",
+     "percent": 83
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher occurred in 91% of the patients who received axi-cel and in 83% of those who received standard care."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "zuma7-crs-grade3plus-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Cytokine release syndrome of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "assessment": "During study treatment and follow-up",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients who received axi-cel, grade 3 or higher cytokine release syndrome occurred in 6% and grade 3 or higher neurologic events in 21%."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "zuma7-neuro-grade3plus-2022",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Neurologic events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "assessment": "During study treatment and follow-up",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 21
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients who received axi-cel, grade 3 or higher cytokine release syndrome occurred in 6% and grade 3 or higher neurologic events in 21%."
+   }
+  }
+ ],
+ "34904798": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "belinda-efs-hr-itt-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.61,
+    "relation": "equal"
+   },
+   "group": "Tisagenlecleucel",
+   "referenceGroup": "Salvage chemotherapy and autologous stem-cell transplantation",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 1.4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median event-free survival in both groups was 3.0 months (hazard ratio for event or death in the tisagenlecleucel group, 1.07; 95% confidence interval, 0.82 to 1.40; P = 0.61)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "belinda-efs-median-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "median": 3
+    },
+    {
+     "group": "Salvage chemotherapy and autologous stem-cell transplantation",
+     "median": 3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median event-free survival in both groups was 3.0 months (hazard ratio for event or death in the tisagenlecleucel group, 1.07; 95% confidence interval, 0.82 to 1.40; P = 0.61)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "belinda-response-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Response",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best response",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 46.3
+    },
+    {
+     "group": "Salvage chemotherapy and autologous stem-cell transplantation",
+     "percent": 42.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A response occurred in 46.3% of the patients in the tisagenlecleucel group and in 42.5% in the standard-care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "belinda-week6-progression-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Lymphoma progression at week 6",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Week 6",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 25.9
+    },
+    {
+     "group": "Salvage chemotherapy and autologous stem-cell transplantation",
+     "percent": 13.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A total of 25.9% of the patients in the tisagenlecleucel group had lymphoma progression at week 6, as compared with 13.8% of those in the standard-care group."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "belinda-manufacturing-interval-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Time from leukapheresis to tisagenlecleucel infusion",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "Time from leukapheresis to tisagenlecleucel infusion",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "summary": {
+      "statistic": "median",
+      "value": 52
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median time from leukapheresis to tisagenlecleucel infusion was 52 days."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "belinda-treatment-received-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Received the assigned definitive treatment",
+   "endpointType": "clinical",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "received-treatment",
+   "assessment": "After randomization",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel group: received tisagenlecleucel",
+     "percent": 95.7
+    },
+    {
+     "group": "Standard-care group: received autologous stem-cell transplantation",
+     "percent": 32.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A total of 95.7% of the patients in the tisagenlecleucel group received tisagenlecleucel; 32.5% of the patients in the standard-care group received autologous HSCT."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "belinda-baseline-high-grade-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "High-grade lymphoma at baseline",
+   "endpointType": "biomarker",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Baseline",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 24.1
+    },
+    {
+     "group": "Salvage chemotherapy and autologous stem-cell transplantation",
+     "percent": 16.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At baseline, the percentage of patients with high-grade lymphomas was higher in the tisagenlecleucel group than in the standard-care group (24.1% vs. 16.9%), as was the percentage with an International Prognostic Index score (range, 0 to 5, with higher scores indicating a worse prognosis) of 2 or higher (65.4% vs. 57.5%)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "belinda-baseline-ipi2plus-2022",
+   "cohort": "belinda-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "International Prognostic Index score of 2 or higher at baseline",
+   "endpointType": "biomarker",
+   "population": "Aggressive B-cell lymphoma refractory to, or progressing within 12 months after, first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Baseline",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 65.4
+    },
+    {
+     "group": "Salvage chemotherapy and autologous stem-cell transplantation",
+     "percent": 57.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At baseline, the percentage of patients with high-grade lymphomas was higher in the tisagenlecleucel group than in the standard-care group (24.1% vs. 16.9%), as was the percentage with an International Prognostic Index score (range, 0 to 5, with higher scores indicating a worse prognosis) of 2 or higher (65.4% vs. 57.5%)."
+   }
+  }
+ ],
+ "34904799": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-pfs-hr-itt-2022",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 28.2,
+    "unit": "months"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 28.2 months, the percentage of patients surviving without progression was significantly higher in the pola-R-CHP group than in the R-CHOP group (76.7% [95% confidence interval (CI), 72.7 to 80.8] vs. 70.2% [95% CI, 65.8 to 74.6] at 2 years; stratified hazard ratio for progression, relapse, or death, 0.73 by Cox regression; 95% CI, 0.57 to 0.95; P = 0.02)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "polarix-pfs-2y-itt-2022",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pola-R-CHP",
+     "percent": 76.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 72.7,
+      "upper": 80.8
+     }
+    },
+    {
+     "group": "R-CHOP",
+     "percent": 70.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 65.8,
+      "upper": 74.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 28.2 months, the percentage of patients surviving without progression was significantly higher in the pola-R-CHP group than in the R-CHOP group (76.7% [95% confidence interval (CI), 72.7 to 80.8] vs. 70.2% [95% CI, 65.8 to 74.6] at 2 years; stratified hazard ratio for progression, relapse, or death, 0.73 by Cox regression; 95% CI, 0.57 to 0.95; P = 0.02)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-os-hr-itt-2022",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.75,
+    "relation": "equal"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 1.37
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival at 2 years did not differ significantly between the groups (88.7% [95% CI, 85.7 to 91.6] in the pola-R-CHP group and 88.6% [95% CI, 85.6 to 91.6] in the R-CHOP group; hazard ratio for death, 0.94; 95% CI, 0.65 to 1.37; P = 0.75)."
+   }
+  }
+ ],
+ "35717989": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "transform-efs-hr-interim-2022",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "At the data cutoff for this interim analysis, March 8, 2021, the median follow-up was 6·2 months (IQR 4·4-11·5).",
+    "location": "Findings"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 6.2,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 4.4,
+     "upper": 11.5
+    }
+   },
+   "group": "Lisocabtagene maraleucel",
+   "referenceGroup": "Standard of care",
+   "estimate": 0.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.53
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median event-free survival was significantly improved in the liso-cel group (10·1 months [95% CI 6·1-not reached]) compared with the standard-of-care group (2·3 months [2·2-4·3]; stratified hazard ratio 0·35; 95% CI 0·23-0·53; stratified Cox proportional hazards model one-sided p<0·0001)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "transform-efs-median-interim-2022",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "median": 10.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.1,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Standard of care",
+     "median": 2.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.2,
+      "upper": 4.3
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median event-free survival was significantly improved in the liso-cel group (10·1 months [95% CI 6·1-not reached]) compared with the standard-of-care group (2·3 months [2·2-4·3]; stratified hazard ratio 0·35; 95% CI 0·23-0·53; stratified Cox proportional hazards model one-sided p<0·0001)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "transform-crs-grade3-2022",
+   "cohort": "transform-safety",
+   "timeOrigin": "randomization",
+   "endpoint": "Cytokine release syndrome of grade 3",
+   "endpointType": "safety",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "numerator": 1,
+     "denominator": 92
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 cytokine release syndrome and neurological events, which are associated with CAR T-cell therapy, occurred in one (1%) and four (4%) of 92 patients in the liso-cel group, respectively (no grade 4 or 5 events)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "transform-neuro-grade3-2022",
+   "cohort": "transform-safety",
+   "timeOrigin": "randomization",
+   "endpoint": "Neurological events of grade 3",
+   "endpointType": "safety",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "numerator": 4,
+     "denominator": 92
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 cytokine release syndrome and neurological events, which are associated with CAR T-cell therapy, occurred in one (1%) and four (4%) of 92 patients in the liso-cel group, respectively (no grade 4 or 5 events)."
+   }
+  }
+ ],
+ "36507690": [
+  {
+   "kind": "reported-percentage",
+   "id": "np30179-cr-2022",
+   "cohort": "np30179-itt",
+   "endpoint": "Complete response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two prior lines of therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee",
+   "groups": [
+    {
+     "group": "Glofitamab",
+     "percent": 39,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 48
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 12.6 months, 39% (95% confidence interval [CI], 32 to 48) of the patients had a complete response according to independent review."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.6,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "np30179-cr-prior-cart-2022",
+   "cohort": "np30179-prior-cart",
+   "endpoint": "Complete response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory DLBCL after at least two prior lines, with prior CAR T-cell therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee",
+   "subgroup": {
+    "definition": "Prior CAR T-cell therapy",
+    "basis": "measured-characteristic",
+    "containedIn": "All enrolled patients (n = 155)"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab",
+     "percent": 35
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Results were consistent among the 52 patients who had previously received chimeric antigen receptor T-cell therapy (35% of whom had a complete response)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "np30179-pfs-12m-2022",
+   "cohort": "np30179-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two prior lines of therapy",
+   "groupBasis": "single-group",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab",
+     "percent": 37,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28,
+      "upper": 46
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 12-month progression-free survival was 37% (95% CI, 28 to 46)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "np30179-crs-any-2022",
+   "cohort": "np30179-itt",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two prior lines of therapy",
+   "groupBasis": "single-group",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Glofitamab",
+     "percent": 63
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse event was cytokine release syndrome (in 63% of the patients). Adverse events of grade 3 or higher occurred in 62% of the patients, with grade 3 or higher cytokine release syndrome in 4% and grade 3 or higher neurologic events in 3%."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "np30179-crs-grade3plus-2022",
+   "cohort": "np30179-itt",
+   "endpoint": "Cytokine release syndrome of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two prior lines of therapy",
+   "groupBasis": "single-group",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Glofitamab",
+     "percent": 4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse event was cytokine release syndrome (in 63% of the patients). Adverse events of grade 3 or higher occurred in 62% of the patients, with grade 3 or higher cytokine release syndrome in 4% and grade 3 or higher neurologic events in 3%."
+   }
+  }
+ ],
+ "36542826": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "transform-efs-hr-primary-2023",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "transform-efs-hr-interim-2022",
+   "analysis": "primary",
+   "context": {
+    "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0).",
+    "location": "Results"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 17.5,
+    "unit": "months"
+   },
+   "group": "Lisocabtagene maraleucel",
+   "referenceGroup": "Standard of care",
+   "estimate": 0.356,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.243,
+    "upper": 0.522
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+    "text": "The median EFS was not reached (NR; 95% CI, 9.5 to NR) for liso-cel vs 2.4 months (95% CI, 2.2-4.9) for SOC (HR, 0.356; 95% CI, 0.243-0.522) (A). EFS rates at 18 months were 52.6% (95% CI, 42.3-62.9) for liso-cel vs 20.8% (95% CI, 12.2-29.5) for SOC."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "transform-cr-primary-2023",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "assessment": "Best response",
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "percent": 74
+    },
+    {
+     "group": "Standard of care",
+     "percent": 43
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Complete response (CR) rate was 74% for liso-cel vs 43% for SOC (P < .0001)"
+   }
+  }
+ ],
+ "36548927": [
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-orr-2023",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Overall response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee, Lugano criteria",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 63.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 70.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the overall response rate was 63.1% (95% CI, 55.0 to 70.6) and the complete response rate was 38.9% (95% CI, 31.2 to 46.9)."
+   },
+   "context": {
+    "text": "At a median follow-up of 10.7 months,"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 10.7,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-cr-2023",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Complete response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee, Lugano criteria",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 38.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.2,
+      "upper": 46.9
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the overall response rate was 63.1% (95% CI, 55.0 to 70.6) and the complete response rate was 38.9% (95% CI, 31.2 to 46.9)."
+   },
+   "context": {
+    "text": "At a median follow-up of 10.7 months,"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 10.7,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-crs-any-2023",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 49.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "cytokine release syndrome (49.7%; grade 1 or 2: 47.1%; grade 3: 2.5%), pyrexia (23.6%), and fatigue (22.9%). Immune effector cell-associated neurotoxicity syndrome occurred in 6.4% of patients with one fatal event."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-crs-grade3-2023",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Cytokine release syndrome of grade 3",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 2.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "cytokine release syndrome (49.7%; grade 1 or 2: 47.1%; grade 3: 2.5%), pyrexia (23.6%), and fatigue (22.9%). Immune effector cell-associated neurotoxicity syndrome occurred in 6.4% of patients with one fatal event."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-icans-2023",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 6.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "cytokine release syndrome (49.7%; grade 1 or 2: 47.1%; grade 3: 2.5%), pyrexia (23.6%), and fatigue (22.9%). Immune effector cell-associated neurotoxicity syndrome occurred in 6.4% of patients with one fatal event."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-orr-prior-cart-2023",
+   "cohort": "epcore-nhl-1-prior-cart",
+   "endpoint": "Overall response rate",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma after at least two prior lines of therapy, with prior CAR T-cell therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee, Lugano criteria",
+   "subgroup": {
+    "definition": "Prior CAR T-cell therapy",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "All treated patients (n = 157)"
+   },
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 54.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115554/",
+    "text": "In patients who received prior CAR T-cell therapy (n = 61), the ORR was 54.1% and the CR rate was 34.4%,"
+   },
+   "context": {
+    "text": "Response (per IRC; Lugano criteria) in prespecified subgroups of patients with LBCL. (A) ORRs. (B) CR rates. Data cutoff: January 31, 2022.",
+    "location": "Figure legend"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-cr-prior-cart-2023",
+   "cohort": "epcore-nhl-1-prior-cart",
+   "endpoint": "Complete response rate",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma after at least two prior lines of therapy, with prior CAR T-cell therapy",
+   "groupBasis": "single-group",
+   "assessment": "Independent review committee, Lugano criteria",
+   "subgroup": {
+    "definition": "Prior CAR T-cell therapy",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "All treated patients (n = 157)"
+   },
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 34.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115554/",
+    "text": "In patients who received prior CAR T-cell therapy (n = 61), the ORR was 54.1% and the CR rate was 34.4%,"
+   },
+   "context": {
+    "text": "Response (per IRC; Lugano criteria) in prespecified subgroups of patients with LBCL. (A) ORRs. (B) CR rates. Data cutoff: January 31, 2022.",
+    "location": "Figure legend"
+   }
+  }
+ ],
+ "37272527": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "zuma7-os-hr-itt-2023",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal",
+    "sidedness": "two-sided",
+    "test": "stratified log-rank"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 47.2,
+    "unit": "months"
+   },
+   "group": "Axicabtagene ciloleucel",
+   "referenceGroup": "Standard care",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 0.98
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 47.2 months, death had been reported in 82 patients in the axi-cel group and in 95 patients in the standard-care group. The median overall survival was not reached in the axi-cel group and was 31.1 months in the standard-care group; the estimated 4-year overall survival was 54.6% and 46.0%, respectively (hazard ratio for death, 0.73; 95% confidence interval [CI], 0.54 to 0.98; P = 0.03 by stratified two-sided log-rank test)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "zuma7-os-4y-itt-2023",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "zuma7-os-2y-interim-2022",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "percent": 54.6
+    },
+    {
+     "group": "Standard care",
+     "percent": 46
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 47.2 months, death had been reported in 82 patients in the axi-cel group and in 95 patients in the standard-care group. The median overall survival was not reached in the axi-cel group and was 31.1 months in the standard-care group; the estimated 4-year overall survival was 54.6% and 46.0%, respectively (hazard ratio for death, 0.73; 95% confidence interval [CI], 0.54 to 0.98; P = 0.03 by stratified two-sided log-rank test)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "zuma7-os-median-2023",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Axicabtagene ciloleucel",
+     "median": "not-reached"
+    },
+    {
+     "group": "Standard care",
+     "median": 31.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 47.2 months, death had been reported in 82 patients in the axi-cel group and in 95 patients in the standard-care group. The median overall survival was not reached in the axi-cel group and was 31.1 months in the standard-care group; the estimated 4-year overall survival was 54.6% and 46.0%, respectively (hazard ratio for death, 0.73; 95% confidence interval [CI], 0.54 to 0.98; P = 0.03 by stratified two-sided log-rank test)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "zuma7-pfs-hr-itt-2023",
+   "cohort": "zuma7-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma refractory to, or relapsed no more than 12 months after, first-line chemoimmunotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Axicabtagene ciloleucel",
+   "referenceGroup": "Standard care",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.67
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median investigator-assessed progression-free survival was 14.7 months in the axi-cel group and 3.7 months in the standard-care group, with estimated 4-year percentages of 41.8% and 24.4%, respectively (hazard ratio, 0.51; 95% CI, 0.38 to 0.67)."
+   }
+  }
+ ],
+ "39550172": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "starglo-os-hr-primary-2024",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.011,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 11.3,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 9.6,
+     "upper": 12.7
+    }
+   },
+   "group": "Glofitamab plus gemcitabine and oxaliplatin",
+   "referenceGroup": "Rituximab plus gemcitabine and oxaliplatin",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.89
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the primary analysis after a median follow-up of 11·3 months (95% CI 9·6-12·7), overall survival was significantly improved with Glofit-GemOx versus R-GemOx (median not estimable [NE; 95% CI 13·8 months-NE] vs 9·0 months [7·3-14·4]; hazard ratio [HR] 0·59 [95% CI 0·40-0·89]; p=0·011)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "starglo-os-hr-updated-2024",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "starglo-os-hr-primary-2024",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 20.7,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 19.9,
+     "upper": 23.3
+    }
+   },
+   "group": "Glofitamab plus gemcitabine and oxaliplatin",
+   "referenceGroup": "Rituximab plus gemcitabine and oxaliplatin",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.88
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the updated analysis after a median follow-up of 20·7 months (19·9-23·3), a consistent improvement in overall survival was observed with Glofit-GemOx versus R-GemOx (median 25·5 months [18·3-NE] vs 12·9 months [7·9-18·5]; HR 0·62 [0·43-0·88])."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "starglo-os-median-updated-2024",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "median": 25.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.3,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "median": 12.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.9,
+      "upper": 18.5
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the updated analysis after a median follow-up of 20·7 months (19·9-23·3), a consistent improvement in overall survival was observed with Glofit-GemOx versus R-GemOx (median 25·5 months [18·3-NE] vs 12·9 months [7·9-18·5]; HR 0·62 [0·43-0·88])."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "starglo-crs-2024",
+   "cohort": "starglo-itt",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Glofitamab-exposed patients",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "numerator": 76,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Cytokine release syndrome occurred in 76 (44%) of 172 glofitamab-exposed patients and was predominantly low grade."
+   }
+  }
+ ],
+ "40623279": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "transform-efs-hr-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "transform-efs-hr-primary-2023",
+   "followUp": {
+    "statistic": "median",
+    "value": 33.9,
+    "unit": "months"
+   },
+   "group": "Lisocabtagene maraleucel",
+   "referenceGroup": "Standard of care",
+   "estimate": 0.375,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.259,
+    "upper": 0.542
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 33.9 months, median (95% CI) event-free survival was 29.5 months (9.5 to not reached [NR]) for liso-cel versus 2.4 months (2.2 to 4.9) for SOC (hazard ratio [HR], 0.375; 95% CI, 0.259 to 0.542)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "transform-efs-median-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "median": 29.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.5,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Standard of care",
+     "median": 2.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.2,
+      "upper": 4.9
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 33.9 months, median (95% CI) event-free survival was 29.5 months (9.5 to not reached [NR]) for liso-cel versus 2.4 months (2.2 to 4.9) for SOC (hazard ratio [HR], 0.375; 95% CI, 0.259 to 0.542)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "transform-os-hr-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "context": {
+    "text": "With a median follow-up of 33.9 months,"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 33.9,
+    "unit": "months"
+   },
+   "group": "Lisocabtagene maraleucel",
+   "referenceGroup": "Standard of care",
+   "estimate": 0.757,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.481,
+    "upper": 1.191
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival (OS) was NR for both arms (HR, 0.757; 95% CI, 0.481 to 1.191), with 66% of patients crossing over to receive liso-cel; 36-month OS rate was 63% for liso-cel versus 52% for SOC."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "transform-os-36m-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Lisocabtagene maraleucel",
+     "percent": 63
+    },
+    {
+     "group": "Standard of care",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival (OS) was NR for both arms (HR, 0.757; 95% CI, 0.481 to 1.191), with 66% of patients crossing over to receive liso-cel; 36-month OS rate was 63% for liso-cel versus 52% for SOC."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "transform-crossover-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Crossover to lisocabtagene maraleucel",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "received-treatment",
+   "assessment": "Crossed over after standard of care",
+   "groups": [
+    {
+     "group": "Standard-of-care arm",
+     "percent": 66
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival (OS) was NR for both arms (HR, 0.757; 95% CI, 0.481 to 1.191), with 66% of patients crossing over to receive liso-cel; 36-month OS rate was 63% for liso-cel versus 52% for SOC."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "transform-os-hr-crossover-adjusted-3y-2025",
+   "cohort": "transform-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Large B-cell lymphoma primary refractory or relapsed within 12 months of first-line therapy, candidates for autologous stem cell transplantation",
+   "groupBasis": "assigned-treatment",
+   "group": "Lisocabtagene maraleucel",
+   "referenceGroup": "Standard of care",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "Accounting for the treatment effect of crossover"
+   },
+   "estimate": 0.566,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.359,
+    "upper": 0.895
+   },
+   "source": {
+    "section": "abstract",
+    "text": "OS HR (0.566 [95% CI, 0.359 to 0.895]) favored liso-cel when accounting for the treatment effect of crossover."
+   }
+  }
+ ],
+ "40991874": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-pfs-hr-itt-5y",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "polarix-pfs-hr-itt-2022",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 64.1,
+    "unit": "months"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.97
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the global intention-to-treat population (N = 879; median follow-up: 64.1 months), Pola-R-CHP demonstrated a significant PFS benefit over R-CHOP (hazard ratio [HR], 0.77 [95% CI, 0.62 to 0.97]), with 5-year PFS rates of 64.9% (95% CI, 59.8 to 70.0) and 59.1% (95% CI, 53.9 to 64.3), respectively."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "polarix-pfs-5y-itt",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "polarix-pfs-2y-itt-2022",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pola-R-CHP",
+     "percent": 64.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59.8,
+      "upper": 70
+     }
+    },
+    {
+     "group": "R-CHOP",
+     "percent": 59.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 53.9,
+      "upper": 64.3
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the global intention-to-treat population (N = 879; median follow-up: 64.1 months), Pola-R-CHP demonstrated a significant PFS benefit over R-CHOP (hazard ratio [HR], 0.77 [95% CI, 0.62 to 0.97]), with 5-year PFS rates of 64.9% (95% CI, 59.8 to 70.0) and 59.1% (95% CI, 53.9 to 64.3), respectively."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-os-hr-itt-5y",
+   "cohort": "polarix-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated intermediate-risk or high-risk diffuse large B-cell lymphoma, ages 18 to 80",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "polarix-os-hr-itt-2022",
+   "analysisSet": "intention-to-treat",
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 1.15
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Although not statistically significant, overall survival analysis showed a HR of 0.85 (95% CI, 0.63 to 1.15) at the 5-year data cut compared with 0.94 (95% CI, 0.67 to 1.33) at the 2-year data cut."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-pfs-hr-abc-5y",
+   "cohort": "polarix-abc",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Untreated intermediate-risk or high-risk DLBCL of the activated B-cell subtype by gene-expression profiling",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Activated B-cell (ABC) subtype by centrally assessed gene-expression profiling",
+    "basis": "measured-characteristic",
+    "containedIn": "Global intention-to-treat population"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.38,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.24,
+    "upper": 0.59
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Global Population: Clinical Outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680271/",
+    "text": "Results from centrally assessed cell of origin (COO) assignment with gene-expression profiling showed improved PFS (HR, 0.38 [95% CI, 0.24 to 0.59]) and OS (HR, 0.49 [95% CI, 0.28 to 0.88]) for Pola-R-CHP–treated patients with molecularly defined ABC-DLBCL."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-os-hr-abc-5y",
+   "cohort": "polarix-abc",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Untreated intermediate-risk or high-risk DLBCL of the activated B-cell subtype by gene-expression profiling",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Activated B-cell (ABC) subtype by centrally assessed gene-expression profiling",
+    "basis": "measured-characteristic",
+    "containedIn": "Global intention-to-treat population"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.88
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Global Population: Clinical Outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680271/",
+    "text": "Results from centrally assessed cell of origin (COO) assignment with gene-expression profiling showed improved PFS (HR, 0.38 [95% CI, 0.24 to 0.59]) and OS (HR, 0.49 [95% CI, 0.28 to 0.88]) for Pola-R-CHP–treated patients with molecularly defined ABC-DLBCL."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-pfs-hr-dhl-central-5y",
+   "cohort": "polarix-dhl-central",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Untreated DLBCL with double-hit or triple-hit biology by central fluorescence in situ hybridization",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Double-hit or triple-hit lymphoma by central fluorescence in situ hybridization",
+    "basis": "measured-characteristic",
+    "containedIn": "Global intention-to-treat population"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 3.18,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 11.42
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Global Population: Clinical Outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680271/",
+    "text": "For investigator-assessed DHL/THL, PFS and OS unstratified HRs were 0.84 (95% CI, 0.29 to 2.44) and 0.56 (95% CI, 0.14 to 2.26), respectively. By contrast, for centrally assessed DHL/THL, PFS and OS unstratified HRs were 3.18 (95% CI, 0.89 to 11.42) and 2.44 (95% CI, 0.49 to 12.11), respectively."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "polarix-pfs-hr-dhl-investigator-5y",
+   "cohort": "polarix-dhl-investigator",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Untreated DLBCL assigned double-hit or triple-hit biology by the investigator",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Investigator-assessed double-hit or triple-hit lymphoma",
+    "basis": "measured-characteristic",
+    "containedIn": "Global intention-to-treat population"
+   },
+   "group": "Pola-R-CHP",
+   "referenceGroup": "R-CHOP",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 2.44
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Global Population: Clinical Outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680271/",
+    "text": "For investigator-assessed DHL/THL, PFS and OS unstratified HRs were 0.84 (95% CI, 0.29 to 2.44) and 0.56 (95% CI, 0.14 to 2.26), respectively. By contrast, for centrally assessed DHL/THL, PFS and OS unstratified HRs were 3.18 (95% CI, 0.89 to 11.42) and 2.44 (95% CI, 0.49 to 12.11), respectively."
+   }
+  }
+ ],
+ "41634395": [
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-orr-3y-2026",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Overall response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Investigator assessment",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 59
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "As of May 3, 2024 (median follow-up 37.1 months [range, 0.3–45.5]), ORR was 59% and complete response (CR) rate 41% by investigator assessment."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 37.1,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.3,
+     "upper": 45.5
+    }
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "epcore-cr-3y-2026",
+   "cohort": "epcore-nhl-1-lbcl",
+   "endpoint": "Complete response rate",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "assessment": "Investigator assessment",
+   "groups": [
+    {
+     "group": "Epcoritamab",
+     "percent": 41
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "As of May 3, 2024 (median follow-up 37.1 months [range, 0.3–45.5]), ORR was 59% and complete response (CR) rate 41% by investigator assessment."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 37.1,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.3,
+     "upper": 45.5
+    }
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "epcore-os-median-3y-2026",
+   "cohort": "epcore-nhl-1-lbcl",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Epcoritamab, all patients",
+     "median": 18.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.7,
+      "upper": 27.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 4.2 months (95% CI, 2.8–5.5) in all patients and 37.3 months (26.0–NR) in patients with CR. Median overall survival was 18.5 months (95% CI, 11.7–27.7) in all patients and NR in patients with CR."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "epcore-pfs-median-3y-2026",
+   "cohort": "epcore-nhl-1-lbcl",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory CD20-positive large B-cell lymphoma after at least two prior lines of therapy, including anti-CD20 therapy",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Epcoritamab, all patients",
+     "median": 4.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 5.5
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 4.2 months (95% CI, 2.8–5.5) in all patients and 37.3 months (26.0–NR) in patients with CR. Median overall survival was 18.5 months (95% CI, 11.7–27.7) in all patients and NR in patients with CR."
+   }
+  }
+ ],
+ "42269085": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "starglo-os-hr-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "supersedes": "starglo-os-hr-updated-2024",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 35.1,
+    "unit": "months"
+   },
+   "group": "Glofitamab plus gemcitabine and oxaliplatin",
+   "referenceGroup": "Rituximab plus gemcitabine and oxaliplatin",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median OS follow-up of 35.1 months (data cutoff: 1 May 2025), Glofit-GemOx continued to demonstrate favorable outcomes vs R-GemOx, respectively: median OS, 25.5 vs 12.5 months (hazard ratio [HR], 0.60; 95% confidence interval [CI], 0.4-0.8); median progression-free survival, 14.4 vs 3.3 months (HR, 0.41; 95% CI, 0.3-0.6); complete response rate, 58.5% vs 25.3%."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "starglo-pfs-hr-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Glofitamab plus gemcitabine and oxaliplatin",
+   "referenceGroup": "Rituximab plus gemcitabine and oxaliplatin",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.6
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median OS follow-up of 35.1 months (data cutoff: 1 May 2025), Glofit-GemOx continued to demonstrate favorable outcomes vs R-GemOx, respectively: median OS, 25.5 vs 12.5 months (hazard ratio [HR], 0.60; 95% confidence interval [CI], 0.4-0.8); median progression-free survival, 14.4 vs 3.3 months (HR, 0.41; 95% CI, 0.3-0.6); complete response rate, 58.5% vs 25.3%."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "starglo-cr-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Independent review committee",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 58.5
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 25.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median OS follow-up of 35.1 months (data cutoff: 1 May 2025), Glofit-GemOx continued to demonstrate favorable outcomes vs R-GemOx, respectively: median OS, 25.5 vs 12.5 months (hazard ratio [HR], 0.60; 95% confidence interval [CI], 0.4-0.8); median progression-free survival, 14.4 vs 3.3 months (HR, 0.41; 95% CI, 0.3-0.6); complete response rate, 58.5% vs 25.3%."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "starglo-os-36m-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 47.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.5,
+      "upper": 54.6
+     }
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 27.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.3,
+      "upper": 37.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "and 3-year OS estimates were 47.1% (95% CI, 39.5-54.6) vs 27.4% (95% CI, 17.3-37.5), respectively."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "starglo-os-36m-2l-3y-2026",
+   "cohort": "starglo-2l",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible diffuse large B-cell lymphoma treated in the second line (one previous line)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Second-line setting: one previous line of therapy",
+    "basis": "measured-characteristic",
+    "containedIn": "Intention-to-treat population"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 54.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45.2,
+      "upper": 64
+     }
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 30.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.7,
+      "upper": 44
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Exploratory subgroup analyses: efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "For patients who received treatment in the STARGLO trial in the 2L setting, the CR rate was 63.5% with Glofit-GemOx vs 28.1% with R-GemOx. The median OS was not reached (95% CI, 22.8 to NE) with Glofit-GemOx vs 14.4 months (95% CI, 10.3-26.8) with R-GemOx (A), and the 3-year OS rates were 54.6% (95% CI, 45.2-64.0) vs 30.8% (95% CI, 17.7-44.0), respectively."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "starglo-os-36m-2l-early-failure-3y-2026",
+   "cohort": "starglo-2l-early-failure",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible diffuse large B-cell lymphoma in the second line that was primary refractory or relapsed within 12 months of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Second line with primary refractory disease or relapse within 12 months of first-line therapy (early treatment failure)",
+    "basis": "measured-characteristic",
+    "containedIn": "Second-line subgroup"
+   },
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 46.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.2,
+      "upper": 56.9
+     }
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 16.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 29.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Exploratory subgroup analyses: efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "High response rates were observed in the 2L setting among patients with primary refractory disease or early treatment relapse for Glofit-GemOx (n = 84) vs R-GemOx (n = 36) with CR rates of 56.0% vs 16.7%, respectively. OS and PFS benefits for Glofit-GemOx over R-GemOx were also sustained in this population (median OS, 19.2 [95% CI, 9.9 to NE] vs 12.5 months [95% CI, 6.9-16.5]; 36-month OS rate, 46.1% [95% CI, 35.2-56.9] vs 16.5% [95% CI, 3.4-29.6]"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "starglo-os-36m-3lplus-3y-2026",
+   "cohort": "starglo-3lplus",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible diffuse large B-cell lymphoma treated in the third line or later (two or more previous lines)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Third line or later: two or more previous lines of therapy",
+    "basis": "measured-characteristic",
+    "containedIn": "Intention-to-treat population"
+   },
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 33.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.2,
+      "upper": 45.3
+     }
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 21.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.7,
+      "upper": 36.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Exploratory subgroup analyses: efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "In patients who received treatment in this study in the 3L+ setting, superior response rates were reported with Glofit-GemOx (n = 68) over R-GemOx (n = 34), with CR rates of 50.0% vs 20.6%, respectively. For Glofit-GemOx vs R-GemOx, respectively, median OS was 17.0 months (95% CI, 10.7-25.8) vs 6.7 months (95% CI, 4.2-14.3; C), and the 36-month OS rates were 33.2% (95% CI, 21.2-45.3) vs 21.8% (95% CI, 6.7-36.9)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "starglo-fatal-ae-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Adverse event with a fatal outcome",
+   "endpointType": "safety",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During study treatment and follow-up",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 8.9,
+     "numerator": 16
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 4.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "A total of 20 patients experienced an AE with a fatal outcome (Glofit-GemOx, 16 [8.9%]; R-GemOx, 4 [4.5%])."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "starglo-subsequent-cart-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Subsequent CAR T-cell therapy after study treatment",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "received-treatment",
+   "assessment": "After study treatment",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 4.4,
+     "numerator": 8
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 13.2,
+     "numerator": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "Overall, 50 (27.3%) patients in the Glofit-GemOx arm received new anti-lymphoma therapy after study treatment, of whom 8 (4.4%) received CAR T-cell therapy and 2 (1.1%) received CD20×CD3 bispecific antibody therapy (). In the R-GemOx arm, 52 (57.1%) patients received new antilymphoma therapy after study treatment; 12 (13.2%) received CAR T-cell therapy and 16 (17.6%) received CD20×CD3 bispecific antibody therapy."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "starglo-subsequent-bispecific-3y-2026",
+   "cohort": "starglo-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Subsequent CD20×CD3 bispecific antibody therapy after study treatment",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma after one or more previous therapies",
+   "groupBasis": "received-treatment",
+   "assessment": "After study treatment",
+   "groups": [
+    {
+     "group": "Glofitamab plus gemcitabine and oxaliplatin",
+     "percent": 1.1,
+     "numerator": 2
+    },
+    {
+     "group": "Rituximab plus gemcitabine and oxaliplatin",
+     "percent": 17.6,
+     "numerator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452341/",
+    "text": "Overall, 50 (27.3%) patients in the Glofit-GemOx arm received new anti-lymphoma therapy after study treatment, of whom 8 (4.4%) received CAR T-cell therapy and 2 (1.1%) received CD20×CD3 bispecific antibody therapy (). In the R-GemOx arm, 52 (57.1%) patients received new antilymphoma therapy after study treatment; 12 (13.2%) received CAR T-cell therapy and 16 (17.6%) received CD20×CD3 bispecific antibody therapy."
+   }
+  }
+ ]
+}

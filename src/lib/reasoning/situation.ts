@@ -181,6 +181,22 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  /*
+   * Added for diffuse large B-cell lymphoma (src/data/reasoning/dlbcl-treatment), the first haematologic slice. Lymphoma
+   * is staged by the line of treatment and by when the last one failed, not by receptor status or pathologic stage.
+   */
+  /** Line of systemic therapy the statement is about: first-line treatment, the line after one failure, or after two or more. */
+  dlbclLine: ["first-line", "second-line", "third-line-or-later"],
+  /** International Prognostic Index at diagnosis. POLARIX enrolled the intermediate and high-risk groups. */
+  dlbclIpi: ["0-1", "2", "3-5"],
+  /** When first-line therapy failed. The second-line CAR T-cell trials took the first two values; late relapse was excluded. */
+  dlbclRelapseTiming: ["primary-refractory", "relapse-within-12-months", "relapse-after-12-months"],
+  /** Fit for high-dose chemotherapy with autologous stem-cell transplantation, as each trial defined it. */
+  transplantEligibility: ["eligible", "ineligible"],
+  /** Cell of origin by gene-expression profiling unless a claim says immunohistochemistry (Hans algorithm); the two disagree. */
+  dlbclCellOfOrigin: ["abc", "gcb", "unclassified"],
+  /** CD19 CAR T-cell therapy given before the treatment the statement is about. */
+  priorCarT: ["given", "not-given"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -46,6 +46,10 @@ export const ENDPOINTS = [
   "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
   // Death from the index cancer excludes other causes. Port-site deposits are specific to surgical access sites.
   "disease-specific-survival", "port-site-metastasis",
+  // Lymphoma response is graded by the Lugano criteria. The glofitamab trial's primary endpoint was complete response, EPCORE NHL-1's overall response.
+  "complete-response", "objective-response",
+  // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
+  "time-to-treatment",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

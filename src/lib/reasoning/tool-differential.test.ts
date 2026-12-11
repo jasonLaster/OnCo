@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DECISION_TOOLS, type Answers, type DecisionTool, type ToolCard } from "@/lib/decision-tools";
+import { CLASSIC_DECISION_TOOLS, type Answers, type DecisionTool, type ToolCard } from "@/lib/decision-tools";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision } from "./decision";
 import { SituationSchema } from "./situation";
@@ -19,24 +19,24 @@ const required = (toolId: string, kind: MismatchKind, cardId: string, optionId?:
   return m;
 };
 const witnessOf = (m: ToolMismatch, blocking?: string) => m.witnesses.find(w => blocking === undefined || w.blocking.join(",") === blocking)?.answers;
-const tool = (id: string) => DECISION_TOOLS.find(t => t.id === id)!;
+const tool = (id: string) => CLASSIC_DECISION_TOOLS.find(t => t.id === id)!;
 
 describe("answer-space enumerator", () => {
-  it("enumerates every complete, distinct answer vector the page can produce, for every tool", () => {
-    for (const t of DECISION_TOOLS) {
+  it("enumerates every complete, distinct answer vector the page can produce, for every hand-written tool", () => {
+    for (const t of CLASSIC_DECISION_TOOLS) {
       const vectors = enumerateToolAnswers(t);
       expect(vectors.length, t.id).toBe(t.inputs.reduce((n, i) => n * i.options.length, 1));
       expect(new Set(vectors.map(v => JSON.stringify(v))).size, t.id).toBe(vectors.length);
       for (const v of vectors) expect(Object.keys(v).sort(), t.id).toEqual(t.inputs.map(i => i.id).sort());
     }
-    expect(DECISION_TOOLS.reduce((n, t) => n + enumerateToolAnswers(t).length, 0)).toBe(1086);
+    expect(CLASSIC_DECISION_TOOLS.reduce((n, t) => n + enumerateToolAnswers(t).length, 0)).toBe(1086);
   });
 });
 
 describe("answers-to-situation adapters", () => {
-  it("has an adapter for every registered decision tool, and for nothing else", () => {
-    expect(Object.keys(TOOL_ADAPTERS).sort()).toEqual(DECISION_TOOLS.map(t => t.id).sort());
-    expect(DECISION_TOOLS.map(t => t.id).sort()).toEqual([
+  it("has an adapter for every hand-written decision tool, and for nothing else", () => {
+    expect(Object.keys(TOOL_ADAPTERS).sort()).toEqual(CLASSIC_DECISION_TOOLS.map(t => t.id).sort());
+    expect(CLASSIC_DECISION_TOOLS.map(t => t.id).sort()).toEqual([
       "bcc-low-risk-treatment", "breast-surgery-choice", "colorectal-adjuvant-chemotherapy", "gallbladder-polyp", "incidental-gallbladder-cancer",
       "lung-early-stage", "pancreatic-first-treatment", "prostate-localised", "tnbc-after-chemotherapy",
     ]);
@@ -44,7 +44,7 @@ describe("answers-to-situation adapters", () => {
   });
 
   it("maps every valid answer vector of all 9 tools to a schema-valid situation, a real model, real cards and real options", () => {
-    for (const t of DECISION_TOOLS) {
+    for (const t of CLASSIC_DECISION_TOOLS) {
       const adapter = TOOL_ADAPTERS[t.id]!;
       const cards = new Set(t.cards.map(c => c.id));
       for (const a of enumerateToolAnswers(t)) {
@@ -77,7 +77,7 @@ describe("answers-to-situation adapters", () => {
   });
 
   it("states what each adapter assumes and which cards count as definitive", () => {
-    for (const t of DECISION_TOOLS) {
+    for (const t of CLASSIC_DECISION_TOOLS) {
       const adapter = TOOL_ADAPTERS[t.id]!;
       expect(adapter.assumptions.length, t.id).toBeGreaterThan(0);
       for (const c of adapter.definitiveCards) expect(t.cards.some(x => x.id === c), `${t.id}: ${c}`).toBe(true);

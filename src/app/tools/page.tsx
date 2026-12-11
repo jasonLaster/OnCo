@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
-import { DECISION_TOOLS, toolRoute } from "@/lib/decision-tools";
+import { DECISION_TOOLS, isCompiledTool, toolRoute } from "@/lib/decision-tools";
 import { COMPARE_SETS, compareRoute } from "@/lib/cancer-compare";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { CancerIcon } from "@/components/CancerIcon";
@@ -32,9 +32,10 @@ export default function ToolsIndexPage() {
                 </div>
                 <p className="text-sm text-foreground/85 mt-3 flex-1">{t.title}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  {isCompiledTool(t) && <span className="chip border bg-violet-100 text-violet-900 border-violet-200 dark:bg-violet-900/40 dark:text-violet-100 dark:border-violet-900" data-compiled-tool>Compiled from argument graph</span>}
                   <span className="chip bg-foreground/5">{t.inputs.length} questions</span>
-                  <span className="chip bg-foreground/5">{t.cards.length} statements</span>
-                  <span className="chip bg-foreground/5">Checked {t.asOf}</span>
+                  <span className="chip bg-foreground/5">{t.cards.length} {isCompiledTool(t) ? "options" : "statements"}</span>
+                  <span className="chip bg-foreground/5">{isCompiledTool(t) ? "Compiled" : "Checked"} {t.asOf}</span>
                 </div>
               </Link>
             );
@@ -63,6 +64,7 @@ export default function ToolsIndexPage() {
           <div className="card p-4 space-y-1.5">
             <h2 className="font-semibold">How the aids are built</h2>
             <p className="text-muted">Each aid lists its questions, every card it can show and a small rule that maps a complete set of answers to cards. Every card quotes the statement it implements word for word, with the grade the authors gave it and a link to the page it was read from. The rule is tested against every combination of answers. Where a guideline is silent the card says so and points at the multidisciplinary team.</p>
+            <p className="text-muted">Aids marked <span className="text-foreground">compiled from argument graph</span> are built by a program from a decision model in OnCo&rsquo;s argument graph: each card is an option the trials studied, quoting their papers, shown when your answers fall inside the population studied. Under every card, on every aid, a fold shows how certain the evidence is (GRADE), whether its figures are traced to a cited result, any open caveat, and the papers and running trials behind it.</p>
           </div>
           <div className="card p-4 space-y-1.5">
             <h2 className="font-semibold">Limits</h2>

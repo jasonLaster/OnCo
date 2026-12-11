@@ -135,6 +135,9 @@ const NG151_CARDS = [
   "colorectal-adjuvant-chemotherapy#rectal-stage3-capox", "colorectal-adjuvant-chemotherapy#stage1-colon",
   "colorectal-adjuvant-chemotherapy#stage1-rectal", "colorectal-adjuvant-chemotherapy#stage2-no-recommendation",
   "colorectal-adjuvant-chemotherapy#stoma-information", "colorectal-adjuvant-chemotherapy#team",
+  "rectal-neoadjuvant-decision#rectal-adjuvant", "rectal-neoadjuvant-decision#rectal-after-crt",
+  "rectal-neoadjuvant-decision#rectal-early", "rectal-neoadjuvant-decision#rectal-standard",
+  "rectal-neoadjuvant-decision#rectal-surveillance",
 ];
 
 const NG85_CLAIMS = [
@@ -240,7 +243,7 @@ const RECORDS: RegulatoryRecordInput[] = [
   { id: "fda-enhertu-label", authority: "FDA", identifier: "Enhertu (fam-trastuzumab deruxtecan) US label, DailyMed set id 7e67e73e-ddf4-4e4d-8b50-09d7514910b6", status: "active-label", checkedOn: "2026-12-11",
     url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
     summary: "Enhertu label as quoted for DESTINY-Breast05 (sections 6.1 and 14, with a Table 27 footnote on the interim analysis).",
-    note: NO_DATE, affectedClaims: ["her2-no-reported-os-benefit-tdxd", "her2-tdxd-after-dual-blockade", "her2-tdxd-toxicity"], affectedToolCards: [] },
+    note: NO_DATE, affectedClaims: ["her2-no-reported-os-benefit-tdxd", "her2-tdxd-after-dual-blockade", "her2-tdxd-toxicity"], affectedToolCards: ["metastatic-hrpos-sequencing-decision#mhrpos-tdxd-ultralow"] },
   // ---- EU ---------------------------------------------------------------------------------------------------------
   { id: "ema-teysuno-epar", authority: "EMA", identifier: "Teysuno, EPAR", status: "active-label", checkedOn: "2026-12-11",
     url: "https://www.ema.europa.eu/en/medicines/human/EPAR/teysuno",

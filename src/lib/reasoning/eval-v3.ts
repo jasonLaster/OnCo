@@ -2,7 +2,7 @@ import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose, as in eval.ts: a probe that calls an API the engine does not have yet fails as that
 // probe, with the name of what is missing, instead of failing the whole run at load time. That is how the v3 baseline
 // was measured on the unchanged engine.
-import { DECISION_TOOLS } from "@/lib/decision-tools";
+import { CLASSIC_DECISION_TOOLS, DECISION_TOOLS } from "@/lib/decision-tools";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import * as Data from "@/data/reasoning";
 import * as St from "./statements";
@@ -701,7 +701,7 @@ export function runV3Probes(ctx: ProbeContext): void {
   // ===================================================================================================================
   probe("decisions", "decide-vs-model-differential", "Every answer combination of all 9 decision tools maps to a valid Situation and diffs decide() against evaluateDecision()", L => {
     const report = Td.diffAllDecisionTools(g);
-    L.check(report.unadapted.length === 0 && report.tools.length === DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${DECISION_TOOLS.length} tools (${report.unadapted.length} unadapted)`);
+    L.check(report.unadapted.length === 0 && report.tools.length === CLASSIC_DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${CLASSIC_DECISION_TOOLS.length} hand-written tools (${report.unadapted.length} unadapted)`);
     L.check(report.vectors >= 1000, `only ${report.vectors} answer vectors enumerated`);
     // Machine-catches real routing bugs across tools (gallbladder-polyp, bcc, incidental-gallbladder, breast-surgery, pancreatic).
     const byTool = new Map(report.tools.map(t => [t.toolId, t]));

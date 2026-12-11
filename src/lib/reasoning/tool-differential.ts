@@ -1,4 +1,4 @@
-import { DECISION_TOOLS, enumerateAnswers, isComplete, type Answers, type DecisionTool } from "@/lib/decision-tools";
+import { CLASSIC_DECISION_TOOLS, enumerateAnswers, isComplete, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { decisionModels } from "@/data/reasoning";
 import { evaluateDecision, type DecisionModel, type OptionEvaluation } from "./decision";
 import type { ArgumentGraph } from "./argument";
@@ -587,8 +587,8 @@ export function diffToolAgainst({ graph, tool, adapter, models }: DiffInputs): T
 }
 
 const toolOrThrow = (toolId: string) => {
-  const tool = DECISION_TOOLS.find(t => t.id === toolId);
-  if (!tool) throw new Error(`no decision tool "${toolId}"`);
+  const tool = CLASSIC_DECISION_TOOLS.find(t => t.id === toolId);
+  if (!tool) throw new Error(`no hand-written decision tool "${toolId}"`);
   const adapter = TOOL_ADAPTERS[toolId];
   if (!adapter) throw new Error(`no adapter for decision tool "${toolId}"`);
   return { tool, adapter };
@@ -605,12 +605,12 @@ export type AllToolsReport = {
   byKind: Record<MismatchKind, number>;
   raw: Record<MismatchKind, number>;
   mismatches: number;
-  /** Registered tools with no adapter (the probe fails on any). */
+  /** Hand-written tools with no adapter (the probe fails on any). Compiled tools are verified directly by decision-compiler.test.ts. */
   unadapted: string[];
 };
 
 export function diffAllDecisionTools(graph: ArgumentGraph): AllToolsReport {
-  const tools = DECISION_TOOLS.filter(t => TOOL_ADAPTERS[t.id]).map(t => diffDecisionTool(graph, t.id));
+  const tools = CLASSIC_DECISION_TOOLS.filter(t => TOOL_ADAPTERS[t.id]).map(t => diffDecisionTool(graph, t.id));
   const sum = (f: (r: ToolDiffReport) => Record<MismatchKind, number>) => {
     const out = emptyKinds();
     for (const r of tools) for (const k of MISMATCH_KINDS) out[k] += f(r)[k];
@@ -624,6 +624,6 @@ export function diffAllDecisionTools(graph: ArgumentGraph): AllToolsReport {
     byKind,
     raw: sum(r => r.raw),
     mismatches: MISMATCH_KINDS.reduce((n, k) => n + byKind[k], 0),
-    unadapted: DECISION_TOOLS.filter(t => !TOOL_ADAPTERS[t.id]).map(t => t.id),
+    unadapted: CLASSIC_DECISION_TOOLS.filter(t => !TOOL_ADAPTERS[t.id]).map(t => t.id),
   };
 }

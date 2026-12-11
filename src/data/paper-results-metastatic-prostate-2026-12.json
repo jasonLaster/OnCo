@@ -1,0 +1,870 @@
+{
+ "26244877": [
+  {
+   "id": "chaarted-os-2015",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "chaarted-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CHAARTED: metastatic hormone-sensitive prostate cancer, high or low volume, randomised to ADT with or without six cycles of docetaxel",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "ADT plus docetaxel",
+   "referenceGroup": "ADT alone",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 28.9 months, the median overall survival was 13.6 months longer with ADT plus docetaxel (combination therapy) than with ADT alone (57.6 months vs. 44.0 months; hazard ratio for death in the combination group, 0.61; 95% confidence interval [CI], 0.47 to 0.80; P<0.001)."
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "29384722": [
+  {
+   "id": "chaarted-os-2018",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "chaarted-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CHAARTED: metastatic hormone-sensitive prostate cancer randomised to ADT with or without docetaxel, longer follow-up",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "ADT plus docetaxel",
+   "referenceGroup": "ADT alone",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.89
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 53.7 months, the median OS was 57.6 months for the chemohormonal therapy arm versus 47.2 months for ADT alone (hazard ratio [HR], 0.72; 95% CI, 0.59 to 0.89; P = .0018)."
+   },
+   "supersedes": "chaarted-os-2015",
+   "hypothesisTest": {
+    "pValue": 0.0018,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "chaarted-os-high-volume-2018",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "chaarted-high-volume",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CHAARTED high-volume disease: visceral metastases and/or four or more bone metastases with at least one outside the spine and pelvis",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "ADT plus docetaxel",
+   "referenceGroup": "ADT alone",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.79
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For patients with high-volume disease (n = 513), the median OS was 51.2 months with chemohormonal therapy versus 34.4 months with ADT alone (HR, 0.63; 95% CI, 0.50 to 0.79; P < .001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "subgroup": {
+    "definition": "High-volume disease (n = 513)",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   }
+  },
+  {
+   "id": "chaarted-os-low-volume-2018",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "chaarted-low-volume",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CHAARTED low-volume disease",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "ADT plus docetaxel",
+   "referenceGroup": "ADT alone",
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.55
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For those with low-volume disease (n = 277), no OS benefit was observed (HR, 1.04; 95% CI, 0.70 to 1.55; P = .86)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Low-volume disease (n = 277)",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   }
+  }
+ ],
+ "30987939": [
+  {
+   "id": "latitude-os-final",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "latitude-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LATITUDE: newly diagnosed metastatic castration-sensitive prostate cancer with at least two of Gleason score 8 or more, three or more bone lesions, or measurable visceral metastasis",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Abiraterone acetate plus prednisone and ADT",
+   "referenceGroup": "Placebos plus ADT",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.78
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was significantly longer in the abiraterone acetate plus prednisone group (median 53·3 months [95% CI 48·2-not reached]) than in the placebo group (36·5 months [33·5-40·0]), with a hazard ratio of 0·66 (95% CI 0·56-0·78; p<0·0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "maturity": {
+    "final": true
+   }
+  }
+ ],
+ "28578639": [
+  {
+   "id": "stampede-abiraterone-os-2017",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "stampede-abiraterone",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "STAMPEDE abiraterone comparison: men starting long-term ADT, 52% metastatic and 48% nonmetastatic",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "ADT plus abiraterone and prednisolone",
+   "referenceGroup": "ADT alone",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.76
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There were 184 deaths in the combination group as compared with 262 in the ADT-alone group (hazard ratio, 0.63; 95% confidence interval [CI], 0.52 to 0.76; P<0.001); the hazard ratio was 0.75 in patients with nonmetastatic disease and 0.61 in those with metastatic disease."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary"
+  }
+ ],
+ "36990608": [
+  {
+   "id": "enzamet-os-2023",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "enzamet-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ENZAMET: metastatic hormone-sensitive prostate cancer, testosterone suppression with enzalutamide or a nonsteroidal antiandrogen, concurrent docetaxel allowed",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Testosterone suppression plus enzalutamide",
+   "referenceGroup": "Testosterone suppression plus nonsteroidal antiandrogen",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.84
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 68 months (IQR 67-69), the median overall survival was not reached (hazard ratio 0·70 [95% CI 0·58-0·84]; p<0·0001), with 5-year overall survival of 57% (0·53-0·61) in the control group and 67% (0·63-0·70) in the enzalutamide group."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "primary"
+  }
+ ],
+ "42607762": [
+  {
+   "id": "enzamet-os-2026",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "enzamet-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ENZAMET: metastatic hormone-sensitive prostate cancer, testosterone suppression with enzalutamide or a nonsteroidal antiandrogen, concurrent docetaxel allowed",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Enzalutamide",
+   "referenceGroup": "Nonsteroidal antiandrogen",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.86
+   },
+   "source": {
+    "section": "abstract",
+    "text": "OS was longer with enzalutamide than with NSAA [median 7.9 versus 5.8 years; OS at 8 years 50% versus 40%; hazard ratio (HR) 0.73, 95% confidence interval (CI) 0.63-0.86, P = 0.0001]."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal"
+   },
+   "supersedes": "enzamet-os-2023"
+  }
+ ],
+ "35420921": [
+  {
+   "id": "arches-os-2022",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "arches-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ARCHES: metastatic hormone-sensitive prostate cancer, enzalutamide or placebo with ADT, stratified by volume and prior docetaxel",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Enzalutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.81
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Enzalutamide plus ADT reduced risk of death by 34% versus placebo plus ADT (median not reached in either group; hazard ratio, 0.66; 95% CI, 0.53 to 0.81; P < .001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "41633900": [
+  {
+   "id": "arches-os-5y",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "arches-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ARCHES: metastatic hormone-sensitive prostate cancer, enzalutamide or placebo with ADT, stratified by volume and prior docetaxel",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Enzalutamide",
+   "referenceGroup": "Placebo",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.85
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After the 61.4-mo median follow-up, 5-yr survival probability was 66% with enzalutamide and 53% with placebo (median months not reached in either group; hazard ratio [HR]: 0.70; 95% confidence interval [CI]: 0.58, 0.85; p < 0.001; adjusted HR: 0.64; 95% CI: 0.51, 0.75)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "post-hoc",
+   "supersedes": "arches-os-2022"
+  }
+ ],
+ "33914595": [
+  {
+   "id": "titan-os-final",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "titan-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "TITAN: metastatic castration-sensitive prostate cancer, apalutamide or placebo with ADT",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Apalutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.79
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Compared with placebo, apalutamide plus ADT significantly reduced the risk of death by 35% (median OS not reached v 52.2 months; hazard ratio, 0.65; 95% CI, 0.53 to 0.79; P < .0001) and by 48% after adjustment for crossover (hazard ratio, 0.52; 95% CI, 0.42 to 0.64; P < .0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "maturity": {
+    "final": true
+   }
+  }
+ ],
+ "35405085": [
+  {
+   "id": "peace1-os-docetaxel",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "peace1-docetaxel",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PEACE-1 patients given ADT with docetaxel as standard of care: de novo metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Abiraterone plus standard of care",
+   "referenceGroup": "Standard of care without abiraterone",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95.1,
+    "lower": 0.59,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the androgen deprivation therapy with docetaxel population (n=355 in both with abiraterone and without abiraterone groups), the HRs were consistent (radiographic progression-free survival 0·50, 99·9% CI 0·34-0·71; p<0·0001; overall survival 0·75, 95·1% CI 0·59-0·95; p=0·017)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.017,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "peace1-rpfs-docetaxel",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "peace1-docetaxel",
+   "timeOrigin": "randomization",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "PEACE-1 patients given ADT with docetaxel as standard of care: de novo metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Abiraterone plus standard of care",
+   "referenceGroup": "Standard of care without abiraterone",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 99.9,
+    "lower": 0.34,
+    "upper": 0.71
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the androgen deprivation therapy with docetaxel population (n=355 in both with abiraterone and without abiraterone groups), the HRs were consistent (radiographic progression-free survival 0·50, 99·9% CI 0·34-0·71; p<0·0001; overall survival 0·75, 95·1% CI 0·59-0·95; p=0·017)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "peace1-grade3-ae-docetaxel",
+   "kind": "observed-proportion",
+   "cohort": "peace1-docetaxel-safety",
+   "endpoint": "Grade 3 or worse adverse events",
+   "endpointType": "safety",
+   "population": "PEACE-1 patients who received ADT with docetaxel",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "With abiraterone",
+     "numerator": 217,
+     "denominator": 347
+    },
+    {
+     "group": "Without abiraterone",
+     "numerator": 181,
+     "denominator": 350
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the androgen deprivation therapy with docetaxel population, grade 3 or worse adverse events occurred in 217 (63%) of 347 patients who received abiraterone and 181 (52%) of 350 who did not; hypertension had the largest difference in occurrence (76 [22%] patients and 45 [13%], respectively)."
+   }
+  }
+ ],
+ "35179323": [
+  {
+   "id": "arasens-os",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "arasens-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ARASENS: metastatic hormone-sensitive prostate cancer, darolutamide or placebo with ADT and docetaxel; 86.1% metastatic at diagnosis",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Darolutamide",
+   "referenceGroup": "Placebo",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the data cutoff date for the primary analysis (October 25, 2021), the risk of death was significantly lower, by 32.5%, in the darolutamide group than in the placebo group (hazard ratio 0.68; 95% confidence interval, 0.57 to 0.80; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "arasens-grade3-4-ae",
+   "kind": "reported-percentage",
+   "cohort": "arasens-itt",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "population": "ARASENS patients",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Darolutamide",
+     "percent": 66.1
+    },
+    {
+     "group": "Placebo",
+     "percent": 63.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The frequency of grade 3 or 4 adverse events was 66.1% in the darolutamide group and 63.5% in the placebo group; neutropenia was the most common grade 3 or 4 adverse event (in 33.7% and 34.2%, respectively)."
+   }
+  }
+ ],
+ "36795843": [
+  {
+   "id": "arasens-os-high-volume",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "arasens-high-volume",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ARASENS by disease volume: high volume is visceral metastases and/or four or more bone metastases with one or more beyond the vertebral column or pelvis",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Darolutamide",
+   "referenceGroup": "Placebo",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.82
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Darolutamide increased overall survival (OS) versus placebo in patients with high-volume (hazard ratio [HR], 0.69; 95% CI, 0.57 to 0.82), high-risk (HR, 0.71; 95% CI, 0.58 to 0.86), and low-risk disease (HR, 0.62; 95% CI, 0.42 to 0.90), and in the smaller low-volume subgroup, the results were also suggestive of survival benefit (HR, 0.68; 95% CI, 0.41 to 1.13)."
+   },
+   "subgroup": {
+    "definition": "High-volume disease, 1,005 of 1,305 patients",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "arasens-os-low-volume",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "arasens-low-volume",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ARASENS by disease volume: high volume is visceral metastases and/or four or more bone metastases with one or more beyond the vertebral column or pelvis",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Darolutamide",
+   "referenceGroup": "Placebo",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 1.13
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Darolutamide increased overall survival (OS) versus placebo in patients with high-volume (hazard ratio [HR], 0.69; 95% CI, 0.57 to 0.82), high-risk (HR, 0.71; 95% CI, 0.58 to 0.86), and low-risk disease (HR, 0.62; 95% CI, 0.42 to 0.90), and in the smaller low-volume subgroup, the results were also suggestive of survival benefit (HR, 0.68; 95% CI, 0.41 to 1.13)."
+   },
+   "subgroup": {
+    "definition": "Low-volume disease",
+    "basis": "measured-characteristic"
+   }
+  }
+ ],
+ "31566937": [
+  {
+   "id": "card-rpfs",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "card-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Imaging-based progression-free survival",
+   "endpointType": "clinical",
+   "population": "CARD: metastatic castration-resistant prostate cancer after docetaxel, with progression within 12 months on abiraterone or enzalutamide",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Alternative androgen-signaling-targeted inhibitor",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.73
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.2 months, imaging-based progression or death was reported in 95 of 129 patients (73.6%) in the cabazitaxel group, as compared with 101 of 126 patients (80.2%) in the group that received an androgen-signaling-targeted inhibitor (hazard ratio, 0.54; 95% confidence interval [CI], 0.40 to 0.73; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "The efficacy and safety of cabazitaxel, as compared with an androgen-signaling-targeted inhibitor (abiraterone or enzalutamide), in patients with metastatic castration-resistant prostate cancer who were previously treated with docetaxel and had progression within 12 months while receiving the alternative inhibitor (abiraterone or enzalutamide) are unclear."
+   }
+  },
+  {
+   "id": "card-os",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "card-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CARD: metastatic castration-resistant prostate cancer after docetaxel, with progression within 12 months on abiraterone or enzalutamide",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Alternative androgen-signaling-targeted inhibitor",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.89
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 13.6 months with cabazitaxel and 11.0 months with the androgen-signaling-targeted inhibitor (hazard ratio for death, 0.64; 95% CI, 0.46 to 0.89; P = 0.008)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "The efficacy and safety of cabazitaxel, as compared with an androgen-signaling-targeted inhibitor (abiraterone or enzalutamide), in patients with metastatic castration-resistant prostate cancer who were previously treated with docetaxel and had progression within 12 months while receiving the alternative inhibitor (abiraterone or enzalutamide) are unclear."
+   }
+  },
+  {
+   "id": "card-grade3-ae",
+   "kind": "reported-percentage",
+   "cohort": "card-itt",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "CARD patients",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Cabazitaxel",
+     "percent": 56.3
+    },
+    {
+     "group": "Androgen-signaling-targeted inhibitor",
+     "percent": 52.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher occurred in 56.3% of patients receiving cabazitaxel and in 52.4% of those receiving an androgen-signaling-targeted inhibitor."
+   }
+  }
+ ],
+ "32343890": [
+  {
+   "id": "profound-rpfs-cohort-a",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "profound-cohort-a",
+   "timeOrigin": "randomization",
+   "endpoint": "Imaging-based progression-free survival",
+   "endpointType": "clinical",
+   "population": "PROfound cohort A: metastatic castration-resistant prostate cancer progressing on enzalutamide or abiraterone, with a BRCA1, BRCA2 or ATM alteration",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Olaparib",
+   "referenceGroup": "Enzalutamide or abiraterone",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 0.47
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In cohort A, imaging-based progression-free survival was significantly longer in the olaparib group than in the control group (median, 7.4 months vs. 3.6 months; hazard ratio for progression or death, 0.34; 95% confidence interval, 0.25 to 0.47; P<0.001);"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary"
+  }
+ ],
+ "32955174": [
+  {
+   "id": "profound-os-cohort-a",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "profound-cohort-a",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PROfound cohort A: metastatic castration-resistant prostate cancer progressing on enzalutamide or abiraterone, with a BRCA1, BRCA2 or ATM alteration",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Olaparib",
+   "referenceGroup": "Enzalutamide or abiraterone",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.97
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median duration of overall survival in cohort A was 19.1 months with olaparib and 14.7 months with control therapy (hazard ratio for death, 0.69; 95% confidence interval [CI], 0.50 to 0.97; P = 0.02)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "maturity": {
+    "final": true
+   }
+  }
+ ],
+ "34161051": [
+  {
+   "id": "vision-os",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "vision-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "VISION: PSMA-positive metastatic castration-resistant prostate cancer after at least one androgen-receptor-pathway inhibitor and one or two taxane regimens",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "177Lu-PSMA-617 plus standard care",
+   "referenceGroup": "Standard care",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "abstract",
+    "text": "177 Lu-PSMA-617 plus standard care significantly prolonged, as compared with standard care, both imaging-based progression-free survival (median, 8.7 vs. 3.4 months; hazard ratio for progression or death, 0.40; 99.2% confidence interval [CI], 0.29 to 0.57; P<0.001) and overall survival (median, 15.3 vs. 11.3 months; hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "co-primary"
+  },
+  {
+   "id": "vision-rpfs",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "vision-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Imaging-based progression-free survival",
+   "endpointType": "clinical",
+   "population": "VISION: PSMA-positive metastatic castration-resistant prostate cancer after at least one androgen-receptor-pathway inhibitor and one or two taxane regimens",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "177Lu-PSMA-617 plus standard care",
+   "referenceGroup": "Standard care",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 99.2,
+    "lower": 0.29,
+    "upper": 0.57
+   },
+   "source": {
+    "section": "abstract",
+    "text": "177 Lu-PSMA-617 plus standard care significantly prolonged, as compared with standard care, both imaging-based progression-free survival (median, 8.7 vs. 3.4 months; hazard ratio for progression or death, 0.40; 99.2% confidence interval [CI], 0.29 to 0.57; P<0.001) and overall survival (median, 15.3 vs. 11.3 months; hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "co-primary"
+  },
+  {
+   "id": "vision-grade3-ae",
+   "kind": "reported-percentage",
+   "cohort": "vision-itt",
+   "endpoint": "Adverse events of grade 3 or above",
+   "endpointType": "safety",
+   "population": "VISION patients",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard care",
+     "percent": 52.7
+    },
+    {
+     "group": "Standard care",
+     "percent": 38.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of adverse events of grade 3 or above was higher with 177 Lu-PSMA-617 than without (52.7% vs. 38.0%)"
+   }
+  }
+ ],
+ "33581798": [
+  {
+   "id": "therap-psa-response",
+   "kind": "observed-proportion",
+   "cohort": "therap-itt",
+   "endpoint": "PSA reduction of at least 50% from baseline",
+   "endpointType": "surrogate",
+   "population": "TheraP: metastatic castration-resistant prostate cancer for which cabazitaxel was the next appropriate treatment, PSMA-positive without FDG-discordant disease",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "Best response on treatment",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "numerator": 65,
+     "denominator": 99
+    },
+    {
+     "group": "Cabazitaxel",
+     "numerator": 37,
+     "denominator": 101
+    }
+   ],
+   "difference": {
+    "percentagePoints": 29,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 16,
+     "upper": 42
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "PSA responses were more frequent among men in the [ 177 Lu]Lu-PSMA-617 group than in the cabazitaxel group (65 vs 37 PSA responses; 66% vs 37% by intention to treat; difference 29% (95% CI 16-42; p<0·0001; and 66% vs 44% by treatment received; difference 23% [9-37]; p=0·0016)."
+   },
+   "context": {
+    "text": "The primary endpoint was prostate-specific antigen (PSA) response defined by a reduction of at least 50% from baseline. This trial is registered with ClinicalTrials.gov, NCT03392428. Findings Between Feb 6, 2018, and Sept 3, 2019, we screened 291 men, of whom 200 were eligible on PET imaging. Study treatment was received by 98 (99%) of 99 men randomly assigned to [ 177 Lu]Lu-PSMA-617 versus 85 (84%) of 101 randomly assigned to cabazitaxel."
+   }
+  },
+  {
+   "id": "therap-grade3-4-ae",
+   "kind": "observed-proportion",
+   "cohort": "therap-treated",
+   "endpoint": "Grade 3-4 adverse events",
+   "endpointType": "safety",
+   "population": "TheraP men who received study treatment",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "numerator": 32,
+     "denominator": 98
+    },
+    {
+     "group": "Cabazitaxel",
+     "numerator": 45,
+     "denominator": 85
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3-4 adverse events occurred in 32 (33%) of 98 men in the [ 177 Lu]Lu-PSMA-617 group versus 45 (53%) of 85 men in the cabazitaxel group."
+   }
+  }
+ ]
+}

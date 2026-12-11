@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
+import { PaperSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
@@ -86,5 +87,51 @@ describe("publication results", () => {
   it("records how KEYNOTE-173 allocated patients, as its paper states it", () => {
     const k173 = graph().get("nct02622074") as { allocation?: { method: string } } | undefined;
     expect(k173?.allocation?.method).toBe("partly-randomized");
+  });
+
+  it("holds paper-level provenance: sponsor roles, competing interests, data access, registrations, related trials, unshown claims and limitations", () => {
+    const basePaper = {
+      id: "paper-provenance-test",
+      kind: "paper" as const,
+      name: "Provenance test article",
+      tldr: "Plain summary.",
+      summary: "Technical summary.",
+      asOf: "2026-12-10",
+      journal: "Test Journal",
+      year: 2025,
+      authors: "Author A, et al.",
+      paperType: "basic" as const,
+      whatItMeans: "What it means.",
+    };
+    expect(PaperSchema.safeParse({
+      ...basePaper,
+      fundedBy: {
+        sources: ["Sponsor Co"],
+        industry: true,
+        sponsorRole: { involved: true, roles: ["design", "analysis", "writing", "proprietary-platform"], note: "Sponsor employees designed and analysed the study." },
+      },
+      dataAvailability: "not-shared",
+      dataAccess: { restrictionReason: "Industry alliance restricts sharing raw data.", materialsAvailability: "mta-required" },
+      competingInterests: {
+        status: "declared",
+        items: [{ kind: "patent", party: "Sponsor Co", companyId: "gritstone", authors: "Author A", scope: "this-study", detail: "Pending patent on platform." }],
+      },
+      registrations: [
+        { id: "NCT03060356", registry: "ClinicalTrials.gov", statedIn: "abstract", conflictsWith: "NCT01837602" },
+        { id: "NCT01837602", registry: "ClinicalTrials.gov", statedIn: "methods", conflictsWith: "NCT03060356", note: "Abstract and Methods cite different NCT identifiers." },
+      ],
+      relatedTrials: [{ registration: "NCT06082557", relation: "warns", note: "Preclinical humanized-mouse model showed lethal lung toxicity." }],
+      unshownClaims: [{ claim: "Anti-PD1 did not improve in vivo efficacy in a pilot experiment.", status: "data-not-shown", quote: "anti-PD1 blocking antibody in vivo did not enhance the efficacy (data not shown)." }],
+      studyLimitations: [{ kind: "retrospective" }, { kind: "regimen-generalizability", detail: "Not tested with checkpoint-inhibitor chemoimmunotherapy." }],
+    }).success).toBe(true);
+
+    expect(PaperSchema.safeParse({ ...basePaper, dataAvailability: "in-article", competingInterests: { status: "none-declared" }, fundedBy: { sources: ["Public Grant"], industry: false, sponsorRole: { involved: false } } }).success).toBe(true);
+
+    // Refinements reject inconsistent provenance states.
+    expect(PaperSchema.safeParse({ ...basePaper, fundedBy: { sources: ["Public Grant"], industry: false, sponsorRole: { involved: false, roles: ["design"] } } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, competingInterests: { status: "declared" } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, competingInterests: { status: "none-declared", items: [{ kind: "patent" }] } }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, dataAccess: {} }).success).toBe(false);
+    expect(PaperSchema.safeParse({ ...basePaper, relatedTrials: [{ relation: "warns", note: "Missing trial link." }] }).success).toBe(false);
   });
 });

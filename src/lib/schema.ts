@@ -640,9 +640,17 @@ export const PaperSchema = Base.extend({
     name: z.string().min(1),
     host: z.string().min(1).optional(),
   })).min(1).optional(),
-  /** Funders as the publication names them, and whether any is a company with an interest in the result. */
-  fundedBy: z.strictObject({ sources: z.array(z.string().min(1)).min(1), industry: z.boolean() }).optional(),
-  dataAvailability: z.enum(["public-repository", "in-supplement", "on-request", "restricted", "not-stated"]).optional(),
+  /** Funders as the publication names them, whether any is a company with an interest in the result, and any stated sponsor role. */
+  fundedBy: z.strictObject({
+    sources: z.array(z.string().min(1)).min(1),
+    industry: z.boolean(),
+    sponsorRole: z.strictObject({
+      involved: z.boolean(),
+      roles: z.array(z.enum(["design", "data-collection", "analysis", "writing", "publication-decision", "drug-supply", "proprietary-platform"])).min(1).optional(),
+      note: z.string().min(1).optional(),
+    }).refine(r => r.involved || !r.roles, "A sponsor with no involvement has no roles").optional(),
+  }).optional(),
+  dataAvailability: z.enum(["public-repository", "in-supplement", "on-request", "restricted", "not-stated", "in-article", "not-shared"]).optional(),
   /** The key results, one per item, with the numbers. */
   findings: z.array(z.string()).default([]),
   /** Plain English: what this changes for patients, clinicians or the field. */
@@ -653,6 +661,64 @@ export const PaperSchema = Base.extend({
   changedPractice: z.boolean().optional(),
   /** Roughly how many participants, for trials and cohorts. */
   participants: z.number().int().optional(),
+  /** Repository accessions, controlled-access or refusal reasons, and materials sharing conditions as stated in the article. */
+  dataAccess: z.strictObject({
+    accessions: z.array(z.string().min(1)).min(1).optional(),
+    restrictionReason: z.string().min(1).optional(),
+    materialsAvailability: z.enum(["public", "on-request", "mta-required", "restricted", "not-shared"]).optional(),
+  }).refine(d => d.accessions !== undefined || d.restrictionReason !== undefined || d.materialsAvailability !== undefined,
+    "State an accession, a restriction reason or materials availability").optional(),
+  /** Author competing interests as declared in the article, separating an explicit declaration of no conflicts from an omitted disclosure. */
+  competingInterests: z.strictObject({
+    status: z.enum(["none-declared", "declared", "not-stated"]),
+    items: z.array(z.strictObject({
+      kind: z.enum(["patent", "employment", "equity", "board-or-leadership", "consulting-or-advisory", "personal-fees", "research-funding", "royalties", "speaker", "other"]),
+      party: z.string().min(1).optional(),
+      companyId: id.optional(),
+      authors: z.string().min(1).optional(),
+      scope: z.enum(["this-study", "outside-submitted-work"]).optional(),
+      detail: z.string().min(1).optional(),
+    })).min(1).optional(),
+  }).refine(c => c.status === "declared" ? (c.items?.length ?? 0) > 0 : c.items === undefined,
+    "Declared competing interests need at least one item; none-declared and not-stated carry none").optional(),
+  /** Study registry identifiers printed in the article (ClinicalTrials.gov, ISRCTN, EudraCT, ChiCTR or national registries), noting any internal discrepancy between sections. */
+  registrations: z.array(z.strictObject({
+    id: z.string().min(1),
+    registry: z.string().min(1).optional(),
+    statedIn: z.enum(["abstract", "methods", "trial-registration", "discussion", "multiple"]).optional(),
+    conflictsWith: z.string().min(1).optional(),
+    note: z.string().min(1).optional(),
+  })).min(1).optional(),
+  /** Clinical trials this article bears on without reporting their results, such as a preclinical safety warning, preclinical rationale or supporting safety reference. */
+  relatedTrials: z.array(z.strictObject({
+    trialId: id.optional(),
+    registration: z.string().min(1).optional(),
+    relation: z.enum(["warns", "preclinical-rationale", "supports-safety", "contextual-comparison"]),
+    note: z.string().min(1),
+  }).refine(t => t.trialId !== undefined || t.registration !== undefined, "Name a corpus trialId or a registry identifier")).min(1).optional(),
+  /** Claims the article asserts without showing the underlying data in the main text (data not shown, supplement only, planned for later or not assessed), kept apart from reportedResults. */
+  unshownClaims: z.array(z.strictObject({
+    claim: z.string().min(1),
+    status: z.enum(["data-not-shown", "in-supplement-only", "planned-not-reported", "not-assessed"]),
+    quote: z.string().min(1).max(700),
+  })).min(1).optional(),
+  /** Self-reported methodological and generalizability limits typed for filtering alongside the plain-English caveats. */
+  studyLimitations: z.array(z.strictObject({
+    kind: z.enum([
+      "retrospective",
+      "single-centre",
+      "small-sample",
+      "short-follow-up",
+      "selection-bias",
+      "no-external-validation",
+      "regimen-generalizability",
+      "unblinded-or-unrandomized",
+      "preclinical-model-mismatch",
+      "incomplete-data",
+      "hypothesis-generating",
+    ]),
+    detail: z.string().min(1).optional(),
+  })).min(1).optional(),
 });
 
 /** A journal or publication venue: where the evidence is published, with its stance, access model and the key papers it carried. */

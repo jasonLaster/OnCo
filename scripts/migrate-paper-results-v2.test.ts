@@ -171,8 +171,8 @@ describe("paper result schema v2", () => {
     expect(PaperResultsV2Schema.safeParse(doc).success).toBe(true);
     const byLabel = Object.fromEntries(Object.entries(doc.groups).map(([k, g]) => [g.label, { k, g }]));
     // Case is typography; "and" for "plus" is not, so that label is a question, not a link.
-    expect(byLabel["olaparib plus cediranib"].g).toMatchObject({ arm: { record: "paper", name: "Olaparib plus cediranib" }, drugIds: ["olaparib", "cediranib"] });
-    expect(byLabel["Olaparib"].g.arm).toEqual({ record: "paper", name: "Olaparib" });
+    expect(byLabel["olaparib plus cediranib"].g).toMatchObject({ arm: { record: "paper", name: "Olaparib plus cediranib", by: "name" }, drugIds: ["olaparib", "cediranib"] });
+    expect(byLabel["Olaparib"].g.arm).toEqual({ record: "paper", name: "Olaparib", by: "name" });
     expect(byLabel["Olaparib and cediranib"].g.arm).toBeUndefined();
     expect(doc.review).toEqual(expect.arrayContaining([
       { issue: "arm-not-matched", keys: [byLabel["Olaparib and cediranib"].k], candidates: ["Olaparib plus cediranib"] },
@@ -180,6 +180,24 @@ describe("paper result schema v2", () => {
       { issue: "trial-arms-unmatched", candidates: ["some-trial"] },
     ]));
     expect(migratePaper([hr("A", "B")]).review).toEqual([{ issue: "arms-not-recorded", keys: ["a", "b"] }]);
+
+    // A reader's decisions settle the questions they answer, and only those; one that cannot be checked throws.
+    const results = [hr("olaparib plus cediranib", "Olaparib"), hr("Olaparib and cediranib", "Olaparib")];
+    const review = {
+      pmid: "1", reviewedBy: "test",
+      groups: { "Olaparib and cediranib": { decision: "same-as" as const, sameAs: "olaparib plus cediranib", evidence: "olaparib and cediranib (the combination arm)" } },
+    };
+    const reviewed = migratePaper(results, { arms, trials: ["some-trial"], review });
+    expect(PaperResultsV2Schema.safeParse(reviewed).success).toBe(true);
+    expect(reviewed.groups[byLabel["Olaparib and cediranib"].k].sameAs).toBe(byLabel["olaparib plus cediranib"].k);
+    expect(reviewed.review).toEqual([{ issue: "trial-arms-unmatched", candidates: ["some-trial"] }]);
+    expect(() => migratePaper(results, { arms, review: { pmid: "1", reviewedBy: "test", groups: { "Olaparib and cediranib": { decision: "arm", record: "paper", arm: "Olaparib with cediranib", evidence: "x" } } } })).toThrow(/no arm/);
+    expect(() => migratePaper(results, { arms, review: { pmid: "1", reviewedBy: "test", groups: { "Not a label": { decision: "not-an-arm" } } } })).toThrow(/no result uses/);
+  });
+
+  it("checks every review file a reader has written", async () => {
+    const { checkReviews } = await import("./check-paper-result-reviews");
+    expect(await checkReviews()).toEqual([]);
   });
 
   it("links a stratum to a biomarker only when its label begins with the biomarker's name", () => {

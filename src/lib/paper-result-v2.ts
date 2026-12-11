@@ -728,6 +728,12 @@ export const ENDPOINT_MODIFIERS = [
  * a designed arm only when its label is that arm's name, and to a biomarker only when its label begins with the
  * biomarker's name. Where a link cannot be made safely the paper's `review` list says so.
  */
+/** What formed a stratum that was measured or observed rather than assigned. */
+export const GROUP_CHARACTERISTICS = [
+  "biomarker", "stage", "histology", "subtype", "age", "sex", "performance-status", "prior-treatment", "treatment-received",
+  "response", "outcome", "other",
+] as const;
+
 export const GroupSchema = z.strictObject({
   /** As the paper names it. */
   label,
@@ -737,7 +743,17 @@ export const GroupSchema = z.strictObject({
    * The designed arm this group is, by exact name: in the paper's own `studyDesign.arms` ("paper") or in a linked
    * trial's arms (the trial's id). The arm holds the group's designed size and regimen, so neither is copied here.
    */
-  arm: z.strictObject({ record: label, name: label }).optional(),
+  arm: z.strictObject({
+    /** "paper" for the paper's `studyDesign.arms`, a trial's id for its `arms`, or "article" for an arm the article names but no record holds. */
+    record: label,
+    name: label,
+    /** "name" when the label is the arm's name; "review" when someone read the paper and said so, in `src/data/paper-result-reviews`. */
+    by: z.enum(["name", "review"]),
+  }).optional(),
+  /** Another group in this paper that a reviewer found is the same group under another label: a key into `groups`. */
+  sameAs: registryKey.optional(),
+  /** What kind of characteristic formed a measured stratum, as a reviewer read it. */
+  characteristic: z.enum(GROUP_CHARACTERISTICS).optional(),
   /** The corpus drugs the arm's regimen links, in regimen order. Only from a linked arm. */
   drugIds: z.array(entityId).min(1).optional(),
   /** The biomarker that formed the group: a key into `biomarkers`. */
@@ -760,7 +776,11 @@ export const EndpointSchema = z.strictObject({
   scope: label.optional(),
   /** The `name` of the matching entry in the paper's own `endpoints` list. */
   paperEndpoint: label.optional(),
-}).refine(e => e.canonical !== undefined || (e.modifiers === undefined && e.grade === undefined && e.scope === undefined), "Modifiers, grade and scope qualify a canonical endpoint")
+  /** "label" when the id was read off the label; "review" when someone read the paper, given with or without an id (none fits). */
+  idFrom: z.enum(["label", "review"]).optional(),
+}).refine(e => e.canonical === undefined || e.idFrom !== undefined, "Say where a canonical id came from")
+  .refine(e => e.idFrom !== "label" || e.canonical !== undefined, "An id read off the label is an id")
+  .refine(e => e.canonical !== undefined || (e.modifiers === undefined && e.grade === undefined && e.scope === undefined), "Modifiers, grade and scope qualify a canonical endpoint")
   .refine(e => e.grade === undefined || ["adverse-events", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction"].includes(e.canonical!), "Only an adverse-event endpoint has a grade");
 export const CohortSchema = z.strictObject({
   label,
@@ -796,6 +816,50 @@ export const ReviewSchema = z.strictObject({
   candidates: z.array(label).min(1).optional(),
 });
 
+/**
+ * What a reader decided about one paper's open questions, with the paper's words as evidence. One file per paper in
+ * `src/data/paper-result-reviews/<pmid>.json`; the migration applies it. Keys are labels exactly as the results use
+ * them. "unsure" leaves the question open, which is always allowed.
+ */
+const reviewEvidence = label.max(600);
+export const PaperReviewSchema = z.strictObject({
+  pmid: z.string().regex(/^\d+$/),
+  /** The model or person who read the paper. */
+  reviewedBy: label,
+  groups: z.record(label, z.strictObject({
+    decision: z.enum(["arm", "same-as", "not-an-arm", "characteristic", "unsure"]),
+    /** For "arm": "paper", a trial id the paper links, or "article"; and the arm's name in that record, or as the article prints it. */
+    record: label.optional(),
+    arm: label.optional(),
+    /** For "same-as": the other label, which must be a group in the same paper. */
+    sameAs: label.optional(),
+    /** For an arm the article names but no record holds: the corpus drugs it gave. */
+    drugIds: z.array(entityId).min(1).optional(),
+    /** For "characteristic": what formed the stratum, and the biomarker's name when it was one. */
+    characteristic: z.enum(GROUP_CHARACTERISTICS).optional(),
+    biomarker: label.optional(),
+    /** The article's words that show it, verbatim. */
+    evidence: reviewEvidence.optional(),
+    note: label.optional(),
+  })
+    .refine(g => g.decision !== "arm" || (g.record !== undefined && g.arm !== undefined && g.evidence !== undefined), "An arm names its record, its name and the evidence")
+    .refine(g => g.decision !== "same-as" || (g.sameAs !== undefined && g.evidence !== undefined), "Same-as names the other label and the evidence")
+    .refine(g => g.decision !== "characteristic" || g.characteristic !== undefined, "Name the characteristic")
+    .refine(g => g.biomarker === undefined || g.characteristic === "biomarker", "Only a biomarker stratum names a biomarker")
+    .refine(g => g.drugIds === undefined || g.record === "article", "Drugs come from the arm record unless the article alone names the arm")
+    .refine(g => g.decision !== "unsure" || g.note !== undefined, "Say what is unclear")).optional(),
+  endpoints: z.record(label, z.strictObject({
+    decision: z.enum(["canonical", "none", "unsure"]),
+    canonical: z.enum(CANONICAL_ENDPOINTS).optional(),
+    evidence: reviewEvidence.optional(),
+    note: label.optional(),
+  })
+    .refine(e => (e.decision === "canonical") === (e.canonical !== undefined), "A canonical decision names the id, and only it does")
+    .refine(e => e.decision !== "canonical" || e.evidence !== undefined, "A canonical id needs the article's definition as evidence")
+    .refine(e => e.decision !== "unsure" || e.note !== undefined, "Say what is unclear")).optional(),
+});
+export type PaperReview = z.infer<typeof PaperReviewSchema>;
+
 /** All of one paper's results, with the names they share. */
 export const PaperResultsV2Schema = z.strictObject({
   groups: registry(GroupSchema),
@@ -815,6 +879,7 @@ export const PaperResultsV2Schema = z.strictObject({
   });
   for (const [key, g] of Object.entries(doc.groups)) {
     if (g.biomarker && !(g.biomarker in doc.biomarkers)) ctx.addIssue({ code: "custom", path: ["groups", key, "biomarker"], message: `${g.biomarker} is not in biomarkers` });
+    if (g.sameAs && (!(g.sameAs in doc.groups) || g.sameAs === key)) ctx.addIssue({ code: "custom", path: ["groups", key, "sameAs"], message: `${g.sameAs} is not another group` });
   }
   (doc.review ?? []).forEach((item, i) => {
     for (const key of item.keys ?? []) {

@@ -20,7 +20,7 @@ import { z } from "zod";
 import { PaperResultSchema, type PaperResult } from "../src/lib/paper-result";
 import {
   PaperResultsV2Schema, type Anchor, type Interval, type PaperResultV2, type PaperResultsV2, type Quantity, type Test,
-  CANONICAL_ENDPOINTS, ENDPOINT_MODIFIERS, QUANTITY_SCALES,
+  CANONICAL_ENDPOINTS, ENDPOINT_MODIFIERS, PaperReviewSchema, QUANTITY_SCALES, type PaperReview,
 } from "../src/lib/paper-result-v2";
 
 type V1<K extends PaperResult["kind"]> = Extract<PaperResult, { kind: K }>;
@@ -37,6 +37,8 @@ export interface PaperContext {
   arms?: { record: string; name: string; regimen?: { drugId?: string }[] }[];
   /** Linked trials, so one whose arms no label names can be flagged. */
   trials?: string[];
+  /** What a reader decided about this paper's open questions, from src/data/paper-result-reviews. */
+  review?: PaperReview;
 }
 
 /** A name compared loosely enough to ignore typography and nothing else: case, dashes, spaces, a closing full stop. */
@@ -235,7 +237,7 @@ class Registries {
       // The paper's own record wins over a trial's; two trials naming the same arm differently would be a question.
       const arm = matches.find(a => a.record === "paper") ?? (records.size === 1 ? matches[0] : undefined);
       if (!arm) continue;
-      g.arm = { record: arm.record, name: arm.name };
+      g.arm = { record: arm.record, name: arm.name, by: "name" };
       const drugIds = [...new Set((arm.regimen ?? []).map(r => r.drugId).filter((d): d is string => d !== undefined && d !== null))];
       if (drugIds.length) g.drugIds = drugIds;
       armOf.set(key, `${arm.record}\u0000${arm.name}`);
@@ -271,6 +273,7 @@ class Registries {
       endpoints[key] = clean({
         label: e.label, definition: e.definition, type: e.type as PaperResultsV2["endpoints"][string]["type"],
         canonical: parsed.canonical, modifiers: parsed.modifiers, grade: parsed.grade, scope: parsed.scope,
+        idFrom: parsed.canonical ? "label" as const : undefined,
         paperEndpoint: paperEndpoints.get(lower(e.label)) ?? (byId?.length === 1 ? byId[0] : undefined),
       });
       if (parsed.mixed) review.push({ issue: "endpoint-label-mixed", keys: [key] });
@@ -304,7 +307,68 @@ class Registries {
         review.push(clean({ issue: "characteristic-not-linked" as const, keys: [key], candidates: hits.length ? hits : undefined }));
       }
     }
-    return clean({ groups, endpoints, cohorts, biomarkers, review: review.length ? review : undefined });
+    const open = this.applyReview(context, groups, endpoints, biomarkers, review);
+    return clean({ groups, endpoints, cohorts, biomarkers, review: open.length ? open : undefined });
+  }
+
+  /**
+   * Applies what a reader decided, and returns the questions still open. A decision is applied only as far as it can
+   * be checked here: an arm must be in the record it names, a same-as label must be a group of this paper. Anything
+   * that fails throws, so a bad review file stops the migration rather than linking the wrong thing.
+   */
+  private applyReview(context: PaperContext, groups: PaperResultsV2["groups"], endpoints: PaperResultsV2["endpoints"],
+    biomarkers: PaperResultsV2["biomarkers"], questions: NonNullable<PaperResultsV2["review"]>) {
+    const decided = context.review;
+    if (!decided) return questions;
+    const keyOf = new Map(Object.entries(groups).map(([k, g]) => [g.label, k]));
+    const settled = new Set<string>();
+    for (const [label, d] of Object.entries(decided.groups ?? {})) {
+      const key = keyOf.get(label);
+      if (!key) throw new Error(`Review of ${decided.pmid} names a group no result uses: ${label}`);
+      const g = groups[key];
+      if (d.decision === "unsure") continue;
+      settled.add(key);
+      if (d.decision === "arm") {
+        if (g.arm) throw new Error(`Review of ${decided.pmid} links ${label}, already its arm's name`);
+        if (d.record !== "article") {
+          const arm = (context.arms ?? []).find(a => a.record === d.record && a.name === d.arm);
+          if (!arm) throw new Error(`Review of ${decided.pmid}: no arm "${d.arm}" in ${d.record}`);
+          const drugIds = [...new Set((arm.regimen ?? []).map(r => r.drugId).filter((x): x is string => !!x))];
+          if (drugIds.length) g.drugIds = drugIds;
+        } else if (d.drugIds) g.drugIds = d.drugIds;
+        g.arm = { record: d.record!, name: d.arm!, by: "review" };
+      }
+      if (d.decision === "same-as") {
+        const other = keyOf.get(d.sameAs!);
+        if (!other || other === key) throw new Error(`Review of ${decided.pmid}: ${label} is the same as an unknown group ${d.sameAs}`);
+        g.sameAs = other;
+        settled.add(other);
+      }
+      if (d.characteristic) g.characteristic = d.characteristic;
+      if (d.biomarker) {
+        const existing = Object.entries(biomarkers).find(([, b]) => sameName(b.name) === sameName(d.biomarker!))?.[0];
+        const bkey = existing ?? (Object.hasOwn(biomarkers, slug(d.biomarker)) ? `${slug(d.biomarker, 34)}-${hash(d.biomarker, 5)}` : slug(d.biomarker));
+        biomarkers[bkey] ??= { name: d.biomarker };
+        g.biomarker = bkey;
+      }
+    }
+    const keyOfEndpoint = new Map(Object.entries(endpoints).map(([k, e]) => [e.label, k]));
+    const settledEndpoints = new Set<string>();
+    for (const [label, d] of Object.entries(decided.endpoints ?? {})) {
+      const key = keyOfEndpoint.get(label);
+      if (!key) throw new Error(`Review of ${decided.pmid} names an endpoint no result uses: ${label}`);
+      if (d.decision === "unsure") continue;
+      if (endpoints[key].canonical) throw new Error(`Review of ${decided.pmid} gives an id to ${label}, which its label already gives`);
+      settledEndpoints.add(key);
+      endpoints[key] = clean({ ...endpoints[key], canonical: d.canonical, idFrom: "review" as const });
+    }
+    const armRecords = new Set(Object.values(groups).map(g => g.arm?.record));
+    return questions.filter(q => {
+      if (q.issue === "trial-arms-unmatched") return !armRecords.has(q.candidates![0]);
+      if (q.issue === "endpoint-label-mixed") return !q.keys!.every(k => settledEndpoints.has(k));
+      if (q.issue === "possibly-same-group") return !q.keys!.some(k => settled.has(k));
+      return !q.keys!.every(k => settled.has(k));
+    });
   }
 }
 
@@ -1114,7 +1178,22 @@ export function migrateAll(input: Record<string, unknown[]>, contexts: Record<st
 }
 
 /** Paper records from the corpus, for linking registries to what the paper itself lists. */
+export const REVIEW_DIR = "src/data/paper-result-reviews";
+
+/** Every reader's decisions, keyed by PubMed id. A file's name and its pmid must agree. */
+export function readReviews(dir = REVIEW_DIR): Record<string, PaperReview> {
+  const out: Record<string, PaperReview> = {};
+  if (!fs.existsSync(dir)) return out;
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort()) {
+    const review = PaperReviewSchema.parse(JSON.parse(fs.readFileSync(`${dir}/${file}`, "utf8")));
+    if (`${review.pmid}.json` !== file) throw new Error(`${file} holds the review of ${review.pmid}`);
+    out[review.pmid] = review;
+  }
+  return out;
+}
+
 export async function paperContexts(): Promise<Record<string, PaperContext>> {
+  const reviews = readReviews();
   const { graph } = await import("../src/lib/graph");
   const out: Record<string, PaperContext> = {};
   type PaperRecord = Omit<PaperContext, "arms"> & {
@@ -1130,7 +1209,7 @@ export async function paperContexts(): Promise<Record<string, PaperContext>> {
         arms.push({ record: trialId, name: a.name, regimen: a.regimen });
       }
     }
-    out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions, arms, trials: p.trials };
+    out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions, arms, trials: p.trials, review: reviews[pmid] };
   }
   return out;
 }

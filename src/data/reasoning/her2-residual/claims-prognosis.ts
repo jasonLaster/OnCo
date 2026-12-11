@@ -16,7 +16,7 @@ const SAME_COHORT = "Another estimate from the same 203 patients.";
 export const prognosisClaims: ClaimInput[] = [
   {
     id: "her2-rcb-separates-outcome-on-trastuzumab",
-    statement: "With trastuzumab alone after surgery, residual cancer burden separated HER2-positive outcomes: 10-year relapse-free survival was 77% for RCB-I, 47% for RCB-II and 21% for RCB-III in the Symmans H+T/FEC cohort (at 5 years 81%, 74% and 21%), and each unit of RCB index carried a relapse hazard ratio of 1.80 (95% CI 1.26 to 2.59).",
+    statement: "With trastuzumab alone, without pertuzumab, residual cancer burden separated HER2-positive outcomes: 10-year relapse-free survival was 77% for RCB-I, 47% for RCB-II and 21% for RCB-III in the Symmans H+T/FEC cohort (at 5 years 81%, 74% and 21%), and each unit of RCB index carried a relapse hazard ratio of 1.80 (95% CI 1.26 to 2.59).",
     kind: "prognosis",
     situation: RESIDUAL_HER2_ON_TRASTUZUMAB,
     evidence: [

@@ -39,5 +39,10 @@ export const RESIDUAL_HER2_HR_POSITIVE_AFTER_TDM1: Situation = {
   ...RESIDUAL_HER2, hormoneReceptor: ["positive"], phase: ["extended-adjuvant"], adjuvantHer2Therapy: ["trastuzumab-emtansine"],
 };
 
-/** Residual disease treated with trastuzumab alone after surgery: the control arm's outlook, the baseline a planning model applies a hazard ratio to. */
-export const RESIDUAL_HER2_ON_TRASTUZUMAB: Situation = { ...RESIDUAL_HER2, adjuvantHer2Therapy: ["trastuzumab"] };
+/**
+ * Residual disease treated with trastuzumab alone, with no pertuzumab, before surgery and trastuzumab after it: the
+ * control arm's outlook, the baseline a planning model applies a hazard ratio to. Scoped to a single neoadjuvant
+ * HER2-directed drug because the only cohort that measured it (Symmans H+T/FEC) gave trastuzumab without pertuzumab;
+ * what the same classes carry after dual blockade is not measured in it.
+ */
+export const RESIDUAL_HER2_ON_TRASTUZUMAB: Situation = { ...RESIDUAL_HER2, neoadjuvantHer2Therapy: ["single"], adjuvantHer2Therapy: ["trastuzumab"] };

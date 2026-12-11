@@ -36873,6 +36873,748 @@
     }
    ],
    "endpointDefinition": "Supplementary Table S4 includes recorded skin cancers. Skin cancer reporting varied by centre."
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 25 to 29 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 25 to 29 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 683
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0090909,
+     "events": 5,
+     "personYears": 550
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.003824092,
+     "events": 2,
+     "personYears": 523
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.005154639,
+     "events": 2,
+     "personYears": 388
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 69
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 64
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 48
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 30 to 34 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 30 to 34 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0095541,
+     "events": 9,
+     "personYears": 942
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0124014,
+     "events": 11,
+     "personYears": 887
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.007012623,
+     "events": 5,
+     "personYears": 713
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.004862237,
+     "events": 3,
+     "personYears": 617
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 132
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.007575758,
+     "events": 1,
+     "personYears": 132
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 74
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 35 to 39 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 35 to 39 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0154686,
+     "events": 17,
+     "personYears": 1099
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0142132,
+     "events": 14,
+     "personYears": 985
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.003363229,
+     "events": 3,
+     "personYears": 892
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.010680908,
+     "events": 8,
+     "personYears": 749
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.005050505,
+     "events": 1,
+     "personYears": 198
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.005291005,
+     "events": 1,
+     "personYears": 189
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 138
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 40 to 44 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 40 to 44 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0123558,
+     "events": 15,
+     "personYears": 1214
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0210421,
+     "events": 21,
+     "personYears": 998
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.010741139,
+     "events": 10,
+     "personYears": 931
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.011811024,
+     "events": 9,
+     "personYears": 762
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.003984064,
+     "events": 1,
+     "personYears": 251
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 208
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 140
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 45 to 49 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 45 to 49 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0088652,
+     "events": 10,
+     "personYears": 1128
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0242718,
+     "events": 20,
+     "personYears": 824
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.010845987,
+     "events": 10,
+     "personYears": 922
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.007112376,
+     "events": 5,
+     "personYears": 703
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 278
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 173
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 50 to 54 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 50 to 54 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0156576,
+     "events": 15,
+     "personYears": 958
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0214876,
+     "events": 13,
+     "personYears": 605
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.014840183,
+     "events": 13,
+     "personYears": 876
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.021276596,
+     "events": 12,
+     "personYears": 564
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.003076923,
+     "events": 1,
+     "personYears": 325
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 141
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 176
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 55 to 59 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 55 to 59 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.015299,
+     "events": 11,
+     "personYears": 719
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0165877,
+     "events": 7,
+     "personYears": 422
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.00862069,
+     "events": 7,
+     "personYears": 812
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.020100503,
+     "events": 8,
+     "personYears": 398
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.006430868,
+     "events": 2,
+     "personYears": 311
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.005617978,
+     "events": 1,
+     "personYears": 178
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 213
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 60 to 64 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 60 to 64 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0207547,
+     "events": 11,
+     "personYears": 530
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0184502,
+     "events": 5,
+     "personYears": 271
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.025518341,
+     "events": 16,
+     "personYears": 627
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.012931034,
+     "events": 3,
+     "personYears": 232
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.015384615,
+     "events": 4,
+     "personYears": 260
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.006410256,
+     "events": 1,
+     "personYears": 156
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 204
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 65 to 69 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 65 to 69 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0174927,
+     "events": 6,
+     "personYears": 343
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0110497,
+     "events": 2,
+     "personYears": 181
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.019230769,
+     "events": 8,
+     "personYears": 416
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.022900763,
+     "events": 3,
+     "personYears": 131
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.011111111,
+     "events": 2,
+     "personYears": 180
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 103
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0.006896552,
+     "events": 1,
+     "personYears": 145
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 70 to 74 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 70 to 74 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0154639,
+     "events": 3,
+     "personYears": 194
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0.0188679,
+     "events": 2,
+     "personYears": 106
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.016806723,
+     "events": 4,
+     "personYears": 238
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0.01980198,
+     "events": 2,
+     "personYears": 101
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 118
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.015151515,
+     "events": 1,
+     "personYears": 66
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0.014925373,
+     "events": 1,
+     "personYears": 67
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Annual incidence of first colorectal cancer, attained age 75 to 79 years",
+   "endpointType": "clinical",
+   "endpointDefinition": "First colon or rectal cancer after inclusion per observation year within the attained-age band, in carriers with no earlier cancer of that organ group; printed without confidence intervals",
+   "population": "Carriers of class 4 or 5 mismatch repair variants followed prospectively with surveillance, combined cohort",
+   "subgroup": {
+    "definition": "Attained age 75 to 79 years",
+    "basis": "measured-characteristic"
+   },
+   "perPersonYears": 1,
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "path_MLH1 female carriers",
+     "rate": 0.0241935,
+     "events": 3,
+     "personYears": 124
+    },
+    {
+     "group": "path_MLH1 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 40
+    },
+    {
+     "group": "path_MSH2 female carriers",
+     "rate": 0.033613445,
+     "events": 4,
+     "personYears": 119
+    },
+    {
+     "group": "path_MSH2 male carriers",
+     "rate": 0,
+     "events": 0,
+     "personYears": 52
+    },
+    {
+     "group": "path_MSH6 female carriers",
+     "rate": 0.012345679,
+     "events": 1,
+     "personYears": 81
+    },
+    {
+     "group": "path_MSH6 male carriers",
+     "rate": 0.029411765,
+     "events": 1,
+     "personYears": 34
+    },
+    {
+     "group": "path_PMS2 carriers, both sexes",
+     "rate": 0,
+     "events": 0,
+     "personYears": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5, Colon and rectal, females and males blocks",
+    "text": "MLH1 | MSH2 | MSH6 | PMS2\nColon and rectal, females |  |  |  |  |  |  |  | Colon and rectal, females and males\nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR\n25-29 | 683 | 0 | 0 | 523 | 2 | 0.003824092 | 69 | 0 | 0 | 48 | 0 | 0\n30-34 | 942 | 9 | 0.0095541 | 713 | 5 | 0.007012623 | 132 | 0 | 0 | 74 | 0 | 0\n35-39 | 1099 | 17 | 0.0154686 | 892 | 3 | 0.003363229 | 198 | 1 | 0.005050505 | 138 | 0 | 0\n40-44 | 1214 | 15 | 0.0123558 | 931 | 10 | 0.010741139 | 251 | 1 | 0.003984064 | 140 | 0 | 0\n45-49 | 1128 | 10 | 0.0088652 | 922 | 10 | 0.010845987 | 278 | 0 | 0 | 148 | 0 | 0\n50-54 | 958 | 15 | 0.0156576 | 876 | 13 | 0.014840183 | 325 | 1 | 0.003076923 | 176 | 0 | 0\n55-59 | 719 | 11 | 0.015299 | 812 | 7 | 0.00862069 | 311 | 2 | 0.006430868 | 213 | 0 | 0\n60-64 | 530 | 11 | 0.0207547 | 627 | 16 | 0.025518341 | 260 | 4 | 0.015384615 | 204 | 0 | 0\n65-69 | 343 | 6 | 0.0174927 | 416 | 8 | 0.019230769 | 180 | 2 | 0.011111111 | 145 | 1 | 0.006896552\n70-74 | 194 | 3 | 0.0154639 | 238 | 4 | 0.016806723 | 118 | 0 | 0 | 67 | 1 | 0.014925373\n75-79 | 124 | 3 | 0.0241935 | 119 | 4 | 0.033613445 | 81 | 1 | 0.012345679 | 25 | 0 | 0\nTotal | 7934 | 100 | 0.012604 | 7069 | 82 | 0.011599943 | 2203 | 12 | 0.0 | 1378 | 2 | 0.0\n |  |  |  |  |  |  |  |  |  |  |  | \nMLH1 | MSH2 | MSH6 | \nColon and rectal, males |  |  |  |  |  |  |  |  |  | \nAge | Years | Cancers | AIR | Years | Cancers | AIR | Years | Cancers | AIR |  |  | \n25-29 | 550 | 5 | 0.0090909 | 388 | 2 | 0.005154639 | 64 | 0 | 0 |  |  | \n30-34 | 887 | 11 | 0.0124014 | 617 | 3 | 0.004862237 | 132 | 1 | 0.007575758 |  |  | \n35-39 | 985 | 14 | 0.0142132 | 749 | 8 | 0.010680908 | 189 | 1 | 0.005291005 |  |  | \n40-44 | 998 | 21 | 0.0210421 | 762 | 9 | 0.011811024 | 208 | 0 | 0 |  |  | \n45-49 | 824 | 20 | 0.0242718 | 703 | 5 | 0.007112376 | 173 | 0 | 0 |  |  | \n50-54 | 605 | 13 | 0.0214876 | 564 | 12 | 0.021276596 | 141 | 0 | 0 |  |  | \n55-59 | 422 | 7 | 0.0165877 | 398 | 8 | 0.020100503 | 178 | 1 | 0.005617978 |  |  | \n60-64 | 271 | 5 | 0.0184502 | 232 | 3 | 0.012931034 | 156 | 1 | 0.006410256 |  |  | \n65-69 | 181 | 2 | 0.0110497 | 131 | 3 | 0.022900763 | 103 | 0 | 0 |  |  | \n70-74 | 106 | 2 | 0.0188679 | 101 | 2 | 0.01980198 | 66 | 1 | 0.015151515 |  |  | \n75-79 | 40 | 0 | 0 | 52 | 0 | 0 | 34 | 1 | 0.029411765 |  |  | \nTotal | 5869 | 100 | 0.0170387 | 4697 | 55 | 0.011709602 | 1444 | 6 | 0.004155125 |  |  | ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7371626/bin/41436_2019_596_MOESM1_ESM.docx"
+   },
+   "context": {
+    "location": "Methods, scoring of first cancers",
+    "text": "Time to first cancer after inclusion was calculated for each organ or groups of organs. For example, when calculating time to colon cancer, only cases without previous colon cancer were included and the first colon cancer after inclusion was scored as an event. When calculating the time to any cancer (penetrance), only patients without any cancer prior to or at inclusion were counted. For each calculation, each patient was censored at the first event or last observation, whichever came first."
+   },
+   "sourceConflict": {
+    "text": "Annual incidence rates (AIRs) by age were calculated in 5-year cohorts from 25 to 75 years of age.",
+    "location": "Methods, statistical methods",
+    "note": "The text gives 25 to 75 years; Supplementary Table S5 also prints a 75 to 79 band"
+   }
   }
  ],
  "31621801": [

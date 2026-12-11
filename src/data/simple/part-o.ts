@@ -278,7 +278,7 @@ export const simpleO: Record<string, string> = {
   "prodige-23": "PRODIGE 23 showed that six cycles of intensive chemotherapy before chemoradiation keeps rectal cancer away for longer and, with longer follow-up, helps people live longer.",
   "proud-pv": "PROUD-PV and its extension showed that ropeginterferon matches hydroxyurea in polycythaemia vera in the first year and then pulls ahead, with more complete and molecular responses.",
   "pt-1": "PT-1 made hydroxyurea the first-choice drug in high-risk essential thrombocythaemia, because anagrelide caused more clots, more serious bleeding and more progression to myelofibrosis.",
-  quartz: "QUARTZ found little difference with whole-brain radiotherapy for lung cancer that had spread to the brain and could not be treated with surgery or radiosurgery. The trial did not establish that supportive care alone was non-inferior.",
+  quartz: "QUARTZ found little difference with whole-brain radiotherapy for lung cancer in the brain that surgery or radiosurgery could not treat, but did not show that supportive care alone was non-inferior.",
   rapido: "RAPIDO showed that one week of radiotherapy followed by all the chemotherapy before surgery cuts distant spread and doubles complete responses in high-risk rectal cancer.",
   response: "RESPONSE showed that ruxolitinib controls the haematocrit and shrinks the spleen in polycythaemia vera patients for whom hydroxyurea has failed, and won the first approval for that setting.",
   "response-2": "RESPONSE-2 extended ruxolitinib's benefit to polycythaemia vera patients without an enlarged spleen, with three times as many reaching haematocrit control.",

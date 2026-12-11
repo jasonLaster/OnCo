@@ -5488,29 +5488,76 @@
    }
   },
   {
-   "kind": "stated-comparison",
-   "endpoint": "Progression-free survival with radiotherapy versus observation by high-risk mutation status",
+   "kind": "comparison-test",
+   "endpoint": "Progression-free survival by high-risk mutation status",
    "endpointType": "clinical",
-   "population": "Men with detectable ctDNA or pathogenic germline mutations (n=22)",
+   "population": "Men with detectable circulating tumour DNA or qualifying germline mutations",
    "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
    "subgroup": {
-    "definition": "No high-risk mutation (n=15) and high-risk mutation (n=7)",
-    "basis": "measured-characteristic",
-    "prespecified": false
+    "definition": "Patients without a high-risk mutation",
+    "basis": "measured-characteristic"
    },
    "groups": [
+    "Stereotactic ablative radiotherapy",
+    "Observation"
+   ],
+   "groupSizes": [
     {
-     "group": "Stereotactic ablative radiotherapy"
+     "group": "Stereotactic ablative radiotherapy",
+     "n": 9
     },
     {
-     "group": "Observation"
+     "group": "Observation",
+     "n": 6
     }
    ],
-   "direction": "longer with radiotherapy in the mutation-negative subgroup but not in the mutation-positive subgroup",
-   "numbersIn": "Figure 4B and 4C",
+   "referenceGroup": "Observation",
+   "direction": "Longer with radiotherapy",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "log-rank"
+   },
    "source": {
     "section": "full-text",
-    "text": "PFS was significantly longer among participants receiving SABR than among those in the observation arm in the high-risk mutation–negative subgroup (Figure 4B) but not in the high-risk mutation–positive subgroup (Figure 4C)."
+    "location": "Figure 4B (printed labels, transcribed)",
+    "text": "Figure 4B | PFS for patients without high-risk mutations | Log-rank P = .01 | No. at risk at 0 months: Observation 6, SABR 9"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Progression-free survival by high-risk mutation status",
+   "endpointType": "clinical",
+   "population": "Men with detectable circulating tumour DNA or qualifying germline mutations",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Patients with a high-risk mutation",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    "Stereotactic ablative radiotherapy",
+    "Observation"
+   ],
+   "groupSizes": [
+    {
+     "group": "Stereotactic ablative radiotherapy",
+     "n": 5
+    },
+    {
+     "group": "Observation",
+     "n": 2
+    }
+   ],
+   "referenceGroup": "Observation",
+   "hypothesisTest": {
+    "pValue": 0.62,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 4C (printed labels, transcribed)",
+    "text": "Figure 4C | PFS for patients with high-risk mutations | Log-rank P = .62 | No. at risk at 0 months: Observation 2, SABR 5"
    }
   },
   {
@@ -6664,7 +6711,7 @@
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6691,7 +6738,7 @@
    "kind": "median-time-to-event",
    "endpoint": "Radiographic progression-free survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6716,7 +6763,7 @@
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6743,7 +6790,7 @@
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6768,7 +6815,7 @@
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6795,7 +6842,7 @@
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6819,7 +6866,7 @@
    "kind": "reported-percentage",
    "endpoint": "PSA fall of 50% or more, confirmed",
    "endpointType": "surrogate",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6872,7 +6919,7 @@
    "kind": "reported-percentage",
    "endpoint": "Pain response",
    "endpointType": "patient-reported",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6905,7 +6952,7 @@
    "measure": "hazard-ratio",
    "endpoint": "Time to symptomatic skeletal event",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6932,7 +6979,7 @@
    "kind": "landmark-rate",
    "endpoint": "Symptomatic skeletal event by 18 months",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
@@ -6957,32 +7004,877 @@
    }
   },
   {
-   "kind": "relative-effect",
-   "measure": "hazard-ratio",
-   "endpoint": "Radiographic progression-free survival by treatment sequence",
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
    "endpointType": "clinical",
-   "population": "CARD patients with metastatic castration-resistant prostate cancer, excluding those given combination therapy for newly diagnosed metastatic disease (n=217)",
-   "groupBasis": "received-treatment",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
    "analysis": "post-hoc",
-   "group": "Docetaxel, then hormone-pathway inhibitor, then cabazitaxel",
-   "referenceGroup": "Hormone-pathway inhibitor, then docetaxel, then cabazitaxel",
-   "estimate": 2.08,
-   "confidenceInterval": {
-    "levelPercent": 95,
-    "lower": 1.33,
-    "upper": 3.24
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "ECOG performance status",
+   "strata": [
+    "0–1",
+    "2"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | ECOG performance status | Interaction P 0.4108"
    },
    "hypothesisTest": {
-    "pValue": 0.001
+    "pValue": 0.4108
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.77
    },
-   "direction": "longer median with docetaxel first (9.0 versus 6.3 months); the ratio as printed is above 1, so its reference order is the reverse of the sentence",
+   "nAnalysed": 210,
+   "subgroup": {
+    "definition": "ECOG performance status: 0–1",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "0–1 | 210 | 0.56 (0.4; 0.77)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.09,
+    "upper": 1.15
+   },
+   "nAnalysed": 12,
+   "subgroup": {
+    "definition": "ECOG performance status: 2",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "2 | 12 | 0.32 (0.09; 1.15)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Timing of androgen-signalling inhibitor",
+   "strata": [
+    "before docetaxel",
+    "after docetaxel"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Timing of androgen-signaling-targeted inhibitor | Interaction P 0.391"
+   },
+   "hypothesisTest": {
+    "pValue": 0.391
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.96
+   },
+   "nAnalysed": 98,
+   "subgroup": {
+    "definition": "Timing of androgen-signalling inhibitor: before docetaxel",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "before docetaxel | 98 | 0.61 (0.39; 0.96)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.72
+   },
+   "nAnalysed": 124,
+   "subgroup": {
+    "definition": "Timing of androgen-signalling inhibitor: after docetaxel",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "after docetaxel | 124 | 0.46 (0.3; 0.72)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Time from androgen-signalling inhibitor initiation to progression",
+   "strata": [
+    "0–6 months",
+    "6–12 months"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Time from androgen-signaling-targeted inhibitor initiation to progression | Interaction P 0.4745"
+   },
+   "hypothesisTest": {
+    "pValue": 0.4745
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.99
+   },
+   "nAnalysed": 107,
+   "subgroup": {
+    "definition": "Time from androgen-signalling inhibitor initiation to progression: 0–6 months",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "0–6 months | 107 | 0.63 (0.41; 0.99)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.78
+   },
+   "nAnalysed": 115,
+   "subgroup": {
+    "definition": "Time from androgen-signalling inhibitor initiation to progression: 6–12 months",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "6–12 months | 115 | 0.51 (0.33; 0.78)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Duration of first androgen deprivation therapy",
+   "strata": [
+    "< 12 months",
+    "≥ 12 months"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Duration of 1st ADT | Interaction P 0.4055"
+   },
+   "hypothesisTest": {
+    "pValue": 0.4055
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 1.06
+   },
+   "nAnalysed": 88,
+   "subgroup": {
+    "definition": "Duration of first androgen deprivation therapy: < 12 months",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "< 12 months | 88 | 0.64 (0.39; 1.06)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 0.74
+   },
+   "nAnalysed": 132,
+   "subgroup": {
+    "definition": "Duration of first androgen deprivation therapy: ≥ 12 months",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "≥ 12 months | 132 | 0.49 (0.32; 0.74)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Age",
+   "strata": [
+    "< 70 years",
+    "≥ 70 years"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Age | Interaction P 0.1652"
+   },
+   "hypothesisTest": {
+    "pValue": 0.1652
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 0.66
+   },
+   "nAnalysed": 103,
+   "subgroup": {
+    "definition": "Age: < 70 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "< 70 years | 103 | 0.41 (0.26; 0.66)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 1.01
+   },
+   "nAnalysed": 119,
+   "subgroup": {
+    "definition": "Age: ≥ 70 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "≥ 70 years | 119 | 0.65 (0.42; 1.01)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Visceral metastases",
+   "strata": [
+    "Yes",
+    "No"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Visceral mets | Interaction P 0.366"
+   },
+   "hypothesisTest": {
+    "pValue": 0.366
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.5
+   },
+   "nAnalysed": 38,
+   "subgroup": {
+    "definition": "Visceral metastases: Yes",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Yes | 38 | 0.73 (0.35; 1.50)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.72
+   },
+   "nAnalysed": 184,
+   "subgroup": {
+    "definition": "Visceral metastases: No",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "No | 184 | 0.5 (0.35; 0.72)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Gleason score 8–10 at diagnosis",
+   "strata": [
+    "Yes",
+    "No"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Gleason 8–10 at diagnosis | Interaction P 0.5466"
+   },
+   "hypothesisTest": {
+    "pValue": 0.5466
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.74
+   },
+   "nAnalysed": 129,
+   "subgroup": {
+    "definition": "Gleason score 8–10 at diagnosis: Yes",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Yes | 129 | 0.49 (0.33; 0.74)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.05
+   },
+   "nAnalysed": 83,
+   "subgroup": {
+    "definition": "Gleason score 8–10 at diagnosis: No",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "No | 83 | 0.61 (0.35; 1.05)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Metastatic at diagnosis",
+   "strata": [
+    "Yes",
+    "No"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | M1 disease at diagnosis | Interaction P 0.7554"
+   },
+   "hypothesisTest": {
+    "pValue": 0.7554
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.97
+   },
+   "nAnalysed": 76,
+   "subgroup": {
+    "definition": "Metastatic at diagnosis: Yes",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Yes | 76 | 0.57 (0.34; 0.97)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.77
+   },
+   "nAnalysed": 142,
+   "subgroup": {
+    "definition": "Metastatic at diagnosis: No",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "No | 142 | 0.52 (0.35; 0.77)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Prior curative-intent therapy for localized disease",
+   "strata": [
+    "Yes",
+    "No"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Prior therapy with curative intent for localized disease | Interaction P 0.573"
+   },
+   "hypothesisTest": {
+    "pValue": 0.573
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.12
+   },
+   "nAnalysed": 68,
+   "subgroup": {
+    "definition": "Prior curative-intent therapy for localized disease: Yes",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Yes | 68 | 0.63 (0.35; 1.12)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.77
+   },
+   "nAnalysed": 135,
+   "subgroup": {
+    "definition": "Prior curative-intent therapy for localized disease: No",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "No | 135 | 0.51 (0.34; 0.77)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "contrast": "Cabazitaxel versus Abiraterone or enzalutamide",
+   "modifier": "Type of progression",
+   "strata": [
+    "PSA only",
+    "Radiological, no pain",
+    "Pain"
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Figure 2B | Type of progression | Interaction P 0.9934"
+   },
+   "hypothesisTest": {
+    "pValue": 0.9934
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.18,
+    "upper": 1.68
+   },
+   "nAnalysed": 20,
+   "subgroup": {
+    "definition": "Type of progression: PSA only",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "PSA only | 20 | 0.55 (0.18; 1.68)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 1.15
+   },
+   "nAnalysed": 34,
+   "subgroup": {
+    "definition": "Type of progression: Radiological, no pain",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Radiological, no pain | 34 | 0.51 (0.23; 1.15)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiographic progression-free survival",
+   "endpointType": "clinical",
+   "population": "Randomized CARD subgroup after excluding upfront combination therapy for newly diagnosed metastatic disease (n=222; 217 received study treatment)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Cabazitaxel",
+   "referenceGroup": "Abiraterone or enzalutamide",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.75
+   },
+   "nAnalysed": 149,
+   "subgroup": {
+    "definition": "Type of progression: Pain",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2B (printed labels, transcribed)",
+    "text": "Pain | 149 | 0.51 (0.35; 0.75)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by treatment sequence",
+   "endpointType": "clinical",
+   "population": "CARD subgroup patients assigned cabazitaxel, grouped by the order of prior treatments",
+   "groupBasis": "received-treatment",
+   "analysis": "post-hoc",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Docetaxel, then hormone-pathway inhibitor, then cabazitaxel",
+     "n": 64,
+     "median": 9.0
+    },
+    {
+     "group": "Hormone-pathway inhibitor, then docetaxel, then cabazitaxel",
+     "n": 50,
+     "median": 6.3
+    }
+   ],
    "source": {
     "section": "full-text",
     "text": "An analysis of rPFS by treatment sequence also showed that patients who received docetaxel–androgen-signalling-targeted inhibitor–cabazitaxel had a longer median rPFS compared with patients who received androgen-signalling-targeted inhibitor–docetaxel–cabazitaxel (9.0 versus 6.3 months; HR [95% CI] 2.08 [1.33–3.24]; P = 0.0010)"
    },
+   "context": {
+    "section": "full-text",
+    "location": "Figure 3 (printed initial risk-set sizes)",
+    "text": "DOC-ARTA-CBZ | 64\nDOC-ARTA-ARTA | 58\nARTA-DOC-CBZ | 50"
+   },
    "comparisonContext": {
     "confounders": [
-     "order of prior treatments was chosen in routine care, not randomised"
+     "Order of prior treatments was chosen in routine care."
     ]
    }
   },

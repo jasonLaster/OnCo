@@ -1,0 +1,46 @@
+import type { EntityInput } from "@/lib/schema";
+import reviews from "./fulltext-reviews-lung.json";
+
+/**
+ * Twenty-five lung cancer publications read in full (December 2026), all already held as records, and the trials
+ * they report. Their reported results are in ./paper-results-lung.json.
+ *
+ * A paper's `replace` overwrites fields with what the article says, correcting earlier text where it went further
+ * than the paper. `add` extends relation arrays. A trial's `facts` (allocation, arms, sample size) fill empty fields
+ * only, and a collision stops the build; its `replace` corrects text the article does not support. `sourceTexts`
+ * are the verbatim spans the facts were read from.
+ */
+export type FulltextReview = {
+  sourcePmids?: string[];
+  pmid?: string;
+  sourceTexts?: string[];
+  replace?: Record<string, unknown>;
+  add?: Record<string, string[]>;
+  facts?: Record<string, unknown>;
+};
+
+export const lungReviews = reviews as unknown as { papers: Record<string, FulltextReview>; trials: Record<string, FulltextReview> };
+const REVIEWED_ON = "2026-12-10";
+
+const byId = new Map<string, FulltextReview>([...Object.entries(lungReviews.papers), ...Object.entries(lungReviews.trials)]);
+const applied = new Set<string>();
+
+export function applyFulltextReview(e: EntityInput): EntityInput {
+  const review = byId.get(e.id);
+  if (!review) return e;
+  applied.add(e.id);
+  const out: Record<string, unknown> = { ...e };
+  for (const [key, value] of Object.entries(review.facts ?? {})) {
+    if (out[key] !== undefined) throw new Error(`Full-text review of ${e.id}: ${key} is already recorded`);
+    out[key] = value;
+  }
+  for (const [key, ids] of Object.entries(review.add ?? {})) out[key] = [...new Set([...((out[key] as string[] | undefined) ?? []), ...ids])];
+  Object.assign(out, review.replace);
+  if (e.asOf < REVIEWED_ON) out.asOf = REVIEWED_ON;
+  return out as EntityInput;
+}
+
+/** Reviewed ids that matched no input record; the build fails on them (src/data/index.ts). */
+export function unappliedFulltextReviews(): string[] {
+  return [...byId.keys()].filter((id) => !applied.has(id));
+}

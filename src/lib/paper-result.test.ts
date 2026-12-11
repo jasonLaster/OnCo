@@ -3,6 +3,7 @@ import { graph } from "./graph";
 import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
 import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
+import { lungReviews } from "../data/fulltext-reviews-lung";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
 const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
@@ -1016,5 +1017,95 @@ describe("publication results", () => {
       source: { section: "full-text", text: "Spearman r = 0.50 in TCGA European ancestry." },
     };
     expect(PaperResultSchema.safeParse(corr).success).toBe(true);
+  });
+});
+
+describe("shapes added by the lung full-text reviews", () => {
+  const find = (pmid: string, match: (r: PaperResult) => boolean) => {
+    const found = paperResults[pmid].find(match);
+    expect(found, pmid).toBeDefined();
+    return found!;
+  };
+
+  it("says whether a landmark rate is event-free or a cumulative incidence", () => {
+    // RTOG 0617 reports local failure and distant metastasis as incidences, where higher is worse.
+    const failure = find("25601342", r => r.kind === "landmark-rate" && r.estimand === "cumulative-incidence");
+    expect(PaperResultSchema.safeParse({ ...failure, estimand: "survival" }).success).toBe(false);
+  });
+
+  it("preserves restricted mean survival and the randomized arm sizes in KEYNOTE-671", () => {
+    const result = find("37272513", r => r.kind === "restricted-mean-time");
+    expect(result).toMatchObject({
+      restriction: { value: 48, unit: "months" },
+      groups: [{ mean: 39.7, n: 397 }, { mean: 36.6, n: 400 }],
+      difference: { value: 3.1 },
+    });
+    if (result.kind !== "restricted-mean-time") throw new Error("Expected a restricted mean");
+    expect(PaperResultSchema.safeParse({
+      ...result,
+      groups: [{ ...result.groups[0], mean: 49 }, result.groups[1]],
+    }).success).toBe(false);
+  });
+
+  it("uses the reference arm printed in RTOG 0617 for cetuximab failure comparisons", () => {
+    const failures = paperResults["25601342"].filter(r => r.kind === "relative-effect" &&
+      r.referenceGroup === "Cetuximab" && ["Local failure", "Distant metastasis"].includes(r.endpoint));
+    expect(failures).toMatchObject([
+      { group: "No cetuximab", estimate: 0.82, endpoint: "Local failure" },
+      { group: "No cetuximab", estimate: 0.80, endpoint: "Distant metastasis" },
+    ]);
+  });
+
+  it("names Fleiss kappa and Kendall's W apart from their two-rater and rank namesakes", () => {
+    // Rimm and colleagues scored PD-L1 agreement across 13 pathologists.
+    find("28278348", r => r.kind === "correlation" && r.coefficient === "fleiss-kappa");
+    find("28278348", r => r.kind === "correlation" && r.coefficient === "kendall-w");
+  });
+
+  it("keeps agreement with another assay apart from sensitivity and specificity", () => {
+    const agreement = find("35995953", r => r.kind === "diagnostic-accuracy" && r.measures.some(m => m.measure === "positive-percent-agreement"));
+    const measures = agreement.kind === "diagnostic-accuracy" ? agreement.measures.map(m => m.measure) : [];
+    expect(measures).toContain("negative-percent-agreement");
+    expect(measures).not.toContain("sensitivity");
+  });
+
+  it("records a printed risk ratio as a risk ratio", () => {
+    find("31228622", r => r.kind === "relative-effect" && r.measure === "risk-ratio");
+  });
+
+  it("keeps follow-up printed in years without converting it to months", () => {
+    const timing = graph().kind("paper").find(p => p.pmid === "37055640")!.analysisTiming;
+    expect(timing).toMatchObject({ additionalFollowUp: [{ statistic: "median", value: 4.6, unit: "years" }] });
+    expect(timing).not.toHaveProperty("medianFollowUpMonths");
+    expect(PaperSchema.shape.analysisTiming.safeParse(timing).success).toBe(true);
+    expect(PaperSchema.shape.analysisTiming.safeParse({}).success).toBe(false);
+  });
+});
+
+describe("lung full-text reviews", () => {
+  it("reaches every record it names", () => {
+    const g = graph();
+    for (const [id, review] of Object.entries({ ...lungReviews.papers, ...lungReviews.trials })) {
+      const record = g.must(id) as unknown as Record<string, unknown>;
+      for (const [key, value] of Object.entries(review.facts ?? {})) expect(record[key], `${id} ${key}`).toEqual(value);
+      for (const [key, ids] of Object.entries(review.add ?? {})) expect(record[key], `${id} ${key}`).toEqual(expect.arrayContaining(ids));
+    }
+  });
+
+  it("finds every trial fact's numbers in the spans it was read from", () => {
+    const numbers = (v: unknown): number[] => typeof v === "number" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(numbers) : [];
+    for (const [id, review] of Object.entries(lungReviews.trials)) {
+      const text = numericText((review.sourceTexts ?? []).join(" "));
+      const missing = numbers(review.facts ?? {}).filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(s => text.includes(s)));
+      expect(missing, id).toEqual([]);
+    }
+  });
+
+  it("does not claim QUARTZ showed non-inferiority", () => {
+    const g = graph();
+    for (const id of ["paper-quartz-lancet-2016", "quartz"]) {
+      const record = g.must(id) as { tldr: string; summary: string };
+      expect(`${record.tldr} ${record.summary}`, id).not.toMatch(/\bis non-inferior\b|\bwas non-inferior\b|showed non-inferiority/i);
+    }
   });
 });

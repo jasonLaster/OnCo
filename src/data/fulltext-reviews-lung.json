@@ -1,0 +1,2549 @@
+{
+ "papers": {
+  "paper-spigel-pacific-five-year-survival-jco-2022": {
+   "pmid": "35108059",
+   "replace": {
+    "studyRole": "updated-analysis",
+    "analysisTiming": {
+     "dataCutoff": "2021-01-11",
+     "medianFollowUpMonths": 34.2,
+     "spread": {
+      "type": "range",
+      "lower": 0.2,
+      "upper": 74.7
+     },
+     "method": "all-patients",
+     "population": "All randomized patients",
+     "additionalFollowUp": [
+      {
+       "statistic": "median",
+       "value": 61.6,
+       "unit": "months",
+       "method": "survivors-only",
+       "spread": {
+        "type": "range",
+        "lower": 0.4,
+        "upper": 74.7
+       },
+       "population": "Censored patients, last known to be alive",
+       "source": {
+        "location": "Results",
+        "text": "Median duration of follow-up was 34.2 months (range, 0.2-74.7 months) for all randomly assigned patients and 61.6 months (0.4-74.7 months) for censored patients (ie, patients last known to be alive)."
+       }
+      }
+     ]
+    },
+    "analysisStatus": {
+     "note": "Exploratory update about five years after the last patient was randomly assigned."
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "PD-L1 tumour cell expression",
+      "method": "Ventana SP263 immunohistochemistry on archived tissue collected before chemoradiotherapy",
+      "technologyId": "histopathology-ihc",
+      "positivity": "25% threshold prespecified; 1% threshold post hoc",
+      "cutoffBasis": "prespecified"
+     }
+    ],
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Unresectable stage III non-small-cell lung cancer after at least two cycles of concurrent chemoradiotherapy without progression",
+      "stage": "III (AJCC 7th edition)",
+      "performanceStatus": "WHO 0 or 1",
+      "exclusion": [
+       "Unresolved toxicity above grade 2 from chemoradiotherapy",
+       "Grade 2 or higher pneumonitis or radiation pneumonitis"
+      ]
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "stage-iii-unresectable-nsclc"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-convert-lancet-oncol-2017": {
+   "pmid": "28642008",
+   "replace": {
+    "tldr": "For small cell lung cancer still confined to one side of the chest, giving radiotherapy once a day to a higher total dose did not improve survival over giving it twice a day, in a trial of 547 people. Median survival was 30 months with twice-daily and 25 months with once-daily treatment.",
+    "summary": "CONVERT randomized 547 patients with limited-stage small-cell lung cancer at 73 centres to 45 Gy in 30 twice-daily fractions over 19 days or 66 Gy in 33 daily fractions over 45 days, each with cisplatin and etoposide from cycle two. It was a superiority trial of the once-daily regimen. At a median follow-up of 45 months among survivors, overall survival was not better with once-daily treatment (hazard ratio 1.18, 95% CI 0.95 to 1.45). Acute and late toxicity were broadly similar, with more grade 4 neutropenia in the twice-daily group.",
+    "whatItMeans": "Twice-daily radiotherapy remains a standard choice. Because the trial was built to show that once-daily was better and not that the two are equal, it does not prove that they work equally well.",
+    "findings": [
+     "Median overall survival was 30 months with twice-daily and 25 months with once-daily radiotherapy (hazard ratio 1.18, 95% CI 0.95 to 1.45, p=0.14).",
+     "Two-year overall survival was 56% versus 51%, and five-year overall survival 34% versus 31%.",
+     "Grade 3 to 4 acute oesophagitis occurred in 18% and 19%.",
+     "Grade 4 neutropenia occurred in 49% with twice-daily and 38% with once-daily radiotherapy.",
+     "Treatment-related deaths numbered three with twice-daily and eight with once-daily radiotherapy."
+    ],
+    "caveats": [
+     "This was a superiority trial and was not powered for equivalence.",
+     "Open label.",
+     "Only 15% of patients were older than 70 and most were white, which limits how far the result carries.",
+     "Radiotherapy was delivered as planned more often in the twice-daily group, which may have affected the comparison.",
+     "Response rate was a planned secondary outcome but was not analysed."
+    ],
+    "studyRole": "primary-report",
+    "analysisTiming": {
+     "dataCutoff": "2016-03-01",
+     "medianFollowUpMonths": 45,
+     "spread": {
+      "type": "iqr",
+      "lower": 35,
+      "upper": 58
+     },
+     "method": "survivors-only",
+     "population": "Patients still alive"
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Histologically or cytologically confirmed small-cell lung cancer with limited disease (Veterans Administration Lung Study Group)",
+      "performanceStatus": "ECOG 0 to 1, or 2 due to disease-related symptoms",
+      "ageRange": {
+       "min": 18
+      },
+      "exclusion": [
+       "Malignant pleural or pericardial effusion",
+       "Other malignancy in the past 5 years, with stated exceptions"
+      ]
+     }
+    },
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "Cancer Research UK"
+     ],
+     "industry": false,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design"
+      ],
+      "note": "Cancer Research UK reviewed and approved the design; no funder had a role in data collection, analysis, interpretation or writing."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "sclc",
+     "limited-stage-sclc"
+    ],
+    "drugs": [
+     "cisplatin",
+     "etoposide"
+    ],
+    "terms": [
+     "radiotherapy"
+    ]
+   }
+  },
+  "paper-dll3-sclc-clin-cancer-res-2019": {
+   "pmid": "31506387",
+   "replace": {
+    "tldr": "Rovalpituzumab tesirine, an antibody that carries a toxin to the DLL3 protein on small-cell lung cancer, shrank tumours in about one in eight people who had already had two or more treatments, and caused frequent side effects. Selecting people with the most DLL3 did not clearly help.",
+    "summary": "TRINITY, an open-label, single-arm phase 2 study of rovalpituzumab tesirine 0.3 mg/kg every 6 weeks for two cycles in 339 people with DLL3-expressing small-cell lung cancer after at least two regimens. Response by central review was 12.4% overall and 14.3% in the 238 with DLL3-high tumours; median overall survival was 5.6 and 5.7 months, and median progression-free survival 3.5 and 3.8 months. Grade 3 or 4 treatment-emergent adverse events occurred in 54% and grade 5 events in 10% (3% judged drug-related). Pleural effusion occurred in 32%, pericardial effusion in 15% and edema in 38%.",
+    "whatItMeans": "This was a study without a comparison group. It showed modest activity in heavily treated disease with notable toxicity, and the authors note that a later phase 3 trial in the second-line setting stopped early because survival was shorter with this drug than with topotecan.",
+    "findings": [
+     "Response by central review: 42 of 339 (12.4%, 95% CI 9.1 to 16.4); 34 of 238 (14.3%) with DLL3-high tumours.",
+     "Median overall survival 5.6 months overall and 5.7 months DLL3-high.",
+     "Median response duration 4.0 months; median progression-free survival 3.5 months.",
+     "No responses among the 20 people re-treated.",
+     "Grade 3 or 4 treatment-emergent adverse events in 54%; drug-related grade 5 in 3%."
+    ],
+    "caveats": [
+     "Single arm with no comparator; the authors name this and the mixed patient population as limitations.",
+     "People were enrolled with a mouse antibody test and analysed with a newer rabbit antibody test; 8% were discordant and 7% had no result.",
+     "Analyses limited to third-line patients were not prespecified.",
+     "No hypothesis was tested.",
+     "AbbVie funded the study and took part in design, analysis and writing."
+    ],
+    "paperType": "nonrandomized-trial",
+    "studyRole": "primary-report",
+    "participants": 339,
+    "analysisTiming": {
+     "dataCutoff": "2018-01-19",
+     "additionalFollowUp": [
+      {
+       "statistic": "median",
+       "value": 19.1,
+       "unit": "weeks",
+       "spread": {
+        "type": "range",
+        "lower": 0.6,
+        "upper": 90.6
+       },
+       "population": "All 339 treated patients",
+       "source": {
+        "location": "Results",
+        "text": "As of the clinical data cutoff value of January 19, 2018, the median duration of follow-up for all patients was 19.1 weeks (range, 0.6–90.6)."
+       }
+      }
+     ]
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "DLL3 expression by immunohistochemistry",
+      "method": "Central immunohistochemistry: mouse antibody investigational assay for enrolment, rabbit antibody (Ventana SP347) assay for analysis",
+      "technologyId": "histopathology-ihc",
+      "reader": "central",
+      "specimen": "Archived or fresh tumour tissue",
+      "positivity": "Enrolment at 1% of tumour cells or more (mouse); analysis cutoffs 25% (positive) and 75% (high) (rabbit)",
+      "cutoffBasis": "prespecified"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "AbbVie"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design",
+       "data-collection",
+       "analysis",
+       "writing"
+      ]
+     }
+    },
+    "studyDesign": {
+     "allocation": {
+      "method": "non-randomized",
+      "designType": "single-arm",
+      "masking": "open-label"
+     },
+     "sampleSize": {
+      "assumption": "Simon two-stage on response rate: more than 9 of 60 responses in stage 1; target response rate 25% in third line; no survival target"
+     },
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Advanced DLL3-positive small-cell lung cancer with measurable disease",
+      "performanceStatus": "ECOG 0 or 1",
+      "inclusion": [
+       "At least two prior systemic regimens including a platinum-based one",
+       "Stable or absent central nervous system metastases"
+      ],
+      "exclusion": [
+       "Prior pyrrolobenzodiazepine-based drug"
+      ]
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "sclc"
+    ],
+    "drugs": [
+     "rovalpituzumab-tesirine"
+    ],
+    "targets": [
+     "dll3"
+    ],
+    "trials": [
+     "nct02674568"
+    ],
+    "technologies": [
+     "adc",
+     "histopathology-ihc"
+    ]
+   }
+  },
+  "paper-george-sclc-genomic-profiles-nature-2015": {
+   "pmid": "26168399",
+   "replace": {
+    "summary": "George, Lim, Jang and colleagues, with Thomas as senior author, sequenced the whole genomes of 110 small-cell lung cancers and their matched normal DNA. TP53 and RB1 were altered in all but two; in the 108 without chromothripsis, both copies were lost in 100% for TP53 and 93% for RB1. The two exceptions had massive rearrangements between chromosomes 3 and 11 that raised cyclin D1. NOTCH family genes were altered in 25% of tumours, and switching Notch signalling on in mice reduced the number of tumours and lengthened survival.\n\nThe paper helps explain the treatment history of the disease: its two near-universal changes are losses of tumour suppressors, which cannot be inhibited the way an activated kinase can. Mutations with a possible matched drug, in genes such as BRAF, KIT and PIK3CA, were found in only four tumours.",
+    "findings": [
+     "In the 108 tumours without chromothripsis, both copies of TP53 were lost in 100% and of RB1 in 93%.",
+     "Two tumours with intact RB1 had chromothripsis and high cyclin D1, an alternative route to the same effect.",
+     "NOTCH family genes were altered in 25% of tumours; activated Notch reduced tumour number and extended survival in mouse models.",
+     "TP73 was altered by mutation or rearrangement in 13% of cases.",
+     "Two expression groups were seen: 53 of 69 tumours had high neuroendocrine marker, DLK1 and ASCL1 expression."
+    ],
+    "caveats": [
+     "Fresh-frozen specimens enriched for earlier stages, mostly surgical resections, in a disease that is rarely operated on; not representative of the extensive-stage majority.",
+     "Only five tumours were taken at relapse, so the study says little about treatment resistance.",
+     "Expression groups here come from 69 tumours and do not map directly onto the transcription-factor subtypes proposed later.",
+     "The Notch result is from mouse models and cell lines, not from treating people."
+    ],
+    "studyRole": "primary-report",
+    "participants": 110,
+    "cohorts": [
+     {
+      "name": "Whole-genome discovery cohort",
+      "role": "discovery",
+      "n": 110,
+      "unit": "tumours",
+      "dataType": "Whole-genome sequencing with matched normal"
+     },
+     {
+      "name": "Independent mutation validation cohort",
+      "role": "validation",
+      "n": 112,
+      "unit": "tumours",
+      "dataType": "Re-analysed exomes and cell lines plus targeted sequencing"
+     }
+    ],
+    "molecularClassifications": [
+     {
+      "name": "Two transcriptional clusters",
+      "level": "tumour-subtype",
+      "basis": "Unsupervised hierarchical clustering of RNA sequencing from 69 tumours",
+      "classes": [
+       {
+        "id": "ne-high",
+        "label": "High neuroendocrine marker expression",
+        "markers": [
+         "CHGA",
+         "GRP",
+         "DLK1",
+         "ASCL1"
+        ]
+       },
+       {
+        "id": "other",
+        "label": "Remaining tumours, still expressing neuroendocrine markers",
+        "markers": [
+         "SYP",
+         "NCAM1"
+        ]
+       }
+      ]
+     }
+    ],
+    "experimentalModels": [
+     {
+      "system": "genetically-engineered",
+      "name": "Trp53, Rb1 and Rbl2 conditional triple-knockout mouse with activated Notch1 or Notch2 intracellular domain",
+      "host": "mouse"
+     },
+     {
+      "system": "cell-line",
+      "name": "Mouse and human small-cell lung cancer lines with ectopic N1ICD"
+     }
+    ]
+   },
+   "add": {
+    "cancers": [
+     "sclc"
+    ],
+    "targets": [
+     "tp53",
+     "rb1",
+     "notch1"
+    ],
+    "technologies": [
+     "wes-wgs"
+    ]
+   }
+  },
+  "paper-gay-sclc-subtypes-inflamed-cancer-cell-2021": {
+   "pmid": "33482121",
+   "replace": {
+    "tldr": "Reanalysing gene activity in small-cell lung cancer found a fourth kind marked by inflammation, not by a control protein. A look back at a randomized trial suggested it may gain the most from adding immunotherapy to chemotherapy, but that trial was not designed to test this.",
+    "summary": "Non-negative matrix factorisation of RNA sequencing from 81 surgically resected, mostly limited-stage tumours defined four subtypes: three with high ASCL1, NEUROD1 or POU2F3 signatures and a fourth, inflamed, with low expression of all three (SCLC-A, N, P and I). The same signature was applied to 276 untreated extensive-stage tumours from the IMpower133 trial, where the shares were 51%, 23%, 7% and 18%. In an unplanned, retrospective analysis there, overall survival trends favoured adding atezolizumab in all four subtypes, with a numerically greater gain in the inflamed one. Cell-line drug screens suggested different vulnerabilities by subtype, and cisplatin treatment of two patient-derived models shifted cells toward the inflamed subtype.",
+    "whatItMeans": "This offers a hypothesis for why only some people with small-cell lung cancer do durably well with immunotherapy, and for testing the tumour again at relapse. It is not yet a test to choose treatment with: the authors describe the trial analysis as unplanned and retrospective.",
+    "findings": [
+     "Four subtypes, the fourth defined by an inflamed signature and not by a transcription factor.",
+     "Shares in the 81-tumour discovery set: 36% A, 31% N, 17% I, 16% P; in IMpower133: 51%, 23%, 18% and 7%.",
+     "With atezolizumab, the inflamed subtype had a hazard ratio for death of 0.566 (95% CI 0.321 to 0.998) against all other subtypes; no such difference was seen with placebo.",
+     "In two patient-derived models, cisplatin relapse brought out cells low in all three transcription factors."
+    ],
+    "caveats": [
+     "The immunotherapy comparison was unplanned and retrospective in a trial not powered for subtype subgroups.",
+     "The comparison of the inflamed subtype with the others is within the atezolizumab arm, not a test that the treatment effect differs by subtype.",
+     "Discovery tumours were mostly early-stage surgical specimens.",
+     "Drug sensitivities come from cell lines, with few SCLC-P and SCLC-I models; switching under cisplatin was shown in two xenograft models."
+    ],
+    "studyRole": "primary-report",
+    "cohorts": [
+     {
+      "name": "George et al. discovery tumours",
+      "role": "discovery",
+      "n": 81,
+      "unit": "tumours",
+      "dataType": "RNA sequencing",
+      "setting": "mostly limited stage, resected"
+     },
+     {
+      "name": "Sato et al. validation tumours",
+      "role": "validation",
+      "n": 23,
+      "unit": "tumours",
+      "dataType": "RNA microarray"
+     },
+     {
+      "name": "IMpower133",
+      "role": "external-validation",
+      "from": "IMpower133 trial",
+      "n": 276,
+      "dataType": "RNA sequencing",
+      "setting": "untreated extensive stage"
+     },
+     {
+      "name": "Small-cell cell lines",
+      "role": "validation",
+      "n": 62,
+      "unit": "cell-lines",
+      "dataType": "RNA sequencing and drug response"
+     }
+    ],
+    "molecularClassifications": [
+     {
+      "name": "SCLC-A, N, P and I",
+      "level": "tumour-subtype",
+      "basis": "Non-negative matrix factorisation of tumour RNA expression",
+      "classes": [
+       {
+        "id": "a",
+        "label": "SCLC-A, ASCL1 high",
+        "markers": [
+         "ASCL1"
+        ]
+       },
+       {
+        "id": "n",
+        "label": "SCLC-N, NEUROD1 high",
+        "markers": [
+         "NEUROD1"
+        ]
+       },
+       {
+        "id": "p",
+        "label": "SCLC-P, POU2F3 high",
+        "markers": [
+         "POU2F3"
+        ]
+       },
+       {
+        "id": "i",
+        "label": "SCLC-I, inflamed, low in all three",
+        "markers": [
+         "CD8A",
+         "CD274",
+         "VIM",
+         "AXL"
+        ],
+        "clinicalAssociation": "Numerically largest overall survival gain with atezolizumab added to chemotherapy in a retrospective IMpower133 analysis"
+       }
+      ],
+      "validatedIn": [
+       "Sato tumours",
+       "IMpower133",
+       "cell lines"
+      ]
+     }
+    ],
+    "biomarkerDefinitions": [
+     {
+      "name": "Transcriptional subtype of small-cell lung cancer",
+      "method": "Gene signature from non-negative matrix factorisation of RNA sequencing",
+      "specimen": "Tumour tissue",
+      "cutoffBasis": "data-derived"
+     }
+    ],
+    "experimentalModels": [
+     {
+      "system": "patient-derived-xenograft",
+      "name": "Circulating-tumour-cell-derived models MDA-SC53 and MDA-SC68, treated with cisplatin",
+      "host": "mouse"
+     },
+     {
+      "system": "cell-line-xenograft",
+      "name": "H841 xenograft treated with mocetinostat",
+      "host": "mouse"
+     },
+     {
+      "system": "cell-line",
+      "name": "Small-cell lung cancer cell line drug screen"
+     }
+    ]
+   },
+   "add": {
+    "cancers": [
+     "sclc",
+     "extensive-stage-sclc"
+    ],
+    "drugs": [
+     "atezolizumab",
+     "cisplatin"
+    ],
+    "targets": [
+     "ascl1",
+     "dll3"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-baine-sclc-subtype-immunohistochemistry-jto-2020": {
+   "pmid": "33011388",
+   "replace": {
+    "whatItMeans": "Protein staining on patient samples supports a distinct, neuroendocrine-low group that lacks both ASCL1 and NEUROD1, some of it marked by POU2F3. The DLL3 protein, the target of newer antibody medicines, was absent in these tumours in the subset tested (41 cases), which is a reason to study whether such medicines work for them; the study itself gave no treatment.",
+    "findings": [
+     "Of 159 tumours stained for both, 41% were ASCL1 only, 37% both, 8% NEUROD1 only and 14% neither.",
+     "By the stronger marker, 69% were ASCL1-dominant and 17% NEUROD1-dominant.",
+     "POU2F3 was found in 10 of 22 tumours lacking both ASCL1 and NEUROD1.",
+     "DLL3 was absent in tumours lacking both markers and high in the dominant groups, in 41 evaluable cases.",
+     "Combined histology was more common in the POU2F3 (50%) and unspecified (45%) groups than in the ASCL1 (14%) and NEUROD1 (11%) groups."
+    ],
+    "caveats": [
+     "Immunohistochemistry reads protein, not the RNA signatures that first defined the subtypes.",
+     "Single institution; most specimens were biopsies or fine needle aspirates.",
+     "DLL3 was tested only on 41 tissue microarray cases, as an exploratory analysis.",
+     "No treatment or survival outcomes by subtype are reported.",
+     "The deposited text is an unedited accepted manuscript."
+    ],
+    "studyRole": "primary-report",
+    "participants": 174,
+    "biomarkerDefinitions": [
+     {
+      "name": "ASCL1, NEUROD1, POU2F3 and YAP1 immunohistochemistry",
+      "method": "Immunohistochemistry on resections, biopsies, aspirates and tissue microarray; percent positive cells times intensity (H-score, 0 to 300)",
+      "technologyId": "histopathology-ihc",
+      "specimen": "Tumour tissue",
+      "positivity": "Any expression; dominant marker by higher H-score; high above 50",
+      "cutoffBasis": "not-stated"
+     }
+    ]
+   },
+   "add": {
+    "cancers": [
+     "sclc"
+    ],
+    "targets": [
+     "ascl1",
+     "dll3",
+     "yap1"
+    ],
+    "technologies": [
+     "histopathology-ihc"
+    ]
+   }
+  },
+  "paper-calgb-140503-n-engl-j-med-2023": {
+   "pmid": "36780674",
+   "replace": {
+    "tldr": "For a lung tumour of 2 cm or less in the outer lung with clear lymph nodes, removing a wedge or segment was no worse than removing the whole lobe for living without recurrence, in a randomized trial of 697 people.",
+    "summary": "CALGB 140503 randomized 697 patients with peripheral clinical stage T1aN0 non-small-cell lung cancer (solid component 2 cm or less), after frozen-section confirmation of N0 status, to sublobar resection (340; wedge in 59.1%, anatomical segmentectomy in 37.9%) or lobectomy (357). The primary endpoint was disease-free survival with a non-inferiority margin of 1.306 for the hazard ratio and a one-sided 5% significance level. After a median follow-up of 7 years the hazard ratio for recurrence or death was 1.01 (90% CI 0.83 to 1.24) and 5-year disease-free survival was 63.6% versus 64.1%. Overall survival was similar. Predicted lung function fell less after sublobar resection.",
+    "whatItMeans": "For a small peripheral tumour with nodes confirmed clear during surgery, the smaller operation is a supported alternative to lobectomy. The result does not carry over to larger or central tumours, tumours with nodal spread, or pure ground-glass nodules, which were not enrolled.",
+    "findings": [
+     "Disease-free survival after sublobar resection was non-inferior to lobectomy: hazard ratio 1.01 (90% CI 0.83 to 1.24) after a median follow-up of 7 years.",
+     "Five-year overall survival was 80.3% after sublobar resection and 78.9% after lobectomy (hazard ratio for death 0.95, 95% CI 0.72 to 1.26).",
+     "Locoregional recurrence occurred in 13.4% after sublobar resection and 10.0% after lobectomy.",
+     "At 6 months the fall in percent of predicted FEV1 was 4.0 points after sublobar resection and 6.0 points after lobectomy."
+    ],
+    "caveats": [
+     "Wedge resection and segmentectomy were pooled as sublobar resection, and the choice between them was the surgeon's.",
+     "Patients and surgeons knew the assigned operation, and 15 patients crossed to the other procedure.",
+     "Recurrence-free survival, cause of death and subgroup analyses were post hoc, with confidence intervals not adjusted for multiple comparisons.",
+     "Short-term complications and deaths were reported in an earlier publication, not here."
+    ],
+    "studyRole": "primary-report",
+    "analysisTiming": {
+     "dataCutoff": "2022-06-21"
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Peripheral non-small-cell lung cancer clinically staged T1aN0 (seventh edition TNM), solid component 2 cm or less",
+      "stage": "clinical IA (T1aN0)",
+      "performanceStatus": "ECOG 0 to 2",
+      "exclusion": [
+       "Pure ground-glass opacity",
+       "Pathologically confirmed N1 or N2 disease",
+       "Previous chemotherapy or radiotherapy for the index cancer"
+      ]
+     }
+    },
+    "safetyReporting": {
+     "status": "not-reported",
+     "note": "Short-term morbidity and mortality were reported in an earlier publication of this trial."
+    },
+    "fundedBy": {
+     "sources": [
+      "National Cancer Institute",
+      "Covidien",
+      "Ethicon"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design"
+      ],
+      "note": "The National Cancer Institute, the primary funder, approved the trial design and had no role in data collection, interpretation, analysis or writing."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ]
+   }
+  },
+  "paper-keynote-671-n-engl-j-med-2023": {
+   "pmid": "37272513",
+   "replace": {
+    "tldr": "Adding pembrolizumab to chemotherapy before lung cancer surgery, and continuing it afterwards, lengthened the time to progression, recurrence or death in 797 people. At this first interim analysis, overall survival did not yet differ by the trial's own threshold.",
+    "summary": "KEYNOTE-671 randomized 797 patients with resectable stage II to IIIB (N2) non-small-cell lung cancer, 1:1 and double-blind, to four cycles of neoadjuvant pembrolizumab or placebo with cisplatin-based chemotherapy, surgery, and up to 13 cycles of adjuvant pembrolizumab or placebo. At the first interim analysis (data cutoff July 29, 2022; median time from randomization to cutoff 25.2 months) event-free survival, one of two primary endpoints, favoured pembrolizumab (hazard ratio 0.58). Overall survival, the other, did not cross its significance boundary (P=0.02124). Major pathological response and pathological complete response, read centrally and blinded, were higher with pembrolizumab.",
+    "whatItMeans": "For resectable stage II to IIIB lung cancer fit for cisplatin, this regimen lowered the risk of progression, recurrence or death. The design cannot say how much of that comes from the part given before surgery and how much from the part given after.",
+    "findings": [
+     "Event-free survival at 24 months was 62.4% with pembrolizumab and 40.6% with placebo (hazard ratio 0.58, 95% CI 0.46 to 0.72).",
+     "Major pathological response occurred in 30.2% versus 11.0%, and pathological complete response in 18.1% versus 4.0%.",
+     "Overall survival at 24 months was 80.9% versus 77.6%; the boundary for significance was not crossed at this interim analysis (P=0.02124).",
+     "Grade 3 or higher treatment-related adverse events occurred in 44.9% versus 37.3%, and treatment-related deaths in 1.0% versus 0.8%."
+    ],
+    "caveats": [
+     "The design cannot separate the contribution of treatment before surgery from treatment after surgery.",
+     "Follow-up was short at this first interim analysis, and median event-free and overall survival had not been reached with pembrolizumab.",
+     "Only cisplatin-based chemotherapy was allowed, so the result does not directly cover people given carboplatin.",
+     "Subsequent immunotherapy was received by 5.0% of the pembrolizumab group and 21.3% of the placebo group.",
+     "EGFR and ALK testing was local and optional, and status was unknown for most participants.",
+     "Merck Sharp & Dohme funded the trial; sponsor employees helped design it and a sponsor-employed writer assisted with the manuscript."
+    ],
+    "studyRole": "primary-report",
+    "analysisTiming": {
+     "dataCutoff": "2022-07-29",
+     "medianFollowUpMonths": 25.2,
+     "spread": {
+      "type": "range",
+      "lower": 7.5,
+      "upper": 50.6
+     },
+     "method": "not-stated",
+     "population": "All randomized participants; time from randomization to data cutoff"
+    },
+    "analysisStatus": {
+     "interim": true,
+     "prespecified": true,
+     "note": "First interim analysis."
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Previously untreated, resectable non-small-cell lung cancer (AJCC 8th edition)",
+      "stage": "II, IIIA or IIIB (N2)",
+      "performanceStatus": "ECOG 0 or 1",
+      "inclusion": [
+       "Tumour sample available for central PD-L1 assessment"
+      ]
+     }
+    },
+    "endpoints": [
+     {
+      "name": "Event-free survival",
+      "role": "co-primary",
+      "endpointType": "clinical",
+      "definition": "Randomization to local progression precluding surgery, unresectable tumour, progression or recurrence by investigator (RECIST 1.1), or death",
+      "definedBy": "prespecified",
+      "clockStart": "randomization"
+     },
+     {
+      "name": "Overall survival",
+      "role": "co-primary",
+      "endpointType": "clinical",
+      "definedBy": "prespecified",
+      "clockStart": "randomization"
+     },
+     {
+      "name": "Major pathological response",
+      "role": "secondary",
+      "endpointType": "surrogate",
+      "definition": "10% or less viable tumour cells in resected primary tumour and lymph nodes, blinded central review"
+     },
+     {
+      "name": "Pathological complete response",
+      "role": "secondary",
+      "endpointType": "surrogate",
+      "definition": "ypT0/Tis ypN0, blinded central review"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "Merck Sharp & Dohme"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design",
+       "writing"
+      ],
+      "note": "Academic advisors and sponsor employees designed the study; a sponsor-employed medical writer assisted with the manuscript."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "pembrolizumab"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-nct05061550-nat-med-2025": {
+   "pmid": "40450142",
+   "replace": {
+    "tldr": "In a randomized phase 2 platform trial, adding an antibody drug or a second immune drug to durvalumab and chemotherapy before lung cancer surgery left no viable tumour in 20% to 35% of people, depending on the arm. The arms were not designed to be compared.",
+    "summary": "NeoCOAST-2 is an open-label, randomized, non-comparative phase 2 platform study of perioperative durvalumab with new agents in resectable stage IIA to IIIB non-small-cell lung cancer. This report covers 202 patients in three arms: oleclumab plus platinum-doublet chemotherapy (76), monalizumab plus platinum-doublet chemotherapy (72) and datopotamab deruxtecan plus single-agent platinum (54). Final central blinded pathology (data cutoff December 19, 2024) gave pathological complete response in 20.3%, 25.7% and 35.2% of the modified intention-to-treat population. Surgery was performed in 93% to 94% of treated patients. Adjuvant data are interim.",
+    "whatItMeans": "These are early signals used to choose which combination to test further. Nothing here shows that any of the three arms is better than the others or than durvalumab with chemotherapy alone.",
+    "findings": [
+     "Pathological complete response in the modified intention-to-treat population was 20.3% (oleclumab arm), 25.7% (monalizumab arm) and 35.2% (datopotamab deruxtecan arm).",
+     "Major pathological response was 41.9%, 50.0% and 63.0% respectively.",
+     "Surgery was performed in 93.2%, 93.0% and 94.4% of treated patients.",
+     "Grade 3 or higher adverse events of any cause occurred in 51.4%, 63.4% and 40.7% of treated patients."
+    ],
+    "caveats": [
+     "The study had no control arm, was not powered to compare arms, and set its sample size from model-based drug development rather than a hypothesis test.",
+     "Arm 4 opened later than Arms 1 and 2 and enrolled over a shorter window.",
+     "Pathological response is a surrogate; event-free and overall survival are not reported.",
+     "Subgroups by PD-L1 and histology are small.",
+     "One death from interstitial lung disease in the datopotamab deruxtecan arm was judged related to treatment by independent adjudication."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "rct",
+    "analysisTiming": {
+     "dataCutoff": "2024-12-19"
+    },
+    "analysisStatus": {
+     "interim": true,
+     "note": "Pathological response is the final analysis; adjuvant safety is interim."
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Newly diagnosed, previously untreated resectable non-small-cell lung cancer",
+      "stage": "IIA to IIIB",
+      "performanceStatus": "ECOG 0 or 1",
+      "ageRange": {
+       "min": 18
+      },
+      "exclusion": [
+       "Sensitizing EGFR mutations or ALK translocations",
+       "N3 disease",
+       "History of non-infectious interstitial lung disease or pneumonitis that required steroids"
+      ]
+     }
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "PD-L1 tumour proportion score",
+      "method": "VENTANA SP263 immunohistochemistry centrally; locally VENTANA SP263, 22C3 pharmDx or 28-8 pharmDx",
+      "technologyId": "histopathology-ihc",
+      "positivity": "Strata of less than 1% and 1% or more",
+      "cutoffBasis": "prespecified"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "durvalumab"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-keynote-407-j-clin-oncol-2023-update": {
+   "pmid": "36735893",
+   "replace": {
+    "tldr": "Five years after starting first treatment for advanced squamous lung cancer, 18.4% of people given pembrolizumab with chemotherapy were alive, compared with 9.7% given chemotherapy with placebo, even though about half of the placebo group went on to similar immunotherapy.",
+    "summary": "Five-year follow-up of KEYNOTE-407, which randomized 559 patients with previously untreated stage IV squamous non-small-cell lung cancer 1:1 to pembrolizumab or placebo with carboplatin and paclitaxel or nab-paclitaxel. At a median of 56.9 months from randomization to cutoff (February 23, 2022), the hazard ratio was 0.71 for overall survival and 0.62 for progression-free survival by blinded independent central review. No alpha was assigned to this analysis. The effective crossover rate to anti-PD-(L)1 therapy in the placebo group was 50.9%. Fifty-five patients completed 35 cycles of pembrolizumab.",
+    "whatItMeans": "The survival advantage of adding pembrolizumab to first-line chemotherapy for squamous lung cancer has persisted to five years. The outcomes of people who finished two years of pembrolizumab describe a selected group who had not progressed, not what to expect at the start of treatment.",
+    "findings": [
+     "Five-year overall survival was 18.4% with pembrolizumab plus chemotherapy and 9.7% with placebo plus chemotherapy (hazard ratio 0.71, 95% CI 0.59 to 0.85).",
+     "Five-year progression-free survival was 10.8% versus 3.5% (hazard ratio 0.62, 95% CI 0.52 to 0.74).",
+     "The objective response rate was 62.2% versus 38.8%, and median duration of response 9.0 versus 4.9 months.",
+     "Among 55 patients who completed 35 cycles of pembrolizumab, 69.5% were alive 3 years after completing them."
+    ],
+    "caveats": [
+     "This is a descriptive update; no alpha was assigned.",
+     "Many placebo-group patients crossed over or received anti-PD-(L)1 therapy later, which narrows the difference in overall survival.",
+     "The 55 patients who completed 35 cycles were selected by having stayed on treatment, so their results cannot be compared with the randomized groups.",
+     "PD-L1 subgroup curves and the safety and response tables are in figures and appendix tables not reproduced as text.",
+     "Merck Sharp & Dohme supported the study and funded medical writing."
+    ],
+    "studyRole": "updated-analysis",
+    "analysisTiming": {
+     "dataCutoff": "2022-02-23",
+     "medianFollowUpMonths": 56.9,
+     "spread": {
+      "type": "range",
+      "lower": 49.9,
+      "upper": 66.2
+     },
+     "method": "all-patients",
+     "population": "Intention to treat; time from random assignment to database cutoff"
+    },
+    "analysisStatus": {
+     "note": "Five-year update; no alpha assigned."
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Previously untreated, histologically or cytologically confirmed squamous non-small-cell lung cancer with measurable disease and tumour tissue for PD-L1",
+      "stage": "IV"
+     }
+    },
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "Merck Sharp & Dohme"
+     ],
+     "industry": true
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "pembrolizumab",
+     "carboplatin",
+     "paclitaxel"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-keynote-024-189-j-clin-oncol-2021-update": {
+   "pmid": "33872070",
+   "replace": {
+    "tldr": "For advanced lung cancer with high PD-L1, 31.9% of people started on pembrolizumab alone were alive at five years, compared with 16.3% of those started on chemotherapy, although two thirds of the chemotherapy group later received similar immunotherapy.",
+    "summary": "Five-year follow-up of KEYNOTE-024, which randomized 305 patients with previously untreated stage IV non-small-cell lung cancer, PD-L1 tumour proportion score of 50% or more and no sensitizing EGFR or ALK alteration to pembrolizumab (154) or platinum-based chemotherapy (151). The primary endpoint was progression-free survival; overall survival was secondary. At a median 59.9 months from randomization to cutoff (June 1, 2020), the hazard ratio for death was 0.62 despite a 66.0% effective crossover rate from chemotherapy to anti-PD-(L)1 therapy. No alpha was assigned to this analysis, and progression and response are by investigator review because central review stopped after the second interim analysis.",
+    "whatItMeans": "For tumours with PD-L1 of 50% or more and no targetable EGFR or ALK change, starting with pembrolizumab alone kept its survival advantage over chemotherapy at five years. The figures for people who completed two years of treatment describe a group selected by staying on it.",
+    "findings": [
+     "Five-year overall survival was 31.9% with pembrolizumab and 16.3% with chemotherapy (hazard ratio 0.62, 95% CI 0.48 to 0.81).",
+     "Median overall survival was 26.3 months versus 13.4 months.",
+     "Median progression-free survival was 7.7 versus 5.5 months (hazard ratio 0.50, 95% CI 0.39 to 0.65).",
+     "Grade 3 to 5 treatment-related adverse events occurred in 31.2% on pembrolizumab and 53.3% on chemotherapy.",
+     "Among 39 patients who completed 35 cycles, 81.4% were alive 36 months after completing them."
+    ],
+    "caveats": [
+     "No alpha was assigned to this long-term analysis.",
+     "Central review of progression stopped after the second interim analysis, so progression and response here are investigator-assessed.",
+     "66.0% of the chemotherapy group received anti-PD-(L)1 therapy later.",
+     "The paper prints the completers as 39 of 151 (25.8%) in a pembrolizumab group of 154.",
+     "Outcomes after completing treatment or discontinuing for adverse events are exploratory and selected.",
+     "Merck Sharp & Dohme supported the study and funded medical writing."
+    ],
+    "studyRole": "updated-analysis",
+    "analysisTiming": {
+     "dataCutoff": "2020-06-01",
+     "medianFollowUpMonths": 59.9,
+     "spread": {
+      "type": "range",
+      "lower": 55.1,
+      "upper": 68.4
+     },
+     "method": "all-patients",
+     "population": "Intention to treat; time from randomization to data cutoff"
+    },
+    "analysisStatus": {
+     "note": "Five-year update; no alpha assigned."
+    },
+    "studyDesign": {
+     "allocation": {
+      "method": "randomized",
+      "ratio": "1:1",
+      "masking": "open-label",
+      "stratifiedBy": [
+       "ECOG performance status (0 or 1)",
+       "histology (squamous or nonsquamous)",
+       "region (East Asian or not)"
+      ]
+     },
+     "arms": [
+      {
+       "name": "Pembrolizumab",
+       "role": "experimental",
+       "n": 154,
+       "regimen": [
+        {
+         "agent": "pembrolizumab",
+         "drugId": "pembrolizumab",
+         "dose": "200 mg",
+         "route": "intravenous",
+         "schedule": "every 3 weeks",
+         "duration": "35 cycles"
+        }
+       ]
+      },
+      {
+       "name": "Platinum chemotherapy",
+       "role": "active-comparator",
+       "n": 151,
+       "description": "Investigator's choice of platinum plus pemetrexed or gemcitabine, or carboplatin plus paclitaxel, for 4 to 6 cycles; pemetrexed maintenance allowed for nonsquamous tumours",
+       "crossover": {
+        "allowed": true,
+        "trigger": "Progression, from 30 days after the last chemotherapy dose"
+       }
+      }
+     ],
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Previously untreated non-small-cell lung cancer with PD-L1 tumour proportion score of 50% or more",
+      "stage": "IV",
+      "performanceStatus": "ECOG 0 or 1",
+      "ageRange": {
+       "min": 18
+      },
+      "exclusion": [
+       "Sensitizing EGFR or ALK alterations",
+       "Untreated brain metastases",
+       "Active autoimmune disease requiring systemic treatment"
+      ]
+     }
+    },
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "Merck Sharp & Dohme"
+     ],
+     "industry": true
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "pembrolizumab"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-checkmate-227-int-j-clin-oncol-2023-update": {
+   "pmid": "37548831",
+   "replace": {
+    "tldr": "In the Japanese patients of a large first-line trial for advanced lung cancer, 42% of those given nivolumab with ipilimumab and 28% of those given chemotherapy were alive at five years. This was an exploratory look at 143 people.",
+    "summary": "Exploratory five-year subanalysis of the 143 Japanese patients in CheckMate 227 Part 1 randomized to nivolumab plus ipilimumab (66) or platinum-doublet chemotherapy (77): 89 with tumour PD-L1 of 1% or more and 54 with PD-L1 below 1%. Minimum follow-up for overall survival was 62.1 months. Hazard ratios for death favoured the immunotherapy pair in both PD-L1 groups, with intervals crossing 1 in each, and in the combined group (0.64). Analyses were descriptive. Among those who progressed, 81% of the chemotherapy group and 18% of the immunotherapy group later received immunotherapy.",
+    "whatItMeans": "The long-term pattern in Japanese patients resembles the global trial, but the group is too small to settle anything on its own. It adds supporting evidence for a chemotherapy-free first-line option.",
+    "findings": [
+     "Five-year overall survival in PD-L1 of 1% or more and below 1% combined was 42% with nivolumab plus ipilimumab and 28% with chemotherapy (hazard ratio 0.64, 95% CI 0.42 to 0.98).",
+     "With PD-L1 of 1% or more the hazard ratio for death was 0.72 (95% CI 0.42 to 1.26); below 1% it was 0.55 (95% CI 0.29 to 1.04).",
+     "Objective response was 63% versus 40% with PD-L1 of 1% or more, and 36% versus 31% below 1%.",
+     "Median duration of response in the combined group was 29.0 versus 5.6 months."
+    ],
+    "caveats": [
+     "Exploratory subgroup of a global trial, summarized descriptively and not powered.",
+     "Several intervals for the PD-L1 subgroups cross 1.",
+     "Outcomes among five-year survivors and among those who stopped for side effects are post hoc and selected.",
+     "Subsequent immunotherapy was far more common after chemotherapy, which affects the survival comparison."
+    ],
+    "studyRole": "secondary-analysis",
+    "analysisTiming": {
+     "dataCutoff": "2022-02-15",
+     "medianFollowUpMonths": 67.5,
+     "method": "not-stated",
+     "population": "Japanese patients; minimum follow-up for overall survival 62.1 months",
+     "additionalFollowUp": [
+      {
+       "statistic": "minimum",
+       "value": 62.1,
+       "unit": "months",
+       "population": "Japanese patients, overall survival",
+       "source": {
+        "location": "Results",
+        "text": "At current database lock (February 15, 2022), the minimum follow-up for OS was 62.1 months and median follow-up was 67.5 months for Japanese patients."
+       }
+      }
+     ]
+    },
+    "analysisStatus": {
+     "note": "Exploratory, descriptive subanalysis."
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "Tumour PD-L1 expression",
+      "method": "PD-L1 IHC 28-8 pharmDx assay (Dako)",
+      "technologyId": "histopathology-ihc",
+      "positivity": "Strata of 1% or more and less than 1%",
+      "cutoffBasis": "prespecified"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "nivolumab",
+     "ipilimumab"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-rtog-0617-lancet-oncol-2015": {
+   "pmid": "25601342",
+   "replace": {
+    "tldr": "Raising the radiotherapy dose from 60 Gy to 74 Gy, given with chemotherapy for stage III lung cancer, shortened survival in this randomized trial, and adding cetuximab did not lengthen it.",
+    "summary": "RTOG 0617 was a 2 by 2 factorial phase 3 trial in 544 patients with stage IIIA or IIIB non-small-cell lung cancer comparing 74 Gy with 60 Gy of conformal radiotherapy, each with weekly carboplatin and paclitaxel and consolidation chemotherapy, with or without cetuximab. The high-dose arms closed for futility. Median overall survival was 20.3 months with 74 Gy and 28.7 months with 60 Gy (hazard ratio 1.38). Local failure at 2 years was not lower with the higher dose. Cetuximab did not improve overall survival and added grade 3 or higher toxicity.",
+    "whatItMeans": "60 Gy, not 74 Gy, is the dose this evidence supports with concurrent chemotherapy for unresected stage III lung cancer, and adding cetuximab for everyone is not supported. The reason the higher dose did worse is not settled; heart dose is one candidate the authors raise.",
+    "findings": [
+     "Median overall survival was 28.7 months with 60 Gy and 20.3 months with 74 Gy (hazard ratio 1.38, 95% CI 1.09 to 1.76).",
+     "Two-year local failure was 30.7% with 60 Gy and 38.6% with 74 Gy.",
+     "Median overall survival was 25.0 months with cetuximab and 24.0 months without.",
+     "Grade 3 or higher toxicity occurred in 86% with cetuximab and 70% without.",
+     "Grade 3 or higher radiation oesophagitis occurred in 21% with 74 Gy and 7% with 60 Gy."
+    ],
+    "caveats": [
+     "Treatment assignment was not masked.",
+     "Protocol non-compliance with radiotherapy was more frequent in the 74 Gy group (26% versus 17%).",
+     "The EGFR H-score analysis used 203 usable samples, had low statistical power and has not been confirmed here.",
+     "Heart dose as an explanation comes from multivariable analysis, not from a randomized test.",
+     "The article prints interquartile ranges for median follow-up of the two randomized comparisons that do not contain the median."
+    ],
+    "studyRole": "primary-report",
+    "analysisTiming": {
+     "dataCutoff": "2013-10-24",
+     "medianFollowUpMonths": 21.2,
+     "spread": {
+      "type": "iqr",
+      "lower": 10.5,
+      "upper": 30.3
+     },
+     "method": "not-stated",
+     "population": "All 544 accrued patients"
+    },
+    "analysisStatus": {
+     "note": "Final dose comparison after futility closure of the high-dose arms."
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "EGFR H-score",
+      "method": "Central EGFR immunohistochemical staining reported as an H-score",
+      "technologyId": "histopathology-ihc",
+      "positivity": "H-score of 200 or more",
+      "cutoffBasis": "established"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "National Cancer Institute",
+      "Bristol-Myers Squibb"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design"
+      ],
+      "note": "The authors state they were responsible for design, collection, analysis, interpretation and writing; Bristol-Myers Squibb agreed to the initial design and received data reports."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "stage-iii-unresectable-nsclc"
+    ],
+    "drugs": [
+     "carboplatin",
+     "paclitaxel",
+     "cetuximab"
+    ],
+    "terms": [
+     "radiotherapy"
+    ]
+   }
+  },
+  "paper-quartz-lancet-2016": {
+   "pmid": "27604504",
+   "replace": {
+    "tldr": "For people with lung cancer that had spread to the brain and could not be treated with surgery or focused radiotherapy, adding whole-brain radiotherapy to steroids and supportive care made little difference to survival or quality of life. The trial did not formally prove that leaving it out is no worse.",
+    "summary": "QUARTZ was a non-inferiority phase 3 trial of 538 patients with non-small-cell lung cancer and brain metastases unsuitable for resection or stereotactic radiotherapy, randomized to optimal supportive care with dexamethasone with or without whole-brain radiotherapy (20 Gy in five fractions). Mean quality-adjusted survival was 46.4 days with radiotherapy and 41.7 days without. The two-sided 90% confidence interval for the difference, -12.7 to 3.3 days, includes the prespecified non-inferiority margin of 7 days, so non-inferiority was not demonstrated. The authors judged that, with similar survival and quality of life, radiotherapy provides little additional clinically significant benefit. Overall survival did not differ detectably (hazard ratio 1.06, 95% CI 0.90 to 1.26).",
+    "whatItMeans": "Supportive care without whole-brain radiotherapy is a reasonable option to discuss when surgery and focused radiotherapy are not suitable and fitness is limited. Younger patients, particularly under 60, showed longer survival with radiotherapy in a subgroup analysis, so the answer is not the same for everyone.",
+    "findings": [
+     "Mean quality-adjusted survival was 46.4 days with whole-brain radiotherapy and 41.7 days without (difference 4.7 days, 90% CI -12.7 to 3.3), an interval that includes the 7-day non-inferiority margin.",
+     "Median overall survival was 9.2 weeks with radiotherapy and 8.5 weeks without (hazard ratio 1.06, 95% CI 0.90 to 1.26).",
+     "Drowsiness, hair loss, nausea and dry or itchy scalp were more often moderate or severe with radiotherapy at 4 weeks.",
+     "An interaction between treatment and age was found (p=0.0062), with longer survival after radiotherapy in younger patients."
+    ],
+    "caveats": [
+     "Non-inferiority was not demonstrated on the prespecified margin.",
+     "The sample size was reduced and the significance level changed to one-sided 5% during the trial, blind to results, and interim data from the first 151 patients were released to help recruitment.",
+     "Open label.",
+     "Recruitment ran from 2007 to 2014, before many current drugs with activity in the brain.",
+     "Quality of life was measured with the general EQ-5D, not a brain-specific instrument.",
+     "Subgroup findings are exploratory."
+    ],
+    "studyRole": "primary-report",
+    "analysisStatus": {
+     "amendedAfterEnrolment": true,
+     "note": "Sample size revised from 1036 to 534 and significance level changed to one-sided 5% during the trial."
+    },
+    "studyDesign": {
+     "eligibility": {
+      "scope": "single-tumor-type",
+      "diseaseDefinition": "Histologically proven non-small-cell lung cancer with brain metastases on CT or MRI, unsuitable for surgical resection or stereotactic radiotherapy",
+      "inclusion": [
+       "Karnofsky performance status below 70 was allowed"
+      ],
+      "exclusion": [
+       "Previous radiotherapy to the brain"
+      ]
+     }
+    },
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "Cancer Research UK",
+      "Medical Research Council",
+      "National Health and Medical Research Council (Australia)"
+     ],
+     "industry": false,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design"
+      ],
+      "note": "Cancer Research UK reviewed and approved the design; funders had no role in data collection, analysis, interpretation or writing."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "secondary-brain-tumours"
+    ],
+    "terms": [
+     "radiotherapy"
+    ]
+   }
+  },
+  "paper-abbosh-tracerx-ctdna-relapse-nature-2023": {
+   "pmid": "37055640",
+   "replace": {
+    "findings": [
+     "Postoperative landmark plasma (within 120 days) positive in 25 per cent of patients, including 49 per cent of those who relapsed.",
+     "Three- to six-monthly surveillance detected impending relapse in a further 20 per cent of landmark-negative patients.",
+     "No preoperative tumour DNA marked biologically indolent lung adenocarcinoma with good outcomes.",
+     "Preoperative ctDNA was detected in 39 of 93 adenocarcinomas and 78 of 85 other non-small-cell cancers.",
+     "In adenocarcinoma, 2-year overall survival was 90% with no preoperative ctDNA, 63% with low and 24% with high levels.",
+     "A positive test within 120 days of surgery: hazard ratio for death 5.3 (95% CI 2.9 to 9.7).",
+     "Median time from first postoperative detection to confirmed relapse was 119 days.",
+     "Spread of more than one tumour subclone at relapse went with shorter survival: hazard ratio 3.49."
+    ],
+    "caveats": [
+     "Research assay tracking a median of 200 mutations, broader than most commercial tests.",
+     "Observational: results did not change treatment.",
+     "Several authors hold patents or patent applications on ctDNA methods, and one reports employment at AstraZeneca.",
+     "The high and low preoperative groups were split at the median of the same data."
+    ],
+    "participants": 197,
+    "biomarkerDefinitions": [
+     {
+      "name": "Tumour-informed circulating tumour DNA detection (patient-specific anchored-multiplex PCR)",
+      "method": "Anchored-multiplex PCR with a patient-specific panel tracking a median of 200 mutations found in the resected tumour",
+      "technologyId": "liquid-biopsy",
+      "specimen": "Plasma",
+      "timepoint": "Before surgery and serially after surgery",
+      "positivity": "One-sided Poisson test P below 0.01",
+      "cutoffBasis": "prespecified",
+      "panelSize": 200
+     },
+     {
+      "name": "Preoperative clonal circulating tumour DNA level, low or high",
+      "method": "Mean percentage of mutant consensus reads across clonally mutated positions tracked",
+      "technologyId": "liquid-biopsy",
+      "specimen": "Plasma",
+      "timepoint": "Before surgery",
+      "positivity": "High or low split at the median clonal level of ctDNA-positive cancers, 0.16%",
+      "cutoffBasis": "data-derived"
+     }
+    ],
+    "endpoints": [
+     {
+      "name": "Overall survival",
+      "role": "exploratory",
+      "endpointType": "clinical",
+      "definition": "Death from any cause"
+     },
+     {
+      "name": "Freedom from recurrence",
+      "role": "exploratory",
+      "endpointType": "clinical",
+      "definition": "Lung cancer recurrence, censoring disease-free, second-primary and death events at last follow-up"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "Cancer Research UK"
+     ],
+     "industry": false
+    },
+    "analysisTiming": {
+     "additionalFollowUp": [
+      {
+       "population": "Event-free patients",
+       "statistic": "median",
+       "value": 4.6,
+       "unit": "years",
+       "source": {
+        "location": "Introduction",
+        "text": "Here, we analyse 1069 plasma samples from 197 patients with a median follow-up of 4.6 years in event-free patients."
+       }
+      }
+     ]
+    }
+   },
+   "add": {
+    "technologies": [
+     "liquid-biopsy",
+     "wes-wgs"
+    ],
+    "cancers": [
+     "nsclc",
+     "lung-adenocarcinoma"
+    ]
+   }
+  },
+  "paper-heeke-alk-ctrna-ctdna-jto-clin-res-rep-2025": {
+   "pmid": "40160974",
+   "replace": {
+    "tldr": "Testing blood for both tumour RNA and tumour DNA found the ALK gene fusion more often than DNA alone, but still only in about half of people known to have it before treatment.",
+    "summary": "Retrospective analysis of 86 plasma samples from 33 patients with ALK-rearranged non-small-cell lung cancer in the BRIGHTSTAR trial. At baseline the fusion was detected in 15 of 28 patients (54%): in 8 by both RNA and DNA, 4 by DNA only and 3 by RNA only. Across all time points RNA added 5 detections to 14 by DNA alone. Two detections before local therapy were by RNA only, and none were detected after it. Detecting the fusion at baseline went with shorter progression-free survival.",
+    "findings": [
+     "Baseline detection 15 of 28 (54%): 8 by both, 4 by DNA only, 3 by RNA only.",
+     "Full cohort: 19 detections with RNA included against 14 with DNA alone.",
+     "Circulating tumour DNA detection at baseline: hazard ratio for progression or death 5.0 (95% CI 1.0 to 24).",
+     "No fusion was detected after local consolidative therapy."
+    ],
+    "caveats": [
+     "Small, retrospective analysis of stored samples; storage was not optimised for RNA.",
+     "About half of known fusions were missed, so a negative blood test does not rule ALK out.",
+     "The survival estimates have very wide intervals.",
+     "The BRIGHTSTAR trial was supported by Takeda."
+    ],
+    "whatItMeans": "Adding RNA to a blood test picks up some ALK fusions that DNA misses. A negative result still needs tissue testing.",
+    "studyRole": "biomarker-substudy",
+    "participants": 33,
+    "biomarkerDefinitions": [
+     {
+      "name": "ALK rearrangement detected in plasma by circulating tumour DNA or RNA",
+      "method": "Amplicon-based next-generation sequencing of plasma cell-free DNA (80 genes) and RNA (36 genes), LiquidHALLMARK",
+      "technologyId": "liquid-biopsy",
+      "specimen": "Plasma",
+      "timepoint": "Baseline, before and after local consolidative therapy, at progression",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "endpoints": [
+     {
+      "name": "Progression-free survival",
+      "role": "exploratory",
+      "endpointType": "clinical",
+      "definition": "Time from study inclusion to radiological progression per RECIST 1.1 or death"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "Takeda"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": false,
+      "note": "Takeda supported the BRIGHTSTAR trial and had no role in analysis or interpretation."
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "alk-positive-nsclc"
+    ],
+    "drugs": [
+     "brigatinib"
+    ],
+    "targets": [
+     "alk"
+    ],
+    "technologies": [
+     "liquid-biopsy"
+    ]
+   }
+  },
+  "paper-rimm-pd-l1-assay-comparison-jama-oncol-2017": {
+   "pmid": "28278348",
+   "replace": {
+    "summary": "Serial sections from 90 archival surgically resected non-small-cell lung cancers (stages I to III) were stained at three sites with the 28-8 and 22C3 antibodies on the Dako Link 48 platform, SP142 on the Ventana Benchmark platform and E1L3N on the Leica Bond platform. Thirteen pathologists scored scanned slides for the share of tumour and immune cells expressing PD-L1. SP142 detected significantly less in both cell types. Agreement between the four antibodies, using the average of the 13 readers, was 0.813 for tumour cells and 0.277 for immune cells (intraclass correlation). Between individual pathologists it was 0.83 to 0.88 for tumour cells and 0.17 to 0.23 for immune cells. At the cutoff above 50% of tumour cells, agreement among the readers (Fleiss kappa) was 0.749, and at the cutoff above 1% it was 0.537.",
+    "whatItMeans": "A PD-L1 percentage depends on the assay and the reader as well as on the tumour, so the antibody and the threshold need to be quoted with it. The study measured agreement between assays and readers only; none of these patients had immunotherapy, so it cannot say which assay predicts benefit better.",
+    "findings": [
+     "SP142 gave significantly lower scores than 22C3, 28-8 and E1L3N in both cell types.",
+     "28-8 and the laboratory-developed E1L3N test were not significantly different.",
+     "Intraclass correlation between antibodies was 0.813 for tumour cells and 0.277 for immune cells.",
+     "Pathologists agreed better at the cutoff above 50% (Fleiss kappa 0.749) than above 1% (0.537)."
+    ],
+    "caveats": [
+     "No treatment or outcome data, so no assay is shown to predict benefit better.",
+     "Archival surgical specimens from 2008 to 2010, not the advanced-disease samples usually tested.",
+     "Scoring was on scanned images with one unified scoring method rather than each assay's own.",
+     "The SP142 protocol used differed from the approved one in three incubation times.",
+     "Funded by Bristol-Myers Squibb, which had a role in design, analysis and the decision to publish."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "methods",
+    "biomarkerDefinitions": [
+     {
+      "name": "PD-L1 tumour cell and immune cell proportion scores",
+      "method": "Immunohistochemistry with 22C3, 28-8, SP142 and E1L3N; scanned slides scored by 13 pathologists",
+      "technologyId": "histopathology-ihc",
+      "specimen": "Resected tumour sections",
+      "positivity": "Membrane and cytoplasmic staining of any intensity; cutoffs above 1% and above 50% for tumour cells",
+      "cutoffBasis": "established"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "Bristol-Myers Squibb"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design",
+       "data-collection",
+       "analysis",
+       "writing",
+       "publication-decision"
+      ]
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "technologies": [
+     "histopathology-ihc"
+    ]
+   }
+  },
+  "paper-keynote-189-407-tmb-jtocrr-2023": {
+   "pmid": "36793385",
+   "replace": {
+    "tldr": "In two large trials of immunotherapy added to chemotherapy for advanced lung cancer, the number of mutations in the tumour did not show who benefited. Survival estimates favoured pembrolizumab at both burden levels, with several intervals including no effect.",
+    "summary": "Exploratory, prespecified biomarker analysis of the randomized KEYNOTE-189 (nonsquamous) and KEYNOTE-407 (squamous) trials. Tissue tumour mutational burden and STK11, KEAP1 and KRAS status were measured by whole-exome sequencing with matched normal DNA in about half of each trial (293 and 312 patients for burden). Burden as a continuous measure was not associated with response, progression-free or overall survival in either arm. Hazard ratios for overall survival favoured the pembrolizumab combination both at 175 or more and below 175 mutations per exome. Hazard ratios within mutation subgroups also mostly favoured the combination, with wide intervals; for overall survival with a KRAS G12C mutation the estimate was 1.14 (0.45 to 2.92).",
+    "whatItMeans": "This analysis does not support using tumour mutational burden, or STK11, KEAP1 or KRAS status alone, to decide whether to add pembrolizumab to first-line chemotherapy. It does not show that these markers make no difference at all: the subgroups were too small for that.",
+    "findings": [
+     "Tissue tumour mutational burden as a continuous measure was not associated with outcomes in either arm of either trial.",
+     "In KEYNOTE-189 the hazard ratio for overall survival was 0.64 both at 175 or more mutations per exome (95% CI 0.38 to 1.07) and below it (95% CI 0.42 to 0.97).",
+     "In KEYNOTE-407 the corresponding hazard ratios were 0.74 (0.50 to 1.08) and 0.86 (0.57 to 1.28).",
+     "STK11 mutations were reported in 18.7% of nonsquamous and 2.8% of squamous tumours and KEAP1 in 23.5% and 12.6%. For KRAS the counts were 89 of 289 and 14 of 285, respectively."
+    ],
+    "caveats": [
+     "Exploratory analyses with sequencing available for about half of each trial population.",
+     "Whole-exome burden, not the panel-based measure used in most clinics.",
+     "Single-gene subgroups were described without interaction tests, and many intervals cross 1.",
+     "No multiplicity adjustment.",
+     "Funded by Merck Sharp & Dohme."
+    ],
+    "studyRole": "biomarker-substudy",
+    "paperType": "rct",
+    "biomarkerDefinitions": [
+     {
+      "name": "Tissue tumour mutational burden",
+      "method": "Whole-exome sequencing of tumour and matched normal DNA, central",
+      "technologyId": "wes-wgs",
+      "reader": "central",
+      "specimen": "Tumour tissue",
+      "positivity": "175 mutations per exome or more",
+      "cutoffBasis": "prespecified"
+     },
+     {
+      "name": "STK11, KEAP1 and KRAS mutation status",
+      "method": "Whole-exome sequencing of tumour and matched normal DNA, central",
+      "technologyId": "wes-wgs",
+      "reader": "central",
+      "specimen": "Tumour tissue",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "cohorts": [
+     {
+      "name": "KEYNOTE-189 TMB-evaluable",
+      "role": "reanalysis",
+      "from": "KEYNOTE-189 (NCT02578680)",
+      "n": 293,
+      "setting": "first-line metastatic nonsquamous"
+     },
+     {
+      "name": "KEYNOTE-407 TMB-evaluable",
+      "role": "reanalysis",
+      "from": "KEYNOTE-407 (NCT02775435)",
+      "n": 312,
+      "setting": "first-line metastatic squamous"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "Merck Sharp & Dohme"
+     ],
+     "industry": true
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "pembrolizumab"
+    ],
+    "trials": [
+     "keynote-407"
+    ]
+   }
+  },
+  "paper-nct03178552-nat-med-2022": {
+   "pmid": "35995953",
+   "replace": {
+    "tldr": "A blood test counting mutations shed by a lung cancer did not reliably pick out the people who would do better on the immunotherapy drug atezolizumab than on chemotherapy as a first treatment. The trial missed its main goal.",
+    "summary": "Cohort C of the randomized, open-label phase 3 BFAST trial. People with previously untreated advanced non-small-cell lung cancer and a blood tumour mutational burden of 10 or more mutations were assigned to atezolizumab (234) or platinum-based chemotherapy (237). The main test was progression-free survival in those with 16 or more (145 and 146): median 4.5 against 4.3 months, hazard ratio 0.77 (95% CI 0.59 to 1.00; P = 0.053), which did not cross the significance boundary, so no secondary endpoint was formally tested. Overall survival in that group was 13.3 against 10.3 months (hazard ratio 0.87, 0.64 to 1.17). In the whole randomized population there was no difference. Treatment-related grade 3 or 4 adverse events were 18% with atezolizumab and 46% with chemotherapy.",
+    "whatItMeans": "Blood tumour mutational burden as measured here is not a proven way to choose immunotherapy alone over chemotherapy. Chemotherapy alone was the comparator, so the trial says nothing about how this test performs against today's immunotherapy combinations.",
+    "findings": [
+     "Progression-free survival at 16 or more mutations: median 4.5 against 4.3 months, hazard ratio 0.77 (95% CI 0.59 to 1.00), P = 0.053.",
+     "Overall survival at 16 or more mutations: median 13.3 against 10.3 months, hazard ratio 0.87 (0.64 to 1.17), descriptive.",
+     "At 10 or more mutations the hazard ratios were 0.91 for progression-free and 0.99 for overall survival.",
+     "Confirmed response at 16 or more: 26% against 18%; median response duration 11.9 against 5.7 months.",
+     "An exploratory comparison of the trial assay with the commercial FoundationOne Liquid CDx assay found 82.9% positive and 91.5% negative percent agreement."
+    ],
+    "caveats": [
+     "The main endpoint was not met; later results are descriptive.",
+     "PD-L1 status was not collected, and the authors think the availability of pembrolizumab-based options biased who enrolled.",
+     "About 7% of the chemotherapy arm did not receive planned treatment.",
+     "The assay comparison and cutoff searches were exploratory and after the fact.",
+     "Sponsored by F. Hoffmann-La Roche."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "rct",
+    "analysisTiming": {
+     "dataCutoff": "2020-05-21",
+     "medianFollowUpMonths": 18.2,
+     "method": "not-stated",
+     "population": "Blood tumour mutational burden of 16 or more"
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "Blood tumour mutational burden, trial assay",
+      "method": "Targeted next-generation sequencing of circulating tumour DNA (bTMB clinical trial assay, Foundation Medicine)",
+      "reader": "central",
+      "specimen": "Whole blood",
+      "timepoint": "Screening",
+      "positivity": "16 or more mutations (13.6 mutations per megabase); enrolment at 10 or more",
+      "cutoffBasis": "prespecified"
+     },
+     {
+      "name": "Blood tumour mutational burden, FoundationOne Liquid CDx",
+      "method": "FoundationOne Liquid Companion Diagnostic assay on the same blood samples, post hoc",
+      "reader": "central",
+      "specimen": "Whole blood",
+      "positivity": "13.6 mutations per megabase or more",
+      "cutoffBasis": "prespecified"
+     }
+    ],
+    "endpoints": [
+     {
+      "name": "Investigator-assessed progression-free survival at 16 or more",
+      "role": "primary",
+      "endpointType": "clinical",
+      "definition": "Time from randomization to disease progression according to RECIST 1.1 or death",
+      "definedBy": "prespecified",
+      "clockStart": "randomization"
+     },
+     {
+      "name": "Overall survival",
+      "role": "secondary",
+      "endpointType": "clinical",
+      "definition": "Time from randomization to death from any cause",
+      "definedBy": "prespecified",
+      "clockStart": "randomization"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "F. Hoffmann-La Roche"
+     ],
+     "industry": true
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "atezolizumab",
+     "carboplatin",
+     "cisplatin",
+     "pemetrexed",
+     "gemcitabine"
+    ],
+    "technologies": [
+     "checkpoint-inhibitor"
+    ]
+   }
+  },
+  "paper-yu-acquired-resistance-rebiopsy-egfr-ccr-2013": {
+   "pmid": "23470965",
+   "replace": {
+    "summary": "Patients with EGFR-mutant lung adenocarcinoma whose disease progressed on erlotinib or gefitinib had a new biopsy under a prospective protocol; 155 had adequate samples. A second EGFR mutation, T790M, was found in 98, and transformation to small-cell cancer in 4. MET was amplified in 4 of 75 tested and HER2 in 3 of 24 as reported in the abstract. No acquired mutations were found in PIK3CA, AKT1, BRAF, ERBB2, KRAS, MEK1 or NRAS among 88 tested, and about 4% had more than one mechanism. Median survival after progression was 1.9 years with T790M and 1.6 years without.",
+    "caveats": [
+     "Only people whose disease could be safely biopsied again were included; they were younger and more often never smokers than other patients with EGFR-mutant cancer seen at the centre.",
+     "Not every test was run on every sample, so frequencies have different denominators and overlap may be underestimated.",
+     "Matching pretreatment samples were mostly not available for MET or HER2, so those changes cannot be proven to be acquired.",
+     "The paper prints two figures for HER2 (3 of 24 in the abstract, 2 of 24 in the results) and for T790M (63% and 62%).",
+     "The survival difference by T790M is observational.",
+     "Single centre, in the era of first-generation drugs."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "observational",
+    "biomarkerDefinitions": [
+     {
+      "name": "Genotype and FISH of the biopsy taken at acquired resistance",
+      "method": "Sanger or fragment analysis and locked nucleic acid PCR for EGFR T790M; Sequenom hotspot assay for eight genes; MET and HER2 fluorescence in situ hybridisation",
+      "specimen": "Tumour tissue or effusion cell block",
+      "timepoint": "At acquired resistance",
+      "positivity": "MET to CEP7 ratio above 2; HER2 to CEP17 ratio above 2 or clustered copies",
+      "cutoffBasis": "established"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "US National Institutes of Health grants"
+     ],
+     "industry": false
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "egfr-mutant-nsclc",
+     "lung-adenocarcinoma"
+    ],
+    "drugs": [
+     "erlotinib",
+     "gefitinib"
+    ],
+    "targets": [
+     "egfr",
+     "met"
+    ]
+   }
+  },
+  "paper-offin-rb1-tp53-transformation-risk-jto-2019": {
+   "pmid": "31228622",
+   "replace": {
+    "summary": "A retrospective study from one centre. Of 863 patients with EGFR-mutant lung cancer, 43 (5%) also had RB1 and TP53 alterations on tumour sequencing; they were compared with 142 patients without both. Of 39 who started with adenocarcinoma, 7 (18%) transformed to small-cell cancer, while no transformations were seen without baseline RB1 and TP53 alterations. Median time to stopping the first EGFR inhibitor was 9.5 months with all three, 12.3 with EGFR and TP53, and 36.6 with EGFR alone. Median overall survival was 29.1, 40.8 and 56.4 months, a difference that was not statistically significant. Whole-genome doubling was found in 80% of the triple-mutant group against 34% of non-small-cell lung cancers in a published series.",
+    "findings": [
+     "43 of 863 EGFR-mutant lung cancers (5%) also had RB1 and TP53 alterations.",
+     "Transformation to small-cell cancer in 7 of 39 (18%); relative risk 3.5 against EGFR and TP53, 2.9 against EGFR alone.",
+     "Median time to stopping the EGFR inhibitor 9.5 against 12.3 against 36.6 months.",
+     "Overall survival 29.1, 40.8 and 56.4 months; the trend test gave p = 0.16.",
+     "Whole-genome doubling in 80% of the triple-mutant group."
+    ],
+    "caveats": [
+     "Single centre, retrospective, with few triple-mutant patients.",
+     "Time to stopping the drug includes treatment continued past progression, so it is not progression-free survival.",
+     "Most patients had erlotinib or afatinib first; the findings may not carry over to osimertinib.",
+     "Transformation is only seen when a new biopsy is taken.",
+     "Pre-transformation gene differences did not survive correction for the number of genes tested.",
+     "The deposited text is an unedited accepted manuscript."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "observational",
+    "biomarkerDefinitions": [
+     {
+      "name": "Concurrent EGFR, RB1 and TP53 alteration status on tumour sequencing",
+      "method": "MSK-IMPACT targeted next-generation sequencing; whole-genome doubling from allele-specific copy number (FACETS)",
+      "specimen": "Tumour tissue",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "US National Cancer Institute"
+     ],
+     "industry": false
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "egfr-mutant-nsclc",
+     "lung-adenocarcinoma",
+     "sclc"
+    ],
+    "drugs": [
+     "erlotinib",
+     "afatinib"
+    ],
+    "targets": [
+     "egfr",
+     "rb1",
+     "tp53"
+    ]
+   }
+  },
+  "paper-gainor-alk-resistance-mutations-cancer-discov-2016": {
+   "pmid": "27432227",
+   "replace": {
+    "tldr": "Repeat biopsies from 83 people with ALK-positive lung cancer showed that new mutations in ALK were found far more often after the stronger second-generation drugs than after crizotinib. In laboratory cells grown from patients, the third-generation drug lorlatinib worked only where such a mutation was present.",
+    "summary": "103 biopsies from progressing tumours in 83 patients with ALK-positive lung cancer, taken between 2009 and 2016, were tested for mutations in ALK. They were found in 20% of crizotinib-resistant specimens, and in 54% after ceritinib, 53% after alectinib and 71% after brigatinib. The G1202R mutation was the most common after the second-generation drugs. Without an ALK mutation, other changes were seen, including a shift to a mesenchymal appearance in 5 of 12 ceritinib-resistant specimens. Of six cell lines grown from ceritinib-resistant patients, lorlatinib inhibited the three with ALK mutations and not the three without.",
+    "whatItMeans": "After a second-generation ALK drug stops working, testing the tumour again for ALK mutations tells whether it is likely to still depend on ALK. The link to lorlatinib response was shown here in cells, not in treated patients.",
+    "findings": [
+     "ALK resistance mutations: 20% after crizotinib; 54% after ceritinib, 53% after alectinib, 71% after brigatinib (56% pooled; P = 0.0002 against crizotinib).",
+     "G1202R: 2% after crizotinib, 21% after ceritinib, 29% after alectinib.",
+     "6 of 48 second-generation-resistant specimens had two or more ALK mutations.",
+     "Lorlatinib inhibited 3 of 6 patient-derived cell lines, exactly those with ALK mutations."
+    ],
+    "caveats": [
+     "Retrospective; biopsies come only from patients whose disease could be sampled.",
+     "Small cohorts for alectinib and brigatinib, and one biopsy may miss differences between tumour sites.",
+     "Biopsies before treatment were mostly unavailable, so some changes cannot be proven to be acquired.",
+     "No meaningful link between biopsy findings and response to later treatment could be drawn.",
+     "Lorlatinib sensitivity was tested in only six cell lines."
+    ],
+    "studyRole": "primary-report",
+    "paperType": "translational",
+    "participants": 83,
+    "biomarkerDefinitions": [
+     {
+      "name": "ALK resistance mutations in the biopsy taken at progression",
+      "method": "Targeted next-generation sequencing (MGH panel or FoundationOne) or Sanger sequencing of the ALK kinase domain",
+      "specimen": "Progressing lesion or effusion",
+      "timepoint": "At progression",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "experimentalModels": [
+     {
+      "system": "cell-line",
+      "name": "Ba/F3 cells expressing EML4-ALK resistance mutants"
+     },
+     {
+      "system": "ex-vivo-patient-cells",
+      "name": "Six ceritinib-resistant patient-derived cell lines"
+     }
+    ]
+   },
+   "add": {
+    "cancers": [
+     "nsclc",
+     "alk-positive-nsclc"
+    ],
+    "drugs": [
+     "crizotinib",
+     "ceritinib",
+     "alectinib",
+     "brigatinib",
+     "lorlatinib"
+    ],
+    "targets": [
+     "alk"
+    ]
+   }
+  },
+  "paper-kozono-j-thorac-oncol": {
+   "pmid": "39111731",
+   "replace": {
+    "tldr": "Gene testing of 1,672 tumours from people with previously treated squamous lung cancer found that about four in five carried a change that matched one of the biomarker-based treatment studies, though carrying such a change did not go with longer or shorter survival.",
+    "summary": "Genomic analysis of the screening stage of Lung-MAP S1400. Of 1,864 patients enrolled to screening between 2014 and 2019, 1,672 had successful sequencing of 313 cancer-related genes. TP53 was altered by short variants in 90.0%, LRP1B in 41.4%, MLL2 in 35.6% and CDKN2A in 26.8%. 79.2% had an alteration listed in a sub-study biomarker definition and 28.7% could have qualified for more than one. NFE2L2 and KEAP1 changes tended not to occur together with PARP4 changes, and having a short variant in NFE2L2 or KEAP1 was associated with shorter survival.",
+    "whatItMeans": "This is a large reference description of which genes are altered in advanced squamous lung cancer. A matching alteration made a person eligible for a sub-study; it does not show that the matched drug works. The PARP4 finding is a lead for laboratory work.",
+    "findings": [
+     "Sequencing succeeded in 1,672 of 1,841 patients with tissue submitted (90.8%).",
+     "TP53 short variants in 90.0%, LRP1B 41.4%, MLL2 35.6%, CDKN2A 26.8%, FAT3 25.8%.",
+     "79.2% had an alteration relevant to a sub-study; 28.7% were eligible for more than one.",
+     "PARP4 short variants in 14.8% against 3.0% in The Cancer Genome Atlas squamous tumours.",
+     "NFE2L2 or KEAP1 short variants were associated with poorer survival (P = 0.016)."
+    ],
+    "caveats": [
+     "DNA panel only; no RNA, and not all research-panel genes (including PARP4) are on the commercial test.",
+     "Comparisons with The Cancer Genome Atlas are confounded by earlier stage and different methods.",
+     "Survival associations are observational.",
+     "The deposited text is an unedited accepted manuscript.",
+     "Funded by the US National Institutes of Health with drug-company support through the Foundation for the NIH."
+    ],
+    "paperType": "observational",
+    "studyRole": "secondary-analysis",
+    "participants": 1672,
+    "analysisTiming": {
+     "medianFollowUpMonths": 7.9,
+     "spread": {
+      "type": "range",
+      "lower": 0,
+      "upper": 50.0
+     },
+     "method": "not-stated",
+     "population": "1,672 sequenced patients"
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "Tumour gene alterations on the FoundationOne research panel",
+      "method": "Hybrid-capture sequencing of exons and introns of 313 genes (FoundationOne research assay)",
+      "panelSize": 313,
+      "specimen": "Archival or fresh formalin-fixed paraffin-embedded tumour",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "cohorts": [
+     {
+      "name": "Lung-MAP S1400 sequenced patients",
+      "role": "study-cohort",
+      "from": "Lung-MAP S1400 (NCT02154490)",
+      "n": 1672
+     },
+     {
+      "name": "TCGA lung squamous cell carcinoma",
+      "role": "comparison",
+      "from": "The Cancer Genome Atlas",
+      "n": 495
+     }
+    ],
+    "fundedBy": {
+     "sources": [
+      "US National Institutes of Health",
+      "AbbVie",
+      "Amgen",
+      "AstraZeneca",
+      "Bristol Myers Squibb",
+      "Genentech",
+      "Pfizer"
+     ],
+     "industry": true
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "trials": [
+     "lung-map"
+    ]
+   }
+  },
+  "paper-luminosity-j-clin-oncol-2024": {
+   "pmid": "38843488",
+   "replace": {
+    "tldr": "Telisotuzumab vedotin, an antibody carrying a toxin to the c-Met protein, shrank tumours in about three in ten people with previously treated lung cancer whose tumours made a lot of c-Met, more often when the level was highest. Nerve damage was the main side effect and a few people had serious lung inflammation.",
+    "summary": "LUMINOSITY, a nonrandomized two-stage phase 2 study. In 161 efficacy-evaluable patients with nonsquamous, EGFR-wildtype non-small-cell lung cancer overexpressing c-Met, the response rate by independent central review was 28.6% (95% CI 21.7 to 36.2): 34.6% with high and 22.9% with intermediate levels. Median response lasted 8.3 months, median progression-free survival was 5.7 months and median overall survival 14.5 months. Among 172 treated, treatment-related adverse events of grade 3 or higher occurred in 27.9%, peripheral sensory neuropathy in 30.2%, and adjudicated interstitial lung disease in 9.9%, with three grade 5 cases. The squamous and EGFR-mutant cohorts stopped for futility (response 10.7% and 11.4%).",
+    "whatItMeans": "Tumour c-Met protein level selects a group in which this drug has activity. There was no comparison group, so it does not show the drug is better than the standard options; that needs a randomized trial.",
+    "findings": [
+     "Response 28.6% overall; 34.6% with c-Met high and 22.9% with c-Met intermediate.",
+     "Median response duration 8.3 months, progression-free survival 5.7 months, overall survival 14.5 months.",
+     "23.6% of prescreened nonsquamous EGFR-wildtype samples overexpressed c-Met and 13.5% were c-Met high.",
+     "Grade 3 or higher treatment-related adverse events in 27.9%; 21.5% stopped treatment for related events.",
+     "Adjudicated interstitial lung disease in 9.9%, including three grade 5 events."
+    ],
+    "caveats": [
+     "No comparator arm.",
+     "The groups with high and intermediate c-Met were not tested against each other.",
+     "The cutoff for overexpression was derived from earlier phase 1 data.",
+     "Results for the 1.6 mg/kg dose cohort were not reported here.",
+     "AbbVie funded the study and took part in design, analysis, interpretation and approval of the manuscript."
+    ],
+    "paperType": "nonrandomized-trial",
+    "studyRole": "primary-report",
+    "analysisTiming": {
+     "dataCutoff": "2023-09-28",
+     "medianFollowUpMonths": 19.3,
+     "method": "not-stated",
+     "population": "c-Met overexpression total"
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "c-Met protein overexpression by immunohistochemistry",
+      "method": "Immunohistochemistry with the MET SP44 clinical trial assay on archival or post-progression tissue",
+      "technologyId": "histopathology-ihc",
+      "specimen": "Tumour tissue",
+      "positivity": "Nonsquamous: 25% or more of tumour cells with 3+ membrane staining (high 50% or more); squamous: 75% or more at any intensity",
+      "cutoffBasis": "data-derived"
+     }
+    ],
+    "endpoints": [
+     {
+      "name": "Overall response rate by independent central review",
+      "role": "primary",
+      "endpointType": "surrogate",
+      "definition": "Confirmed complete or partial response per RECIST 1.1",
+      "definedBy": "prespecified"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    },
+    "fundedBy": {
+     "sources": [
+      "AbbVie"
+     ],
+     "industry": true,
+     "sponsorRole": {
+      "involved": true,
+      "roles": [
+       "design",
+       "data-collection",
+       "analysis",
+       "writing"
+      ]
+     }
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "telisotuzumab-vedotin"
+    ],
+    "targets": [
+     "met"
+    ],
+    "technologies": [
+     "adc",
+     "histopathology-ihc"
+    ]
+   }
+  },
+  "paper-nct02864992-jama-oncol-2023-update": {
+   "pmid": "37270698",
+   "replace": {
+    "tldr": "With longer follow-up of 313 people, the pill tepotinib shrank tumours in about half of those with lung cancer driven by a MET exon 14 skipping change, more often and for longer in people not treated before. Leg or arm swelling was very common.",
+    "summary": "Long-term analysis of cohorts A and C of VISION, a single-arm, open-label phase 2 study of tepotinib 500 mg daily in advanced non-small-cell lung cancer with MET exon 14 skipping found in tumour tissue or blood. Response by independent review was 51.4% overall (95% CI 45.8 to 57.1), 57.3% in 164 untreated and 45.0% in 149 previously treated patients. Median response lasted 46.4 and 12.6 months, and median overall survival was 21.3 and 19.3 months. Treatment-related adverse events of grade 3 or higher occurred in 34.8%; 14.7% stopped for treatment-related events.",
+    "whatItMeans": "Tepotinib produces responses in this group at any line, longest when used first. There is no comparison arm, so it cannot show it is better than chemotherapy or immunotherapy.",
+    "findings": [
+     "Response 51.4% overall; 57.3% untreated and 45.0% previously treated.",
+     "Median response duration 18.0 months overall: 46.4 untreated and 12.6 previously treated.",
+     "Median overall survival 19.6 months overall: 21.3 untreated and 19.3 previously treated.",
+     "Response among liquid-biopsy-positive patients was similar, with a trend to shorter duration and survival.",
+     "Peripheral edema in 67.1% (11.2% grade 3 or higher)."
+    ],
+    "caveats": [
+     "No comparator; comparisons between untreated and previously treated patients, or between blood and tissue detection, are not randomized.",
+     "The two biopsy groups overlap: some patients were positive by both.",
+     "Intracranial results rest on 15 patients, with an earlier data cutoff.",
+     "The main table's overall-column 12 and 24 month survival rates (72% and 48%) do not agree with the rates for the two cohorts in the supplement, so they are not recorded here."
+    ],
+    "paperType": "nonrandomized-trial",
+    "studyRole": "updated-analysis",
+    "participants": 313,
+    "analysisTiming": {
+     "dataCutoff": "2022-11-20",
+     "medianFollowUpMonths": 32.6,
+     "spread": {
+      "type": "range",
+      "lower": 0.3,
+      "upper": 71.9
+     },
+     "method": "not-stated",
+     "population": "Cohorts A and C"
+    },
+    "biomarkerDefinitions": [
+     {
+      "name": "MET exon 14 skipping detected by tissue or liquid biopsy",
+      "method": "Next-generation sequencing of tumour tissue (T) or circulating tumour DNA from blood (L)",
+      "positivity": "MET exon 14 skipping alteration detected",
+      "cutoffBasis": "qualitative"
+     }
+    ],
+    "safetyReporting": {
+     "status": "tabulated"
+    }
+   },
+   "add": {
+    "cancers": [
+     "nsclc"
+    ],
+    "drugs": [
+     "tepotinib"
+    ],
+    "targets": [
+     "met"
+    ],
+    "technologies": [
+     "liquid-biopsy"
+    ]
+   }
+  }
+ },
+ "trials": {
+  "pacific": {
+   "sourcePmids": [
+    "35108059"
+   ],
+   "sourceTexts": [
+    "Patients were randomly assigned (2:1), stratified by age (< 65 v ≥ 65 years), sex, and smoking history (current or former smoker v never smoked), to durvalumab (10 mg/kg intravenously) or placebo, administered once every 2 weeks for up to 12 months;",
+    "including 264 of 476 (55.5%) and 155 of 237 (65.4%) patients who were randomly assigned to durvalumab and placebo, respectively"
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "2:1",
+     "stratifiedBy": [
+      "age (<65 vs 65 or older)",
+      "sex",
+      "smoking history"
+     ]
+    },
+    "arms": [
+     {
+      "name": "Durvalumab",
+      "role": "experimental",
+      "n": 476,
+      "regimen": [
+       {
+        "agent": "durvalumab",
+        "drugId": "durvalumab",
+        "dose": "10 mg/kg",
+        "route": "intravenous",
+        "schedule": "every 2 weeks",
+        "duration": "up to 12 months"
+       }
+      ]
+     },
+     {
+      "name": "Placebo",
+      "role": "placebo-comparator",
+      "n": 237,
+      "regimen": [
+       {
+        "agent": "placebo",
+        "schedule": "every 2 weeks",
+        "duration": "up to 12 months"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "convert": {
+   "sourcePmids": [
+    "28642008"
+   ],
+   "sourceTexts": [
+    "Patients were randomly assigned (1:1) to one of the two treatment groups (twice-daily vs once-daily radiotherapy). Allocation to treatment group was done by phone call or fax from the recruiting centre to the Manchester Academic Health Science Centre Trials Coordination Unit. The allocation method used was minimisation with a random element using a bespoke computer application. The factors controlled for in the allocation were institution, planned number of chemotherapy cycles (four vs six), and performance status (0–1 vs 2).",
+    "Patients and investigators were not masked to treatment allocation.",
+    "Patients were randomly assigned to receive radiotherapy either twice-daily (45 Gy in 30 twice-daily fractions of 1·5 Gy, with a minimum of 6 h between fractions, over 19 days, on 5 consecutive days a week) or once-daily (66 Gy in 33 daily fractions of 2 Gy over 45 days, on 5 consecutive days a week), concurrently with chemotherapy.",
+    "Chemotherapy was started within 4 weeks of randomisation and consisted of four to six cycles of cisplatin and etoposide every 3 weeks in both groups (etoposide 100 mg/m2 intravenously on days 1–3 and cisplatin 75 mg/m2 intravenously on day 1, or etoposide 100 mg/m2 intravenously on days 1–3 and cisplatin 25 mg/m2 intravenously on days 1–3).",
+    "The number of events required to detect a hazard ratio (HR) for death of 0·7 with an α level (two-sided) of 0·05 and 80% power (ie, an increase in 2-year survival from 44% in the twice-daily radiotherapy group to 56% in the once-daily radiotherapy group) was 247. An additional 5% was added to the sample size of 506 patients to allow for ineligible patients, giving a total recruitment target of 532 patients.",
+    "We randomly assigned 274 patients to receive twice-daily chemoradiotherapy and 273 to receive once-daily chemoradiotherapy."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label",
+     "designType": "parallel",
+     "stratifiedBy": [
+      "institution",
+      "planned chemotherapy cycles (four vs six)",
+      "performance status (0 to 1 vs 2)"
+     ],
+     "assignmentNote": "Minimisation with a random element."
+    },
+    "arms": [
+     {
+      "name": "Twice-daily radiotherapy",
+      "role": "active-comparator",
+      "n": 274,
+      "regimen": [
+       {
+        "agent": "thoracic radiotherapy",
+        "dose": "45 Gy in 30 fractions of 1.5 Gy",
+        "schedule": "twice daily, 5 days a week",
+        "duration": "19 days"
+       },
+       {
+        "agent": "cisplatin",
+        "drugId": "cisplatin",
+        "schedule": "every 3 weeks",
+        "duration": "4 to 6 cycles"
+       },
+       {
+        "agent": "etoposide",
+        "drugId": "etoposide",
+        "dose": "100 mg/m2 days 1 to 3",
+        "schedule": "every 3 weeks"
+       }
+      ]
+     },
+     {
+      "name": "Once-daily radiotherapy",
+      "role": "experimental",
+      "n": 273,
+      "regimen": [
+       {
+        "agent": "thoracic radiotherapy",
+        "dose": "66 Gy in 33 fractions of 2 Gy",
+        "schedule": "once daily, 5 days a week",
+        "duration": "45 days"
+       },
+       {
+        "agent": "cisplatin",
+        "drugId": "cisplatin",
+        "schedule": "every 3 weeks",
+        "duration": "4 to 6 cycles"
+       },
+       {
+        "agent": "etoposide",
+        "drugId": "etoposide",
+        "dose": "100 mg/m2 days 1 to 3",
+        "schedule": "every 3 weeks"
+       }
+      ]
+     }
+    ],
+    "sampleSize": {
+     "target": 532,
+     "powerPercent": 80,
+     "alpha": 0.05,
+     "sidedness": "two-sided",
+     "assumption": "HR 0.7; 2-year survival from 44% with twice-daily to 56% with once-daily radiotherapy",
+     "design": "Superiority, 247 events"
+    }
+   }
+  },
+  "calgb-140503": {
+   "sourcePmids": [
+    "36780674"
+   ],
+   "sourceTexts": [
+    "Once intraoperative eligibility (as described above) was confirmed, patients underwent randomization (in a 1:1 ratio) to either sublobar resection or lobar resection on the basis of a permuted-block randomization scheme with stratification according to radiographic tumor size (<1 cm, 1 to 1.5 cm or >1.5 to 2.0 cm), histologic type (squamous-cell carcinoma, adenocarcinoma, or other), and smoking status (never, former, or current).",
+    "The trial was designed to have approximately 80% power with 351 events of disease recurrence or death to reject the null hypothesis that the hazard ratio after sublobar resection as compared with after lobectomy is less than 1.306 by stratified log-rank test for noninferiority at a one-sided significance level of 5%",
+    "A total of 697 patients (64.5%) met preoperative and intraoperative eligibility criteria and were randomly assigned to undergo either sublobar resection (340 patients) or lobar resection (357 patients)",
+    "Trial-group assignments were not concealed to patients, surgeons, nurses, data managers, or statisticians. The type of sublobar resection (wedge resection or segmentectomy) and the choice of surgical approach (thoracotomy vs. video- or robotic-assisted thoracoscopic surgery) was at the surgeon’s discretion."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label",
+     "stratifiedBy": [
+      "radiographic tumour size",
+      "histologic type",
+      "smoking status"
+     ]
+    },
+    "arms": [
+     {
+      "name": "Sublobar resection",
+      "role": "experimental",
+      "kind": "procedure",
+      "n": 340,
+      "description": "Wedge resection or anatomical segmentectomy"
+     },
+     {
+      "name": "Lobar resection",
+      "role": "active-comparator",
+      "kind": "procedure",
+      "n": 357,
+      "description": "Lobectomy"
+     }
+    ],
+    "sampleSize": {
+     "powerPercent": 80,
+     "sidedness": "one-sided",
+     "margin": 1.306,
+     "marginScale": "hazard-ratio",
+     "design": "Non-inferiority for disease-free survival, planned for 351 events"
+    }
+   }
+  },
+  "keynote-671": {
+   "sourcePmids": [
+    "37272513"
+   ],
+   "sourceTexts": [
+    "In this double-blind, placebo-controlled, phase 3 study, randomization was performed centrally using an interactive response system. Participants were stratified by stage (II vs III), PD-L1 tumor proportion score (<50% vs ≥50% based on PD-L1 IHC 22C3 pharmDx [Agilent Technologies]), histology (squamous vs nonsquamous), and geographic region (east Asia vs not east Asia) and randomized (1:1) to receive pembrolizumab or placebo. Neoadjuvant therapy comprised four cycles of pembrolizumab (200 mg) or placebo given intravenously once every 3 weeks plus cisplatin and gemcitabine (squamous histology) or cisplatin and pemetrexed (nonsquamous histology)",
+    "Adjuvant therapy was to be initiated no sooner than 4 weeks and no later than 12 weeks after surgery and comprised pembrolizumab (200 mg) or placebo given intravenously once every 3 weeks for up to 13 additional cycles.",
+    "1364 participants were screened and 797 were randomized to treatment with neoadjuvant pembrolizumab plus chemotherapy followed by surgery and adjuvant pembrolizumab (pembrolizumab group; n = 397) or with neoadjuvant placebo plus chemotherapy followed by surgery and adjuvant placebo (placebo group; n = 400)"
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "double-blind",
+     "stratifiedBy": [
+      "stage (II vs III)",
+      "PD-L1 tumour proportion score (<50% vs 50% or more)",
+      "histology (squamous vs nonsquamous)",
+      "region (east Asia vs not)"
+     ]
+    },
+    "arms": [
+     {
+      "name": "Pembrolizumab with cisplatin-based chemotherapy, surgery, pembrolizumab",
+      "role": "experimental",
+      "n": 397,
+      "regimen": [
+       {
+        "agent": "pembrolizumab",
+        "drugId": "pembrolizumab",
+        "dose": "200 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks",
+        "duration": "4 neoadjuvant cycles and up to 13 adjuvant cycles"
+       },
+       {
+        "agent": "cisplatin",
+        "drugId": "cisplatin",
+        "timing": "neoadjuvant",
+        "duration": "4 cycles"
+       },
+       {
+        "agent": "gemcitabine (squamous) or pemetrexed (nonsquamous)",
+        "timing": "neoadjuvant"
+       }
+      ]
+     },
+     {
+      "name": "Placebo with cisplatin-based chemotherapy, surgery, placebo",
+      "role": "placebo-comparator",
+      "n": 400,
+      "regimen": [
+       {
+        "agent": "placebo",
+        "schedule": "every 3 weeks",
+        "duration": "4 neoadjuvant cycles and up to 13 adjuvant cycles"
+       },
+       {
+        "agent": "cisplatin",
+        "drugId": "cisplatin",
+        "timing": "neoadjuvant",
+        "duration": "4 cycles"
+       },
+       {
+        "agent": "gemcitabine (squamous) or pemetrexed (nonsquamous)",
+        "timing": "neoadjuvant"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "nct05061550": {
+   "sourcePmids": [
+    "40450142"
+   ],
+   "sourceTexts": [
+    "Arm 1 consisted of neoadjuvant durvalumab (1,500 mg intravenously (i.v.) every 3 weeks (Q3W)), oleclumab (3,000 mg i.v. Q3W) and platinum-doublet chemotherapy for four cycles (Extended Data Table 1), followed by surgery and adjuvant durvalumab and oleclumab Q4W for up to 1 year.",
+    "Arm 2 consisted of neoadjuvant durvalumab (1,500 mg i.v. Q3W), monalizumab (1,500 mg i.v. Q3W) and platinum-doublet chemotherapy for four cycles, followed by surgery and adjuvant durvalumab plus monalizumab Q4W for up to 1 year.",
+    "Arm 4 consisted of neoadjuvant durvalumab (1,500 mg i.v. Q3W), Dato-DXd (6 mg kg–1 body weight i.v. Q3W) and single-agent platinum chemotherapy for four cycles, followed by surgery and adjuvant durvalumab Q4W for up to 1 year.",
+    "We planned that up to 70 eligible patients per arm would undergo randomization in the ITT population. The sample size was not based on type I error and power considerations.",
+    "202 patients were randomized to three arms: 76 to durvalumab plus oleclumab plus chemotherapy (Arm 1), 72 to durvalumab plus monalizumab plus chemotherapy (Arm 2) and 54 to durvalumab plus Dato-DXd plus chemotherapy (Arm 4)."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "masking": "open-label",
+     "designType": "adaptive-platform",
+     "stratifiedBy": [
+      "baseline PD-L1 expression (<1% vs 1% or more)"
+     ],
+     "assignmentNote": "Dynamically changing allocation ratio; when only one arm was enrolling all patients were allocated to it."
+    },
+    "arms": [
+     {
+      "name": "Arm 1: durvalumab, oleclumab, chemotherapy",
+      "role": "experimental",
+      "n": 76,
+      "regimen": [
+       {
+        "agent": "durvalumab",
+        "drugId": "durvalumab",
+        "dose": "1,500 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks before surgery, every 4 weeks after, up to 1 year"
+       },
+       {
+        "agent": "oleclumab",
+        "dose": "3,000 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks"
+       },
+       {
+        "agent": "platinum-doublet chemotherapy",
+        "duration": "4 cycles",
+        "timing": "neoadjuvant"
+       }
+      ]
+     },
+     {
+      "name": "Arm 2: durvalumab, monalizumab, chemotherapy",
+      "role": "experimental",
+      "n": 72,
+      "regimen": [
+       {
+        "agent": "durvalumab",
+        "drugId": "durvalumab",
+        "dose": "1,500 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks before surgery, every 4 weeks after, up to 1 year"
+       },
+       {
+        "agent": "monalizumab",
+        "dose": "1,500 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks"
+       },
+       {
+        "agent": "platinum-doublet chemotherapy",
+        "duration": "4 cycles",
+        "timing": "neoadjuvant"
+       }
+      ]
+     },
+     {
+      "name": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+      "role": "experimental",
+      "n": 54,
+      "regimen": [
+       {
+        "agent": "durvalumab",
+        "drugId": "durvalumab",
+        "dose": "1,500 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks before surgery, every 4 weeks after, up to 1 year"
+       },
+       {
+        "agent": "datopotamab deruxtecan",
+        "dose": "6 mg per kg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks"
+       },
+       {
+        "agent": "single-agent platinum chemotherapy",
+        "duration": "4 cycles",
+        "timing": "neoadjuvant"
+       }
+      ]
+     }
+    ],
+    "sampleSize": {
+     "powered": false,
+     "design": "Up to 70 randomized patients per arm from a model-based drug development approach, not type I error or power"
+    }
+   }
+  },
+  "keynote-407": {
+   "sourcePmids": [
+    "36735893"
+   ],
+   "sourceTexts": [
+    "Patients were randomly assigned 1:1 to pembrolizumab 200 mg or placebo once every 3 weeks plus carboplatin area under the curve 6 mg/mL/min plus paclitaxel 200 mg/m2 or nab-paclitaxel 100 mg/m2 on days 1, 8, and 15 once every 3 weeks for four cycles, followed by pembrolizumab 200 mg or placebo per initially assigned treatment until completion of 35 cycles, progressive disease (PD), unacceptable adverse event (AE), or patient withdrawal. Eligible patients in the placebo plus chemotherapy group with confirmed PD per blinded independent central review (BICR) could cross over to pembrolizumab monotherapy for up to 35 cycles.",
+    "There were 559 patients in the intention-to-treat (ITT) population (pembrolizumab plus chemotherapy, n = 278; placebo plus chemotherapy, n = 281)."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1"
+    },
+    "arms": [
+     {
+      "name": "Pembrolizumab plus chemotherapy",
+      "role": "experimental",
+      "n": 278,
+      "regimen": [
+       {
+        "agent": "pembrolizumab",
+        "dose": "200 mg",
+        "schedule": "every 3 weeks",
+        "duration": "up to 35 cycles"
+       },
+       {
+        "agent": "carboplatin",
+        "drugId": "carboplatin",
+        "dose": "AUC 6",
+        "duration": "4 cycles"
+       },
+       {
+        "agent": "paclitaxel or nab-paclitaxel",
+        "dose": "200 mg/m2 every 3 weeks, or 100 mg/m2 weekly",
+        "duration": "4 cycles"
+       }
+      ]
+     },
+     {
+      "name": "Placebo plus chemotherapy",
+      "role": "placebo-comparator",
+      "n": 281,
+      "regimen": [
+       {
+        "agent": "placebo",
+        "dose": "200 mg",
+        "schedule": "every 3 weeks",
+        "duration": "up to 35 cycles"
+       },
+       {
+        "agent": "carboplatin",
+        "drugId": "carboplatin",
+        "dose": "AUC 6",
+        "duration": "4 cycles"
+       },
+       {
+        "agent": "paclitaxel or nab-paclitaxel",
+        "dose": "200 mg/m2 every 3 weeks, or 100 mg/m2 weekly",
+        "duration": "4 cycles"
+       }
+      ],
+      "crossover": {
+       "allowed": true,
+       "trigger": "Confirmed progression by blinded independent central review"
+      }
+     }
+    ]
+   }
+  },
+  "rtog-0617": {
+   "sourcePmids": [
+    "25601342"
+   ],
+   "sourceTexts": [
+    "We randomly assigned (1:1:1:1) eligible patients to one of four treatment groups: 60 Gy versus 74 Gy with concurrent and consolidation chemotherapy, with or without cetuximab. Treatment groups were assigned with the permuted block randomisation scheme described by Zelen11 and stratified by radiotherapy technique (three dimensional conformal radiotherapy vs intensity-modulated radiation therapy), Zubrod performance status at the time of enrollment (0 vs 1), use of PET during tumour staging (no vs yes), and histology (squamous vs non-squamous).",
+    "Treatment group assignments, once allocated, were not masked.",
+    "The trial was a two-by-two factorial design, with radiation therapy dose as one treatment factor and cetuximab as the other. A log-rank test for each factor at one-sided α of 0·0125 (α of 0·0250 for both factors to account for multiple comparisons) would yield statistical power of 80% to detect an improvement in median overall survival from 17·1 months to 24 months after 339 deaths were reported from a sample of 500 patients."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1:1:1",
+     "masking": "open-label",
+     "designType": "factorial",
+     "factors": [
+      {
+       "name": "Radiotherapy dose",
+       "levels": [
+        "60 Gy",
+        "74 Gy"
+       ]
+      },
+      {
+       "name": "Cetuximab",
+       "levels": [
+        "with",
+        "without"
+       ]
+      }
+     ],
+     "stratifiedBy": [
+      "radiotherapy technique (3D conformal vs IMRT)",
+      "Zubrod performance status",
+      "PET staging",
+      "histology (squamous vs non-squamous)"
+     ]
+    },
+    "sampleSize": {
+     "target": 500,
+     "powerPercent": 80,
+     "alpha": 0.0125,
+     "sidedness": "one-sided",
+     "assumption": "Median overall survival from 17.1 months to 24 months after 339 deaths",
+     "design": "2 by 2 factorial"
+    }
+   }
+  },
+  "quartz": {
+   "sourcePmids": [
+    "27604504"
+   ],
+   "sourceTexts": [
+    "Participants were randomly assigned (1:1) to receive either optimal supportive care (OSC) plus WBRT or OSC alone. Allocation to treatment group was done by a phone call (made almost exclusively by the research nurse, who then usually followed up the patient) from the hospital to the Medical Research Council Clinical Trials Unit at University College London using a minimisation programme with a random element and stratification by centre, KPS, gender, status of brain metastases (newly diagnosed or progressive disease), and status of primary lung cancer (absent, controlled, or uncontrolled).",
+    "WBRT was defined as 20 Gy in five daily fractions ideally given over 5–8 days with a 4–8 MV linear accelerator with two parallel opposed fields, commenced as soon as was practical after randomisation.",
+    "Treatment with OSC alone was considered non-inferior if it was no more than 7 QALY days worse than treatment with WBRT plus OSC, which required 534 patients (80% power, 5% [one-sided] significance level).",
+    "538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269)."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label",
+     "designType": "parallel",
+     "stratifiedBy": [
+      "centre",
+      "Karnofsky performance status",
+      "sex",
+      "status of brain metastases",
+      "status of primary lung cancer"
+     ],
+     "assignmentNote": "Minimisation with a random element."
+    },
+    "arms": [
+     {
+      "name": "Supportive care plus whole-brain radiotherapy",
+      "role": "active-comparator",
+      "n": 269,
+      "regimen": [
+       {
+        "agent": "whole-brain radiotherapy",
+        "dose": "20 Gy in five daily fractions",
+        "duration": "5 to 8 days"
+       },
+       {
+        "agent": "dexamethasone",
+        "drugId": "dexamethasone",
+        "route": "oral"
+       }
+      ]
+     },
+     {
+      "name": "Supportive care alone",
+      "role": "experimental",
+      "n": 269,
+      "description": "Optimal supportive care including dexamethasone, without whole-brain radiotherapy",
+      "regimen": [
+       {
+        "agent": "dexamethasone",
+        "drugId": "dexamethasone",
+        "route": "oral"
+       }
+      ]
+     }
+    ],
+    "sampleSize": {
+     "target": 534,
+     "powerPercent": 80,
+     "sidedness": "one-sided",
+     "margin": 7,
+     "marginScale": "difference",
+     "design": "Non-inferiority on quality-adjusted life days"
+    }
+   },
+   "replace": {
+    "tldr": "In QUARTZ, adding whole-brain radiotherapy to supportive care made little measurable difference to survival or quality of life for lung cancer patients whose brain metastases could not be treated with surgery or radiosurgery, though the trial did not formally prove that leaving it out is no worse.",
+    "summary": "QUARTZ randomised 538 patients with non-small-cell lung cancer and brain metastases unsuitable for resection or stereotactic radiosurgery to optimal supportive care with dexamethasone, with or without whole-brain radiotherapy (20 Gy in five fractions). Quality-adjusted life-years (46.4 vs 41.7 days) and overall survival (9.2 vs 8.5 weeks) were similar, but the 90% confidence interval for the quality-adjusted difference includes the prespecified non-inferiority margin of 7 days, so non-inferiority was not demonstrated (Mulvenna and colleagues, Lancet 2016). The authors concluded that whole-brain radiotherapy provides little additional clinically significant benefit for this group.",
+    "result": "Quality-adjusted life-years 46.4 vs 41.7 days (90% CI of the difference includes the 7-day non-inferiority margin); overall survival 9.2 vs 8.5 weeks."
+   }
+  },
+  "nct03178552": {
+   "sourcePmids": [
+    "35995953"
+   ],
+   "sourceTexts": [
+    "Patients were randomized 1:1 by a stratified permuted-block randomization procedure via interactive voice or Web-based response system to receive atezolizumab 1,200 mg intravenously (IV) every 3 weeks until disease progression or loss of clinical benefit, or platinum-based chemotherapy every 3 weeks for four or six cycles per local standard of care.",
+    "Cohort C used a randomized, Phase 3 trial design. The study protocol",
+    "However, patients were stratified by investigator-reported tissue availability.",
+    "Patients were also stratified by bTMB cutoff (bTMB ≥16 (13.6 mut Mb–1) versus between bTMB ≥10 and bTMB <16), ECOG PS (1 versus 0) and histology (nonsquamous versus squamous).",
+    "472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1).",
+    "Cohort C used a randomized, Phase 3 trial design.",
+    "an open-label, global, multicohort trial"
+   ],
+   "facts": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label",
+     "stratifiedBy": [
+      "investigator-reported tissue availability",
+      "blood tumour mutational burden cutoff",
+      "ECOG performance status",
+      "histology"
+     ]
+    },
+    "arms": [
+     {
+      "name": "Cohort C: atezolizumab",
+      "role": "experimental",
+      "n": 234,
+      "regimen": [
+       {
+        "agent": "atezolizumab",
+        "drugId": "atezolizumab",
+        "dose": "1,200 mg",
+        "route": "intravenous",
+        "schedule": "every 3 weeks",
+        "duration": "until disease progression or loss of clinical benefit"
+       }
+      ]
+     },
+     {
+      "name": "Cohort C: platinum-based chemotherapy",
+      "role": "active-comparator",
+      "n": 237,
+      "regimen": [
+       {
+        "agent": "cisplatin or carboplatin with pemetrexed (nonsquamous) or gemcitabine (squamous)",
+        "schedule": "every 3 weeks for four or six cycles"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "luminosity": {
+   "sourcePmids": [
+    "38843488"
+   ],
+   "sourceTexts": [
+    "LUMINOSITY (ClinicalTrials.gov identifier: NCT03539536) is a phase II, multicenter, nonrandomized, two-stage study (Fig 1).",
+    "The selected population from stage I was to be expanded to a planned sample size of up to 160 efficacy-evaluable patients enrolled globally by the end of stage II to provide approximately 84% power to rule out a 25% ORR by the lower limit of 95% CI of the estimated ORR at study end, assuming the true ORR for Teliso-V to be 36%."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "non-randomized"
+    },
+    "sampleSize": {
+     "target": 160,
+     "powerPercent": 84,
+     "assumption": "Rule out a 25% response rate by the lower 95% limit, assuming a true rate of 36%"
+    }
+   }
+  },
+  "nct02864992": {
+   "sourcePmids": [
+    "37270698"
+   ],
+   "sourceTexts": [
+    "VISION (NCT02864992) was a phase 2, single-arm, open-label, multicenter nonrandomized clinical trial of tepotinib in patients with METex14-skipping advanced/metastatic NSCLC (cohorts A and C)."
+   ],
+   "facts": {
+    "allocation": {
+     "method": "non-randomized",
+     "designType": "single-arm",
+     "masking": "open-label"
+    }
+   }
+  }
+ }
+}

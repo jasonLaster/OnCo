@@ -63,6 +63,7 @@ import type { DrugInput, EntityInput, TargetInput } from "@/lib/schema";
 import { withDerivedCrossLinks } from "./cross-links-derived";
 import { applySpikeSupplements, mergeSpikeInto, spikeEntities, unappliedSpikeSupplements, unpatchedSpikeCancers } from "./spikes";
 import { applyMergeSupplements, unappliedMergeSupplements } from "./merged-records";
+import { applyFulltextReview, unappliedFulltextReviews } from "./fulltext-reviews-lung";
 import { failures } from "./failures";
 import { pipelineTrials } from "./pipeline-trials";
 import { groups } from "./groups";
@@ -899,7 +900,10 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   // drugs and papers other files own) come next; arrays append, scalars fill gaps.
   // Merge supplements (src/data/merged-records.ts): what a record retired as a duplicate carried and its survivor did
   // not. Applied on the same terms as a spike supplement, so retiring an id loses no relation.
-  const raw = withNewsweekRank(withCensusFillBacklinks(applyMergeSupplements(applySpikeSupplements(applyProstateReading(base.kind === "cancer" ? mergeSpikeInto(base) : base)))));
+  const withProstateReading = applyProstateReading(base.kind === "cancer" ? mergeSpikeInto(base) : base);
+  const supplemented = applyMergeSupplements(applySpikeSupplements(withProstateReading));
+  // A full-text review can correct claims inherited from a supplement.
+  const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
   const cited = citedPaperLinksWave7[raw.id];
@@ -1064,6 +1068,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   if (unpatched.length) throw new Error(`Spike patches name cancers that do not exist: ${unpatched.join(", ")}`);
   const orphanedMerges = unappliedMergeSupplements();
   if (orphanedMerges.length) throw new Error(`Merge supplements name records that do not exist: ${orphanedMerges.join(", ")}`);
+  const orphanedReviews = unappliedFulltextReviews();
+  if (orphanedReviews.length) throw new Error(`Full-text reviews name records that do not exist: ${orphanedReviews.join(", ")}`);
   const ids = new Set(RECORDS.map((r) => r.id));
   const strayEdu = Object.keys(patientEducationLinks).filter((id) => !ids.has(id));
   if (strayEdu.length) throw new Error(`Patient education links name records that do not exist: ${strayEdu.join(", ")}`);

@@ -24218,6 +24218,630 @@
     "text": "With respect to radical prostatectomy, patients with PSMA stage N1M0 (1-y rate, 6.5%) and M1 (1-y rate, 4.19%) were much less likely to undergo radical prostatectomy compared with N0M0 patients (19.1%).",
     "location": "Results, treatment patterns by PSMA findings"
    }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of any androgen deprivation therapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 1.58
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 1A (printed label)",
+    "text": "aHR 1.32 (95% CI 1.13-1.58)"
+   },
+   "subgroup": {
+    "definition": "Unfavorable intermediate risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 1, caption",
+    "text": "Supplemental Figure 1. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among unfavorable intermediate risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of an androgen receptor pathway inhibitor",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 2.36,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.35,
+    "upper": 4.03
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 1B (printed label)",
+    "text": "aHR 2.36 (95% CI 1.35-4.03)"
+   },
+   "subgroup": {
+    "definition": "Unfavorable intermediate risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 1, caption",
+    "text": "Supplemental Figure 1. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among unfavorable intermediate risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiotherapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.94,
+    "upper": 1.28
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 1C (printed label)",
+    "text": "aHR 1.09 (95% CI 0.94-1.28)"
+   },
+   "subgroup": {
+    "definition": "Unfavorable intermediate risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 1, caption",
+    "text": "Supplemental Figure 1. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among unfavorable intermediate risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radical prostatectomy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.79
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 1D (printed label)",
+    "text": "aHR 0.62 (95% CI 0.48-0.79)"
+   },
+   "subgroup": {
+    "definition": "Unfavorable intermediate risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 1, caption",
+    "text": "Supplemental Figure 1. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among unfavorable intermediate risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of any androgen deprivation therapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.02,
+    "upper": 1.48
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 2A (printed label)",
+    "text": "aHR 1.24 (95% CI 1.02-1.48)"
+   },
+   "subgroup": {
+    "definition": "High risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 2, caption",
+    "text": "Supplemental Figure 2. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of an androgen receptor pathway inhibitor",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.33,
+    "upper": 2.15
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 2B (printed label)",
+    "text": "aHR 1.69 (95% CI 1.33-2.15)"
+   },
+   "subgroup": {
+    "definition": "High risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 2, caption",
+    "text": "Supplemental Figure 2. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiotherapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.31
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 2C (printed label)",
+    "text": "aHR 1.09 (95% CI 0.89-1.31)"
+   },
+   "subgroup": {
+    "definition": "High risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 2, caption",
+    "text": "Supplemental Figure 2. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radical prostatectomy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 1.02
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 2D (printed label)",
+    "text": "aHR 0.78 (95% CI 0.54-1.02)"
+   },
+   "subgroup": {
+    "definition": "High risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 2, caption",
+    "text": "Supplemental Figure 2. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of any androgen deprivation therapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.31,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.03,
+    "upper": 1.67
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 3A (printed label)",
+    "text": "aHR 1.31 (95% CI 1.03-1.67)"
+   },
+   "subgroup": {
+    "definition": "Very high risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 3, caption",
+    "text": "Supplemental Figure 3. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among very high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Start of an androgen receptor pathway inhibitor",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.36,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 1.66
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 3B (printed label)",
+    "text": "aHR 1.36 (95% CI 1.13-1.66)"
+   },
+   "subgroup": {
+    "definition": "Very high risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 3, caption",
+    "text": "Supplemental Figure 3. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among very high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiotherapy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 1.13,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.59
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 3C (printed label)",
+    "text": "aHR 1.13 (95% CI 0.86-1.59)"
+   },
+   "subgroup": {
+    "definition": "Very high risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 3, caption",
+    "text": "Supplemental Figure 3. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among very high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radical prostatectomy",
+   "endpointType": "clinical",
+   "population": "U.S. veterans with newly diagnosed unfavourable intermediate, high or very high-risk prostate cancer, 2022 to 2023 (emulated trial)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "group": "Upfront PSMA PET staging",
+   "referenceGroup": "Conventional staging (99mTc bone scan and pelvic CT or MRI)",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 1.47
+   },
+   "adjustment": "adjusted",
+   "comparisonContext": {
+    "comparatorKind": "concurrent-nonrandomized",
+    "adjustment": {
+     "status": "weighted",
+     "method": "cloning, censoring and inverse weighting with weighted Cox regression; 95% CIs from bootstrap replicates",
+     "covariates": [
+      "age",
+      "comorbidity",
+      "rurality",
+      "area deprivation index",
+      "facility complexity and size",
+      "facility historical treatment patterns"
+     ]
+    },
+    "unmeasuredConfounders": [
+     "percentage of positive biopsy cores",
+     "early-adopter physician preferences",
+     "PSMA radiotracer used"
+    ],
+    "attributionLimit": "Observational emulation; unmeasured confounding may remain"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplemental Figure 3D (printed label)",
+    "text": "aHR 0.69 (95% CI 0.39-1.47)"
+   },
+   "subgroup": {
+    "definition": "Very high risk",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Supplemental Figure 3, caption",
+    "text": "Supplemental Figure 3. Primary analysis of the influence of upfront PSMA PET/CT staging on initial prostate cancer treatments among very high risk patients. Adjusted cumulative event curves for (A) Any ADT; (B) ARPI; (C) radiotherapy; (D) radical prostatectomy."
+   }
   }
  ],
  "41240091": [

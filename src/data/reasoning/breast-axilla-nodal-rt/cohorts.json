@@ -1,0 +1,21 @@
+[
+  { "id": "axrt-z1071", "trial": "acosog-z1071", "description": "Residual disease among cN1 cases with at least two sentinel nodes assessed against dissection." },
+  { "id": "axrt-tad", "trial": "targeted-axillary-dissection-md-anderson", "n": 50, "description": "Residual disease after targeted surgery followed by dissection.", "overlapsWith": ["axrt-clip"] },
+  { "id": "axrt-clip", "trial": "targeted-axillary-dissection-md-anderson", "n": 69, "description": "Residual disease in the sentinel and completion dissection analysis. Reassessing the clip uses the same specimens." },
+  { "id": "axrt-sentina", "n": 226, "description": "Arm C with residual disease for false negatives. Detection used a different denominator." },
+  { "id": "axrt-barrio", "n": 234, "description": "Single centre, cN1 to ycN0 with three or more negative sentinel nodes and no completion dissection." },
+  { "id": "axrt-oma", "n": 1144, "description": "OPBC-04 / EUBREAST-06 retrospective ypN0 cohort, no dissection after sentinel or targeted surgery." },
+  { "id": "axrt-icaro", "n": 583, "description": "OPBC-05 / ICARO retrospective ypN0(i+) cohort, with and without completion dissection." },
+  { "id": "axrt-senomac", "trial": "senomac", "n": 2540, "description": "Per-protocol sentinel macrometastases comparison." },
+  { "id": "axrt-sound", "trial": "sound", "n": 1405, "description": "Intention to treat after negative axillary ultrasound." },
+  { "id": "axrt-insema", "trial": "insema", "n": 4858, "description": "Per-protocol invasive disease-free survival with planned breast conservation." },
+  { "id": "axrt-b51", "trial": "nsabp-b51", "n": 1556, "description": "Primary event analysis across both breast operations. Enrolment was larger." },
+  { "id": "axrt-b51-tnbc", "trial": "nsabp-b51", "containedIn": "axrt-b51", "description": "Exploratory triple-negative subset of the primary analysis." },
+  { "id": "axrt-rapchem", "n": 838, "description": "Prospective registry, all risk groups eligible for five-year analysis." },
+  { "id": "axrt-supremo", "trial": "supremo", "description": "Intention-to-treat comparison of chest-wall irradiation after mastectomy." },
+  { "id": "axrt-ma20", "trial": "ma-20", "n": 1832, "description": "Whole-breast irradiation with or without regional irradiation." },
+  { "id": "axrt-eortc", "trial": "eortc-22922", "n": 4004, "description": "Randomised internal mammary and medial supraclavicular irradiation comparison." },
+  { "id": "axrt-dbcg", "n": 3089, "description": "Prospective comparison allocated by side of the primary tumour." },
+  { "id": "axrt-pmrt", "n": 1314, "description": "EBCTCG mastectomy analysis restricted to one to three positive nodes after axillary dissection." },
+  { "id": "axrt-nodes", "n": 12167, "description": "EBCTCG newer regional irradiation studies, including allocation by tumour side. Do not count as independent of contributing studies.", "overlapsWith": ["axrt-ma20", "axrt-eortc", "axrt-dbcg"] }
+]

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SituationSchema, situationGaps, within, type DimensionGap, type Situation } from "./situation";
+import { SituationOrUnionSchema, SituationSchema, situationBranches, situationGaps, within, type DimensionGap, type Situation } from "./situation";
 import type { ArgumentGraph } from "./argument";
 
 /**
@@ -31,7 +31,7 @@ export const DecisionOptionSchema = z.strictObject({
    * (e.g. DESTINY-Breast05: node-positive at surgery OR inoperable at diagnosis), which a single flat
    * conjunctive `Situation` cannot express.
    */
-  appliesTo: z.union([SituationSchema, z.array(SituationSchema).min(1)]),
+  appliesTo: SituationOrUnionSchema,
   /** Corpus drug ids given by this option (empty for observation or strategy-only options). */
   intervention: z.array(id).default([]),
   argumentsFor: z.array(DecisionArgumentSchema).default([]),
@@ -59,8 +59,7 @@ export const DecisionModelSchema = z.strictObject({
 export type DecisionModel = z.infer<typeof DecisionModelSchema>;
 export type DecisionModelInput = z.input<typeof DecisionModelSchema>;
 
-export const optionSituations = (o: DecisionOption): Situation[] =>
-  Array.isArray(o.appliesTo) ? o.appliesTo : [o.appliesTo];
+export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
 
 export type OptionEvaluation = {
   id: string;
@@ -81,10 +80,11 @@ export type OptionEvaluation = {
 export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, patient: Situation): OptionEvaluation[] {
   return model.options.map(opt => {
     const branches = optionSituations(opt);
-    const applies = branches.some(b => within(patient, b));
+    const applies = branches.some(b => within(patient, b, graph.cancerParents));
+    // A patient narrower than a branch is inside it on that dimension; only the other gaps stand in the way.
     const eligibilityGaps = applies
       ? []
-      : branches.map(b => situationGaps(b, patient)).sort((a, b) => a.length - b.length)[0] ?? [];
+      : branches.map(b => situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
     const summarize = (args: { claim: string; summary: string }[]) =>
       args.map(a => {

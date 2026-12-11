@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
-import { SituationSchema, situationGaps, type DimensionGap } from "./situation";
+import type { DecisionModel } from "./decision";
+import * as reasoner from "./reasoner";
+import { SituationSchema, SituationOrUnionSchema, cancerRelation, situationBranches, situationGaps, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
  * AN ARGUMENT GRAPH over publication results.
@@ -43,13 +45,19 @@ export type Endpoint = (typeof ENDPOINTS)[number];
  */
 export const ResultBindingSchema = z.strictObject({
   result: id,
-  population: SituationSchema,
+  /** A situation, or a union of situations for disjunctive eligibility (DESTINY-Breast05: ypN+ OR inoperable). */
+  population: SituationOrUnionSchema,
   endpoint: z.enum(ENDPOINTS),
   /** Corpus drug ids given in the experimental group, or measured exposure for an observational result. */
   intervention: z.array(id).default([]),
   /** Corpus drug ids in the reference group; empty with `comparatorKind` for placebo or no treatment. */
   comparator: z.array(id).default([]),
   comparatorKind: z.enum(["placebo", "observation", "active", "none"]).optional(),
+  /**
+   * The strategy or schedule compared when the drug lists cannot tell the arms apart: IDEA and SCOT give the same
+   * drugs for 3 or 6 months, so intervention and comparator are the same list and only this says what was compared.
+   */
+  regimen: z.string().min(1).optional(),
 });
 export type ResultBinding = z.infer<typeof ResultBindingSchema>;
 export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
@@ -85,7 +93,7 @@ export const INFERENCES = [
 const Quote = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
 
 /** A dimension of a population, or of what was compared or measured, on which an evidence line departs from its claim. */
-export const GAP_KEYS = ["cancer", "intervention", "comparator", "endpoint", "timeOrigin"] as const;
+export const GAP_KEYS = ["cancer", "intervention", "comparator", "regimen", "endpoint", "timeOrigin"] as const;
 
 export const EvidenceLineSchema = z.strictObject({
   /** A result id, or a quoted guideline or label for a practice or regulatory claim. Exactly one. */
@@ -128,6 +136,8 @@ export const ClaimSchema = z.strictObject({
   outcome: z.strictObject({ endpoint: z.enum(ENDPOINTS), timeOrigin: z.enum(TIME_ORIGINS).optional() }).optional(),
   intervention: z.array(id).default([]),
   comparator: z.array(id).default([]),
+  /** The strategy or schedule the claim is about, when the drugs alone do not say it ("3-months-vs-6-months"). */
+  regimen: z.string().min(1).optional(),
   evidence: z.array(EvidenceLineSchema).default([]),
   /** Claims this one rests on. The graph of premises must be acyclic. */
   premises: z.array(id).default([]),
@@ -204,7 +214,27 @@ export type Doubt = {
   statement: string;
   /** residual when the line's author has stated it in an applicability or overlap note. */
   status: "open" | "residual";
+  /**
+   * Set on a doubt the program reports but does not yet require an answer to: a supporting line measured in a narrower
+   * subgroup than the claim, with no other line measuring the rest. The randomized-line gate does not fail on it.
+   */
+  advisory?: true;
 };
+
+/** A computed departure of a line from its claim. `advisory` gaps (narrower populations) are reported, not required. */
+export type LineGap = { key: string; detail: string; population?: DimensionGap; advisory?: true };
+
+export type ArgumentGraphOptions = {
+  /** Corpus cancer id to its parent (`colon-cancer` -> `colorectal`), so that cancer containment is not a difference. */
+  cancerParents?: ReadonlyMap<string, string>;
+};
+
+/** The cancer parent map from corpus cancer records. */
+export function cancerParentsFrom(cancers: Iterable<{ id: string; parent?: string }>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const c of cancers) if (c.parent) out.set(c.id, c.parent);
+  return out;
+}
 
 type Clinical = Extract<PaperResult, { endpoint: string }>;
 const clinical = (r: PaperResult | undefined): Clinical | undefined => (r && "endpoint" in r ? r as Clinical : undefined);
@@ -218,7 +248,10 @@ export class ArgumentGraph {
   readonly consumers: ArgumentData["consumers"];
   readonly inputs: ModelInput[];
 
-  constructor(data: ArgumentData, readonly results: Map<string, CitedResult>) {
+  cancerParents: ReadonlyMap<string, string>;
+
+  constructor(data: ArgumentData, readonly results: Map<string, CitedResult>, options: ArgumentGraphOptions = {}) {
+    this.cancerParents = options.cancerParents ?? new Map();
     this.inputs = data.inputs ?? [];
     for (const c of data.claims) this.claims.set(c.id, c);
     for (const b of data.bindings) this.bindings.set(b.result, b);
@@ -283,14 +316,34 @@ export class ArgumentGraph {
     return false;
   }
 
-  /** The ways a line's result departs from its claim, computed: population, treatments, endpoint, clock. */
-  lineGaps(claim: Claim, line: EvidenceLine): { key: string; detail: string; population?: DimensionGap }[] {
+  /** Use the corpus cancer hierarchy when comparing cancers. Returns the graph. */
+  setCancerParents(parents: ReadonlyMap<string, string>): this {
+    this.cancerParents = parents;
+    return this;
+  }
+
+  /**
+   * The ways a line's result departs from its claim, computed: population, treatments, regimen, endpoint, clock.
+   *
+   * A `narrower` population gap (the result measured only some of the claim's values on a dimension) is reported only
+   * on a supporting line, and only when the claim's supporting lines together do not measure every value the claim
+   * speaks for: osimertinib's stage IB, II and IIIA lines each measure one stage and together cover the claim. Those
+   * gaps are `advisory`: reported as doubts, not yet required to carry a note.
+   */
+  lineGaps(claim: Claim, line: EvidenceLine): LineGap[] {
     if (!line.result) return [];
     const b = this.bindings.get(line.result);
     const r = clinical(this.results.get(line.result)?.result as PaperResult);
     if (!b || !r) return [];
-    const gaps: { key: string; detail: string; population?: DimensionGap }[] = situationGaps(claim.situation, b.population)
-      .map(g => ({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}`, population: g }));
+    const gaps: LineGap[] = [];
+    for (const g of situationGaps(claim.situation, b.population, this.cancerParents)) {
+      if (g.kind === "narrower") {
+        if (line.direction !== "supports" || this.narrowerCovered(claim, g)) continue;
+        gaps.push({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}; no other supporting line measures ${fmt(missingValues(g))}`, population: g, advisory: true });
+        continue;
+      }
+      gaps.push({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}`, population: g });
+    }
     if (claim.kind === "effect" || claim.kind === "safety") {
       const missing = claim.intervention.filter(d => !b.intervention.includes(d));
       const extra = b.intervention.filter(d => !claim.intervention.includes(d) && !claim.comparator.includes(d));
@@ -298,6 +351,7 @@ export class ArgumentGraph {
       const cmpDiff = claim.comparator.filter(d => !b.comparator.includes(d)).concat(b.comparator.filter(d => !claim.comparator.includes(d)));
       if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(claim.comparator)}, result ${fmt(b.comparator)}` });
     }
+    if (claim.regimen && b.regimen !== claim.regimen) gaps.push({ key: "regimen", detail: `claim ${claim.regimen}, result ${b.regimen ?? "not recorded"}` });
     if (claim.outcome && b.endpoint !== claim.outcome.endpoint) gaps.push({ key: "endpoint", detail: `claim ${claim.outcome.endpoint}, result ${b.endpoint}` });
     if (claim.outcome?.timeOrigin && r.timeOrigin && r.timeOrigin !== claim.outcome.timeOrigin) {
       gaps.push({ key: "timeOrigin", detail: `claim from ${claim.outcome.timeOrigin}, result from ${r.timeOrigin}` });
@@ -306,11 +360,36 @@ export class ArgumentGraph {
     return gaps;
   }
 
+  /**
+   * Whether the claim's supporting lines, taken together, measure every value a narrower gap leaves out: the union of
+   * their populations on that dimension holds every value the claim restricts it to.
+   */
+  narrowerCovered(claim: Claim, gap: DimensionGap): boolean {
+    const populations = claim.evidence
+      .filter(l => l.direction === "supports" && l.result)
+      .map(l => this.bindings.get(l.result!)?.population)
+      .filter((p): p is NonNullable<typeof p> => p !== undefined)
+      .flatMap(p => situationBranches(p));
+    if (gap.dimension === "cancer") {
+      return populations.some(p => ["match", "broader"].includes(cancerRelation(claim.situation.cancer, p.cancer, this.cancerParents)));
+    }
+    const d = gap.dimension as Dimension;
+    const claimValues = (claim.situation as Situation)[d] as readonly string[] | undefined;
+    if (!claimValues) return true;
+    const seen = new Set<string>();
+    for (const p of populations) {
+      const v = (p as Situation)[d] as readonly string[] | undefined;
+      if (!v) return true;
+      v.forEach(x => seen.add(x));
+    }
+    return claimValues.every(v => seen.has(v));
+  }
+
   /** Doubts the program finds for one claim, from its lines' results. */
   doubts(claim: Claim): Doubt[] {
     const out: Doubt[] = [];
-    const add = (key: string, kind: Doubt["kind"], line: EvidenceLine, statement: string, acknowledged: boolean) =>
-      out.push({ key: `${claim.id}/${line.result ?? "quote"}/${key}`, kind, on: { claim: claim.id, result: line.result }, statement, status: acknowledged ? "residual" : "open" });
+    const add = (key: string, kind: Doubt["kind"], line: EvidenceLine, statement: string, acknowledged: boolean, advisory?: true) =>
+      out.push({ key: `${claim.id}/${line.result ?? "quote"}/${key}`, kind, on: { claim: claim.id, result: line.result }, statement, status: acknowledged ? "residual" : "open", ...(advisory ? { advisory } : {}) });
     const supporting = claim.evidence.filter(l => l.result && l.direction === "supports");
     for (const line of claim.evidence) {
       if (!line.result) continue;
@@ -319,7 +398,7 @@ export class ArgumentGraph {
       if (!r) continue;
       const note = (k: string) => line.applicability[k] !== undefined;
       for (const g of this.lineGaps(claim, line)) {
-        add(`gap-${g.key}`, "undercutting", line, `${g.key} ${g.detail}`, note(g.key));
+        add(`gap-${g.key}`, "undercutting", line, `${g.key} ${g.detail}`, note(g.key), g.advisory);
       }
       if (claim.kind === "effect" && line.direction === "supports" && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
         add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
@@ -328,7 +407,8 @@ export class ArgumentGraph {
       // Splitting a randomized trial by response (pCR, RCB class) compares arms within groups the treatment itself
       // helped form: more people reach a better class on the better arm, so the classes hold different people. A trial
       // that randomized after surgery (A-BRAVE's residual-disease stratum) formed the group first, and is not affected.
-      const randomizedBeforeResponse = this.bindings.get(line.result)?.population.phase?.includes("neoadjuvant") ?? true;
+      const boundPopulation = this.bindings.get(line.result)?.population;
+      const randomizedBeforeResponse = boundPopulation ? situationBranches(boundPopulation).some(p => p.phase?.includes("neoadjuvant") ?? true) : true;
       if (claim.kind === "effect" && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "observed-outcome" && randomizedBeforeResponse) {
         add("post-randomization", "undercutting", line, "arms compared within groups formed by response after randomization; not protected by randomization", note("post-randomization"));
       }
@@ -448,11 +528,41 @@ export class ArgumentGraph {
       const targetResult = d.target.result;
       if (!citedIds.some(cid => this.sameProvenance(targetResult, cid))) continue;
       const r = this.results.get(targetResult)?.result;
-      if (r && resultNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${targetResult}: defeater ${d.id}`);
+      if (r && resultEstimateNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${targetResult}: defeater ${d.id}`);
     }
     const verdict = unsourcedValues.length && !input.derivation ? "unsourced-value" as const
       : open.length ? "contested" as const : "traceable" as const;
     return { verdict, unsourcedValues, open };
+  }
+
+  /** GRADE-style certainty tier for a claim, with its ledger of downgrades (src/lib/reasoning/reasoner.ts). */
+  gradeClaim(claimId: string): reasoner.ClaimGrade {
+    return reasoner.gradeClaim(this, claimId);
+  }
+
+  /** A decision model's options side by side for one patient: eligibility, certainty, doubts, dominance. */
+  compareOptions(model: DecisionModel, patient: Situation) {
+    return reasoner.compareOptions(this, model, patient);
+  }
+
+  /** A chosen sequence of options checked against eligibility, prerequisites and mutual exclusions. */
+  validatePlan(model: DecisionModel, patient: Situation, selectedOptionIds: string[], priorDrugs: string[] = []) {
+    return reasoner.validatePlan(this, model, patient, selectedOptionIds, priorDrugs);
+  }
+
+  /** Claims whose estimates cannot be combined because one model already adjusts for the other's factor. */
+  covariateOverlaps(claimIds: string[]) {
+    return reasoner.covariateOverlaps(this, claimIds);
+  }
+
+  /** Open defeaters and ongoing trials, ranked by the options, claims and inputs an answer would move. */
+  whatIfResolved(model: DecisionModel, patient: Situation) {
+    return reasoner.whatIfResolved(this, model, patient);
+  }
+
+  /** Corpus trial records that do not state the latest data cut this graph cites. */
+  auditTrialFreshness(corpus: reasoner.FreshnessCorpus) {
+    return reasoner.auditTrialFreshness(this, corpus);
   }
 
   /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards, inputs and corpus trials. */
@@ -473,7 +583,53 @@ export class ArgumentGraph {
   }
 }
 
+/**
+ * The figures a result estimates, and only those: a ratio and its interval, each group's rate, proportion, count,
+ * median or mean and their intervals, the group sizes, and a stated difference. Not the coordinates of the estimate:
+ * the landmark it is read at, the follow-up, the restriction horizon, the confidence level or a p-value. SCOT's
+ * 3-year disease-free survival is a figure about 76.7% and 77.1%; its "3" says when, not how much, and must not make
+ * a defeater on it reach a card that says "3 to 6 months".
+ */
+export function resultEstimateNumbers(r: PaperResult): number[] {
+  const out: number[] = [];
+  const num = (v: unknown) => { if (typeof v === "number" && Number.isFinite(v)) out.push(v); };
+  const bounds = (ci: unknown) => {
+    if (ci && typeof ci === "object") { num((ci as { lower?: unknown }).lower); num((ci as { upper?: unknown }).upper); }
+  };
+  const x = r as Record<string, unknown>;
+  num(x.estimate);
+  bounds(x.confidenceInterval);
+  bounds(x.credibleInterval);
+  if (x.confidenceBound && typeof x.confidenceBound === "object") num((x.confidenceBound as { value?: unknown }).value);
+  num(x.value);
+  num(x.nAnalysed);
+  num(x.nEvents);
+  num(x.expectedEvents);
+  const groups = Array.isArray(x.groups) ? x.groups : Array.isArray(x.groupSizes) ? x.groupSizes : [];
+  for (const g of groups as Record<string, unknown>[]) {
+    if (!g || typeof g !== "object") continue;
+    for (const k of ["percent", "proportion", "numerator", "denominator", "estimatedPercent", "median", "mean", "n"]) num(g[k]);
+    bounds(g.confidenceInterval);
+    bounds(g.credibleInterval);
+    bounds(g.percentRange);
+    const summary = g.summary as Record<string, unknown> | undefined;
+    if (summary) { num(summary.value); const sp = summary.spread as Record<string, unknown> | undefined; if (sp) { num(sp.value); bounds(sp); } }
+  }
+  const diff = x.difference as Record<string, unknown> | undefined;
+  if (diff && typeof diff === "object") {
+    num(diff.value);
+    num(diff.percentagePoints);
+    bounds(diff.confidenceInterval);
+    if (diff.confidenceBound && typeof diff.confidenceBound === "object") num((diff.confidenceBound as { value?: unknown }).value);
+  }
+  return out;
+}
+
 const fmt = (v: readonly string[] | "any") => (v === "any" ? "any" : v.join("|") || "none");
+
+/** The claim's values a narrower result leaves unmeasured. */
+const missingValues = (g: DimensionGap): readonly string[] =>
+  g.claim === "any" ? [] : g.result === "any" ? [] : g.claim.filter(v => !(g.result as readonly string[]).includes(v));
 
 /**
  * Numbers written in a statement, ignoring those inside names such as KEYNOTE-522, ASCENT-05 or CDK4/6 and the labels

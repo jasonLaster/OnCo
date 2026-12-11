@@ -2,19 +2,21 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
-import { allowedNumbers, cohortParents, statementNumbers, type Claim } from "./argument";
+import { allowedNumbers, cancerParentsFrom, ClaimSchema, cohortParents, resultEstimateNumbers, statementNumbers, type Claim } from "./argument";
 import { evaluateDecision, optionSituations } from "./decision";
-import { auditPatterns, withLineDefaults } from "./patterns";
-import { situationGaps } from "./situation";
+import { auditPatterns, claimEndpoints, withLineDefaults } from "./patterns";
+import { GRADE_TIERS } from "./reasoner";
+import { SituationOrUnionSchema, situationBranches, situationGaps, within, type Situation } from "./situation";
 
 /**
  * The rules an argument graph is held to. Each is a property a reader cannot check by eye across a few hundred
  * claims, and each failure is a way a confident page can be wrong: a claim with nothing under it, a number with no
  * source, a trial population silently treated as the reader's, a superseded data cut still carrying a conclusion.
  */
-const g = argumentGraph();
-const claims = [...g.claims.values()];
 const corpus = graph();
+const cancerParents = cancerParentsFrom(corpus.kind("cancer"));
+const g = argumentGraph().setCancerParents(cancerParents);
+const claims = [...g.claims.values()];
 const DOUBT_NOTE_KEYS = new Set(["imprecise", "subgroup", "post-randomization", "analysis", "immature", "confounded", "superseded"]);
 
 describe("argument graph: identity and references", () => {
@@ -64,7 +66,7 @@ describe("argument graph: identity and references", () => {
       for (const d of [...c.intervention, ...c.comparator]) if (corpus.get(d)?.kind !== "drug") bad.push(`${c.id} drug ${d}`);
     }
     for (const b of argumentData.bindings) {
-      if (!corpus.get(b.population.cancer)) bad.push(`${b.result} cancer ${b.population.cancer}`);
+      for (const p of situationBranches(b.population)) if (!corpus.get(p.cancer)) bad.push(`${b.result} cancer ${p.cancer}`);
       for (const d of [...b.intervention, ...b.comparator]) if (corpus.get(d)?.kind !== "drug") bad.push(`${b.result} drug ${d}`);
     }
     for (const d of argumentData.defeaters) {
@@ -116,8 +118,9 @@ describe("argument graph: numbers and applicability", () => {
   });
 
   it("states every way a cited result's people, treatments, endpoint or clock differ from the claim's", () => {
+    // A narrower population that no other line covers is advisory: reported as a doubt, not yet owed a note.
     const silent = claims.flatMap(c => c.evidence.flatMap(l => g.lineGaps(c, l)
-      .filter(gap => l.applicability[gap.key] === undefined)
+      .filter(gap => !gap.advisory && l.applicability[gap.key] === undefined)
       .map(gap => `${c.id} <- ${l.result}: ${gap.key} ${gap.detail}`)));
     expect(silent).toEqual([]);
   });
@@ -132,7 +135,7 @@ describe("argument graph: numbers and applicability", () => {
 
   it("answers the doubts a randomized line carries, or says it is accepting them", () => {
     const open = claims.flatMap((c: Claim) => g.doubts(c)
-      .filter(d => d.status === "open" && c.evidence.find(l => l.result === d.on.result)?.inference.startsWith("randomized"))
+      .filter(d => d.status === "open" && !d.advisory && c.evidence.find(l => l.result === d.on.result)?.inference.startsWith("randomized"))
       .map(d => d.key));
     expect(open).toEqual([]);
   });
@@ -146,6 +149,75 @@ describe("situation arithmetic", () => {
     expect(situationGaps(claim, { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["post-neoadjuvant"] }).map(x => `${x.dimension}:${x.kind}`))
       .toEqual(["neoadjuvantImmunotherapy:broader"]);
     expect(situationGaps(claim, { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["post-neoadjuvant"], neoadjuvantImmunotherapy: ["given"], germlineBrca: ["no-variant"] })).toEqual([]);
+  });
+
+  it("calls a result measured in only some of the claim's values narrower, and keeps it within the claim", () => {
+    const claim: Situation = { cancer: "nsclc", lungStage: ["IB", "II", "IIIA"], pdl1TumourCells: ["below-1", "1-to-49", "50-or-more"] };
+    const result: Situation = { cancer: "nsclc", lungStage: ["II", "IIIA"], pdl1TumourCells: ["50-or-more"] };
+    expect(situationGaps(claim, result).map(x => `${x.dimension}:${x.kind}`)).toEqual(["pdl1TumourCells:narrower", "lungStage:narrower"]);
+    expect(within(result, claim)).toBe(true);
+    expect(within(claim, result)).toBe(false);
+    // A value outside the claim is still broader or partial, never narrower.
+    expect(situationGaps(claim, { cancer: "nsclc", lungStage: ["IIIA", "IIIB"] }).map(x => `${x.dimension}:${x.kind}`))
+      .toEqual(["pdl1TumourCells:broader", "lungStage:partial"]);
+  });
+
+  it("reads cancer containment from the corpus hierarchy: broader, narrower or differs", () => {
+    expect(situationGaps({ cancer: "colon-cancer" }, { cancer: "colorectal" }, cancerParents).map(x => x.kind)).toEqual(["broader"]);
+    expect(situationGaps({ cancer: "colorectal" }, { cancer: "colon-cancer" }, cancerParents).map(x => x.kind)).toEqual(["narrower"]);
+    expect(situationGaps({ cancer: "colon-cancer" }, { cancer: "rectal-cancer" }, cancerParents).map(x => x.kind)).toEqual(["differs"]);
+    // Without the hierarchy the same pair is only "different".
+    expect(situationGaps({ cancer: "colon-cancer" }, { cancer: "colorectal" }).map(x => x.kind)).toEqual(["differs"]);
+  });
+
+  it("compares a union population through its projection on each dimension", () => {
+    const nodePositive: Situation = { cancer: "breast-cancer", receptorStatus: ["her2-positive"], residualNodes: ["ypn-positive"] };
+    const union = SituationOrUnionSchema.parse([nodePositive, { cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["III"] }]);
+    expect(situationBranches(union)).toHaveLength(2);
+    // One branch leaves nodes open, so the union counts node-negative people the claim does not speak for.
+    expect(situationGaps(nodePositive, union).map(x => `${x.dimension}:${x.kind}`)).toEqual(["residualNodes:broader"]);
+    expect(within(union, { cancer: "breast-cancer", receptorStatus: ["her2-positive"] })).toBe(true);
+    expect(within(union, nodePositive)).toBe(false);
+  });
+});
+
+describe("argument graph: narrower lines, unions, regimens and estimates", () => {
+  it("does not report a narrower gap when the claim's other supporting lines cover the rest", () => {
+    const osi = g.claims.get("nsclc-osimertinib-dfs-by-stage")!;
+    expect(osi.evidence.flatMap(l => g.lineGaps(osi, l)).filter(x => x.population?.kind === "narrower")).toEqual([]);
+  });
+
+  it("reports an uncovered narrower line as an advisory doubt, not an owed note", () => {
+    const c = g.claims.get("her2-rcb-separates-outcome-on-trastuzumab")!;
+    const narrower = g.doubts(c).filter(d => d.key.endsWith("/gap-neoadjuvantHer2Therapy"));
+    expect(narrower.length).toBeGreaterThan(0);
+    expect(narrower.every(d => d.advisory === true)).toBe(true);
+  });
+
+  it("binds DESTINY-Breast05 as node-positive at surgery OR stage III, and the claim's node gap is unchanged", () => {
+    const db05 = g.bindings.get("db05-idfs-hr-itt")!;
+    expect(Array.isArray(db05.population)).toBe(true);
+    const claim = claims.find(c => c.evidence.some(l => l.result === "db05-idfs-hr-itt" && l.applicability.residualNodes))!;
+    const line = claim.evidence.find(l => l.result === "db05-idfs-hr-itt")!;
+    expect(g.lineGaps(claim, line).find(x => x.key === "residualNodes")?.population?.kind).toBe("broader");
+  });
+
+  it("finds a regimen gap when the claim names a strategy the result did not compare", () => {
+    const base = g.claims.get(claims.find(c => c.evidence.some(l => l.result === "idea-dfs-hr-mitt-2020"))!.id)!;
+    const line = base.evidence.find(l => l.result === "idea-dfs-hr-mitt-2020")!;
+    expect(g.bindings.get("idea-dfs-hr-mitt-2020")?.regimen).toBe("3-months-vs-6-months");
+    const same = ClaimSchema.parse({ ...base, regimen: "3-months-vs-6-months" });
+    const other = ClaimSchema.parse({ ...base, regimen: "ctdna-guided" });
+    expect(g.lineGaps(same, line).some(x => x.key === "regimen")).toBe(false);
+    expect(g.lineGaps(other, line).find(x => x.key === "regimen")?.detail).toBe("claim ctdna-guided, result 3-months-vs-6-months");
+  });
+
+  it("matches a result-targeted defeater on estimates, not on the landmark it is read at", () => {
+    const scot = g.results.get("scot-dfs-3y-itt-2018")!.result;
+    expect(resultEstimateNumbers(scot)).not.toContain(3);
+    expect(resultEstimateNumbers(scot)).toContain(76.7);
+    expect(g.inputStanding(g.inputs.find(i => i.id === "crc-card-stage2-duration-range")!).verdict).toBe("traceable");
+    expect(g.inputStanding(g.inputs.find(i => i.id === "tnbc-card-capecitabine-os")!).open.some(o => o.includes("create-x-subgroup-rates-have-no-time-point"))).toBe(true);
   });
 });
 
@@ -252,6 +324,13 @@ describe("decisions as data and argument patterns", () => {
     expect(lowRiskYpN0.find(o => o.id === "opt-her2-tdm1")?.applies).toBe(true);
   });
 
+  it("reads a claim's endpoints from its outcome and from the results it cites", () => {
+    const c = claims.find(x => x.outcome && x.evidence.some(l => l.result && g.bindings.get(l.result)?.endpoint !== x.outcome!.endpoint))!;
+    const eps = claimEndpoints(g, c);
+    expect(eps.has(c.outcome!.endpoint)).toBe(true);
+    expect(eps.size).toBeGreaterThan(1);
+  });
+
   it("audits argument patterns and merges trial-level line defaults cleanly", () => {
     const audit = auditPatterns(g);
     expect(audit.drugsAudited).toBeGreaterThan(10);
@@ -263,5 +342,86 @@ describe("decisions as data and argument patterns", () => {
     );
     expect(merged[0].applicability).toEqual({ cancer: "shared note", endpoint: "override" });
     expect(merged[0].overlapNote).toBe("same trial");
+  });
+});
+
+describe("semi-formal reasoner", () => {
+  const her2 = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
+  const tnbc = decisionModels.find(m => m.id === "tnbc-residual-adjuvant-decision")!;
+  const her2Patient: Situation = { cancer: "breast-cancer", receptorStatus: ["her2-positive"], phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"], neoadjuvantHer2Therapy: ["dual"], residualNodes: ["ypn-positive"] };
+
+  it("grades every claim to a tier whose ledger accounts for every step from where it started", () => {
+    for (const c of claims) {
+      const gr = g.gradeClaim(c.id);
+      expect(gr.ledger.length).toBeGreaterThan(0);
+      if (gr.tier === "untested") { expect(gr.start).toBe("untested"); continue; }
+      const start = GRADE_TIERS.indexOf(gr.start as (typeof GRADE_TIERS)[number]);
+      const steps = gr.ledger.reduce((n, e) => n + e.steps, 0);
+      expect(GRADE_TIERS.indexOf(gr.tier as (typeof GRADE_TIERS)[number]), c.id).toBe(Math.min(GRADE_TIERS.length - 1, start + steps));
+      expect(gr.ledger.every(e => e.steps >= 0 && Number.isInteger(e.steps))).toBe(true);
+    }
+  });
+
+  it("leaves a claim that measured nothing untested, and starts randomized evidence high", () => {
+    const absence = claims.find(c => c.kind === "absence")!;
+    expect(g.gradeClaim(absence.id).tier).toBe("untested");
+    const katherine = g.gradeClaim("her2-tdm1-idfs-residual");
+    expect(katherine.basis).toBe("randomized");
+    expect(katherine.start).toBe("high");
+  });
+
+  it("downgrades a claim whose randomized lines are post-hoc subgroups disputed by another trial", () => {
+    const cap = g.gradeClaim("capecitabine-os-residual-tnbc-without-io");
+    expect(cap.ledger.map(e => e.domain)).toEqual(expect.arrayContaining(["risk-of-bias", "inconsistency"]));
+    expect(GRADE_TIERS.indexOf(cap.tier as (typeof GRADE_TIERS)[number])).toBeGreaterThanOrEqual(2);
+  });
+
+  it("compares options side by side and ranks only eligible ones ahead of ineligible ones", () => {
+    const cmp = g.compareOptions(her2, her2Patient);
+    expect(cmp.options.find(o => o.id === "opt-her2-tdxd")?.applies).toBe(true);
+    const lowRisk = g.compareOptions(her2, { ...her2Patient, clinicalStage: ["II"], residualNodes: ["ypn0"] });
+    const tdxd = lowRisk.options.find(o => o.id === "opt-her2-tdxd")!;
+    expect(tdxd.verdict).toBe("ineligible");
+    expect(tdxd.eligibilityGaps.length).toBeGreaterThan(0);
+    const ineligible = new Set(lowRisk.options.filter(o => !o.applies).map(o => o.id));
+    const firstIneligible = lowRisk.ranking.findIndex(id => ineligible.has(id));
+    expect(lowRisk.ranking.slice(firstIneligible).every(id => ineligible.has(id))).toBe(true);
+    for (const o of lowRisk.options) for (const d of o.dominatedBy) expect(ineligible.has(d)).toBe(false);
+  });
+
+  it("validates a plan's eligibility, prerequisites and exclusions", () => {
+    expect(g.validatePlan(her2, her2Patient, ["opt-her2-tdxd"]).valid).toBe(true);
+    const both = g.validatePlan(her2, her2Patient, ["opt-her2-tdxd", "opt-her2-tdm1"]);
+    expect(both.valid).toBe(false);
+    expect(both.issues.some(i => i.kind === "conflict")).toBe(true);
+    const neratinib = optionSituations(her2.options.find(o => o.id === "opt-her2-neratinib")!)[0];
+    expect(g.validatePlan(her2, neratinib, ["opt-her2-neratinib"]).issues.some(i => i.kind === "requires-prior")).toBe(true);
+    expect(g.validatePlan(her2, neratinib, ["opt-her2-neratinib"], ["trastuzumab"]).issues.some(i => i.kind === "requires-prior")).toBe(false);
+    expect(g.validatePlan(her2, her2Patient, ["opt-unknown"]).issues[0].kind).toBe("unknown-option");
+  });
+
+  it("flags RCB, LVI and treatment-delay estimates that cannot be multiplied together", () => {
+    const { overlaps } = g.covariateOverlaps(["rcb-separates-outcome-without-io", "residual-lvi-prognosis", "delay-to-adjuvant-chemotherapy"]);
+    const doubles = overlaps.filter(o => o.kind === "double-count").map(o => `${o.claims.join("+")}:${o.concepts.join(",")}`);
+    expect(doubles).toContain("rcb-separates-outcome-without-io+residual-lvi-prognosis:rcb");
+    expect(doubles).toContain("residual-lvi-prognosis+delay-to-adjuvant-chemotherapy:lvi");
+    expect(overlaps.some(o => o.kind === "shared-adjustment")).toBe(true);
+  });
+
+  it("ranks open defeaters and ongoing trials by what an answer would move", () => {
+    const ranked = g.whatIfResolved(tnbc, tnbc.situation);
+    expect(ranked.length).toBeGreaterThan(0);
+    for (const t of ranked) expect(t.options.length).toBeGreaterThan(0);
+    for (let i = 1; i < ranked.length; i++) expect(ranked[i - 1].unblocksOptions.length).toBeGreaterThanOrEqual(ranked[i].unblocksOptions.length);
+  });
+
+  it("finds corpus trial records that do not state the latest cut the graph cites", () => {
+    const behind = g.auditTrialFreshness(corpus);
+    const trials = new Set(behind.map(r => r.trial));
+    for (const t of ["monarche", "natalee", "scot", "mosaic", "idea-collaboration", "dynamic"]) expect(trials.has(t), t).toBe(true);
+    for (const r of behind) {
+      expect(g.supersededBy(r.latest)).toBeUndefined();
+      expect(r.earlier.length).toBeGreaterThan(0);
+    }
   });
 });

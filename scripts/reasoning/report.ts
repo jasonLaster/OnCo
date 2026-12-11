@@ -6,13 +6,18 @@
  *   npx tsx scripts/reasoning/report.ts --impact <id>   what rests on a result: claims, defeaters, page cards, inputs, trials
  *   npx tsx scripts/reasoning/report.ts --stale         open defeaters, superseded cited cuts, and non-traceable inputs
  *   npx tsx scripts/reasoning/report.ts --decisions     structured decision models and their options' live standing
+ *   npx tsx scripts/reasoning/report.ts --grade [prefix]  GRADE-style certainty tier per claim, with its downgrade ledger
+ *   npx tsx scripts/reasoning/report.ts --freshness     corpus trial records that do not state the latest cut the graph cites
+ *   npx tsx scripts/reasoning/report.ts --covariates <c1,c2,...>  claims whose estimates cannot be combined as they stand
  *   npx tsx scripts/reasoning/report.ts --json          the same as data, for a modeller's own tools
  */
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { graph } from "../../src/lib/graph";
+import { cancerParentsFrom } from "../../src/lib/reasoning/argument";
 import { evaluateDecision } from "../../src/lib/reasoning/decision";
 import { describeSituation } from "../../src/lib/reasoning/situation";
 
-const g = argumentGraph();
+const g = argumentGraph().setCancerParents(cancerParentsFrom(graph().kind("cancer")));
 const args = process.argv.slice(2);
 
 function estimateOf(resultId: string): string {
@@ -50,6 +55,32 @@ if (args[0] === "--impact") {
   for (const s of supersededCited) console.log(`  ${s}`);
   console.log(`\nContested, unsourced, or mismatched inputs (${weakInputs.length}):`);
   for (const { input, standing } of weakInputs) console.log(`  ${standing.verdict.padEnd(15)} ${input.use} :: ${input.id}`);
+} else if (args[0] === "--grade") {
+  const prefix = args[1] ?? "";
+  const tally: Record<string, number> = {};
+  for (const c of g.claims.values()) {
+    if (!c.id.startsWith(prefix)) continue;
+    const gr = g.gradeClaim(c.id);
+    tally[gr.tier] = (tally[gr.tier] ?? 0) + 1;
+    console.log(`\n${c.id}: ${gr.tier.toUpperCase()} (started ${gr.start}, ${gr.basis}; ${gr.independentCohorts} independent cohort(s))`);
+    for (const e of gr.ledger) console.log(`  ${e.steps ? `-${e.steps}` : "  "} ${e.domain.padEnd(13)} ${e.reason}${e.status ? ` [${e.status}]` : ""}`);
+  }
+  console.log(`\n${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(", ")}`);
+} else if (args[0] === "--freshness") {
+  const rows = g.auditTrialFreshness(graph());
+  for (const r of rows) console.log(`${r.status.padEnd(7)} ${r.trial.padEnd(20)} ${r.latest}${r.latestYear ? ` (${r.latestYear})` : ""}: ${r.detail}`);
+  console.log(`\n${rows.length} trial record(s) behind the graph: ${rows.filter(r => r.status === "stale").length} stale, ${rows.filter(r => r.status === "silent").length} silent, across ${new Set(rows.map(r => r.trial)).size} trials`);
+} else if (args[0] === "--covariates") {
+  const ids = (args[1] ?? "").split(",").filter(Boolean);
+  if (ids.length < 2) { console.error("usage: --covariates <claim1,claim2,...>"); process.exit(1); }
+  const { profiles, overlaps } = g.covariateOverlaps(ids);
+  for (const p of profiles) {
+    console.log(`${p.claim}: about ${p.factors.join(", ") || "no named factor"}`);
+    for (const a of p.adjustedFor) console.log(`  ${a.result} adjusts for ${a.concepts.join(", ")}`);
+  }
+  console.log("");
+  for (const o of overlaps) console.log(`${o.kind === "double-count" ? "DOUBLE-COUNT" : "shared      "} ${o.claims.join(" + ")}: ${o.detail}`);
+  if (!overlaps.length) console.log("no overlapping covariates");
 } else if (args[0] === "--decisions") {
   for (const m of decisionModels) {
     console.log(`\n## ${m.id}: ${m.title}\n  situation: ${describeSituation(m.situation)}`);

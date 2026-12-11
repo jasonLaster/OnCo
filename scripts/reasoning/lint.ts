@@ -5,11 +5,12 @@
  *   npx tsx scripts/reasoning/lint.ts [claim-id-prefix]
  */
 import { argumentGraph } from "@/data/reasoning";
-import { allowedNumbers, statementNumbers } from "@/lib/reasoning/argument";
+import { graph } from "@/lib/graph";
+import { allowedNumbers, cancerParentsFrom, statementNumbers } from "@/lib/reasoning/argument";
 
 const DOUBT_NOTE_KEYS = new Set(["imprecise", "subgroup", "post-randomization", "analysis", "immature", "confounded", "superseded"]);
 const prefix = process.argv[2] ?? "";
-const g = argumentGraph();
+const g = argumentGraph().setCancerParents(cancerParentsFrom(graph().kind("cancer")));
 let owed = 0;
 for (const c of g.claims.values()) {
   if (!c.id.startsWith(prefix)) continue;
@@ -18,7 +19,11 @@ for (const c of g.claims.values()) {
   for (const n of statementNumbers(c.statement)) if (![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f))) out.push(`number ${n} has no source`);
   for (const l of c.evidence) {
     const gaps = g.lineGaps(c, l);
-    for (const gap of gaps) if (l.applicability[gap.key] === undefined) out.push(`${l.result}: note ${gap.key} (${gap.detail})`);
+    for (const gap of gaps) {
+      if (l.applicability[gap.key] !== undefined) continue;
+      // A narrower population no other line covers is reported, not yet owed.
+      out.push(gap.advisory ? `may note ${l.result}: ${gap.key} (${gap.detail})` : `${l.result}: note ${gap.key} (${gap.detail})`);
+    }
     const live = new Set(gaps.map(x => x.key));
     for (const k of Object.keys(l.applicability)) if (!live.has(k) && !DOUBT_NOTE_KEYS.has(k)) out.push(`${l.result}: stale note ${k}`);
   }

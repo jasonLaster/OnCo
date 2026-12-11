@@ -1,4 +1,4 @@
-import type { ArgumentGraph, EvidenceLine } from "./argument";
+import type { ArgumentGraph, Claim, Endpoint, EvidenceLine } from "./argument";
 
 /**
  * ARGUMENT PATTERNS AND TRIAL-LEVEL DEFAULTS (Strategy 11).
@@ -52,10 +52,29 @@ export type PatternAudit = {
   gaps: PatternGap[];
 };
 
+/**
+ * The endpoints a claim speaks to: its stated outcome and the endpoint of every result it cites, as bound. A claim
+ * about invasive disease-free survival that also cites the trial's overall-survival result accounts for survival; a
+ * claim with no stated outcome that cites an adverse-event result accounts for safety.
+ */
+export function claimEndpoints(g: ArgumentGraph, c: Claim): Set<Endpoint> {
+  const out = new Set<Endpoint>();
+  if (c.outcome?.endpoint) out.add(c.outcome.endpoint);
+  for (const l of c.evidence) {
+    const b = l.result ? g.bindings.get(l.result) : undefined;
+    if (b) out.add(b.endpoint);
+  }
+  return out;
+}
+
+const SAFETY_ENDPOINTS: Endpoint[] = ["adverse-event", "treatment-discontinuation"];
+
 /** Run the three cross-slice completeness patterns over an `ArgumentGraph`. */
 export function auditPatterns(g: ArgumentGraph): PatternAudit {
   const claims = [...g.claims.values()];
   const gaps: PatternGap[] = [];
+  const endpoints = new Map(claims.map(c => [c.id, claimEndpoints(g, c)]));
+  const speaksTo = (c: Claim, e: Endpoint[]) => e.some(x => endpoints.get(c.id)!.has(x));
 
   // Pattern 1: adjuvant-drug-evidence
   // Group effect claims by (cancer, intervention key).
@@ -74,7 +93,7 @@ export function auditPatterns(g: ArgumentGraph): PatternAudit {
     if (effects.length === 0) continue;
     drugsAudited++;
 
-    const hasOsEffect = effects.some(c => c.outcome?.endpoint === "overall-survival");
+    const hasOsEffect = effects.some(c => speaksTo(c, ["overall-survival"]));
     const hasOsAbsence = group.claims.some(
       c => c.kind === "absence" && /\b(overall survival|survival|os)\b/i.test(`${c.id} ${c.statement}`),
     );
@@ -87,13 +106,11 @@ export function auditPatterns(g: ArgumentGraph): PatternAudit {
       });
     }
 
-    const hasSafety = group.claims.some(
-      c => c.kind === "safety" || c.outcome?.endpoint === "adverse-event" || c.outcome?.endpoint === "treatment-discontinuation",
-    );
+    const hasSafety = group.claims.some(c => c.kind === "safety" || speaksTo(c, SAFETY_ENDPOINTS));
     // Also check if any single drug in a combo or superset has a safety claim in the same cancer.
     const anyDrugSafety = hasSafety || group.drugs.some(d =>
       claims.some(c => c.situation.cancer === group.cancer && c.intervention.includes(d)
-        && (c.kind === "safety" || c.outcome?.endpoint === "adverse-event" || c.outcome?.endpoint === "treatment-discontinuation")),
+        && (c.kind === "safety" || speaksTo(c, SAFETY_ENDPOINTS))),
     );
     if (!anyDrugSafety) {
       gaps.push({

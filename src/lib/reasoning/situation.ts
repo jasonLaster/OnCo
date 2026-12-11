@@ -137,42 +137,121 @@ export const SituationSchema = z.strictObject({
 export type Situation = z.infer<typeof SituationSchema>;
 
 /**
+ * A population that is a union of situations: disjunctive trial eligibility that one conjunctive situation cannot
+ * hold. DESTINY-Breast05 enrolled people node-positive at surgery OR inoperable at diagnosis; SCOT enrolled high-risk
+ * stage II OR stage III. Each branch is a situation; a person in any branch is in the population.
+ */
+export const SituationOrUnionSchema = z.union([SituationSchema, z.array(SituationSchema).min(1)]);
+export type SituationOrUnion = Situation | Situation[];
+
+/** The branches of a situation or a union of situations: a plain situation is a union of one. */
+export const situationBranches = (s: SituationOrUnion): Situation[] => (Array.isArray(s) ? s : [s]);
+
+/** The cancer of every branch, deduplicated. A union usually stays inside one cancer. */
+export const situationCancers = (s: SituationOrUnion): string[] => [...new Set(situationBranches(s).map(b => b.cancer))];
+
+/**
  * How one dimension of a result's population stands against the claim's situation:
  * - match: the result counted only people the claim speaks for, on this dimension.
  * - broader: the result also counted people outside the claim (a whole-trial estimate used for a subgroup).
+ * - narrower: the result counted only some of the values the claim speaks for (a stage II-IIIA subgroup cited for a
+ *   claim about IB-IIIA). Nobody outside the claim was counted, but part of the claim's people were not measured.
  * - partial: the result's population overlaps the claim's on this dimension but includes other values as well as
  *   excluding some, so neither contains the other.
  * - differs: no overlap; the result was measured in other people (no immunotherapy where the claim requires it).
  * - unrestricted-claim: the claim does not restrict this dimension and the result does. No gap for the claim.
  */
-export type GapKind = "match" | "broader" | "partial" | "differs";
+export type GapKind = "match" | "broader" | "narrower" | "partial" | "differs";
 export type DimensionGap = { dimension: Dimension | "cancer"; kind: Exclude<GapKind, "match">; claim: readonly string[] | "any"; result: readonly string[] | "any" };
 
 const valuesOf = (s: Situation, d: Dimension): readonly string[] | undefined => s[d] as readonly string[] | undefined;
 
-/** The gaps between the people a claim speaks for and the people a result counted. Empty when the result is direct. */
-export function situationGaps(claim: Situation, result: Situation): DimensionGap[] {
+/** The ancestors of a cancer id, nearest first, by the corpus's `parent` links. Stops on a cycle. */
+export function cancerAncestors(cancer: string, cancerParents?: ReadonlyMap<string, string>): string[] {
+  const out: string[] = [];
+  let cur = cancerParents?.get(cancer);
+  while (cur && !out.includes(cur) && cur !== cancer) { out.push(cur); cur = cancerParents?.get(cur); }
+  return out;
+}
+
+/**
+ * How a result's cancer stands against a claim's: the same, a strict ancestor (broader: a colorectal trial cited for a
+ * colon claim), a strict descendant (narrower: a colon cohort cited for a colorectal claim), or unrelated (differs).
+ */
+export function cancerRelation(claim: string, result: string, cancerParents?: ReadonlyMap<string, string>): GapKind {
+  if (claim === result) return "match";
+  if (cancerAncestors(claim, cancerParents).includes(result)) return "broader";
+  if (cancerAncestors(result, cancerParents).includes(claim)) return "narrower";
+  return "differs";
+}
+
+/** The values a union of situations takes on one dimension: the union of its branches' values, or open if any branch is. */
+function projectedValues(branches: Situation[], d: Dimension): readonly string[] | undefined {
+  const out = new Set<string>();
+  for (const b of branches) {
+    const v = valuesOf(b, d);
+    if (!v) return undefined;
+    v.forEach(x => out.add(x));
+  }
+  return [...out];
+}
+
+function cancerGap(claim: Situation, branches: Situation[], cancerParents?: ReadonlyMap<string, string>): DimensionGap | undefined {
+  const cancers = [...new Set(branches.map(b => b.cancer))];
+  const kinds = cancers.map(c => cancerRelation(claim.cancer, c, cancerParents));
+  if (kinds.every(k => k === "match")) return undefined;
+  const has = (k: GapKind) => kinds.includes(k);
+  // A union reaching both inside and outside the claim's cancer overlaps it without containing it.
+  const kind: DimensionGap["kind"] = has("broader") ? "broader"
+    : has("differs") ? (has("match") || has("narrower") ? "partial" : "differs")
+      : "narrower";
+  return { dimension: "cancer", kind, claim: [claim.cancer], result: cancers };
+}
+
+/**
+ * The gaps between the people a claim speaks for and the people a result counted. Empty when the result is direct.
+ *
+ * A result population may be a union of situations (disjunctive eligibility); it is compared dimension by dimension
+ * through its projection, the union of its branches' values, which is exact for one dimension at a time. Cancers are
+ * compared through `cancerParents` (the corpus `parent` links) when given: a colorectal trial cited for a colon claim is
+ * broader, not different.
+ *
+ * A `narrower` gap is not a way the result counted people the claim does not speak for; it marks a part of the claim's
+ * people the result did not measure. Whether that matters depends on the claim's other lines: `ArgumentGraph.lineGaps`
+ * reports it only when no other supporting line covers the rest.
+ */
+export function situationGaps(claim: Situation, result: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): DimensionGap[] {
+  const branches = situationBranches(result);
   const gaps: DimensionGap[] = [];
-  if (claim.cancer !== result.cancer) gaps.push({ dimension: "cancer", kind: "differs", claim: [claim.cancer], result: [result.cancer] });
+  const cg = cancerGap(claim, branches, cancerParents);
+  if (cg) gaps.push(cg);
   for (const d of DIMENSION_NAMES) {
     const c = valuesOf(claim, d);
     if (!c) continue;
-    const r = valuesOf(result, d);
+    const r = projectedValues(branches, d);
     if (!r) { gaps.push({ dimension: d, kind: "broader", claim: c, result: "any" }); continue; }
     const inside = r.filter(v => c.includes(v));
-    if (inside.length === r.length) continue;
-    gaps.push({ dimension: d, kind: inside.length === 0 ? "differs" : r.length > inside.length && c.some(v => !r.includes(v)) ? "partial" : "broader", claim: c, result: r });
+    if (inside.length === r.length) {
+      if (r.length < c.length) gaps.push({ dimension: d, kind: "narrower", claim: c, result: r });
+      continue;
+    }
+    gaps.push({ dimension: d, kind: inside.length === 0 ? "differs" : c.some(v => !r.includes(v)) ? "partial" : "broader", claim: c, result: r });
   }
   return gaps;
 }
 
-/** True when every person in `inner` is also in `outer`. */
-export function within(inner: Situation, outer: Situation): boolean {
-  return situationGaps(outer, inner).length === 0;
+/** True when every person in `inner` is also in `outer`: every gap is only `narrower`, inner being a subset. */
+export function within(inner: SituationOrUnion, outer: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): boolean {
+  // Every branch of inner must lie inside some branch of outer. Sound, not complete: a branch of inner split across
+  // two branches of outer is reported as not within.
+  return situationBranches(inner).every(i => situationBranches(outer).some(o =>
+    situationGaps(o, i, cancerParents).every(g => g.kind === "narrower")));
 }
 
-/** One line per restricted dimension, for reports. */
-export function describeSituation(s: Situation): string {
-  const parts = [s.cancer, ...DIMENSION_NAMES.flatMap(d => (valuesOf(s, d) ? [`${d}=${valuesOf(s, d)!.join("|")}`] : []))];
-  return parts.join("; ");
+/** One line per restricted dimension, for reports. A union prints its branches joined by OR. */
+export function describeSituation(s: SituationOrUnion): string {
+  return situationBranches(s).map(b => {
+    const parts = [b.cancer, ...DIMENSION_NAMES.flatMap(d => (valuesOf(b, d) ? [`${d}=${valuesOf(b, d)!.join("|")}`] : []))];
+    return parts.join("; ");
+  }).join("  OR  ");
 }

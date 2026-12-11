@@ -1,5 +1,6 @@
 import type { ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
+import { RESIDUAL_HER2, RESIDUAL_HER2_NODE_POSITIVE } from "./situations";
 
 /**
  * Each cited result's population, endpoint and treatments, in the slice's vocabulary. A dimension is set only where
@@ -54,7 +55,7 @@ export const bindings: B[] = [
   ...tdm1VsTrastuzumab({ ...katherine, neoadjuvantAnthracyclineTaxane: ["not-given"] }, "invasive-disease-free-survival")(["katherine-idfs-hr-non-anthracycline-nact"]),
   ...bind(katherine, "adverse-event", ["trastuzumab-emtansine"], [], "none")(["katherine-tdm1-grade3-4-thrombocytopenia-by-prior-platinum"]),
 
-  ...tdxdVsTdm1("invasive-disease-free-survival")(["db05-idfs-hr-itt", "db05-idfs-3y-itt"]),
+  ...tdxdVsTdm1("invasive-disease-free-survival")(["db05-idfs-hr-itt", "db05-idfs-3y-itt"]).map(b => (b.result === "db05-idfs-hr-itt" ? { ...b, population: [RESIDUAL_HER2_NODE_POSITIVE, { ...RESIDUAL_HER2, clinicalStage: ["III" as const] }] } : b)),
   ...tdxdVsTdm1("disease-free-survival")(["db05-dfs-hr-itt"]),
   ...tdxdVsTdm1("adverse-event")(["db05-ild-adjudicated"]),
 

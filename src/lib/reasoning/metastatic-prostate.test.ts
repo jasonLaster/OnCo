@@ -20,7 +20,7 @@ describe("metastatic prostate intensification and sequencing", () => {
   });
 
   it("offers cabazitaxel only after docetaxel and early progression on a hormone-pathway drug", () => {
-    const card = { prostateDiseaseState: ["mcrpc"], priorArpi: ["given"], priorTaxane: ["given"], arpiProgression: ["within-12-months"] } as const;
+    const card: Omit<Situation, "cancer"> = { prostateDiseaseState: ["mcrpc"], priorArpi: ["given"], priorTaxane: ["given"], arpiProgression: ["within-12-months"] };
     expect(eligible(card)).toEqual(["arpi-switch", "cabazitaxel"]);
     expect(eligible({ ...card, arpiProgression: ["after-12-months"] })).toEqual(["arpi-switch"]);
     expect(eligible({ ...card, psmaPet: ["positive"] })).toEqual(["arpi-switch", "cabazitaxel", "lu-psma-after-taxane"]);

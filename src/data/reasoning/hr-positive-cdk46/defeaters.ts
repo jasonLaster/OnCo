@@ -43,7 +43,7 @@ export const defeaters: Defeater[] = [
     id: "hrpos-pallas-discontinuation-hypothesis-refuted",
     target: { claim: "hrpos-palbociclib-no-idfs-benefit-pallas" },
     kind: "undercutting",
-    statement: "42.2% of patients who started palbociclib in PALLAS (1,199 of 2,840) stopped before two years, 27.2% (772) for adverse effects, more than twice the adverse-event discontinuation rate in monarchE (18.5%) or NATALEE (20.2%), raising the objection that under-exposure caused the null result.",
+    statement: "In PALLAS, 1,199 of 2,840 patients (42.2%) stopped palbociclib before two years, including 772 (27.2%) who stopped for adverse effects. Could early stopping have obscured a benefit?",
     basis: { result: "pallas-palbociclib-early-discontinuation" },
     status: "resolved",
     resolution: {
@@ -99,7 +99,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "hrpos-pallas-subsequent-cdk46-confounds-os",
-    target: { claim: "hrpos-palbociclib-no-idfs-benefit-pallas", result: "pallas-os-5y-itt-2026" },
+    target: { claim: "hrpos-palbociclib-os-pallas", result: "pallas-os-5y-itt-2026" },
     kind: "undercutting",
     statement: "After recurrence in PALLAS, twice as many patients in the endocrine-therapy-alone arm received a CDK4/6 inhibitor as in the palbociclib arm (65.7% against 33.0%), which bears on the 5-year overall survival comparison even though invasive disease-free survival itself did not improve.",
     basis: { result: "pallas-subsequent-cdk46-after-recurrence-2026" },

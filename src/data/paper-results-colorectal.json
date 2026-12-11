@@ -118892,6 +118892,146 @@
   },
   {
    "kind": "observed-proportion",
+   "endpoint": "Stopped chemotherapy because of disease relapse",
+   "population": "Patients with stage II colon cancer in the intention-to-treat population given adjuvant chemotherapy",
+   "groupBasis": "assigned-strategy",
+   "assessment": "Adjuvant treatment",
+   "groups": [
+    {
+     "group": "ctDNA-guided management",
+     "numerator": 0,
+     "denominator": 45
+    },
+    {
+     "group": "Standard management",
+     "numerator": 1,
+     "denominator": 41
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Disease relapse | 1/41 (2) | 0/45 (0) | "
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Treatment Characteristic | Standard Management (N = 147) | ctDNA-Guided Management (N = 294) | Relative Risk (95% CI) ⏎ Adjuvant chemotherapy received — no. (%) |  |  |  ⏎ No | 106 (72) | 249 (85) |  ⏎ Yes | 41 (28) | 45 (15) | 1.82 (1.25–2.65) ⏎ Chemotherapy regimen received — no./total no. (%) |  |  | "
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Stopped chemotherapy at the patient's request",
+   "population": "Patients with stage II colon cancer in the intention-to-treat population given adjuvant chemotherapy",
+   "groupBasis": "assigned-strategy",
+   "assessment": "Adjuvant treatment",
+   "groups": [
+    {
+     "group": "ctDNA-guided management",
+     "numerator": 1,
+     "denominator": 45
+    },
+    {
+     "group": "Standard management",
+     "numerator": 1,
+     "denominator": 41
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Patient request | 1/41 (2) | 1/45 (2) | "
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Treatment Characteristic | Standard Management (N = 147) | ctDNA-Guided Management (N = 294) | Relative Risk (95% CI) ⏎ Adjuvant chemotherapy received — no. (%) |  |  |  ⏎ No | 106 (72) | 249 (85) |  ⏎ Yes | 41 (28) | 45 (15) | 1.82 (1.25–2.65) ⏎ Chemotherapy regimen received — no./total no. (%) |  |  | "
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Percentage of full chemotherapy dose delivered, mean",
+   "population": "Patients with stage II colon cancer in the intention-to-treat population given adjuvant chemotherapy",
+   "groupBasis": "assigned-strategy",
+   "measure": "Share of the full chemotherapy dose delivered",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "ctDNA-guided management",
+     "summary": {
+      "statistic": "mean",
+      "value": 74,
+      "spread": {
+       "type": "sd",
+       "value": 24
+      }
+     }
+    },
+    {
+     "group": "Standard management",
+     "summary": {
+      "statistic": "mean",
+      "value": 77,
+      "spread": {
+       "type": "sd",
+       "value": 26
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Percentage of full dose delivered |  |  |  ⏎ Mean | 77±26 | 74±24 |  ⏎ Median (IQR) | 84 (64–100) | 78 (56–100) | "
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Treatment Characteristic | Standard Management (N = 147) | ctDNA-Guided Management (N = 294) | Relative Risk (95% CI)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Percentage of full chemotherapy dose delivered, median",
+   "population": "Patients with stage II colon cancer in the intention-to-treat population given adjuvant chemotherapy",
+   "groupBasis": "assigned-strategy",
+   "measure": "Share of the full chemotherapy dose delivered",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "ctDNA-guided management",
+     "summary": {
+      "statistic": "median",
+      "value": 78,
+      "spread": {
+       "type": "iqr",
+       "lower": 56,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Standard management",
+     "summary": {
+      "statistic": "median",
+      "value": 84,
+      "spread": {
+       "type": "iqr",
+       "lower": 64,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Percentage of full dose delivered |  |  |  ⏎ Mean | 77±26 | 74±24 |  ⏎ Median (IQR) | 84 (64–100) | 78 (56–100) | "
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Treatment Characteristic | Standard Management (N = 147) | ctDNA-Guided Management (N = 294) | Relative Risk (95% CI)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
    "endpoint": "Received adjuvant chemotherapy with a deficient mismatch repair tumour",
    "population": "Patients with stage II colon cancer in the intention-to-treat population with deficient mismatch repair tumours",
    "groupBasis": "single-group",
@@ -119033,6 +119173,11 @@
    "analysisSet": "intention-to-treat",
    "measure": "Difference in the percentage of patients with recurrence within 2 years",
    "measureUnit": "percentage points",
+   "endpointDefinition": "Non-inferiority margin of 5 percentage points; the paper does not say which group is subtracted from which",
+   "context": {
+    "location": "Statistical Analysis",
+    "text": "The trial was powered to detect a noninferiority margin of 5 percentage points for the percentage of patients with recurrence within 2 years in a time-to-event analysis"
+   },
    "difference": {
     "value": 0.7,
     "comparison": "ctDNA-guided management and Standard management",

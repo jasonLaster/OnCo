@@ -5663,14 +5663,14 @@
    "endpointType": "clinical",
    "groups": [
     {
-     "group": "Systematic 12-core TRUS biopsy",
-     "numerator": 67,
-     "denominator": 226
-    },
-    {
      "group": "MRI with targeted biopsy only if PI-RADS 3 or higher",
      "numerator": 79,
      "denominator": 227
+    },
+    {
+     "group": "Systematic 12-core TRUS biopsy",
+     "numerator": 67,
+     "denominator": 226
     }
    ],
    "difference": {
@@ -5824,6 +5824,48 @@
    "source": {
     "section": "full-text",
     "text": "The rate of diagnosis of GG2 or greater cancer for PI-RADS scores of 3, 4, and 5 was 4 of 24 (16.7%), 49 of 82 (59.8%), and 26 of 30 (86.7%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade group 2 or higher cancer diagnosed, per protocol",
+   "endpointType": "clinical",
+   "population": "PRECISE patients evaluable per protocol",
+   "analysis": "secondary",
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "per-protocol",
+   "assessment": "Initial diagnostic pathway",
+   "groups": [
+    {
+     "group": "MRI with targeted biopsy only if PI-RADS 3 or higher",
+     "numerator": 79,
+     "denominator": 219
+    },
+    {
+     "group": "Systematic 12-core TRUS biopsy",
+     "numerator": 67,
+     "denominator": 202
+    }
+   ],
+   "difference": {
+    "percentagePoints": 2.9,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -6.2,
+     "upper": 12.0
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.54,
+    "testType": "superiority"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Of 202 men in the TRUSBx arm, there were 67 (33.2%) with GG2 or greater cancers detected compared with 79 of 219 (36.1%) in the MRI-TB arm. The risk difference was 2.9% (95% CI, −6.2% to 12.0%), with the superiority test deemed not statistically significant (P = .54).",
+    "location": "Results, per-protocol population"
+   },
+   "context": {
+    "text": "the lower bound of the 95% 1-sided CI was slightly lower than the predetermined 5% threshold"
    }
   },
   {
@@ -20801,6 +20843,226 @@
    "source": {
     "section": "full-text",
     "text": "Rates of use of any ADT were lowest in the N0M0 group (1-y rate, 59.6%), higher in the N1M0 group (90.5%; aHR vs. N0M0, 2.12; 95% CI, 1.45–1.84), and highest in the M1 group (94.7%; aHR vs. N0M0, 2.81; 95% CI, 2.47–3.19)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiotherapy by PSMA stage N1M0",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "group": "PSMA N1M0",
+   "referenceGroup": "PSMA N0M0",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.1,
+    "upper": 1.5
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3C (printed labels, transcribed)",
+    "text": "Figure 3C | N1M0 | N0M0 (ref) | N1M0: aHR 1.29 (95% CI 1.10-1.50)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiotherapy by PSMA stage M1",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "group": "PSMA M1",
+   "referenceGroup": "PSMA N0M0",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.7
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3C (printed labels, transcribed)",
+    "text": "Figure 3C | M1 | N0M0 (ref) | M1: aHR 0.59 (95% CI 0.50-0.70)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radical prostatectomy by PSMA stage N1M0",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "group": "PSMA N1M0",
+   "referenceGroup": "PSMA N0M0",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 0.55
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3D (printed labels, transcribed)",
+    "text": "Figure 3D | N1M0 | N0M0 (ref) | N1M0: aHR 0.33 (95% CI 0.20-0.55)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radical prostatectomy by PSMA stage M1",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "group": "PSMA M1",
+   "referenceGroup": "PSMA N0M0",
+   "estimate": 0.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.37
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3D (printed labels, transcribed)",
+    "text": "Figure 3D | M1 | N0M0 (ref) | M1: aHR 0.22 (95% CI 0.13-0.37)"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Any androgen deprivation therapy by PSMA stage at 1 year",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "N0M0",
+     "percent": 59.6
+    },
+    {
+     "group": "N1M0",
+     "percent": 90.5
+    },
+    {
+     "group": "M1",
+     "percent": 94.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Rates of use of any ADT were lowest in the N0M0 group (1-y rate, 59.6%), higher in the N1M0 group (90.5%; aHR vs. N0M0, 2.12; 95% CI, 1.45–1.84), and highest in the M1 group (94.7%; aHR vs. N0M0, 2.81; 95% CI, 2.47–3.19) (Fig. 3).",
+    "location": "Results, treatment patterns by PSMA findings"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Androgen receptor pathway inhibitor by PSMA stage at 1 year",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "N0M0",
+     "percent": 7.79
+    },
+    {
+     "group": "N1M0",
+     "percent": 54.2
+    },
+    {
+     "group": "M1",
+     "percent": 66.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "A similar pattern was found for ARPI use (1-y rate, 7.79% in the N0M0 group; 54.2% in the N1M0 group; 66.5% in the M1 group; aHR for N1M0 vs. N0M0, 6.87;95% CI, 5.41–8.73; aHR for M1 vs. N0M0, 10.13; 95% CI, 8.16–12.58).",
+    "location": "Results, treatment patterns by PSMA findings"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Radiotherapy by PSMA stage at 1 year",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "N0M0",
+     "percent": 66.2
+    },
+    {
+     "group": "N1M0",
+     "percent": 77.8
+    },
+    {
+     "group": "M1",
+     "percent": 48.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "N1M0 patients were somewhat more likely to undergo radiotherapy compared with N0M0 patients (1-y rate, 77.8% vs. 66.2%), and M1 patients were less likely to undergo radiotherapy (48.6%).",
+    "location": "Results, treatment patterns by PSMA findings"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Radical prostatectomy by PSMA stage at 1 year",
+   "endpointType": "clinical",
+   "population": "Men with a PSMA PET report in the veterans system labelled by a language model (n=2,810)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "N0M0",
+     "percent": 19.1
+    },
+    {
+     "group": "N1M0",
+     "percent": 6.5
+    },
+    {
+     "group": "M1",
+     "percent": 4.19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "With respect to radical prostatectomy, patients with PSMA stage N1M0 (1-y rate, 6.5%) and M1 (1-y rate, 4.19%) were much less likely to undergo radical prostatectomy compared with N0M0 patients (19.1%).",
+    "location": "Results, treatment patterns by PSMA findings"
    }
   }
  ],

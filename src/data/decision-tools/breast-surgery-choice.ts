@@ -56,93 +56,93 @@ const LINKS = {
 const cards: ToolCard[] = [
   {
     id: "survival-same",
-    title: "On survival, the two operations were the same in both twenty-year trials",
-    tone: "info",
+    title: "Two trials found no clear survival difference at 20 years",
+    tone: "info", action: "context",
     quotes: [
       { text: "After a median follow-up of 20 years, the rate of death from all causes was 41.7 percent in the group that underwent breast-conserving surgery and 41.2 percent in the radical-mastectomy group (P=1.0). The respective rates of death from breast cancer were 26.1 percent and 24.3 percent (P=0.8).", source: VERONESI },
       { text: "No significant differences were observed among the three groups of women with respect to disease-free survival, distant-disease-free survival, or overall survival.", source: NSABP_B06 },
     ],
-    meaning: "This card is shown whatever you answer, because it is the sentence everything else hangs on. The Milan trial randomised 701 women with cancers no larger than 2 cm to radical mastectomy or to quadrantectomy with radiotherapy; NSABP B-06 randomised 1,851 women to total mastectomy, lumpectomy alone or lumpectomy with radiotherapy. Both followed people for twenty years and found no survival difference. Those are cohorts treated decades ago with the surgery and drugs of the time, and neither says anything about what will happen to you. What they establish is that keeping the breast, where the cancer allows it, did not cost survival.",
+    meaning: "The trials compared mastectomy with breast-conserving surgery followed by radiotherapy. Neither found a statistically significant difference in survival. This does not tell us that the risk of cancer coming back in the breast is the same, or that everyone can leave out radiotherapy.",
     questions: ["Do the trial results apply to a cancer like mine, and if not, why not?"],
     links: [LINKS.lumpectomy, LINKS.mastectomy],
   },
   {
     id: "bcs-first",
-    title: "One area, small relative to the breast: breast-conserving surgery is the usual first offer",
-    tone: "surgery",
+    title: "One small area may allow breast-conserving surgery",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Breast surgeons will try to do an operation that means you can keep your breast (breast-conserving surgery). But sometimes they may recommend a mastectomy.", source: MAC_MASTECTOMY },
       { text: "Offer whole-breast radiotherapy to women with invasive breast cancer who have had breast-conserving surgery with clear margins.", source: NG101 },
     ],
-    meaning: "Removing the cancer with a rim of healthy tissue and keeping the rest of the breast is what surgeons aim for when the cancer is a single area and small enough relative to the breast for the result to look acceptable. It comes with radiotherapy attached, and with a chance of a second operation if the margins are not clear. Neither of those is a reason not to do it; they are the things to know before you agree.",
+    meaning: "Ask whether the surgeon can remove the cancer with a rim of healthy tissue while keeping your breast. Radiotherapy usually follows. A second operation may be needed if the margins are not clear.",
     questions: ["How much of my breast would be removed, and what would it look like afterwards?", "Can I see photographs of results from operations like mine?"],
     links: [LINKS.lumpectomy, LINKS.margins],
   },
   {
     id: "bcs-or-mastectomy-by-size",
-    title: "One area, but large relative to the breast: this is where reshaping and a genuine choice both come in",
-    tone: "discuss",
+    title: "Discuss whether breast-conserving surgery or mastectomy would be suitable",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Breast surgeons will try to do an operation that means you can keep your breast (breast-conserving surgery). But sometimes they may recommend a mastectomy. This may be when: the lump is large compared to the rest of your breast", source: MAC_MASTECTOMY },
       { text: "Reshaping might be an option if you need part of your breast removed and you have quite large breasts. It is called therapeutic mammoplasty. The surgeon removes the tumour and an area of surrounding healthy tissue. They then reshape the remaining breast tissue to create a smaller breast.", source: CRUK_RECON },
     ],
-    meaning: "The ratio between the cancer and the breast, not the size of the cancer alone, is what decides whether conserving surgery leaves an acceptable shape. Where the ratio is awkward there are two ways forward: reshaping the breast at the same operation, sometimes with a reduction on the other side to match, or a mastectomy. Both are reasonable, and this is the point at which what you want about your own body is part of the clinical answer rather than an afterthought. If a mastectomy is what you choose, the reconstruction recommendations on the decisions page apply.",
+    meaning: "Ask whether the surgeon can remove the cancer with clear margins and leave a breast shape you would be comfortable with. A large area may call for reshaping or mastectomy. If radiotherapy is not possible, ask whether you meet all the criteria for leaving it out.",
     questions: ["Is therapeutic mammoplasty or a partial reconstruction possible here, and do you do them?", "If we reshape, would I need surgery on the other breast to match, and when?"],
     links: [LINKS.lumpectomy, LINKS.reconstruction, LINKS.decisions],
   },
   {
     id: "mastectomy-indicated",
-    title: "More than one area, or widespread DCIS: a mastectomy is usually recommended rather than chosen",
-    tone: "surgery",
+    title: "When the team may suggest a mastectomy",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Breast surgeons will try to do an operation that means you can keep your breast (breast-conserving surgery). But sometimes they may recommend a mastectomy. This may be when: the lump is large compared to the rest of your breast, there is cancer in different parts of the breast, this is called multicentric breast cancer, there is widespread DCIS in the breast, the cancer is on the skin or in underlying muscle, you have had radiotherapy to the chest before to treat another cancer, such as a previous breast cancer or Hodgkin lymphoma, you have a family history of breast or ovarian cancer and have tested positive for a gene mutation.", source: MAC_MASTECTOMY },
     ],
-    meaning: "Where the cancer sits in more than one part of the breast, or where there is widespread DCIS, conserving surgery cannot reliably remove all of it and leave a breast worth keeping. That makes the mastectomy a recommendation rather than a preference. What remains a choice is what happens next: immediate reconstruction, delayed reconstruction, or none.",
+    meaning: "A surgeon may suggest a mastectomy if cancer affects several areas, if DCIS is widespread or if radiotherapy is difficult. Ask whether the cancer could be removed with clear margins while keeping the breast and what the alternatives would involve.",
     questions: ["What exactly did the MRI or the biopsies show that makes conserving surgery unsuitable?", "Would anything change that, for example treatment before surgery to shrink the cancer?"],
     links: [LINKS.mastectomy, LINKS.reconstruction],
   },
   {
     id: "previous-radiotherapy",
-    title: "Radiotherapy to this breast or chest before: that is usually what rules conserving surgery out",
-    tone: "stop",
+    title: "If radiotherapy is difficult or impossible, discuss how that affects your operation",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "But sometimes they may recommend a mastectomy. This may be when: you have had radiotherapy to the chest before to treat another cancer, such as a previous breast cancer or Hodgkin lymphoma", source: MAC_MASTECTOMY },
       { text: "Offer whole-breast radiotherapy to women with invasive breast cancer who have had breast-conserving surgery with clear margins.", source: NG101 },
     ],
-    meaning: "Conserving surgery works because radiotherapy follows it, and the same breast cannot usually be given a full course twice. If you have had radiotherapy to this breast or to the chest before, that is normally the reason a mastectomy is being recommended, rather than anything about the cancer itself. It is worth having it said out loud so you know which constraint you are working within.",
+    meaning: "Many people have radiotherapy after conserving surgery. If you cannot have it, ask whether you meet all the criteria for considering surgery without radiotherapy or whether a mastectomy would be more suitable.",
     questions: ["Is it the previous radiotherapy that rules conserving surgery out, or something about this cancer?", "Is partial-breast re-irradiation offered anywhere, or in a trial?"],
     links: [LINKS.mastectomy, LINKS.hypofractionation],
   },
   {
     id: "radiotherapy-after-bcs",
-    title: "Conserving surgery commits you to radiotherapy, and this is what it is worth",
-    tone: "info",
+    title: "Why radiotherapy usually follows breast-conserving surgery",
+    tone: "info", action: "radiotherapy", subject: "breast-rt",
     quotes: [
       { text: "Offer 26 Gy in 5 fractions over 1 week for people with invasive breast cancer having partial-breast, whole-breast or chest-wall radiotherapy, without regional lymph node irradiation, after breast-conserving surgery or mastectomy.", source: NG101 },
       { text: "Offer 40 Gy in 15 fractions over 3 weeks for people with invasive breast cancer having regional lymph node irradiation, with or without whole-breast or chest-wall radiotherapy, after breast-conserving treatment or mastectomy.", source: NG101 },
       { text: "Overall, about one breast cancer death was avoided by year 15 for every four recurrences avoided by year 10.", source: EBCTCG },
     ],
-    meaning: "For most people that is five sessions over one week, or fifteen over three weeks if the lymph nodes are being treated or there is a reason such as an implant reconstruction. The meta-analysis of 10,801 women in 17 randomised trials found radiotherapy cut the 10-year risk of any first recurrence from 35.0 to 19.3 percent and the 15-year risk of breast cancer death from 25.2 to 21.4 percent. It is not an optional extra on the end of the operation; it is part of what makes conserving surgery as safe as a mastectomy.",
+    meaning: "For most people that is five sessions over one week, or fifteen over three weeks if the lymph nodes are being treated or there is a reason such as an implant reconstruction. The meta-analysis of 10,801 women in 17 randomised trials found radiotherapy cut the 10-year risk of any first recurrence from 35.0 to 19.3 percent and the 15-year risk of breast cancer death from 25.2 to 21.4 percent. Ask your team whether the evidence applies to your cancer.",
     questions: ["How many sessions, over how many weeks, and to which areas?", "Will I need a boost to where the tumour was, and will I be asked to hold my breath?"],
     links: [LINKS.hypofractionation, LINKS.lumpectomy],
   },
   {
     id: "radiotherapy-omission",
-    title: "You may be in the narrow group NICE says can consider leaving radiotherapy out",
-    tone: "watch",
+    title: "The exception for leaving out radiotherapy requires clear margins and no affected nodes",
+    tone: "discuss", action: "omit-treatment", subject: "breast-rt", intensity: "low",
     quotes: [
       { text: "Consider not using radiotherapy for women who: have had breast-conserving surgery for invasive breast cancer with clear margins and have a very low absolute risk of local recurrence (defined as women aged 65 and over with tumours that are T1N0, ER-positive, HER2-negative and grade 1 to 2) and are willing to take adjuvant endocrine therapy for a minimum of 5 years.", source: NG101 },
       { text: "without radiotherapy, local recurrence occurs in about 50 women per 1,000 at 5 years, and with radiotherapy, occurs in about 10 women per 1,000 at 5 years", source: NG101 },
       { text: "overall survival at 10 years is the same with or without radiotherapy", source: NG101 },
     ],
-    meaning: "This is one of the few places in breast cancer where NICE writes down both numbers and hands you the choice. Leaving radiotherapy out roughly quintuples the chance of the cancer coming back in that breast over five years, from about 1 in 100 to about 5 in 100, and does not change survival at ten years. NICE also says there is no increase in serious late effects from having it in this low-risk group. The trade is five sessions and some skin change against a small extra chance of a further operation later. Check first that you actually meet every part of the definition, because it is narrow.",
-    questions: ["Do I meet every part of that definition: age, size, node status, receptors and grade?", "If I leave radiotherapy out and it comes back in the breast, what would the treatment be then?"],
+    meaning: "NICE allows this discussion only after breast-conserving surgery with clear margins, for women aged 65 or over with a T1 tumour, no affected nodes, ER-positive, HER2-negative, grade 1 or 2 disease who are willing to take endocrine therapy for at least five years. A positive node biopsy rules this out. If the node result is unknown, check it first. In the eligible group, about 5 in 100 had a local recurrence within five years without radiotherapy compared with 1 in 100 with it.",
+    questions: ["Which criteria apply to me, and which ones have been ruled out or still need checking?"],
     links: [LINKS.hypofractionation, LINKS.lumpectomy, LINKS.hrPositive],
   },
   {
     id: "radiotherapy-after-mastectomy",
     title: "A mastectomy does not reliably avoid radiotherapy",
-    tone: "info",
+    tone: "info", action: "radiotherapy", subject: "chest-wall-rt",
     quotes: [
       { text: "Offer adjuvant postmastectomy radiotherapy to people with node-positive (macrometastases) invasive breast cancer or involved resection margins.", source: NG101 },
       { text: "Consider adjuvant postmastectomy radiotherapy for people with node-negative T3 or T4 invasive breast cancer.", source: NG101 },
@@ -155,7 +155,7 @@ const cards: ToolCard[] = [
   {
     id: "margins-and-second-operation",
     title: "Conserving surgery sometimes needs a second operation, and NICE lowered the threshold to reduce that",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Offer further surgery (re-excision or mastectomy, as appropriate) after breast-conserving surgery where invasive cancer or DCIS is present at the radial margins ('tumour on ink'; 0 mm).", source: NG101 },
       { text: "Consider further surgery (re-excision or mastectomy, as appropriate) after breast-conserving surgery for invasive cancer with or without DCIS if tumour cells are present within 1 mm of, but not at, the radial margins (greater than 0 mm and less than 1 mm).", source: NG101 },
@@ -167,7 +167,7 @@ const cards: ToolCard[] = [
   {
     id: "axilla-sentinel",
     title: "Armpit ultrasound normal: a sentinel node biopsy rather than clearing the armpit",
-    tone: "info",
+    tone: "info", action: "operate", subject: "axilla",
     quotes: [
       { text: "Perform surgery using sentinel lymph node biopsy (SLNB) rather than axillary lymph node clearance to stage the axilla for people with invasive breast cancer if they have: no evidence of lymph node involvement on ultrasound or a negative ultrasound-guided needle biopsy.", source: NG101 },
       { text: "Offer further axillary treatment (axillary node clearance or radiotherapy) after SLNB to people who have 1 or more sentinel lymph node macrometastasis.", source: NG101 },
@@ -177,21 +177,21 @@ const cards: ToolCard[] = [
     links: [LINKS.sentinel, LINKS.lymphoedema],
   },
   {
-    id: "axilla-clearance",
+    id: "axilla-clearance", qualifies: ["radiotherapy-omission"],
     title: "A needle biopsy already proved cancer in a node: NICE offers clearance",
-    tone: "surgery",
+    tone: "surgery", action: "operate", subject: "axilla",
     quotes: [
       { text: "Offer axillary node clearance to people with invasive breast cancer who have a preoperative ultrasound-guided needle biopsy with pathologically proven lymph node metastases.", source: NG101 },
       { text: "ALND was associated with a higher lymphedema rate in updated 5-year analyses (24.5% v 11.9%; P < .001).", source: AMAROS },
     ],
-    meaning: "Where a needle biopsy has already shown cancer in a node before surgery, NICE offers clearance of the armpit rather than a sentinel node biopsy. That is the operation with the highest lymphoedema risk, so this is the point at which the arm needs the most attention: baseline measurement before surgery, the early signs explained, supervised physiotherapy, and a clear route to a lymphoedema service. The AMAROS figures above compare clearance with axillary radiotherapy in people whose node was found positive at sentinel node biopsy rather than beforehand, so they are not directly your situation, but they are the best measure of what clearance costs the arm.",
+    meaning: "A positive needle biopsy means the node-negative criterion for leaving out radiotherapy is not met, even if you chose the low-risk answer. NICE offers clearance of the armpit. Ask about the risk of arm swelling. The AMAROS comparison was for people whose cancer was found at sentinel node biopsy.",
     questions: ["Will my arm be measured before the operation so there is a baseline?", "Am I high risk for shoulder problems, and can I have supervised physiotherapy rather than a leaflet?"],
     links: [LINKS.clearance, LINKS.lymphoedema, LINKS.numbness],
   },
   {
     id: "axilla-unknown",
     title: "The armpit result is not back yet: it is meant to be scanned before any treatment",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "For people having investigations for early and locally advanced invasive breast cancer: perform pretreatment ultrasound evaluation of the axilla and if abnormal lymph nodes are identified, perform ultrasound-guided needle sampling.", source: NG101 },
     ],
@@ -202,7 +202,7 @@ const cards: ToolCard[] = [
   {
     id: "reconstruction-offer",
     title: "You want reconstruction: NICE says to offer both timings, whether or not this unit does them",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Offer breast reconstruction to people after they have had mastectomy for breast cancer.", source: NG101 },
       { text: "Offer both breast reconstruction options to women (immediate reconstruction and delayed reconstruction), whether or not they are available locally.", source: NG101 },
@@ -215,7 +215,7 @@ const cards: ToolCard[] = [
   {
     id: "reconstruction-declined",
     title: "You would rather not have a reconstruction: that is a recognised choice, not a gap",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Be aware that some people may prefer not to have breast reconstruction surgery.", source: NG101 },
       { text: "Some people choose not to have breast reconstruction. Your surgeon and breast care nurse will talk to you about all your options. They will explain the advantages and disadvantages to help you make the right decision for you.", source: CRUK_RECON },
@@ -227,7 +227,7 @@ const cards: ToolCard[] = [
   {
     id: "reconstruction-undecided",
     title: "Undecided about reconstruction: here is the trade-off NICE sets out",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "More than 1 operation is usually needed to complete the reconstruction", source: NG101 },
       { text: "No clear differences in satisfaction with completed reconstructions", source: NG101 },
@@ -240,7 +240,7 @@ const cards: ToolCard[] = [
   {
     id: "reconstruction-after-conserving",
     title: "Keeping the breast: the shape question does not disappear, it just gets smaller",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "If you have a large amount of breast tissue taken you may be left with a dent in the breast. This means the treated breast ends up looking much smaller than the other breast. But it is sometimes possible to get back the shape. Your surgeon may suggest a partial reconstruction of the breast.", source: CRUK_RECON },
       { text: "You may still need radiotherapy to the remaining breast tissue to reduce the risk of the cancer coming back.", source: CRUK_RECON },
@@ -252,7 +252,7 @@ const cards: ToolCard[] = [
   {
     id: "lymphoedema-whatever-you-choose",
     title: "Whatever you choose, ask about the arm before the operation and not after",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Inform people having breast cancer treatment about their risk of developing lymphoedema after treatment. Before treatment starts, give them information in a suitable format to take away and refer to.", source: NG101 },
       { text: "Our findings suggest that more than one in five women who survive breast cancer will develop arm lymphoedema.", source: DISIPIO },
@@ -264,7 +264,7 @@ const cards: ToolCard[] = [
   {
     id: "ask-your-team",
     title: "The guideline puts this decision in your hands, and says so",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "When discussing the benefits and risks of further surgery, follow the recommendations on: enabling patients to actively participate in their care in NICE's guideline on patient experience in adult NHS services and communicating risks, benefits and consequences in NICE's guideline on shared decision making.", source: NG101 },
     ],
@@ -277,18 +277,27 @@ const cards: ToolCard[] = [
 function decide(a: Answers): string[] {
   const out: string[] = [];
   const cannotRT = a.radiotherapy === "cannot";
-  const conserving = a.extent !== "multiple" && !cannotRT;
+  const oneArea = a.extent !== "multiple";
+  const omission = oneArea && a.lowrisk === "yes" && a.nodes !== "biopsy-positive";
+  const conserving = oneArea && (!cannotRT || omission);
   if (a.extent === "multiple") out.push("mastectomy-indicated");
-  else if (cannotRT) out.push("previous-radiotherapy", "mastectomy-indicated");
+  else if (cannotRT) {
+    out.push("previous-radiotherapy");
+    out.push(omission ? "bcs-or-mastectomy-by-size" : "mastectomy-indicated");
+  }
   else if (a.extent === "large-relative") out.push("bcs-or-mastectomy-by-size");
   else out.push("bcs-first");
   out.push("survival-same");
   if (conserving) {
-    out.push(a.lowrisk === "yes" ? "radiotherapy-omission" : "radiotherapy-after-bcs", "margins-and-second-operation");
+    out.push(omission ? "radiotherapy-omission" : "radiotherapy-after-bcs", "margins-and-second-operation");
   } else {
     out.push("radiotherapy-after-mastectomy");
   }
-  if (a.nodes === "biopsy-positive") out.push("axilla-clearance");
+  if (a.nodes === "biopsy-positive") {
+    out.push("axilla-clearance");
+    // Resolve conflicting answers explicitly. Show the exclusion before explaining the N0 rule.
+    if (oneArea && a.lowrisk === "yes") out.push("radiotherapy-omission");
+  }
   else if (a.nodes === "normal") out.push("axilla-sentinel");
   else out.push("axilla-unknown");
   if (conserving) out.push("reconstruction-after-conserving");
@@ -316,26 +325,26 @@ export const breastSurgeryChoiceTool: DecisionTool = {
       options: [
         { value: "small-relative", label: "One area, small relative to the size of my breast" },
         { value: "large-relative", label: "One area, but large relative to the size of my breast" },
-        { value: "multiple", label: "More than one area, or widespread DCIS" },
+        { value: "multiple", riskFeature: true, label: "More than one area, or widespread DCIS" },
       ],
     },
     {
-      id: "radiotherapy", label: "Whether radiotherapy is possible for you", hint: "Conserving surgery works because radiotherapy follows it, and the same breast cannot usually have a full course twice. Previous radiotherapy to this breast or to the chest, for a previous breast cancer or for Hodgkin lymphoma, is the commonest reason it is not possible.", icon: "layers",
+      id: "radiotherapy", label: "Whether radiotherapy is possible for you", hint: "Radiotherapy usually follows breast-conserving surgery. Ask whether previous treatment to the chest affects your options.", icon: "layers",
       options: [
         { value: "can", label: "I can have radiotherapy" },
         { value: "cannot", label: "I have had radiotherapy to this breast or chest before, or cannot have it" },
       ],
     },
     {
-      id: "nodes", label: "What the ultrasound of the armpit showed", hint: "NICE asks for the armpit to be scanned before treatment and any abnormal node sampled with a needle. That result decides which armpit operation you have, which is the single biggest determinant of long-term arm swelling.", icon: "scan",
+      id: "nodes", unknownValue: "unknown", label: "What the ultrasound of the armpit showed", hint: "NICE asks for the armpit to be scanned before treatment and any abnormal node sampled with a needle. That result decides which armpit operation you have, which is the single biggest determinant of long-term arm swelling.", icon: "scan",
       options: [
         { value: "normal", label: "Normal, or the needle biopsy was negative" },
-        { value: "biopsy-positive", label: "A needle biopsy of a node showed cancer" },
+        { value: "biopsy-positive", riskFeature: true, label: "A needle biopsy of a node showed cancer" },
         { value: "unknown", label: "I have not been told, or it has not been done yet" },
       ],
     },
     {
-      id: "reconstruction", label: "How you feel about reconstruction", hint: "NICE writes separate recommendations for people who want reconstruction and for people who do not, so your preference is part of the guideline rather than something applied on top of it. This only changes the result where a mastectomy is on the table.", icon: "question",
+      id: "reconstruction", unknownValue: "undecided", label: "How you feel about reconstruction", hint: "NICE writes separate recommendations for people who want reconstruction and for people who do not, so your preference is part of the guideline rather than something applied on top of it. This only changes the result where a mastectomy is on the table.", icon: "question",
       options: [
         { value: "yes", label: "I would want a reconstruction" },
         { value: "no", label: "I would rather not have one" },
@@ -343,7 +352,7 @@ export const breastSurgeryChoiceTool: DecisionTool = {
       ],
     },
     {
-      id: "lowrisk", label: "Whether you are in the group that can consider leaving radiotherapy out", hint: "NICE defines this narrowly: women aged 65 and over with a tumour that is T1N0, ER-positive, HER2-negative and grade 1 to 2, who are willing to take endocrine therapy for at least 5 years. If you are not sure, choose no and ask.", icon: "age",
+      id: "lowrisk", unknownValue: "no", label: "Whether you are in the group that can consider leaving radiotherapy out", hint: "NICE defines this narrowly: women aged 65 and over with a tumour that is T1N0, ER-positive, HER2-negative and grade 1 to 2, who are willing to take endocrine therapy for at least 5 years. If you are not sure, choose no and ask.", icon: "age",
       options: [
         { value: "yes", label: "Yes, I meet all of that definition" },
         { value: "no", label: "No, or I am not sure" },
@@ -361,7 +370,7 @@ export const breastSurgeryChoiceTool: DecisionTool = {
   ],
   notes: [
     "This aid covers the operation only. Which drugs follow it, and whether any of them come first, is decided by the receptor result and is on the hormone receptor-positive, HER2-positive and triple-negative pages.",
-    "No personal figure is given here, because none of the sources gives one. The trial numbers describe the people in those trials: 701 women with cancers under 2 cm in the Milan trial, 1,851 women in NSABP B-06, and 10,801 women across 17 radiotherapy trials, all treated with the surgery and drugs of their time.",
+    "No personal figure is given here, because none of the sources gives one. The trial numbers describe the people in those trials: 701 women with cancers no larger than 2 cm in the Milan trial, 1,851 women analysed in NSABP B-06, and 10,801 women across 17 radiotherapy trials, all treated with the surgery and drugs of their time.",
     "Where NICE writes a recommendation about women specifically, the wording is kept as NICE wrote it. Men get breast cancer too and have their own page; the operation and the armpit decisions are the same, and the reconstruction options are not.",
     "Nothing you enter is stored or sent anywhere.",
   ],

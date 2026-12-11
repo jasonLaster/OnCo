@@ -58,20 +58,20 @@ const LINKS = {
 const cards: ToolCard[] = [
   {
     id: "colon-stage3-capox",
-    title: "Stage 3 colon cancer: three months of CAPOX, or the alternatives if it is not suitable",
-    tone: "discuss",
+    title: "Stage 3 colon cancer treatment depends on the pathology and fitness for oxaliplatin",
+    tone: "discuss", action: "systemic",
     quotes: [
       { text: "For people with stage 3 colon cancer (pT1-4, pN1-2, M0), offer: capecitabine in combination with oxaliplatin (CAPOX) for 3 months, or if this is not suitable either: oxaliplatin in combination with 5-fluorouracil and folinic acid (FOLFOX) for 3 to 6 months, or single-agent fluoropyrimidine (for example, capecitabine) for 6 months.", source: NG151 },
       { text: `Stage III colon cancer, mismatch-repair proficient: ${QUOTED_COLORECTAL_ROWS["Stage III colon cancer, mismatch-repair proficient"]}`, source: ROW_SOURCE },
     ],
-    meaning: "Cancer in the lymph nodes is where chemotherapy after surgery has the clearest benefit, and NICE names CAPOX for three months as the first option. Three months of the two-drug combination and six months of the single tablet are both in the guideline, so the length and the number of drugs are genuinely open to discussion.",
+    meaning: "NICE lists three months of CAPOX and alternatives if it is unsuitable. Ask about the T and N categories and mismatch repair before applying the OnCo row, which assumes proficient mismatch repair. The MOSAIC three-year figures combine stages 2 and 3. The IDEA figures for T1 to T3 with N1 combine two regimens.",
     questions: ["Three months of CAPOX or six months of capecitabine: which are you recommending for me, and why?", "How soon after my operation would it start, and what if I am still recovering?"],
     links: [LINKS.capox, LINKS.folfox, LINKS.capecitabine, LINKS.colon],
   },
   {
     id: "rectal-stage3-capox",
     title: "Stage 3 rectal cancer after short-course radiotherapy or no preoperative treatment: the same offer",
-    tone: "discuss",
+    tone: "discuss", action: "systemic",
     quotes: [
       { text: "For people with stage 3 rectal cancer (pT1-4, pN1-2, M0) treated with short-course radiotherapy or no preoperative treatment, offer: capecitabine in combination with oxaliplatin (CAPOX) for 3 months, or if this is not suitable either: oxaliplatin in combination with 5-fluorouracil and folinic acid (FOLFOX) for 3 to 6 months, or single-agent fluoropyrimidine (for example, capecitabine) for 6 months.", source: NG151 },
     ],
@@ -82,7 +82,7 @@ const cards: ToolCard[] = [
   {
     id: "rectal-after-chemoradiotherapy",
     title: "Stage 3 rectal cancer after long-course chemoradiotherapy: outside the wording of the recommendation",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "For people with stage 3 rectal cancer (pT1-4, pN1-2, M0) treated with short-course radiotherapy or no preoperative treatment, offer: capecitabine in combination with oxaliplatin (CAPOX) for 3 months, or if this is not suitable either: oxaliplatin in combination with 5-fluorouracil and folinic acid (FOLFOX) for 3 to 6 months, or single-agent fluoropyrimidine (for example, capecitabine) for 6 months.", source: NG151 },
       { text: "Give people information on all treatment options for colorectal cancer available to them, including: surgery, radiotherapy, systemic anticancer therapy or palliative care, the potential benefits, risks, side effects and implications of treatments, for example, possible effects on bowel and sexual function, quality of life and independence.", source: NG151 },
@@ -94,7 +94,7 @@ const cards: ToolCard[] = [
   {
     id: "no-oxaliplatin",
     title: "If oxaliplatin is not suitable: six months of a single fluoropyrimidine",
-    tone: "discuss",
+    tone: "discuss", action: "systemic",
     quotes: [
       { text: "capecitabine in combination with oxaliplatin (CAPOX) for 3 months, or if this is not suitable either: oxaliplatin in combination with 5-fluorouracil and folinic acid (FOLFOX) for 3 to 6 months, or single-agent fluoropyrimidine (for example, capecitabine) for 6 months.", source: NG151 },
       { text: "Emphasise to people the importance of monitoring and managing side effects during non-surgical treatment to try to prevent permanent damage (for example, monitoring prolonged sensory symptoms after platinum-based chemotherapy treatment, which can be a sign that the dose needs to be reduced to minimise future permanent peripheral neuropathy).", source: NG151 },
@@ -106,7 +106,7 @@ const cards: ToolCard[] = [
   {
     id: "duration-choice",
     title: "How the length and the combination are meant to be chosen",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Base the choice on the person's histopathology (for example pT1-T3 and pN1, and pT4 and/or pN2), performance status, personal preferences, any comorbidities and age.", source: NG151 },
     ],
@@ -117,7 +117,7 @@ const cards: ToolCard[] = [
   {
     id: "off-label-note",
     title: "Some of these are used off-label, and NICE says so",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "In August 2025, the use of some treatments was off label: capecitabine in combination with oxaliplatin (though CAPOX is common in UK clinical practice) capecitabine for 3 months' duration of adjuvant treatment.", source: NG151 },
     ],
@@ -128,31 +128,31 @@ const cards: ToolCard[] = [
   {
     id: "stage2-no-recommendation",
     title: "Stage 2: NICE makes no adjuvant recommendation, so this is a conversation about your own risk",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Give people information on all treatment options for colorectal cancer available to them, including: surgery, radiotherapy, systemic anticancer therapy or palliative care, the potential benefits, risks, side effects and implications of treatments, for example, possible effects on bowel and sexual function, quality of life and independence.", source: NG151 },
       { text: `High-risk stage II colon cancer: ${QUOTED_COLORECTAL_ROWS["High-risk stage II colon cancer"]}`, source: ROW_SOURCE },
     ],
-    meaning: "NG151's adjuvant recommendations are written for stage 3 only. For node-negative disease the guideline is silent, so the decision runs on the risk features in your pathology report (a T4 tumour, a blocked or perforated bowel, fewer than 12 nodes examined, invasion of lymphatic or blood vessels), on the mismatch repair result, and increasingly on whether tumour DNA can still be found in your blood after the operation. Ask for the absolute numbers rather than percentages of a percentage.",
+    meaning: "The NICE recommendations quoted for stage 3 do not settle this decision. Ask how the pathology and mismatch repair result affect the likely benefit. The SCOT disease-free survival figures in the colon cancer summary are for the whole trial, which included stage 3 and rectal cancers. They cannot tell you the benefit for high-risk stage 2 colon cancer alone.",
     questions: ["Which high-risk features does my pathology report have, and what does each add to the risk?", "What is my risk of recurrence with and without chemotherapy, as numbers out of 100?", "Is my tumour mismatch repair deficient, and does that change the answer?", "Is a ctDNA-guided trial open to me?"],
     links: [LINKS.msi, LINKS.ctdna, LINKS.dynamic, LINKS.msiHigh],
   },
   {
     id: "stage1-colon",
     title: "Stage 1 colon cancer: the operation is the treatment",
-    tone: "stop",
+    tone: "discuss", action: "omit-treatment", subject: "adjuvant-chemotherapy", intensity: "low",
     quotes: [
       { text: "Laparoscopic resection is recommended as an alternative to open resection for treating colon cancer when both techniques are considered suitable.", source: NG151 },
       { text: `Stage I and low-risk stage II colon cancer: ${QUOTED_COLORECTAL_ROWS["Stage I and low-risk stage II colon cancer"]}`, source: ROW_SOURCE },
     ],
-    meaning: "For a stage 1 colon cancer removed with clear margins, NICE makes no recommendation for chemotherapy afterwards, and the OnCo record describes observation. What follows the operation is surveillance rather than treatment.",
+    meaning: "For stage 1 colon cancer removed with clear margins, the OnCo row describes observation with follow-up. The chemotherapy and blood test comparisons in that combined row do not give a stage 1 estimate.",
     questions: ["Is anything about my pathology report unexpected enough to change this?", "What does my follow-up look like from here?"],
     links: [LINKS.colon, LINKS.cea],
   },
   {
     id: "stage1-rectal",
     title: "Stage 1 rectal cancer: a shared decision between three operations, and no radiotherapy outside a trial",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Offer one of the treatments shown in table 1 to people with early rectal cancer (cT1-T2, cN0, M0) after discussing the implications of each treatment and reaching a shared decision with the person about the best option.", source: NG151 },
       { text: "Do not offer preoperative radiotherapy to people with early rectal cancer (cT1-T2 cN0, M0), unless as part of a clinical trial.", source: NG151 },
@@ -164,7 +164,7 @@ const cards: ToolCard[] = [
   {
     id: "rectal-lars",
     title: "Rectal surgery: ask about low anterior resection syndrome before, not after",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Give information on low anterior resection syndrome (LARS) to people who will potentially have sphincter-preserving surgery. Advise them to seek help from primary care if they think they have symptoms of LARS, such as: increased frequency of stool, urgency with or without incontinence of stool, feeling of incomplete emptying of the bowels, fragmentation of stool (passing small amounts little and often), difficulty in differentiating between gas and stool.", source: NG151 },
       { text: "Offer treatment (such as dietary management, laxatives, anti-bulking agents, anti-diarrhoeal agents, or anti-spasmodic agents) in primary care to people with bowel dysfunction symptoms associated with LARS. Seek advice from secondary care if the treatment is not successful.", source: NG151 },
@@ -176,7 +176,7 @@ const cards: ToolCard[] = [
   {
     id: "stoma-information",
     title: "Whether you will need a stoma, and for how long",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "Advise people with colorectal cancer of possible reasons why their treatment plan might need to change during their care, including: changes from laparoscopic to open surgery or curative to non-curative treatment, and why this change may be the most suitable option for them, the likelihood of having a stoma, why it might be necessary and for how long it might be needed.", source: NG151 },
       { text: "Ensure that appropriate specialists discuss possible side effects with people who have had surgery for colorectal cancer, including: altered bowel, urinary and sexual function, physical changes, including anal discharge or bleeding. If relevant, have a trained stoma professional provide information on the care and management of stomas and on learning to live with a stoma.", source: NG151 },
@@ -188,7 +188,7 @@ const cards: ToolCard[] = [
   {
     id: "dpd-and-monitoring",
     title: "Before the first dose: the DPD test, and what to report during treatment",
-    tone: "watch",
+    tone: "watch", action: "context",
     quotes: [
       { text: "Emphasise to people the importance of monitoring and managing side effects during non-surgical treatment to try to prevent permanent damage (for example, monitoring prolonged sensory symptoms after platinum-based chemotherapy treatment, which can be a sign that the dose needs to be reduced to minimise future permanent peripheral neuropathy).", source: NG151 },
       { text: "Give people who have had treatments for colorectal cancer information about possible short-term, long-term, permanent and late side effects which can affect quality of life, including: pain, altered bowel, urinary or sexual function, nerve damage and neuropathy, mental and emotional changes, including anxiety, depression, chemotherapy-related cognitive impairment, and changes to self-perception and social identity.", source: NG151 },
@@ -200,7 +200,7 @@ const cards: ToolCard[] = [
   {
     id: "follow-up",
     title: "After treatment: three years of CEA blood tests and CT scans",
-    tone: "watch",
+    tone: "watch", action: "surveil",
     quotes: [
       { text: "For people who have had potentially curative surgical treatment for non-metastatic colorectal cancer, offer follow-up for detection of local recurrence and distant metastases for the first 3 years. Follow-up should include serum carcinoembryonic antigen (CEA) and CT scan of the chest, abdomen and pelvis.", source: NG151 },
       { text: "Help people prepare for discharge after treatment for colorectal cancer by giving them advice on: adapting physical activity to maintain their quality of life, diet, including advice on foods that can cause or contribute to bowel problems such as diarrhoea, flatulence, incontinence and difficulty in emptying the bowels, stopping smoking, how long their recovery might take, how, when and where to seek help if side effects become problematic.", source: NG151 },
@@ -212,13 +212,20 @@ const cards: ToolCard[] = [
   {
     id: "team",
     title: "The decision belongs to you and your team",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Give people information on all treatment options for colorectal cancer available to them, including: surgery, radiotherapy, systemic anticancer therapy or palliative care, the potential benefits, risks, side effects and implications of treatments, for example, possible effects on bowel and sexual function, quality of life and independence.", source: NG151 },
     ],
     meaning: "This aid quotes a guideline; it does not know your pathology report, your other illnesses or what matters to you. Take the statements above to the appointment and ask which apply, and what your team would do differently and why.",
     questions: ["Which of these recommendations apply to me, and where does my plan depart from them?", "Can I have the plan in writing, with the reasons?"],
     links: [LINKS.decisions, LINKS.cancer, LINKS.mdt],
+  },
+  {
+    id: "rectal-off-label",
+    title: "Ask about the licence for treatment after rectal surgery",
+    tone: "info", action: "context",
+    quotes: [{ text: "In August 2025, the use of some treatments was off label: capecitabine in combination with oxaliplatin (though CAPOX is common in UK clinical practice) capecitabine and FOLFOX as adjuvant treatment in rectal cancer.", source: NG151 }],
+    meaning: "NICE records which uses were outside the licence in August 2025. Ask which applies to the treatment your team is considering.",
   },
 ];
 
@@ -232,13 +239,12 @@ function decide(a: Answers): string[] {
     if (rectum && afterChemoradiotherapy) {
       out.push("rectal-after-chemoradiotherapy");
     } else {
-      out.push(rectum ? "rectal-stage3-capox" : "colon-stage3-capox");
       if (!oxaliplatin) out.push("no-oxaliplatin");
-      out.push("duration-choice", "off-label-note");
+      out.push(rectum ? "rectal-stage3-capox" : "colon-stage3-capox");
+      out.push("duration-choice", rectum ? "rectal-off-label" : "off-label-note");
     }
   } else if (a.stage === "stage2") {
     out.push("stage2-no-recommendation");
-    if (!oxaliplatin) out.push("no-oxaliplatin");
   } else {
     out.push(rectum ? "stage1-rectal" : "stage1-colon");
   }
@@ -270,7 +276,7 @@ export const colorectalAdjuvantChemotherapyTool: DecisionTool = {
       options: [
         { value: "stage1", label: "Stage 1 (no nodes, within the bowel wall)" },
         { value: "stage2", label: "Stage 2 (through the wall, no nodes)" },
-        { value: "stage3", label: "Stage 3 (cancer in the lymph nodes)" },
+        { value: "stage3", riskFeature: true, label: "Stage 3 (cancer in the lymph nodes)" },
       ],
     },
     {
@@ -281,7 +287,7 @@ export const colorectalAdjuvantChemotherapyTool: DecisionTool = {
       ],
     },
     {
-      id: "oxaliplatin", label: "Is oxaliplatin suitable for you", hint: "Existing nerve damage, kidney or heart problems, age, other illnesses and your own preference all count. Your team decides this with you; it is not a score you give yourself.", icon: "question",
+      id: "oxaliplatin", unknownValue: "suitable", label: "Is oxaliplatin suitable for you", hint: "Existing nerve damage, kidney or heart problems, age, other illnesses and your own preference all count. Your team decides this with you; it is not a score you give yourself.", icon: "question",
       options: [
         { value: "suitable", label: "Yes, or not yet discussed" },
         { value: "not-suitable", label: "No, or I would rather avoid it" },

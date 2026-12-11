@@ -5,20 +5,12 @@ import { evaluateDecision } from "./decision";
 import { SituationSchema } from "./situation";
 import {
   MISMATCH_KINDS, TOOL_ADAPTERS, diffAllDecisionTools, diffToolAgainst, enumerateToolAnswers,
-  type MismatchKind, type ToolAdapter, type ToolDiffReport, type ToolMismatch,
+  type ToolAdapter, type ToolDiffReport,
 } from "./tool-differential";
 
 const g = argumentGraph();
 const all = diffAllDecisionTools(g);
 const report = (toolId: string): ToolDiffReport => all.tools.find(t => t.toolId === toolId)!;
-const find = (toolId: string, kind: MismatchKind, cardId: string, optionId?: string): ToolMismatch | undefined =>
-  report(toolId).mismatches.find(m => m.kind === kind && m.cardId === cardId && (optionId === undefined || m.optionIds.includes(optionId)));
-const required = (toolId: string, kind: MismatchKind, cardId: string, optionId?: string): ToolMismatch => {
-  const m = find(toolId, kind, cardId, optionId);
-  if (!m) throw new Error(`${toolId}: no ${kind} on ${cardId}${optionId ? ` -> ${optionId}` : ""}; found ${report(toolId).mismatches.map(x => `${x.kind}:${x.cardId}`).join(", ") || "none"}`);
-  return m;
-};
-const witnessOf = (m: ToolMismatch, blocking?: string) => m.witnesses.find(w => blocking === undefined || w.blocking.join(",") === blocking)?.answers;
 const tool = (id: string) => CLASSIC_DECISION_TOOLS.find(t => t.id === id)!;
 
 describe("answer-space enumerator", () => {
@@ -115,101 +107,82 @@ describe("the differential reproduces on its own witnesses", () => {
   });
 });
 
-describe("routing bugs the dossiers documented, caught by the differential", () => {
-  it("gallbladder-polyp: unknown morphology, and growth, still show 'no follow-up is required'", () => {
-    const m = required("gallbladder-polyp", "shown-ineligible", "no-follow-up", "discharge");
-    expect(m.modelId).toBe("gallbladder-polyp-decision");
-    // Shape not described, nothing else wrong: the tool counts "not described" as no risk factor, the model reads it as uncertain.
-    const unknownShape = { size: "le5", course: "first", shape: "unknown", age: "le60", psc: "no", asian: "no", symptoms: "no" };
-    expect(witnessOf(m, "polypRiskFactors")).toEqual(unknownShape);
-    expect(tool("gallbladder-polyp").decide(unknownShape)).toEqual(["no-follow-up", "ultrasound"]);
-    // A polyp that grew by 2 mm or more is shown the growth review and "no follow-up" in the same result.
-    const grew = { size: "le5", course: "grew", shape: "pedunculated", age: "le60", psc: "no", asian: "no", symptoms: "no" };
-    expect(witnessOf(m, "polypGrowth")).toEqual(grew);
-    expect(tool("gallbladder-polyp").decide(grew)).toEqual(["grew-2mm", "no-follow-up", "ultrasound"]);
-    // Symptoms, a third independent cause, are reported separately rather than folded into the other two.
-    expect(witnessOf(m, "polypSymptoms")).toEqual({ ...unknownShape, shape: "pedunculated", symptoms: "yes" });
-    expect(m.trigger.size).toEqual(["le5"]);
-  });
-
-  it("gallbladder-polyp: a symptomatic polyp is shown surgery together with 'no follow-up' or surveillance", () => {
-    const none = required("gallbladder-polyp", "contradictory-cards", "no-follow-up + symptoms");
-    expect(none.optionIds).toEqual(["cholecystectomy", "discharge"]);
-    expect(none.witness).toEqual({ size: "le5", course: "first", shape: "pedunculated", age: "le60", psc: "no", asian: "no", symptoms: "yes" });
-    const watch = required("gallbladder-polyp", "contradictory-cards", "follow-up + symptoms");
-    expect(watch.optionIds).toEqual(["cholecystectomy", "surveillance"]);
-    expect(watch.trigger.symptoms).toEqual(["yes"]);
-  });
-
-  it("breast-surgery-choice: no radiotherapy sends a low-risk patient to mastectomy and drops the omission discussion", () => {
-    const m = required("breast-surgery-choice", "omitted-eligible", "radiotherapy-omission", "omit-breast");
-    expect(m.witness).toEqual({ extent: "small-relative", radiotherapy: "cannot", nodes: "normal", reconstruction: "yes", lowrisk: "yes" });
-    const shown = tool("breast-surgery-choice").decide(m.witness);
-    expect(shown).toContain("previous-radiotherapy");
-    expect(shown).toContain("mastectomy-indicated");
-    expect(shown).not.toContain("radiotherapy-omission");
-    expect(m.trigger.radiotherapy).toEqual(["cannot"]);
-    expect(m.trigger.lowrisk).toEqual(["yes"]);
-    expect(m.trigger.extent).toEqual(["small-relative", "large-relative"]);
-    // Where radiotherapy is possible the omission discussion is shown, so nothing is reported.
-    expect(find("breast-surgery-choice", "omitted-eligible", "radiotherapy-after-bcs")).toBeUndefined();
-    // More than one area: conservation is not on the table at all, so a missing omission discussion is not a defect.
-    expect(m.witnesses.every(w => w.answers.extent !== "multiple")).toBe(true);
-  });
-
-  it("bcc-low-risk-treatment: an H-zone or immunosuppressed lesion is still shown the cream cards", () => {
-    const cream = required("bcc-low-risk-treatment", "shown-ineligible", "cream-what-it-costs", "bcc-imiquimod");
-    const risk = cream.witnesses.filter(w => w.blocking.join(",") === "bccRisk").map(w => w.answers);
-    expect(risk).toContainEqual({ subtype: "superficial", site: "hzone", priority: "avoid", immune: "no" });
-    expect(risk).toContainEqual({ subtype: "superficial", site: "lowrisk", priority: "avoid", immune: "yes" });
-    for (const w of risk) expect(tool("bcc-low-risk-treatment").decide(w)).toContain("cream-what-it-costs");
-    // The choice-between-three-non-surgical-options card is shown for the same two high-risk reasons, with no other cause.
-    const choice = required("bcc-low-risk-treatment", "shown-ineligible", "superficial-choice", "bcc-pdt");
-    const choiceRisk = choice.witnesses.filter(w => w.blocking.join(",") === "bccRisk").map(w => w.answers);
-    expect(choiceRisk).toContainEqual({ subtype: "superficial", site: "hzone", priority: "look", immune: "no" });
-    expect(choiceRisk).toContainEqual({ subtype: "superficial", site: "lowrisk", priority: "look", immune: "yes" });
-    // Immunosuppression is high risk, but the tool routes to Mohs only for a high-risk subtype or the H-zone.
-    const mohs = required("bcc-low-risk-treatment", "omitted-eligible", "high-risk-surgery", "bcc-mohs");
-    expect(mohs.trigger.immune).toEqual(["yes"]);
-    expect(tool("bcc-low-risk-treatment").decide(mohs.witness)).not.toContain("mohs-site");
-    expect(mohs.witness).toEqual({ subtype: "superficial", site: "lowrisk", priority: "avoid", immune: "yes" });
-  });
-
-  it("incidental-gallbladder-cancer: T1b is shown the re-resection and adjuvant cards that rest on T2-T3 populations", () => {
-    for (const card of ["re-resection", "adjuvant"]) {
-      const m = required("incidental-gallbladder-cancer", "shown-ineligible", card);
-      expect(m.trigger.t, card).toEqual(["t1b"]);
-      expect(m.witness.t, card).toBe("t1b");
-      expect(tool("incidental-gallbladder-cancer").decide(m.witness), card).toContain(card);
+describe("regressions on the original differential witnesses", () => {
+  it("separates disappearance, unknown morphology, growth and unexplained symptoms", () => {
+    const t = tool("gallbladder-polyp");
+    const a = { size: "le5", course: "first", shape: "unknown", age: "le60", psc: "no", asian: "no", symptoms: "no" };
+    expect(t.decide(a)).toEqual(["clarify-shape", "ultrasound"]);
+    expect(t.decide({ ...a, course: "gone" })).toEqual(["clarify-shape", "gone", "ultrasound"]);
+    expect(t.decide({ ...a, shape: "pedunculated", course: "grew" })).toEqual(["grew-2mm", "ultrasound"]);
+    for (const v of enumerateToolAnswers(t)) {
+      const ids = t.decide(v);
+      if (v.symptoms === "yes" || v.course === "grew") {
+        expect(ids).not.toContain("no-follow-up");
+        expect(ids).not.toContain("follow-up");
+      }
+      if (v.shape === "unknown") {
+        expect(ids).toContain("clarify-shape");
+        expect(ids).not.toContain("no-follow-up");
+        expect(ids[0]).not.toBe("gone");
+      }
     }
-    expect(required("incidental-gallbladder-cancer", "shown-ineligible", "re-resection").optionIds).toEqual(["completion"]);
-    expect(required("incidental-gallbladder-cancer", "shown-ineligible", "adjuvant").optionIds).toEqual(["capecitabine"]);
-    // T2 and T3 are inside the population, so the same cards are not reported as ineligible for them; the tool shows
-    // re-resection without ever asking about fitness for surgery, which is reported as undetermined instead.
-    const open = required("incidental-gallbladder-cancer", "shown-undetermined-as-eligible", "re-resection", "completion");
-    expect(open.trigger.t).toEqual(["t2", "t3"]);
-    expect(open.missingDimensions).toEqual(["treatmentFitness"]);
+    expect(report(t.id).mismatches.map(m => [m.cardId, m.missingDimensions])).toEqual([["reached-10", ["polypGrowth"]]]);
   });
 
-  it("pancreatic-first-treatment: borderline chemotherapy-first is shown to people the model rules out of it", () => {
-    const m = required("pancreatic-first-treatment", "shown-ineligible", "borderline-chemo-first", "panc-borderline-first");
-    expect(m.trigger.stage).toEqual(["borderline"]);
-    expect(m.trigger.fitness).toEqual(["less-fit", "not-fit"]);
-    const fitness = m.witnesses.map(w => w.answers.fitness);
-    expect(fitness).toContain("not-fit");
-    const notFit = m.witnesses.find(w => w.answers.fitness === "not-fit")!.answers;
-    expect(tool("pancreatic-first-treatment").decide(notFit)).toContain("borderline-chemo-first");
-    expect(tool("pancreatic-first-treatment").decide(notFit)).not.toContain("after-surgery-chemo");
-    // Fit people are inside the population: nothing is reported for them.
-    expect(m.witnesses.every(w => w.answers.fitness !== "fit")).toBe(true);
-  });
-
-  it("finds disagreements in at least five of the nine tools, in at least three different kinds", () => {
-    const withMismatch = all.tools.filter(t => t.mismatches.length > 0).map(t => t.toolId);
-    for (const id of ["gallbladder-polyp", "breast-surgery-choice", "bcc-low-risk-treatment", "incidental-gallbladder-cancer", "pancreatic-first-treatment"]) {
-      expect(withMismatch).toContain(id);
+  it("discusses omission when radiation is unavailable and explicitly excludes a positive biopsy", () => {
+    const t = tool("breast-surgery-choice");
+    for (const a of enumerateToolAnswers(t)) {
+      const ids = t.decide(a);
+      if (a.extent === "multiple" || a.lowrisk !== "yes") expect(ids).not.toContain("radiotherapy-omission");
+      else {
+        expect(ids).toContain("radiotherapy-omission");
+        if (a.nodes === "biopsy-positive") {
+          expect(ids).toContain("axilla-clearance");
+          expect(ids.indexOf("axilla-clearance")).toBeLessThan(ids.indexOf("radiotherapy-omission"));
+        } else if (a.radiotherapy === "cannot") {
+          expect(ids).toContain("previous-radiotherapy");
+          expect(ids).not.toContain("mastectomy-indicated");
+          expect(ids).not.toContain("radiotherapy-after-bcs");
+        }
+      }
     }
-    expect(MISMATCH_KINDS.filter(k => all.byKind[k] > 0).length).toBeGreaterThanOrEqual(3);
+    expect(report(t.id).mismatches).toEqual([]);
+  });
+
+  it("reserves low-risk BCC options for the relevant risk, subtype and surgery preference", () => {
+    const t = tool("bcc-low-risk-treatment");
+    for (const a of enumerateToolAnswers(t)) {
+      const ids = t.decide(a);
+      if (a.immune === "yes" || a.site === "hzone" || a.subtype === "highrisk") {
+        expect(ids).toContain("high-risk-surgery");
+        for (const c of ["superficial-choice", "cream-what-it-costs", "nodular-not-superficial", "no-treatment", "curettage"]) expect(ids).not.toContain(c);
+      }
+      if (a.subtype === "nodular" || a.priority === "cure") expect(ids).not.toContain("cream-what-it-costs");
+    }
+    expect(report(t.id).mismatches).toEqual([]);
+  });
+
+  it("keeps T1b separate from the T2 and T3 population and identifies unasked fitness", () => {
+    const t = tool("incidental-gallbladder-cancer");
+    for (const a of enumerateToolAnswers(t).filter(v => v.t === "t1b")) {
+      const ids = t.decide(a);
+      expect(ids[0]).toBe("t1b-debate");
+      expect(ids).not.toContain("re-resection");
+      expect(ids).not.toContain("adjuvant");
+    }
+    expect(report(t.id).mismatches).toMatchObject([{ kind: "shown-undetermined-as-eligible", cardId: "re-resection",
+      trigger: { t: ["t2", "t3"] }, missingDimensions: ["treatmentFitness"] }]);
+  });
+
+  it("does not assume fitness for borderline pancreatic combination treatment", () => {
+    const t = tool("pancreatic-first-treatment");
+    for (const a of enumerateToolAnswers(t).filter(v => v.stage === "borderline")) {
+      const ids = t.decide(a);
+      expect(ids[0]).toBe(a.fitness === "fit" ? "borderline-chemo-first" : "not-fit-for-surgery");
+      if (a.fitness !== "fit") expect(ids).not.toContain("borderline-chemo-first");
+      if (a.fitness === "not-fit") expect(ids).not.toContain("after-surgery-chemo");
+    }
+    expect(report(t.id).mismatches).toMatchObject([{ kind: "omitted-eligible", optionId: "panc-met-nab", trigger: { fitness: ["fit"], stage: ["metastatic"] } }]);
   });
 });
 

@@ -18,6 +18,8 @@ const source = z.strictObject({
   location: label.optional(),
   /** Direct citation when a linked source document reports the result. */
   url: z.httpUrl().optional(),
+  /** Set when the cited source prints decimals with a comma, such as 117,88. */
+  decimalSeparator: z.literal(",").optional(),
   /** Up to 700 characters of prose; a table row block may run to 4,000 when `location` names the table. */
   text: label.max(4000),
 }).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
@@ -1297,8 +1299,8 @@ const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
  * for 1047, 7.1 × 10^-3 or 7.1e-3 for 0.0071, and "six of 13" or "Twenty-seven" in words; thin spaces separate digits from units.
  * The words become digits here so that a count written in words can be checked, never so that one can be invented.
  */
-export function numericText(text: string): string {
-  return text
+export function numericText(text: string, decimalSeparator?: ","): string {
+  const normalized = text
     // Some journals group thousands with a punctuation, thin or narrow space ("25 413"). Joined before NFKC turns it into a plain one.
     .replace(/(?<=\d)[\u2008\u2009\u202f](?=\d{3}(?!\d))/g, "")
     .normalize("NFKC")
@@ -1310,9 +1312,11 @@ export function numericText(text: string): string {
     .replace(/[‒−–]/g, "-")
     // A typeset mean (SD) table cell can contain a space inside its decimal point.
     .replace(/(\|[ \t]*[+-]?\d+)\.[ \t]+(\d+)(?=[ \t]+\(\d+(?:\.\d+)?\)[ \t]*(?:\||$))/g, "$1.$2")
-    .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2")
-    // Every group of a long figure is joined, not only the first: "1,576,329" person-years.
-    .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
+    .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2");
+  const decimals = decimalSeparator === ","
+    ? normalized.replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.")
+    : normalized.replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
+  return decimals
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
     .replace(/(\d+(?:\.\d+)?)[eE](-?\d+)\b/g, (m, a, e) => `${m} ${String(Number(`${a}e${e}`))}`)
@@ -1326,6 +1330,6 @@ export function numericText(text: string): string {
 /** The numbers a result asserts that its source sentence does not contain. */
 export function unsourcedNumbers(result: PaperResult | PaperResultInput): number[] {
   const ctx = "context" in result && result.context ? ` ${result.context.text}` : "";
-  const text = numericText(result.source.text + ctx);
+  const text = numericText(result.source.text + ctx, result.source.decimalSeparator);
   return resultNumbers(result).filter(n => ![String(n), n.toFixed(1), n.toFixed(2), n.toFixed(3)].some(form => text.includes(form)));
 }

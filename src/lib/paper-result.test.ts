@@ -63,6 +63,30 @@ describe("publication results", () => {
     expect(numericText("one-sided")).not.toContain("2");
   });
 
+  it("reads decimal commas only for sources that specify them", () => {
+    const result = PaperResultSchema.parse({
+      kind: "continuous-summary",
+      endpoint: "FACT-P total score",
+      population: "AMPLITUDE high-risk BRCA1/2 subgroup",
+      groupBasis: "assigned-treatment",
+      measure: "Observed baseline FACT-P total score",
+      groups: [{
+        group: "Niraparib plus abiraterone and prednisone",
+        n: 58,
+        summary: { statistic: "mean", value: 117.88, spread: { type: "sd", value: 21.94 } },
+      }],
+      source: {
+        section: "full-text", location: "German dossier, Table 4-57",
+        text: "58 | 117,88 | 21,94", decimalSeparator: ",",
+      },
+    });
+    expect(unsourcedNumbers(result)).toEqual([]);
+    expect(unsourcedNumbers({ ...result, source: { ...result.source, decimalSeparator: undefined } }))
+      .toEqual([117.88, 21.94]);
+    expect(numericText("1.205.479,20 | 0,1798", ",")).toBe("1205479.20 | 0.1798");
+    expect(numericText("1,205,479 | grades 1,2 and 12,34")).toBe("1205479 | grades 1,2 and 12,34");
+  });
+
   it("keeps a single group single, and a ratio either between groups or per unit", () => {
     const hr = pick("35139274", "relative-effect");
     expect(PaperResultSchema.safeParse({ ...hr, perUnit: "per 10 percentage points" }).success).toBe(false);

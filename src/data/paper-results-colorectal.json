@@ -28569,6 +28569,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Tumor-informed ctDNA assay as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "48 patients with resected stage II to IV colorectal cancer under surveillance",
    "measures": [
     {
@@ -28618,6 +28623,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Imaging as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "48 patients with resected stage II to IV colorectal cancer under surveillance",
    "measures": [
     {
@@ -28667,6 +28677,11 @@
    "kind": "diagnostic-accuracy",
    "test": "CEA level as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "48 patients with resected stage II to IV colorectal cancer under surveillance",
    "measures": [
     {
@@ -28716,6 +28731,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Imaging plus CEA level as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "48 patients with resected stage II to IV colorectal cancer under surveillance",
    "measures": [
     {
@@ -28765,6 +28785,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Tumor-informed ctDNA assay as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "Patients with resected stage II to III colorectal cancer",
    "subgroup": {
     "definition": "Stage II to III",
@@ -28786,6 +28811,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Tumor-informed ctDNA assay as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "Patients with resected stage IV colorectal cancer",
    "subgroup": {
     "definition": "Stage IV",
@@ -28807,6 +28837,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Imaging as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "Patients with resected stage II to III colorectal cancer",
    "subgroup": {
     "definition": "Stage II to III",
@@ -28828,6 +28863,11 @@
    "kind": "diagnostic-accuracy",
    "test": "Imaging as the first sign of recurrence",
    "referenceStandard": "Study-defined confirmed recurrence, which counts any positive ctDNA result as confirmed",
+   "endpointDefinition": "A recurrence detected by ctDNA counted as true without a requirement for radiographic progression, so the reference includes the index test",
+   "context": {
+    "location": "Limitations",
+    "text": "We defined ctDNA-detected recurrence as a true recurrence despite the lack of a mandate of a radiographic progression"
+   },
    "population": "Patients with resected stage IV colorectal cancer",
    "subgroup": {
     "definition": "Stage IV",
@@ -41795,6 +41835,46 @@
     "section": "full-text",
     "location": "Results",
     "text": "In the seven patients with recurrence, EOT ctDNA was positive in six (sensitivity of 86%). For the 31 recurrence-free patients, EOT ctDNA was negative in all (specificity of 100%). The positive and negative predictive values were 100% and 97% (Fig. 5c)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted colorectal driver-gene ctDNA panel at the end of treatment",
+   "referenceStandard": "Recurrence during follow-up",
+   "population": "38 treated ctDNA-positive patients",
+   "threshold": "ctDNA detected",
+   "counts": {
+    "truePositive": 4,
+    "falsePositive": 1,
+    "falseNegative": 3,
+    "trueNegative": 30
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 57.1
+    },
+    {
+     "measure": "specificity",
+     "percent": 96.8
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 80
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 90.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5c (read from the figure)",
+    "text": "CRC panel: ctDNA-positive N = 5, recurrence 4, no recurrence 1; ctDNA-negative n = 33, recurrence 3, no recurrence 30; Sensitivity 57.1%; Specificity 96.8%; PPV 80.0%; NPV 90.9%"
+   },
+   "context": {
+    "location": "Results",
+    "text": "we performed a post hoc analysis comparing two approaches in 38 patients with sufficient EOT plasma samples"
    }
   },
   {

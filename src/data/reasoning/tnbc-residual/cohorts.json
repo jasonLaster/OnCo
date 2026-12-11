@@ -1,0 +1,938 @@
+[
+ {
+  "id": "ascent-03-itt",
+  "description": "ASCENT-03 randomised population: previously untreated advanced TNBC not candidates for PD-1/PD-L1 inhibitors, sacituzumab govitecan vs chemotherapy",
+  "n": 558,
+  "trial": "ascent-03"
+ },
+ {
+  "id": "ascent-03-safety",
+  "description": "ASCENT-03 patients who received study treatment (safety population; size not stated in the abstract)",
+  "containedIn": "ascent-03-itt",
+  "trial": "ascent-03"
+ },
+ {
+  "id": "ascent-04-itt",
+  "description": "ASCENT-04/KEYNOTE-D19 randomised population: previously untreated PD-L1-positive advanced TNBC, sacituzumab govitecan plus pembrolizumab (221) vs chemotherapy plus pembrolizumab (222)",
+  "n": 443,
+  "trial": "ascent-04"
+ },
+ {
+  "id": "ascent-04-safety",
+  "description": "ASCENT-04 patients who received study treatment (safety population; size not stated in the abstract)",
+  "containedIn": "ascent-04-itt",
+  "trial": "ascent-04"
+ },
+ {
+  "id": "ascent-brain-metastasis-negative",
+  "description": "ASCENT primary analysis population: relapsed or refractory metastatic TNBC without brain metastases, randomised to sacituzumab govitecan (235) or physician's-choice chemotherapy (233)",
+  "n": 468,
+  "trial": "ascent"
+ },
+ {
+  "id": "boucher-kn522-residual-combination",
+  "description": "Yale New Haven Hospital, USA: triple-negative or hormone-receptor-low early breast cancer with residual disease after KEYNOTE-522 neoadjuvant therapy, given adjuvant capecitabine or a PARP inhibitor concurrently with pembrolizumab (22) or after it (8)",
+  "n": 30
+ },
+ {
+  "id": "care-min-24m-followup",
+  "description": "CaRe patients with at least 24 months of follow-up or recurrence or death within 24 months of starting capecitabine (selected partly on early events)",
+  "n": 129,
+  "containedIn": "care-tnbc-residual"
+ },
+ {
+  "id": "care-radiotherapy",
+  "description": "CaRe patients who received adjuvant radiotherapy",
+  "n": 192,
+  "containedIn": "care-tnbc-residual"
+ },
+ {
+  "id": "care-tnbc-residual",
+  "description": "CaRe: Italian patients (44 centres, all Caucasian) with triple-negative breast cancer and residual invasive disease after neoadjuvant chemotherapy who received at least one cycle of adjuvant capecitabine, January 2017 to June 2021; no untreated comparison group",
+  "n": 270
+ },
+ {
+  "id": "cbcsg010-mitt",
+  "description": "CBCSG010: 585 randomised women with early TNBC after surgery, China, 2012 to 2013; capecitabine given with adjuvant docetaxel then epirubicin and cyclophosphamide, not after neoadjuvant therapy",
+  "n": 585
+ },
+ {
+  "id": "create-x-itt",
+  "description": "All 910 randomised CREATE-X patients: HER2-negative residual invasive breast cancer after neoadjuvant anthracycline and/or taxane chemotherapy, Japan and Korea, enrolled from 2007",
+  "n": 910,
+  "trial": "create-x"
+ },
+ {
+  "id": "create-x-tnbc",
+  "description": "CREATE-X patients with triple-negative disease. The abstract gives no subgroup size, no definition of triple-negative and does not say whether the subgroup was prespecified",
+  "containedIn": "create-x-itt",
+  "trial": "create-x"
+ },
+ {
+  "id": "ea1131-basal",
+  "description": "EA1131 primary analysis population: PAM50 basal-subtype TNBC with at least 1 cm residual invasive disease in the breast after taxane-containing neoadjuvant chemotherapy, enrolled after the June 2016 amendment",
+  "n": 308,
+  "containedIn": "ea1131-efficacy",
+  "trial": "ea1131"
+ },
+ {
+  "id": "ea1131-efficacy",
+  "description": "EA1131 patients randomised to platinum or capecitabine after protocol amendment 3 (308 basal, 88 non-basal)",
+  "n": 396,
+  "trial": "ea1131"
+ },
+ {
+  "id": "ea1131-nonbasal",
+  "description": "EA1131 patients with PAM50 non-basal TNBC residual disease",
+  "n": 88,
+  "containedIn": "ea1131-efficacy",
+  "trial": "ea1131"
+ },
+ {
+  "id": "ea1131-toxicity",
+  "description": "EA1131 patients who started protocol therapy and submitted adverse-event data",
+  "n": 382,
+  "containedIn": "ea1131-efficacy",
+  "trial": "ea1131"
+ },
+ {
+  "id": "gbg-capecitabine-ipd-addition",
+  "description": "Trials in that meta-analysis where capecitabine was added to standard systemic treatment (size not in the abstract)",
+  "containedIn": "gbg-capecitabine-ipd-all"
+ },
+ {
+  "id": "gbg-capecitabine-ipd-all",
+  "description": "Individual data from 15,993 patients in 13 randomised trials of capecitabine in early breast cancer (neoadjuvant or adjuvant)",
+  "n": 15993
+ },
+ {
+  "id": "geicam-ciboma-adjuvant",
+  "description": "GEICAM/CIBOMA patients whose prior chemotherapy was adjuvant",
+  "n": 705,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-foxc1-blbc",
+  "description": "GEICAM/CIBOMA patients classified basal-like by FOXC1 score (VFOXC1 4 or more)",
+  "containedIn": "geicam-ciboma-foxc1-evaluable",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-foxc1-evaluable",
+  "description": "GEICAM/CIBOMA patients evaluable for FOXC1 immunohistochemistry (357 capecitabine, 348 observation)",
+  "n": 705,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-foxc1-nonblbc",
+  "description": "GEICAM/CIBOMA patients classified non-basal-like by FOXC1 score (VFOXC1 below 4); subgroup size not read",
+  "containedIn": "geicam-ciboma-foxc1-evaluable",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-ihc-basal",
+  "description": "GEICAM/CIBOMA patients with any CK5/6 or EGFR staining on central immunohistochemistry (basal phenotype)",
+  "n": 647,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-ihc-nonbasal",
+  "description": "GEICAM/CIBOMA patients whose tumours had no CK5/6 or EGFR staining on central immunohistochemistry (non-basal phenotype)",
+  "n": 229,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-itt",
+  "description": "All 876 randomised GEICAM/CIBOMA patients: operable TNBC after standard (neo)adjuvant anthracycline and/or taxane chemotherapy, Spain and Latin America, 2006 to 2011; not selected for residual disease",
+  "n": 876,
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-neoadjuvant",
+  "description": "GEICAM/CIBOMA patients whose prior chemotherapy was neoadjuvant (residual-disease status not reported)",
+  "n": 164,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-pam50-basal",
+  "description": "GEICAM/CIBOMA patients whose tumours were PAM50 basal-like",
+  "n": 553,
+  "containedIn": "geicam-ciboma-pam50-evaluable",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-pam50-evaluable",
+  "description": "GEICAM/CIBOMA patients with tumour RNA evaluable for PAM50 (337 capecitabine, 321 observation)",
+  "n": 658,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-pam50-nonbasal",
+  "description": "GEICAM/CIBOMA patients whose tumours were PAM50 non-basal",
+  "n": 105,
+  "containedIn": "geicam-ciboma-pam50-evaluable",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "geicam-ciboma-safety",
+  "description": "GEICAM/CIBOMA safety population: 436 capecitabine and 425 observation patients",
+  "n": 861,
+  "containedIn": "geicam-ciboma-itt",
+  "trial": "geicam-ciboma"
+ },
+ {
+  "id": "graciano-colombia-psm",
+  "description": "Instituto de Cancerología Las Américas, Medellín, Colombia: non-metastatic triple-negative breast cancer without pathological complete response, 2008-2024 (360 patients, 106 given capecitabine); propensity-matched set of 72 capecitabine and 115 controls",
+  "n": 187
+ },
+ {
+  "id": "kim-krog-rt-capecitabine",
+  "description": "14 Korean hospitals: residual triple-negative breast cancer after preoperative systemic therapy, given postoperative radiotherapy with concurrent capecitabine (236) or radiotherapy followed by capecitabine (255)",
+  "n": 491
+ },
+ {
+  "id": "kim-smc-tnbc-residual",
+  "description": "Samsung Medical Center, Korea: triple-negative breast cancer with residual disease after neoadjuvant chemotherapy, 2017-2023; 405 received at least one cycle of adjuvant capecitabine and 77 received no adjuvant treatment (abstract; the full selection from 934 patients treated with neoadjuvant chemotherapy was not read)"
+ },
+ {
+  "id": "ma-henan-tnbc-non-pcr",
+  "description": "Henan Cancer Hospital, China: stage II-III triple-negative breast cancer without pathological complete response after at least four cycles of neoadjuvant therapy, 2016-2021; 152 received capecitabine, 144 did not; no pembrolizumab",
+  "n": 296
+ },
+ {
+  "id": "neo-real-adjuvant-safety",
+  "description": "Neo-Real patients with adjuvant safety data available",
+  "n": 359,
+  "containedIn": "neo-real-surgery"
+ },
+ {
+  "id": "neo-real-residual-non-gbrca",
+  "description": "Neo-Real patients with residual disease and no germline BRCA1/2 mutation",
+  "n": 207,
+  "containedIn": "neo-real-surgery"
+ },
+ {
+  "id": "neo-real-surgery",
+  "description": "Neo-Real/GBECAM 0123, Brazil and Argentina: patients with triple-negative breast cancer treated with neoadjuvant pembrolizumab plus chemotherapy who underwent surgery (726 included)",
+  "n": 692,
+  "containedIn": "neo-real-all"
+ },
+ {
+  "id": "olympia-itt",
+  "description": "OlympiA intention-to-treat population: HER2-negative early breast cancer with germline BRCA1/2 pathogenic or likely pathogenic variants and high-risk features, randomised to 1 year of olaparib or placebo after (neo)adjuvant chemotherapy and local treatment",
+  "n": 1836,
+  "trial": "olympia"
+ },
+ {
+  "id": "olympia-neoadjuvant",
+  "description": "OlympiA patients who had neoadjuvant chemotherapy (stratification factor); eligibility required residual invasive disease (no pCR), so this is OlympiA's residual-disease group, TNBC and HR-positive combined (460 olaparib, 460 placebo)",
+  "n": 920,
+  "containedIn": "olympia-itt",
+  "trial": "olympia"
+ },
+ {
+  "id": "olympia-safety",
+  "description": "OlympiA safety analysis set: patients who received at least one dose of olaparib (911) or placebo (904)",
+  "n": 1815,
+  "containedIn": "olympia-itt",
+  "trial": "olympia"
+ },
+ {
+  "id": "olympia-tnbc",
+  "description": "OlympiA patients with triple-negative breast cancer by local testing (751 olaparib, 758 placebo; two olaparib patients without confirmed HER2-negative status excluded)",
+  "n": 1509,
+  "containedIn": "olympia-itt",
+  "trial": "olympia"
+ },
+ {
+  "id": "olympia-tnbc-neoadjuvant",
+  "description": "OlympiA TNBC patients treated with neoadjuvant chemotherapy, i.e. TNBC with residual invasive disease after neoadjuvant chemotherapy (354 olaparib, 368 placebo; 2021 Figure 2 only). Also lies inside olympia-neoadjuvant. No patient had pembrolizumab.",
+  "n": 722,
+  "containedIn": "olympia-tnbc",
+  "trial": "olympia"
+ },
+ {
+  "id": "oner-ankara-node-positive-non-pcr",
+  "description": "Ankara Oncology Training and Research Hospital, Turkey: node-positive triple-negative breast cancer without pathological complete response after anthracycline-taxane neoadjuvant chemotherapy, 2015-2021; 38 received capecitabine, 26 did not",
+  "n": 64
+ },
+ {
+  "id": "sequential-adc-msk",
+  "description": "Single-centre retrospective cohort of metastatic breast cancer patients (54 ER-positive, 31 TNBC) who received both trastuzumab deruxtecan and sacituzumab govitecan in either order, data cutoff January 2024",
+  "n": 85
+ },
+ {
+  "id": "strahan-2025-capecitabine-vs-none",
+  "description": "Patients in that cohort who received adjuvant capecitabine (n = 202) or no adjuvant therapy (n = 298)",
+  "n": 500,
+  "containedIn": "strahan-2025-tnbc-rd"
+ },
+ {
+  "id": "strahan-2025-tnbc-rd",
+  "description": "TNBC with residual disease after neoadjuvant chemotherapy at three US cancer centres, surgery January 2016 to June 2019, before routine pembrolizumab",
+  "n": 661
+ },
+ {
+  "id": "sysucc-001-capecitabine-arm",
+  "description": "SYSUCC-001 patients assigned to metronomic capecitabine in the full analysis set",
+  "n": 221,
+  "containedIn": "sysucc-001-fas",
+  "trial": "sysucc-001"
+ },
+ {
+  "id": "sysucc-001-fas",
+  "description": "SYSUCC-001 full analysis set: 434 of 443 randomised women with early TNBC after standard adjuvant treatment, China, 2010 to 2016; 5.8 percent had neoadjuvant chemotherapy",
+  "n": 434,
+  "trial": "sysucc-001"
+ },
+ {
+  "id": "sysucc-001-foxc1-high",
+  "description": "SYSUCC-001 patients with FOXC1-high tumours in the post-hoc biomarker cohort",
+  "n": 149,
+  "containedIn": "sysucc-001-fas",
+  "trial": "sysucc-001"
+ },
+ {
+  "id": "tavares-2026-carboplatin-rd",
+  "description": "Women with TNBC and residual disease after anthracycline, taxane and carboplatin neoadjuvant chemotherapy at one Brazilian centre, 2017 to 2023 (44 capecitabine, 67 none)",
+  "n": 111
+ },
+ {
+  "id": "tavares-2026-carboplatin-rd-rcb-2-3",
+  "description": "The RCB-II/III part of that cohort",
+  "n": 91,
+  "containedIn": "tavares-2026-carboplatin-rd"
+ },
+ {
+  "id": "trod-0624-concurrent-rt-capecitabine",
+  "description": "TROD 06-24, eight Turkish centres: triple-negative breast cancer with residual disease after neoadjuvant chemotherapy given adjuvant capecitabine concurrently with radiotherapy, 2018-2024; concurrent pembrolizumab excluded; no sequential comparison group",
+  "n": 95
+ },
+ {
+  "id": "keynote-522-itt",
+  "description": "KEYNOTE-522 intention-to-treat population: all randomised patients, pembrolizumab plus chemotherapy (784) and placebo plus chemotherapy (390)",
+  "n": 1174,
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-first-602",
+  "description": "KEYNOTE-522 first 602 randomised patients, the population of the first interim analysis of pathological complete response",
+  "n": 602,
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-safety",
+  "description": "KEYNOTE-522 patients who received at least one dose of trial treatment (as-treated safety population; size not in the abstract read)",
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-pembrolizumab",
+  "description": "KEYNOTE-522 pembrolizumab-plus-chemotherapy arm",
+  "n": 784,
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-pcr-pembrolizumab",
+  "description": "KEYNOTE-522 pembrolizumab-arm patients with a pathological complete response (ypT0/Tis ypN0), as used in the digitised analysis of Licata et al. 2025",
+  "containedIn": "keynote-522-pembrolizumab",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-residual-disease-pembrolizumab",
+  "description": "KEYNOTE-522 pembrolizumab-arm patients with residual disease at surgery, as used in the digitised analysis of Licata et al. 2025",
+  "containedIn": "keynote-522-pembrolizumab",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-assessed",
+  "description": "KEYNOTE-522 patients with a residual cancer burden class at surgery (751 pembrolizumab, 369 placebo by the RCB counts)",
+  "n": 1120,
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-0",
+  "description": "KEYNOTE-522 patients with RCB-0 (pathological complete response) at surgery, both arms",
+  "n": 716,
+  "containedIn": "keynote-522-rcb-assessed",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-residual-disease",
+  "description": "KEYNOTE-522 patients with residual invasive disease at surgery (RCB-1, -2 or -3), both arms",
+  "n": 404,
+  "containedIn": "keynote-522-rcb-assessed",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-1",
+  "description": "KEYNOTE-522 patients with RCB-1 at surgery, both arms",
+  "n": 114,
+  "containedIn": "keynote-522-residual-disease",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-2",
+  "description": "KEYNOTE-522 patients with RCB-2 at surgery, both arms",
+  "n": 224,
+  "containedIn": "keynote-522-residual-disease",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-3",
+  "description": "KEYNOTE-522 patients with RCB-3 at surgery, both arms",
+  "n": 66,
+  "containedIn": "keynote-522-residual-disease",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-rcb-0-1-with-distant-recurrence",
+  "description": "KEYNOTE-522 RCB-0 or RCB-1 patients whose first event was a distant recurrence: 22 pembrolizumab and 16 placebo (38), which matches the reported distant-recurrence percentages (3.2% of 497, 5.5% of 219, 8.7% of 69, 8.9% of 45)",
+  "containedIn": "keynote-522-rcb-assessed",
+  "trial": "keynote-522",
+  "n": 38
+ },
+ {
+  "id": "keynote-522-full-chemo-exposure",
+  "description": "KEYNOTE-522 patients who received full chemotherapy exposure, both arms (585 pembrolizumab, 307 placebo)",
+  "n": 892,
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "keynote-522-less-than-full-chemo-exposure",
+  "description": "KEYNOTE-522 patients who received less than full chemotherapy exposure, both arms (193 pembrolizumab, 82 placebo)",
+  "n": 275,
+  "containedIn": "keynote-522-itt",
+  "trial": "keynote-522"
+ },
+ {
+  "id": "geparnuevo-itt",
+  "description": "GeparNuevo randomised patients: durvalumab or placebo with neoadjuvant chemotherapy, no adjuvant durvalumab",
+  "n": 174
+ },
+ {
+  "id": "geparnuevo-pcr",
+  "description": "GeparNuevo patients with a pathological complete response (ypT0 ypN0), both arms",
+  "containedIn": "geparnuevo-itt"
+ },
+ {
+  "id": "geparnuevo-residual-disease",
+  "description": "GeparNuevo patients without a pathological complete response (the non-pCR cohort), both arms",
+  "containedIn": "geparnuevo-itt"
+ },
+ {
+  "id": "geparnuevo-durvalumab",
+  "description": "GeparNuevo durvalumab arm",
+  "containedIn": "geparnuevo-itt"
+ },
+ {
+  "id": "geparnuevo-pcr-durvalumab",
+  "description": "GeparNuevo durvalumab-arm patients with a pathological complete response",
+  "containedIn": "geparnuevo-durvalumab"
+ },
+ {
+  "id": "geparnuevo-residual-disease-durvalumab",
+  "description": "GeparNuevo durvalumab-arm patients with residual disease",
+  "containedIn": "geparnuevo-durvalumab"
+ },
+ {
+  "id": "gepardouze-atezolizumab",
+  "description": "NSABP B-59/GeparDouze atezolizumab arm",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "gepardouze-pcr-atezolizumab",
+  "description": "NSABP B-59/GeparDouze atezolizumab-arm patients with a pathological complete response",
+  "containedIn": "gepardouze-atezolizumab",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "gepardouze-residual-disease-atezolizumab",
+  "description": "NSABP B-59/GeparDouze atezolizumab-arm patients with residual disease",
+  "containedIn": "gepardouze-atezolizumab",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "impassion031-atezolizumab",
+  "description": "IMpassion031 atezolizumab arm",
+  "trial": "impassion031"
+ },
+ {
+  "id": "impassion031-pcr-atezolizumab",
+  "description": "IMpassion031 atezolizumab-arm patients with a pathological complete response",
+  "containedIn": "impassion031-atezolizumab",
+  "trial": "impassion031"
+ },
+ {
+  "id": "impassion031-residual-disease-atezolizumab",
+  "description": "IMpassion031 atezolizumab-arm patients with residual disease",
+  "containedIn": "impassion031-atezolizumab",
+  "trial": "impassion031"
+ },
+ {
+  "id": "neotrip-atezolizumab",
+  "description": "NeoTRIP atezolizumab arm",
+  "trial": "neotrip"
+ },
+ {
+  "id": "a-brave-itt",
+  "description": "A-BRAVE intention-to-treat population: all randomised patients, avelumab for 1 year or observation",
+  "n": 466,
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-stratum-b",
+  "description": "A-BRAVE stratum B: invasive residual disease after neoadjuvant chemotherapy",
+  "n": 383,
+  "containedIn": "a-brave-itt",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-baseline-til",
+  "description": "A-BRAVE patients with baseline (treatment-naive) stromal TILs assessed centrally, both strata",
+  "n": 387,
+  "containedIn": "a-brave-itt",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-high-baseline-til",
+  "description": "A-BRAVE patients in both strata with baseline stromal TILs of 30% or more",
+  "containedIn": "a-brave-baseline-til",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-low-baseline-til",
+  "description": "A-BRAVE patients in both strata with baseline stromal TILs below 30%",
+  "containedIn": "a-brave-baseline-til",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-stratum-b-baseline-til",
+  "description": "A-BRAVE stratum B patients with baseline stromal TILs assessed",
+  "n": 320,
+  "containedIn": "a-brave-stratum-b",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-stratum-b-high-baseline-til",
+  "description": "A-BRAVE stratum B patients with baseline stromal TILs of 30% or more",
+  "containedIn": "a-brave-stratum-b-baseline-til",
+  "trial": "a-brave"
+ },
+ {
+  "id": "a-brave-stratum-b-low-baseline-til",
+  "description": "A-BRAVE stratum B patients with baseline stromal TILs below 30%",
+  "containedIn": "a-brave-stratum-b-baseline-til",
+  "trial": "a-brave"
+ },
+ {
+  "id": "neo-real-all",
+  "description": "Neo-Real/GBECAM 0123: patients with TNBC treated with neoadjuvant pembrolizumab plus chemotherapy in Brazil and Argentina",
+  "n": 726
+ },
+ {
+  "id": "neo-real-pcr",
+  "description": "Neo-Real patients with a pathological complete response",
+  "containedIn": "neo-real-surgery"
+ },
+ {
+  "id": "neo-real-gbrca-mutated",
+  "description": "Neo-Real patients with a germline BRCA1/2 mutation (abstract does not say whether all had residual disease)",
+  "n": 26,
+  "containedIn": "neo-real-surgery"
+ },
+ {
+  "id": "hanna-bmj-breast-surgery-studies",
+  "description": "Patients with stage I-III breast cancer in the high validity observational studies Hanna et al. pooled for delay from diagnosis to surgery (Bleicher 2016 SEER-Medicare and NCDB, Eaglehouse 2019, Polverini 2016, Shin 2013, Mateo 2020)"
+ },
+ {
+  "id": "hanna-bmj-breast-adjuvant-chemo-studies",
+  "description": "Patients with breast cancer in the three high validity studies pooled for delay from surgery to adjuvant chemotherapy (Gagliato 2014, Mateo 2020, Hershman 2006). Overlaps gagliato-mdacc-adjuvant-chemo, which is one of the pooled studies."
+ },
+ {
+  "id": "hanna-bmj-breast-neoadjuvant-sanford",
+  "description": "Patients in Sanford 2016 (University of Texas research database, 1995-2007), the single study for delay from end of neoadjuvant chemotherapy to surgery"
+ },
+ {
+  "id": "hanna-bmj-breast-adjuvant-rt-hebert-croteau",
+  "description": "Patients in Hebert-Croteau 2004 (Quebec, 1988-1994, stage I-II, breast conserving surgery), the single study for delay to adjuvant radiotherapy"
+ },
+ {
+  "id": "gagliato-mdacc-adjuvant-chemo",
+  "description": "Women with stage I-III breast cancer given adjuvant chemotherapy at MD Anderson, 1997-2011",
+  "n": 6827
+ },
+ {
+  "id": "gagliato-mdacc-tnbc",
+  "description": "Triple-negative subset of the MD Anderson adjuvant chemotherapy cohort",
+  "n": 889,
+  "containedIn": "gagliato-mdacc-adjuvant-chemo"
+ },
+ {
+  "id": "gagliato-mdacc-stage-iii",
+  "description": "Stage III subset of the MD Anderson adjuvant chemotherapy cohort (15.5% of 6,827)",
+  "containedIn": "gagliato-mdacc-adjuvant-chemo"
+ },
+ {
+  "id": "xie-wchscu-nac-rt",
+  "description": "Women with breast cancer given neoadjuvant chemotherapy, surgery and postoperative radiotherapy at West China Hospital, 1997-2019",
+  "n": 1022
+ },
+ {
+  "id": "chen-cams-pmrt-trial",
+  "description": "Patients with stage II-III breast cancer treated with mastectomy, adjuvant chemotherapy and postmastectomy radiotherapy in a randomised radiotherapy trial at the Chinese Academy of Medical Sciences cancer hospital (post hoc timing analysis; trial not named in the abstract)",
+  "n": 584
+ },
+ {
+  "id": "ebctcg-2005-local-treatment",
+  "description": "Women in 78 randomised comparisons of local treatment for early breast cancer begun by 1995 (EBCTCG individual patient data)",
+  "n": 42000
+ },
+ {
+  "id": "ebctcg-2005-lr-diff-over-10pct",
+  "description": "Women in EBCTCG local-treatment comparisons with a >10% difference in 5-year local recurrence risk",
+  "n": 25000,
+  "containedIn": "ebctcg-2005-local-treatment"
+ },
+ {
+  "id": "ebctcg-2005-bcs-rt-trials",
+  "description": "Women with breast-conserving surgery in trials of radiotherapy vs none",
+  "n": 7300,
+  "containedIn": "ebctcg-2005-lr-diff-over-10pct"
+ },
+ {
+  "id": "ebctcg-2005-mastectomy-n-plus-rt-trials",
+  "description": "Women with mastectomy, axillary clearance and node-positive disease in trials of radiotherapy vs none",
+  "n": 8500,
+  "containedIn": "ebctcg-2005-lr-diff-over-10pct"
+ },
+ {
+  "id": "ebctcg-2005-rt-vs-not-or-more-surgery",
+  "description": "Women in EBCTCG trials of radiotherapy vs not combined with trials of radiotherapy vs more surgery (side-effect analysis)",
+  "containedIn": "ebctcg-2005-local-treatment"
+ },
+ {
+  "id": "interpath-001-itt",
+  "description": "All randomised patients in INTerpath-001 (resected stage IIB-IV cutaneous melanoma; intismeran autogene or placebo, both with pembrolizumab)",
+  "n": 1137,
+  "trial": "interpath-001"
+ },
+ {
+  "id": "ma-parpi-pneumonitis-rcts",
+  "description": "Patients in 16 randomised trials of PARP inhibitors reporting pneumonitis (Ma et al. 2021 meta-analysis)",
+  "n": 5771
+ },
+ {
+  "id": "faers-parpi-pneumonitis-reports",
+  "description": "Reports of PARP inhibitor pneumonitis in the FDA Adverse Event Reporting System (Ma et al. 2021)",
+  "n": 84
+ },
+ {
+  "id": "radioparp",
+  "description": "Patients with TNBC and residual (21) or unresectable (3) disease after neoadjuvant chemotherapy given olaparib with radiotherapy in the RADIOPARP phase 1 trial (NCT03109080)",
+  "n": 24
+ },
+ {
+  "id": "s1706-evaluable",
+  "description": "Evaluable patients in SWOG S1706 (inflammatory breast cancer after neoadjuvant therapy and mastectomy; radiotherapy with or without olaparib 25 mg twice daily)",
+  "n": 146,
+  "trial": "nct03598257"
+ },
+ {
+  "id": "vigibase-ici-informative-rechallenges",
+  "description": "VigiBase reports of rechallenge with the same immune checkpoint inhibitor after an irAE where the outcome was reported",
+  "n": 452
+ },
+ {
+  "id": "vigibase-ici-pd1-pdl1-rechallenges",
+  "description": "Informative VigiBase rechallenges with anti-PD-1 or anti-PD-L1 monotherapy",
+  "containedIn": "vigibase-ici-informative-rechallenges"
+ },
+ {
+  "id": "oxel-itt",
+  "description": "OXEL (NCT03487666): all 45 randomized women with TNBC and residual invasive disease after neoadjuvant chemotherapy without immunotherapy; 15 each to nivolumab, capecitabine, or both",
+  "n": 45
+ },
+ {
+  "id": "oxel-ctdna-evaluable",
+  "description": "OXEL patients with tumour-informed ctDNA testing at landmark (all arms combined)",
+  "n": 38,
+  "containedIn": "oxel-itt"
+ },
+ {
+  "id": "breastimmune-03-itt",
+  "description": "BREASTIMMUNE-03 (NCT03818685): all 95 randomized patients with TNBC and RCB II-III after neoadjuvant chemotherapy without immunotherapy; nivolumab plus ipilimumab (45) or capecitabine (50); same patients form the safety set",
+  "n": 95
+ },
+ {
+  "id": "mirinae-translational",
+  "description": "MIRINAE (NCT03756298) translational cohort: residual TNBC specimens after anthracycline-taxane neoadjuvant chemotherapy without immunotherapy, both adjuvant arms combined",
+  "n": 305
+ },
+ {
+  "id": "mirinae-translational-pdl1-evaluable",
+  "description": "MIRINAE translational cohort with an SP142 PD-L1 result on the residual tumour",
+  "n": 271,
+  "containedIn": "mirinae-translational"
+ },
+ {
+  "id": "symmans-mdacc-tfac-combined",
+  "description": "MD Anderson T/FAC-1, -2 and -3 cohorts: neoadjuvant paclitaxel then FAC, treated 1994-2011, all subtypes, including pCR. No immunotherapy (chemotherapy only; adjuvant systemic therapy other than hormonal or HER2-targeted was an exclusion). Patients from the MDACC cohort also contribute to the Yau 2022 pooled analysis.",
+  "n": 823
+ },
+ {
+  "id": "symmans-mdacc-tfac-tnbc",
+  "description": "Triple-negative subset of the combined T/FAC cohorts, including pCR (RCB 0) patients; RFS, DRFS and OS from diagnosis. No neoadjuvant immunotherapy.",
+  "n": 219,
+  "containedIn": "symmans-mdacc-tfac-combined"
+ },
+ {
+  "id": "yau-rcb-pooled",
+  "description": "Participant-level pooled analysis of 12 cohorts and trials (Europe, USA) treated with neoadjuvant chemotherapy 1994-2019, all subtypes, including pCR. Includes I-SPY 2 (investigational arms, some with checkpoint inhibitors, not quantified), the MDACC cohort (overlaps Symmans 2017) and the KUMC PROGECT TNBC registry (the registry behind Stecklein 2023). Neoadjuvant immunotherapy: not reported; most cohorts chemotherapy only.",
+  "n": 5161
+ },
+ {
+  "id": "yau-rcb-pooled-tnbc",
+  "description": "Hormone receptor-negative, HER2-negative subset (receptor cut-offs varied by site: 1%, 10% or Allred 3), including pCR; 1585 with complete covariates entered the multivariable model; 450 EFS events.",
+  "n": 1774,
+  "containedIn": "yau-rcb-pooled"
+ },
+ {
+  "id": "lee-2026-residual-tnbc",
+  "description": "Samsung Medical Center (Seoul) patients with residual TNBC after neoadjuvant AC then docetaxel (93.7%) and surgery, 2007-2020, who completed postoperative radiotherapy; 45.8% received adjuvant capecitabine. No neoadjuvant or adjuvant immunotherapy (stated by the authors).",
+  "n": 347
+ },
+ {
+  "id": "lee-2026-residual-tnbc-0-factor",
+  "description": "LVI-RCB risk group 1: no lymphovascular invasion and RCB class 1-2. Size not printed in the text.",
+  "containedIn": "lee-2026-residual-tnbc"
+ },
+ {
+  "id": "lee-2026-residual-tnbc-1-factor",
+  "description": "LVI-RCB risk group 2: lymphovascular invasion or RCB class 3. Size not printed in the text.",
+  "containedIn": "lee-2026-residual-tnbc"
+ },
+ {
+  "id": "lee-2026-residual-tnbc-2-factor",
+  "description": "LVI-RCB risk group 3: lymphovascular invasion and RCB class 3. Size not printed in the text.",
+  "containedIn": "lee-2026-residual-tnbc"
+ },
+ {
+  "id": "hamy-curie-nac",
+  "description": "Neoadjuvant chemotherapy cohort, 2002-2011 (first author at Institut Curie), all subtypes, counted in tumours; includes patients with and without pCR. Neoadjuvant immunotherapy: not reported (chemotherapy era). Possible overlap with the Curie NEOREP cohort in Yau 2022 is not verified.",
+  "n": 1033
+ },
+ {
+  "id": "hamy-curie-nac-tnbc",
+  "description": "Triple-negative tumours within the Curie cohort; size not given in the abstract.",
+  "containedIn": "hamy-curie-nac"
+ },
+ {
+  "id": "luen-rd-tnbc-pooled",
+  "description": "Four pooled TNBC cohorts (first author at Peter MacCallum Cancer Centre) with residual disease after neoadjuvant chemotherapy, evaluable for residual-disease TILs and RCB; 62% anthracycline/taxane. Neoadjuvant immunotherapy: not reported in the abstract (chemotherapy cohorts).",
+  "n": 375
+ },
+ {
+  "id": "ispy2-trial",
+  "description": "I-SPY 2 adaptive phase 2 platform trial (NCT01042379), stage II-III high-risk breast cancer; investigational arms include several checkpoint-inhibitor regimens.",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "ispy2-leonferre-tnbc",
+  "description": "I-SPY 2 TNBC patients 2010-2022 with baseline cT/cN, RCB and follow-up; 215 of 638 (34%) received an immunotherapy-containing neoadjuvant regimen (cemiplimab, dostarlimab, durvalumab plus olaparib, pembrolizumab); 282 pCR; 129 EFS events.",
+  "n": 638,
+  "containedIn": "ispy2-trial",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "ispy2-leonferre-tnbc-residual",
+  "description": "I-SPY 2 TNBC patients without pCR; 95 of 356 had an immunotherapy-containing regimen, 90 control, 171 non-immunotherapy experimental; 115 EFS events.",
+  "n": 356,
+  "containedIn": "ispy2-leonferre-tnbc",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "kennedy-gabani-tnbc-nac",
+  "description": "Washington University in St. Louis (authors' affiliation): TNBC treated with neoadjuvant chemotherapy, surgery and radiotherapy, 2000-2013. The same 153 patients appear in Gabani 2019 (locoregional recurrence) and Kennedy 2020 (distant metastasis), so their results are not independent. Neoadjuvant immunotherapy: not reported (treated before checkpoint inhibitors were used in early breast cancer).",
+  "n": 153
+ },
+ {
+  "id": "kennedy-gabani-tnbc-nac-residual",
+  "description": "Patients without pCR in the same cohort.",
+  "n": 108,
+  "containedIn": "kennedy-gabani-tnbc-nac"
+ },
+ {
+  "id": "laws-nac-cohort",
+  "description": "Brigham and Women's Hospital (first-author affiliation), stage I-III breast cancer (all subtypes) treated with neoadjuvant chemotherapy and surgery, 2004-2014. Neoadjuvant immunotherapy: not reported.",
+  "n": 975
+ },
+ {
+  "id": "laws-nac-central-review",
+  "description": "Patients with central pathology review of the pattern of residual tumour (includes pCR and all subtypes; TNBC-specific numbers not in the abstract).",
+  "n": 666,
+  "containedIn": "laws-nac-cohort"
+ },
+ {
+  "id": "wong-dfbwcc-nac",
+  "description": "Dana-Farber/Brigham and Women's Cancer Center, cT1-4 N0-1 breast cancer (all subtypes) treated with neoadjuvant chemotherapy. Neoadjuvant immunotherapy: not reported.",
+  "n": 967
+ },
+ {
+  "id": "wong-ncdb-nac",
+  "description": "US National Cancer Database patients with cT1-4 N0-1 breast cancer treated with neoadjuvant chemotherapy (all subtypes).",
+  "n": 35536
+ },
+ {
+  "id": "magbanua-ispy2-ctdna",
+  "description": "I-SPY 2 ctDNA cohort (tumour-informed personalised assay), all receptor subtypes: 300 HR+/HER2-, 237 TN, 186 HER2+; 154 received checkpoint-inhibitor-containing regimens (anti-PD-1 4 or 8 cycles, durvalumab plus olaparib). 712 with DRFS data, 133 events, median follow-up 4.7 years. Overlaps ispy2-leonferre-tnbc.",
+  "n": 723,
+  "containedIn": "ispy2-trial",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "magbanua-ispy2-ctdna-rcb-ii",
+  "description": "RCB-II after neoadjuvant therapy, all receptor subtypes (255 of 708 with RCB data).",
+  "n": 255,
+  "containedIn": "magbanua-ispy2-ctdna",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "magbanua-ispy2-ctdna-rcb-iii",
+  "description": "RCB-III after neoadjuvant therapy, all receptor subtypes (132 of 708 with RCB data).",
+  "n": 132,
+  "containedIn": "magbanua-ispy2-ctdna",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "magbanua-ispy2-ctdna-rcb-2-3-serial",
+  "description": "RCB-II or RCB-III patients with ctDNA at all four time points (pretreatment, week 3, week 12, post-NAT); 66 DRFS events.",
+  "n": 249,
+  "containedIn": "magbanua-ispy2-ctdna",
+  "trial": "i-spy-2"
+ },
+ {
+  "id": "b-59-ctdna-substudy",
+  "description": "NSABP B-59 (NSABP B-59/GBG-96-GeparDouze, NCT03281954) ctDNA substudy: stage II-III TNBC randomised to atezolizumab or placebo with neoadjuvant paclitaxel-carboplatin then anthracycline-cyclophosphamide, continued adjuvant to one year; roughly half received neoadjuvant atezolizumab (88 atezolizumab, 84 placebo in Table 4); 22% received capecitabine. Only NSABP (not GBG) patients.",
+  "n": 173,
+  "trial": "gepardouze"
+ },
+ {
+  "id": "b-59-ctdna-postsurgery",
+  "description": "Substudy patients with a postsurgical (3-6 weeks) ctDNA result; 14 distant recurrences; median follow-up 37 months; includes pCR.",
+  "n": 147,
+  "containedIn": "b-59-ctdna-substudy",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "b-59-ctdna-residual",
+  "description": "Substudy patients with residual invasive disease (non-pCR) and a postsurgical ctDNA result (42 ctDNA negative, 7 positive).",
+  "n": 49,
+  "containedIn": "b-59-ctdna-postsurgery",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "b-59-ctdna-presurgery",
+  "description": "Substudy patients with a presurgery (post-neoadjuvant) ctDNA result.",
+  "n": 155,
+  "containedIn": "b-59-ctdna-substudy",
+  "trial": "gepardouze"
+ },
+ {
+  "id": "gepartrio-ki67",
+  "description": "GeparTrio participants (all subtypes) with pCR or centrally measured post-treatment Ki67 after response-guided or conventional TAC-based neoadjuvant chemotherapy: pCR 484, residual Ki67 low (0-15%) 488, intermediate (15.1-35%) 77, high (35.1-100%) 102. No immunotherapy (chemotherapy trial). No corpus trial record found for GeparTrio.",
+  "n": 1151
+ },
+ {
+  "id": "stecklein-progect-residual-tnbc",
+  "description": "KUMC PROGECT registry (NCT02302742), stage I-III TNBC with residual disease after neoadjuvant systemic therapy, 2011-2020, with end-of-treatment ctDNA (1-6 months after all curative treatment). 19 of 80 (24%) received neoadjuvant immunotherapy (trial NCT03639948); no adjuvant immunotherapy; 49% adjuvant chemotherapy. EFS and OS from diagnosis. The PROGECT registry also contributes to Yau 2022.",
+  "n": 80
+ },
+ {
+  "id": "stecklein-progect-residual-tnbc-rcb-2",
+  "description": "RCB-II subset.",
+  "n": 39,
+  "containedIn": "stecklein-progect-residual-tnbc"
+ },
+ {
+  "id": "stecklein-progect-residual-tnbc-rcb-3",
+  "description": "RCB-III subset.",
+  "n": 14,
+  "containedIn": "stecklein-progect-residual-tnbc"
+ },
+ {
+  "id": "stecklein-progect-residual-tnbc-rcb-2-3",
+  "description": "RCB-II and RCB-III patients, the population of the multivariable model (no events in RCB-I).",
+  "containedIn": "stecklein-progect-residual-tnbc"
+ },
+ {
+  "id": "c-trak-tn-registered",
+  "description": "c-TRAK TN (NCT03145961) registrants: early TNBC with residual disease after neoadjuvant chemotherapy, or stage II-III after adjuvant chemotherapy (so not only residual disease). Neoadjuvant immunotherapy: not reported in the abstract; pembrolizumab was the trial intervention after ctDNA detection.",
+  "n": 208,
+  "trial": "c-trak-tn"
+ },
+ {
+  "id": "c-trak-tn-sequenced",
+  "description": "Registrants whose tumour was sequenced.",
+  "n": 185,
+  "containedIn": "c-trak-tn-registered",
+  "trial": "c-trak-tn"
+ },
+ {
+  "id": "c-trak-tn-surveillance",
+  "description": "Patients entering ctDNA surveillance (trackable mutation).",
+  "n": 161,
+  "containedIn": "c-trak-tn-sequenced",
+  "trial": "c-trak-tn"
+ },
+ {
+  "id": "c-trak-tn-intervention",
+  "description": "ctDNA-positive patients allocated to intervention.",
+  "n": 32,
+  "containedIn": "c-trak-tn-surveillance",
+  "trial": "c-trak-tn"
+ },
+ {
+  "id": "tricia-non-pcr-tnbc",
+  "description": "TRICIA (NCT04874064, Canada) plus retrospective biobank patients: TNBC with residual disease after standard neoadjuvant chemotherapy; carboplatin 41%, neoadjuvant atezolizumab 10%; 66% adjuvant capecitabine. RFS from surgery, OS from diagnosis; median follow-up 38.2 months.",
+  "n": 92
+ },
+ {
+  "id": "tricia-t1-sample",
+  "description": "Patients with a post-neoadjuvant, pre-surgery (T1) plasma result (44 ctDNA positive, 20 negative).",
+  "n": 64,
+  "containedIn": "tricia-non-pcr-tnbc"
+ },
+ {
+  "id": "tricia-t4-sample",
+  "description": "Patients with a late postoperative (T4) plasma result, after any adjuvant treatment; size not printed beside the hazard ratio.",
+  "containedIn": "tricia-non-pcr-tnbc"
+ },
+ {
+  "id": "tricia-postop-ctdna-relapsed",
+  "description": "Relapsed patients with ctDNA detected postoperatively (lead-time analysis).",
+  "containedIn": "tricia-non-pcr-tnbc"
+ },
+ {
+  "id": "tricia-t2-positive-with-t4",
+  "description": "Patients ctDNA positive at T2 with plasma at T2 and T4 (32 capecitabine, 10 no capecitabine).",
+  "n": 42,
+  "containedIn": "tricia-non-pcr-tnbc"
+ },
+ {
+  "id": "tricia-t1-t2-paired",
+  "description": "Patients with plasma at both T1 and T2 before any adjuvant treatment.",
+  "n": 39,
+  "containedIn": "tricia-non-pcr-tnbc"
+ }
+]

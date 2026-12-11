@@ -1,0 +1,373 @@
+import { z } from "zod";
+import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { SituationSchema, situationGaps, type DimensionGap } from "./situation";
+
+/**
+ * AN ARGUMENT GRAPH over publication results.
+ *
+ * The corpus holds results: one estimate, from one paper, in one population, quoted. This module adds what an
+ * argument needs on top of them, after the assurance-case and evidence-model literature (GSN goal structures, CIViC
+ * evidence items and assertions, GA4GH VA-Spec evidence lines, GRADE indirectness, eliminative argumentation):
+ *
+ *   Claim          a proposition about a situation, with the evidence lines and premise claims it rests on.
+ *   EvidenceLine   one result (or one quoted guideline or label) offered for or against a claim, with the kind of
+ *                  inference it makes and a note for every way its population differs from the claim's.
+ *   Defeater       a stated reason to doubt a claim, a line or a result: rebutting (the claim may be false),
+ *                  undermining (the evidence may be unsound), undercutting (the inference may not carry).
+ *   Doubt          a defeater the program finds for itself from a result's metadata: an interval crossing 1, a post
+ *                  hoc subgroup, a population that differs, an endpoint or clock that differs, a confounded comparison.
+ *
+ * A claim's standing is reported as eliminative argumentation does, by counting doubts: how many were identified, how
+ * many were resolved by evidence, how many are accepted and stated, and how many are open. No number is put on belief.
+ */
+
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const ENDPOINTS = [
+  "overall-survival", "event-free-survival", "invasive-disease-free-survival", "disease-free-survival",
+  "distant-disease-free-survival", "recurrence-free-survival", "progression-free-survival", "pathologic-complete-response",
+  "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
+] as const;
+export type Endpoint = (typeof ENDPOINTS)[number];
+
+/**
+ * What a result counts, typed: the population as a situation, the endpoint, and the treatments compared. The
+ * publication result keeps its own words in `population` and `endpoint`; this is the reading a program can compare.
+ */
+export const ResultBindingSchema = z.strictObject({
+  result: id,
+  population: SituationSchema,
+  endpoint: z.enum(ENDPOINTS),
+  /** Corpus drug ids given in the experimental group, or measured exposure for an observational result. */
+  intervention: z.array(id).default([]),
+  /** Corpus drug ids in the reference group; empty with `comparatorKind` for placebo or no treatment. */
+  comparator: z.array(id).default([]),
+  comparatorKind: z.enum(["placebo", "observation", "active", "none"]).optional(),
+});
+export type ResultBinding = z.infer<typeof ResultBindingSchema>;
+export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
+
+/** A named group of patients and the group it lies inside. Results from nested cohorts share people. */
+export const CohortSchema = z.strictObject({
+  id,
+  description: z.string().min(1),
+  n: z.number().int().positive().optional(),
+  containedIn: id.optional(),
+  /** Corpus trial id when the cohort is a trial's population or part of it. */
+  trial: id.optional(),
+});
+export type Cohort = z.infer<typeof CohortSchema>;
+
+/**
+ * The kind of step from a result to a claim. It decides which doubts apply: a cross-trial comparison is never
+ * evidence of a difference between treatments, and an observational association is confounded by why people were
+ * treated.
+ */
+export const INFERENCES = [
+  "randomized-comparison", "randomized-subgroup", "single-arm", "observational-comparison", "prognostic-association",
+  "cross-trial", "surrogate", "rate-description", "guideline", "regulatory",
+] as const;
+
+const Quote = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
+
+/** A dimension of a population, or of what was compared or measured, on which an evidence line departs from its claim. */
+export const GAP_KEYS = ["cancer", "intervention", "comparator", "endpoint", "timeOrigin"] as const;
+
+export const EvidenceLineSchema = z.strictObject({
+  /** A result id, or a quoted guideline or label for a practice or regulatory claim. Exactly one. */
+  result: id.optional(),
+  quote: Quote.optional(),
+  direction: z.enum(["supports", "disputes"]),
+  inference: z.enum(INFERENCES),
+  /**
+   * One note per way the line departs from its claim: a population dimension that differs, is broader or only
+   * overlaps, an intervention, comparator, endpoint or time origin that is not the claim's. The keys are checked
+   * against the gaps the program computes; a gap without a note fails the build.
+   */
+  applicability: z.record(z.string(), z.string().min(1)).default({}),
+  /** What this line adds that the claim's other lines do not, when it shares patients with one of them. */
+  overlapNote: z.string().min(1).optional(),
+}).refine(l => (l.result === undefined) !== (l.quote === undefined), "A line cites a result or a quote");
+export type EvidenceLine = z.infer<typeof EvidenceLineSchema>;
+
+/** A record that something was looked for and not found: the evidence for a claim that a study does not exist. */
+export const SearchSchema = z.strictObject({
+  registry: z.enum(["clinicaltrials.gov", "pubmed", "europe-pmc"]),
+  query: z.string().min(1),
+  url: z.httpUrl(),
+  on: isoDate,
+  /** Records returned, and what reading them found. */
+  found: z.number().int().nonnegative(),
+  reading: z.string().min(1),
+});
+
+export const CLAIM_KINDS = ["effect", "prognosis", "rate", "safety", "absence", "practice", "translation"] as const;
+
+export const ClaimSchema = z.strictObject({
+  id,
+  /** The proposition, in one sentence. Every number in it must come from a cited result or a premise. */
+  statement: z.string().min(1),
+  kind: z.enum(CLAIM_KINDS),
+  situation: SituationSchema,
+  outcome: z.strictObject({ endpoint: z.enum(ENDPOINTS), timeOrigin: z.enum(TIME_ORIGINS).optional() }).optional(),
+  intervention: z.array(id).default([]),
+  comparator: z.array(id).default([]),
+  evidence: z.array(EvidenceLineSchema).default([]),
+  /** Claims this one rests on. The graph of premises must be acyclic. */
+  premises: z.array(id).default([]),
+  /** Why the claim is held without evidence of its own, when it is an assumption a model makes. */
+  assumption: z.string().min(1).optional(),
+  searches: z.array(SearchSchema).default([]),
+}).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it");
+export type Claim = z.infer<typeof ClaimSchema>;
+export type ClaimInput = z.input<typeof ClaimSchema>;
+
+const Target = z.union([
+  z.strictObject({ claim: id }),
+  z.strictObject({ claim: id, result: id }),
+  z.strictObject({ result: id }),
+]);
+const Basis = z.union([z.strictObject({ result: id }), z.strictObject({ claim: id }), z.strictObject({ quote: Quote })]);
+
+export const DefeaterSchema = z.strictObject({
+  id,
+  target: Target,
+  kind: z.enum(["rebutting", "undermining", "undercutting"]),
+  statement: z.string().min(1),
+  basis: Basis,
+  /** open: unanswered. resolved: answered by evidence in `resolution`. residual: accepted and stated, not answered. */
+  status: z.enum(["open", "resolved", "residual"]),
+  resolution: z.strictObject({ statement: z.string().min(1), basis: Basis }).optional(),
+}).refine(d => d.status !== "resolved" || d.resolution !== undefined, "A resolved defeater says what resolved it");
+export type Defeater = z.infer<typeof DefeaterSchema>;
+
+/** A page element that rests on claims: a decision-tool card, today. Lets a changed result name the cards it moves. */
+export const ConsumerSchema = z.strictObject({ tool: id, card: id, claims: z.array(id).min(1) });
+
+export type ArgumentData = {
+  claims: Claim[];
+  defeaters: Defeater[];
+  bindings: ResultBinding[];
+  cohorts: Cohort[];
+  consumers: z.infer<typeof ConsumerSchema>[];
+};
+
+export type CitedResult = { pmid: string; result: PaperResult };
+
+/** A doubt found by the program, keyed so a report can count it once. */
+export type Doubt = {
+  key: string;
+  kind: "undermining" | "undercutting";
+  on: { claim: string; result?: string };
+  statement: string;
+  /** residual when the line's author has stated it in an applicability or overlap note. */
+  status: "open" | "residual";
+};
+
+type Clinical = Extract<PaperResult, { endpoint: string }>;
+const clinical = (r: PaperResult): Clinical | undefined => ("endpoint" in r ? r as Clinical : undefined);
+
+/** The analysis the argument graph runs over its data and the corpus results. */
+export class ArgumentGraph {
+  readonly claims = new Map<string, Claim>();
+  readonly bindings = new Map<string, ResultBinding>();
+  readonly cohorts = new Map<string, Cohort>();
+  readonly defeaters: Defeater[];
+  readonly consumers: ArgumentData["consumers"];
+
+  constructor(data: ArgumentData, readonly results: Map<string, CitedResult>) {
+    for (const c of data.claims) this.claims.set(c.id, c);
+    for (const b of data.bindings) this.bindings.set(b.result, b);
+    for (const c of data.cohorts) this.cohorts.set(c.id, c);
+    this.defeaters = data.defeaters;
+    this.consumers = data.consumers;
+  }
+
+  /** The chain of cohorts a cohort lies inside, itself first. */
+  cohortChain(cohort: string): string[] {
+    const out: string[] = [];
+    for (let c: string | undefined = cohort; c && !out.includes(c); c = this.cohorts.get(c)?.containedIn) out.push(c);
+    return out;
+  }
+
+  /** Whether two results count some of the same people: same cohort, or one cohort inside the other. */
+  shareCohort(a: string, b: string): boolean {
+    const ca = clinical(this.results.get(a)!.result)?.cohort, cb = clinical(this.results.get(b)!.result)?.cohort;
+    if (!ca || !cb) return false;
+    return this.cohortChain(ca).includes(cb) || this.cohortChain(cb).includes(ca);
+  }
+
+  /** The ways a line's result departs from its claim, computed: population, treatments, endpoint, clock. */
+  lineGaps(claim: Claim, line: EvidenceLine): { key: string; detail: string; population?: DimensionGap }[] {
+    if (!line.result) return [];
+    const b = this.bindings.get(line.result);
+    const r = clinical(this.results.get(line.result)?.result as PaperResult);
+    if (!b || !r) return [];
+    const gaps: { key: string; detail: string; population?: DimensionGap }[] = situationGaps(claim.situation, b.population)
+      .map(g => ({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}`, population: g }));
+    if (claim.kind === "effect" || claim.kind === "safety") {
+      const missing = claim.intervention.filter(d => !b.intervention.includes(d));
+      const extra = b.intervention.filter(d => !claim.intervention.includes(d) && !claim.comparator.includes(d));
+      if (missing.length || extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(claim.intervention)}, result ${fmt(b.intervention)}` });
+      const cmpDiff = claim.comparator.filter(d => !b.comparator.includes(d)).concat(b.comparator.filter(d => !claim.comparator.includes(d)));
+      if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(claim.comparator)}, result ${fmt(b.comparator)}` });
+    }
+    if (claim.outcome && b.endpoint !== claim.outcome.endpoint) gaps.push({ key: "endpoint", detail: `claim ${claim.outcome.endpoint}, result ${b.endpoint}` });
+    if (claim.outcome?.timeOrigin && r.timeOrigin && r.timeOrigin !== claim.outcome.timeOrigin) {
+      gaps.push({ key: "timeOrigin", detail: `claim from ${claim.outcome.timeOrigin}, result from ${r.timeOrigin}` });
+    }
+    if (claim.outcome?.timeOrigin && !r.timeOrigin) gaps.push({ key: "timeOrigin", detail: "result's time origin not recorded" });
+    return gaps;
+  }
+
+  /** Doubts the program finds for one claim, from its lines' results. */
+  doubts(claim: Claim): Doubt[] {
+    const out: Doubt[] = [];
+    const add = (key: string, kind: Doubt["kind"], line: EvidenceLine, statement: string, acknowledged: boolean) =>
+      out.push({ key: `${claim.id}/${line.result ?? "quote"}/${key}`, kind, on: { claim: claim.id, result: line.result }, statement, status: acknowledged ? "residual" : "open" });
+    const supporting = claim.evidence.filter(l => l.result && l.direction === "supports");
+    for (const line of claim.evidence) {
+      if (!line.result) continue;
+      const cited = this.results.get(line.result);
+      const r = cited && clinical(cited.result);
+      if (!r) continue;
+      const note = (k: string) => line.applicability[k] !== undefined;
+      for (const g of this.lineGaps(claim, line)) {
+        add(`gap-${g.key}`, "undercutting", line, `${g.key} ${g.detail}`, note(g.key));
+      }
+      if (claim.kind === "effect" && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
+        add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
+      }
+      if (r.subgroup && r.subgroup.prespecified !== true) add("subgroup", "undermining", line, "subgroup not stated as prespecified", note("subgroup"));
+      // Splitting a randomized trial by response (pCR, RCB class) compares arms within groups the treatment itself
+      // helped form: more people reach a better class on the better arm, so the classes hold different people. A trial
+      // that randomized after surgery (A-BRAVE's residual-disease stratum) formed the group first, and is not affected.
+      const randomizedBeforeResponse = this.bindings.get(line.result)?.population.phase?.includes("neoadjuvant") ?? true;
+      if (claim.kind === "effect" && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "observed-outcome" && randomizedBeforeResponse) {
+        add("post-randomization", "undercutting", line, "arms compared within groups formed by response after randomization; not protected by randomization", note("post-randomization"));
+      }
+      if (r.analysis === "post-hoc" || r.analysis === "exploratory") add("analysis", "undermining", line, `${r.analysis} analysis`, note("analysis"));
+      if (r.analysis === "interim" || r.maturity?.final === false) add("immature", "undermining", line, "interim or immature analysis", note("immature"));
+      if (claim.kind === "effect" && (r.groupBasis === "received-treatment" || r.groupBasis === "observed-outcome" || r.groupBasis === "measured-characteristic")) {
+        const adjusted = "adjustment" in r && r.adjustment === "adjusted" || r.comparisonContext?.adjustment?.status && r.comparisonContext.adjustment.status !== "unadjusted";
+        add("confounded", "undercutting", line, `groups ${r.groupBasis}${adjusted ? ", adjusted" : ", unadjusted"}: association, not effect`, note("confounded"));
+      }
+      const later = this.supersededBy(line.result);
+      if (later) add("superseded", "undermining", line, `a later data cut replaces this result (${later})`, note("superseded"));
+    }
+    for (let i = 0; i < supporting.length; i++) {
+      for (let j = i + 1; j < supporting.length; j++) {
+        const [a, b] = [supporting[i], supporting[j]];
+        if (this.shareCohort(a.result!, b.result!)) {
+          add(`overlap-${b.result}`, "undermining", a, `shares patients with ${b.result}: not independent confirmation`, a.overlapNote !== undefined || b.overlapNote !== undefined);
+        }
+      }
+    }
+    return out;
+  }
+
+  private laterCut?: Map<string, string>;
+
+  /** The id of the result that names this one in `supersedes`: the next data cut of the same estimate. */
+  supersededBy(resultId: string): string | undefined {
+    if (!this.laterCut) {
+      this.laterCut = new Map();
+      for (const [rid, c] of this.results) {
+        const earlier = clinical(c.result)?.supersedes;
+        if (earlier) this.laterCut.set(earlier, rid);
+      }
+    }
+    return this.laterCut.get(resultId);
+  }
+
+  defeatersOn(claimId: string): Defeater[] {
+    return this.defeaters.filter(d => "claim" in d.target && d.target.claim === claimId
+      || "result" in d.target && !("claim" in d.target) && this.claims.get(claimId)?.evidence.some(l => l.result === (d.target as { result: string }).result));
+  }
+
+  /** Every claim a claim rests on, transitively, nearest first. */
+  premisesOf(claimId: string): string[] {
+    const out: string[] = [];
+    const visit = (c: string) => {
+      for (const p of this.claims.get(c)?.premises ?? []) if (!out.includes(p)) { out.push(p); visit(p); }
+    };
+    visit(claimId);
+    return out;
+  }
+
+  /**
+   * A claim's standing: its lines by inference, how many independent cohorts support it, and its doubts by status,
+   * its own and those it inherits from premises.
+   */
+  standing(claimId: string) {
+    const claim = this.claims.get(claimId)!;
+    const own = [...this.doubts(claim).map(d => d.status), ...this.defeatersOn(claimId).map(d => d.status)];
+    const inherited = this.premisesOf(claimId).flatMap(p => [...this.doubts(this.claims.get(p)!).map(d => d.status), ...this.defeatersOn(p).map(d => d.status)]);
+    const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
+    const supporting = claim.evidence.filter(l => l.direction === "supports" && l.result);
+    const roots = new Set(supporting.map(l => { const c = clinical(this.results.get(l.result!)!.result)?.cohort; return c ? this.cohortChain(c).at(-1) : l.result; }));
+    return {
+      lines: claim.evidence.length,
+      supports: claim.evidence.filter(l => l.direction === "supports").length,
+      disputes: claim.evidence.filter(l => l.direction === "disputes").length,
+      byInference: Object.fromEntries(INFERENCES.map(i => [i, claim.evidence.filter(l => l.inference === i).length]).filter(([, n]) => n)),
+      independentCohorts: roots.size,
+      own: count(own),
+      inherited: count(inherited),
+      assumption: claim.assumption !== undefined,
+    };
+  }
+
+  /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards. */
+  impactOfResult(resultId: string) {
+    const direct = [...this.claims.values()].filter(c => c.evidence.some(l => l.result === resultId)).map(c => c.id);
+    const viaDefeaters = this.defeaters.filter(d => "result" in d.basis && d.basis.result === resultId || "result" in d.target && d.target.result === resultId).map(d => d.id);
+    const claims = new Set(direct);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const c of this.claims.values()) if (!claims.has(c.id) && c.premises.some(p => claims.has(p))) { claims.add(c.id); grew = true; }
+    }
+    const cards = this.consumers.filter(u => u.claims.some(c => claims.has(c))).map(u => `${u.tool}#${u.card}`);
+    return { direct, transitive: [...claims].filter(c => !direct.includes(c)), defeaters: viaDefeaters, cards };
+  }
+}
+
+const fmt = (v: readonly string[] | "any") => (v === "any" ? "any" : v.join("|") || "none");
+
+/**
+ * Numbers written in a statement, ignoring those inside names such as KEYNOTE-522 or ASCENT-05 and the labels of a
+ * scale ("grade 3 or higher", "phase 1"), which classify and are not figures.
+ */
+export function statementNumbers(text: string): number[] {
+  const normalized = text.replace(/[‒−–]/g, "-").replace(/(\d),(?=\d{3}\b)/g, "$1")
+    .replace(/\b(grades?|phase|stage)\s+\d+(?:\s*(?:or|to|and|-)\s*\d+)?/gi, "$1");
+  return [...normalized.matchAll(/(?<![A-Za-z]-|[A-Za-z0-9.])(\d+(?:\.\d+)?)/g)].map(m => Number(m[1]));
+}
+
+/**
+ * The numbers a claim may state: those in the results it cites, in the sentences those results quote (source and
+ * context, with numbers written in words read as digits) and the unit a per-unit estimate is per, in its premises'
+ * statements, and in its quotes.
+ */
+export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
+  const out = new Set<string>();
+  const put = (n: number) => { for (const f of [String(n), n.toFixed(1), n.toFixed(2)]) out.add(f); };
+  for (const l of claim.evidence) {
+    if (l.result) {
+      const r = g.results.get(l.result)?.result;
+      if (r) resultNumbers(r).forEach(put);
+      if (r) for (const text of [r.source.text, "context" in r ? r.context?.text : undefined, "perUnit" in r ? r.perUnit : undefined]) {
+        if (typeof text === "string") statementNumbers(numericText(text)).forEach(put);
+      }
+      if (r) JSON.stringify(r, (k, v) => { if (k === "levelPercent" && typeof v === "number") put(v); return v; });
+      const lm = r && "landmark" in r && r.landmark !== "time-not-stated" ? r.landmark : undefined;
+      if (lm) put(lm.value);
+    }
+    if (l.quote) statementNumbers(l.quote.text).forEach(put);
+  }
+  for (const p of claim.premises) { const pc = g.claims.get(p); if (pc) statementNumbers(pc.statement).forEach(put); }
+  for (const s of claim.searches) put(s.found);
+  return out;
+}

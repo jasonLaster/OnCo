@@ -357,7 +357,32 @@ const perturbation = z.strictObject({
   detail: label.optional(),
 });
 
+/**
+ * When the clock starts for a time-to-event result or a landmark rate. KEYNOTE-522 counts event-free survival from
+ * randomization, before eight months of neoadjuvant treatment; CREATE-X counts from enrolment after surgery. A 3-year
+ * rate from one origin is not a 3-year rate from the other, and an argument that moves a number between them must say so
+ * (src/lib/reasoning).
+ */
+export const TIME_ORIGINS = [
+  "randomization", "registration", "surgery", "start-of-neoadjuvant-therapy", "end-of-neoadjuvant-therapy", "start-of-adjuvant-therapy", "diagnosis",
+  "sample-collection", "not-stated",
+] as const;
+
 const clinical = {
+  /**
+   * A stable name other records cite this result by, unique across every batch: trial or study, endpoint, population,
+   * as `keynote-522-efs-36m-itt`. Set where an argument (src/data/reasoning) cites the result.
+   */
+  id: entityId.optional(),
+  timeOrigin: z.enum(TIME_ORIGINS).optional(),
+  /**
+   * The patients the result counts, named so two results drawn from the same people are recognisable
+   * (`keynote-522-itt`, `keynote-522-residual-disease`). The cohort registry in src/data/reasoning says which cohort
+   * lies inside which; results from one cohort are not independent confirmation of each other.
+   */
+  cohort: entityId.optional(),
+  /** The id of an earlier result for the same comparison that this later data cut replaces. */
+  supersedes: entityId.optional(),
   endpoint: label,
   /** The publication's own definition, when it states one: "ypT0/is ypN0", "RECIST 1.1", "from randomization to recurrence or death". */
   endpointDefinition: label.optional(),

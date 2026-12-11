@@ -240,7 +240,7 @@ export const papersSolidTumours: PaperInput[] = [
   p({ id: "paper-ascent-nejm-2021", name: "ASCENT: sacituzumab govitecan doubles survival in heavily pretreated metastatic triple-negative breast cancer",
     tldr: "In triple-negative breast cancer that had already been through at least two treatments, the TROP2 antibody-drug conjugate sacituzumab govitecan roughly doubled the time patients lived compared with standard chemotherapy.",
     summary: "Open-label phase 3 trial of 529 patients with relapsed or refractory metastatic triple-negative breast cancer after two or more prior chemotherapy regimens, randomised to sacituzumab govitecan or single-agent chemotherapy (eribulin, vinorelbine, capecitabine or gemcitabine). The primary endpoint was PFS in the 468 patients without brain metastases.\n\nMedian PFS was 5.6 vs 1.7 months (HR 0.41) and median overall survival 12.1 vs 6.7 months (HR 0.48). It converted the 2020 accelerated approval into a full approval and was the first ADC to show a survival benefit in TNBC.",
-    journal: "New England Journal of Medicine", year: 2021, doi: "10.1056/NEJMoa2028485",
+    journal: "New England Journal of Medicine", year: 2021, doi: "10.1056/NEJMoa2028485", pmid: "33882206",
     authors: "Bardia A, Hurvitz SA, Tolaney SM, et al.", paperType: "rct", participants: 529, changedPractice: true,
     findings: [
       "Median PFS 5.6 vs 1.7 months; HR 0.41 (95% CI 0.32-0.52).",

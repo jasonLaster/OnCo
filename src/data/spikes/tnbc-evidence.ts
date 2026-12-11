@@ -3,6 +3,7 @@ import type { Spike } from "./index";
 import { TNBC } from "./tnbc-evidence-shared";
 import { tnbcDiscoveryPapers, tnbcGuidelinePapers } from "./tnbc-evidence-papers-foundations";
 import { tnbcBiomarkerAndAdcPapers, tnbcChemotherapyPapers } from "./tnbc-evidence-papers-treatment";
+import { tnbcResidualAdjuvantPapers } from "./tnbc-residual-adjuvant-papers";
 import { TNBC_IDEAS, tnbcIdeas, tnbcRoadmap } from "./tnbc-evidence-roadmap";
 
 /**
@@ -26,7 +27,7 @@ import { TNBC_IDEAS, tnbcIdeas, tnbcRoadmap } from "./tnbc-evidence-roadmap";
  * PENDING_TRIALS (./tnbc-evidence-shared.ts) and named in text only.
  */
 
-export const tnbcEvidencePapers: PaperInput[] = [...tnbcGuidelinePapers, ...tnbcDiscoveryPapers, ...tnbcChemotherapyPapers, ...tnbcBiomarkerAndAdcPapers];
+export const tnbcEvidencePapers: PaperInput[] = [...tnbcGuidelinePapers, ...tnbcDiscoveryPapers, ...tnbcChemotherapyPapers, ...tnbcBiomarkerAndAdcPapers, ...tnbcResidualAdjuvantPapers];
 const ROADMAP: RoadmapInput["id"] = tnbcRoadmap.id;
 
 /** Records owned by other files that bear on triple-negative disease without linking to it (backlinks found in the 24 Sept 2026 reading). */

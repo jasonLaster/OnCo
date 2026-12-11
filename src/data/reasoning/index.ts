@@ -1,0 +1,40 @@
+import { z } from "zod";
+import { paperResults } from "@/data/paper-results";
+import {
+  ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ResultBindingSchema, type CitedResult,
+} from "@/lib/reasoning/argument";
+import { tnbcResidual } from "./tnbc-residual";
+
+/**
+ * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
+ * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
+ * holds them to the rules.
+ */
+const slices = [tnbcResidual];
+
+/** Every publication result that carries an id, by id. */
+export function citableResults(): Map<string, CitedResult> {
+  const out = new Map<string, CitedResult>();
+  for (const [pmid, results] of Object.entries(paperResults)) {
+    for (const result of results) {
+      const rid = "id" in result ? result.id : undefined;
+      if (!rid) continue;
+      if (out.has(rid)) throw new Error(`Result id ${rid} is used by ${out.get(rid)!.pmid} and ${pmid}`);
+      out.set(rid, { pmid, result });
+    }
+  }
+  return out;
+}
+
+export const argumentData = {
+  claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
+  defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
+  bindings: z.array(ResultBindingSchema).parse(slices.flatMap(s => s.bindings)),
+  cohorts: z.array(CohortSchema).parse(slices.flatMap(s => s.cohorts)),
+  consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
+};
+
+let cached: ArgumentGraph | undefined;
+export function argumentGraph(): ArgumentGraph {
+  return (cached ??= new ArgumentGraph(argumentData, citableResults()));
+}

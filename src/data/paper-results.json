@@ -12494,7 +12494,9 @@
    "source": {
     "section": "abstract",
     "text": "the percentage of patients with a pathological complete response was 64.8% (95% confidence interval [CI], 59.9 to 69.5) in the pembrolizumab-chemotherapy group and 51.2% (95% CI, 44.1 to 58.3) in the placebo-chemotherapy group (estimated treatment difference, 13.6 percentage points; 95% CI, 5.4 to 21.8; P<0.001)"
-   }
+   },
+   "id": "keynote-522-pcr-first-602",
+   "cohort": "keynote-522-first-602"
   },
   {
    "kind": "relative-effect",
@@ -12514,7 +12516,10 @@
     "upper": 0.93,
     "levelPercent": 95
    },
-   "analysis": "primary"
+   "analysis": "interim",
+   "id": "keynote-522-efs-hr-itt-2020",
+   "cohort": "keynote-522-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -12537,7 +12542,9 @@
    "source": {
     "section": "abstract",
     "text": "58 of 784 patients (7.4%) in the pembrolizumab-chemotherapy group and 46 of 390 patients (11.8%) in the placebo-chemotherapy group"
-   }
+   },
+   "id": "keynote-522-efs-events-itt-2020",
+   "cohort": "keynote-522-itt"
   },
   {
    "kind": "reported-percentage",
@@ -12561,7 +12568,9 @@
    "source": {
     "section": "abstract",
     "text": "the incidence of treatment-related adverse events of grade 3 or higher was 78.0% in the pembrolizumab-chemotherapy group and 73.0% in the placebo-chemotherapy group"
-   }
+   },
+   "id": "keynote-522-trae-grade3-all-phases-2020",
+   "cohort": "keynote-522-safety"
   }
  ],
  "32278621": [
@@ -17450,7 +17459,10 @@
    "source": {
     "section": "abstract",
     "text": "the 3-year invasive disease-free survival was 85.9% in the olaparib group and 77.1% in the placebo group (difference, 8.8 percentage points; 95% confidence interval [CI], 4.5 to 13.0"
-   }
+   },
+   "id": "olympia-idfs-3y-itt-2021",
+   "cohort": "olympia-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -17474,7 +17486,10 @@
    "hypothesisTest": {
     "pValue": 0.001,
     "relation": "less-than"
-   }
+   },
+   "id": "olympia-idfs-hr-itt-2021",
+   "cohort": "olympia-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "landmark-rate",
@@ -17507,7 +17522,10 @@
    "source": {
     "section": "abstract",
     "text": "The 3-year distant disease-free survival was 87.5% in the olaparib group and 80.4% in the placebo group (difference, 7.1 percentage points; 95% CI, 3.0 to 11.1"
-   }
+   },
+   "id": "olympia-ddfs-3y-itt-2021",
+   "cohort": "olympia-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -17531,7 +17549,10 @@
    "hypothesisTest": {
     "pValue": 0.001,
     "relation": "less-than"
-   }
+   },
+   "id": "olympia-ddfs-hr-itt-2021",
+   "cohort": "olympia-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -17556,6 +17577,400 @@
     "pValue": 0.02,
     "relation": "equal",
     "prespecifiedAlpha": 0.01
+   },
+   "id": "olympia-os-hr-itt-2021",
+   "cohort": "olympia-itt",
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "olympia-idfs-hr-neoadjuvant-2021",
+   "cohort": "olympia-neoadjuvant",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.75,
+    "levelPercent": 95
+   },
+   "analysis": "exploratory",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nTiming of previous chemotherapy: Neoadjuvant | 70/460 | 117/460 | 82.5 | 68.0 | 0.56 (0.41–0.75)"
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "olympia-itt"
+   },
+   "context": {
+    "location": "Results, Patients; Methods, Eligibility",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population ... Patients who were treated with neoadjuvant chemotherapy were required to have residual invasive breast cancer in the breast or resected lymph nodes (i.e., no pathological complete response from neoadjuvant therapy)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-3y-neoadjuvant-2021",
+   "cohort": "olympia-neoadjuvant",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 82.5
+    },
+    {
+     "group": "Placebo",
+     "percent": 68.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nTiming of previous chemotherapy: Neoadjuvant | 70/460 | 117/460 | 82.5 | 68.0 | 0.56 (0.41–0.75)"
+   },
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "olympia-itt"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-hr-tnbc-2021",
+   "cohort": "olympia-tnbc",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.73,
+    "levelPercent": 95
+   },
+   "analysis": "exploratory",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nHormone-receptor status: TNBC | 87/751 | 153/758 | 86.1 | 76.9 | 0.56 (0.43–0.73)"
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "olympia-itt"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-3y-tnbc-2021",
+   "cohort": "olympia-tnbc",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 86.1
+    },
+    {
+     "group": "Placebo",
+     "percent": 76.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nHormone-receptor status: TNBC | 87/751 | 153/758 | 86.1 | 76.9 | 0.56 (0.43–0.73)"
+   },
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "olympia-itt"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-hr-tnbc-neoadjuvant-2021",
+   "cohort": "olympia-tnbc-neoadjuvant",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+   "groupBasis": "assigned-treatment",
+   "group": "Olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "analysis": "exploratory",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nHormone-receptor status and timing of previous chemotherapy: TNBC, NACT | 57/354 | 97/368 | 81.4 | 67.7 | 0.57 (0.41–0.79)"
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+    "basis": "measured-characteristic",
+    "containedIn": "olympia-tnbc"
+   },
+   "context": {
+    "location": "Results, Patients; Methods, Eligibility",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population ... Patients who were treated with neoadjuvant chemotherapy were required to have residual invasive breast cancer in the breast or resected lymph nodes (i.e., no pathological complete response from neoadjuvant therapy)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-3y-tnbc-neoadjuvant-2021",
+   "cohort": "olympia-tnbc-neoadjuvant",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Invasive disease-free survival",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 81.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 67.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nHormone-receptor status and timing of previous chemotherapy: TNBC, NACT | 57/354 | 97/368 | 81.4 | 67.7 | 0.57 (0.41–0.79)"
+   },
+   "endpointDefinition": "Time from randomization until the first occurrence of ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+    "basis": "measured-characteristic",
+    "containedIn": "olympia-tnbc"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "At the time of data cutoff on March 27, 2020, a total of 284 events of invasive disease or death (86% of the primary-analysis target of 330 such events) had been observed, with a median follow-up of 2.5 years (interquartile range, 1.5 to 3.5) in the intention-to-treat population"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 2.5,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 1.5,
+     "upper": 3.5
+    },
+    "method": "not-stated"
+   }
+  },
+  {
+   "id": "olympia-idfs-events-tnbc-neoadjuvant-2021",
+   "cohort": "olympia-tnbc-neoadjuvant",
+   "kind": "observed-proportion",
+   "endpoint": "Invasive disease or death event",
+   "assessment": "By data cutoff, March 27, 2020 (median follow-up 2.5 years)",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; subgroup: Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
+    "basis": "measured-characteristic",
+    "containedIn": "olympia-tnbc"
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "numerator": 57,
+     "denominator": 354
+    },
+    {
+     "group": "Placebo",
+     "numerator": 97,
+     "denominator": 368
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (subgroup forest plot; values transcribed visually from the figure image of the PMC author manuscript)",
+    "text": "Subgroup | Olaparib | Placebo (no. of patients with an event/total no.) | 3-Yr Invasive Disease-free Survival, % Olaparib | Placebo | Stratified Hazard Ratio for Invasive Disease or Death (95% CI)\nHormone-receptor status and timing of previous chemotherapy: TNBC, NACT | 57/354 | 97/368 | 81.4 | 67.7 | 0.57 (0.41–0.79)"
+   },
+   "context": {
+    "text": "At the time of data cutoff on March 27, 2020 ... with a median follow-up of 2.5 years"
+   }
+  },
+  {
+   "id": "olympia-ae-discontinuation-safety-2021",
+   "cohort": "olympia-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events leading to permanent discontinuation of the trial regimen",
+   "assessment": "During the 1-year trial regimen, at the March 27, 2020 data cutoff",
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; safety analysis set (received at least one dose)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 9.9,
+     "numerator": 90
+    },
+    {
+     "group": "Placebo",
+     "percent": 4.2,
+     "numerator": 38
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Safety",
+    "text": "Adverse events that led to permanent discontinuation of the trial regimen occurred in 90 patients (9.9%) in the olaparib group and 38 patients (4.2%) in the placebo group."
+   }
+  },
+  {
+   "id": "olympia-grade3-anemia-safety-2021",
+   "cohort": "olympia-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Anemia",
+   "assessment": "During the 1-year trial regimen",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "population": "Patients with HER2-negative early breast cancer with germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants and high-risk clinicopathological factors; safety analysis set (received at least one dose)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 8.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Safety",
+    "text": "Adverse events of grade 3 or higher that occurred in more than 1% of the patients in the olaparib group were anemia (8.7%), decreased neutrophil count (4.8%), decreased white-cell count (3.0%), fatigue (1.8%), and lymphopenia (1.2%). No adverse events of grade 3 or higher occurred in more than 1% of the patients in the placebo group."
    }
   }
  ],
@@ -22027,7 +22442,10 @@
     "section": "abstract",
     "text": "The estimated event-free survival at 36 months was 84.5% (95% confidence interval [CI], 81.7 to 86.9) in the pembrolizumab-chemotherapy group, as compared with 76.8% (95% CI, 72.2 to 80.7)"
    },
-   "analysis": "primary"
+   "analysis": "primary",
+   "id": "keynote-522-efs-36m-itt",
+   "cohort": "keynote-522-itt",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -22051,7 +22469,11 @@
    "hypothesisTest": {
     "pValue": 0.001,
     "relation": "less-than"
-   }
+   },
+   "id": "keynote-522-efs-hr-itt-2022",
+   "cohort": "keynote-522-itt",
+   "timeOrigin": "randomization",
+   "supersedes": "keynote-522-efs-hr-itt-2020"
   }
  ],
  "35214172": [
@@ -25223,7 +25645,9 @@
    "source": {
     "section": "abstract",
     "text": "Rate of ctDNA detection by 12 months was 27.3% (44/161, 95% confidence interval 20.6% to 34.9%)"
-   }
+   },
+   "id": "c-trak-tn-ctdna-detection-12m",
+   "cohort": "c-trak-tn-surveillance"
   },
   {
    "kind": "observed-proportion",
@@ -25241,7 +25665,9 @@
    "source": {
     "section": "abstract",
     "text": "185 had tumour sequenced, 171 (92.4%) had trackable mutations"
-   }
+   },
+   "id": "c-trak-tn-trackable-mutations",
+   "cohort": "c-trak-tn-sequenced"
   },
   {
    "kind": "observed-proportion",
@@ -25259,7 +25685,9 @@
    "source": {
     "section": "abstract",
     "text": "72% (23/32) had metastases on staging at the time of ctDNA+"
-   }
+   },
+   "id": "c-trak-tn-metastases-at-ctdna-detection-intervention",
+   "cohort": "c-trak-tn-intervention"
   }
  ],
  "36446780": [
@@ -26529,7 +26957,9 @@
    "source": {
     "section": "abstract",
     "text": "Among 80 patients, 33% are ctDNA positive"
-   }
+   },
+   "id": "stecklein-ctdna-positivity-eot-tnbc-residual",
+   "cohort": "stecklein-progect-residual-tnbc"
   },
   {
    "kind": "reported-percentage",
@@ -26558,7 +26988,9 @@
    "hypothesisTest": {
     "pValue": 0.028,
     "relation": "equal"
-   }
+   },
+   "id": "stecklein-ctdna-positivity-by-rcb-class",
+   "cohort": "stecklein-progect-residual-tnbc"
   },
   {
    "kind": "landmark-rate",
@@ -26586,7 +27018,10 @@
    "hypothesisTest": {
     "pValue": 0.001,
     "relation": "less-than"
-   }
+   },
+   "id": "stecklein-efs-3y-by-ctdna-tnbc-residual",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "landmark-rate",
@@ -26614,7 +27049,10 @@
    "hypothesisTest": {
     "pValue": 0.002,
     "relation": "equal"
-   }
+   },
+   "id": "stecklein-os-3y-by-ctdna-tnbc-residual",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "landmark-rate",
@@ -26642,13 +27080,16 @@
    "hypothesisTest": {
     "pValue": 0.044,
     "relation": "equal"
-   }
+   },
+   "id": "stecklein-efs-3y-by-ctdna-rcb-2",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Event-free survival",
-   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy",
+   "population": "Patients with triple-negative breast cancer and RCB-II or RCB-III residual disease after neoadjuvant systemic therapy (the multivariable model was restricted to RCB-II and RCB-III)",
    "groupBasis": "measured-characteristic",
    "group": "ctDNA positive",
    "referenceGroup": "ctDNA negative",
@@ -26661,7 +27102,418 @@
     "pValue": 0.02,
     "relation": "equal"
    },
-   "adjustment": "adjusted"
+   "adjustment": "adjusted",
+   "id": "stecklein-efs-hr-ctdna-adjusted-abstract",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2-3",
+   "timeOrigin": "diagnosis"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-efs-hr-ctdna-tnbc-residual-univariable",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "group": "End-of-treatment ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "adjustment": "unadjusted",
+   "estimate": 4.68,
+   "confidenceInterval": {
+    "lower": 1.93,
+    "upper": 11.33,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "ctDNA+ status was significantly associated with inferior EFS (3-year EFS 48% in ctDNA+ vs. 82% in ctDNA−, log-rank P < 0.001; HR = 4.68, 95% CI 1.93–11.33, Cox proportional hazard P = 0.001) and OS (3-year OS 50% in ctDNA+ vs. 86% in ctDNA−, log-rank P = 0.002; HR = 3.57, 95% CI 1.50–8.50, Cox proportional hazard P = 0.004) (Fig. 2)."
+   },
+   "context": {
+    "text": "At a median follow-up of 31 months, there have been 21 events (4 local only, 17 distant) and 21 deaths, and the estimated 3-year EFS and OS for all patients were 70% and 74%, respectively."
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   },
+   "nEvents": 21,
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-os-hr-ctdna-tnbc-residual-univariable",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "OS: time from diagnosis to death from any cause",
+   "group": "End-of-treatment ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "adjustment": "unadjusted",
+   "estimate": 3.57,
+   "confidenceInterval": {
+    "lower": 1.5,
+    "upper": 8.5,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "ctDNA+ status was significantly associated with inferior EFS (3-year EFS 48% in ctDNA+ vs. 82% in ctDNA−, log-rank P < 0.001; HR = 4.68, 95% CI 1.93–11.33, Cox proportional hazard P = 0.001) and OS (3-year OS 50% in ctDNA+ vs. 86% in ctDNA−, log-rank P = 0.002; HR = 3.57, 95% CI 1.50–8.50, Cox proportional hazard P = 0.004) (Fig. 2)."
+   },
+   "context": {
+    "text": "At a median follow-up of 31 months, there have been 21 events (4 local only, 17 distant) and 21 deaths, and the estimated 3-year EFS and OS for all patients were 70% and 74%, respectively."
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-efs-hr-ctdna-tnbc-rcb-2-3-adjusted",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "group": "End-of-treatment ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 3.71,
+   "confidenceInterval": {
+    "lower": 1.23,
+    "upper": 11.21,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Variable | EFS | OS HR | 95% CI | P | HR | 95% CI | P T stage | | | | | | T1–T2 | 1 | – | | 1 | – | T3–T4 | 1.03 | 0.30–3.58 | 0.964 | 1.61 | 0.52–5.00 | 0.409 Nodal status | | | | | | Negative | 1 | – | | 1 | – | Positive | 1.09 | 0.28–4.23 | 0.897 | 0.89 | 0.26–3.10 | 0.858 RCB classa | | | | | | RCB-II | 1 | – | | 1 | – | RCB-III | 5.16 | 1.36–19.52 | 0.016 | 3.53 | 1.10–11.35 | 0.034 ctDNA status | | | | | | Negative | 1 | – | | 1 | – | Positive | 3.71 | 1.23–11.21 | 0.020 | 2.59 | 0.87–7.77 | 0.089 FOOT: Multivariate analysis of EFS and OS based on clinicopathologic variables and ctDNA status.P is from Cox proportional hazards regression.aMultivariate analysis restricted to RCB-II/III patients, as there were no OS events in RCB-I patients.",
+    "location": "Table 4"
+   },
+   "context": {
+    "text": "EFS was defined as the time from diagnosis to first recurrence (invasive ipsilateral breast, invasive local/regional, or distant), or to death from breast cancer. OS was defined as the time from diagnosis to death from any cause."
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, restricted to RCB-II and RCB-III",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2-3",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "T stage (T3-T4 vs T1-T2)",
+     "nodal status",
+     "RCB class (III vs II)",
+     "end-of-treatment ctDNA status"
+    ]
+   },
+   "subgroup": {
+    "definition": "RCB-II or RCB-III (multivariable analysis restricted because no events occurred in RCB-I)",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-os-hr-ctdna-tnbc-rcb-2-3-adjusted",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "OS: time from diagnosis to death from any cause",
+   "group": "End-of-treatment ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 2.59,
+   "confidenceInterval": {
+    "lower": 0.87,
+    "upper": 7.77,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.089,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Variable | EFS | OS HR | 95% CI | P | HR | 95% CI | P T stage | | | | | | T1–T2 | 1 | – | | 1 | – | T3–T4 | 1.03 | 0.30–3.58 | 0.964 | 1.61 | 0.52–5.00 | 0.409 Nodal status | | | | | | Negative | 1 | – | | 1 | – | Positive | 1.09 | 0.28–4.23 | 0.897 | 0.89 | 0.26–3.10 | 0.858 RCB classa | | | | | | RCB-II | 1 | – | | 1 | – | RCB-III | 5.16 | 1.36–19.52 | 0.016 | 3.53 | 1.10–11.35 | 0.034 ctDNA status | | | | | | Negative | 1 | – | | 1 | – | Positive | 3.71 | 1.23–11.21 | 0.020 | 2.59 | 0.87–7.77 | 0.089 FOOT: Multivariate analysis of EFS and OS based on clinicopathologic variables and ctDNA status.P is from Cox proportional hazards regression.aMultivariate analysis restricted to RCB-II/III patients, as there were no OS events in RCB-I patients.",
+    "location": "Table 4"
+   },
+   "context": {
+    "text": "EFS was defined as the time from diagnosis to first recurrence (invasive ipsilateral breast, invasive local/regional, or distant), or to death from breast cancer. OS was defined as the time from diagnosis to death from any cause."
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, restricted to RCB-II and RCB-III",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2-3",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "T stage (T3-T4 vs T1-T2)",
+     "nodal status",
+     "RCB class (III vs II)",
+     "end-of-treatment ctDNA status"
+    ]
+   },
+   "subgroup": {
+    "definition": "RCB-II or RCB-III (multivariable analysis restricted because no events occurred in RCB-I)",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-efs-hr-rcb-3-vs-2-tnbc-adjusted",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "group": "RCB-III",
+   "referenceGroup": "RCB-II",
+   "estimate": 5.16,
+   "confidenceInterval": {
+    "lower": 1.36,
+    "upper": 19.52,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.016,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Variable | EFS | OS HR | 95% CI | P | HR | 95% CI | P T stage | | | | | | T1–T2 | 1 | – | | 1 | – | T3–T4 | 1.03 | 0.30–3.58 | 0.964 | 1.61 | 0.52–5.00 | 0.409 Nodal status | | | | | | Negative | 1 | – | | 1 | – | Positive | 1.09 | 0.28–4.23 | 0.897 | 0.89 | 0.26–3.10 | 0.858 RCB classa | | | | | | RCB-II | 1 | – | | 1 | – | RCB-III | 5.16 | 1.36–19.52 | 0.016 | 3.53 | 1.10–11.35 | 0.034 ctDNA status | | | | | | Negative | 1 | – | | 1 | – | Positive | 3.71 | 1.23–11.21 | 0.020 | 2.59 | 0.87–7.77 | 0.089 FOOT: Multivariate analysis of EFS and OS based on clinicopathologic variables and ctDNA status.P is from Cox proportional hazards regression.aMultivariate analysis restricted to RCB-II/III patients, as there were no OS events in RCB-I patients.",
+    "location": "Table 4"
+   },
+   "context": {
+    "text": "EFS was defined as the time from diagnosis to first recurrence (invasive ipsilateral breast, invasive local/regional, or distant), or to death from breast cancer. OS was defined as the time from diagnosis to death from any cause."
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, restricted to RCB-II and RCB-III",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2-3",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "observed-outcome",
+   "endpointType": "clinical",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "T stage (T3-T4 vs T1-T2)",
+     "nodal status",
+     "RCB class (III vs II)",
+     "end-of-treatment ctDNA status"
+    ]
+   },
+   "subgroup": {
+    "definition": "RCB-II or RCB-III (multivariable analysis restricted because no events occurred in RCB-I)",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-os-hr-rcb-3-vs-2-tnbc-adjusted",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "OS: time from diagnosis to death from any cause",
+   "group": "RCB-III",
+   "referenceGroup": "RCB-II",
+   "estimate": 3.53,
+   "confidenceInterval": {
+    "lower": 1.1,
+    "upper": 11.35,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.034,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Variable | EFS | OS HR | 95% CI | P | HR | 95% CI | P T stage | | | | | | T1–T2 | 1 | – | | 1 | – | T3–T4 | 1.03 | 0.30–3.58 | 0.964 | 1.61 | 0.52–5.00 | 0.409 Nodal status | | | | | | Negative | 1 | – | | 1 | – | Positive | 1.09 | 0.28–4.23 | 0.897 | 0.89 | 0.26–3.10 | 0.858 RCB classa | | | | | | RCB-II | 1 | – | | 1 | – | RCB-III | 5.16 | 1.36–19.52 | 0.016 | 3.53 | 1.10–11.35 | 0.034 ctDNA status | | | | | | Negative | 1 | – | | 1 | – | Positive | 3.71 | 1.23–11.21 | 0.020 | 2.59 | 0.87–7.77 | 0.089 FOOT: Multivariate analysis of EFS and OS based on clinicopathologic variables and ctDNA status.P is from Cox proportional hazards regression.aMultivariate analysis restricted to RCB-II/III patients, as there were no OS events in RCB-I patients.",
+    "location": "Table 4"
+   },
+   "context": {
+    "text": "EFS was defined as the time from diagnosis to first recurrence (invasive ipsilateral breast, invasive local/regional, or distant), or to death from breast cancer. OS was defined as the time from diagnosis to death from any cause."
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, restricted to RCB-II and RCB-III",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2-3",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "observed-outcome",
+   "endpointType": "clinical",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "T stage (T3-T4 vs T1-T2)",
+     "nodal status",
+     "RCB class (III vs II)",
+     "end-of-treatment ctDNA status"
+    ]
+   },
+   "subgroup": {
+    "definition": "RCB-II or RCB-III (multivariable analysis restricted because no events occurred in RCB-I)",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "stecklein-efs-hr-ctdna-rcb-2-univariable",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "group": "End-of-treatment ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "adjustment": "unadjusted",
+   "estimate": 4.17,
+   "confidenceInterval": {
+    "lower": 0.92,
+    "upper": 18.79,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.063,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with RCB-II disease, ctDNA+ status was significantly associated with inferior EFS (3-year EFS 65% in ctDNA+ vs. 87% in ctDNA−, log-rank P = 0.044; HR = 4.17, 95% CI 0.92–18.79, Cox proportional hazard P = 0.063)"
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, RCB-II",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-2",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "RCB-II",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "stecklein-efs-3y-by-ctdna-rcb-3",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "End-of-treatment ctDNA positive",
+     "percent": 13
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 40
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.081,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with RCB-III disease, ctDNA+ status was also associated with a trend toward inferior EFS (3-year EFS 13% for ctDNA+ vs. 40% for ctDNA−, log-rank P = 0.081; HR = 3.29, 95% CI: 0.81–13.37, Cox proportional hazard P = 0.096)"
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA, RCB-III",
+   "cohort": "stecklein-progect-residual-tnbc-rcb-3",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "RCB-III",
+    "basis": "observed-outcome",
+    "containedIn": "stecklein-progect-residual-tnbc"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "stecklein-efs-3y-by-rcb-class-tnbc-residual",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "EFS: time from diagnosis to first recurrence (invasive ipsilateral breast, local/regional, or distant) or death from breast cancer",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "RCB-I",
+     "percent": 100
+    },
+    {
+     "group": "RCB-II",
+     "percent": 79
+    },
+    {
+     "group": "RCB-III",
+     "percent": 23
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Both 3-year EFS and OS for patients with RCB class I, II, and III were 100%, 79%, and 23%, respectively (log-rank P < 0.001 for both; Supplementary Fig. 2)."
+   },
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "timeOrigin": "diagnosis",
+   "groupBasis": "observed-outcome",
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "stecklein-neoadjuvant-immunotherapy-share",
+   "endpoint": "Received neoadjuvant immunotherapy",
+   "population": "Patients with triple-negative breast cancer and residual disease after neoadjuvant systemic therapy in the PROGECT registry, with end-of-treatment ctDNA",
+   "cohort": "stecklein-progect-residual-tnbc",
+   "groupBasis": "single-group",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 19,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Neoadjuvant immunotherapy | | | | | | | 0.644 No | 61 | 76% | 42 | 78% | 19 | 73% | Yes | 19 | 24% | 12 | 22% | 7 | 27% |",
+    "location": "Table 1 (all patients, N = 80)"
+   },
+   "context": {
+    "text": "We analyze end-of-treatment ctDNA status in 80 TNBC patients with residual disease who are enrolled in a prospective multisite registry."
+   }
   }
  ],
  "37161793": [
@@ -34664,7 +35516,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-rcb0",
+   "cohort": "keynote-522-rcb-0",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "landmark-rate",
@@ -34705,7 +35560,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-36m-rcb0",
+   "cohort": "keynote-522-rcb-0",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -34745,7 +35603,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-rcb2",
+   "cohort": "keynote-522-rcb-2"
   },
   {
    "kind": "relative-effect",
@@ -34784,7 +35644,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-rcb2",
+   "cohort": "keynote-522-rcb-2",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "landmark-rate",
@@ -34825,7 +35688,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-36m-rcb2",
+   "cohort": "keynote-522-rcb-2",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -34869,7 +35735,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-rcb1",
+   "cohort": "keynote-522-rcb-1",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -34908,7 +35777,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-rcb3",
+   "cohort": "keynote-522-rcb-3",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -34945,7 +35817,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-cns-share-of-events-rcb0-1-abstract",
+   "cohort": "keynote-522-rcb-0-1-with-distant-recurrence"
   },
   {
    "kind": "relative-effect",
@@ -34984,7 +35858,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-full-chemo-exposure",
+   "cohort": "keynote-522-full-chemo-exposure",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -35023,7 +35900,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-hr-less-than-full-chemo-exposure",
+   "cohort": "keynote-522-less-than-full-chemo-exposure",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -35063,7 +35943,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-rcb0",
+   "cohort": "keynote-522-rcb-0"
   },
   {
    "kind": "observed-proportion",
@@ -35103,7 +35985,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-rcb1",
+   "cohort": "keynote-522-rcb-1"
   },
   {
    "kind": "landmark-rate",
@@ -35144,7 +36028,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-36m-rcb1",
+   "cohort": "keynote-522-rcb-1",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -35184,7 +36071,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-rcb3",
+   "cohort": "keynote-522-rcb-3"
   },
   {
    "kind": "landmark-rate",
@@ -35225,7 +36114,10 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-36m-rcb3",
+   "cohort": "keynote-522-rcb-3",
+   "timeOrigin": "randomization"
   },
   {
    "kind": "reported-percentage",
@@ -35263,7 +36155,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-local-first-event-rcb3",
+   "cohort": "keynote-522-rcb-3"
   },
   {
    "kind": "observed-proportion",
@@ -35302,7 +36196,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-full-chemo-exposure",
+   "cohort": "keynote-522-full-chemo-exposure"
   },
   {
    "kind": "observed-proportion",
@@ -35341,7 +36237,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-efs-events-less-than-full-chemo-exposure",
+   "cohort": "keynote-522-less-than-full-chemo-exposure"
   },
   {
    "kind": "reported-percentage",
@@ -35371,7 +36269,9 @@
    },
    "context": {
     "text": "The median duration of follow-up was 39.1 months at the March 23, 2021, data cutoff date."
-   }
+   },
+   "id": "keynote-522-full-chemo-exposure-itt",
+   "cohort": "keynote-522-itt"
   },
   {
    "kind": "categorical-distribution",
@@ -35435,7 +36335,9 @@
    },
    "context": {
     "text": "In the RCB-2 category, 37 of 145 patients (25.5%) in the pembrolizumab group and 35 of 79 patients (44.3%) in the placebo group experienced an EFS event (HR, 0.52 [95% CI, 0.32−0.82]), and the 36-month EFS rates were 75.7% versus 55.9%, respectively (Figure 3C). In the RCB-3 category, 29 of 40 patients (72.5%) in the pembrolizumab group and 18 of 26 patients (69.2%) in the placebo group experienced an EFS event (HR, 1.24 [95% CI, 0.69−2.23]), and the 36-month EFS rates were 26.2% in the pembrolizumab group compared to 34.6% in the placebo group (Figure 3D)."
-   }
+   },
+   "id": "keynote-522-rcb-distribution",
+   "cohort": "keynote-522-rcb-assessed"
   },
   {
    "kind": "reported-percentage",
@@ -35462,7 +36364,9 @@
    "source": {
     "section": "full-text",
     "text": "In the pembrolizumab and placebo groups, respectively, distant recurrences were rare among patients in the RCB-0 category (3.2% and 5.5%) and the RCB-1 category (8.7% and 8.9%, respectively), over half (55.3%) were central nervous system (CNS) events, with 13/22 (59.1%) in the pembrolizumab group and 8/16 (50.0%) in the placebo group; by contrast, most first distant recurrences among patients with RCB-2 and RCB-3 were non-CNS events (Table 1)."
-   }
+   },
+   "id": "keynote-522-distant-first-event-rcb0",
+   "cohort": "keynote-522-rcb-0"
   },
   {
    "kind": "reported-percentage",
@@ -35489,7 +36393,9 @@
    "source": {
     "section": "full-text",
     "text": "In the pembrolizumab and placebo groups, respectively, distant recurrences were rare among patients in the RCB-0 category (3.2% and 5.5%) and the RCB-1 category (8.7% and 8.9%, respectively), over half (55.3%) were central nervous system (CNS) events, with 13/22 (59.1%) in the pembrolizumab group and 8/16 (50.0%) in the placebo group; by contrast, most first distant recurrences among patients with RCB-2 and RCB-3 were non-CNS events (Table 1)."
-   }
+   },
+   "id": "keynote-522-distant-first-event-rcb1",
+   "cohort": "keynote-522-rcb-1"
   },
   {
    "kind": "observed-proportion",
@@ -35518,7 +36424,9 @@
    "source": {
     "section": "full-text",
     "text": "In the pembrolizumab and placebo groups, respectively, distant recurrences were rare among patients in the RCB-0 category (3.2% and 5.5%) and the RCB-1 category (8.7% and 8.9%, respectively), over half (55.3%) were central nervous system (CNS) events, with 13/22 (59.1%) in the pembrolizumab group and 8/16 (50.0%) in the placebo group; by contrast, most first distant recurrences among patients with RCB-2 and RCB-3 were non-CNS events (Table 1)."
-   }
+   },
+   "id": "keynote-522-cns-share-of-first-distant-rcb0-1",
+   "cohort": "keynote-522-rcb-0-1-with-distant-recurrence"
   }
  ],
  "38484152": [
@@ -39344,7 +40252,10 @@
    "source": {
     "section": "abstract",
     "text": "The estimated overall survival at 60 months was 86.6% (95% confidence interval [CI], 84.0 to 88.8) in the pembrolizumab-chemotherapy group, as compared with 81.7% (95% CI, 77.5 to 85.2) in the placebo-chemotherapy group (P = 0.002)"
-   }
+   },
+   "id": "keynote-522-os-60m-itt",
+   "cohort": "keynote-522-itt",
+   "timeOrigin": "not-stated"
   }
  ],
  "39298718": [
@@ -53034,7 +53945,9 @@
    "source": {
     "section": "full-text",
     "text": "The overall recurrence rate in ctDNA-positive patients was 64% (28 of 44) and 5% (one of 20) in ctDNA-negative patients at T1 (P < 0.001 ; Fig. 1B)"
-   }
+   },
+   "id": "tricia-relapse-by-t1-ctdna",
+   "cohort": "tricia-t1-sample"
   },
   {
    "kind": "median-time-to-event",
@@ -53061,7 +53974,10 @@
    "source": {
     "section": "full-text",
     "text": "The RFS for ctDNA- patients was significantly longer than in ctDNA+ patients (median, 55.7 vs. 19.5 months, respectively; P < 0.0001 ), with an HR of 0.052 (95% CI, 0.024-0.109), reflecting a lower likelihood of relapse (Fig. 1B)"
-   }
+   },
+   "id": "tricia-rfs-median-by-t1-ctdna",
+   "cohort": "tricia-t1-sample",
+   "timeOrigin": "surgery"
   },
   {
    "kind": "relative-effect",
@@ -53086,7 +54002,10 @@
    "source": {
     "section": "full-text",
     "text": "The RFS for ctDNA- patients was significantly longer than in ctDNA+ patients (median, 55.7 vs. 19.5 months, respectively; P < 0.0001 ), with an HR of 0.052 (95% CI, 0.024-0.109), reflecting a lower likelihood of relapse (Fig. 1B)"
-   }
+   },
+   "id": "tricia-rfs-hr-t1-ctdna-negative",
+   "cohort": "tricia-t1-sample",
+   "timeOrigin": "surgery"
   },
   {
    "kind": "relative-effect",
@@ -53111,7 +54030,10 @@
    "source": {
     "section": "full-text",
     "text": "Similarly, OS for ctDNA-patients was markedly improved ( P = 0.0001 ), with an HR of 0.06 (95% CI, 0.027-0.131), further indicating the favorable prognosis in this cohort (Fig. 1C)"
-   }
+   },
+   "id": "tricia-os-hr-t1-ctdna-negative",
+   "cohort": "tricia-t1-sample",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "landmark-rate",
@@ -53136,7 +54058,10 @@
    "source": {
     "section": "full-text",
     "text": "In fact, the 5-year OS of the ctDNA- cohort was 95% compared with 35% for the ctDNA+ cohort"
-   }
+   },
+   "id": "tricia-os-5y-by-t1-ctdna",
+   "cohort": "tricia-t1-sample",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "relative-effect",
@@ -53164,7 +54089,10 @@
    },
    "model": {
     "type": "cox"
-   }
+   },
+   "id": "tricia-relapse-hr-ctdna-multivariable",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "landmark-rate",
@@ -53188,7 +54116,10 @@
    "source": {
     "section": "full-text",
     "text": "patients receiving capecitabine had a better 5-year RFS (66% vs. 41% , capecitabine vs. no capecitabine, respectively; HR, 0.47; 95% CI, 0.23-0.96; P = 0.02 )"
-   }
+   },
+   "id": "tricia-rfs-5y-by-capecitabine",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "surgery"
   },
   {
    "kind": "diagnostic-accuracy",
@@ -53353,7 +54284,9 @@
    "source": {
     "section": "full-text",
     "text": "Of the 92 patients, 21 (23%) patients were RCB 1 (MRD), 45 (49%) patients were RCB 2 (moderate residual disease), 25 (27%) were RCB 3 (extensive residual disease), and one (1%) patient did not have an RCB score. As expected, and as previously shown in patients with TNBC (3, 14), RCB 1 patients had a higher RFS and OS, followed by RCB 2 and RCB 3 patients (Supplementary Fig. S6B). Two (10%) RCB 1 patients, 17 (38%) RCB 2 patients, and 18 (72%) RCB 3 patients relapsed (Supplementary Fig. S6A)."
-   }
+   },
+   "id": "tricia-relapse-by-rcb-class",
+   "cohort": "tricia-non-pcr-tnbc"
   },
   {
    "kind": "relative-effect",
@@ -53380,7 +54313,10 @@
    "source": {
     "section": "full-text",
     "text": "Both RCB status [RCB 3: P = 0.027 (HR, 11.2; 95% CI, 1.32-95.64)] and adjuvant capecitabine [P = 0.019; HR, 0.4 (95% CI, 0.18-0.86)] are also independent risk factors in multivariate analysis in our cohort."
-   }
+   },
+   "id": "tricia-relapse-hr-rcb-3-multivariable",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -53407,7 +54343,10 @@
    "source": {
     "section": "full-text",
     "text": "Both RCB status [RCB 3: P = 0.027 (HR, 11.2; 95% CI, 1.32-95.64)] and adjuvant capecitabine [P = 0.019; HR, 0.4 (95% CI, 0.18-0.86)] are also independent risk factors in multivariate analysis in our cohort."
-   }
+   },
+   "id": "tricia-relapse-hr-capecitabine-multivariable",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -53431,7 +54370,10 @@
    "source": {
     "section": "full-text",
     "text": "Consistent with the findings of the CREATE-X trial (4), patients receiving capecitabine had a better 5-year RFS (66% vs. 41% , capecitabine vs. no capecitabine, respectively; HR, 0.47; 95% CI, 0.23-0.96; P = 0.02 )."
-   }
+   },
+   "id": "tricia-rfs-hr-capecitabine-unadjusted",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "surgery"
   },
   {
    "kind": "landmark-rate",
@@ -53455,7 +54397,10 @@
    "source": {
     "section": "full-text",
     "text": "OS was also better, but the difference was not statistically significant (64% vs. 48% , capecitabine vs. no capecitabine, respectively; HR, 0.51; 95% CI, 0.22-1.14; P = 0.072 ; Supplementary Fig. S3)."
-   }
+   },
+   "id": "tricia-os-5y-by-capecitabine",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "relative-effect",
@@ -53479,7 +54424,10 @@
    "source": {
     "section": "full-text",
     "text": "OS was also better, but the difference was not statistically significant (64% vs. 48% , capecitabine vs. no capecitabine, respectively; HR, 0.51; 95% CI, 0.22-1.14; P = 0.072 ; Supplementary Fig. S3)."
-   }
+   },
+   "id": "tricia-os-hr-capecitabine-unadjusted",
+   "cohort": "tricia-non-pcr-tnbc",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "continuous-summary",
@@ -53519,7 +54467,9 @@
    "source": {
     "section": "full-text",
     "text": "The median lead time for local relapses was 15 months (n = 5; range, 6.9-32.3) versus 12 months (n = 19; range, 1.57-38.07) for distant relapses"
-   }
+   },
+   "id": "tricia-ctdna-lead-time-postoperative",
+   "cohort": "tricia-postop-ctdna-relapsed"
   },
   {
    "kind": "observed-proportion",
@@ -53547,7 +54497,9 @@
    "source": {
     "section": "full-text",
     "text": "In the 10 noncapecitabine patients, only one (9%) cleared and that patient did not show relapse. Of 32 patients receiving adjuvant capecitabine, 13 cleared their ctDNA by the T4 time point (41%), significantly more than in the cohort without capecitabine (P < 0.0001; Fig. 5A, E and F)."
-   }
+   },
+   "id": "tricia-ctdna-clearance-t4-by-capecitabine",
+   "cohort": "tricia-t2-positive-with-t4"
   },
   {
    "kind": "observed-proportion",
@@ -53565,7 +54517,9 @@
    "source": {
     "section": "full-text",
     "text": "Among the 39 patients with plasma collected at both T1 and T2 time points prior to any adjuvant treatment, 26 were ctDNA+ at T1. Of these, eight (31%) patients became ctDNA- after surgery."
-   }
+   },
+   "id": "tricia-ctdna-clearance-after-surgery",
+   "cohort": "tricia-t1-t2-paired"
   },
   {
    "kind": "diagnostic-accuracy",
@@ -53678,6 +54632,64 @@
    },
    "context": {
     "text": "stratified by T1 ctDNA status for (B) RCB 1 ($n = 13$), (D) RCB 2 ($n = 30$), (F) RCB 3 ($n = 20$), and (H) RCB 2 and 3 combined ($n = 50$)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "tricia-rfs-hr-t4-ctdna-negative",
+   "endpoint": "Relapse-free survival",
+   "endpointDefinition": "RFS calculated from the time of surgery to relapse or last follow-up",
+   "population": "Patients with non-pCR triple-negative breast cancer in TRICIA with a late postoperative (T4) plasma sample, after any adjuvant treatment",
+   "cohort": "tricia-t4-sample",
+   "timeOrigin": "surgery",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA undetectable at T4",
+   "referenceGroup": "ctDNA detectable at T4",
+   "adjustment": "unadjusted",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "lower": 0.093,
+    "upper": 0.62,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.015,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Specifically, patients with undetectable ctDNA at T4 exhibited significantly longer RFS (P = 0.015; HR, 0.24; 95% CI, 0.093–0.62) and OS (P = 0.036; HR, 0.147; 95% CI, 0.037–0.59; Supplementary Fig. S8E and S8F)."
+   },
+   "context": {
+    "text": "Kaplan–Meier survival curve analysis was performed for RFS, which was calculated from the time of surgery to the time of relapse or last follow-up."
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "tricia-neoadjuvant-atezolizumab-share",
+   "endpoint": "Received neoadjuvant atezolizumab",
+   "population": "Patients with non-pCR triple-negative breast cancer in TRICIA",
+   "cohort": "tricia-non-pcr-tnbc",
+   "groupBasis": "single-group",
+   "assessment": "Neoadjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "All patients",
+     "percent": 10,
+     "denominator": 92
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Most patients received standard adriamycin/cyclophosphamide/paclitaxel NAC (87%), with carboplatin added in 41% of cases and atezolizumab in 10% of cases."
+   },
+   "context": {
+    "text": "A total of 117 patients were consented and 92 were included in this study (CONSORT Diagram Supplementary Fig. S1)."
    }
   }
  ],
@@ -56492,7 +57504,9 @@
    "source": {
     "section": "abstract",
     "text": "692 underwent surgery, and 62.9% achieved pathologic complete response"
-   }
+   },
+   "id": "neo-real-pcr-surgery",
+   "cohort": "neo-real-surgery"
   },
   {
    "kind": "reported-percentage",
@@ -56516,7 +57530,9 @@
    "source": {
     "section": "abstract",
     "text": "Adjuvant pembrolizumab alone caused a lower incidence of grade ≥ 3 AEs (6.7%) compared with combination regimens (P = 0.002)"
-   }
+   },
+   "id": "neo-real-grade-3-ae-adjuvant-pembrolizumab-alone",
+   "cohort": "neo-real-adjuvant-safety"
   },
   {
    "kind": "reported-percentage",
@@ -56545,6 +57561,122 @@
    "source": {
     "section": "abstract",
     "text": "Drug discontinuation due to toxicity occurred in 5.7%, 11.2%, and 7.7% of patients receiving pembrolizumab, pembrolizumab + capecitabine, and pembrolizumab + olaparib, respectively (P = 0.126)"
+   },
+   "id": "neo-real-discontinuation-by-adjuvant-regimen",
+   "cohort": "neo-real-adjuvant-safety"
+  },
+  {
+   "id": "neo-real-adjuvant-regimen-residual-non-gbrca",
+   "cohort": "neo-real-residual-non-gbrca",
+   "kind": "reported-percentage",
+   "endpoint": "Adjuvant regimen received",
+   "population": "Patients in Brazil and Argentina with triple-negative breast cancer, residual disease after neoadjuvant pembrolizumab plus chemotherapy, and no germline BRCA1/2 mutation",
+   "groupBasis": "received-treatment",
+   "assessment": "Adjuvant phase",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus capecitabine",
+     "percent": 57.5
+    },
+    {
+     "group": "Pembrolizumab alone",
+     "percent": 26.1
+    },
+    {
+     "group": "Capecitabine alone",
+     "percent": 12.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with residual disease and no germline BRCA1/2 mutations (n = 207), 57.5% received pembrolizumab plus capecitabine, 26.1% pembrolizumab alone, and 12.6% capecitabine alone."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "neo-real-adjuvant-regimen-pcr",
+   "cohort": "neo-real-pcr",
+   "endpoint": "Adjuvant regimen received after neoadjuvant pembrolizumab plus chemotherapy",
+   "population": "Neo-Real patients with a pathological complete response after neoadjuvant pembrolizumab plus chemotherapy (Brazil and Argentina)",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Pathological complete response at surgery",
+    "basis": "observed-outcome",
+    "containedIn": "Neo-Real patients who underwent surgery"
+   },
+   "categories": [
+    "Pembrolizumab alone",
+    "No adjuvant therapy"
+   ],
+   "groups": [
+    {
+     "group": "Adjuvant therapy received",
+     "counts": [
+      {
+       "category": "Pembrolizumab alone",
+       "percent": 84.8
+      },
+      {
+       "category": "No adjuvant therapy",
+       "percent": 14.3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of those with pCR, 84.8% received adjuvant pembrolizumab alone, while 14.3% received no adjuvant therapy."
+   },
+   "context": {
+    "location": "Abstract, methods",
+    "text": "This study describes real-world adjuvant treatment patterns and safety; survival outcomes are not reported in this analysis."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "neo-real-adjuvant-regimen-gbrca-mutated",
+   "cohort": "neo-real-gbrca-mutated",
+   "endpoint": "Adjuvant regimen received after neoadjuvant pembrolizumab plus chemotherapy",
+   "population": "Neo-Real patients with a germline BRCA1/2 mutation after neoadjuvant pembrolizumab plus chemotherapy (the abstract does not say whether all had residual disease)",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Germline BRCA1/2 mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "Neo-Real patients who underwent surgery"
+   },
+   "categories": [
+    "Pembrolizumab plus olaparib",
+    "Pembrolizumab alone",
+    "Olaparib alone"
+   ],
+   "groups": [
+    {
+     "group": "Adjuvant therapy received",
+     "counts": [
+      {
+       "category": "Pembrolizumab plus olaparib",
+       "percent": 57.7
+      },
+      {
+       "category": "Pembrolizumab alone",
+       "percent": 19.2
+      },
+      {
+       "category": "Olaparib alone",
+       "percent": 11.5
+      }
+     ],
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In BRCA1/2-mutated patients (n = 26), 57.7% received pembrolizumab plus olaparib, 19.2% pembrolizumab alone, and 11.5% olaparib alone."
+   },
+   "context": {
+    "location": "Abstract, methods",
+    "text": "This study describes real-world adjuvant treatment patterns and safety; survival outcomes are not reported in this analysis."
    }
   }
  ],

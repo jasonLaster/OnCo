@@ -1,0 +1,40 @@
+/**
+ * Check a batch of publication results before it joins src/data: each parses as a PaperResult, every number appears
+ * in its quoted source, and every result an argument can cite carries an id, a cohort and, for anything timed, its
+ * time origin.
+ *
+ *   npx tsx scripts/reasoning/check-results.ts <file.json> [...]   files shaped { "<pmid>": PaperResult[] }
+ */
+import { readFileSync } from "node:fs";
+import { PaperResultSchema, unsourcedNumbers } from "../../src/lib/paper-result";
+
+const TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);
+let problems = 0;
+const ids = new Map<string, string>();
+for (const file of process.argv.slice(2)) {
+  const batch = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown[]>;
+  for (const [pmid, results] of Object.entries(batch)) {
+    if (!/^\d+$/.test(pmid)) { console.log(`${file} ${pmid}: key is not a PubMed id`); problems++; }
+    results.forEach((raw, i) => {
+      const where = `${file} ${pmid}[${i}]`;
+      const parsed = PaperResultSchema.safeParse(raw);
+      if (!parsed.success) {
+        problems++;
+        console.log(`${where}: schema`, parsed.error.issues.map(x => `${x.path.join(".")}: ${x.message}`).join("; "));
+        return;
+      }
+      const r = parsed.data as Record<string, unknown>;
+      const missing = unsourcedNumbers(parsed.data);
+      if (missing.length) { problems++; console.log(`${where}: numbers not in source text: ${missing.join(", ")}`); }
+      if (!("endpoint" in r)) return;
+      if (!r.id) { problems++; console.log(`${where}: no id`); }
+      else if (ids.has(r.id as string)) { problems++; console.log(`${where}: id ${r.id} also used at ${ids.get(r.id as string)}`); }
+      else ids.set(r.id as string, where);
+      if (!r.cohort) { problems++; console.log(`${where}: no cohort`); }
+      const ratioOnTime = r.kind === "relative-effect" && r.measure === "hazard-ratio";
+      if ((TIMED.has(r.kind as string) || ratioOnTime) && !r.timeOrigin) { problems++; console.log(`${where}: timed result without timeOrigin`); }
+    });
+  }
+}
+console.log(problems ? `${problems} problem(s)` : `ok: ${ids.size} results`);
+process.exit(problems ? 1 : 0);

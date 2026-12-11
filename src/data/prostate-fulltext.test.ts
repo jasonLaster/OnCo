@@ -219,6 +219,42 @@ describe("prostate papers read in full", () => {
     }));
   });
 
+  it("links AMPLITUDE regulator results directly and preserves the two models", () => {
+    const report = "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83";
+    const paper = byPmid("41057655");
+    const regulatoryResults = paper.reportedResults?.filter(r => r.source.location?.startsWith("EMA Akeega variation assessment"));
+
+    expect(regulatoryResults).toHaveLength(116);
+    expect(new Set(regulatoryResults?.map(r => r.source.url))).toEqual(new Set([report]));
+    expect(paper.links).toContainEqual(expect.objectContaining({ url: report }));
+    expect(regulatoryResults).toContainEqual(expect.objectContaining({
+      kind: "relative-effect", endpoint: "Radiographic progression-free survival by investigator",
+      subgroup: expect.objectContaining({ basis: "measured-characteristic", definition: "Single BRCA2 alteration" }),
+      estimate: 0.493, confidenceInterval: { levelPercent: 95, lower: 0.341, upper: 0.714 },
+      model: expect.objectContaining({ stratifiedBy: ["Disease volume (high versus low)"] }),
+      source: expect.objectContaining({ location: expect.stringContaining("Table 60") }),
+    }));
+    expect(regulatoryResults).toContainEqual(expect.objectContaining({
+      kind: "relative-effect", endpoint: "Time to symptomatic progression", estimate: 0.491,
+      subgroup: expect.objectContaining({ definition: "CHEK2+" }),
+      model: { type: "cox", name: "Nonstratified proportional hazards model" },
+      source: expect.objectContaining({ location: expect.stringContaining("Table 61") }),
+    }));
+
+    const rad51b = regulatoryResults?.filter(r => r.source.location?.includes("RAD51B"));
+    expect(rad51b).toHaveLength(3);
+    expect(rad51b).toContainEqual(expect.objectContaining({
+      kind: "median-time-to-event",
+      groups: [
+        expect.objectContaining({ n: 4, median: "not-estimable", confidenceInterval: expect.objectContaining({ upper: "not-estimable" }) }),
+        expect.objectContaining({ n: 5, median: "not-estimable", confidenceInterval: expect.objectContaining({ lower: "not-estimable" }) }),
+      ],
+    }));
+    expect(rad51b?.every(r => r.kind === "median-time-to-event")).toBe(true);
+    const result = regulatoryResults?.[0];
+    expect(PaperResultSchema.safeParse({ ...result, source: { ...result?.source, url: "file:///tmp/report.pdf" } }).success).toBe(false);
+  });
+
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
     const bounds = byPmid("36633877").reportedResults?.filter(r => r.kind === "interaction-test");
     expect(bounds?.map(r => [r.modifier, r.hypothesisTest.relation, r.hypothesisTest.pValue])).toEqual([

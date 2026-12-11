@@ -23519,6 +23519,4413 @@
    "context": {
     "text": "Value is relative risk. dA PSA response was defined as a decrease of at least 50% from the baseline value."
    }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | rPFS\nN (events), Median (95% CI) | PBO+AAP 169(80), 26.25 (22.11, 41.17) | Nira+AAP 173(54), NE (41.20, NE)\nHR (95% CI) 0.559 (0.395, 0.791)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 173,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.2,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 169,
+     "median": 26.25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.11,
+      "upper": 41.17
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | rPFS\nN (events), Median (95% CI) | PBO+AAP 169(80), 26.25 (22.11, 41.17) | Nira+AAP 173(54), NE (41.20, NE)\nHR (95% CI) 0.559 (0.395, 0.791)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.559,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.395,
+    "upper": 0.791
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | TSP\nN (events), Median (95% CI) | PBO+AAP 169(56), NE (37.13, NE) | Nira+AAP 173(29), NE (NE, NE)\nHR (95% CI) 0.475 (0.303, 0.745)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 173,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 169,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.13,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | TSP\nN (events), Median (95% CI) | PBO+AAP 169(56), NE (37.13, NE) | Nira+AAP 173(29), NE (NE, NE)\nHR (95% CI) 0.475 (0.303, 0.745)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.475,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.303,
+    "upper": 0.745
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | OS\nN (events), Median (95% CI) | PBO+AAP 169(53), NE (35.58, NE) | Nira+AAP 173(43), NE (NE, NE)\nHR (95% CI) 0.837 (0.559, 1.252)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 173,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 169,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.58,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA total (single gene), OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA total (single gene) | OS\nN (events), Median (95% CI) | PBO+AAP 169(53), NE (35.58, NE) | Nira+AAP 173(43), NE (NE, NE)\nHR (95% CI) 0.837 (0.559, 1.252)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 or BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.837,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.559,
+    "upper": 1.252
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | rPFS\nN (events), Median (95% CI) | PBO+AAP 25(6), 41.17 (NE, NE) | Nira+AAP 25(8), NE (21.26, NE)\nHR (95% CI) 1.495 (0.488, 4.581)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 25,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.26,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 25,
+     "median": 41.17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | rPFS\nN (events), Median (95% CI) | PBO+AAP 25(6), 41.17 (NE, NE) | Nira+AAP 25(8), NE (21.26, NE)\nHR (95% CI) 1.495 (0.488, 4.581)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 1.495,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.488,
+    "upper": 4.581
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | TSP\nN (events), Median (95% CI) | PBO+AAP 25(5), NE (37.13, NE) | Nira+AAP 25(4), NE (NE, NE)\nHR (95% CI) 0.862 (0.229, 3.245)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 25,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 25,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.13,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | TSP\nN (events), Median (95% CI) | PBO+AAP 25(5), NE (37.13, NE) | Nira+AAP 25(4), NE (NE, NE)\nHR (95% CI) 0.862 (0.229, 3.245)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.862,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.229,
+    "upper": 3.245
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | OS\nN (events), Median (95% CI) | PBO+AAP 25(4), NE (39.59, NE) | Nira+AAP 25(7), NE (26.15, NE)\nHR (95% CI) 2.450 (0.633, 9.490)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 25,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.15,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 25,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.59,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA1, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA1 | OS\nN (events), Median (95% CI) | PBO+AAP 25(4), NE (39.59, NE) | Nira+AAP 25(7), NE (26.15, NE)\nHR (95% CI) 2.450 (0.633, 9.490)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA1 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 2.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.633,
+    "upper": 9.49
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 144(74), 25.63 (18.27, 27.73) | Nira+AAP 148(46), NE (41.20, NE)\nHR (95% CI) 0.493 (0.341, 0.714)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 148,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.2,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 144,
+     "median": 25.63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.27,
+      "upper": 27.73
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 144(74), 25.63 (18.27, 27.73) | Nira+AAP 148(46), NE (41.20, NE)\nHR (95% CI) 0.493 (0.341, 0.714)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.493,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.341,
+    "upper": 0.714
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | TSP\nN (events), Median (95% CI) | PBO+AAP 144(51), NE (39.72, NE) | Nira+AAP 148(25), NE (NE, NE)\nHR (95% CI) 0.444 (0.275, 0.717)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 148,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 144,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.72,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | TSP\nN (events), Median (95% CI) | PBO+AAP 144(51), NE (39.72, NE) | Nira+AAP 148(25), NE (NE, NE)\nHR (95% CI) 0.444 (0.275, 0.717)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.444,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.275,
+    "upper": 0.717
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | OS\nN (events), Median (95% CI) | PBO+AAP 144(49), NE (34.27, NE) | Nira+AAP 148(36), NE (NE, NE)\nHR (95% CI) 0.745 (0.484, 1.146)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 148,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 144,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.27,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRCA2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRCA2 | OS\nN (events), Median (95% CI) | PBO+AAP 144(49), NE (34.27, NE) | Nira+AAP 148(36), NE (NE, NE)\nHR (95% CI) 0.745 (0.484, 1.146)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRCA2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.745,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.484,
+    "upper": 1.146
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRIP1, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRIP1 | rPFS\nN (events), Median (95% CI) | PBO+AAP 4(2), NE (10.45, NE) | Nira+AAP 9(2), NE (10.97, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRIP1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.97,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.45,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRIP1, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRIP1 | TSP\nN (events), Median (95% CI) | PBO+AAP 4(0), NE (NE, NE) | Nira+AAP 9(0), NE (NE, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRIP1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, BRIP1, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "BRIP1 | OS\nN (events), Median (95% CI) | PBO+AAP 4(1), NE (10.45, NE) | Nira+AAP 9(2), NE (12.75, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single BRIP1 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.75,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.45,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, PALB2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "PALB2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 13(4), NE (14.78, NE) | Nira+AAP 9(6), 18.14 (1.81, NE)\nHR (95% CI) 2.410 (0.664, 8.744)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single PALB2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": 18.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.81,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 13,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.78,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, PALB2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "PALB2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 13(4), NE (14.78, NE) | Nira+AAP 9(6), 18.14 (1.81, NE)\nHR (95% CI) 2.410 (0.664, 8.744)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single PALB2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 2.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.664,
+    "upper": 8.744
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, PALB2, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "PALB2 | TSP\nN (events), Median (95% CI) | PBO+AAP 13(2), NE (19.94, NE) | Nira+AAP 9(1), NE (16.36, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single PALB2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.36,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 13,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.94,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, PALB2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "PALB2 | OS\nN (events), Median (95% CI) | PBO+AAP 13(2), NE (28.16, NE) | Nira+AAP 9(3), NE (2.50, NE)\nHR (95% CI) 3.304 (0.515, 21.206)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single PALB2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 9,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.5,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 13,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.16,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, PALB2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "PALB2 | OS\nN (events), Median (95% CI) | PBO+AAP 13(2), NE (28.16, NE) | Nira+AAP 9(3), NE (2.50, NE)\nHR (95% CI) 3.304 (0.515, 21.206)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single PALB2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 3.304,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.515,
+    "upper": 21.206
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD51B, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD51B | rPFS\nN (events), Median (95% CI) | PBO+AAP 5(0), NE (NE, NE) | Nira+AAP 4(0), NE (NE, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD51B alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 5,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD51B, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD51B | TSP\nN (events), Median (95% CI) | PBO+AAP 5(0), NE (NE, NE) | Nira+AAP 4(0), NE (NE, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD51B alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 5,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD51B, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD51B | OS\nN (events), Median (95% CI) | PBO+AAP 5(0), NE (NE, NE) | Nira+AAP 4(0), NE (NE, NE)\nHR (95% CI) NE (NE, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD51B alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 4,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 5,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | rPFS\nN (events), Median (95% CI) | PBO+AAP 6(2), NE (10.64, NE) | Nira+AAP 12(4), NE (11.01, NE)\nHR (95% CI) 0.499 (0.074, 3.349)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 12,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.01,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 6,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.64,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | rPFS\nN (events), Median (95% CI) | PBO+AAP 6(2), NE (10.64, NE) | Nira+AAP 12(4), NE (11.01, NE)\nHR (95% CI) 0.499 (0.074, 3.349)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.499,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.074,
+    "upper": 3.349
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | TSP\nN (events), Median (95% CI) | PBO+AAP 6(1), NE (6.24, NE) | Nira+AAP 12(4), 41.40 (15.01, NE)\nHR (95% CI) 0.675 (0.069, 6.586)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 12,
+     "median": 41.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.01,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 6,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.24,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | TSP\nN (events), Median (95% CI) | PBO+AAP 6(1), NE (6.24, NE) | Nira+AAP 12(4), 41.40 (15.01, NE)\nHR (95% CI) 0.675 (0.069, 6.586)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.675,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.069,
+    "upper": 6.586
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | OS\nN (events), Median (95% CI) | PBO+AAP 6(2), NE (18.89, NE) | Nira+AAP 12(3), NE (16.89, NE)\nHR (95% CI) 0.311 (0.044, 2.221)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 12,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.89,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 6,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.89,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, RAD54L, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "RAD54L | OS\nN (events), Median (95% CI) | PBO+AAP 6(2), NE (18.89, NE) | Nira+AAP 12(3), NE (16.89, NE)\nHR (95% CI) 0.311 (0.044, 2.221)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single RAD54L alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.311,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.044,
+    "upper": 2.221
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 76(32), 33.15 (29.47, NE) | Nira+AAP 72(24), NE (32.92, NE)\nHR (95% CI) 0.653 (0.383, 1.113)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.92,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": 33.15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.47,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | rPFS\nN (events), Median (95% CI) | PBO+AAP 76(32), 33.15 (29.47, NE) | Nira+AAP 72(24), NE (32.92, NE)\nHR (95% CI) 0.653 (0.383, 1.113)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.653,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.383,
+    "upper": 1.113
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | TSP\nN (events), Median (95% CI) | PBO+AAP 76(18), 43.14 (43.14, NE) | Nira+AAP 72(9), NE (NE, NE)\nHR (95% CI) 0.467 (0.208, 1.049)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": 43.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | TSP\nN (events), Median (95% CI) | PBO+AAP 76(18), 43.14 (43.14, NE) | Nira+AAP 72(9), NE (NE, NE)\nHR (95% CI) 0.467 (0.208, 1.049)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.467,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.208,
+    "upper": 1.049
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | OS\nN (events), Median (95% CI) | PBO+AAP 76(21), NE (NE, NE) | Nira+AAP 72(18), NE (35.25, NE)\nHR (95% CI) 0.846 (0.450, 1.590)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.25,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CHEK2, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2 | OS\nN (events), Median (95% CI) | PBO+AAP 76(21), NE (NE, NE) | Nira+AAP 72(18), NE (35.25, NE)\nHR (95% CI) 0.846 (0.450, 1.590)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CHEK2 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.846,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 1.59
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | rPFS\nN (events), Median (95% CI) | PBO+AAP 28(10), NE (18.20, NE) | Nira+AAP 28(13), 30.00 (18.60, NE)\nHR (95% CI) 1.014 (0.431, 2.386)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 28,
+     "median": 30.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.6,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 28,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.2,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | rPFS\nN (events), Median (95% CI) | PBO+AAP 28(10), NE (18.20, NE) | Nira+AAP 28(13), 30.00 (18.60, NE)\nHR (95% CI) 1.014 (0.431, 2.386)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 1.014,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.431,
+    "upper": 2.386
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | TSP\nN (events), Median (95% CI) | PBO+AAP 28(12), NE (14.55, NE) | Nira+AAP 28(9), NE (26.48, NE)\nHR (95% CI) 0.675 (0.281, 1.623)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 28,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.48,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 28,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.55,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | TSP\nN (events), Median (95% CI) | PBO+AAP 28(12), NE (14.55, NE) | Nira+AAP 28(9), NE (26.48, NE)\nHR (95% CI) 0.675 (0.281, 1.623)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.675,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.281,
+    "upper": 1.623
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | OS\nN (events), Median (95% CI) | PBO+AAP 28(15), 34.40 (25.63, 43.73) | Nira+AAP 28(9), 41.63 (28.12, NE)\nHR (95% CI) 0.568 (0.247, 1.309)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 28,
+     "median": 41.63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.12,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 28,
+     "median": 34.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.63,
+      "upper": 43.73
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, CDK12, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CDK12 | OS\nN (events), Median (95% CI) | PBO+AAP 28(15), 34.40 (25.63, 43.73) | Nira+AAP 28(9), 41.63 (28.12, NE)\nHR (95% CI) 0.568 (0.247, 1.309)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single CDK12 alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.568,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.247,
+    "upper": 1.309
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | rPFS\nN (events), Median (95% CI) | PBO+AAP 15(5), NE (10.87, NE) | Nira+AAP 15(4), NE (22.80, NE)\nHR (95% CI) 0.756 (0.202, 2.823)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.8,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.87,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | rPFS\nN (events), Median (95% CI) | PBO+AAP 15(5), NE (10.87, NE) | Nira+AAP 15(4), NE (22.80, NE)\nHR (95% CI) 0.756 (0.202, 2.823)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.756,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.202,
+    "upper": 2.823
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | TSP\nN (events), Median (95% CI) | PBO+AAP 15(3), NE (15.57, NE) | Nira+AAP 15(2), NE (26.51, NE)\nHR (95% CI) 0.713 (0.119, 4.273)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.51,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.57,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | TSP\nN (events), Median (95% CI) | PBO+AAP 15(3), NE (15.57, NE) | Nira+AAP 15(2), NE (26.51, NE)\nHR (95% CI) 0.713 (0.119, 4.273)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.713,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.119,
+    "upper": 4.273
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | OS\nN (events), Median (95% CI) | PBO+AAP 15(4), NE (28.75, NE) | Nira+AAP 15(3), NE (22.80, NE)\nHR (95% CI) 0.915 (0.203, 4.124)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.8,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 15,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.75,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, FANCA, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "FANCA | OS\nN (events), Median (95% CI) | PBO+AAP 15(4), NE (28.75, NE) | Nira+AAP 15(3), NE (22.80, NE)\nHR (95% CI) 0.915 (0.203, 4.124)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Single FANCA alteration"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.915,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.203,
+    "upper": 4.124
+   },
+   "model": {
+    "type": "cox",
+    "name": "Stratified proportional hazards model",
+    "stratifiedBy": [
+     "Disease volume (high versus low)"
+    ]
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 60, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from stratified proportional hazards model by stratification factors: volume of disease (high versus low). Hazard ratio <1 favors Nira + AAP treatment."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | rPFS\nN (events), Median (95% CI) | PBO+AAP 348(151), 29.54 (25.82, NE) | Nira+AAP 348(113), NE (41.20, NE)\nHR (95% CI) 0.646 (0.506, 0.825)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 348,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.2,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 348,
+     "median": 29.54,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.82,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | rPFS\nN (events), Median (95% CI) | PBO+AAP 348(151), 29.54 (25.82, NE) | Nira+AAP 348(113), NE (41.20, NE)\nHR (95% CI) 0.646 (0.506, 0.825)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.646,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.506,
+    "upper": 0.825
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | TSP\nN (events), Median (95% CI) | PBO+AAP 348(104), NE (43.14, NE) | Nira+AAP 348(57), NE (NE, NE)\nHR (95% CI) 0.518 (0.375, 0.715)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 348,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 348,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | TSP\nN (events), Median (95% CI) | PBO+AAP 348(104), NE (43.14, NE) | Nira+AAP 348(57), NE (NE, NE)\nHR (95% CI) 0.518 (0.375, 0.715)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.518,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.375,
+    "upper": 0.715
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | OS\nN (events), Median (95% CI) | PBO+AAP 348(108), NE (41.26, NE) | Nira+AAP 348(85), NE (NE, NE)\nHR (95% CI) 0.792 (0.596, 1.053)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 348,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 348,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.26,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | OS\nN (events), Median (95% CI) | PBO+AAP 348(108), NE (41.26, NE) | Nira+AAP 348(85), NE (NE, NE)\nHR (95% CI) 0.792 (0.596, 1.053)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.792,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.596,
+    "upper": 1.053
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | ORR\nN (responders) | PBO+AAP 110(81) | Nira+AAP 106(76)\nRR (95% CI) 0.974 (0.827, 1.147)"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 76,
+     "denominator": 106
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 81,
+     "denominator": 110
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR | ORR\nN (responders) | PBO+AAP 110(81) | Nira+AAP 106(76)\nRR (95% CI) 0.974 (0.827, 1.147)"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.974,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.827,
+    "upper": 1.147
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | rPFS\nN (events), Median (95% CI) | PBO+AAP 321(145), 29.27 (25.76, NE) | Nira+AAP 331(109), NE (41.20, NE)\nHR (95% CI) 0.627 (0.489, 0.804)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 331,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.2,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 321,
+     "median": 29.27,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.76,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | rPFS\nN (events), Median (95% CI) | PBO+AAP 321(145), 29.27 (25.76, NE) | Nira+AAP 331(109), NE (41.20, NE)\nHR (95% CI) 0.627 (0.489, 0.804)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.627,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.489,
+    "upper": 0.804
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 321(101), NE (43.14, NE) | Nira+AAP 331(57), NE (NE, NE)\nHR (95% CI) 0.519 (0.375, 0.719)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 331,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 321,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 321(101), NE (43.14, NE) | Nira+AAP 331(57), NE (NE, NE)\nHR (95% CI) 0.519 (0.375, 0.719)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.519,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.375,
+    "upper": 0.719
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | OS\nN (events), Median (95% CI) | PBO+AAP 321(103), NE (41.26, NE) | Nira+AAP 331(82), NE (41.63, NE)\nHR (95% CI) 0.784 (0.587, 1.048)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 331,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.63,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 321,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.26,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | OS\nN (events), Median (95% CI) | PBO+AAP 321(103), NE (41.26, NE) | Nira+AAP 331(82), NE (41.63, NE)\nHR (95% CI) 0.784 (0.587, 1.048)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.784,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.587,
+    "upper": 1.048
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | ORR\nN (responders) | PBO+AAP 103(77) | Nira+AAP 99(71)\nRR (95% CI) 0.959 (0.812, 1.134)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 71,
+     "denominator": 99
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 77,
+     "denominator": 103
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue | ORR\nN (responders) | PBO+AAP 103(77) | Nira+AAP 99(71)\nRR (95% CI) 0.959 (0.812, 1.134)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.959,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.812,
+    "upper": 1.134
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | rPFS\nN (events), Median (95% CI) | PBO+AAP 316(144), 28.16 (25.63, NE) | Nira+AAP 323(105), NE (41.20, NE)\nHR (95% CI) 0.610 (0.474, 0.784)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 323,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.2,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 316,
+     "median": 28.16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.63,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | rPFS\nN (events), Median (95% CI) | PBO+AAP 316(144), 28.16 (25.63, NE) | Nira+AAP 323(105), NE (41.20, NE)\nHR (95% CI) 0.610 (0.474, 0.784)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.474,
+    "upper": 0.784
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 316(101), NE (43.14, NE) | Nira+AAP 323(56), NE (NE, NE)\nHR (95% CI) 0.512 (0.370, 0.710)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 323,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 316,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 316(101), NE (43.14, NE) | Nira+AAP 323(56), NE (NE, NE)\nHR (95% CI) 0.512 (0.370, 0.710)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.512,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.71
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | OS\nN (events), Median (95% CI) | PBO+AAP 316(102), NE (39.59, NE) | Nira+AAP 323(79), NE (NE, NE)\nHR (95% CI) 0.767 (0.572, 1.029)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 323,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 316,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.59,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | OS\nN (events), Median (95% CI) | PBO+AAP 316(102), NE (39.59, NE) | Nira+AAP 323(79), NE (NE, NE)\nHR (95% CI) 0.767 (0.572, 1.029)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.767,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.572,
+    "upper": 1.029
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | ORR\nN (responders) | PBO+AAP 103(77) | Nira+AAP 99(71)\nRR (95% CI) 0.959 (0.812, 1.134)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 71,
+     "denominator": 99
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 77,
+     "denominator": 103
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, All HRR excluding CHEK2+ by cfDNA only, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "All HRR excluding CHEK2+ by cfDNA only | ORR\nN (responders) | PBO+AAP 103(77) | Nira+AAP 99(71)\nRR (95% CI) 0.959 (0.812, 1.134)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "All HRR excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.959,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.812,
+    "upper": 1.134
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | rPFS\nN (events), Median (95% CI) | PBO+AAP 152(58), 40.21 (29.47, NE) | Nira+AAP 157(56), NE (30.00, NE)\nHR (95% CI) 0.871 (0.603, 1.258)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 157,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.0,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 152,
+     "median": 40.21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.47,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | rPFS\nN (events), Median (95% CI) | PBO+AAP 152(58), 40.21 (29.47, NE) | Nira+AAP 157(56), NE (30.00, NE)\nHR (95% CI) 0.871 (0.603, 1.258)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.871,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.603,
+    "upper": 1.258
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | TSP\nN (events), Median (95% CI) | PBO+AAP 152(38), NE (43.14, NE) | Nira+AAP 157(26), NE (41.40, NE)\nHR (95% CI) 0.641 (0.389, 1.056)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 157,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.4,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 152,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | TSP\nN (events), Median (95% CI) | PBO+AAP 152(38), NE (43.14, NE) | Nira+AAP 157(26), NE (41.40, NE)\nHR (95% CI) 0.641 (0.389, 1.056)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.641,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.389,
+    "upper": 1.056
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | OS\nN (events), Median (95% CI) | PBO+AAP 152(47), 43.73 (37.19, NE) | Nira+AAP 157(41), NE (41.63, NE)\nHR (95% CI) 0.864 (0.568, 1.313)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 157,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.63,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 152,
+     "median": 43.73,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.19,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | OS\nN (events), Median (95% CI) | PBO+AAP 152(47), 43.73 (37.19, NE) | Nira+AAP 157(41), NE (41.63, NE)\nHR (95% CI) 0.864 (0.568, 1.313)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.864,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.568,
+    "upper": 1.313
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | ORR\nN (responders) | PBO+AAP 38(28) | Nira+AAP 43(28)\nRR (95% CI) 0.884 (0.661, 1.181)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 28,
+     "denominator": 43
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 28,
+     "denominator": 38
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA | ORR\nN (responders) | PBO+AAP 38(28) | Nira+AAP 43(28)\nRR (95% CI) 0.884 (0.661, 1.181)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.884,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.661,
+    "upper": 1.181
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | rPFS\nN (events), Median (95% CI) | PBO+AAP 125(52), 40.21 (25.82, NE) | Nira+AAP 140(52), NE (30.00, NE)\nHR (95% CI) 0.837 (0.570, 1.230)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 140,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.0,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 125,
+     "median": 40.21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.82,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | rPFS\nN (events), Median (95% CI) | PBO+AAP 125(52), 40.21 (25.82, NE) | Nira+AAP 140(52), NE (30.00, NE)\nHR (95% CI) 0.837 (0.570, 1.230)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.837,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 1.23
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 125(35), NE (43.14, NE) | Nira+AAP 140(26), NE (41.40, NE)\nHR (95% CI) 0.654 (0.393, 1.086)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 140,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.4,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 125,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 125(35), NE (43.14, NE) | Nira+AAP 140(26), NE (41.40, NE)\nHR (95% CI) 0.654 (0.393, 1.086)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.654,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.393,
+    "upper": 1.086
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | OS\nN (events), Median (95% CI) | PBO+AAP 125(42), 43.73 (37.19, NE) | Nira+AAP 140(38), NE (41.63, NE)\nHR (95% CI) 0.845 (0.545, 1.311)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 140,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.63,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 125,
+     "median": 43.73,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.19,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | OS\nN (events), Median (95% CI) | PBO+AAP 125(42), 43.73 (37.19, NE) | Nira+AAP 140(38), NE (41.63, NE)\nHR (95% CI) 0.845 (0.545, 1.311)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.845,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.545,
+    "upper": 1.311
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | ORR\nN (responders) | PBO+AAP 31(24) | Nira+AAP 36(23)\nRR (95% CI) 0.825 (0.605, 1.126)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 23,
+     "denominator": 36
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 24,
+     "denominator": 31
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue | ORR\nN (responders) | PBO+AAP 31(24) | Nira+AAP 36(23)\nRR (95% CI) 0.825 (0.605, 1.126)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.825,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.605,
+    "upper": 1.126
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | rPFS\nN (events), Median (95% CI) | PBO+AAP 120(51), 40.21 (21.98, NE) | Nira+AAP 132(48), NE (30.00, NE)\nHR (95% CI) 0.791 (0.533, 1.174)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 132,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.0,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 120,
+     "median": 40.21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.98,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | rPFS\nN (events), Median (95% CI) | PBO+AAP 120(51), 40.21 (21.98, NE) | Nira+AAP 132(48), NE (30.00, NE)\nHR (95% CI) 0.791 (0.533, 1.174)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.791,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.533,
+    "upper": 1.174
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 120(35), NE (43.14, NE) | Nira+AAP 132(25), NE (41.40, NE)\nHR (95% CI) 0.634 (0.379, 1.059)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 132,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.4,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 120,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 120(35), NE (43.14, NE) | Nira+AAP 132(25), NE (41.40, NE)\nHR (95% CI) 0.634 (0.379, 1.059)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.634,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.379,
+    "upper": 1.059
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | OS\nN (events), Median (95% CI) | PBO+AAP 120(41), 43.73 (37.19, NE) | Nira+AAP 132(35), NE (41.63, NE)\nHR (95% CI) 0.807 (0.514, 1.268)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 132,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.63,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 120,
+     "median": 43.73,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.19,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | OS\nN (events), Median (95% CI) | PBO+AAP 120(41), 43.73 (37.19, NE) | Nira+AAP 132(35), NE (41.63, NE)\nHR (95% CI) 0.807 (0.514, 1.268)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.807,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.514,
+    "upper": 1.268
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | ORR\nN (responders) | PBO+AAP 31(24) | Nira+AAP 36(23)\nRR (95% CI) 0.825 (0.605, 1.126)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 23,
+     "denominator": 36
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 24,
+     "denominator": 31
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, Non-BRCA excluding CHEK2+ by cfDNA only, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "Non-BRCA excluding CHEK2+ by cfDNA only | ORR\nN (responders) | PBO+AAP 31(24) | Nira+AAP 36(23)\nRR (95% CI) 0.825 (0.605, 1.126)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "Non-BRCA excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "measure": "risk-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.825,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.605,
+    "upper": 1.126
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ | rPFS\nN (events), Median (95% CI) | PBO+AAP 76(32), 33.15 (29.47, NE) | Nira+AAP 72(24), NE (32.92, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.92,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": 33.15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.47,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ | TSP\nN (events), Median (95% CI) | PBO+AAP 76(18), 43.14 (43.14, NE) | Nira+AAP 72(9), NE (NE, NE)\nHR (95% CI) 0.491 (0.221, 1.094)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": 43.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.14,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ | TSP\nN (events), Median (95% CI) | PBO+AAP 76(18), 43.14 (43.14, NE) | Nira+AAP 72(9), NE (NE, NE)\nHR (95% CI) 0.491 (0.221, 1.094)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+"
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.491,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.221,
+    "upper": 1.094
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ | OS\nN (events), Median (95% CI) | PBO+AAP 76(21), NE (NE, NE) | Nira+AAP 72(18), NE (35.25, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 72,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.25,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 76,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ | ORR\nN (responders) | PBO+AAP 19(13) | Nira+AAP 17(13)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 13,
+     "denominator": 17
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 13,
+     "denominator": 19
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue | rPFS\nN (events), Median (95% CI) | PBO+AAP 49(26), 29.47 (14.69, NE) | Nira+AAP 55(20), NE (25.82, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 55,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.82,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 49,
+     "median": 29.47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.69,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 49(15), 43.14 (30.59, NE) | Nira+AAP 55(9), NE (NE, NE)\nHR (95% CI) 0.505 (0.221, 1.155)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 55,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 49,
+     "median": 43.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.59,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue | TSP\nN (events), Median (95% CI) | PBO+AAP 49(15), 43.14 (30.59, NE) | Nira+AAP 55(9), NE (NE, NE)\nHR (95% CI) 0.505 (0.221, 1.155)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.505,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.221,
+    "upper": 1.155
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue | OS\nN (events), Median (95% CI) | PBO+AAP 49(16), NE (34.46, NE) | Nira+AAP 55(15), NE (35.25, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 55,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.25,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 49,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.46,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue | ORR\nN (responders) | PBO+AAP 12(9) | Nira+AAP 10(8)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA and CHEK2- by tissue. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and negative for HRR gene alterations by paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 8,
+     "denominator": 10
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 9,
+     "denominator": 12
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiographic progression-free survival by investigator",
+   "endpointDefinition": "Time from randomization to radiographic progression or death.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA only, rPFS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA only | rPFS\nN (events), Median (95% CI) | PBO+AAP 44(25), 29.47 (14.65, NE) | Nira+AAP 47(16), NE (32.92, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 47,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.92,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 44,
+     "median": 29.47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.65,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 44(15), 43.14 (28.09, NE) | Nira+AAP 47(8), NE (NE, NE)\nHR (95% CI) 0.458 (0.194, 1.080)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 47,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": "not-estimable",
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 44,
+     "median": 43.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.09,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to symptomatic progression",
+   "endpointDefinition": "Time from randomization to symptomatic progression.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA only, TSP (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA only | TSP\nN (events), Median (95% CI) | PBO+AAP 44(15), 43.14 (28.09, NE) | Nira+AAP 47(8), NE (NE, NE)\nHR (95% CI) 0.458 (0.194, 1.080)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "measure": "hazard-ratio",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.458,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.194,
+    "upper": 1.08
+   },
+   "model": {
+    "type": "cox",
+    "name": "Nonstratified proportional hazards model"
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, model footnote",
+    "text": "Note: Hazard ratio is from nonstratified proportional hazards model. Non estimable HRs are due to few or no events."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA only, OS (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA only | OS\nN (events), Median (95% CI) | PBO+AAP 44(15), NE (34.46, NE) | Nira+AAP 47(12), NE (35.25, NE)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "n": 47,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.25,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "n": 44,
+     "median": "not-estimable",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.46,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response rate",
+   "endpointDefinition": "Proportion of participants with measurable disease at baseline who had an objective response.",
+   "population": "AMPLITUDE full analysis set of men with HRR-altered metastatic castration-sensitive prostate cancer, limited to patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, CHEK2+ excluding CHEK2+ by cfDNA only, ORR (transcribed)",
+    "url": "https://www.ema.europa.eu/en/documents/variation-report/akeega-vr-0000282377-epar-assessment-report-variation_en.pdf#page=83",
+    "text": "CHEK2+ excluding CHEK2+ by cfDNA only | ORR\nN (responders) | PBO+AAP 12(9) | Nira+AAP 10(8)"
+   },
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "containedIn": "AMPLITUDE full analysis set",
+    "definition": "CHEK2+ excluding CHEK2+ by cfDNA only. Excluded status: Subjects with a single CHEK2 alteration identified by a liquid biopsy and with either negative HRR gene alteration by paired tissue testing or no available paired tissue testing."
+   },
+   "context": {
+    "location": "EMA Akeega variation assessment, Table 61, p. 83, measurable disease footnote",
+    "text": "* N is the number of subjects with measurable disease at baseline."
+   },
+   "assessment": "At the regulatory analysis cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 8,
+     "denominator": 10
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 9,
+     "denominator": 12
+    }
+   ]
   }
  ],
  "41101975": [

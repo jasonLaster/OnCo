@@ -423,7 +423,8 @@ const development = z.strictObject({
  * no central value ("1.6-fold to 6.4-fold") keeps the spread and omits both statistic and value.
  */
 const continuousValue = z.strictObject({
-  statistic: z.enum(["mean", "median", "geometric-mean", "observed"]).optional(),
+  /** "model-estimate" is a figure a model produced rather than measured: a standardised risk per 1,000 people, a cost per person, quality-adjusted life-years. */
+  statistic: z.enum(["mean", "median", "geometric-mean", "observed", "model-estimate"]).optional(),
   value: z.number().optional(),
   /** A value stated as a bound or an approximation: "more than 60%", "about 30%", "<5%". Omitted when the value is exact. */
   relation: z.enum(["approximately", "greater-than", "at-least", "less-than"]).optional(),

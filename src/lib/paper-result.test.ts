@@ -1044,6 +1044,16 @@ describe("shapes added by the lung full-text reviews", () => {
     expect(PaperResultSchema.safeParse({ ...risk, landmark: "time-not-stated" }).success).toBe(false);
   });
 
+  it("holds a model's estimate per 1,000 people without converting it to a percentage", () => {
+    const harms = {
+      kind: "continuous-summary", endpoint: "Adverse event", population: "Synthetic adults", groupBasis: "single-group",
+      measure: "Standardised 30-day risk", measureUnit: "events per 1,000 people",
+      groups: [{ group: "Screened", summary: { statistic: "model-estimate", value: 15.4, spread: { type: "confidence-interval", lower: 14.2, upper: 16.7 } } }],
+      source: { section: "full-text", text: "15.4 (14.2-16.7) per 1,000" },
+    };
+    expect(PaperResultSchema.safeParse(harms).success).toBe(true);
+  });
+
   it("preserves restricted mean survival and the randomized arm sizes in KEYNOTE-671", () => {
     const result = find("37272513", r => r.kind === "restricted-mean-time");
     expect(result).toMatchObject({

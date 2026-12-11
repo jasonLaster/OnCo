@@ -79,6 +79,44 @@ export function evaluateEligibilityLite(
   patient: SituationLite,
   cancerParents?: ReadonlyMap<string, string>,
 ): EligibilityLite {
+  const openSets: string[][] = [];
+  const raw = branchEligibilityLite(optionBranches, patient, cancerParents, openSets);
+  if (raw.missingDimensions.length < 2) return raw;
+  // Mirror minimalMissingDimensions: the same candidates, so the shared algorithm keeps the same dimensions.
+  const normPatient = normalizeLite(patient, cancerParents);
+  const candidates = (d: string): readonly string[] => {
+    const own = normPatient[d];
+    if (own) return own;
+    if (IMPLICATION_DOMAINS[d]) return IMPLICATION_DOMAINS[d];
+    const values = new Set<string>();
+    for (const b of optionBranches) {
+      const written = b[d];
+      if (Array.isArray(written)) for (const v of written) values.add(v);
+      for (const v of normalizeLite(b, cancerParents)[d] ?? []) values.add(v);
+    }
+    return [...values, OTHER_VALUE];
+  };
+  const kept = minimizeMissing({
+    missing: raw.missingDimensions,
+    candidates,
+    decide: fill => branchEligibilityLite(optionBranches, { ...patient, ...Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, [v]])) }, cancerParents).eligibility,
+    necessaryByStructure: d => openSets.every(o => o.includes(d)),
+  });
+  return { eligibility: raw.eligibility, missingDimensions: dimensions.filter(d => kept.includes(d)) };
+}
+
+/** Every value of the dimensions situation.ts's declared implications read or write (`DIMENSION_IMPLICATIONS`). */
+const IMPLICATION_DOMAINS: Record<string, readonly string[]> = {
+  resectability: ["resectable", "borderline", "locally-advanced", "metastatic"],
+  clinicalStage: ["I", "II", "III", "IV"],
+};
+
+function branchEligibilityLite(
+  optionBranches: readonly SituationLite[],
+  patient: SituationLite,
+  cancerParents: ReadonlyMap<string, string> | undefined,
+  openSets?: string[][],
+): EligibilityLite {
   const missing = new Set<string>();
   let undetermined = false;
   const normPatient = normalizeLite(patient, cancerParents);
@@ -101,6 +139,7 @@ export function evaluateEligibilityLite(
     }
     if (open.length === 0) return { eligibility: "applies", missingDimensions: [] };
     undetermined = true;
+    openSets?.push(open);
     const written = open.filter(d => Array.isArray(rule[d]));
     for (const d of (written.length ? written : open)) missing.add(d);
   }
@@ -121,4 +160,87 @@ export function compileLookupTable<Key extends string>(
     table[key] = [...decideFn(key)];
   }
   return table;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * THE SMALLEST SET OF TESTS THAT DECIDES AN OPTION.
+ *
+ * An undetermined option names the dimensions whose values would decide it. Naming every dimension an open branch
+ * leaves open is complete, but not always necessary. Metastatic triple-negative SG is eligible at PD-L1 CPS below 10 OR
+ * when a checkpoint inhibitor is ruled out, in first line. For a CPS-below-10 patient whose line is not recorded, both
+ * branches are open, and the old answer named the line and checkpoint eligibility. The line alone decides it: first
+ * line, the CPS branch applies; later line, both branches are contradicted. A tumour board told to establish checkpoint
+ * eligibility is sent for an answer that cannot change anything.
+ *
+ * `minimizeMissing` keeps a named dimension only when the others cannot decide without it: with every combination of
+ * single values for the other named dimensions, at least one still leaves the option undetermined. It removes
+ * dimensions greedily in the order given. The result is complete (filling it always decides) and 1-minimal (dropping
+ * any one of it leaves a filling that does not decide), given that learning more never reverses a decided answer,
+ * which the refinement probe checks. Several minimal sets can exist; the order given (schema order) picks one.
+ *
+ * It lives in this dependency-free file so that the browser mirror and the engine (`decision.ts`, which imports it from
+ * here) share the one algorithm and agree exactly. Each supplies its own evaluator and candidate values.
+ */
+
+export type Tri = "applies" | "ineligible" | "undetermined";
+
+/**
+ * A value no branch names. It stands for every value of a dimension that no branch of the option lists, which all
+ * behave alike against those branches. Where the branches list every value of a dimension, it stands for a patient
+ * the dimension cannot classify (a failed assay), which the engine also treats as possible.
+ */
+export const OTHER_VALUE = "\u0000other";
+
+/** Above this many combinations a check is not run and the dimension is kept: naming one test too many is the safe error. */
+export const MINIMIZE_CAP = 256;
+
+export type MinimizeInput = {
+  /** The named dimensions, in the order removal is tried. */
+  missing: readonly string[];
+  /** Single values a dimension can be filled with: the patient's own listed values, or one per class of branch values. */
+  candidates: (dimension: string) => readonly string[];
+  /** Eligibility with these dimensions filled, one value each, and everything else as the patient has it. */
+  decide: (fill: Readonly<Record<string, string>>) => Tri;
+  /**
+   * True when every undetermined branch leaves this dimension open. Then the dimension is necessary without search:
+   * fill the others so that one such branch holds on them, and it is still open on this one, and no branch applies.
+   */
+  necessaryByStructure?: (dimension: string) => boolean;
+  cap?: number;
+};
+
+/** Whether filling `dims` with single values always decides. False when the product of candidates exceeds the cap. */
+function decidesAlways(dims: readonly string[], input: MinimizeInput): boolean {
+  const cap = input.cap ?? MINIMIZE_CAP;
+  const lists = dims.map(d => input.candidates(d));
+  let size = 1;
+  for (const l of lists) {
+    size *= Math.max(1, l.length);
+    if (size > cap) return false;
+  }
+  const fill: Record<string, string> = {};
+  const walk = (i: number): boolean => {
+    if (i === dims.length) return input.decide(fill) !== "undetermined";
+    for (const v of lists[i]) {
+      fill[dims[i]] = v;
+      if (!walk(i + 1)) return false;
+    }
+    delete fill[dims[i]];
+    return true;
+  };
+  return walk(0);
+}
+
+export function minimizeMissing(input: MinimizeInput): string[] {
+  let kept = [...input.missing];
+  if (kept.length < 2) return kept;
+  for (const d of input.missing) {
+    if (kept.length < 2) break;
+    if (input.necessaryByStructure?.(d)) continue;
+    const rest = kept.filter(x => x !== d);
+    if (decidesAlways(rest, input)) kept = rest;
+  }
+  return kept;
 }

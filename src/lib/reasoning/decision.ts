@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { InterventionSchema, PRIOR_OUTCOMES, lineInClass, type PriorLine } from "./intervention";
+import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
-  DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
+  DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
   normalizeSituation, situationBranches, situationGaps, type AtomicValues, type Dimension, type DimensionGap, type Situation,
 } from "./situation";
 
@@ -123,6 +124,49 @@ export type OptionEvaluation = {
  * and the answer turns on `residualNodes` alone.
  */
 export function eligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
+  const raw = branchEligibility(patient, appliesTo, cancerParents);
+  return raw.missingDimensions.length < 2 ? raw : { eligibility: raw.eligibility, missingDimensions: minimalMissingDimensions(appliesTo, patient, cancerParents, raw.missingDimensions) };
+}
+
+/** Dimensions a declared implication reads or writes: every value of these is tried, since unnamed values differ. */
+const IMPLICATION_DIMENSIONS = new Set<Dimension>(DIMENSION_IMPLICATIONS.flatMap(r => [r.if.dimension, r.then.dimension]));
+
+/**
+ * The dimensions an undetermined option names, cut to a complete and 1-minimal set (`minimizeMissing`): a dimension
+ * stays only when the other named ones cannot decide without it. `named` is what the branches leave open, as
+ * `eligibilityOf` computes it before this step; omitted, it is computed. Candidate values per dimension: the values the
+ * patient lists, when they list several; otherwise one per value a branch writes or implies, and one for any other
+ * value. The browser mirror (`eligibility.ts`) chooses the same candidates, so the two agree exactly.
+ */
+export function minimalMissingDimensions(appliesTo: Situation | readonly Situation[], patient: Situation, cancerParents?: ReadonlyMap<string, string>, named?: readonly Dimension[]): Dimension[] {
+  const openSets: Dimension[][] = [];
+  const raw = branchEligibility(patient, appliesTo, cancerParents, openSets);
+  const missing = named ?? raw.missingDimensions;
+  if (raw.eligibility !== "undetermined" || missing.length < 2) return [...missing];
+  const branches = situationBranches(appliesTo as Situation | Situation[]);
+  const normPatient = normalizeSituation(patient, cancerParents);
+  const candidates = (d: string): readonly string[] => {
+    const dim = d as Dimension;
+    const own = normPatient[dim] as readonly string[] | undefined;
+    if (own) return own;
+    if (IMPLICATION_DIMENSIONS.has(dim)) return DIMENSIONS[dim];
+    const values = new Set<string>();
+    for (const b of branches) {
+      for (const v of (b[dim] as readonly string[] | undefined) ?? []) values.add(v);
+      for (const v of (normalizeSituation(b, cancerParents)[dim] as readonly string[] | undefined) ?? []) values.add(v);
+    }
+    return [...values, OTHER_VALUE];
+  };
+  const kept = minimizeMissing({
+    missing,
+    candidates,
+    decide: fill => branchEligibility({ ...patient, ...Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, [v]])) } as Situation, appliesTo, cancerParents).eligibility,
+    necessaryByStructure: d => openSets.every(o => o.includes(d as Dimension)),
+  });
+  return DIMENSION_NAMES.filter(d => kept.includes(d));
+}
+
+function branchEligibility(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>, openSets?: Dimension[][]): { eligibility: Eligibility; missingDimensions: Dimension[] } {
   const missing = new Set<Dimension>();
   let undetermined = false;
   for (const b of situationBranches(appliesTo as Situation | Situation[])) {
@@ -142,6 +186,7 @@ export function eligibilityOf(patient: Situation, appliesTo: Situation | readonl
     if (contradicted) continue;
     if (!open.length) return { eligibility: "applies", missingDimensions: [] };
     undetermined = true;
+    openSets?.push(open);
     // A dimension the branch only implies is settled by supplying the one it is implied from, so it is named only
     // when nothing the branch writes is open.
     const written = open.filter(d => b[d]);

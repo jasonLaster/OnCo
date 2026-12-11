@@ -117,6 +117,13 @@ export const DIMENSIONS = {
   mismatchRepair: ["deficient", "proficient"],
   /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
   ageBand: ["under-70", "70-or-older"],
+  /** Local BCC risk is a clinical assessment incorporating site, size, borders, histology and host factors. */
+  bccRisk: ["low", "high"],
+  bccSubtype: ["superficial", "nodular", "other"],
+  bccPresentation: ["primary", "recurrent"],
+  bccSite: ["face", "other-head-neck", "elsewhere"],
+  /** BAD R18 limits nonsurgical alternatives to people who cannot have or decline standard excision. */
+  bccExcision: ["suitable-and-accepted", "unsuitable-or-declined"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -366,6 +366,8 @@ const perturbation = z.strictObject({
 export const TIME_ORIGINS = [
   "randomization", "registration", "surgery", "start-of-neoadjuvant-therapy", "end-of-neoadjuvant-therapy", "start-of-adjuvant-therapy", "diagnosis",
   "sample-collection", "not-stated",
+  // SINS counts from treatment initiation. The Dutch topical trial describes post-treatment follow-up.
+  "start-of-treatment", "post-treatment",
 ] as const;
 
 const clinical = {

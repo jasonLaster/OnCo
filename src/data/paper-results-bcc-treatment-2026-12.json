@@ -1,0 +1,1006 @@
+{
+ "24332516": [
+  {
+   "id": "bcc-sins-success-3y",
+   "cohort": "bcc-sins",
+   "endpoint": "Clinical success at 3 years",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, 178 (84%) of 213 participants in the imiquimod group were treated successfully compared with 185 (98%) of 188 participants in the surgery group (RR 0.84, 98% CI 0.78-0.91; p<0.0001)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Imiquimod",
+     "percent": 84,
+     "n": 213
+    },
+    {
+     "group": "Excision",
+     "percent": 98,
+     "n": 188
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "Participants were randomly assigned (1:1) via computer-generated blocked randomisation, stratified by centre and tumour type, to receive either imiquimod 5% cream once daily for 6 weeks (superficial) or 12 weeks (nodular), or surgical excision with a 4 mm margin."
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "analysis": "primary",
+   "endpointDefinition": "No initial failure or clinical recurrence"
+  },
+  {
+   "id": "bcc-sins-rr-3y",
+   "cohort": "bcc-sins",
+   "endpoint": "Clinical success at 3 years",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, 178 (84%) of 213 participants in the imiquimod group were treated successfully compared with 185 (98%) of 188 participants in the surgery group (RR 0.84, 98% CI 0.78-0.91; p<0.0001)."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "lower": 0.78,
+    "upper": 0.91,
+    "levelPercent": 98
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary outcome was the proportion of participants with clinical success, defined as absence of initial treatment failure or signs of recurrence at 3 years from start of treatment. We used a prespecified non-inferiority margin of a relative risk (RR) of 0.87."
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "start-of-treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "testType": "non-inferiority",
+    "margin": 0.87,
+    "marginScale": "ratio"
+   }
+  },
+  {
+   "id": "bcc-sins-itching",
+   "cohort": "bcc-sins",
+   "endpoint": "Itching",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse events were itching (211 patients in the imiquimod group vs 129 in the surgery group) and weeping (160 vs 81)."
+   },
+   "kind": "event-count",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Imiquimod",
+     "events": 211
+    },
+    {
+     "group": "Excision",
+     "events": 129
+    }
+   ]
+  },
+  {
+   "id": "bcc-sins-weeping",
+   "cohort": "bcc-sins",
+   "endpoint": "Weeping",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse events were itching (211 patients in the imiquimod group vs 129 in the surgery group) and weeping (160 vs 81)."
+   },
+   "kind": "event-count",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Imiquimod",
+     "events": 160
+    },
+    {
+     "group": "Excision",
+     "events": 81
+    }
+   ]
+  },
+  {
+   "id": "bcc-sins-withdrawal",
+   "cohort": "bcc-sins",
+   "endpoint": "Withdrawal because of adverse events",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "12 (5%) participants in the imiquimod group withdrew because of adverse events compared with four (2%) in the surgery group."
+   },
+   "kind": "event-count",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Imiquimod",
+     "events": 12
+    },
+    {
+     "group": "Excision",
+     "events": 4
+    }
+   ]
+  }
+ ],
+ "27932240": [
+  {
+   "id": "bcc-sins-success-5y",
+   "cohort": "bcc-sins",
+   "endpoint": "Clinical success at 5 years",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Five-year success rates for imiquimod were 82.5% (170/206) compared with 97.7% (173/177) for surgery (relative risk of imiquimod success = 0.84, 95% confidence interval = 0.77-0.91, P < 0.001)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Imiquimod",
+     "percent": 82.5,
+     "n": 206
+    },
+    {
+     "group": "Excision",
+     "percent": 97.7,
+     "n": 177
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "Five-year success was defined as 3-year success plus absence of recurrences identified through hospital, histopathology, and general practitioner records. Of 501 participants randomized, 401 contributed to the modified intention-to-treat analyses at year 3 (primary outcome), 383 (96%) of whom had data at year 5."
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "supersedes": "bcc-sins-success-3y",
+   "endpointDefinition": "Three-year success and no further recurrence identified through records"
+  },
+  {
+   "id": "bcc-sins-rr-5y",
+   "cohort": "bcc-sins",
+   "endpoint": "Clinical success at 5 years",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Five-year success rates for imiquimod were 82.5% (170/206) compared with 97.7% (173/177) for surgery (relative risk of imiquimod success = 0.84, 95% confidence interval = 0.77-0.91, P < 0.001)."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "lower": 0.77,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Most imiquimod treatment failures occurred in year 1."
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "start-of-treatment",
+   "supersedes": "bcc-sins-rr-3y",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "23683751": [
+  {
+   "id": "bcc-dutch-1y",
+   "cohort": "bcc-dutch",
+   "endpoint": "Tumour-free at both three and twelve months",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The proportion of patients tumour-free at both 3 and 12 month follow-up was 72.8% (95% CI 66.8-79.4) for MAL-PDT, 83.4% (78.2-88.9) for imiquimod cream, and 80.1% (74.7-85.9) for fluorouracil cream."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "post-treatment",
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "MAL-PDT",
+     "percent": 72.8,
+     "confidenceInterval": {
+      "lower": 66.8,
+      "upper": 79.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Imiquimod",
+     "percent": 83.4,
+     "confidenceInterval": {
+      "lower": 78.2,
+      "upper": 88.9,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Fluorouracil",
+     "percent": 80.1,
+     "confidenceInterval": {
+      "lower": 74.7,
+      "upper": 85.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "Patients were randomly assigned to receive treatment with methylaminolevulinate photodynamic therapy (MAL-PDT; two sessions with an interval of 1 week), imiquimod cream (once daily, five times a week for 6 weeks), or fluorouracil cream (twice daily for 4 weeks)."
+   },
+   "analysis": "primary",
+   "analysisSet": "modified-intention-to-treat"
+  }
+ ],
+ "27113429": [
+  {
+   "id": "bcc-dutch-3y",
+   "cohort": "bcc-dutch",
+   "endpoint": "Tumour-free survival",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The probability of tumor-free survival at 3 years post-treatment was 58.0% for MAL-PDT (95% confidence interval [CI] = 47.8-66.9), 79.7% for imiquimod (95% CI = 71.6-85.7), and 68.2% for fluorouracil (95% CI = 58.1-76.3)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "post-treatment",
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "MAL-PDT",
+     "percent": 58,
+     "confidenceInterval": {
+      "lower": 47.8,
+      "upper": 66.9,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Imiquimod",
+     "percent": 79.7,
+     "confidenceInterval": {
+      "lower": 71.6,
+      "upper": 85.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Fluorouracil",
+     "percent": 68.2,
+     "confidenceInterval": {
+      "lower": 58.1,
+      "upper": 76.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "A randomized controlled trial including 601 patients previously showed that the effectiveness of imiquimod and fluorouracil cream were not inferior to methyl aminolevulinate photodynamic therapy (MAL-PDT) in patients with superficial basal cell carcinoma after 1 year of follow-up."
+   },
+   "supersedes": "bcc-dutch-1y"
+  }
+ ],
+ "29045820": [
+  {
+   "id": "bcc-dutch-5y",
+   "cohort": "bcc-dutch",
+   "endpoint": "Tumour-free survival",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Five years after treatment, the probability of tumor-free survival was 62.7% for methyl aminolevulinate photodynamic therapy (95% confidence interval [CI] = 55.3-69.2), 80.5% for imiquimod (95% CI = 74.0-85.6), and 70.0% for 5-fluorouracil (95% CI = 62.9-76.0)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "post-treatment",
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "MAL-PDT",
+     "percent": 62.7,
+     "confidenceInterval": {
+      "lower": 55.3,
+      "upper": 69.2,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Imiquimod",
+     "percent": 80.5,
+     "confidenceInterval": {
+      "lower": 74,
+      "upper": 85.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Fluorouracil",
+     "percent": 70,
+     "confidenceInterval": {
+      "lower": 62.9,
+      "upper": 76,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "For the treatment of superficial basal cell carcinoma, a prospective, noninferiority, randomized controlled multicenter trial with 601 patients showed that 5% imiquimod cream was superior and 5-fluorouracil cream not inferior to methyl aminolevulinate photodynamic therapy (MAL-PDT) at 1 and 3 years after treatment."
+   },
+   "supersedes": "bcc-dutch-3y",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "bcc-dutch-imi-pdt",
+   "cohort": "bcc-dutch",
+   "endpoint": "Treatment failure at five years",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The hazard ratio for treatment failure of imiquimod and 5-fluorouracil were 0.48 (95% CI = 0.32-0.71, P < 0.001) and 0.74 (95% CI = 0.53-1.05, P = 0.09), respectively, when compared with methyl aminolevulinate photodynamic therapy."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "MAL-PDT",
+   "measure": "hazard-ratio",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 0.71,
+    "levelPercent": 95
+   },
+   "timeOrigin": "post-treatment",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We now present the 5-year follow-up results according to the intention-to-treat analysis."
+   }
+  },
+  {
+   "id": "bcc-dutch-fu-pdt",
+   "cohort": "bcc-dutch",
+   "endpoint": "Treatment failure at five years",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The hazard ratio for treatment failure of imiquimod and 5-fluorouracil were 0.48 (95% CI = 0.32-0.71, P < 0.001) and 0.74 (95% CI = 0.53-1.05, P = 0.09), respectively, when compared with methyl aminolevulinate photodynamic therapy."
+   },
+   "kind": "relative-effect",
+   "group": "Fluorouracil",
+   "referenceGroup": "MAL-PDT",
+   "measure": "hazard-ratio",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "timeOrigin": "post-treatment",
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We now present the 5-year follow-up results according to the intention-to-treat analysis."
+   }
+  },
+  {
+   "id": "bcc-dutch-imi-fu",
+   "cohort": "bcc-dutch",
+   "endpoint": "Treatment failure at five years",
+   "population": "Superficial BCC in the Dutch three-arm trial",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Compared with 5-fluorouracil, imiquimod showed a hazard ratio of 0.65 (95% CI 0.43-0.98, P = 0.04)."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "Fluorouracil",
+   "measure": "hazard-ratio",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.98,
+    "levelPercent": 95
+   },
+   "timeOrigin": "post-treatment",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We now present the 5-year follow-up results according to the intention-to-treat analysis."
+   }
+  }
+ ],
+ "19010733": [
+  {
+   "id": "bcc-mohs-primary-5y",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Of the 11 recurrences that occurred in patients with pBCC, seven (4.1%) occurred in patients treated with surgical excision and four (2.5%) occurred in patients treated with MMS (log-rank test chi(2) 0.718, p=0.397)."
+   },
+   "analysisUnit": "tumours",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "test": "log-rank",
+    "pValue": 0.397,
+    "relation": "equal"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 2.5
+    },
+    {
+     "group": "Excision",
+     "percent": 4.1
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "Of the 397 pBCCs that were treated, 127 pBCCs in 113 patients were lost to follow-up."
+   }
+  },
+  {
+   "id": "bcc-mohs-recurrent-5y",
+   "cohort": "bcc-mohs-recurrent",
+   "endpoint": "Recurrence",
+   "population": "Recurrent facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Two BCCs (2.4%) in two patients treated with MMS recurred, versus ten BCCs (12.1%) in ten patients treated with surgical excision (log-rank test chi(2) 5.958, p=0.015)."
+   },
+   "analysisUnit": "tumours",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "test": "log-rank",
+    "pValue": 0.015,
+    "relation": "equal"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 2.4
+    },
+    {
+     "group": "Excision",
+     "percent": 12.1
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "Between Oct 5, 1999, and Feb 27, 2002, 408 primary BCCs (pBCCs) and 204 recurrent BCCs (rBCCs) in patients from seven hospitals in the Netherlands were randomly assigned to surgical excision or MMS."
+   }
+  }
+ ],
+ "25262378": [
+  {
+   "id": "bcc-mohs-primary-10y",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For primary BCC, the 10-year cumulative probabilities of recurrence were 4.4% after MMS and 12.2% after SE (Log-rank test χ(2) 2.704, p=0.100)."
+   },
+   "analysisUnit": "tumours",
+   "analysisSet": "modified-intention-to-treat",
+   "hypothesisTest": {
+    "test": "log-rank",
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 4.4
+    },
+    {
+     "group": "Excision",
+     "percent": 12.2
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "408 facial, high risk (diameter at least 1cm, H-zone location or aggressive histological subtype) primary BCCs (pBCCs) and 204 facial recurrent BCCs (rBCCs) were randomly allocated to treatment with either SE or MMS between 5th October 1999 and 27th February 2002."
+   },
+   "supersedes": "bcc-mohs-primary-5y"
+  },
+  {
+   "id": "bcc-mohs-recurrent-10y",
+   "cohort": "bcc-mohs-recurrent",
+   "endpoint": "Recurrence",
+   "population": "Recurrent facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For recurrent BCC, cumulative 10-year recurrence probabilities were 3.9% and 13.5% for MMS and SE, respectively (Log-rank χ(2) 5.166, p=0.023)."
+   },
+   "analysisUnit": "tumours",
+   "analysisSet": "modified-intention-to-treat",
+   "hypothesisTest": {
+    "test": "log-rank",
+    "pValue": 0.023,
+    "relation": "equal"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 3.9
+    },
+    {
+     "group": "Excision",
+     "percent": 13.5
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "408 facial, high risk (diameter at least 1cm, H-zone location or aggressive histological subtype) primary BCCs (pBCCs) and 204 facial recurrent BCCs (rBCCs) were randomly allocated to treatment with either SE or MMS between 5th October 1999 and 27th February 2002."
+   },
+   "supersedes": "bcc-mohs-recurrent-5y"
+  }
+ ],
+ "33202063": [
+  {
+   "id": "bcc-review-mohs-3y-rates",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence at 3 years",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For high-risk facial BCC (high-risk histological subtype or located in the facial 'H-zone' or both), there may be slightly fewer recurrences with Mohs micrographic surgery (MMS) compared to surgical excision (SE) at three years (1.9% versus 2.9%, respectively) (risk ratio (RR) 0.64, 95% confidence interval (CI) 0.16 to 2.64; 1 study, 331 participants; low-certainty evidence) and at five years (3.2% versus 5.2%, respectively) (RR 0.61, 95% CI 0.18 to 2.04; 1 study, 259 participants; low-certainty evidence)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 1.9
+    },
+    {
+     "group": "Excision",
+     "percent": 2.9
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "We included 52 RCTs (26 new) involving 6690 participants (median 89) in this update. All studies recruited from secondary care outpatient clinics. More males than females were included. Study duration ranged from six weeks to 10 years (average 13 months). Most studies (48/52) included only low-risk BCC (superficial (sBCC) and nodular (nBCC) histological subtypes)."
+   }
+  },
+  {
+   "id": "bcc-review-mohs-3y-rr",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence at 3 years",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For high-risk facial BCC (high-risk histological subtype or located in the facial 'H-zone' or both), there may be slightly fewer recurrences with Mohs micrographic surgery (MMS) compared to surgical excision (SE) at three years (1.9% versus 2.9%, respectively) (risk ratio (RR) 0.64, 95% confidence interval (CI) 0.16 to 2.64; 1 study, 331 participants; low-certainty evidence) and at five years (3.2% versus 5.2%, respectively) (RR 0.61, 95% CI 0.18 to 2.04; 1 study, 259 participants; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Mohs surgery",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.16,
+    "upper": 2.64,
+    "levelPercent": 95
+   },
+   "timeOrigin": "surgery"
+  },
+  {
+   "id": "bcc-review-mohs-5y-rates",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence at 5 years",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For high-risk facial BCC (high-risk histological subtype or located in the facial 'H-zone' or both), there may be slightly fewer recurrences with Mohs micrographic surgery (MMS) compared to surgical excision (SE) at three years (1.9% versus 2.9%, respectively) (risk ratio (RR) 0.64, 95% confidence interval (CI) 0.16 to 2.64; 1 study, 331 participants; low-certainty evidence) and at five years (3.2% versus 5.2%, respectively) (RR 0.61, 95% CI 0.18 to 2.04; 1 study, 259 participants; low-certainty evidence)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Mohs surgery",
+     "percent": 3.2
+    },
+    {
+     "group": "Excision",
+     "percent": 5.2
+    }
+   ]
+  },
+  {
+   "id": "bcc-review-mohs-5y-rr",
+   "cohort": "bcc-mohs-primary",
+   "endpoint": "Recurrence at 5 years",
+   "population": "High-risk primary facial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "For high-risk facial BCC (high-risk histological subtype or located in the facial 'H-zone' or both), there may be slightly fewer recurrences with Mohs micrographic surgery (MMS) compared to surgical excision (SE) at three years (1.9% versus 2.9%, respectively) (risk ratio (RR) 0.64, 95% confidence interval (CI) 0.16 to 2.64; 1 study, 331 participants; low-certainty evidence) and at five years (3.2% versus 5.2%, respectively) (RR 0.61, 95% CI 0.18 to 2.04; 1 study, 259 participants; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Mohs surgery",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.18,
+    "upper": 2.04,
+    "levelPercent": 95
+   },
+   "timeOrigin": "surgery"
+  },
+  {
+   "id": "bcc-review-nodular-rates",
+   "cohort": "bcc-pdt-head",
+   "endpoint": "Recurrence at 3 years",
+   "population": "Low-risk nodular BCC of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Methyl-aminolevulinate (MAL)-PDT may result in more recurrences compared to SE at three years (36.4% versus 0%, respectively) (RR 26.47, 95% CI 1.63 to 429.92; 1 study; 68 participants with low-risk nBCC in the head and neck area; low-certainty evidence)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "MAL-PDT",
+     "percent": 36.4
+    },
+    {
+     "group": "Excision",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "id": "bcc-review-nodular-rr",
+   "cohort": "bcc-pdt-head",
+   "endpoint": "Recurrence at 3 years",
+   "population": "Low-risk nodular BCC of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Methyl-aminolevulinate (MAL)-PDT may result in more recurrences compared to SE at three years (36.4% versus 0%, respectively) (RR 26.47, 95% CI 1.63 to 429.92; 1 study; 68 participants with low-risk nBCC in the head and neck area; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "MAL-PDT",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 26.47,
+   "confidenceInterval": {
+    "lower": 1.63,
+    "upper": 429.92,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "bcc-review-rt-rates",
+   "cohort": "bcc-rt",
+   "endpoint": "Recurrence at 3 years",
+   "population": "Primary facial BCC of mixed risk",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Based on one study of 347 participants with high- and low-risk primary BCC of the face, radiotherapy may result in more recurrences compared to SE under frozen section margin control at three years (5.2% versus 0%, respectively) (RR 19.11, 95% CI 1.12 to 325.78; low-certainty evidence) and at four years (6.4% versus 0.6%, respectively) (RR 11.06, 95% CI 1.44 to 84.77; low-certainty evidence)."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "percent": 5.2
+    },
+    {
+     "group": "Excision",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "id": "bcc-review-rt-rr",
+   "cohort": "bcc-rt",
+   "endpoint": "Recurrence at 3 years",
+   "population": "Primary facial BCC of mixed risk",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Based on one study of 347 participants with high- and low-risk primary BCC of the face, radiotherapy may result in more recurrences compared to SE under frozen section margin control at three years (5.2% versus 0%, respectively) (RR 19.11, 95% CI 1.12 to 325.78; low-certainty evidence) and at four years (6.4% versus 0.6%, respectively) (RR 11.06, 95% CI 1.44 to 84.77; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Radiotherapy",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 19.11,
+   "confidenceInterval": {
+    "lower": 1.12,
+    "upper": 325.78,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "bcc-cosmetic-imi-observer",
+   "cohort": "bcc-sins",
+   "endpoint": "Good or excellent cosmetic outcome at 3 years by observer",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "However, imiquimod may result in greater numbers of good/excellent cosmetic outcomes compared to SE when observer-rated (60.6% versus 35.6%, respectively) (RR 1.70, 95% CI 1.35 to 2.15; 1 study, 344 participants; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 1.7,
+   "confidenceInterval": {
+    "lower": 1.35,
+    "upper": 2.15,
+    "levelPercent": 95
+   },
+   "endpointType": "clinical",
+   "context": {
+    "location": "Abstract",
+    "text": "Both cosmetic outcomes were measured at three years."
+   }
+  },
+  {
+   "id": "bcc-cosmetic-imi-participant",
+   "cohort": "bcc-sins",
+   "endpoint": "Good or excellent cosmetic outcome at 3 years by participant",
+   "population": "Primary superficial or nodular BCC at low-risk sites in SINS",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "There may be little to no difference in the number of participant-rated good/excellent cosmetic outcomes (RR 1.00, 95% CI 0.94 to 1.06; 1 study, 326 participants; low-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Imiquimod",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.94,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "endpointType": "patient-reported",
+   "context": {
+    "location": "Abstract",
+    "text": "Both cosmetic outcomes were measured at three years."
+   }
+  },
+  {
+   "id": "bcc-cosmetic-pdt-observer",
+   "cohort": "bcc-pdt-cosmetic",
+   "endpoint": "Good or excellent cosmetic outcome at 1 year by observer",
+   "population": "Low-risk nodular or superficial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "MAL-PDT probably results in greater numbers of participant- (RR 1.18, 95% CI 1.09 to 1.27; 97.3% versus 82.5%) or observer-rated (RR 1.87, 95% CI 1.54 to 2.26; 87.1% versus 46.6%) good/excellent cosmetic outcomes at one year compared to SE (2 studies, 309 participants with low-risk nBCC and sBCC; moderate-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "MAL-PDT",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 1.87,
+   "confidenceInterval": {
+    "lower": 1.54,
+    "upper": 2.26,
+    "levelPercent": 95
+   },
+   "endpointType": "clinical"
+  },
+  {
+   "id": "bcc-cosmetic-pdt-participant",
+   "cohort": "bcc-pdt-cosmetic",
+   "endpoint": "Good or excellent cosmetic outcome at 1 year by participant",
+   "population": "Low-risk nodular or superficial BCC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "MAL-PDT probably results in greater numbers of participant- (RR 1.18, 95% CI 1.09 to 1.27; 97.3% versus 82.5%) or observer-rated (RR 1.87, 95% CI 1.54 to 2.26; 87.1% versus 46.6%) good/excellent cosmetic outcomes at one year compared to SE (2 studies, 309 participants with low-risk nBCC and sBCC; moderate-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "MAL-PDT",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "lower": 1.09,
+    "upper": 1.27,
+    "levelPercent": 95
+   },
+   "endpointType": "patient-reported"
+  },
+  {
+   "id": "bcc-cosmetic-rt-observer",
+   "cohort": "bcc-rt",
+   "endpoint": "Good or excellent cosmetic outcome at 4 years by observer",
+   "population": "Primary facial BCC of mixed risk",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Radiotherapy probably results in a smaller number of good participant- (RR 0.76, 95% CI 0.63 to 0.91; 50.3% versus 66.1%, respectively) or observer-rated (RR 0.48, 95% CI 0.37 to 0.62; 28.9% versus 60.3%, respectively) good/excellent cosmetic outcomes compared to SE, when measured at four years, where dyspigmentation and telangiectasia can occur (both moderate-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Radiotherapy",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 0.62,
+    "levelPercent": 95
+   },
+   "endpointType": "clinical"
+  },
+  {
+   "id": "bcc-cosmetic-rt-participant",
+   "cohort": "bcc-rt",
+   "endpoint": "Good or excellent cosmetic outcome at 4 years by participant",
+   "population": "Primary facial BCC of mixed risk",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Radiotherapy probably results in a smaller number of good participant- (RR 0.76, 95% CI 0.63 to 0.91; 50.3% versus 66.1%, respectively) or observer-rated (RR 0.48, 95% CI 0.37 to 0.62; 28.9% versus 60.3%, respectively) good/excellent cosmetic outcomes compared to SE, when measured at four years, where dyspigmentation and telangiectasia can occur (both moderate-certainty evidence)."
+   },
+   "kind": "relative-effect",
+   "group": "Radiotherapy",
+   "referenceGroup": "Excision",
+   "measure": "risk-ratio",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "endpointType": "patient-reported"
+  }
+ ],
+ "11115165": [
+  {
+   "id": "bcc-second-primary-3y",
+   "cohort": "bcc-second",
+   "endpoint": "Cumulative risk of a subsequent BCC",
+   "population": "People with a previous BCC",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "For BCCs, the 3-year cumulative risk is 44%, also at least a 10-fold increase in incidence compared with the rate in a comparable general population."
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Previous BCC",
+     "percent": 44
+    }
+   ],
+   "context": {
+    "location": "Abstract",
+    "text": "We compared the incidence of a subsequent SCC after an index SCC and of a subsequent BCC after an index BCC with the incidence of the first occurrence of such tumors in the comparable general population."
+   }
+  }
+ ]
+}

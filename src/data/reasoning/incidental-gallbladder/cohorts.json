@@ -1,0 +1,18 @@
+[
+  { "id": "igbc-soreide", "description": "Systematic review of incidental cancers. The abstract gives no denominator for port-site metastases." },
+  { "id": "igbc-cho", "description": "Cho review of non-randomised comparisons in pathological T1b disease. Different cohorts contribute to different outcomes." },
+  { "id": "igbc-kim", "n": 237, "containedIn": "igbc-cho", "description": "Qualifying patients from the international study. Cho's study characteristics table lists Kim 2018 with the same arms for disease-specific survival and recurrence." },
+  { "id": "igbc-dutch", "n": 463, "description": "Netherlands Cancer Registry incidental gallbladder cancers. The stage comparisons use the primary operation for staging." },
+  { "id": "igbc-dutch-t1b", "containedIn": "igbc-dutch", "description": "Incidental T1b in the Dutch registry." },
+  { "id": "igbc-dutch-t2", "containedIn": "igbc-dutch", "description": "Incidental T2 in the Dutch registry after excluding follow-up below 90 days." },
+  { "id": "igbc-dutch-t3", "containedIn": "igbc-dutch", "description": "Dutch registry T3/Tx group after exclusion of follow-up below 90 days, as labelled in Figure 3b." },
+  { "id": "igbc-ethun", "description": "US consortium survival analysis after reoperation. Four early postoperative deaths excluded from 207 reoperations. Figure A lists 25, 89 and 89 patients." },
+  { "id": "igbc-timing-review", "n": 2067, "description": "Selvakumar review across twelve retrospective studies with varying timing categories." },
+  { "id": "igbc-timing-ipd", "containedIn": "igbc-timing-review", "description": "Individual records contributing to the four-week contrast. Neither its size nor overlap with Ethun is specified in the abstract." },
+  { "id": "igbc-capbil", "n": 285, "description": "Incidental cancers in CAPBIL at 24 UK centres in 2014 to 2022. The companion surgical paper covers the same network and years. Exact membership of the matched sample is unclear." },
+  { "id": "igbc-capbil-liver", "n": 193, "containedIn": "igbc-capbil", "description": "Patients undergoing liver surgery after incidental diagnosis." },
+  { "id": "igbc-bilcap", "trial": "bilcap", "n": 447, "description": "All randomised BILCAP participants in the original and updated analyses." },
+  { "id": "igbc-bilcap-protocol", "trial": "bilcap", "containedIn": "igbc-bilcap", "description": "Prespecified per-protocol comparison with 210 and 220 participants." },
+  { "id": "igbc-bilcap-treated", "trial": "bilcap", "n": 213, "containedIn": "igbc-bilcap", "description": "Participants who received at least one cycle of capecitabine." },
+  { "id": "igbc-acticca", "trial": "acticca-1", "n": 591, "description": "ACTICCA-1 patients randomised between cisplatin plus gemcitabine and capecitabine in the published comparison." }
+]

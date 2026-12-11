@@ -1,0 +1,818 @@
+{
+ "30582640": [
+  {
+   "id": "igbc-ports",
+   "cohort": "igbc-soreide",
+   "endpoint": "Approximate incidence of port-site metastases",
+   "population": "Incidental gallbladder cancer after cholecystectomy",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Approximate incidence",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Review population",
+     "summary": {
+      "statistic": "observed",
+      "relation": "approximately",
+      "value": 10
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of port-site metastases is about 10 per cent. Routine resection of port sites has no effect on survival."
+   }
+  }
+ ],
+ "30562839": [
+  {
+   "id": "igbc-kim-dss",
+   "cohort": "igbc-kim",
+   "endpoint": "Disease-specific survival",
+   "population": "Qualifying patients with surgically treated T1b gallbladder cancer",
+   "groupBasis": "received-treatment",
+   "kind": "landmark-rate",
+   "nAnalysed": 237,
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Simple cholecystectomy",
+     "percent": 93.7,
+     "n": 116
+    },
+    {
+     "group": "Extended cholecystectomy",
+     "percent": 95.5,
+     "n": 121
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.496
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The overall 5-year DSS was 94.6%, and it was similar between SC and EC patients (93.7% vs. 95.5%, P = 0.496)."
+   },
+   "context": {
+    "text": "After excluding patients, the 237 qualifying patients consisted of 90 men and 147 women. Simple cholecystectomy (SC) was performed in 116 patients (48.9%) and extended cholecystectomy (EC) in 121 patients (51.1%)."
+   }
+  }
+ ],
+ "42676070": [
+  {
+   "id": "igbc-cho-os",
+   "cohort": "igbc-cho",
+   "endpoint": "5-year overall survival",
+   "population": "Pathological T1b gallbladder cancer in non-randomised cohorts",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Extended cholecystectomy",
+   "referenceGroup": "Simple cholecystectomy",
+   "measure": "hazard-ratio",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "lower": 0.33,
+    "upper": 0.7,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.0001
+   },
+   "source": {
+    "section": "abstract",
+    "text": "EC was linked to significantly better 5-year OS compared to SC (HR 0.48; 95% CI 0.33-0.70; p = 0.0001; I2 = 53%), with consistent results across institutional and registry-based subgroups, as well as geographic regions."
+   },
+   "context": {
+    "text": "Our analysis included 26 non-randomized comparative cohorts, comprising 1,316 patients."
+   }
+  },
+  {
+   "id": "igbc-cho-dss",
+   "cohort": "igbc-cho",
+   "endpoint": "5-year disease-specific survival",
+   "population": "Pathological T1b gallbladder cancer in non-randomised cohorts",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Extended cholecystectomy",
+   "referenceGroup": "Simple cholecystectomy",
+   "measure": "hazard-ratio",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 1.28,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.27
+   },
+   "source": {
+    "section": "abstract",
+    "text": "However, no statistically significant differences were found in 5-year DSS (HR 0.73; 95% CI 0.41-1.28; p = 0.27) or recurrence-free survival (RFS) (RR 0.75; 95% CI 0.57-1.00; p = 0.0504)."
+   },
+   "context": {
+    "text": "Our analysis included 26 non-randomized comparative cohorts, comprising 1,316 patients."
+   }
+  }
+ ],
+ "31741109": [
+  {
+   "id": "igbc-dutch-t2",
+   "cohort": "igbc-dutch-t2",
+   "endpoint": "Overall survival",
+   "population": "Dutch registry, incidental T2 gallbladder cancer",
+   "groupBasis": "received-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Re-resection",
+     "median": 60
+    },
+    {
+     "group": "No re-resection",
+     "median": 18.1
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median OS (after exclusion of patients with a follow-up duration of < 90 days) in re-resected T2 disease was 60.0 months, versus 18.1 months (p < 0.001) in non-re-resected T2 disease. Median OS in re-resected T3 disease was 23.1 months versus 12.1 months (p < 0.015) in non-re-resected T3 disease (Fig. 3b). Re-resection in T1b iGBC was not significantly associated with longer survival (median OS re-resected T1b = 56.0 months vs. no resection T1b = 60.0 months; p = 0.705).",
+    "location": "Results, stage-specific survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7060151/"
+   },
+   "context": {
+    "text": "Survival was defined as the time in days from the date of diagnosis (primary surgery) until the date of death from any cause or the date of end of follow-up."
+   }
+  },
+  {
+   "id": "igbc-dutch-t3",
+   "cohort": "igbc-dutch-t3",
+   "endpoint": "Overall survival",
+   "population": "Dutch registry, incidental gallbladder cancer labelled T3 in prose and T3/Tx in the figure",
+   "groupBasis": "received-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Re-resection",
+     "median": 23.1
+    },
+    {
+     "group": "No re-resection",
+     "median": 12.1
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "hypothesisTest": {
+    "pValue": 0.015,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median OS (after exclusion of patients with a follow-up duration of < 90 days) in re-resected T2 disease was 60.0 months, versus 18.1 months (p < 0.001) in non-re-resected T2 disease. Median OS in re-resected T3 disease was 23.1 months versus 12.1 months (p < 0.015) in non-re-resected T3 disease (Fig. 3b). Re-resection in T1b iGBC was not significantly associated with longer survival (median OS re-resected T1b = 56.0 months vs. no resection T1b = 60.0 months; p = 0.705).",
+    "location": "Results, stage-specific survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7060151/"
+   },
+   "context": {
+    "text": "Survival was defined as the time in days from the date of diagnosis (primary surgery) until the date of death from any cause or the date of end of follow-up."
+   },
+   "sourceConflict": {
+    "location": "Figure 3b caption",
+    "text": "Overall survival of patients with T2 (N = 243) and T3/Tx (N = 130) iGBC after exclusion of follow-up of < 90 days, by re-resection. Log-rank p < 0.001.",
+    "note": "The results paragraph calls the comparison T3. The figure and methods group T3 with Tx, so it may include unknown depth."
+   }
+  },
+  {
+   "id": "igbc-dutch-t1b",
+   "cohort": "igbc-dutch-t1b",
+   "endpoint": "Overall survival",
+   "population": "Dutch registry, incidental T1b gallbladder cancer",
+   "groupBasis": "received-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Re-resection",
+     "median": 56
+    },
+    {
+     "group": "No re-resection",
+     "median": 60
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "hypothesisTest": {
+    "pValue": 0.705,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median OS (after exclusion of patients with a follow-up duration of < 90 days) in re-resected T2 disease was 60.0 months, versus 18.1 months (p < 0.001) in non-re-resected T2 disease. Median OS in re-resected T3 disease was 23.1 months versus 12.1 months (p < 0.015) in non-re-resected T3 disease (Fig. 3b). Re-resection in T1b iGBC was not significantly associated with longer survival (median OS re-resected T1b = 56.0 months vs. no resection T1b = 60.0 months; p = 0.705).",
+    "location": "Results, stage-specific survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7060151/"
+   },
+   "context": {
+    "text": "Survival was defined as the time in days from the date of diagnosis (primary surgery) until the date of death from any cause or the date of end of follow-up."
+   }
+  }
+ ],
+ "27784058": [
+  {
+   "id": "igbc-ethun-os",
+   "cohort": "igbc-ethun",
+   "endpoint": "Overall survival",
+   "population": "US reoperation cohort after exclusion of deaths within thirty days of surgery",
+   "groupBasis": "received-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "4 to 8 weeks",
+     "median": 40.4
+    },
+    {
+     "group": "Under 4 weeks",
+     "median": 17.4
+    },
+    {
+     "group": "Over 8 weeks",
+     "median": 22.4
+    }
+   ],
+   "endpointDefinition": "From reoperation to death or last follow-up",
+   "sourceConflict": {
+    "location": "Key Points, Findings",
+    "text": "In this multi-institutional cohort study of 207 patients who underwent reoperation for incidental gallbladder cancer, reoperation between 4 and 8 weeks after the initial cholecystectomy was associated with improved median overall survival (40.8 months) compared with reoperation less than 4 weeks (17.4 months) and greater than 8 weeks (22.4 months).",
+    "note": "The abstract, main results and figure A give 40.4 for the middle group."
+   },
+   "timeOrigin": "surgery",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients who underwent reoperation between 4 and 8 weeks had the longest median overall survival (group B: 40.4 months) compared with those who underwent early (group A: 17.4 months) or late (group C: 22.4 months) reoperation (log-rank P = .03)."
+   },
+   "context": {
+    "text": "A total of 207 patients with incidentally discovered gallbladder cancer who underwent reoperation and had available data on the date of their initial cholecystectomy were included."
+   }
+  }
+ ],
+ "41436297": [
+  {
+   "id": "igbc-timing-hr",
+   "cohort": "igbc-timing-ipd",
+   "endpoint": "Overall survival",
+   "population": "Individual records available for revision timing in incidental gallbladder cancer",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Revision within four weeks versus later",
+   "referenceGroup": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "lower": 0.79,
+    "upper": 2.1,
+    "levelPercent": 95
+   },
+   "direction": "No significant difference. The abstract gives the cut point but does not identify the reference arm.",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "On individual patient data meta-analysis, there was no difference in overall survival between RS at '</ = 4 weeks' and '>4 weeks' [hazard ratio: 1.29, 95 % CI: 0.79-2.10]."
+   },
+   "context": {
+    "text": "Twelve retrospective studies were included, with 2067 iGBC patients (566 males and 1346 females)."
+   }
+  }
+ ],
+ "42013358": [
+  {
+   "id": "igbc-liver-rate",
+   "cohort": "igbc-capbil",
+   "endpoint": "Liver resection",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "After incidental diagnosis",
+   "groups": [
+    {
+     "group": "Incidental cancers",
+     "percent": 67.7,
+     "numerator": 193,
+     "denominator": 285
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of the 193 patients (67.7%) who underwent liver resection, most (97.9%) underwent segment 4B/5 resection."
+   },
+   "context": {
+    "text": "During the study interval, 285 patients had incidental GBC."
+   }
+  },
+  {
+   "id": "igbc-segment-rate",
+   "cohort": "igbc-capbil-liver",
+   "endpoint": "Segment 4B/5 resection",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "At liver surgery",
+   "groups": [
+    {
+     "group": "Patients having liver resection",
+     "percent": 97.9,
+     "denominator": 193
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of the 193 patients (67.7%) who underwent liver resection, most (97.9%) underwent segment 4B/5 resection."
+   },
+   "context": {
+    "text": "Patients diagnosed with incidental GBC following cholecystectomy between January 2014 and December 2022 across 24 centres were included."
+   }
+  },
+  {
+   "id": "igbc-liver-dfs",
+   "cohort": "igbc-capbil",
+   "endpoint": "Disease-free survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "received-treatment",
+   "kind": "continuous-summary",
+   "measure": "Survival duration, summary statistic unspecified in abstract",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Liver resection",
+     "summary": {
+      "statistic": "observed",
+      "value": 51
+     }
+    },
+    {
+     "group": "No liver resection",
+     "summary": {
+      "statistic": "observed",
+      "value": 15
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients with incidental GBC who underwent liver resection had significantly improved DFS (51 versus 15 months, P < 0.001) and OS (72 versus 26 months, P < 0.001) compared with those who did not."
+   }
+  },
+  {
+   "id": "igbc-liver-os",
+   "cohort": "igbc-capbil",
+   "endpoint": "Overall survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "received-treatment",
+   "kind": "continuous-summary",
+   "measure": "Survival duration, summary statistic unspecified in abstract",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Liver resection",
+     "summary": {
+      "statistic": "observed",
+      "value": 72
+     }
+    },
+    {
+     "group": "No liver resection",
+     "summary": {
+      "statistic": "observed",
+      "value": 26
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients with incidental GBC who underwent liver resection had significantly improved DFS (51 versus 15 months, P < 0.001) and OS (72 versus 26 months, P < 0.001) compared with those who did not."
+   }
+  },
+  {
+   "id": "igbc-completion-dfs",
+   "cohort": "igbc-capbil",
+   "endpoint": "Disease-free survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "observed-outcome",
+   "kind": "continuous-summary",
+   "measure": "Survival duration, summary statistic unspecified in abstract",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Completed chemotherapy",
+     "summary": {
+      "statistic": "observed",
+      "value": 35
+     }
+    },
+    {
+     "group": "Did not complete chemotherapy",
+     "summary": {
+      "statistic": "observed",
+      "value": 15
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.021,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In addition, patients who completed adjuvant chemotherapy had better DFS (35 versus 15 months, P = 0.021) and OS (47 versus 26 months, P = 0.009) compared with those who did not."
+   }
+  },
+  {
+   "id": "igbc-completion-os",
+   "cohort": "igbc-capbil",
+   "endpoint": "Overall survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "observed-outcome",
+   "kind": "continuous-summary",
+   "measure": "Survival duration, summary statistic unspecified in abstract",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Completed chemotherapy",
+     "summary": {
+      "statistic": "observed",
+      "value": 47
+     }
+    },
+    {
+     "group": "Did not complete chemotherapy",
+     "summary": {
+      "statistic": "observed",
+      "value": 26
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.009,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In addition, patients who completed adjuvant chemotherapy had better DFS (35 versus 15 months, P = 0.021) and OS (47 versus 26 months, P = 0.009) compared with those who did not."
+   }
+  },
+  {
+   "id": "igbc-nodes-dfs",
+   "cohort": "igbc-capbil",
+   "endpoint": "Disease-free survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "group": "Nodal metastases",
+   "referenceGroup": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 2.04,
+   "confidenceInterval": {
+    "lower": 1.3,
+    "upper": 3.2,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "direction": "Poorer survival",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.002
+   },
+   "source": {
+    "section": "abstract",
+    "text": "On multivariable analysis, nodal metastases were independently associated with poorer DFS (HR 2.04 (95% c.i. 1.30 to 3.20), P = 0.002), while advanced tumour (T3-T4) stage (HR 1.70 (95% c.i. 1.04 to 2.77), P = 0.034) and nodal metastases (HR 2.15 (95% c.i. 1.33 to 3.48), P = 0.002) predicted poorer OS."
+   }
+  },
+  {
+   "id": "igbc-nodes-os",
+   "cohort": "igbc-capbil",
+   "endpoint": "Overall survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "group": "Nodal metastases",
+   "referenceGroup": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 2.15,
+   "confidenceInterval": {
+    "lower": 1.33,
+    "upper": 3.48,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "direction": "Poorer survival",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.002
+   },
+   "source": {
+    "section": "abstract",
+    "text": "On multivariable analysis, nodal metastases were independently associated with poorer DFS (HR 2.04 (95% c.i. 1.30 to 3.20), P = 0.002), while advanced tumour (T3-T4) stage (HR 1.70 (95% c.i. 1.04 to 2.77), P = 0.034) and nodal metastases (HR 2.15 (95% c.i. 1.33 to 3.48), P = 0.002) predicted poorer OS."
+   }
+  },
+  {
+   "id": "igbc-stage-os",
+   "cohort": "igbc-capbil",
+   "endpoint": "Overall survival",
+   "population": "UK CAPBIL incidental cancers following cholecystectomy",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "group": "T3-T4",
+   "referenceGroup": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 1.7,
+   "confidenceInterval": {
+    "lower": 1.04,
+    "upper": 2.77,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "direction": "Poorer survival",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.034
+   },
+   "source": {
+    "section": "abstract",
+    "text": "On multivariable analysis, nodal metastases were independently associated with poorer DFS (HR 2.04 (95% c.i. 1.30 to 3.20), P = 0.002), while advanced tumour (T3-T4) stage (HR 1.70 (95% c.i. 1.04 to 2.77), P = 0.034) and nodal metastases (HR 2.15 (95% c.i. 1.33 to 3.48), P = 0.002) predicted poorer OS."
+   }
+  }
+ ],
+ "30922733": [
+  {
+   "id": "igbc-bilcap-primary",
+   "cohort": "igbc-bilcap",
+   "endpoint": "Overall survival",
+   "population": "BILCAP after curative-intent resection of cholangiocarcinoma or muscle-invasive gallbladder cancer",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "group": "Capecitabine",
+   "referenceGroup": "Observation",
+   "measure": "hazard-ratio",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 1.04,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.097
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the intention-to-treat analysis, median overall survival was 51·1 months (95% CI 34·6-59·1) in the capecitabine group compared with 36·4 months (29·7-44·5) in the observation group (adjusted hazard ratio [HR] 0·81, 95% CI 0·63-1·04; p=0·097)."
+   },
+   "context": {
+    "text": "Patients were randomly assigned 1:1 to receive oral capecitabine (1250 mg/m2 twice daily on days 1-14 of a 21-day cycle, for eight cycles) or observation commencing within 16 weeks of surgery."
+   }
+  },
+  {
+   "id": "igbc-bilcap-pp",
+   "cohort": "igbc-bilcap-protocol",
+   "endpoint": "Overall survival",
+   "population": "BILCAP after curative-intent resection of cholangiocarcinoma or muscle-invasive gallbladder cancer",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "group": "Capecitabine",
+   "referenceGroup": "Observation",
+   "measure": "hazard-ratio",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 0.97,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "per-protocol",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.028
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the prespecified per-protocol analysis (210 patients in the capecitabine group and 220 in the observation group), median overall survival was 53 months (95% CI 40 to not reached) in the capecitabine group and 36 months (30-44) in the observation group (adjusted HR 0·75, 95% CI 0·58-0·97; p=0·028)."
+   }
+  },
+  {
+   "id": "igbc-bilcap-toxicity",
+   "cohort": "igbc-bilcap-treated",
+   "endpoint": "At least one grade 3 toxicity",
+   "population": "BILCAP after curative-intent resection of cholangiocarcinoma or muscle-invasive gallbladder cancer",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Received at least one cycle",
+   "groups": [
+    {
+     "group": "Treated with capecitabine",
+     "percent": 44,
+     "numerator": 94,
+     "denominator": 213
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events were measured in the capecitabine group only, and of the 213 patients who received at least one cycle, 94 (44%) had at least one grade 3 toxicity, the most frequent of which were hand-foot syndrome in 43 (20%) patients, diarrhoea in 16 (8%) patients, and fatigue in 16 (8%) patients."
+   }
+  }
+ ],
+ "35316080": [
+  {
+   "id": "igbc-bilcap-update",
+   "cohort": "igbc-bilcap",
+   "endpoint": "Overall survival",
+   "population": "BILCAP after curative-intent resection of cholangiocarcinoma or muscle-invasive gallbladder cancer",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "group": "Capecitabine",
+   "referenceGroup": "Observation",
+   "measure": "hazard-ratio",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "igbc-bilcap-primary",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "In the intention-to-treat analysis, the median OS was 49.6 months (95% CI, 35.1 to 59.1) in the capecitabine group compared with 36.1 months (95% CI, 29.7 to 44.2) in the observation group (adjusted hazard ratio 0.84; 95% CI, 0.67 to 1.06)."
+   },
+   "context": {
+    "text": "Between March 15, 2006, and December 4, 2014, 447 patients were enrolled; 223 patients with BTC resected with curative intent were randomly assigned to the capecitabine group and 224 to the observation group. At the data cutoff of January 21, 2021, the median follow-up for all patients was 106 months (95% CI, 98 to 108)."
+   }
+  },
+  {
+   "id": "igbc-bilcap-sensitivity",
+   "cohort": "igbc-bilcap",
+   "endpoint": "Overall survival",
+   "population": "BILCAP after curative-intent resection of cholangiocarcinoma or muscle-invasive gallbladder cancer",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "group": "Capecitabine",
+   "referenceGroup": "Observation",
+   "measure": "hazard-ratio",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.94,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "In a protocol-specified sensitivity analysis, adjusting for minimization factors, nodal status, grade, and sex, the OS hazard ratio was 0.74 (95% CI, 0.59 to 0.94)."
+   }
+  }
+ ],
+ "42926109": [
+  {
+   "id": "igbc-acticca-dfs",
+   "cohort": "igbc-acticca",
+   "endpoint": "Disease-free survival",
+   "population": "ACTICCA-1 resected biliary cancers randomised between CisGem and capecitabine",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "CisGem",
+     "median": 25.7
+    },
+    {
+     "group": "Capecitabine",
+     "median": 17.9
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "test": "log rank",
+    "pValue": 0.097
+   },
+   "source": {
+    "section": "abstract",
+    "text": "CisGem showed a median DFS of 25.7 compared with 17.9 months for capecitabine (log rank P = 0.097)."
+   },
+   "context": {
+    "text": "In total, 591 patients have been randomly assigned. Median follow-up was 4.8 years. Median age was 63 years, 46.9% were women, and median interval between surgery and enrolment was 67 days. Primary tumour location was intrahepatic in 28.3%, perihilar in 19%, distal in 36.5%, and gallbladder in 16.2%; 47.9% of patients had lymph node-positive disease."
+   }
+  },
+  {
+   "id": "igbc-acticca-rmst",
+   "cohort": "igbc-acticca",
+   "endpoint": "Disease-free survival",
+   "population": "ACTICCA-1 resected biliary cancers randomised between CisGem and capecitabine",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "measure": "Difference in restricted mean disease-free time",
+   "measureUnit": "months",
+   "timepoint": "First 3 years",
+   "difference": {
+    "comparison": "CisGem minus capecitabine",
+    "value": 2.6,
+    "confidenceInterval": {
+     "lower": 0.6,
+     "upper": 4.68,
+     "levelPercent": 95
+    }
+   },
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.011
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients receiving CisGem experienced on average 2.6 additional DFS months (95% confidence interval 0.6-4.68) compared with capecitabine (RMST in the first 3 years, P = 0.011), but no significant improvement in OS was observed (RMST P = 0.076; median 58.1 versus 48.2 months)."
+   },
+   "context": {
+    "text": "As predefined in the statistical analysis plan, due to violation of proportional hazard assumption, a Cox model was not feasible, and restricted mean survival time (RMST) was analysed."
+   }
+  },
+  {
+   "id": "igbc-acticca-os",
+   "cohort": "igbc-acticca",
+   "endpoint": "Overall survival",
+   "population": "ACTICCA-1 resected biliary cancers randomised between CisGem and capecitabine",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "CisGem",
+     "median": 58.1
+    },
+    {
+     "group": "Capecitabine",
+     "median": 48.2
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Patients receiving CisGem experienced on average 2.6 additional DFS months (95% confidence interval 0.6-4.68) compared with capecitabine (RMST in the first 3 years, P = 0.011), but no significant improvement in OS was observed (RMST P = 0.076; median 58.1 versus 48.2 months)."
+   }
+  },
+  {
+   "id": "igbc-acticca-ae",
+   "cohort": "igbc-acticca",
+   "endpoint": "Adverse event rate",
+   "endpointType": "safety",
+   "population": "ACTICCA-1 resected biliary cancers randomised between CisGem and capecitabine",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adjuvant treatment comparison, assessment window not specified in abstract",
+   "groups": [
+    {
+     "group": "CisGem",
+     "percent": 74.7
+    },
+    {
+     "group": "Capecitabine",
+     "percent": 69.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Toxicity showed a higher number of severe adverse events (AEs; 130 versus 113 with 51 versus 47 assessed as treatment related) and a higher AE rate with CisGem (74.7%) compared with capecitabine (69.5%)."
+   }
+  }
+ ]
+}

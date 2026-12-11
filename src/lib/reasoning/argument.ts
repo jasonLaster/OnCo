@@ -38,6 +38,9 @@ export const ENDPOINTS = [
   "time-to-recurrence", "treatment-received",
   // Local control includes failure to clear the original lesion. A subsequent primary is a different tumour.
   "local-treatment-success", "local-treatment-failure", "cosmetic-outcome", "second-primary",
+  // Localised prostate cancer. Progression and metastasis counts exclude deaths without the event.
+  "prostate-cancer-mortality", "distant-metastasis", "clinical-progression", "biochemical-or-clinical-failure",
+  "urinary-incontinence", "erectile-function", "faecal-leakage",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

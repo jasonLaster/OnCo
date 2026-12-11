@@ -1,0 +1,816 @@
+{
+ "27626136": [
+  {
+   "id": "protect-pc-deaths-10y",
+   "kind": "observed-proportion",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Death from prostate cancer",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 8,
+     "denominator": 545
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 5,
+     "denominator": 553
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 4,
+     "denominator": 545
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 10 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 10,
+    "unit": "years"
+   },
+   "hypothesisTest": {
+    "pValue": 0.48,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There were 17 prostate-cancer-specific deaths overall: 8 in the active-monitoring group (1.5 deaths per 1000 person-years; 95% confidence interval [CI], 0.7 to 3.0), 5 in the surgery group (0.9 per 1000 person-years; 95% CI, 0.4 to 2.2), and 4 in the radiotherapy group (0.7 per 1000 person-years; 95% CI, 0.3 to 2.0); the difference among the groups was not significant (P=0.48 for the overall comparison)."
+   },
+   "context": {
+    "text": "Between 1999 and 2009, a total of 82,429 men 50 to 69 years of age received a PSA test; 2664 received a diagnosis of localized prostate cancer, and 1643 agreed to undergo randomization to active monitoring (545 men), surgery (553), or radiotherapy (545). The primary outcome was prostate-cancer mortality at a median of 10 years of follow-up."
+   }
+  },
+  {
+   "id": "protect-metastases-10y",
+   "kind": "observed-proportion",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Metastases",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 33,
+     "denominator": 545
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 13,
+     "denominator": 553
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 16,
+     "denominator": 545
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 10 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 10,
+    "unit": "years"
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Metastases developed in more men in the active-monitoring group (33 men; 6.3 events per 1000 person-years; 95% CI, 4.5 to 8.8) than in the surgery group (13 men; 2.4 per 1000 person-years; 95% CI, 1.4 to 4.2) or the radiotherapy group (16 men; 3.0 per 1000 person-years; 95% CI, 1.9 to 4.9) (P=0.004 for the overall comparison)."
+   },
+   "context": {
+    "text": "Between 1999 and 2009, a total of 82,429 men 50 to 69 years of age received a PSA test; 2664 received a diagnosis of localized prostate cancer, and 1643 agreed to undergo randomization to active monitoring (545 men), surgery (553), or radiotherapy (545). The primary outcome was prostate-cancer mortality at a median of 10 years of follow-up."
+   }
+  },
+  {
+   "id": "protect-progression-10y",
+   "kind": "observed-proportion",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Clinical progression",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 112,
+     "denominator": 545
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 46,
+     "denominator": 553
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 46,
+     "denominator": 545
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 10 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 10,
+    "unit": "years"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Higher rates of disease progression were seen in the active-monitoring group (112 men; 22.9 events per 1000 person-years; 95% CI, 19.0 to 27.5) than in the surgery group (46 men; 8.9 events per 1000 person-years; 95% CI, 6.7 to 11.9) or the radiotherapy group (46 men; 9.0 events per 1000 person-years; 95% CI, 6.7 to 12.0) (P<0.001 for the overall comparison)."
+   },
+   "context": {
+    "text": "Between 1999 and 2009, a total of 82,429 men 50 to 69 years of age received a PSA test; 2664 received a diagnosis of localized prostate cancer, and 1643 agreed to undergo randomization to active monitoring (545 men), surgery (553), or radiotherapy (545). The primary outcome was prostate-cancer mortality at a median of 10 years of follow-up."
+   }
+  }
+ ],
+ "36912538": [
+  {
+   "id": "protect-pc-deaths-15y",
+   "kind": "reported-percentage",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Death from prostate cancer",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 17,
+     "denominator": 545,
+     "percent": 3.1
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 12,
+     "denominator": 553,
+     "percent": 2.2
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 16,
+     "denominator": 545,
+     "percent": 2.9
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 15 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 15,
+    "unit": "years"
+   },
+   "hypothesisTest": {
+    "pValue": 0.53,
+    "relation": "equal"
+   },
+   "supersedes": "protect-pc-deaths-10y",
+   "source": {
+    "section": "abstract",
+    "text": "Death from prostate cancer occurred in 45 men (2.7%): 17 (3.1%) in the active-monitoring group, 12 (2.2%) in the prostatectomy group, and 16 (2.9%) in the radiotherapy group (P = 0.53 for the overall comparison)."
+   },
+   "context": {
+    "text": "Of these men, 1643 were enrolled in a trial to evaluate the effectiveness of treatments, with 545 randomly assigned to receive active monitoring, 553 to undergo prostatectomy, and 545 to undergo radiotherapy. Methods At a median follow-up of 15 years (range, 11 to 21), we compared the results in this population with respect to death from prostate cancer (the primary outcome) and death from any cause, metastases, disease progression, and initiation of long-term androgen-deprivation therapy (secondary outcomes)."
+   }
+  },
+  {
+   "id": "protect-metastases-15y",
+   "kind": "reported-percentage",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Metastases",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 51,
+     "denominator": 545,
+     "percent": 9.4
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 26,
+     "denominator": 553,
+     "percent": 4.7
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 27,
+     "denominator": 545,
+     "percent": 5
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 15 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 15,
+    "unit": "years"
+   },
+   "supersedes": "protect-metastases-10y",
+   "source": {
+    "section": "abstract",
+    "text": "Metastases developed in 51 men (9.4%) in the active-monitoring group, in 26 (4.7%) in the prostatectomy group, and in 27 (5.0%) in the radiotherapy group."
+   },
+   "context": {
+    "text": "Of these men, 1643 were enrolled in a trial to evaluate the effectiveness of treatments, with 545 randomly assigned to receive active monitoring, 553 to undergo prostatectomy, and 545 to undergo radiotherapy. Methods At a median follow-up of 15 years (range, 11 to 21), we compared the results in this population with respect to death from prostate cancer (the primary outcome) and death from any cause, metastases, disease progression, and initiation of long-term androgen-deprivation therapy (secondary outcomes)."
+   }
+  },
+  {
+   "id": "protect-progression-15y",
+   "kind": "reported-percentage",
+   "cohort": "protect-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Clinical progression",
+   "endpointType": "clinical",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "numerator": 141,
+     "denominator": 545,
+     "percent": 25.9
+    },
+    {
+     "group": "Radical prostatectomy",
+     "numerator": 58,
+     "denominator": 553,
+     "percent": 10.5
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "numerator": 60,
+     "denominator": 545,
+     "percent": 11
+    }
+   ],
+   "assessment": "At the analysis after median follow-up of 15 years",
+   "followUp": {
+    "statistic": "median",
+    "value": 15,
+    "unit": "years"
+   },
+   "supersedes": "protect-progression-10y",
+   "source": {
+    "section": "abstract",
+    "text": "Long-term androgen-deprivation therapy was initiated in 69 men (12.7%), 40 (7.2%), and 42 (7.7%), respectively; clinical progression occurred in 141 men (25.9%), 58 (10.5%), and 60 (11.0%), respectively."
+   },
+   "context": {
+    "text": "Of these men, 1643 were enrolled in a trial to evaluate the effectiveness of treatments, with 545 randomly assigned to receive active monitoring, 553 to undergo prostatectomy, and 545 to undergo radiotherapy. Methods At a median follow-up of 15 years (range, 11 to 21), we compared the results in this population with respect to death from prostate cancer (the primary outcome) and death from any cause, metastases, disease progression, and initiation of long-term androgen-deprivation therapy (secondary outcomes)."
+   }
+  }
+ ],
+ "27626365": [
+  {
+   "id": "protect-pads-6m",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Absorbent pad use",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percent": 4
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percent": 46
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percent": 5
+    }
+   ],
+   "assessment": "6 months",
+   "source": {
+    "section": "full-text",
+    "text": "The rate of use of absorbent pads increased from 1% at baseline to 46% at 6 months in the prostatectomy group, as compared with 4% at 6 months in the active-monitoring group and 5% at 6 months in the radiotherapy group.",
+    "location": "Results, urinary continence"
+   }
+  },
+  {
+   "id": "protect-pads-6y",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Absorbent pad use",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percent": 8
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percent": 17
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percent": 4
+    }
+   ],
+   "assessment": "6 years",
+   "source": {
+    "section": "full-text",
+    "text": "By year 6, 17% of men in the prostatectomy group were using pads, as compared with 8% in the active-monitoring group and 4% in the radiotherapy group (Fig. 1B).",
+    "location": "Results, urinary continence"
+   }
+  },
+  {
+   "id": "protect-erections-6m",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Erections firm enough for intercourse",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percent": 52
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percent": 12
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percent": 22
+    }
+   ],
+   "assessment": "6 months",
+   "source": {
+    "section": "full-text",
+    "text": "At baseline, 67% of men reported erections firm enough for intercourse, but by 6 months this rate fell to 52% in the active-monitoring group, to 22% in the radiotherapy group, and to 12% in the prostatectomy group.",
+    "location": "Results, sexual function"
+   }
+  }
+ ],
+ "38320051": [
+  {
+   "id": "protect-pads-7-12y",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Urinary leakage requiring pads",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percentRange": {
+      "lower": 9,
+      "upper": 11
+     }
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percentRange": {
+      "lower": 18,
+      "upper": 24
+     }
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percentRange": {
+      "lower": 3,
+      "upper": 8
+     }
+    }
+   ],
+   "assessment": "Range across years 7 to 12",
+   "source": {
+    "section": "abstract",
+    "text": "Among those in the prostatectomy group, urinary leakage requiring pads occurred in 18 to 24% of patients over 7 to 12 years, compared with 9 to 11% in the active monitoring group and 3 to 8% in the radiotherapy group."
+   }
+  },
+  {
+   "id": "protect-erections-7y",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Erections sufficient for intercourse",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percent": 30
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percent": 18
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percent": 27
+    }
+   ],
+   "assessment": "7 years",
+   "source": {
+    "section": "abstract",
+    "text": "In the prostatectomy group, 18% reported erections sufficient for intercourse at 7 years, compared with 30% in the active monitoring and 27% in the radiotherapy groups; all converged to low levels of potency by year 12."
+   }
+  },
+  {
+   "id": "protect-faecal-leakage-12y",
+   "kind": "reported-percentage",
+   "cohort": "protect-respondents",
+   "timeOrigin": "randomization",
+   "endpoint": "Faecal leakage",
+   "endpointType": "patient-reported",
+   "population": "ProtecT participants with PSA-detected localised prostate cancer returning questionnaires at the stated assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "percent": 6
+    },
+    {
+     "group": "Radical prostatectomy",
+     "percent": 6
+    },
+    {
+     "group": "Radiotherapy with hormone therapy",
+     "percent": 12
+    }
+   ],
+   "assessment": "By year 12",
+   "source": {
+    "section": "abstract",
+    "text": "Fecal leakage affected 12% in the radiotherapy group compared with 6% in the other groups by year 12."
+   },
+   "context": {
+    "text": "This article focuses on the outcomes of the randomly assigned participants from 7 to 12 years using mixed effects linear and logistic models."
+   }
+  }
+ ],
+ "28700844": [
+  {
+   "id": "pivot-pc-deaths-2017",
+   "kind": "relative-effect",
+   "cohort": "pivot-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Death attributed to prostate cancer or treatment",
+   "endpointType": "clinical",
+   "population": "PIVOT participants with localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Radical prostatectomy",
+   "referenceGroup": "Observation",
+   "estimate": 0.63,
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 1.02
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Death attributed to prostate cancer or treatment occurred in 27 men (7.4%) assigned to surgery and in 42 men (11.4%) assigned to observation (absolute difference in risk, 4.0 percentage points; 95% CI, -0.2 to 8.3; hazard ratio, 0.63; 95% CI, 0.39 to 1.02; P=0.06)."
+   }
+  },
+  {
+   "id": "pivot-os-2017",
+   "kind": "relative-effect",
+   "cohort": "pivot-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PIVOT participants with localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Radical prostatectomy",
+   "referenceGroup": "Observation",
+   "estimate": 0.84,
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.01
+   },
+   "source": {
+    "section": "abstract",
+    "text": "During 19.5 years of follow-up (median, 12.7 years), death occurred in 223 of 364 men (61.3%) assigned to surgery and in 245 of 367 (66.8%) assigned to observation (absolute difference in risk, 5.5 percentage points; 95% confidence interval [CI], -1.5 to 12.4; hazard ratio, 0.84; 95% CI, 0.70 to 1.01; P=0.06)."
+   }
+  }
+ ],
+ "32089359": [
+  {
+   "id": "pivot-os-2020",
+   "kind": "relative-effect",
+   "cohort": "pivot-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PIVOT participants with localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Radical prostatectomy",
+   "referenceGroup": "Observation",
+   "estimate": 0.84,
+   "hypothesisTest": {
+    "pValue": 0.044,
+    "relation": "equal"
+   },
+   "supersedes": "pivot-os-2017",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1
+   },
+   "source": {
+    "section": "abstract",
+    "text": "During 22.1yr (median follow-up for survivors=18.6yr; interquartile range: 16.6-20.0), 515 men died; 246 of 346 men (68%) were assigned to surgery versus 269 of 367 (73%) assigned to observation (hazard ratio 0.84 [95% confidence interval {CI}: 0.70-1.00]; p= 0.044 [absolute risk reduction = 5.7 percentage points, 95% CI: -0.89 to 12%]; relative risk: 0.92 [95% CI: 0.84-1.01])."
+   }
+  }
+ ],
+ "30575473": [
+  {
+   "id": "spcg4-pc-deaths-2018",
+   "kind": "relative-effect",
+   "cohort": "spcg4-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Death from prostate cancer",
+   "endpointType": "clinical",
+   "population": "SPCG-4 participants with clinically detected localised prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "measure": "risk-ratio",
+   "group": "Radical prostatectomy",
+   "referenceGroup": "Watchful waiting",
+   "estimate": 0.55,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "abstract",
+    "text": "By December 31, 2017, a total of 261 of the 347 men in the radical-prostatectomy group and 292 of the 348 men in the watchful-waiting group had died; 71 deaths in the radical-prostatectomy group and 110 in the watchful-waiting group were due to prostate cancer (relative risk, 0.55; 95% confidence interval [CI], 0.41 to 0.74; P<0.001; absolute difference in risk, 11.7 percentage points; 95% CI, 5.2 to 18.2)."
+   }
+  }
+ ],
+ "27339115": [
+  {
+   "id": "chhip-failure-60-vs-74",
+   "kind": "relative-effect",
+   "cohort": "chhip-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Time to biochemical or clinical failure",
+   "endpointType": "clinical",
+   "population": "CHHiP participants with localised prostate cancer allocated to the stated schedules",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "60 Gy in 20 fractions",
+   "referenceGroup": "74 Gy in 37 fractions",
+   "estimate": 0.84,
+   "hypothesisTest": {
+    "pValue": 0.0018,
+    "testType": "non-inferiority",
+    "margin": 1.208,
+    "marginScale": "hazard-ratio"
+   },
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.68,
+    "upper": 1.03
+   },
+   "source": {
+    "section": "abstract",
+    "text": "60 Gy was non-inferior to 74 Gy (HR 0·84 [90% CI 0·68-1·03], pNI=0·0018) but non-inferiority could not be claimed for 57 Gy compared with 74 Gy (HR 1·20 [0·99-1·46], pNI=0·48)."
+   },
+   "context": {
+    "text": "The primary endpoint was time to biochemical or clinical failure; the critical hazard ratio (HR) for non-inferiority was 1·208."
+   }
+  },
+  {
+   "id": "chhip-failure-free-5y",
+   "kind": "landmark-rate",
+   "cohort": "chhip-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Freedom from biochemical or clinical failure",
+   "endpointType": "clinical",
+   "population": "CHHiP participants with localised prostate cancer allocated to the stated schedules",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "74 Gy",
+     "percent": 88.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 86,
+      "upper": 90.2
+     }
+    },
+    {
+     "group": "60 Gy",
+     "percent": 90.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 88.5,
+      "upper": 92.3
+     }
+    },
+    {
+     "group": "57 Gy",
+     "percent": 85.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 83.4,
+      "upper": 88
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The proportion of patients who were biochemical or clinical failure free at 5 years was 88·3% (95% CI 86·0-90·2) in the 74 Gy group, 90·6% (88·5-92·3) in the 60 Gy group, and 85·9% (83·4-88·0) in the 57 Gy group."
+   },
+   "context": {
+    "text": "Patients were randomly assigned (1:1:1) to conventional (74 Gy delivered in 37 fractions over 7·4 weeks) or one of two hypofractionated schedules (60 Gy in 20 fractions over 4 weeks or 57 Gy in 19 fractions over 3·8 weeks) all delivered with intensity-modulated techniques."
+   }
+  }
+ ],
+ "37104748": [
+  {
+   "id": "rtog0815-os",
+   "kind": "relative-effect",
+   "cohort": "rtog0815-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "NRG/RTOG 0815 participants with intermediate-risk disease receiving dose-escalated radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy plus six months of androgen deprivation",
+   "referenceGroup": "Radiotherapy alone",
+   "estimate": 0.85,
+   "hypothesisTest": {
+    "pValue": 0.22,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Five-year OS estimates were 90% versus 91%, respectively (hazard ratio [HR], 0.85; 95% CI, 0.65 to 1.11]; P = .22)."
+   },
+   "context": {
+    "text": "The NRG Oncology/Radiation Therapy Oncology Group 0815 study randomly assigned 1,492 patients with stage T2b-T2c, Gleason score 7, or prostate-specific antigen (PSA) value >10 and ≤20 ng/mL to dose-escalated RT alone (arm 1) or with STAD (arm 2). STAD was 6 months of luteinizing hormone-releasing hormone agonist/antagonist therapy plus antiandrogen."
+   }
+  },
+  {
+   "id": "rtog0815-dm",
+   "kind": "relative-effect",
+   "cohort": "rtog0815-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Distant metastases",
+   "endpointType": "clinical",
+   "population": "NRG/RTOG 0815 participants with intermediate-risk disease receiving dose-escalated radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy plus six months of androgen deprivation",
+   "referenceGroup": "Radiotherapy alone",
+   "estimate": 0.25,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "STAD resulted in reduced PSA failure (HR, 0.52; P <.001), DM (HR, 0.25; P <.001), PCSM (HR, 0.10; P = .007), and salvage therapy use (HR, 0.62; P = .025)."
+   },
+   "context": {
+    "text": "The NRG Oncology/Radiation Therapy Oncology Group 0815 study randomly assigned 1,492 patients with stage T2b-T2c, Gleason score 7, or prostate-specific antigen (PSA) value >10 and ≤20 ng/mL to dose-escalated RT alone (arm 1) or with STAD (arm 2). STAD was 6 months of luteinizing hormone-releasing hormone agonist/antagonist therapy plus antiandrogen."
+   }
+  },
+  {
+   "id": "rtog0815-acute-ae",
+   "kind": "reported-percentage",
+   "cohort": "rtog0815-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Acute grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "NRG/RTOG 0815 participants with intermediate-risk disease receiving dose-escalated radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Acute",
+   "groups": [
+    {
+     "group": "Radiotherapy alone",
+     "percent": 2
+    },
+    {
+     "group": "Radiotherapy plus six months of androgen deprivation",
+     "percent": 12
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Acute grade ≥3 adverse events (AEs) occurred in 2% of patients in arm 1 and in 12% for arm 2 (P <.001)."
+   },
+   "context": {
+    "text": "The NRG Oncology/Radiation Therapy Oncology Group 0815 study randomly assigned 1,492 patients with stage T2b-T2c, Gleason score 7, or prostate-specific antigen (PSA) value >10 and ≤20 ng/mL to dose-escalated RT alone (arm 1) or with STAD (arm 2). STAD was 6 months of luteinizing hormone-releasing hormone agonist/antagonist therapy plus antiandrogen."
+   }
+  }
+ ],
+ "19516032": [
+  {
+   "id": "eortc22961-os",
+   "kind": "relative-effect",
+   "cohort": "eortc22961-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Men with locally advanced disease randomised after external beam radiotherapy and six months of androgen suppression",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Six months of suppression",
+   "referenceGroup": "Three years of suppression",
+   "estimate": 1.42,
+   "confidenceBound": {
+    "levelPercent": 95.71,
+    "direction": "upper",
+    "value": 1.79
+   },
+   "hypothesisTest": {
+    "pValue": 0.65,
+    "testType": "non-inferiority"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year overall mortality for short-term and long-term suppression was 19.0% and 15.2%, respectively; the observed hazard ratio was 1.42 (upper 95.71% confidence limit, 1.79; P=0.65 for noninferiority)."
+   },
+   "context": {
+    "text": "We randomly assigned patients with locally advanced prostate cancer who had received external-beam radiotherapy plus 6 months of androgen suppression to two groups, one to receive no further treatment (short-term suppression) and the other to receive 2.5 years of further treatment with a luteinizing hormone-releasing hormone agonist (long-term suppression)."
+   }
+  }
+ ],
+ "35877084": [
+  {
+   "id": "stampede-m0-docetaxel-os",
+   "kind": "relative-effect",
+   "cohort": "stampede-docetaxel-m0",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Nonmetastatic STAMPEDE participants starting long-term androgen deprivation with or without prostate radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus docetaxel",
+   "referenceGroup": "Standard care",
+   "estimate": 0.88,
+   "hypothesisTest": {
+    "pValue": 0.44,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.21
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Secondary outcomes showed evidence SOC plus docetaxel improved FFS (HR = 0.70, 95% CI = 0.55 to 0.88; P = .002) and PFS (nonproportional P = .03, restricted mean survival time difference = 5.8 months, 95% CI = 0.5 to 11.2; P = .03) but no good evidence of overall survival benefit (125 SOC deaths; HR = 0.88, 95% CI = 0.64 to 1.21; P = .44)."
+   }
+  }
+ ]
+}

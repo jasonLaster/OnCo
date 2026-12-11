@@ -136,6 +136,10 @@ export const DIMENSIONS = {
   bccSite: ["face", "other-head-neck", "elsewhere"],
   /** BAD R18 limits nonsurgical alternatives to people who cannot have or decline standard excision. */
   bccExcision: ["suitable-and-accepted", "unsuitable-or-declined"],
+  /** Cambridge Prognostic Group assigned by the team (NG131 table 1). Other risk systems stay unclassified here. */
+  prostateCpg: ["1", "2", "3", "4", "5"],
+  /** The aid distinguishes declining immediate treatment from ruling out curative treatment altogether. */
+  radicalTreatment: ["considering", "prefer-avoid", "not-suitable"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

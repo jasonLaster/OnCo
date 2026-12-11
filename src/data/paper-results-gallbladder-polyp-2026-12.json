@@ -1,0 +1,305 @@
+{
+  "32421183": [
+    {
+      "id": "gbpolyp-crude",
+      "kind": "observed-proportion",
+      "cohort": "gbpolyp-kaiser",
+      "endpoint": "Gallbladder cancer diagnosis",
+      "population": "Adults with abdominal ultrasound in Kaiser Permanente Northern California",
+      "groupBasis": "measured-characteristic",
+      "assessment": "During follow-up, including early diagnoses",
+      "groups": [
+        {
+          "group": "Polyp with size assessment",
+          "numerator": 19,
+          "denominator": 35856
+        },
+        {
+          "group": "No polyp",
+          "numerator": 316,
+          "denominator": 586357
+        }
+      ],
+      "context": {
+        "location": "Abstract, Results",
+        "text": "Gallbladder polyps were found in 22 patients (6.0%) in the GBC cohort and in 35 870 of 622 227 adults (5.8%) who underwent abdominal ultrasonography."
+      },
+      "timeOrigin": "index-ultrasound",
+      "source": {
+        "section": "full-text",
+        "location": "Results, GP cohort",
+        "text": "A total of 19 of 35 856 adults in the GP cohort were subsequently diagnosed with GBC, including 3 (15.8%) in situ, for an overall rate of 11.3 (95% CI, 6.2-16.3) per 100 000 person-years, increasing with polyp size, from 1.3 (95% CI, 0-4.0) with initial size of less than 6 mm (n = 17 531) to 128.2 (95% CI, 39.4-217.0) with initial size of 10 mm or larger (n = 2055). The unadjusted overall crude proportion of GBC for adults with any GP was 0.053%, similar to that for adults without GP (ie, 0.054%; 316 of 586 357; P = .94)."
+      }
+    },
+    {
+      "id": "gbpolyp-by-size",
+      "kind": "incidence-rate",
+      "cohort": "gbpolyp-measured",
+      "endpoint": "Unadjusted gallbladder cancer incidence by initial size",
+      "population": "Adults with a quantitative initial polyp measurement",
+      "groupBasis": "measured-characteristic",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "<6 mm",
+          "rate": 1.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 4
+          }
+        },
+        {
+          "group": "6 to <10 mm",
+          "rate": 8.7
+        },
+        {
+          "group": "≥10 mm",
+          "rate": 128.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39.4,
+            "upper": 217
+          }
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Results, GP cohort",
+        "text": "A total of 19 of 35 856 adults in the GP cohort were subsequently diagnosed with GBC, including 3 (15.8%) in situ, for an overall rate of 11.3 (95% CI, 6.2-16.3) per 100 000 person-years, increasing with polyp size, from 1.3 (95% CI, 0-4.0) with initial size of less than 6 mm (n = 17 531) to 128.2 (95% CI, 39.4-217.0) with initial size of 10 mm or larger (n = 2055)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2, All column by initial polyp size",
+        "text": "Table 2.  Unadjusted Rates of Gallbladder Cancer in Patients With Previously Identified Gallbladder Polyp Initial polyp size Rate per 100 000 person-years by length of follow-up All (N = 35 856) >1 y (n = 31 709) >2 y (n = 26 674) >3 y (n = 22 506) >4 y (n = 18 836) >5 y (n = 15 720) <6 mm 1.3 0 0 0 0 0 6 to <10 mm 8.7 4.5 4.8 5.2 5.8 6.6 ≥10 mm 128.2 33.4 35.5 38.4 0 0 Qualitative 12.3 4.7 4.8 3.3 3.4 1.8 Any 11.3 3.6 3.8 3.4 2.2 1.6"
+      }
+    },
+    {
+      "id": "gbpolyp-after-year",
+      "kind": "incidence-rate",
+      "cohort": "gbpolyp-under-ten",
+      "endpoint": "Gallbladder cancer incidence after the first year",
+      "population": "Initial polyps below 10 mm with follow-up beyond the first year",
+      "groupBasis": "single-group",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Initial size below 10 mm",
+          "rate": 1.05,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 3.1
+          }
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Discussion, estimated annual imaging burden",
+        "text": "For example, in polyps smaller than 10 mm, 95 624 ultrasonographs after the first year would be needed to detect 1 GBC (rate, 1.05 per 100 000; range, 0-3.10)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, GP cohort",
+        "text": "After the first year, the rate of GBC in those with initial GP size smaller than 10 mm was 1.05 (95% CI, 0-3.10) per 100 000 person-years."
+      }
+    },
+    {
+      "id": "gbpolyp-growth",
+      "kind": "landmark-rate",
+      "cohort": "gbpolyp-repeat",
+      "endpoint": "Polyp growth of at least 2 mm",
+      "population": "Adults with evaluable repeat ultrasound measurements",
+      "groupBasis": "measured-characteristic",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "nAnalysed": 6359,
+      "groups": [
+        {
+          "group": "Initially below 6 mm",
+          "percent": 66.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.3,
+            "upper": 70
+          }
+        },
+        {
+          "group": "Initially 6 to below 10 mm",
+          "percent": 52.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.1,
+            "upper": 59
+          }
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, GP cohort",
+        "text": "A GP cohort was created with patients whose index date was the first date of an ultrasonograph with GP during the study period."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In 6359 patients with evaluable follow-up, unadjusted cumulative probabilities of polyp growth of at least 2 mm at 10 years were 66.2% (95% CI, 62.3%-70.0%) in polyps initially less than 6 mm and 52.9% (95% CI, 47.1%-59.0%) in polyps initially 6 mm to less than 10 mm."
+      }
+    },
+    {
+      "id": "gbpolyp-reached",
+      "kind": "observed-proportion",
+      "cohort": "gbpolyp-reached",
+      "endpoint": "Gallbladder cancer after growth to at least 10 mm",
+      "population": "Patients whose smaller polyps reached at least 10 mm on follow-up",
+      "groupBasis": "observed-outcome",
+      "assessment": "Subsequent observation over 1549 person-years",
+      "groups": [
+        {
+          "group": "Reached 10 mm",
+          "numerator": 0,
+          "denominator": 507
+        }
+      ],
+      "context": {
+        "location": "Results, growth to 10 mm",
+        "text": "Growth to 10 mm was not associated with increased risk of GBC. A total of 507 GPs with at least 1 follow-up ultrasonograph reached a size of 10 mm; of which 210 (41.4%) were initially smaller than 6 mm and 297 (58.6%) were sized between 6 mm and less than 10 mm. In the 1549 person-years of follow-up, no GBC was diagnosed. Of these, 163 (32.2%) underwent cholecystectomies, with definitive pathologic proof of no cancer."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Discussion, growth",
+        "text": "Importantly, this growth did not appear to be associated with future GBC; none of the 507 patients with smaller polyps that grew to 10 mm or larger were subsequently diagnosed with cancer, despite 1549 person-years of follow-up."
+      }
+    }
+  ],
+  "30203209": [
+    {
+      "id": "gbpolyp-pathology",
+      "kind": "observed-proportion",
+      "cohort": "gbpolyp-palga",
+      "endpoint": "Polyps meeting the surgical size threshold",
+      "population": "Dutch pathology reports with a recorded polyp size",
+      "groupBasis": "single-group",
+      "assessment": "At pathology after cholecystectomy",
+      "analysisUnit": "lesions",
+      "groups": [
+        {
+          "group": "At least 1 cm",
+          "numerator": 535,
+          "denominator": 1059
+        }
+      ],
+      "context": {
+        "location": "Results, clinicopathological characteristics",
+        "text": "Polyp size, number of polyps, and presence of gallstones were respectively reported in 1059, 1739 and 1143 pathology reports."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, surgical threshold",
+        "text": "Fifty percent (n = 535) of the polyps, for which size was available, met the ≥ 1 cm surgical threshold; 67.9% of neoplastic polyps and 29.9% of non-neoplastic polyps (p < 0.001) (Fig. 3). The ROC-curve (Fig. 4) showed that 1 cm is the most optimal size threshold for differentiating neoplastic and non-neoplastic polyps. Sensitivity of the surgical threshold for indicating neoplastic polyps was 68.1%, specificity was 70.2%, and positive and negative predictive values were 72.9% and 65.1%. The 1 cm surgical threshold would have identified 47.2% of pre-malignant and 82.1% of malignant polyps, and 11.9% of cholesterol polyps and 59.4% of adenomyomatoses."
+      }
+    }
+  ],
+  "34918177": [
+    {
+      "id": "gbpolyp-pain",
+      "kind": "observed-proportion",
+      "cohort": "gbpolyp-symptoms",
+      "endpoint": "Persistent pain as described by the guideline",
+      "population": "Symptomatic patients in the surgical series cited in recommendation 3",
+      "groupBasis": "single-group",
+      "assessment": "After cholecystectomy",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "Symptomatic before surgery",
+          "numerator": 85,
+          "denominator": 140
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Symptoms, discussion of reference 38",
+        "text": "One such study reported that 85 of 140 symptomatic patients (60.7%) reported ongoing pain after their cholecystectomy [38]."
+      }
+    }
+  ],
+  "27465099": [
+    {
+      "id": "gbpolyp-elmasry",
+      "kind": "reported-percentage",
+      "cohort": "gbpolyp-elmasry",
+      "endpoint": "Malignancy among ultrasound-detected polyps",
+      "population": "Ultrasound-detected gallbladder polyps in the Elmasry review",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "assessment": "Across included studies",
+      "groups": [
+        {
+          "group": "All reported polyps",
+          "percent": 0.57,
+          "denominator": 5482
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Of the 5482 GBPs reported, malignant GBPs had an incidence of just 0.57%. True GBPs had an incidence of 0.60%. Sixty four patients of adenomatous and malignant polyps were reported. Only in one patient was a malignant GBP reported to be <6mm. Risk factors associated with increased risk of malignancy were GBP >6mm, single GBPs, symptomatic GBPs, age >60 years, Indian ethnicity, gallstones and cholecystitis."
+      }
+    }
+  ],
+  "26825588": [
+    {
+      "id": "gbpolyp-bhatt",
+      "kind": "stated-comparison",
+      "cohort": "gbpolyp-bhatt",
+      "endpoint": "Malignancy in sessile versus other polyps",
+      "population": "Studies pooled by Bhatt and colleagues",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Sessile"
+        },
+        {
+          "group": "Other morphology"
+        }
+      ],
+      "direction": "Sessile morphology was an independent risk factor for malignancy.",
+      "testNamed": "Mixed effects model",
+      "source": {
+        "section": "abstract",
+        "text": "Fifty-three articles were included in review. Data from 21 studies was pooled for analysis. Optimum size cut-off for resection of GBPs was 10 mm. Probability of malignancy is approximately zero at size <4.15 mm. Patient age >50 years, sessile and single polyps were independent risk factors for malignancy. For polyps sized 4 mm-10 mm, a risk assessment model was formulated."
+      }
+    }
+  ],
+  "25910600": [
+    {
+      "id": "gbpolyp-babu",
+      "kind": "reported-percentage",
+      "cohort": "gbpolyp-babu",
+      "endpoint": "Malignant polyps as a share of all polyps in the review",
+      "population": "Studies of gallbladder polyps reviewed by Babu and colleagues",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Across included studies, overlapping size categories",
+      "analysisUnit": "lesions",
+      "groups": [
+        {
+          "group": "Malignant and at least 1 cm",
+          "percent": 8.5
+        },
+        {
+          "group": "Malignant and below 1 cm",
+          "percent": 1.2
+        },
+        {
+          "group": "Malignant and below 5 mm",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Literature search yielded 43 manuscripts with a dataset of 11,685 patients with GBPs. M:F ratio was 1.3:1. Average age (range) was 49 years (32-83). Patients with malignant GBPs had an average (range) age of 58 (50-66) years with M:F ratio of 0.78:1. Cholesterol polyps constituted 60.5% of GBPs followed by adenomas (15.2%) and cancer (11.6%). Malignant GBPs ≥1 cm, <1 cm and <5 mm constituted 8.5, 1.2 and 0% of GBPs, respectively. Majority of patients requiring surgical intervention had laparoscopic cholecystectomy."
+      }
+    }
+  ]
+}

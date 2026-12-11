@@ -1,0 +1,13 @@
+[
+  { "id": "gbpolyp-kaiser", "n": 622227, "description": "Kaiser Permanente Northern California adults with abdominal ultrasound. The polyp analysis excluded reports without a size assessment." },
+  { "id": "gbpolyp-polyps", "n": 35856, "containedIn": "gbpolyp-kaiser", "description": "Polyps with either quantitative or qualitative size." },
+  { "id": "gbpolyp-measured", "n": 25498, "containedIn": "gbpolyp-polyps", "description": "Quantitative size at first ultrasound showing a polyp." },
+  { "id": "gbpolyp-under-ten", "containedIn": "gbpolyp-measured", "description": "Initial size below 10 mm and observed beyond the first year.", "overlapsWith": ["gbpolyp-repeat"] },
+  { "id": "gbpolyp-repeat", "n": 6359, "containedIn": "gbpolyp-measured", "description": "At least one repeat scan with a quantitative size measurement.", "overlapsWith": ["gbpolyp-under-ten"] },
+  { "id": "gbpolyp-reached", "n": 507, "containedIn": "gbpolyp-repeat", "description": "Smaller polyps that reached 10 mm during follow-up." },
+  { "id": "gbpolyp-palga", "n": 1059, "description": "Dutch surgical pathology series restricted to reports with size available." },
+  { "id": "gbpolyp-symptoms", "n": 140, "description": "Symptomatic surgical patients in Aliyazicioglu and colleagues, as summarised by Foley." },
+  { "id": "gbpolyp-elmasry", "description": "Elmasry review of ultrasound studies. The denominator counts polyps." },
+  { "id": "gbpolyp-bhatt", "description": "Bhatt pooled analysis of malignancy predictors across 21 studies." },
+  { "id": "gbpolyp-babu", "n": 11685, "description": "Patients across 43 reports in Babu. The three reviews may reuse studies and their estimates are kept separate." }
+]

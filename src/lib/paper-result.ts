@@ -368,6 +368,8 @@ export const TIME_ORIGINS = [
   "sample-collection", "not-stated",
   // SINS counts from treatment initiation. The Dutch topical trial describes post-treatment follow-up.
   "start-of-treatment", "post-treatment",
+  // Gallbladder polyp follow-up starts with the scan, before any cancer diagnosis.
+  "index-ultrasound",
 ] as const;
 
 const clinical = {

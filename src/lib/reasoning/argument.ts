@@ -41,6 +41,8 @@ export const ENDPOINTS = [
   // Localised prostate cancer. Progression and metastasis counts exclude deaths without the event.
   "prostate-cancer-mortality", "distant-metastasis", "clinical-progression", "biochemical-or-clinical-failure",
   "urinary-incontinence", "erectile-function", "faecal-leakage",
+  // Cancer detected in a person differs from malignancy within a sampled polyp.
+  "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

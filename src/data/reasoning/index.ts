@@ -12,6 +12,7 @@ import { tnbcResidual } from "./tnbc-residual";
 import { bccTreatment } from "./bcc-treatment";
 import { prostateLocalised } from "./prostate-localised";
 import { pancreaticFirst } from "./pancreatic-first";
+import { ovarianMaintenance } from "./ovarian-maintenance";
 import { colonAdjuvant } from "./colon-adjuvant";
 
 /**
@@ -19,7 +20,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-const slices = [tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst];
+const slices = [tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, ovarianMaintenance];
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {

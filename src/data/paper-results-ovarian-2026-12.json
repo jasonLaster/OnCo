@@ -66,6 +66,9 @@
    }
   },
   {
+   "id": "icon7-rmst-itt",
+   "cohort": "icon7-itt",
+   "timeOrigin": "randomization",
    "endpoint": "Restricted mean overall survival to 5 years",
    "population": "Newly diagnosed epithelial ovarian, fallopian tube or primary peritoneal cancer, all randomised (ICON7)",
    "groupBasis": "assigned-treatment",
@@ -194,6 +197,9 @@
    }
   },
   {
+   "id": "icon7-rmst-high",
+   "cohort": "icon7-high",
+   "timeOrigin": "randomization",
    "endpoint": "Restricted mean overall survival to 5 years",
    "population": "ICON7 patients at high risk of progression: stage IV, inoperable stage III, or stage III with more than 1 cm residual disease",
    "groupBasis": "assigned-treatment",
@@ -7032,6 +7038,10 @@
    }
   },
   {
+   "id": "solo1-os-2023",
+   "cohort": "solo1-itt",
+   "timeOrigin": "randomization",
+   "maturity": {"final": false, "note": "Prespecified descriptive analysis after seven years."},
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -7084,6 +7094,9 @@
    }
   },
   {
+   "id": "solo1-os-rate-7y",
+   "cohort": "solo1-itt",
+   "timeOrigin": "randomization",
    "kind": "landmark-rate",
    "endpoint": "Alive 7 years after random assignment",
    "population": "Newly diagnosed advanced BRCA-mutated ovarian cancer in clinical complete or partial response after first-line platinum chemotherapy (SOLO1/GOG 3004)",
@@ -7557,6 +7570,9 @@
    "analysisSet": "safety"
   },
   {
+   "id": "solo1-mds-aml",
+   "cohort": "solo1-safety",
+   "analysisSet": "safety",
    "kind": "reported-percentage",
    "endpoint": "Myelodysplastic syndrome or acute myeloid leukaemia",
    "population": "Newly diagnosed advanced BRCA-mutated ovarian cancer in clinical complete or partial response after first-line platinum chemotherapy (SOLO1/GOG 3004)",
@@ -9286,6 +9302,8 @@
    }
   },
   {
+   "id": "gog218-kelim-pfs-interaction",
+   "cohort": "gog218-kelim",
    "kind": "interaction-test",
    "endpoint": "Progression-free survival",
    "population": "Stage III or IV ovarian, fallopian tube or primary peritoneal cancer assessable for CA-125 kinetics (GOG-0218, bevacizumab concurrent-maintenance versus placebo arms)",

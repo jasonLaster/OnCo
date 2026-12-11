@@ -1,0 +1,141 @@
+[
+ {
+  "id": "solo1-itt",
+  "description": "SOLO1, newly diagnosed advanced BRCA-mutated high-grade serous or endometrioid disease in response to platinum. Germline and somatic mutations were eligible.",
+  "trial": "solo-1",
+  "n": 391
+ },
+ {
+  "id": "solo1-safety",
+  "description": "SOLO1 patients who received study drug or placebo.",
+  "trial": "solo-1",
+  "n": 390,
+  "containedIn": "solo1-itt"
+ },
+ {
+  "id": "paola-itt",
+  "description": "PAOLA-1, clinical response or no evidence of disease after first-line platinum plus bevacizumab, irrespective of surgical outcome.",
+  "trial": "paola-1",
+  "n": 806
+ },
+ {
+  "id": "paola-hrd",
+  "description": "PAOLA-1, MyChoice HRD-positive by tumour BRCA mutation or genomic instability score of at least 42.",
+  "trial": "paola-1",
+  "n": 387,
+  "containedIn": "paola-itt"
+ },
+ {
+  "id": "paola-brca",
+  "description": "PAOLA-1, tumour BRCA mutation by central labs. Different testing methods preclude exact nesting in the MyChoice group (Table 1, footnote a).",
+  "trial": "paola-1",
+  "n": 237,
+  "containedIn": "paola-itt",
+  "overlapsWith": [
+   "paola-hrd"
+  ]
+ },
+ {
+  "id": "paola-wt",
+  "description": "PAOLA-1, HRD-positive excluding tumour BRCA mutations by MyChoice.",
+  "trial": "paola-1",
+  "n": 152,
+  "containedIn": "paola-hrd"
+ },
+ {
+  "id": "paola-negative",
+  "description": "PAOLA-1, HRD-negative by MyChoice. Unknown results excluded.",
+  "trial": "paola-1",
+  "n": 277,
+  "containedIn": "paola-itt"
+ },
+ {
+  "id": "paola-safety",
+  "description": "PAOLA-1 patients receiving at least one dose of olaparib or placebo.",
+  "trial": "paola-1",
+  "n": 802,
+  "containedIn": "paola-itt",
+  "overlapsWith": [
+   "paola-hrd",
+   "paola-brca",
+   "paola-negative"
+  ]
+ },
+ {
+  "id": "prima-itt",
+  "description": "PRIMA, high risk of recurrence after response to first-line platinum for advanced high-grade serous or endometrioid cancer.",
+  "trial": "prima",
+  "n": 733
+ },
+ {
+  "id": "prima-hrd",
+  "description": "PRIMA, homologous recombination deficient tumours.",
+  "trial": "prima",
+  "n": 373,
+  "containedIn": "prima-itt"
+ },
+ {
+  "id": "prima-brca",
+  "description": "PRIMA, HRD-positive with a tumour BRCA mutation.",
+  "trial": "prima",
+  "n": 223,
+  "containedIn": "prima-hrd"
+ },
+ {
+  "id": "prima-wt",
+  "description": "PRIMA, HRD-positive with wild-type tumour BRCA.",
+  "trial": "prima",
+  "n": 149,
+  "containedIn": "prima-hrd"
+ },
+ {
+  "id": "prima-negative",
+  "description": "PRIMA, homologous recombination proficient tumours. Indeterminate results excluded.",
+  "trial": "prima",
+  "n": 249,
+  "containedIn": "prima-itt"
+ },
+ {
+  "id": "prima-safety",
+  "description": "PRIMA patients who received at least one dose of study treatment.",
+  "trial": "prima",
+  "n": 728,
+  "containedIn": "prima-itt",
+  "overlapsWith": [
+   "prima-hrd",
+   "prima-negative"
+  ]
+ },
+ {
+  "id": "icon7-itt",
+  "description": "ICON7, newly diagnosed disease including high-risk early stages. Randomized before chemotherapy.",
+  "trial": "gog-0218-icon7",
+  "n": 1528
+ },
+ {
+  "id": "icon7-high",
+  "description": "ICON7, stage IV, inoperable stage III or stage III with more than 1 cm residual disease.",
+  "trial": "gog-0218-icon7",
+  "n": 502,
+  "containedIn": "icon7-itt"
+ },
+ {
+  "id": "gog218-itt",
+  "description": "GOG-0218, incompletely resected stage III or stage IV disease, all three arms.",
+  "trial": "gog-0218-icon7",
+  "n": 1873
+ },
+ {
+  "id": "gog218-throughout",
+  "description": "GOG-0218, concurrent and maintenance bevacizumab versus placebo arms only.",
+  "trial": "gog-0218-icon7",
+  "n": 1248,
+  "containedIn": "gog218-itt"
+ },
+ {
+  "id": "gog218-kelim",
+  "description": "GOG-0218, concurrent and maintenance versus placebo arms with assessable CA-125 kinetics in the landmark analysis.",
+  "trial": "gog-0218-icon7",
+  "containedIn": "gog218-throughout"
+ }
+]

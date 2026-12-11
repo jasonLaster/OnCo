@@ -1026,5 +1026,157 @@
    }
   ],
   "asOf": "2026-12-10"
+ },
+ "paper-precision-mri-targeted-biopsy-nejm-2018": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 500,
+  "trials": [
+   "precision-mri"
+  ],
+  "technologies": [
+   "mp-mri",
+   "prostate-fusion-biopsy-systems"
+  ],
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 500
+   },
+   {
+    "stage": "Assigned to MRI strategy",
+    "n": 252
+   },
+   {
+    "stage": "Assigned to standard biopsy",
+    "n": 248
+   }
+  ],
+  "links": [
+   {
+    "label": "New England Journal of Medicine",
+    "url": "https://doi.org/10.1056/NEJMoa1801993"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29552975/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9084630/"
+   }
+  ],
+  "asOf": "2026-12-11"
+ },
+ "paper-stampede-plos-med-2022-update": {
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 2061,
+  "trials": [
+   "stampede"
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "terms": [
+   "radiotherapy"
+  ],
+  "tldr": "With longer follow-up, prostate radiotherapy improved survival in the low-burden metastatic subgroup. There was little difference in average quality of life over the first two years, with lower scores at week 12 in the radiotherapy group.",
+  "summary": "Long-term follow-up of the randomized STAMPEDE comparison of standard care with or without prostate radiotherapy. Metastatic burden was assigned by central review of conventional staging imaging. Outcomes included survival, two local-event composites and repeated EORTC QLQ-C30 scores. The quality-of-life analyses estimated average scores among survivors, an alternative with visits after death scored zero, and visit-specific differences in patients with complete scores.",
+  "findings": [
+   "Adjusted overall survival hazard ratios were 0.64 in the low-burden group and 1.11 in the high-burden group.",
+   "At week 12 the baseline-adjusted global quality-of-life difference was 2.9 points lower with radiotherapy.",
+   "Symptomatic local event-free survival included prostate cancer death. It was the only event for 789 participants."
+  ],
+  "whatItMeans": "The long-term survival results support the earlier low-burden subgroup finding. The two quality-of-life averages answer different questions about how death contributes to the scores.",
+  "caveats": [
+   "Metastatic burden was classified on conventional staging imaging. The trial was open label, and quality-of-life scores were missing at some visits.",
+   "Weekly or daily radiotherapy schedules were nominated before randomization. Comparing the schedule estimates directly does not establish which schedule works better."
+  ],
+  "links": [
+   {
+    "label": "PLOS Medicine",
+    "url": "https://doi.org/10.1371/journal.pmed.1003998"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35671327/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9173627/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00268476",
+    "url": "https://clinicaltrials.gov/study/NCT00268476"
+   }
+  ],
+  "asOf": "2026-12-11"
+ },
+ "paper-protect-bju-int-2026-update": {
+  "paperType": "observational",
+  "studyRole": "biomarker-substudy",
+  "trials": [
+   "protect"
+  ],
+  "cancers": [
+   "prostate"
+  ],
+  "participants": 480,
+  "sampleFlow": [
+   {
+    "stage": "Underwent prostatectomy",
+    "n": 761
+   },
+   {
+    "stage": "Central review material available",
+    "n": 512
+   },
+   {
+    "stage": "Treatment-received analysis with follow-up",
+    "n": 480
+   },
+   {
+    "stage": "Assigned to and received upfront prostatectomy",
+    "n": 266
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Cribriform morphology in prostatectomy specimen",
+    "method": "Blinded central histopathology under the 2019 ISUP criteria",
+    "specimen": "Radical prostatectomy tissue",
+    "reader": "central",
+    "positivity": "Any invasive cribriform or intraductal cribriform architecture",
+    "cutoffBasis": "qualitative"
+   }
+  ],
+  "tldr": "All metastases or prostate cancer deaths in the reviewed surgical cohort occurred in men with cribriform-positive pathology. Events concentrated in those with higher grade or seminal vesicle invasion.",
+  "summary": "Retrospective secondary analysis of ProtecT participants treated with prostatectomy. Blinded genitourinary pathologists reviewed available surgical specimens. The primary analysis followed participants randomized to and receiving upfront surgery. A second analysis included men who received surgery regardless of original allocation. Cumulative incidence accounted for competing risks.",
+  "whatItMeans": "The analysis identifies a higher-risk pathology group among men who had prostatectomy. Its pathology comparisons are observational.",
+  "caveats": [
+   "Central review material was unavailable for some surgical patients. Event counts were small.",
+   "No randomized comparison of postsurgical therapy by cribriform status was performed."
+  ],
+  "links": [
+   {
+    "label": "BJU International",
+    "url": "https://doi.org/10.1111/bju.70261"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41896701/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13168917/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02044172",
+    "url": "https://clinicaltrials.gov/study/NCT02044172"
+   }
+  ],
+  "asOf": "2026-12-11"
  }
 }

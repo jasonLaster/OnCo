@@ -7,11 +7,13 @@ import readings from "./prostate-fulltext-readings.json";
 const papers = () => graph().kind("paper");
 const byPmid = (pmid: string) => papers().find(p => p.pmid === pmid)!;
 const pmids = () => [...prostateFulltextPapers.map(p => p.pmid!), ...Object.keys(readings).map(id => graph().must(id) as { pmid?: string }).map(p => p.pmid!)];
+const followUpPmids = new Set(["29552975", "35671327", "41896701", "38440792", "39031642"]);
 
 describe("prostate papers read in full", () => {
-  it("is twenty-five distinct papers, each with results on its page record", () => {
+  it("retains the original twenty-five papers and attaches the five follow-ups to their own records", () => {
     const all = pmids();
-    expect(new Set(all).size).toBe(25);
+    expect(new Set(all.filter(pmid => !followUpPmids.has(pmid))).size).toBe(25);
+    expect(new Set(all.filter(pmid => followUpPmids.has(pmid)))).toEqual(followUpPmids);
     for (const pmid of all) {
       expect(paperResults[pmid]?.length, pmid).toBeGreaterThan(0);
       expect(byPmid(pmid).reportedResults?.length, pmid).toBe(paperResults[pmid].length);
@@ -97,5 +99,59 @@ describe("prostate papers read in full", () => {
       ],
     });
     expect(result?.source.text).toContain("53. 4 (8.2)");
+  });
+
+  it("keeps PRECISION's randomized diagnostic strategies and analysis populations distinct", () => {
+    const paper = byPmid("29552975");
+    const detection = paper.reportedResults?.filter(
+      r => r.kind === "observed-proportion" && r.endpoint === "Detection of clinically significant prostate cancer",
+    );
+    expect(paper.id).toBe("paper-precision-mri-targeted-biopsy-nejm-2018");
+    expect(detection).toMatchObject([
+      { analysisSet: "intention-to-treat", groupBasis: "assigned-strategy", groups: [{ denominator: 252 }, { denominator: 248 }] },
+      { analysisSet: "modified-intention-to-treat", groups: [{ denominator: 245 }, { denominator: 235 }] },
+      { analysisSet: "per-protocol", groups: [{ denominator: 235 }, { denominator: 227 }] },
+    ]);
+  });
+
+  it("separates the STAMPEDE quality-of-life estimands and retains the 91-month survival horizon", () => {
+    const results = byPmid("35671327").reportedResults;
+    const qualityOfLife = results?.filter(r => r.kind === "continuous-summary" && r.endpoint.startsWith("Global quality of life"));
+    expect(qualityOfLife).toMatchObject([
+      { endpoint: "Global quality of life, among survivors", difference: { value: -0.8 } },
+      { endpoint: "Global quality of life, death assigned zero", difference: { value: 1.3 } },
+    ]);
+    expect(results).toContainEqual(expect.objectContaining({
+      kind: "restricted-mean-time",
+      endpoint: "Overall survival",
+      subgroup: expect.objectContaining({ definition: "Low metastatic burden" }),
+      restriction: { value: 91, unit: "months" },
+    }));
+  });
+
+  it("retains the ProtecT biopsy-label and MOMENTUM completion-count discrepancies", () => {
+    const protect = byPmid("41896701").reportedResults?.find(
+      r => r.kind === "diagnostic-accuracy" && r.source.location === "Supplementary Table 4",
+    );
+    expect(protect).toMatchObject({
+      test: "Systematic prostate biopsy",
+      counts: { truePositive: 9, falsePositive: 7, trueNegative: 95, falseNegative: 8 },
+      sourceConflict: { text: expect.stringContaining("targeted biopsy") },
+    });
+    const momentum = byPmid("38440792").reportedResults?.find(
+      r => r.kind === "observed-proportion" && r.endpoint === "EQ-5D-5L questionnaire completion",
+    );
+    expect(momentum).toMatchObject({
+      groups: [{ denominator: 47, numerator: 10 }],
+      sourceConflict: { text: expect.stringContaining("n = 21") },
+    });
+  });
+
+  it("distinguishes the observed and imputed VISION skeletal-event correlations", () => {
+    const correlations = byPmid("39031642").reportedResults?.filter(r => r.kind === "correlation");
+    expect(correlations).toMatchObject([
+      { population: expect.stringContaining("observed data"), value: 0.8, source: { location: expect.stringContaining("Figure 3A") } },
+      { population: expect.stringContaining("imputed data"), value: 0.3, source: { location: expect.stringContaining("Figure 3B") } },
+    ]);
   });
 });

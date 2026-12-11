@@ -1010,5 +1010,140 @@
   "trials": [
    "nct03362359"
   ]
+ },
+ {
+  "id": "paper-momentum-mri-guided-radiotherapy-20-fractions-ctro-2024",
+  "kind": "paper",
+  "name": "MRI-guided radiotherapy in twenty fractions for localised prostate cancer; results from the MOMENTUM study",
+  "asOf": "2026-12-11",
+  "pmid": "38440792",
+  "journal": "Clinical and translational radiation oncology",
+  "year": 2024,
+  "doi": "10.1016/j.ctro.2024.100742",
+  "authors": "Sritharan K, Daamen L, Pathmanathan A, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 140,
+  "cancers": [
+   "prostate",
+   "prostate-intermediate-risk",
+   "prostate-high-risk"
+  ],
+  "technologies": [
+   "mr-linac"
+  ],
+  "terms": [
+   "radiotherapy"
+  ],
+  "tldr": "The MOMENTUM registry documents PSA, adverse effects and quality of life after 20 fractions of MR-guided radiotherapy for localized prostate cancer.",
+  "summary": "The multicentre observational analysis followed 140 patients receiving moderately hypofractionated MR-guided radiotherapy. CTCAE v5.0 adverse events, PSA and optional EORTC and EQ-5D-5L questionnaires were collected at scheduled visits. Five sites entered data prospectively. A sixth entered most data retrospectively after the measurements were collected on paper.",
+  "findings": [
+   "Median PSA was 7.6 ng/mL at baseline and 0.38 ng/mL at 12 months in the Table 2 visit summaries.",
+   "Mean paired change in global quality of life was 11.4 points lower at six months in Supplementary Table 6.",
+   "At 24 months Supplementary Table 5 gives 10 EQ-5D-5L responses and 21 percent completion. The Results paragraph prints 21 responses and 21 percent completion."
+  ],
+  "whatItMeans": "This series describes the course after MR-guided radiotherapy at the participating centers. Its outcomes cannot establish comparative benefit over CT-guided radiotherapy.",
+  "caveats": [
+   "Visit data were missing, and the number of questionnaire responses was small. The first post-treatment assessment was at three months.",
+   "Androgen deprivation was used in part of the cohort, and PSA can reflect both treatments."
+  ],
+  "sampleFlow": [
+   {
+    "stage": "Enrolled for radical treatment",
+    "n": 146
+   },
+   {
+    "stage": "Final analysis",
+    "n": 140
+   },
+   {
+    "stage": "Consented to additional quality-of-life data",
+    "n": 85
+   }
+  ],
+  "links": [
+   {
+    "label": "Clinical and Translational Radiation Oncology",
+    "url": "https://doi.org/10.1016/j.ctro.2024.100742"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38440792/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10909700/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04075305",
+    "url": "https://clinicaltrials.gov/study/NCT04075305"
+   }
+  ]
+ },
+ {
+  "id": "paper-vision-rpfs-correlations-cancer-2024",
+  "kind": "paper",
+  "name": "Correlation analyses of radiographic progression-free survival with clinical and health-related quality of life outcomes in metastatic castration-resistant prostate cancer: Analysis of the phase 3 VISION trial",
+  "asOf": "2026-12-11",
+  "pmid": "39031642",
+  "journal": "Cancer",
+  "year": 2024,
+  "doi": "10.1002/cncr.35438",
+  "authors": "Morris MJ, de Bono J, Nagarajah J, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 831,
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "pluvicto"
+  ],
+  "trials": [
+   "vision"
+  ],
+  "tldr": "In this exploratory VISION analysis, radiographic progression-free survival tracked overall survival more closely than it tracked quality of life or skeletal events without death.",
+  "summary": "The VISION investigators correlated progression, survival and patient-reported outcomes within their randomized study using an iterative multiple-imputation copula approach with bootstrapped intervals. They checked sensitivity using two Spearman rank approaches for censored time-to-event data. The full analysis set supported overall survival, while the report also identifies a later progression-free survival analysis set.",
+  "findings": [
+   "Radiographic progression-free survival and overall survival had a reported correlation of at least 0.7. The progression endpoint included death from any cause.",
+   "The overall survival correlation was 0.8 for observed skeletal-event data including death and 0.3 for imputed data with deaths censored.",
+   "Patient-reported deterioration was scored separately from progression or death. FACT-P total score deterioration meant a decrease of at least 10 points."
+  ],
+  "whatItMeans": "The analysis measures patient-level associations within VISION. The agreement between survival and a progression endpoint that includes death needs that shared component in view.",
+  "caveats": [
+   "The analysis was exploratory. Early dropout, censoring and missing patient-reported assessments limit the estimates.",
+   "The findings do not establish trial-level surrogacy or show how the same correlations would behave in another treatment setting."
+  ],
+  "cohorts": [
+   {
+    "name": "Full analysis set",
+    "role": "reanalysis",
+    "n": 831
+   },
+   {
+    "name": "Progression-free survival full analysis set",
+    "role": "reanalysis",
+    "n": 581
+   }
+  ],
+  "links": [
+   {
+    "label": "Cancer",
+    "url": "https://doi.org/10.1002/cncr.35438"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39031642/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11851234/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03511664",
+    "url": "https://clinicaltrials.gov/study/NCT03511664"
+   }
+  ]
  }
 ]

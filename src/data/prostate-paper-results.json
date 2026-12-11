@@ -26666,5 +26666,3089 @@
     "text": "21/94 HR = 0·69, 95% CI 0·29 – 1·67"
    }
   }
+ ],
+ "29552975": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "abstract",
+    "text": "Clinically significant cancer was detected in 95 men (38%) in the MRI-targeted biopsy group, as compared with 64 of 248 (26%) in the standard-biopsy group (adjusted difference, 12 percentage points; 95% confidence interval [CI], 4 to 20; P=0.005).",
+    "location": "Abstract; also Table 2"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 95,
+     "denominator": 252
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 64,
+     "denominator": 248
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "endpointDefinition": "Gleason 3+4 or higher in a biopsy core.",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "difference": {
+    "percentagePoints": 12,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4,
+     "upper": 20
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "testType": "superiority"
+   },
+   "context": {
+    "text": "if the lower boundary of the two-sided 95% confidence interval for the difference in the rates of detection of clinically significant cancer in the MRI-targeted biopsy group relative to the standard-biopsy group was greater than −5 percentage points, then MRI, with or without targeted biopsy, would be deemed to be noninferior. Furthermore, if the lower boundary was greater than zero, superiority would be claimed.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Modified intention-to-treat analysis — no./total no. (%) | 95/245 (39) | 64/235 (27) | 12 (3 to 20) | 0.007"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 95,
+     "denominator": 245
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 64,
+     "denominator": 235
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "endpointDefinition": "Gleason 3+4 or higher in a biopsy core.",
+   "analysis": "primary",
+   "analysisSet": "modified-intention-to-treat",
+   "difference": {
+    "percentagePoints": 12,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 3,
+     "upper": 20
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.007
+   },
+   "context": {
+    "text": "if the lower boundary of the two-sided 95% confidence interval for the difference in the rates of detection of clinically significant cancer in the MRI-targeted biopsy group relative to the standard-biopsy group was greater than −5 percentage points, then MRI, with or without targeted biopsy, would be deemed to be noninferior. Furthermore, if the lower boundary was greater than zero, superiority would be claimed.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Per-protocol analysis — no./total no. (%) | 92/235 (39) | 62/227 (27) | 12 (3 to 20) | 0.007"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 92,
+     "denominator": 235
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 62,
+     "denominator": 227
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "endpointDefinition": "Gleason 3+4 or higher in a biopsy core.",
+   "analysis": "primary",
+   "analysisSet": "per-protocol",
+   "difference": {
+    "percentagePoints": 12,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 3,
+     "upper": 20
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.007
+   },
+   "context": {
+    "text": "if the lower boundary of the two-sided 95% confidence interval for the difference in the rates of detection of clinically significant cancer in the MRI-targeted biopsy group relative to the standard-biopsy group was greater than −5 percentage points, then MRI, with or without targeted biopsy, would be deemed to be noninferior. Furthermore, if the lower boundary was greater than zero, superiority would be claimed.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Detection of Gleason 3+3 prostate cancer",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Clinically insignificant cancer — no. (%) | 23 (9) | 55 (22) | −13 (−19 to −7) | <0.001"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 23,
+     "denominator": 252
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 55,
+     "denominator": 248
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "difference": {
+    "percentagePoints": -13,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -19,
+     "upper": -7
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "context": {
+    "location": "Table 2 arm headers",
+    "text": "Outcome | MRI-Targeted Biopsy Group(N = 252) | Standard-Biopsy Group(N = 248) | Difference† | P Value"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Biopsy omitted after a negative MRI",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "full-text",
+    "location": "Results, Diagnostic Tests",
+    "text": "A total of 71 of 252 participants (28%) in the MRI-targeted biopsy group had a result on multiparametric MRI that was not suggestive of prostate cancer (PI-RADS v2 score, ≤2), and so they did not undergo biopsy. Among the participants with a positive result on multiparametric MRI, 51 of 175 (29%) had a PI-RADS v2 score of 3, 70 (40%) had a score of 4, and 54 (31%) had a score of 5 (Table S8 in the Supplementary Appendix). The remaining 6 men did not complete the MRI assessment (Fig. 1). Among the participants who underwent biopsy, a median of 4 biopsy cores were obtained in the MRI-targeted biopsy group, as compared with a median of 12 cores in the standard-biopsy group (Table S9 in the Supplementary Appendix)."
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 71,
+     "denominator": 252
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "PI-RADS v2 score at most 2."
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "No prostate biopsy for any reason",
+   "assessment": "Initial diagnostic workup",
+   "population": "Biopsy-naive men with clinical suspicion of prostate cancer",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Men who did not undergo biopsy — no. (%)‖ | 78 (31) | 16 (6) | — | —"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 78,
+     "denominator": 252
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 16,
+     "denominator": 248
+    }
+   ],
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "location": "Table 2 arm headers",
+    "text": "Outcome | MRI-Targeted Biopsy Group(N = 252) | Standard-Biopsy Group(N = 248) | Difference† | P Value"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Cancer-positive biopsy cores",
+   "assessment": "Initial biopsy",
+   "population": "Cores from men who underwent biopsy",
+   "analysisUnit": "specimens",
+   "groupBasis": "assigned-strategy",
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "numerator": 422,
+     "denominator": 967
+    },
+    {
+     "group": "Standard transrectal ultrasound-guided biopsy",
+     "numerator": 515,
+     "denominator": 2788
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Core positive for cancer — no./total no. of cores (%) | 422/967 (44) | 515/2788 (18) | — | —"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Targeted biopsy",
+   "population": "Men with a positive MRI in the MRI strategy arm",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "PI-RADS v2 score 3",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "percent": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results and Figure 3",
+    "text": "A greater percentage of cores were positive for cancer in the MRI-targeted biopsy group (422 of 967 cores [44%]) than in the standard-biopsy group (515 of 2788 [18%]). Among men with a positive result on MRI, the percentage of men with clinically significant cancer was highest among participants with a PI-RADS v2 score of 5 (83%), followed by those with a score of 4 (60%) and those with a score of 3 (12%). Conversely, the percentage of men without cancer was highest among participants with a PI-RADS v2 score of 3 (67%), followed by those with a score of 4 (31%) and those with a score of 5 (6%) (Fig. 3)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Targeted biopsy",
+   "population": "Men with a positive MRI in the MRI strategy arm",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "PI-RADS v2 score 4",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "percent": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results and Figure 3",
+    "text": "A greater percentage of cores were positive for cancer in the MRI-targeted biopsy group (422 of 967 cores [44%]) than in the standard-biopsy group (515 of 2788 [18%]). Among men with a positive result on MRI, the percentage of men with clinically significant cancer was highest among participants with a PI-RADS v2 score of 5 (83%), followed by those with a score of 4 (60%) and those with a score of 3 (12%). Conversely, the percentage of men without cancer was highest among participants with a PI-RADS v2 score of 3 (67%), followed by those with a score of 4 (31%) and those with a score of 5 (6%) (Fig. 3)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Detection of clinically significant prostate cancer",
+   "assessment": "Targeted biopsy",
+   "population": "Men with a positive MRI in the MRI strategy arm",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "PI-RADS v2 score 5",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "MRI strategy",
+     "percent": 83
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results and Figure 3",
+    "text": "A greater percentage of cores were positive for cancer in the MRI-targeted biopsy group (422 of 967 cores [44%]) than in the standard-biopsy group (515 of 2788 [18%]). Among men with a positive result on MRI, the percentage of men with clinically significant cancer was highest among participants with a PI-RADS v2 score of 5 (83%), followed by those with a score of 4 (60%) and those with a score of 3 (12%). Conversely, the percentage of men without cancer was highest among participants with a PI-RADS v2 score of 3 (67%), followed by those with a score of 4 (31%) and those with a score of 5 (6%) (Fig. 3)."
+   }
+  }
+ ],
+ "35671327": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.9,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.01
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "OS | All patients | 0.90 (0.81 to 1.01) | 0.90 (0.81 to 1.01) | 42% | 45% | 52.9 | 55.5 | 2.5 (−0.2 to 5.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 42
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 45
+    }
+   ],
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "OS | All patients | 0.90 (0.81 to 1.01) | 0.90 (0.81 to 1.01) | 42% | 45% | 52.9 | 55.5 | 2.5 (−0.2 to 5.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 52.9
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 55.5
+    }
+   ],
+   "difference": {
+    "value": 2.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.2,
+     "upper": 5.2
+    }
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "OS | All patients | 0.90 (0.81 to 1.01) | 0.90 (0.81 to 1.01) | 42% | 45% | 52.9 | 55.5 | 2.5 (−0.2 to 5.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.64,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.79
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.64 (0.52 to 0.79) | 0.66 (0.54 to 0.82) | 53% | 65% | 60.6 | 69.0 | 8.4 (4.5 to 12.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 53
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 65
+    }
+   ],
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.64 (0.52 to 0.79) | 0.66 (0.54 to 0.82) | 53% | 65% | 60.6 | 69.0 | 8.4 (4.5 to 12.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 60.6
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 69
+    }
+   ],
+   "difference": {
+    "value": 8.4,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4.5,
+     "upper": 12.2
+    }
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.64 (0.52 to 0.79) | 0.66 (0.54 to 0.82) | 53% | 65% | 60.6 | 69.0 | 8.4 (4.5 to 12.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 1.11,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.28
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.11 (0.96 to 1.28) | 1.08 (0.94 to 1.25) | 35% | 30% | 47.7 | 45.5 | −2.2 (−5.7 to 1.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 35
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 30
+    }
+   ],
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.11 (0.96 to 1.28) | 1.08 (0.94 to 1.25) | 35% | 30% | 47.7 | 45.5 | −2.2 (−5.7 to 1.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 47.7
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 45.5
+    }
+   ],
+   "difference": {
+    "value": -2.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -5.7,
+     "upper": 1.2
+    }
+   },
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.11 (0.96 to 1.28) | 1.08 (0.94 to 1.25) | 35% | 30% | 47.7 | 45.5 | −2.2 (−5.7 to 1.2)"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.92,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.04
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Prostate cancer–specific survival * | All patients | 0.92 (0.81 to 1.04) | 0.92 (0.81 to 1.04) | 49% | 51% | 57.6 | 59.5 | 1.9 (−1.1 to 5.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 49
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 51
+    }
+   ],
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Prostate cancer–specific survival * | All patients | 0.92 (0.81 to 1.04) | 0.92 (0.81 to 1.04) | 49% | 51% | 57.6 | 59.5 | 1.9 (−1.1 to 5.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 57.6
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 59.5
+    }
+   ],
+   "difference": {
+    "value": 1.9,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.1,
+     "upper": 5
+    }
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Prostate cancer–specific survival * | All patients | 0.92 (0.81 to 1.04) | 0.92 (0.81 to 1.04) | 49% | 51% | 57.6 | 59.5 | 1.9 (−1.1 to 5.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.62,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.79
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.79) | 0.64 (0.50 to 0.81) | 62% | 72% | 65.7 | 73.7 | 8.0 (4.0 to 12.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 62
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 72
+    }
+   ],
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.79) | 0.64 (0.50 to 0.81) | 62% | 72% | 65.7 | 73.7 | 8.0 (4.0 to 12.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 65.7
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 73.7
+    }
+   ],
+   "difference": {
+    "value": 8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4,
+     "upper": 12
+    }
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.79) | 0.64 (0.50 to 0.81) | 62% | 72% | 65.7 | 73.7 | 8.0 (4.0 to 12.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 1.12,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.31
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.12 (0.96 to 1.31) | 1.10 (0.94 to 1.28) | 41% | 35% | 51.8 | 49.0 | −2.8 (−6.6 to 1.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 41
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 35
+    }
+   ],
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.12 (0.96 to 1.31) | 1.10 (0.94 to 1.28) | 41% | 35% | 51.8 | 49.0 | −2.8 (−6.6 to 1.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 51.8
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 49
+    }
+   ],
+   "difference": {
+    "value": -2.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -6.6,
+     "upper": 1
+    }
+   },
+   "endpoint": "Prostate cancer-specific survival",
+   "endpointDefinition": "Time from randomization to death attributed to prostate cancer. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.12 (0.96 to 1.31) | 1.10 (0.94 to 1.28) | 41% | 35% | 51.8 | 49.0 | −2.8 (−6.6 to 1.0)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 1,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.13
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "SLEFS # | All patients | 1.00 (0.90 to 1.13) | 1.00 (0.90 to 1.12) | 39% | 40% | 49.2 | 48.9 | −0.3 (−3.5 to 2.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 39
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 40
+    }
+   ],
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "SLEFS # | All patients | 1.00 (0.90 to 1.13) | 1.00 (0.90 to 1.12) | 39% | 40% | 49.2 | 48.9 | −0.3 (−3.5 to 2.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 49.2
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 48.9
+    }
+   ],
+   "difference": {
+    "value": -0.3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -3.5,
+     "upper": 2.8
+    }
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "SLEFS # | All patients | 1.00 (0.90 to 1.13) | 1.00 (0.90 to 1.12) | 39% | 40% | 49.2 | 48.9 | −0.3 (−3.5 to 2.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.72,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.88
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.72 (0.59 to 0.88) | 0.73 (0.60 to 0.90) | 46% | 58% | 54.5 | 61.8 | 7.2 (2.5 to 11.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 46
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 58
+    }
+   ],
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.72 (0.59 to 0.88) | 0.73 (0.60 to 0.90) | 46% | 58% | 54.5 | 61.8 | 7.2 (2.5 to 11.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 54.5
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 61.8
+    }
+   ],
+   "difference": {
+    "value": 7.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.5,
+     "upper": 11.9
+    }
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.72 (0.59 to 0.88) | 0.73 (0.60 to 0.90) | 46% | 58% | 54.5 | 61.8 | 7.2 (2.5 to 11.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 1.23,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.06,
+    "upper": 1.42
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.23 (1.06 to 1.42) | 1.21 (1.05 to 1.40) | 33% | 26% | 45.1 | 39.4 | −5.8 (−9.7 to −1.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 33
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 26
+    }
+   ],
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.23 (1.06 to 1.42) | 1.21 (1.05 to 1.40) | 33% | 26% | 45.1 | 39.4 | −5.8 (−9.7 to −1.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 45.1
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 39.4
+    }
+   ],
+   "difference": {
+    "value": -5.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -9.7,
+     "upper": -1.9
+    }
+   },
+   "endpoint": "Symptomatic local event-free survival",
+   "endpointDefinition": "First local intervention, acute kidney injury, urinary tract infection, urinary tract obstruction, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.23 (1.06 to 1.42) | 1.21 (1.05 to 1.40) | 33% | 26% | 45.1 | 39.4 | −5.8 (−9.7 to −1.9)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.94,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.83,
+    "upper": 1.06
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "LIFS # | All patients | 0.94 (0.83 to 1.06) | 0.93 (0.83 to 1.05) | 44% | 47% | 53.5 | 55.1 | 1.6 (−1.5 to 4.7)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 44
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 47
+    }
+   ],
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "LIFS # | All patients | 0.94 (0.83 to 1.06) | 0.93 (0.83 to 1.05) | 44% | 47% | 53.5 | 55.1 | 1.6 (−1.5 to 4.7)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 53.5
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 55.1
+    }
+   ],
+   "difference": {
+    "value": 1.6,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.5,
+     "upper": 4.7
+    }
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization.",
+   "endpointType": "clinical",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "LIFS # | All patients | 0.94 (0.83 to 1.06) | 0.93 (0.83 to 1.05) | 44% | 47% | 53.5 | 55.1 | 1.6 (−1.5 to 4.7)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 0.62,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.77
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.77) | 0.63 (0.50 to 0.78) | 54% | 67% | 59.7 | 69.1 | 9.5 (5.2 to 13.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 54
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 67
+    }
+   ],
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.77) | 0.63 (0.50 to 0.78) | 54% | 67% | 59.7 | 69.1 | 9.5 (5.2 to 13.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 59.7
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 69.1
+    }
+   ],
+   "difference": {
+    "value": 9.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 5.2,
+     "upper": 13.8
+    }
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Low metastatic burden | 0.62 (0.49 to 0.77) | 0.63 (0.50 to 0.78) | 54% | 67% | 59.7 | 69.1 | 9.5 (5.2 to 13.8)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "estimate": 1.18,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.01,
+    "upper": 1.37
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Nodal involvement",
+     "WHO performance status",
+     "Regular aspirin or NSAID use",
+     "Planned standard-of-care docetaxel"
+    ],
+    "stratifiedBy": [
+     "Randomization time period"
+    ]
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.18 (1.01 to 1.37) | 1.16 (1.00 to 1.34) | 38% | 32% | 49.0 | 44.7 | −4.4 (−8.4 to −0.4)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "percent": 38
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "percent": 32
+    }
+   ],
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.18 (1.01 to 1.37) | 1.16 (1.00 to 1.34) | 38% | 32% | 49.0 | 44.7 | −4.4 (−8.4 to −0.4)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Event free at 5 years+ | RMST+",
+    "location": "Table 2 column headings"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "restriction": {
+    "value": 91,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Standard care",
+     "mean": 49
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "mean": 44.7
+    }
+   ],
+   "difference": {
+    "value": -4.4,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -8.4,
+     "upper": -0.4
+    }
+   },
+   "endpoint": "Local intervention-free survival",
+   "endpointDefinition": "First recorded TURP, ureteric stent, bowel obstruction surgery, urinary catheter, nephrostomy, colostomy, or prostate cancer death from randomization. Metastatic burden evaluated on conventional staging scans using the CHAARTED definition.",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "High metastatic burden | 1.18 (1.01 to 1.37) | 1.16 (1.00 to 1.34) | 38% | 32% | 49.0 | 44.7 | −4.4 (−8.4 to −0.4)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Estimates from Cox models adjusting for age, nodal involvement, WHO performance status, regular aspirin or NSAID use, and planned SOC docetaxel at randomisation, stratified by randomisation time period.^Estimates from unadjusted, unstratified Cox models.+Survival probabilities and RMST estimates are taken from FPMs with t-star = 91 months.",
+    "location": "Table 2 footnotes"
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Global quality of life, among survivors",
+   "endpointType": "patient-reported",
+   "measure": "Global quality of life",
+   "measureUnit": "percent of score scale",
+   "timepoint": "Average over the first 2 years",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global quality of life",
+    "higherIsBetter": true
+   },
+   "analysis": "secondary",
+   "missingData": "Observed and multiply imputed values among survivors at each visit.",
+   "groups": [
+    {
+     "group": "Standard care",
+     "summary": {
+      "statistic": "mean",
+      "value": 73.2
+     }
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 72.4
+     }
+    }
+   ],
+   "difference": {
+    "value": -0.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -2.5,
+     "upper": 0.9
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.349
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Quality of life, and Table 5",
+    "text": "There was no evidence of a difference in QoL scores over time between the allocated treatment groups. Average Global QoL in the first 2 years after randomisation across all patients was 73.2% SOC and 72.4% SOC+RT; absolute difference −0.8% (95% CI −2.5% to 0.9%), p = 0.349 (partly conditional analysis) (Table 5, S3 Fig). When including patients who had died prior to an assessment as having a Global QoL score of 0% at that assessment, average Global QoL was 60.3% SOC versus 61.6% SOC+RT; absolute difference 1.3% (95% CI -1.1% to 3.8%), p = 0.287 (composite outcome analysis) (Table 5, S4 Fig)."
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Global quality of life, death assigned zero",
+   "endpointType": "patient-reported",
+   "measure": "Global quality of life",
+   "measureUnit": "percent of score scale",
+   "timepoint": "Average over the first 2 years",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global quality of life",
+    "higherIsBetter": true
+   },
+   "analysis": "secondary",
+   "missingData": "Living patients with missing values were imputed. All visits after death were assigned a score of zero.",
+   "groups": [
+    {
+     "group": "Standard care",
+     "summary": {
+      "statistic": "mean",
+      "value": 60.3
+     }
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 61.6
+     }
+    }
+   ],
+   "difference": {
+    "value": 1.3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.1,
+     "upper": 3.8
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.287
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Quality of life, and Table 5",
+    "text": "There was no evidence of a difference in QoL scores over time between the allocated treatment groups. Average Global QoL in the first 2 years after randomisation across all patients was 73.2% SOC and 72.4% SOC+RT; absolute difference −0.8% (95% CI −2.5% to 0.9%), p = 0.349 (partly conditional analysis) (Table 5, S3 Fig). When including patients who had died prior to an assessment as having a Global QoL score of 0% at that assessment, average Global QoL was 60.3% SOC versus 61.6% SOC+RT; absolute difference 1.3% (95% CI -1.1% to 3.8%), p = 0.287 (composite outcome analysis) (Table 5, S4 Fig)."
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "QLQ-C30 summary score, among survivors",
+   "endpointType": "patient-reported",
+   "measure": "QLQ-C30 summary score",
+   "measureUnit": "percent of score scale",
+   "timepoint": "Average over the first 2 years",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "QLQ-C30 summary score",
+    "higherIsBetter": true
+   },
+   "analysis": "secondary",
+   "missingData": "Observed and multiply imputed values among survivors at each visit.",
+   "groups": [
+    {
+     "group": "Standard care",
+     "summary": {
+      "statistic": "mean",
+      "value": 85.4
+     }
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 84.2
+     }
+    }
+   ],
+   "difference": {
+    "value": -1.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -2.4,
+     "upper": 0
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.05
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Quality of life, and Table 5",
+    "text": "Average QLQ-30 Summary Score in the first 2 years across all patients was 85.4% SOC and 84.2% SOC+RT; absolute difference −1.2% (95% CI −2.4% to 0.0%), p = 0.050 (partly conditional analysis) (Table 5, S5 Fig). When assuming a value of 0% for assessments after a patient had died, average Summary Score was 70.6% SOC and 71.7% SOC+RT; absolute difference 1.2% (95% CI −1.3% to 3.6%), p = 0.365 (composite outcome analysis) (Table 5, S6 Fig)."
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "QLQ-C30 summary score, death assigned zero",
+   "endpointType": "patient-reported",
+   "measure": "QLQ-C30 summary score",
+   "measureUnit": "percent of score scale",
+   "timepoint": "Average over the first 2 years",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "QLQ-C30 summary score",
+    "higherIsBetter": true
+   },
+   "analysis": "secondary",
+   "missingData": "Living patients with missing values were imputed. All visits after death were assigned a score of zero.",
+   "groups": [
+    {
+     "group": "Standard care",
+     "summary": {
+      "statistic": "mean",
+      "value": 70.6
+     }
+    },
+    {
+     "group": "Standard care plus prostate radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 71.7
+     }
+    }
+   ],
+   "difference": {
+    "value": 1.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.3,
+     "upper": 3.6
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.365
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, Quality of life, and Table 5",
+    "text": "Average QLQ-30 Summary Score in the first 2 years across all patients was 85.4% SOC and 84.2% SOC+RT; absolute difference −1.2% (95% CI −2.4% to 0.0%), p = 0.050 (partly conditional analysis) (Table 5, S5 Fig). When assuming a value of 0% for assessments after a patient had died, average Summary Score was 70.6% SOC and 71.7% SOC+RT; absolute difference 1.2% (95% CI −1.3% to 3.6%), p = 0.365 (composite outcome analysis) (Table 5, S6 Fig)."
+   },
+   "groupBasis": "assigned-treatment",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "Global quality of life, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 12",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -2.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -4.8,
+    "upper": -1
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 12 weeks | n/a | n/a | −2.9% (−4.8% to −1.0%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "Global quality of life, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 24",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -3.1,
+    "upper": 1.3
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 24 weeks | n/a | n/a | −0.9% (−3.1% to 1.3%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "Global quality of life, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 60",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -1.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -4.1,
+    "upper": 1.3
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 60 weeks | n/a | n/a | −1.4% (−4.1% to 1.3%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "Global quality of life, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 104",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": 1.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -2.4,
+    "upper": 6
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 104 weeks | n/a | n/a | 1.8% (−2.4% to 6.0%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 summary score, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 12",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -3.2,
+    "upper": -0.8
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 12 weeks | n/a | n/a | −2.0% (−3.2% to −0.8%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 summary score, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 24",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -2.3,
+    "upper": 0.4
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 24 weeks | n/a | n/a | −1.0% (−2.3% to 0.4%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 summary score, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 60",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": -1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -2.8,
+    "upper": 0.7
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 60 weeks | n/a | n/a | −1.0% (−2.8% to 0.7%)"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 summary score, cross-sectional analysis",
+   "endpointType": "patient-reported",
+   "instrument": "EORTC QLQ-C30",
+   "measureUnit": "percentage points",
+   "timepoint": "Week 104",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "difference": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -1.8,
+    "upper": 3.6
+   },
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison with baseline and visit scores who survived to the visit",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "context": {
+    "text": "Cross-sectional analyses estimate the difference in average Global Qol/QLQ-30 Summary Score between SOC+RT and SOC treatment groups at the specified scheduled assessment, controlling for response at baseline, in complete cases only (i.e., in patients with outcome data provided at baseline and who have survived and for who outcome data is available at the specified scheduled assessment).",
+    "location": "Table 5 footnote"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": "Cross-sectional: 104 weeks | n/a | n/a | 0.9% (−1.8% to 3.6%)"
+   }
+  }
+ ],
+ "41896701": [
+  {
+   "kind": "landmark-rate",
+   "population": "Assigned to upfront prostatectomy and operated per protocol",
+   "analysis": "primary",
+   "analysisSet": "per-protocol",
+   "landmark": {
+    "value": 15,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Cribriform-positive prostatectomy specimen",
+     "n": 68,
+     "percent": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figures 2 and 3",
+    "text": "In the per‐protocol cohort, all seven instances of metastasis or death from PCa occurred exclusively in the 68/266 (26%) patients with cribriform‐positive disease at RP, corresponding to a 15‐year cumulative incidence of 9% (Fig. 2A). The binary risk was further concentrated within a specific subgroup of 24 cribriform‐positive patients who also had GG ≥3 disease and/or seminal vesicle invasion (SVI; pT3b stage). This subgroup, representing 9% of the cohort, experienced all seven events and therefore had a 23% cumulative incidence of metastatic or lethal disease at 15 years (Fig. 2B). Conversely, no events occurred in the remaining 198/266 (74%) cribriform‐negative patients."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "population": "Assigned to upfront prostatectomy and operated per protocol",
+   "analysis": "primary",
+   "analysisSet": "per-protocol",
+   "landmark": {
+    "value": 15,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Cribriform-positive, Grade Group ≥3 and/or pT3b",
+     "n": 24,
+     "percent": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figures 2 and 3",
+    "text": "In the per‐protocol cohort, all seven instances of metastasis or death from PCa occurred exclusively in the 68/266 (26%) patients with cribriform‐positive disease at RP, corresponding to a 15‐year cumulative incidence of 9% (Fig. 2A). The binary risk was further concentrated within a specific subgroup of 24 cribriform‐positive patients who also had GG ≥3 disease and/or seminal vesicle invasion (SVI; pT3b stage). This subgroup, representing 9% of the cohort, experienced all seven events and therefore had a 23% cumulative incidence of metastatic or lethal disease at 15 years (Fig. 2B). Conversely, no events occurred in the remaining 198/266 (74%) cribriform‐negative patients."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "population": "ProtecT participants who received prostatectomy and had adequate follow-up and a central pathology review",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "landmark": {
+    "value": 15,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Cribriform-positive prostatectomy specimen",
+     "n": 143,
+     "percent": 14
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figures 2 and 3",
+    "text": "To confirm the robustness of our main findings, we repeated the analysis in the full treatment‐received cohort (n = 480) that also included trial participants who underwent RP for reasons such as personal preference or clinical progression on active monitoring. Clinical characteristics of this cohort are presented in Table 2. As in the per‐protocol cohort, all 21 adverse events occurred exclusively among the 143/480 (30%) patients with cribriform‐positive disease at RP, yielding a 15‐year cumulative incidence of 14% (Fig. 3A). Again, the risk was concentrated in 65 cribriform‐positive patients with GG ≥3 and/or pT3b disease (14% of the cohort), whose 15‐year cumulative incidence of adverse events was 27% (Fig. 3B). Only two adverse events occurred in cribriform‐positive patients with GG 2 and ≤pT3a disease, yielding a 15‐year cumulative incidence of 3%. Multivariable analysis confirmed that pT3b stage (hazard ratio [HR] 8.19, 95% CI 2.39–28.10) and GG 3 disease (HR 5.12, 95% CI 1.59–16.40) were the only two independent predictors of adverse outcomes in cribriform‐positive patients in the treatment‐received cohort (P < 0.005 for both; Fig. 3C). Notably, even among cases with any Gleason pattern 5 component, metastatic or lethal disease was only seen in patients whose Gleason pattern 5 was of cribriform morphology (Fig. S1). Allowing for the lack of consistent availability basal cell immunohistochemistry, the distribution of patients with morphologically diagnosed ICC, IDC, and both patterns in the treatment‐received cohort is also provided in Table S5 for descriptive and hypothesis‐generating purposes."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "population": "ProtecT participants who received prostatectomy and had adequate follow-up and a central pathology review",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "landmark": {
+    "value": 15,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Cribriform-positive, Grade Group ≥3 and/or pT3b",
+     "n": 65,
+     "percent": 27
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figures 2 and 3",
+    "text": "To confirm the robustness of our main findings, we repeated the analysis in the full treatment‐received cohort (n = 480) that also included trial participants who underwent RP for reasons such as personal preference or clinical progression on active monitoring. Clinical characteristics of this cohort are presented in Table 2. As in the per‐protocol cohort, all 21 adverse events occurred exclusively among the 143/480 (30%) patients with cribriform‐positive disease at RP, yielding a 15‐year cumulative incidence of 14% (Fig. 3A). Again, the risk was concentrated in 65 cribriform‐positive patients with GG ≥3 and/or pT3b disease (14% of the cohort), whose 15‐year cumulative incidence of adverse events was 27% (Fig. 3B). Only two adverse events occurred in cribriform‐positive patients with GG 2 and ≤pT3a disease, yielding a 15‐year cumulative incidence of 3%. Multivariable analysis confirmed that pT3b stage (hazard ratio [HR] 8.19, 95% CI 2.39–28.10) and GG 3 disease (HR 5.12, 95% CI 1.59–16.40) were the only two independent predictors of adverse outcomes in cribriform‐positive patients in the treatment‐received cohort (P < 0.005 for both; Fig. 3C). Notably, even among cases with any Gleason pattern 5 component, metastatic or lethal disease was only seen in patients whose Gleason pattern 5 was of cribriform morphology (Fig. S1). Allowing for the lack of consistent availability basal cell immunohistochemistry, the distribution of patients with morphologically diagnosed ICC, IDC, and both patterns in the treatment‐received cohort is also provided in Table S5 for descriptive and hypothesis‐generating purposes."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "population": "ProtecT participants who received prostatectomy and had adequate follow-up and a central pathology review",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "landmark": {
+    "value": 15,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Cribriform-positive, Grade Group 2 and pT3a or lower",
+     "percent": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Figures 2 and 3",
+    "text": "To confirm the robustness of our main findings, we repeated the analysis in the full treatment‐received cohort (n = 480) that also included trial participants who underwent RP for reasons such as personal preference or clinical progression on active monitoring. Clinical characteristics of this cohort are presented in Table 2. As in the per‐protocol cohort, all 21 adverse events occurred exclusively among the 143/480 (30%) patients with cribriform‐positive disease at RP, yielding a 15‐year cumulative incidence of 14% (Fig. 3A). Again, the risk was concentrated in 65 cribriform‐positive patients with GG ≥3 and/or pT3b disease (14% of the cohort), whose 15‐year cumulative incidence of adverse events was 27% (Fig. 3B). Only two adverse events occurred in cribriform‐positive patients with GG 2 and ≤pT3a disease, yielding a 15‐year cumulative incidence of 3%. Multivariable analysis confirmed that pT3b stage (hazard ratio [HR] 8.19, 95% CI 2.39–28.10) and GG 3 disease (HR 5.12, 95% CI 1.59–16.40) were the only two independent predictors of adverse outcomes in cribriform‐positive patients in the treatment‐received cohort (P < 0.005 for both; Fig. 3C). Notably, even among cases with any Gleason pattern 5 component, metastatic or lethal disease was only seen in patients whose Gleason pattern 5 was of cribriform morphology (Fig. S1). Allowing for the lack of consistent availability basal cell immunohistochemistry, the distribution of patients with morphologically diagnosed ICC, IDC, and both patterns in the treatment‐received cohort is also provided in Table S5 for descriptive and hypothesis‐generating purposes."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "endpointType": "clinical",
+   "population": "Assigned to upfront prostatectomy and operated per protocol",
+   "assessment": "During reported follow-up",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "Cribriform-positive prostatectomy specimen",
+     "numerator": 7,
+     "denominator": 68
+    },
+    {
+     "group": "Cribriform-negative prostatectomy specimen",
+     "numerator": 0,
+     "denominator": 198
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the per‐protocol cohort, all seven instances of metastasis or death from PCa occurred exclusively in the 68/266 (26%) patients with cribriform‐positive disease at RP, corresponding to a 15‐year cumulative incidence of 9% (Fig. 2A). The binary risk was further concentrated within a specific subgroup of 24 cribriform‐positive patients who also had GG ≥3 disease and/or seminal vesicle invasion (SVI; pT3b stage). This subgroup, representing 9% of the cohort, experienced all seven events and therefore had a 23% cumulative incidence of metastatic or lethal disease at 15 years (Fig. 2B). Conversely, no events occurred in the remaining 198/266 (74%) cribriform‐negative patients."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Cribriform‐negative | 198 (84) | 0"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "population": "ProtecT participants who received prostatectomy and had adequate follow-up and a central pathology review",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "group": "pT3b",
+   "referenceGroup": "not-stated",
+   "direction": "Higher hazard associated with pT3b",
+   "estimate": 8.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.39,
+    "upper": 28.1
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox"
+   },
+   "subgroup": {
+    "definition": "Cribriform-positive prostatectomy specimen",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results and Figure 3C",
+    "text": "To confirm the robustness of our main findings, we repeated the analysis in the full treatment‐received cohort (n = 480) that also included trial participants who underwent RP for reasons such as personal preference or clinical progression on active monitoring. Clinical characteristics of this cohort are presented in Table 2. As in the per‐protocol cohort, all 21 adverse events occurred exclusively among the 143/480 (30%) patients with cribriform‐positive disease at RP, yielding a 15‐year cumulative incidence of 14% (Fig. 3A). Again, the risk was concentrated in 65 cribriform‐positive patients with GG ≥3 and/or pT3b disease (14% of the cohort), whose 15‐year cumulative incidence of adverse events was 27% (Fig. 3B). Only two adverse events occurred in cribriform‐positive patients with GG 2 and ≤pT3a disease, yielding a 15‐year cumulative incidence of 3%. Multivariable analysis confirmed that pT3b stage (hazard ratio [HR] 8.19, 95% CI 2.39–28.10) and GG 3 disease (HR 5.12, 95% CI 1.59–16.40) were the only two independent predictors of adverse outcomes in cribriform‐positive patients in the treatment‐received cohort (P < 0.005 for both; Fig. 3C). Notably, even among cases with any Gleason pattern 5 component, metastatic or lethal disease was only seen in patients whose Gleason pattern 5 was of cribriform morphology (Fig. S1). Allowing for the lack of consistent availability basal cell immunohistochemistry, the distribution of patients with morphologically diagnosed ICC, IDC, and both patterns in the treatment‐received cohort is also provided in Table S5 for descriptive and hypothesis‐generating purposes."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "population": "ProtecT participants who received prostatectomy and had adequate follow-up and a central pathology review",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "group": "Grade Group 3",
+   "referenceGroup": "not-stated",
+   "direction": "Higher hazard associated with Grade Group 3",
+   "estimate": 5.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.59,
+    "upper": 16.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox"
+   },
+   "subgroup": {
+    "definition": "Cribriform-positive prostatectomy specimen",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results and Figure 3C",
+    "text": "To confirm the robustness of our main findings, we repeated the analysis in the full treatment‐received cohort (n = 480) that also included trial participants who underwent RP for reasons such as personal preference or clinical progression on active monitoring. Clinical characteristics of this cohort are presented in Table 2. As in the per‐protocol cohort, all 21 adverse events occurred exclusively among the 143/480 (30%) patients with cribriform‐positive disease at RP, yielding a 15‐year cumulative incidence of 14% (Fig. 3A). Again, the risk was concentrated in 65 cribriform‐positive patients with GG ≥3 and/or pT3b disease (14% of the cohort), whose 15‐year cumulative incidence of adverse events was 27% (Fig. 3B). Only two adverse events occurred in cribriform‐positive patients with GG 2 and ≤pT3a disease, yielding a 15‐year cumulative incidence of 3%. Multivariable analysis confirmed that pT3b stage (hazard ratio [HR] 8.19, 95% CI 2.39–28.10) and GG 3 disease (HR 5.12, 95% CI 1.59–16.40) were the only two independent predictors of adverse outcomes in cribriform‐positive patients in the treatment‐received cohort (P < 0.005 for both; Fig. 3C). Notably, even among cases with any Gleason pattern 5 component, metastatic or lethal disease was only seen in patients whose Gleason pattern 5 was of cribriform morphology (Fig. S1). Allowing for the lack of consistent availability basal cell immunohistochemistry, the distribution of patients with morphologically diagnosed ICC, IDC, and both patterns in the treatment‐received cohort is also provided in Table S5 for descriptive and hypothesis‐generating purposes."
+   },
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Metastasis or prostate cancer death",
+   "endpointDefinition": "Imaging-detected bone, visceral or nodal metastases, PSA over 100 µg/L, or adjudicated prostate cancer death.",
+   "biomarker": "Cribriform morphology in prostatectomy specimen",
+   "reader": "central",
+   "endpointType": "clinical",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Systematic prostate biopsy",
+   "referenceStandard": "Central review of radical prostatectomy histopathology",
+   "endpointDefinition": "Any cribriform morphology",
+   "population": "Assigned to upfront prostatectomy and operated per protocol with available paired pathology for this analysis",
+   "reader": "central",
+   "counts": {
+    "truePositive": 17,
+    "falsePositive": 3,
+    "trueNegative": 77,
+    "falseNegative": 26
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 39.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25,
+      "upper": 55.6
+     }
+    },
+    {
+     "measure": "specificity",
+     "percent": 96.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 89.4,
+      "upper": 99.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "True positive, n\n17\nFalse positive, n\n3\nTrue negative, n\n77\nFalse negative, n\n26\nSensitivity, % (95% CI)\n39.5% (25.0%–55.6%)\nSpecificity, % (95% CI)\n96.3% (89.4%–99.2%)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Systematic prostate biopsy",
+   "referenceStandard": "Central review of radical prostatectomy histopathology",
+   "endpointDefinition": "Cribriform-positive with Grade Group 3 or higher or pT3b",
+   "population": "Assigned to upfront prostatectomy and operated per protocol with available paired pathology for this analysis",
+   "reader": "central",
+   "counts": {
+    "truePositive": 9,
+    "falsePositive": 7,
+    "trueNegative": 95,
+    "falseNegative": 8
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 52.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27.8,
+      "upper": 77
+     }
+    },
+    {
+     "measure": "specificity",
+     "percent": 93.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 86.4,
+      "upper": 97.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4",
+    "text": "True positive, n\n9\nFalse positive, n\n7\nTrue negative, n\n95\nFalse negative, n\n8\nSensitivity, % (95% CI)\n52.9% (27.8%–77.0%)\nSpecificity, % (95% CI)\n93.1% (86.4%–97.2%)"
+   },
+   "sourceConflict": {
+    "text": "However, for predicting the presence of cribriform‐positive, GG ≥3 and/or pT3b disease at RP, the sensitivity of targeted biopsy was higher at 52.9% (95% CI 27.8–77.0%; Table S4).",
+    "location": "Results",
+    "note": "The Results sentence calls this targeted biopsy. Supplementary Table 4 and the Discussion identify systematic biopsies."
+   }
+  }
+ ],
+ "38440792": [
+  {
+   "kind": "continuous-summary",
+   "endpoint": "PSA concentration",
+   "endpointType": "biomarker",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "measure": "PSA",
+   "measureUnit": "ng/mL",
+   "timepoint": "Baseline",
+   "groups": [
+    {
+     "group": "Available PSA at visit",
+     "n": 140,
+     "summary": {
+      "statistic": "median",
+      "value": 7.6,
+      "spread": {
+       "type": "iqr",
+       "lower": 5.7,
+       "upper": 11.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "PSA response for all patients in ng/ml. The results demonstrate the median and IQR range at each follow up timepoint for all patients, as well as in the ADT and non-ADT groups. The p-values demonstrate a significant decrease in the median PSA from baseline to 12 months in paired data.\nPSA values | Baseline | 3 months | 6 months | 12 months | 24 months\n | n = 140 | n = 105 | n = 105 | n = 90 | n = 54\nAll patients | 7.6 (5.7–11.5) | 0.26 (0.1–1.6) | 0.36 (0.1–1.3) | 0.38 (0.1–1.1)p < 0.0001 | 0.3 (0.1–0.6)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "PSA concentration",
+   "endpointType": "biomarker",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "measure": "PSA",
+   "measureUnit": "ng/mL",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Available PSA at visit",
+     "n": 105,
+     "summary": {
+      "statistic": "median",
+      "value": 0.26,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.1,
+       "upper": 1.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "PSA response for all patients in ng/ml. The results demonstrate the median and IQR range at each follow up timepoint for all patients, as well as in the ADT and non-ADT groups. The p-values demonstrate a significant decrease in the median PSA from baseline to 12 months in paired data.\nPSA values | Baseline | 3 months | 6 months | 12 months | 24 months\n | n = 140 | n = 105 | n = 105 | n = 90 | n = 54\nAll patients | 7.6 (5.7–11.5) | 0.26 (0.1–1.6) | 0.36 (0.1–1.3) | 0.38 (0.1–1.1)p < 0.0001 | 0.3 (0.1–0.6)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "PSA concentration",
+   "endpointType": "biomarker",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "measure": "PSA",
+   "measureUnit": "ng/mL",
+   "timepoint": "6 months",
+   "groups": [
+    {
+     "group": "Available PSA at visit",
+     "n": 105,
+     "summary": {
+      "statistic": "median",
+      "value": 0.36,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.1,
+       "upper": 1.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "PSA response for all patients in ng/ml. The results demonstrate the median and IQR range at each follow up timepoint for all patients, as well as in the ADT and non-ADT groups. The p-values demonstrate a significant decrease in the median PSA from baseline to 12 months in paired data.\nPSA values | Baseline | 3 months | 6 months | 12 months | 24 months\n | n = 140 | n = 105 | n = 105 | n = 90 | n = 54\nAll patients | 7.6 (5.7–11.5) | 0.26 (0.1–1.6) | 0.36 (0.1–1.3) | 0.38 (0.1–1.1)p < 0.0001 | 0.3 (0.1–0.6)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "PSA concentration",
+   "endpointType": "biomarker",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "measure": "PSA",
+   "measureUnit": "ng/mL",
+   "timepoint": "12 months",
+   "groups": [
+    {
+     "group": "Available PSA at visit",
+     "n": 90,
+     "summary": {
+      "statistic": "median",
+      "value": 0.38,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.1,
+       "upper": 1.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "PSA response for all patients in ng/ml. The results demonstrate the median and IQR range at each follow up timepoint for all patients, as well as in the ADT and non-ADT groups. The p-values demonstrate a significant decrease in the median PSA from baseline to 12 months in paired data.\nPSA values | Baseline | 3 months | 6 months | 12 months | 24 months\n | n = 140 | n = 105 | n = 105 | n = 90 | n = 54\nAll patients | 7.6 (5.7–11.5) | 0.26 (0.1–1.6) | 0.36 (0.1–1.3) | 0.38 (0.1–1.1)p < 0.0001 | 0.3 (0.1–0.6)"
+   },
+   "sourceConflict": {
+    "text": "There was a significant decrease in the median paired PSA from baseline, PSA 7.6 ng/ml (5.7–11.5), to 12 months, PSA 0.38 ng/ml (0.1–1.0), p < 0.0001.",
+    "location": "Results",
+    "note": "The paired comparison text prints an upper IQR of 1.0. Table 2 prints 1.1 in the all-patient 12-month column."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "PSA concentration",
+   "endpointType": "biomarker",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "measure": "PSA",
+   "measureUnit": "ng/mL",
+   "timepoint": "24 months",
+   "groups": [
+    {
+     "group": "Available PSA at visit",
+     "n": 54,
+     "summary": {
+      "statistic": "median",
+      "value": 0.3,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.1,
+       "upper": 0.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "PSA response for all patients in ng/ml. The results demonstrate the median and IQR range at each follow up timepoint for all patients, as well as in the ADT and non-ADT groups. The p-values demonstrate a significant decrease in the median PSA from baseline to 12 months in paired data.\nPSA values | Baseline | 3 months | 6 months | 12 months | 24 months\n | n = 140 | n = 105 | n = 105 | n = 90 | n = 54\nAll patients | 7.6 (5.7–11.5) | 0.26 (0.1–1.6) | 0.36 (0.1–1.3) | 0.38 (0.1–1.1)p < 0.0001 | 0.3 (0.1–0.6)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Paired change in global health status and quality of life",
+   "endpointType": "patient-reported",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry who contributed a paired score at the visit",
+   "groupBasis": "repeated-measurement",
+   "measure": "Change in EORTC QLQ-C30 global health score",
+   "measureUnit": "points",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Change from baseline",
+     "n": 34,
+     "summary": {
+      "statistic": "mean",
+      "value": -7.1,
+      "spread": {
+       "type": "sd",
+       "value": 27.7
+      }
+     }
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global health status and quality of life",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "either"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 6, EORTC QLQ-C30 global health",
+    "text": "Global health status / QoL\nMedian (IQR)\n83 (81 – 100)\n83 (67 – 83)\n75 (67 – 83)\n83 (67 – 83)\n91.7 (79 – 100)\n-\n-8.3 (-21 – 8.3)\n-13 (-25 – 8.3)\n-8.3 (-23 – 6.3)\n0 (-8.3 – 25)\nRange\n17 - 100\n8 - 100\n17 - 100\n17 - 100\n25 – 100\n-\n-75 - 67\n-67 - 58\n-67 – 33\n-83 – 58.3\nMean (SD)\n82.8 (18.9)\n76 (20.6)\n72.5 (21.5)\n77.8 (19.9)\n81.1 (24.1)\n-\n-7.1 (27.7)\n-11.4 (27)\n-9.4 (26.7)\n1.67 (34.5)"
+   },
+   "context": {
+    "text": "At baseline n = 45, 3 months n = 34, 6 months n = 30, 12 months n = 25 and 24 months n = 15.",
+    "location": "Figure 3 legend"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Paired change in global health status and quality of life",
+   "endpointType": "patient-reported",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry who contributed a paired score at the visit",
+   "groupBasis": "repeated-measurement",
+   "measure": "Change in EORTC QLQ-C30 global health score",
+   "measureUnit": "points",
+   "timepoint": "6 months",
+   "groups": [
+    {
+     "group": "Change from baseline",
+     "n": 30,
+     "summary": {
+      "statistic": "mean",
+      "value": -11.4,
+      "spread": {
+       "type": "sd",
+       "value": 27
+      }
+     }
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global health status and quality of life",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "either"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 6, EORTC QLQ-C30 global health",
+    "text": "Global health status / QoL\nMedian (IQR)\n83 (81 – 100)\n83 (67 – 83)\n75 (67 – 83)\n83 (67 – 83)\n91.7 (79 – 100)\n-\n-8.3 (-21 – 8.3)\n-13 (-25 – 8.3)\n-8.3 (-23 – 6.3)\n0 (-8.3 – 25)\nRange\n17 - 100\n8 - 100\n17 - 100\n17 - 100\n25 – 100\n-\n-75 - 67\n-67 - 58\n-67 – 33\n-83 – 58.3\nMean (SD)\n82.8 (18.9)\n76 (20.6)\n72.5 (21.5)\n77.8 (19.9)\n81.1 (24.1)\n-\n-7.1 (27.7)\n-11.4 (27)\n-9.4 (26.7)\n1.67 (34.5)"
+   },
+   "context": {
+    "text": "At baseline n = 45, 3 months n = 34, 6 months n = 30, 12 months n = 25 and 24 months n = 15.",
+    "location": "Figure 3 legend"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Paired change in global health status and quality of life",
+   "endpointType": "patient-reported",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry who contributed a paired score at the visit",
+   "groupBasis": "repeated-measurement",
+   "measure": "Change in EORTC QLQ-C30 global health score",
+   "measureUnit": "points",
+   "timepoint": "12 months",
+   "groups": [
+    {
+     "group": "Change from baseline",
+     "n": 25,
+     "summary": {
+      "statistic": "mean",
+      "value": -9.4,
+      "spread": {
+       "type": "sd",
+       "value": 26.7
+      }
+     }
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global health status and quality of life",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "either"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 6, EORTC QLQ-C30 global health",
+    "text": "Global health status / QoL\nMedian (IQR)\n83 (81 – 100)\n83 (67 – 83)\n75 (67 – 83)\n83 (67 – 83)\n91.7 (79 – 100)\n-\n-8.3 (-21 – 8.3)\n-13 (-25 – 8.3)\n-8.3 (-23 – 6.3)\n0 (-8.3 – 25)\nRange\n17 - 100\n8 - 100\n17 - 100\n17 - 100\n25 – 100\n-\n-75 - 67\n-67 - 58\n-67 – 33\n-83 – 58.3\nMean (SD)\n82.8 (18.9)\n76 (20.6)\n72.5 (21.5)\n77.8 (19.9)\n81.1 (24.1)\n-\n-7.1 (27.7)\n-11.4 (27)\n-9.4 (26.7)\n1.67 (34.5)"
+   },
+   "context": {
+    "text": "At baseline n = 45, 3 months n = 34, 6 months n = 30, 12 months n = 25 and 24 months n = 15.",
+    "location": "Figure 3 legend"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Paired change in global health status and quality of life",
+   "endpointType": "patient-reported",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry who contributed a paired score at the visit",
+   "groupBasis": "repeated-measurement",
+   "measure": "Change in EORTC QLQ-C30 global health score",
+   "measureUnit": "points",
+   "timepoint": "24 months",
+   "groups": [
+    {
+     "group": "Change from baseline",
+     "n": 15,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.67,
+      "spread": {
+       "type": "sd",
+       "value": 34.5
+      }
+     }
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Global health status and quality of life",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "either"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 6, EORTC QLQ-C30 global health",
+    "text": "Global health status / QoL\nMedian (IQR)\n83 (81 – 100)\n83 (67 – 83)\n75 (67 – 83)\n83 (67 – 83)\n91.7 (79 – 100)\n-\n-8.3 (-21 – 8.3)\n-13 (-25 – 8.3)\n-8.3 (-23 – 6.3)\n0 (-8.3 – 25)\nRange\n17 - 100\n8 - 100\n17 - 100\n17 - 100\n25 – 100\n-\n-75 - 67\n-67 - 58\n-67 – 33\n-83 – 58.3\nMean (SD)\n82.8 (18.9)\n76 (20.6)\n72.5 (21.5)\n77.8 (19.9)\n81.1 (24.1)\n-\n-7.1 (27.7)\n-11.4 (27)\n-9.4 (26.7)\n1.67 (34.5)"
+   },
+   "context": {
+    "text": "At baseline n = 45, 3 months n = 34, 6 months n = 30, 12 months n = 25 and 24 months n = 15.",
+    "location": "Figure 3 legend"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Gastrointestinal toxicity",
+   "endpointType": "safety",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "assessment": "3-month visit",
+   "groups": [
+    {
+     "group": "Available CTCAE v5.0 assessments",
+     "numerator": 3,
+     "percent": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, CTCAE toxicity",
+    "text": "Grade ≥ 1 CTCAE GI toxicity fell from approximately a fifth of patients at baseline and three months to 10 % at six months where it remained to 12 months (A, Fig. 2). Three (3 %) patients recorded acute grade 2 GI toxicity at three months and 1 patient reported late grade 2 rectal haemorrhage at 24 months. No other grade 2 GI toxicity was reported."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Genitourinary toxicity at baseline",
+   "endpointType": "safety",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry",
+   "groupBasis": "single-group",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "assessment": "Pretreatment baseline",
+   "groups": [
+    {
+     "group": "Available CTCAE v5.0 assessments",
+     "numerator": 6,
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, CTCAE toxicity",
+    "text": "At baseline, 48 (49 %) and 6 (6 %) of patients reported Grade ≥ 1 and Grade ≥ 2 CTCAE GU toxicity respectively (B, Fig. 2). Grade ≥ 1 toxicity peaked at three months (68 %), fell to 38 % at six months where it remained to 12 months. Grade ≥ 2 toxicity remained between 6 and 7 % until six months and resolved by 12 months (Fig. 2)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "EQ-5D-5L questionnaire completion",
+   "assessment": "24 months",
+   "population": "Men with localized prostate cancer receiving radical MR-guided radiotherapy in 20 fractions in the MOMENTUM registry with consent for questionnaires who had reached the visit",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, month 24 completion row",
+    "text": "24 months\n47\n15\n32\n10\n21"
+   },
+   "groups": [
+    {
+     "group": "Eligible at month 24",
+     "numerator": 10,
+     "denominator": 47
+    }
+   ],
+   "groupBasis": "single-group",
+   "sourceConflict": {
+    "text": "By 24 months data completeness had fallen to 32 % (n = 15) and 21 % (n = 21) respectively.",
+    "location": "Results, Health-related quality of life",
+    "note": "The Results paragraph lists n = 21. The table prints 10 questionnaires received and 21 percent completion."
+   }
+  }
+ ],
+ "39031642": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Radiographic progression or death event",
+   "assessment": "VISION analysis cutoff",
+   "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer in the 581-patient PFS full analysis set",
+   "source": {
+    "section": "full-text",
+    "location": "Methods, Objectives of the post hoc analysis",
+    "text": "Endpoints were predefined in the VISION protocol. OS was the time from randomization to the date of death from any cause. rPFS was defined as the time (in months) from the date of randomization to the date of radiographic disease progression based on the central review assessment per the PCWG3 criteria or death due to any cause (whichever occurred first).9 In the 177Lu-PSMA-617 arm there were 254/385 (66.0%) rPFS events (171 radiographic progressions, 83 deaths [PFS-FAS]) and in the SoC arm there were 93/196 (47.4%) rPFS events (59 radiographic progressions, 34 deaths [PFS-FAS])."
+   },
+   "groups": [
+    {
+     "group": "Lutetium-177 PSMA-617 plus protocol-permitted standard care",
+     "numerator": 254,
+     "denominator": 385
+    },
+    {
+     "group": "Protocol-permitted standard care",
+     "numerator": 93,
+     "denominator": 196
+    }
+   ],
+   "endpointType": "surrogate",
+   "endpointDefinition": "Central PCWG3 radiographic progression or all-cause death.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First symptomatic skeletal event or death",
+   "assessment": "VISION analysis cutoff",
+   "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer in the 581-patient PFS full analysis set",
+   "source": {
+    "section": "full-text",
+    "location": "Methods, Objectives of the post hoc analysis",
+    "text": "Time to SSE was predefined as the time from randomization to the first new symptomatic pathological bone fracture, spinal cord compression, tumor-related orthopedic surgical intervention, requirement for radiation therapy to relieve bone pain, or death from any cause (whichever occurred first). In the 177Lu-PSMA-617 arm there were 256/385 (66.5%) first SSEs (60 SSEs, 196 deaths [PFS-FAS]) and in the SoC arm there were 137/196 (69.9%) first SSEs (34 SSEs, 103 deaths [PFS-FAS]). For this post hoc investigation, SSE data were also analyzed excluding deaths."
+   },
+   "groups": [
+    {
+     "group": "Lutetium-177 PSMA-617 plus protocol-permitted standard care",
+     "numerator": 256,
+     "denominator": 385
+    },
+    {
+     "group": "Protocol-permitted standard care",
+     "numerator": 137,
+     "denominator": 196
+    }
+   ],
+   "endpointType": "clinical",
+   "endpointDefinition": "Symptomatic fracture, spinal cord compression, tumor-related orthopedic surgery, radiation to relieve bone pain, or death.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Overall survival",
+    "Time to first symptomatic skeletal event or all-cause death"
+   ],
+   "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer using observed data",
+   "coefficient": "not-stated",
+   "value": 0.8,
+   "source": {
+    "section": "full-text",
+    "text": "OS correlated strongly with time to SSE with but not without death (rho = 0.8 and rho = 0.3, respectively; Figure 3).",
+    "location": "Results, Correlations with SSE, Figure 3A"
+   },
+   "context": {
+    "text": "Correlation analyses of patient-level data were done using an iterative multiple imputation copula-based approach.",
+    "location": "Methods, Correlation analyses"
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Overall survival",
+    "Time to first symptomatic skeletal event, with deaths censored"
+   ],
+   "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer using imputed data",
+   "coefficient": "not-stated",
+   "value": 0.3,
+   "source": {
+    "section": "full-text",
+    "text": "OS correlated strongly with time to SSE with but not without death (rho = 0.8 and rho = 0.3, respectively; Figure 3).",
+    "location": "Results, Correlations with SSE, Figure 3B"
+   },
+   "context": {
+    "text": "Correlation analyses of patient-level data were done using an iterative multiple imputation copula-based approach.",
+    "location": "Methods, Correlation analyses"
+   }
+  }
  ]
 }

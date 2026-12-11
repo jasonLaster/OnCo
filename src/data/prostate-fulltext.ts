@@ -5,12 +5,12 @@ import trialRecords from "./prostate-fulltext-trials.json";
 import facts from "./prostate-fulltext-trial-facts.json";
 
 /**
- * Twenty-five prostate cancer papers read in full (December 2026). Thirteen had no record; twelve did. Titles,
+ * Prostate cancer papers read in full (December 2026). Titles,
  * journals, years, authors and identifiers come from PubMed, and every figure in a reported result is checked
  * against the sentence it came from (src/lib/paper-result.test.ts). Results are keyed by PubMed id in
  * prostate-paper-results.json.
  *
- * Most of the twelve existing records were written by scripts that matched a citation and copied the abstract, and
+ * Many of the existing records were written by scripts that matched a citation and copied the abstract, and
  * say so: they carry the `europepmc-ingest` tag, a placeholder reading and no findings. Those scripts' files are not
  * edited by hand, so the reading made from the full text is applied over them here (`applyProstateReading`).
  */

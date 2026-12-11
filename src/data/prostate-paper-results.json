@@ -87955,6 +87955,1274 @@
     "text": "Fourteen PrCas (14/110;12.7%) were detected (Supplementary Table 3). Of these 2/14(14%) were BRCA1 carriers, 2/14(14%) BRCA1 non-carriers; 7/14(50%) BRCA2 carriers, and 3/14(22%) BRCA2 non-carriers. 14%(2/14) of tumours were classified as CS (one BRCA2 non-carrier, one BRCA1 carrier).",
     "location": "Results, end-of-study biopsy"
    }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Biopsy sequence leading to incident cancer diagnosis",
+   "endpointType": "clinical",
+   "categories": [
+    "Cancer after initial biopsy",
+    "Cancer after repeat biopsy following benign baseline biopsy",
+    "Cancer after declining baseline biopsy"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Cancer after initial biopsy",
+       "n": 22,
+       "percent": 81
+      },
+      {
+       "category": "Cancer after repeat biopsy following benign baseline biopsy",
+       "n": 4,
+       "percent": 15
+      },
+      {
+       "category": "Cancer after declining baseline biopsy",
+       "n": 1,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Cancer after initial biopsy",
+       "n": 7,
+       "percent": 58
+      },
+      {
+       "category": "Cancer after repeat biopsy following benign baseline biopsy",
+       "n": 1,
+       "percent": 8.3
+      },
+      {
+       "category": "Cancer after declining baseline biopsy",
+       "n": 4,
+       "percent": 33
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.049,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "PrCa after 1st Biopsy            22        81%         7       58%                      10        91%      5      56%\n PrCa after repeat\n Biopsy following                 4         15%         1       8.3%                     0         0%       2      22%\n benign baseline biopsy                                                     0·049                                            0·2\n PrCa diagnosed after\n Declined Biopsy at               1          4%         4       33%                      1        9.1%      2      22%\n baseline with PSA >3",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Biopsy sequence leading to incident cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Biopsy sequence leading to incident cancer diagnosis",
+   "endpointType": "clinical",
+   "categories": [
+    "Cancer after initial biopsy",
+    "Cancer after repeat biopsy following benign baseline biopsy",
+    "Cancer after declining baseline biopsy"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Cancer after initial biopsy",
+       "n": 10,
+       "percent": 91
+      },
+      {
+       "category": "Cancer after repeat biopsy following benign baseline biopsy",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "category": "Cancer after declining baseline biopsy",
+       "n": 1,
+       "percent": 9.1
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Cancer after initial biopsy",
+       "n": 5,
+       "percent": 56
+      },
+      {
+       "category": "Cancer after repeat biopsy following benign baseline biopsy",
+       "n": 2,
+       "percent": 22
+      },
+      {
+       "category": "Cancer after declining baseline biopsy",
+       "n": 2,
+       "percent": 22
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.2,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "PrCa after 1st Biopsy            22        81%         7       58%                      10        91%      5      56%\n PrCa after repeat\n Biopsy following                 4         15%         1       8.3%                     0         0%       2      22%\n benign baseline biopsy                                                     0·049                                            0·2\n PrCa diagnosed after\n Declined Biopsy at               1          4%         4       33%                      1        9.1%      2      22%\n baseline with PSA >3",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Biopsy sequence leading to incident cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Grade group at diagnosis of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 1",
+    "Grade group 2",
+    "Grade groups 3 to 5"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 12,
+       "percent": 44
+      },
+      {
+       "category": "Grade group 2",
+       "n": 6,
+       "percent": 22
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 9,
+       "percent": 33
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 58
+      },
+      {
+       "category": "Grade group 2",
+       "n": 3,
+       "percent": 25
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 2,
+       "percent": 17
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.6,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "GG 1 at Dx                       12        44%         7       58%                      4         36%      8      89%\n GG 2 at Dx                       6         22%         3       25%          0·6         6         55%      1      11%     0·037\n GG 3/4/5 at Dx                   9         33%         2       17%                      1        9.1%      0        0",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Grade group at diagnosis of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Grade group at diagnosis of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 1",
+    "Grade group 2",
+    "Grade groups 3 to 5"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 4,
+       "percent": 36
+      },
+      {
+       "category": "Grade group 2",
+       "n": 6,
+       "percent": 55
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 1,
+       "percent": 9.1
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 8,
+       "percent": 89
+      },
+      {
+       "category": "Grade group 2",
+       "n": 1,
+       "percent": 11
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.037,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "GG 1 at Dx                       12        44%         7       58%                      4         36%      8      89%\n GG 2 at Dx                       6         22%         3       25%          0·6         6         55%      1      11%     0·037\n GG 3/4/5 at Dx                   9         33%         2       17%                      1        9.1%      0        0",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Grade group at diagnosis of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall grade group after treatment",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 1",
+    "Grade group 2",
+    "Grade groups 3 to 5"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 26
+      },
+      {
+       "category": "Grade group 2",
+       "n": 9,
+       "percent": 33
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 11,
+       "percent": 41
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 58
+      },
+      {
+       "category": "Grade group 2",
+       "n": 3,
+       "percent": 25
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 2,
+       "percent": 17
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "GG 1 Overall (after\n                                  7         26%         7       58%                      3         27%      8      89%\n treatment)\n GG 2 Overall (after\n                                  9         33%         3       25%          0·14        6         55%      1      11%     0·030\n treatment)\n GG 3/4/5 Overall (after\n                                  11        41%         2       17%                      2         18%      0        0\n treatment)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Overall grade group after treatment",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall grade group after treatment",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 1",
+    "Grade group 2",
+    "Grade groups 3 to 5"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 3,
+       "percent": 27
+      },
+      {
+       "category": "Grade group 2",
+       "n": 6,
+       "percent": 55
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 2,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Grade group 1",
+       "n": 8,
+       "percent": 89
+      },
+      {
+       "category": "Grade group 2",
+       "n": 1,
+       "percent": 11
+      },
+      {
+       "category": "Grade groups 3 to 5",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "GG 1 Overall (after\n                                  7         26%         7       58%                      3         27%      8      89%\n treatment)\n GG 2 Overall (after\n                                  9         33%         3       25%          0·14        6         55%      1      11%     0·030\n treatment)\n GG 3/4/5 Overall (after\n                                  11        41%         2       17%                      2         18%      0        0\n treatment)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Overall grade group after treatment",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "T stage of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "T1 or T2a",
+    "T2b",
+    "T2c or T3"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "T1 or T2a",
+       "n": 11,
+       "percent": 41
+      },
+      {
+       "category": "T2b",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "category": "T2c or T3",
+       "n": 16,
+       "percent": 59
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "T1 or T2a",
+       "n": 7,
+       "percent": 58
+      },
+      {
+       "category": "T2b",
+       "n": 1,
+       "percent": 8.3
+      },
+      {
+       "category": "T2c or T3",
+       "n": 4,
+       "percent": 33
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.15,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "T stage- T1/T2a                  11        41%         7       58%                      2         18%      5      56%\n T Stage - T2b                    0          0%         1       8.3%         0·15        0         0%       0        0      0·16\n T Stage -T2c/T3                  16        59%         4       33%                      9         82%      4      44%",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, T stage of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "T stage of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "T1 or T2a",
+    "T2b",
+    "T2c or T3"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "T1 or T2a",
+       "n": 2,
+       "percent": 18
+      },
+      {
+       "category": "T2b",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "category": "T2c or T3",
+       "n": 9,
+       "percent": 82
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "T1 or T2a",
+       "n": 5,
+       "percent": 56
+      },
+      {
+       "category": "T2b",
+       "n": 0,
+       "percent": 0
+      },
+      {
+       "category": "T2c or T3",
+       "n": 4,
+       "percent": 44
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.16,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "T stage- T1/T2a                  11        41%         7       58%                      2         18%      5      56%\n T Stage - T2b                    0          0%         1       8.3%         0·15        0         0%       0        0      0·16\n T Stage -T2c/T3                  16        59%         4       33%                      9         82%      4      44%",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, T stage of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "NCCN risk category of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Very low or low",
+    "Favorable intermediate",
+    "Unfavorable intermediate, high or very high"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Very low or low",
+       "n": 6,
+       "percent": 22
+      },
+      {
+       "category": "Favorable intermediate",
+       "n": 2,
+       "percent": 7.4
+      },
+      {
+       "category": "Unfavorable intermediate, high or very high",
+       "n": 19,
+       "percent": 70
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Very low or low",
+       "n": 6,
+       "percent": 50
+      },
+      {
+       "category": "Favorable intermediate",
+       "n": 1,
+       "percent": 8.3
+      },
+      {
+       "category": "Unfavorable intermediate, high or very high",
+       "n": 5,
+       "percent": 42
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.15,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "NCCN Risk Category* -\n                                  6         22%         6       50%                      2         18%      3      33%\n Very Low/Low\n NCCN Risk Category* -\n Intermediate                     2         7.4%        1       8.3%                     1        9.1%      6      67%\n (Favourable)                                                                0·15                                          0·0016\n NCCN Risk Category* -\n Intermediate\n                                  19        70%         5       42%                      8         73%      0        0\n (Unfavourable)/\n High/Very High",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, NCCN risk category of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "NCCN risk category of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Very low or low",
+    "Favorable intermediate",
+    "Unfavorable intermediate, high or very high"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Very low or low",
+       "n": 2,
+       "percent": 18
+      },
+      {
+       "category": "Favorable intermediate",
+       "n": 1,
+       "percent": 9.1
+      },
+      {
+       "category": "Unfavorable intermediate, high or very high",
+       "n": 8,
+       "percent": 73
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Very low or low",
+       "n": 3,
+       "percent": 33
+      },
+      {
+       "category": "Favorable intermediate",
+       "n": 6,
+       "percent": 67
+      },
+      {
+       "category": "Unfavorable intermediate, high or very high",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0016,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "NCCN Risk Category* -\n                                  6         22%         6       50%                      2         18%      3      33%\n Very Low/Low\n NCCN Risk Category* -\n Intermediate                     2         7.4%        1       8.3%                     1        9.1%      6      67%\n (Favourable)                                                                0·15                                          0·0016\n NCCN Risk Category* -\n Intermediate\n                                  19        70%         5       42%                      8         73%      0        0\n (Unfavourable)/\n High/Very High",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, NCCN risk category of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Treatment after incident cancer diagnosis",
+   "endpointType": "clinical",
+   "categories": [
+    "Active surveillance",
+    "Radical prostatectomy",
+    "Radiotherapy or hormone therapy"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "counts": [
+      {
+       "category": "Active surveillance",
+       "n": 3,
+       "percent": 12
+      },
+      {
+       "category": "Radical prostatectomy",
+       "n": 19,
+       "percent": 73
+      },
+      {
+       "category": "Radiotherapy or hormone therapy",
+       "n": 4,
+       "percent": 15
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "counts": [
+      {
+       "category": "Active surveillance",
+       "n": 7,
+       "percent": 58
+      },
+      {
+       "category": "Radical prostatectomy",
+       "n": 4,
+       "percent": 33
+      },
+      {
+       "category": "Radiotherapy or hormone therapy",
+       "n": 1,
+       "percent": 8
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Active Surveillance              3         12%         7       58%                      3         27%      6      67%\n Radical Prostatectomy            19        73%         4       33%         0·010        7         64%      2      22%      0·16\n Radiotherapy/Hormone\n                                  4         15%         1        8%                      1        9.1%      1      11%\n Therapy",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Treatment after incident cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Treatment after incident cancer diagnosis",
+   "endpointType": "clinical",
+   "categories": [
+    "Active surveillance",
+    "Radical prostatectomy",
+    "Radiotherapy or hormone therapy"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "counts": [
+      {
+       "category": "Active surveillance",
+       "n": 3,
+       "percent": 27
+      },
+      {
+       "category": "Radical prostatectomy",
+       "n": 7,
+       "percent": 64
+      },
+      {
+       "category": "Radiotherapy or hormone therapy",
+       "n": 1,
+       "percent": 9.1
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "counts": [
+      {
+       "category": "Active surveillance",
+       "n": 6,
+       "percent": 67
+      },
+      {
+       "category": "Radical prostatectomy",
+       "n": 2,
+       "percent": 22
+      },
+      {
+       "category": "Radiotherapy or hormone therapy",
+       "n": 1,
+       "percent": 11
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.16,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Active Surveillance              3         12%         7       58%                      3         27%      6      67%\n Radical Prostatectomy            19        73%         4       33%         0·010        7         64%      2      22%      0·16\n Radiotherapy/Hormone\n                                  4         15%         1        8%                      1        9.1%      1      11%\n Therapy",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Treatment after incident cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Clinical significance at diagnosis of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 2 or higher",
+    "Grade group 1"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 15,
+       "percent": 56
+      },
+      {
+       "category": "Grade group 1",
+       "n": 12,
+       "percent": 44
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 5,
+       "percent": 42
+      },
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 58
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.5,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "DX Clinically\n Significant Disease              15        56%         5       42%                      7         64%      1      11%\n (GG2 and above)                                                             0·5                                           0·028\n Dx Clinically stable\n                                  12        44%         7       58%                      4         36%      8      89%\n disease GG1",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Clinical significance at diagnosis of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Clinical significance at diagnosis of incident cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 2 or higher",
+    "Grade group 1"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 7,
+       "percent": 64
+      },
+      {
+       "category": "Grade group 1",
+       "n": 4,
+       "percent": 36
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 1,
+       "percent": 11
+      },
+      {
+       "category": "Grade group 1",
+       "n": 8,
+       "percent": 89
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.028,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "DX Clinically\n Significant Disease              15        56%         5       42%                      7         64%      1      11%\n (GG2 and above)                                                             0·5                                           0·028\n Dx Clinically stable\n                                  12        44%         7       58%                      4         36%      8      89%\n disease GG1",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Clinical significance at diagnosis of incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall clinical significance after treatment",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 2 or higher",
+    "Grade group 1"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 20,
+       "percent": 74
+      },
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 26
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 5,
+       "percent": 42
+      },
+      {
+       "category": "Grade group 1",
+       "n": 7,
+       "percent": 58
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.075,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Overall Clinically\n Significant Disease              20        74%         5       42%                      8         73%      1      11%\n (GG2 and above)                                                            0·075                                          0·0098\n Overall Clinically stable\n                                  7         26%         7       58%                      3         27%      8      89%\n disease GG1",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Overall clinical significance after treatment",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall clinical significance after treatment",
+   "endpointType": "clinical",
+   "categories": [
+    "Grade group 2 or higher",
+    "Grade group 1"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 8,
+       "percent": 73
+      },
+      {
+       "category": "Grade group 1",
+       "n": 3,
+       "percent": 27
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Grade group 2 or higher",
+       "n": 1,
+       "percent": 11
+      },
+      {
+       "category": "Grade group 1",
+       "n": 8,
+       "percent": 89
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0098,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Overall Clinically\n Significant Disease              20        74%         5       42%                      8         73%      1      11%\n (GG2 and above)                                                            0·075                                          0·0098\n Overall Clinically stable\n                                  7         26%         7       58%                      3         27%      8      89%\n disease GG1",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Overall clinical significance after treatment",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Age at incident prostate cancer diagnosis",
+   "endpointType": "clinical",
+   "measure": "Median",
+   "measureUnit": "years",
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "summary": {
+      "statistic": "median",
+      "value": 60,
+      "spread": {
+       "type": "iqr",
+       "lower": 54,
+       "upper": 64
+      }
+     }
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "summary": {
+      "statistic": "median",
+      "value": 65,
+      "spread": {
+       "type": "iqr",
+       "lower": 59.3,
+       "upper": 68
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.092,
+    "test": "Mann–Whitney"
+   },
+   "source": {
+    "text": "Median Age at dx (IQR)\n                                    60 (54-64)          65 (59·3-68)        0·092         66 (61-70)       59 (56·5-71)     0·19\n (years)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Age at incident prostate cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Age at incident prostate cancer diagnosis",
+   "endpointType": "clinical",
+   "measure": "Median",
+   "measureUnit": "years",
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "summary": {
+      "statistic": "median",
+      "value": 66,
+      "spread": {
+       "type": "iqr",
+       "lower": 61,
+       "upper": 70
+      }
+     }
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "summary": {
+      "statistic": "median",
+      "value": 59,
+      "spread": {
+       "type": "iqr",
+       "lower": 56.5,
+       "upper": 71
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.19,
+    "test": "Mann–Whitney"
+   },
+   "source": {
+    "text": "Median Age at dx (IQR)\n                                    60 (54-64)          65 (59·3-68)        0·092         66 (61-70)       59 (56·5-71)     0·19\n (years)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, Age at incident prostate cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "PSA at incident prostate cancer diagnosis",
+   "endpointType": "clinical",
+   "measure": "Median",
+   "measureUnit": "ng/mL",
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "summary": {
+      "statistic": "median",
+      "value": 3.8,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.5,
+       "upper": 6.3
+      }
+     }
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "summary": {
+      "statistic": "median",
+      "value": 4.2,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.3,
+       "upper": 5.7
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.7,
+    "test": "Mann–Whitney"
+   },
+   "source": {
+    "text": "Median PSA at dx (IQR)\n                                  3·8 (3·5-6·3)         4·2 (3·3-5·7)        0·7         4·2 (3·2-5·4)     4·1 (3·5-8·8)     0·6\n (ng/mL)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, PSA at incident prostate cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "PSA at incident prostate cancer diagnosis",
+   "endpointType": "clinical",
+   "measure": "Median",
+   "measureUnit": "ng/mL",
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "summary": {
+      "statistic": "median",
+      "value": 4.2,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.2,
+       "upper": 5.4
+      }
+     }
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "summary": {
+      "statistic": "median",
+      "value": 4.1,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.5,
+       "upper": 8.8
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.6,
+    "test": "Mann–Whitney"
+   },
+   "source": {
+    "text": "Median PSA at dx (IQR)\n                                  3·8 (3·5-6·3)         4·2 (3·3-5·7)        0·7         4·2 (3·2-5·4)     4·1 (3·5-8·8)     0·6\n (ng/mL)",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, PSA at incident prostate cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
   }
  ],
  "37399894": [

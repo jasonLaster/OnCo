@@ -19252,34 +19252,6 @@
    }
   },
   {
-   "kind": "relative-effect",
-   "measure": "hazard-ratio",
-   "endpoint": "Second progression-free survival",
-   "endpointType": "clinical",
-   "analysis": "exploratory",
-   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
-   "groupBasis": "assigned-treatment",
-   "analysisSet": "intention-to-treat",
-   "group": "Niraparib plus abiraterone and prednisone",
-   "referenceGroup": "Placebo plus abiraterone and prednisone",
-   "estimate": 0.66,
-   "confidenceInterval": {
-    "levelPercent": 95,
-    "lower": 0.51,
-    "upper": 0.86
-   },
-   "hypothesisTest": {
-    "pValue": 0.002,
-    "relation": "equal",
-    "test": "stratified log-rank"
-   },
-   "adjustment": "adjusted",
-   "source": {
-    "section": "full-text",
-    "text": "Second progression-free survival was also longer in the niraparib and abiraterone group (median not reached) than in the abiraterone group (median 44.0 months; hazard ratio = 0.66 (95% confidence interval: 0.51–0.86); nominal P = 0.002"
-   }
-  },
-  {
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or 4 adverse events",
    "endpointType": "safety",
@@ -19511,35 +19483,6 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
-   "endpoint": "Time to subsequent therapy",
-   "endpointType": "clinical",
-   "population": "AMPLITUDE ITT population",
-   "groupBasis": "assigned-treatment",
-   "analysis": "exploratory",
-   "group": "Niraparib plus abiraterone and prednisone",
-   "referenceGroup": "Placebo plus abiraterone and prednisone",
-   "estimate": 0.54,
-   "confidenceInterval": {
-    "levelPercent": 95,
-    "lower": 0.41,
-    "upper": 0.7
-   },
-   "hypothesisTest": {
-    "pValue": 0.0001,
-    "relation": "less-than"
-   },
-   "multiplicity": {
-    "adjusted": false
-   },
-   "source": {
-    "section": "full-text",
-    "text": "Time to subsequent therapy was improved in the niraparib and abiraterone group compared to the abiraterone group in the intention-to-treat population (hazard ratio = 0.54 (95% confidence interval: 0.41–0.70); nominal P < 0.0001",
-    "location": "Results"
-   }
-  },
-  {
-   "kind": "relative-effect",
-   "measure": "hazard-ratio",
    "endpoint": "Duration of objective response",
    "endpointType": "surrogate",
    "population": "AMPLITUDE patients with complete or partial response",
@@ -19554,8 +19497,7 @@
     "upper": 0.86
    },
    "hypothesisTest": {
-    "pValue": 0.008,
-    "relation": "equal"
+    "pValue": 0.008
    },
    "multiplicity": {
     "adjusted": false
@@ -19569,11 +19511,672 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.66
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Time to subsequent therapy | 44.6 | 30.0 | 0.47 (0.33–0.66) | <0.0001"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "median": 44.6
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 30.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Time to subsequent therapy | 44.6 | 30.0 | 0.47 (0.33–0.66) | <0.0001"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.83
+   },
+   "hypothesisTest": {
+    "pValue": 0.0026,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Second progression-free survival | NE | 44.0 | 0.59 (0.41–0.83) | 0.0026"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 44.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Second progression-free survival | NE | 44.0 | 0.59 (0.41–0.83) | 0.0026"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
    "endpoint": "Time to PSA progression",
    "endpointType": "surrogate",
-   "population": "AMPLITUDE ITT population",
-   "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.59
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Time to PSA progression | NE | 25.5 | 0.41 (0.29–0.59) | <0.0001"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 25.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Time to PSA progression | NE | 25.5 | 0.41 (0.29–0.59) | <0.0001"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed PSA response",
+   "endpointDefinition": "PSA decreased at least 50% from baseline",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "percent": 88.5
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "percent": 85.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Confirmed PSA response | 88.5 | 85.7 | 1.03 (0.96–1.12) | 0.42"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to symptomatic progression",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.74
+   },
+   "hypothesisTest": {
+    "pValue": 0.0004,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Time to symptomatic progression | NE | NE | 0.49 (0.33–0.74) | 0.0004"
+   },
+   "multiplicity": {
+    "adjusted": true
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "interim",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 1.16
+   },
+   "hypothesisTest": {
+    "pValue": 0.25,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Overall survival | NE | NE | 0.81 (0.57–1.16) | 0.25"
+   },
+   "maturity": {
+    "eventsObserved": 193,
+    "eventsPlanned": 389,
+    "final": false
+   },
+   "context": {
+    "text": "of a target of 389 events required for the final overall survival analysis, 193 patients had died"
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Sequential hierarchy; this p-value is shown for completeness after testing stopped"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 0.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Time to subsequent therapy | 44.6 | 33.6 | 0.50 (0.36–0.69) | <0.0001"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "median": 44.6
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 33.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Time to subsequent therapy | 44.6 | 33.6 | 0.50 (0.36–0.69) | <0.0001"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.87
+   },
+   "hypothesisTest": {
+    "pValue": 0.0049,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Second progression-free survival | NE | 44.0 | 0.63 (0.45–0.87) | 0.0049"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 44.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Second progression-free survival | NE | 44.0 | 0.63 (0.45–0.87) | 0.0049"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.66
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Time to PSA progression | NE | 29.0 | 0.48 (0.35–0.66) | <0.0001"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 29.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Time to PSA progression | NE | 29.0 | 0.48 (0.35–0.66) | <0.0001"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed PSA response",
+   "endpointDefinition": "PSA decreased at least 50% from baseline",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "percent": 87.0
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "percent": 85.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Confirmed PSA response | 87.0 | 85.8 | 1.01 (0.94–1.09) | 0.73"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Time to subsequent therapy | 44.6 | NE | 0.54 (0.41–0.70) | <0.0001"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to subsequent therapy",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "median": 44.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Time to subsequent therapy | 44.6 | NE | 0.54 (0.41–0.70) | <0.0001"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.0017,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Second progression-free survival | NE | 44.0 | 0.66 (0.51–0.86) | 0.0017"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 44.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Second progression-free survival | NE | 44.0 | 0.66 (0.51–0.86) | 0.0017"
+   },
+   "context": {
+    "text": "Second progression-free survival was also longer in the niraparib and abiraterone group (median not reached)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
    "group": "Niraparib plus abiraterone and prednisone",
    "referenceGroup": "Placebo plus abiraterone and prednisone",
    "estimate": 0.5,
@@ -19584,15 +20187,132 @@
    },
    "hypothesisTest": {
     "pValue": 0.0001,
-    "relation": "less-than"
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Time to PSA progression | NE | 29.0 | 0.50 (0.39–0.65) | <0.0001"
    },
    "multiplicity": {
     "adjusted": false
-   },
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 29.0
+    }
+   ],
    "source": {
     "section": "full-text",
-    "text": "The time to PSA progression was improved in the niraparib and abiraterone group compared to the abiraterone group (hazard ratio = 0.50 (95% confidence interval: 0.39–0.65); nominal P < 0.0001",
-    "location": "Results"
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Time to PSA progression | NE | 29.0 | 0.50 (0.39–0.65) | <0.0001"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed PSA response",
+   "endpointDefinition": "PSA decreased at least 50% from baseline",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "percent": 87.6
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "percent": 86.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "ITT | Confirmed PSA response | 87.6 | 86.2 | 1.02 (0.96–1.08) | 0.57"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 48,
+     "denominator": 63,
+     "percent": 76.2
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 53,
+     "denominator": 72,
+     "percent": 73.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "BRCA | Objective response | 48/63 (76.2) | 53/72 (73.6) | 1.04 (0.85–1.26) | 0.73"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "Patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 58,
+     "denominator": 76,
+     "percent": 76.3
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 58,
+     "denominator": 79,
+     "percent": 73.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed cells, transcribed)",
+    "text": "HRR effector | Objective response | 58/76 (76.3) | 58/79 (73.4) | 1.04 (0.87–1.25) | 0.68"
    }
   }
  ],

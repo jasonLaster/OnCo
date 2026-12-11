@@ -22275,6 +22275,88 @@
     "location": "Results",
     "text": "Neither baseline immune cell markers nor changes in immune cell markers on treatment were associated with clinical benefit (data not shown)."
    }
+  },
+  {
+   "kind": "pathway-enrichment",
+   "assay": "Whole-transcriptome sequencing (ImmunoID NeXT, Personalis)",
+   "comparison": "Baseline tumour samples: pathways enriched in responders compared with non-responders (gene set enrichment analysis)",
+   "population": "OPAL cohort A participants with baseline samples for whole-transcriptome sequencing: 25 (four responders with partial response, 21 non-responders)",
+   "analysisUnit": "patients",
+   "groupBasis": "observed-outcome",
+   "pathways": [
+    {
+     "name": "Epithelial to mesenchymal transition",
+     "direction": "enriched"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Baseline samples for WTS were available from 25 participants (four responders [PR], 21 nonresponders [17 SD, four PD]). In GSEA analysis of baseline samples, epithelial to mesenchymal transition signaling was the most significantly enriched pathway in responders (compared with nonresponders) and in participants with clinical benefit (compared with no clinical benefit). In baseline tissue specimens, the IFN-alpha pathway was significantly enriched in nonresponders, whereas a nonsignificant increase was noted in participants with clinical benefit (Data Supplement, Figs S4A and S4B)."
+   }
+  },
+  {
+   "kind": "pathway-enrichment",
+   "assay": "Whole-transcriptome sequencing (ImmunoID NeXT, Personalis)",
+   "comparison": "Baseline tumour samples: pathways enriched in non-responders (gene set enrichment analysis by response)",
+   "population": "OPAL cohort A participants with baseline samples for whole-transcriptome sequencing: 25 (four responders with partial response, 21 non-responders)",
+   "analysisUnit": "patients",
+   "groupBasis": "observed-outcome",
+   "pathways": [
+    {
+     "name": "Interferon alpha response",
+     "direction": "enriched"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Baseline samples for WTS were available from 25 participants (four responders [PR], 21 nonresponders [17 SD, four PD]). In GSEA analysis of baseline samples, epithelial to mesenchymal transition signaling was the most significantly enriched pathway in responders (compared with nonresponders) and in participants with clinical benefit (compared with no clinical benefit). In baseline tissue specimens, the IFN-alpha pathway was significantly enriched in nonresponders, whereas a nonsignificant increase was noted in participants with clinical benefit (Data Supplement, Figs S4A and S4B)."
+   }
+  },
+  {
+   "kind": "pathway-enrichment",
+   "assay": "Whole-transcriptome sequencing (ImmunoID NeXT, Personalis)",
+   "comparison": "Baseline tumour samples: pathways enriched in participants with clinical benefit compared with no clinical benefit (gene set enrichment analysis)",
+   "population": "OPAL cohort A participants with baseline samples for whole-transcriptome sequencing: 25 (the numbers with and without clinical benefit are not stated)",
+   "analysisUnit": "patients",
+   "groupBasis": "observed-outcome",
+   "pathways": [
+    {
+     "name": "Epithelial to mesenchymal transition",
+     "direction": "enriched"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Baseline samples for WTS were available from 25 participants (four responders [PR], 21 nonresponders [17 SD, four PD]). In GSEA analysis of baseline samples, epithelial to mesenchymal transition signaling was the most significantly enriched pathway in responders (compared with nonresponders) and in participants with clinical benefit (compared with no clinical benefit). In baseline tissue specimens, the IFN-alpha pathway was significantly enriched in nonresponders, whereas a nonsignificant increase was noted in participants with clinical benefit (Data Supplement, Figs S4A and S4B)."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "Interferon alpha response pathway in baseline tumour samples, by clinical benefit",
+   "endpointType": "biomarker",
+   "population": "OPAL cohort A participants with baseline samples for whole-transcriptome sequencing: 25 (the numbers with and without clinical benefit are not stated)",
+   "analysisUnit": "patients",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "statedSignificance": "not-significant",
+   "groups": [
+    {
+     "group": "Clinical benefit"
+    },
+    {
+     "group": "No clinical benefit"
+    }
+   ],
+   "direction": "Nonsignificant increase in participants with clinical benefit",
+   "numbersIn": "Data Supplement, Figures S4A and S4B",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Baseline samples for WTS were available from 25 participants (four responders [PR], 21 nonresponders [17 SD, four PD]). In GSEA analysis of baseline samples, epithelial to mesenchymal transition signaling was the most significantly enriched pathway in responders (compared with nonresponders) and in participants with clinical benefit (compared with no clinical benefit). In baseline tissue specimens, the IFN-alpha pathway was significantly enriched in nonresponders, whereas a nonsignificant increase was noted in participants with clinical benefit (Data Supplement, Figs S4A and S4B)."
+   }
   }
  ],
  "38755585": [

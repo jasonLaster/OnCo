@@ -427,5 +427,156 @@
     ]
    }
   ]
+ },
+ {
+  "id": "paper-venook-calgb-80405-cetuximab-vs-bevacizumab-jama-2017",
+  "pmid": "28632865",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2015-12-15"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomized, all three groups",
+    "n": 2334,
+    "unit": "patients"
+   },
+   {
+    "stage": "KRAS wild-type, cetuximab or bevacizumab",
+    "n": 1137,
+    "unit": "patients"
+   },
+   {
+    "stage": "Started protocol therapy",
+    "n": 1096,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "Treatment was open label and response was judged by the treating site.",
+   "The analyses by chemotherapy, expanded RAS, sex and race were unplanned, and secondary endpoints had no adjustment for multiple comparisons."
+  ]
+ },
+ {
+  "id": "paper-krystal-1-crc-yaeger-nejm-2023",
+  "pmid": "36546659",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2022-06-16"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Given adagrasib alone",
+    "n": 44,
+    "unit": "patients"
+   },
+   {
+    "stage": "Clinically evaluable, adagrasib alone",
+    "n": 43,
+    "unit": "patients"
+   },
+   {
+    "stage": "Given adagrasib with cetuximab",
+    "n": 32,
+    "unit": "patients"
+   },
+   {
+    "stage": "Clinically evaluable, adagrasib with cetuximab",
+    "n": 28,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "The two cohorts were not randomised and the authors say they cannot be compared directly.",
+   "Funded by the drug's maker, which co-designed the trial and employed the statisticians.",
+   "No grade 5 treatment-related adverse events were reported in either cohort."
+  ]
+ },
+ {
+  "id": "paper-overman-checkmate-142-nivolumab-dmmr-colorectal-lancet-oncol-2017",
+  "pmid": "28734759",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2017-02-06"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled and treated",
+    "n": 74,
+    "unit": "patients"
+   },
+   {
+    "stage": "Microsatellite instability high on central testing",
+    "n": 53,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "Subgroups were small.",
+   "The maker of nivolumab funded the study and took part in its design and analysis."
+  ]
+ },
+ {
+  "id": "paper-zauber-national-polyp-study-colonoscopic-polypectomy-nejm-2012",
+  "pmid": "22356322",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2003-12-31"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Referred for colonoscopy",
+    "n": 9112,
+    "unit": "patients"
+   },
+   {
+    "stage": "Adenomas, analysed",
+    "n": 2602,
+    "unit": "patients"
+   },
+   {
+    "stage": "Only non-adenomatous polyps, analysed",
+    "n": 773,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "A few trained endoscopists examined to the caecum under a protocol, so results may not carry over to community practice.",
+   "Most patients in the randomised adenoma group also had surveillance colonoscopy, so the effect includes it.",
+   "The comparison with people without adenomas rests on very few deaths."
+  ]
+ },
+ {
+  "id": "paper-dynamic-nejm-2022",
+  "pmid": "35657320",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2021-10-15"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 459,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 455,
+    "unit": "patients"
+   },
+   {
+    "stage": "ctDNA-guided, intention to treat",
+    "n": 294,
+    "unit": "patients"
+   },
+   {
+    "stage": "Standard management, intention to treat",
+    "n": 147,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "ctDNA-positive patients were not randomly assigned to chemotherapy or none, so their results do not show how much treatment helped them."
+  ]
  }
 ]

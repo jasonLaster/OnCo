@@ -1,0 +1,847 @@
+{
+ "30516102": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "katherine-idfs-hr-itt-2019",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+   "referenceGroup": "Trastuzumab (14 cycles)",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.64
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Invasive disease-free survival was significantly higher in the T-DM1 group than in the trastuzumab group (hazard ratio for invasive disease or death, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001)."
+   },
+   "endpointDefinition": "Freedom from ipsilateral invasive breast tumor recurrence, ipsilateral locoregional invasive breast cancer recurrence, contralateral invasive breast cancer, distant recurrence, or death from any cause (the abstract does not state the start of the clock)",
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "context": {
+    "text": "At the interim analysis, among 1486 randomly assigned patients (743 in the T-DM1 group and 743 in the trastuzumab group), invasive disease or death had occurred in 91 patients in the T-DM1 group (12.2%) and 165 patients in the trastuzumab group (22.2%)."
+   },
+   "nAnalysed": 1486
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "katherine-idfs-3y-itt-2019",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+     "percent": 88.3
+    },
+    {
+     "group": "Trastuzumab (14 cycles)",
+     "percent": 77.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The estimated percentage of patients who were free of invasive disease at 3 years was 88.3% in the T-DM1 group and 77.0% in the trastuzumab group."
+   },
+   "endpointDefinition": "Freedom from ipsilateral invasive breast tumor recurrence, ipsilateral locoregional invasive breast cancer recurrence, contralateral invasive breast cancer, distant recurrence, or death from any cause (the abstract does not state the start of the clock)",
+   "analysis": "interim",
+   "context": {
+    "text": "We conducted a phase 3, open-label trial involving patients with HER2-positive early breast cancer who were found to have residual invasive disease in the breast or axilla at surgery after receiving neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab. Patients were randomly assigned to receive adjuvant T-DM1 or trastuzumab for 14 cycles."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "katherine-distant-recurrence-first-event-2019",
+   "cohort": "katherine-itt",
+   "endpoint": "Distant recurrence as the first invasive-disease event",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At the interim analysis",
+   "groups": [
+    {
+     "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+     "percent": 10.5
+    },
+    {
+     "group": "Trastuzumab (14 cycles)",
+     "percent": 15.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Distant recurrence as the first invasive-disease event occurred in 10.5% of patients in the T-DM1 group and 15.9% of those in the trastuzumab group."
+   },
+   "analysis": "interim"
+  }
+ ],
+ "39813643": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "katherine-idfs-hr-itt-2025",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+   "referenceGroup": "Trastuzumab (14 cycles)",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.66
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 8.4 years, T-DM1 sustained the improvement in invasive disease-free survival over trastuzumab (unstratified hazard ratio for invasive disease or death, 0.54; 95% confidence interval [CI], 0.44 to 0.66)."
+   },
+   "supersedes": "katherine-idfs-hr-itt-2019",
+   "adjustment": "unadjusted",
+   "maturity": {
+    "final": true
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 8.4,
+    "unit": "years"
+   },
+   "context": {
+    "text": "Here, we report the prespecified final analysis of invasive disease-free survival and the second interim analysis of overall survival."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "katherine-idfs-7y-itt-2025",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+     "percent": 80.8
+    },
+    {
+     "group": "Trastuzumab (14 cycles)",
+     "percent": 67.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Seven-year invasive disease-free survival was 80.8% with T-DM1 and 67.1% with trastuzumab (difference, 13.7 percentage points)."
+   },
+   "difference": {
+    "percentagePoints": 13.7
+   },
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "text": "Here, we report the prespecified final analysis of invasive disease-free survival and the second interim analysis of overall survival."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "katherine-os-hr-itt-2025",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+   "referenceGroup": "Trastuzumab (14 cycles)",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.87
+   },
+   "source": {
+    "section": "abstract",
+    "text": "T-DM1 also led to a significantly lower risk of death than trastuzumab (unstratified hazard ratio, 0.66; 95% CI, 0.51 to 0.87; P = 0.003)."
+   },
+   "adjustment": "unadjusted",
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 8.4,
+    "unit": "years"
+   },
+   "context": {
+    "text": "With a median follow-up of 8.4 years, T-DM1 sustained the improvement in invasive disease-free survival over trastuzumab (unstratified hazard ratio for invasive disease or death, 0.54; 95% confidence interval [CI], 0.44 to 0.66)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "katherine-os-7y-itt-2025",
+   "cohort": "katherine-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "T-DM1 (trastuzumab emtansine, 14 cycles)",
+     "percent": 89.1
+    },
+    {
+     "group": "Trastuzumab (14 cycles)",
+     "percent": 84.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Seven-year overall survival was 89.1% with T-DM1 and 84.4% with trastuzumab (difference, 4.7 percentage points)."
+   },
+   "difference": {
+    "percentagePoints": 4.7
+   },
+   "analysis": "interim",
+   "context": {
+    "text": "Here, we report the prespecified final analysis of invasive disease-free survival and the second interim analysis of overall survival."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "katherine-grade3-ae-2025",
+   "cohort": "katherine-itt",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Patients with HER2-positive early breast cancer with residual invasive disease in the breast or axilla at surgery after neoadjuvant therapy containing a taxane (with or without anthracycline) and trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During and after treatment, at the 2025 analysis",
+   "groups": [
+    {
+     "group": "T-DM1",
+     "percent": 26.1
+    },
+    {
+     "group": "Trastuzumab",
+     "percent": 15.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher were noted in 26.1% of the patients in the T-DM1 group and 15.7% of those in the trastuzumab group."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  }
+ ],
+ "33932503": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "katherine-idfs-hr-anthracycline-nact",
+   "cohort": "katherine-anthracycline-nact",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "KATHERINE patients (HER2-positive early breast cancer with residual invasive disease after neoadjuvant taxane-containing chemotherapy, with or without anthracycline or platinum, and trastuzumab with or without pertuzumab)",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DM1",
+   "referenceGroup": "Trastuzumab",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.67
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Risk of recurrence or death was decreased with T-DM1 versus trastuzumab in patients who received anthracycline-based NACT [hazard ratio (HR) = 0.51; 95% confidence interval (CI): 0.38-0.67], non-anthracycline-based NACT (HR = 0.43; 95% CI: 0.22-0.82), presented with cT1, cN0 tumors (0 versus 6 IDFS events), or had particularly high-risk tumors (HRs ranged from 0.43 to 0.72)."
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Anthracycline-based neoadjuvant chemotherapy",
+    "basis": "received-treatment"
+   },
+   "context": {
+    "text": "Here, we present additional exploratory safety and efficacy analyses."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "katherine-idfs-hr-non-anthracycline-nact",
+   "cohort": "katherine-non-anthracycline-nact",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "KATHERINE patients (HER2-positive early breast cancer with residual invasive disease after neoadjuvant taxane-containing chemotherapy, with or without anthracycline or platinum, and trastuzumab with or without pertuzumab)",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DM1",
+   "referenceGroup": "Trastuzumab",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.82
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Risk of recurrence or death was decreased with T-DM1 versus trastuzumab in patients who received anthracycline-based NACT [hazard ratio (HR) = 0.51; 95% confidence interval (CI): 0.38-0.67], non-anthracycline-based NACT (HR = 0.43; 95% CI: 0.22-0.82), presented with cT1, cN0 tumors (0 versus 6 IDFS events), or had particularly high-risk tumors (HRs ranged from 0.43 to 0.72)."
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Neoadjuvant chemotherapy without an anthracycline",
+    "basis": "received-treatment"
+   },
+   "context": {
+    "text": "Here, we present additional exploratory safety and efficacy analyses."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "katherine-tdm1-grade3-4-thrombocytopenia-by-prior-platinum",
+   "cohort": "katherine-tdm1-arm",
+   "endpoint": "Grade 3-4 thrombocytopenia",
+   "endpointType": "safety",
+   "population": "Patients in the T-DM1 arm of KATHERINE",
+   "groupBasis": "received-treatment",
+   "assessment": "During T-DM1",
+   "groups": [
+    {
+     "group": "Prior neoadjuvant platinum",
+     "percent": 13.5
+    },
+    {
+     "group": "No prior platinum",
+     "percent": 3.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Prior platinum therapy was associated with more grade 3-4 thrombocytopenia in the T-DM1 arm (13.5% versus 3.8%), but there was no grade ≥3 hemorrhage in these patients."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "katherine-cns-first-recurrence",
+   "cohort": "katherine-itt",
+   "endpoint": "Central nervous system as the site of first recurrence",
+   "endpointType": "clinical",
+   "population": "KATHERINE patients (HER2-positive early breast cancer with residual invasive disease after neoadjuvant taxane-containing chemotherapy, with or without anthracycline or platinum, and trastuzumab with or without pertuzumab)",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At the analysis reported",
+   "groups": [
+    {
+     "group": "T-DM1",
+     "percent": 5.9
+    },
+    {
+     "group": "Trastuzumab",
+     "percent": 4.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The central nervous system (CNS) was more often the site of first recurrence in the T-DM1 arm (5.9% versus 4.3%), but T-DM1 was not associated with a difference in overall risk of CNS recurrence."
+   },
+   "analysis": "exploratory"
+  }
+ ],
+ "41370739": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "db05-idfs-hr-itt",
+   "cohort": "db05-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer with residual invasive disease after neoadjuvant therapy, and node-positive disease at surgery or inoperable disease at diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DXd (trastuzumab deruxtecan, 5.4 mg/kg)",
+   "referenceGroup": "T-DM1 (trastuzumab emtansine, 3.6 mg/kg)",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.66
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Invasive-disease events or deaths were reported in 51 patients (6.2%) in the T-DXd group and 102 patients (12.5%) in the T-DM1 group (hazard ratio, 0.47; 95% confidence interval [CI], 0.34 to 0.66; P<0.001); 3-year invasive disease-free survival was 92.4% and 83.7%, respectively."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 30,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At the data-cutoff date, the median duration of follow-up was approximately 30 months in each group."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "db05-idfs-3y-itt",
+   "cohort": "db05-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer with residual invasive disease after neoadjuvant therapy, and node-positive disease at surgery or inoperable disease at diagnosis",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "T-DXd (trastuzumab deruxtecan, 5.4 mg/kg)",
+     "percent": 92.4
+    },
+    {
+     "group": "T-DM1 (trastuzumab emtansine, 3.6 mg/kg)",
+     "percent": 83.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Invasive-disease events or deaths were reported in 51 patients (6.2%) in the T-DXd group and 102 patients (12.5%) in the T-DM1 group (hazard ratio, 0.47; 95% confidence interval [CI], 0.34 to 0.66; P<0.001); 3-year invasive disease-free survival was 92.4% and 83.7%, respectively."
+   },
+   "context": {
+    "text": "At the data-cutoff date, the median duration of follow-up was approximately 30 months in each group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "db05-dfs-hr-itt",
+   "cohort": "db05-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer with residual invasive disease after neoadjuvant therapy, and node-positive disease at surgery or inoperable disease at diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "T-DXd (trastuzumab deruxtecan, 5.4 mg/kg)",
+   "referenceGroup": "T-DM1 (trastuzumab emtansine, 3.6 mg/kg)",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.66
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Invasive-disease events, noninvasive-disease events, or deaths were reported in 52 patients (6.4%) in the T-DXd group and 103 patients (12.6%) in the T-DM1 group (hazard ratio, 0.47; 95% CI, 0.34 to 0.66; P<0.001); 3-year disease-free survival was 92.3% and 83.5%, respectively."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "context": {
+    "text": "At the data-cutoff date, the median duration of follow-up was approximately 30 months in each group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "db05-ild-adjudicated",
+   "cohort": "db05-itt",
+   "endpoint": "Adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "population": "Patients with HER2-positive breast cancer with residual invasive disease after neoadjuvant therapy, and node-positive disease at surgery or inoperable disease at diagnosis",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At the data cutoff",
+   "groups": [
+    {
+     "group": "T-DXd",
+     "percent": 9.6
+    },
+    {
+     "group": "T-DM1",
+     "percent": 1.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of adjudicated drug-related interstitial lung disease was higher with T-DXd than with T-DM1 (9.6% vs. 1.6%). Two patients with interstitial lung disease in the T-DXd group died."
+   }
+  }
+ ],
+ "29146401": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "extenet-idfs-hr-itt-5y",
+   "cohort": "extenet-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Women with stage 1-3c (amended to stage 2-3c) HER2-positive breast cancer who had completed neoadjuvant and adjuvant chemotherapy plus trastuzumab, with no evidence of recurrence at entry",
+   "groupBasis": "assigned-treatment",
+   "group": "Neratinib 240 mg/day for 1 year",
+   "referenceGroup": "Placebo",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 5·2 years (IQR 2·1-5·3), patients in the neratinib group had significantly fewer invasive disease-free survival events than those in the placebo group (116 vs 163 events; stratified hazard ratio 0·73, 95% CI 0·57-0·92, p=0·0083)."
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0083,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "The predefined endpoint of the 5-year analysis was invasive disease-free survival, analysed by intention to treat."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "extenet-idfs-5y-itt",
+   "cohort": "extenet-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Women with stage 1-3c (amended to stage 2-3c) HER2-positive breast cancer who had completed neoadjuvant and adjuvant chemotherapy plus trastuzumab, with no evidence of recurrence at entry",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Neratinib 240 mg/day for 1 year",
+     "percent": 90.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 87.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year invasive disease-free survival was 90·2% (95% CI 88·3-91·8) in the neratinib group and 87·7% (85·7-89·4) in the placebo group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "extenet-grade3-diarrhoea",
+   "cohort": "extenet-itt",
+   "endpoint": "Grade 3 diarrhoea",
+   "endpointType": "safety",
+   "population": "Women with stage 1-3c (amended to stage 2-3c) HER2-positive breast cancer who had completed neoadjuvant and adjuvant chemotherapy plus trastuzumab, with no evidence of recurrence at entry",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During 1 year of treatment, without diarrhoea prophylaxis",
+   "groups": [
+    {
+     "group": "Neratinib",
+     "percent": 40,
+     "numerator": 561
+    },
+    {
+     "group": "Placebo",
+     "percent": 2,
+     "numerator": 23
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Without diarrhoea prophylaxis, the most common grade 3-4 adverse events in the neratinib group, compared with the placebo group, were diarrhoea (561 [40%] grade 3 and one [<1%] grade 4 with neratinib vs 23 [2%] grade 3 with placebo), vomiting (grade 3: 47 [3%] vs five [<1%]), and nausea (grade 3: 26 [2%] vs two [<1%])."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  }
+ ],
+ "36898233": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "extenet-os-hr-itt",
+   "cohort": "extenet-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Women with stage 1-3c (amended to stage 2-3c) HER2-positive breast cancer who had completed neoadjuvant and adjuvant chemotherapy plus trastuzumab, with no evidence of recurrence at entry",
+   "groupBasis": "assigned-treatment",
+   "group": "Neratinib 240 mg/day for 1 year",
+   "referenceGroup": "Placebo",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 1.21
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Eight-year overall survival rates were 90.1% (95% CI 88.3-91.6) with neratinib and 90.2% (95% CI 88.4-91.7) with placebo (stratified hazard ratio 0.95; 95% CI 0.75-1.21; p = 0.6914)."
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.6914,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": true
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 8.1,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 7.0,
+     "upper": 8.8
+    }
+   },
+   "context": {
+    "text": "After a median follow-up of 8.1 (IQR, 7.0-8.8) years, 127 patients (8.9%) in the neratinib group and 137 patients (9.6%) in the placebo group in the intention-to-treat population had died."
+   }
+  }
+ ],
+ "33183970": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "extenet-idfs-hr-hrpos-1y-residual",
+   "cohort": "extenet-hrpos-1y-residual",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "ExteNET patients with HER2-positive, hormone receptor-positive early breast cancer who started treatment within 1 year of trastuzumab, received neoadjuvant therapy and had residual disease",
+   "groupBasis": "assigned-treatment",
+   "group": "Neratinib 240 mg/day for 1 year",
+   "referenceGroup": "Placebo",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Of 354 patients in the HR+/≤ 1-year group who received neoadjuvant therapy, 295 had residual disease, and results showed absolute benefits of 7.4% at 5-year iDFS (hazard ratio, 0.60; 95% CI, 0.33-1.07) and 9.1% at 8-year OS (hazard ratio, 0.47; 95% CI, 0.23-0.92)."
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive, treatment started within 1 year of trastuzumab, residual disease after neoadjuvant therapy",
+    "basis": "observed-outcome",
+    "containedIn": "ExteNET hormone receptor-positive, within 1 year of trastuzumab (1334 patients)"
+   },
+   "nAnalysed": 295,
+   "context": {
+    "text": "Descriptive analyses were performed in patients with HR+ eBC who initiated treatment ≤ 1 year (HR+/≤ 1-year) and > 1 year (HR+/> 1-year) post-trastuzumab."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "extenet-os-hr-hrpos-1y-residual",
+   "cohort": "extenet-hrpos-1y-residual",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ExteNET patients with HER2-positive, hormone receptor-positive early breast cancer who started treatment within 1 year of trastuzumab, received neoadjuvant therapy and had residual disease",
+   "groupBasis": "assigned-treatment",
+   "group": "Neratinib 240 mg/day for 1 year",
+   "referenceGroup": "Placebo",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Of 354 patients in the HR+/≤ 1-year group who received neoadjuvant therapy, 295 had residual disease, and results showed absolute benefits of 7.4% at 5-year iDFS (hazard ratio, 0.60; 95% CI, 0.33-1.07) and 9.1% at 8-year OS (hazard ratio, 0.47; 95% CI, 0.23-0.92)."
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive, treatment started within 1 year of trastuzumab, residual disease after neoadjuvant therapy",
+    "basis": "observed-outcome",
+    "containedIn": "ExteNET hormone receptor-positive, within 1 year of trastuzumab (1334 patients)"
+   },
+   "nAnalysed": 295,
+   "context": {
+    "text": "Descriptive analyses were performed in patients with HR+ eBC who initiated treatment ≤ 1 year (HR+/≤ 1-year) and > 1 year (HR+/> 1-year) post-trastuzumab."
+   }
+  }
+ ],
+ "39259927": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "aphinity-idfs-hr-node-positive-2024",
+   "cohort": "aphinity-node-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with node-positive HER2-positive operable early breast cancer randomized to pertuzumab or placebo added to adjuvant trastuzumab and chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Pertuzumab plus trastuzumab and chemotherapy",
+   "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 0.87
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Updated results of 8-year iDFS in the node-positive cohort showed an absolute improvement of 4.9% favoring pertuzumab (86.1% v 81.2%; HR, 0.72 [95% CI, 0.60 to 0.87])."
+   },
+   "subgroup": {
+    "definition": "Node-positive disease",
+    "basis": "measured-characteristic"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 8.4,
+    "unit": "years"
+   },
+   "context": {
+    "text": "Here, we report the preplanned third interim analysis of overall survival (OS) and a descriptive updated iDFS analysis with 8.4 years of median follow-up of 4,804 patients in the intent-to-treat population."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "aphinity-idfs-8y-node-positive-2024",
+   "cohort": "aphinity-node-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with node-positive HER2-positive operable early breast cancer randomized to pertuzumab or placebo added to adjuvant trastuzumab and chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 8,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and chemotherapy",
+     "percent": 86.1
+    },
+    {
+     "group": "Placebo plus trastuzumab and chemotherapy",
+     "percent": 81.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Updated results of 8-year iDFS in the node-positive cohort showed an absolute improvement of 4.9% favoring pertuzumab (86.1% v 81.2%; HR, 0.72 [95% CI, 0.60 to 0.87])."
+   },
+   "difference": {
+    "percentagePoints": 4.9
+   },
+   "subgroup": {
+    "definition": "Node-positive disease",
+    "basis": "measured-characteristic"
+   }
+  }
+ ],
+ "43073908": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "jia-idfs-hr-tdm1-vs-hp-residual-adjusted",
+   "cohort": "jia-ac-naive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients at three Chinese centres with HER2-positive early breast cancer and residual disease after anthracycline-free neoadjuvant chemotherapy with trastuzumab and pertuzumab, treated 2018-2024",
+   "groupBasis": "received-treatment",
+   "group": "Adjuvant T-DM1",
+   "referenceGroup": "Adjuvant trastuzumab plus pertuzumab",
+   "estimate": 0.17,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.04,
+    "upper": 0.75
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Multivariable Cox regression demonstrated superior iDFS with T-DM1 compared with HP (2-year iDFS: 97.6% vs. 89.5%; 3-year iDFS: 97.6% vs. 82.9%; HR = 0.17, 95% CI 0.04-0.75, p = 0.020)."
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "context": {
+    "text": "In the AC-naïve cohort, 89 had T-DM1 as adjuvant treatment and 123 had HP instead. More iDFS events were observed in HP group than T-DM1 group (19 vs. 2 events respectively)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "jia-idfs-3y-tdm1-vs-hp-residual",
+   "cohort": "jia-ac-naive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients at three Chinese centres with HER2-positive early breast cancer and residual disease after anthracycline-free neoadjuvant chemotherapy with trastuzumab and pertuzumab, treated 2018-2024",
+   "groupBasis": "received-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant T-DM1",
+     "percent": 97.6
+    },
+    {
+     "group": "Adjuvant trastuzumab plus pertuzumab",
+     "percent": 82.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Multivariable Cox regression demonstrated superior iDFS with T-DM1 compared with HP (2-year iDFS: 97.6% vs. 89.5%; 3-year iDFS: 97.6% vs. 82.9%; HR = 0.17, 95% CI 0.04-0.75, p = 0.020)."
+   }
+  }
+ ]
+}

@@ -108,6 +108,7 @@ import lymphomaTreatmentTcell from "../src/data/spikes/lymphoma-treatment-tcell"
 import breastResidualSubclones from "../src/data/spikes/breast-residual-subclones";
 import rnaTests from "../src/data/spikes/rna-tests";
 import dipgTreatment from "../src/data/spikes/dipg-treatment";
+import her2ResidualAdjuvantPapers from "../src/data/spikes/her2-residual-adjuvant-papers";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
@@ -116,6 +117,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "dipg-wiring": dipgWiring, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   "dipg-treatment": dipgTreatment,
+  "her2-residual-adjuvant-papers": her2ResidualAdjuvantPapers,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
   "head-and-neck": headAndNeck, thyroid, colorectal, "colorectal-core": colorectalCore, "colorectal-fulltext-papers": colorectalFulltextPapers, gastric, esophageal, sclc, mesothelioma, urothelial, rcc, ovarian, endometrial, cervical, aml, "all-leukemia": allLeukemia,
   cll, dlbcl, "multiple-myeloma": multipleMyeloma, "hodgkin-lymphoma": hodgkin, sarcoma, neuroblastoma, "gallbladder-living": gallbladderLiving, "gallbladder-molecular": gallbladderMolecular, "gallbladder-core": gallbladderCore, "gallbladder-uk": gallbladderUk, "gallbladder-evidence": gallbladderEvidence, "gallbladder-treatment": gallbladderTreatment, "gallbladder-geography": gallbladderGeography, "tnbc-core": tnbcCore, "tnbc-evidence": tnbcEvidence, "tnbc-fulltext-papers": tnbcFulltextPapers, "prostate-fulltext-papers": prostateFulltextPapers, "ovarian-fulltext-papers": ovarianFulltextPapers, "tnbc-uk": tnbcUk, "tnbc-living": tnbcLiving, "tnbc-molecular": tnbcMolecular, "tnbc-treatment": tnbcTreatment, "pancreatic-living": pancreaticLiving, "pancreatic-evidence": pancreaticEvidence, "pancreatic-treatment": pancreaticTreatment, "pancreatic-molecular": pancreaticMolecular, "colorectal-living": colorectalLiving, "colorectal-molecular": colorectalMolecular, "colorectal-evidence": colorectalEvidence, "colorectal-treatment": colorectalTreatment, "lung-core": lungCore, "lung-living": lungLiving, "lung-evidence": lungEvidence, "lung-molecular": lungMolecular, "lung-treatment": lungTreatment, "prostate-core": prostateCore, "prostate-living": prostateLiving, "prostate-treatment": prostateTreatment, "prostate-glossary": prostateGlossary, "prostate-molecular": prostateMolecular, "breast-core": breastCore, "breast-treatment": breastTreatment, "breast-living": breastLiving, "skin-living": skinLiving, "skin-core": skinCore, "skin-treatment": skinTreatment, "lymphoma-living": lymphomaLiving, "lymphoma-treatment": lymphomaTreatment, "lymphoma-treatment-bcell": lymphomaTreatmentBcell, "lymphoma-treatment-hodgkin": lymphomaTreatmentHodgkin, "lymphoma-treatment-tcell": lymphomaTreatmentTcell, "lymphoma-evidence": lymphomaEvidence, "lymphoma-molecular": lymphomaMolecular, "lymphoma-core": lymphomaCore, "lymphoma-core-bcell": lymphomaCoreBcell, "lymphoma-core-tcell": lymphomaCoreTcell, "dipg-core": dipgCore, "dipg-living": dipgLiving,
@@ -136,6 +138,8 @@ export const NON_SPIKE_FILES = ["index", "gap-cancers",
   "breast-treatment-shared", "breast-treatment-trials-surgery", "breast-treatment-trials-radiotherapy", "breast-treatment-trials-reconstruction",
   // Helpers of the skin-treatment spike: shared constants and the hand-written trial lists.
   "skin-treatment-shared", "skin-treatment-trials-local", "skin-treatment-trials-advanced",
+  // Helper of the tnbc-evidence spike: the residual-disease argument pilot's papers, spread into its paper list.
+  "tnbc-residual-adjuvant-papers",
   // Helper of the dipg-treatment spike: shared constants, the new drug records and the supplements.
   "dipg-treatment-drugs",
   // Helper of the lymphoma-treatment spikes: shared constants, source DOIs and the cancer-id map.

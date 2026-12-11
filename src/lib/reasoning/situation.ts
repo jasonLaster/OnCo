@@ -18,7 +18,11 @@ export const DIMENSIONS = {
   /** Clinical stage before treatment, by AJCC group. */
   clinicalStage: ["I", "II", "III", "IV"],
   /** Where in the course of treatment the statement applies. */
-  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line"],
+  /**
+   * `extended-adjuvant` (appended for the HER2-positive slice): after a completed course of adjuvant HER2-directed
+   * treatment, as in ExteNET, where neratinib began once a year of trastuzumab had ended.
+   */
+  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line", "extended-adjuvant"],
   /** What surgery after neoadjuvant treatment found. */
   pathologicResponse: ["pcr", "rcb-i", "rcb-ii", "rcb-iii", "residual-class-not-stated"],
   /** Pembrolizumab or another PD-1/PD-L1 antibody given with neoadjuvant chemotherapy. */
@@ -45,6 +49,25 @@ export const DIMENSIONS = {
   adjuvantCapecitabine: ["given", "not-given"],
   /** Disease, when a statement borrows from outside breast cancer. */
   disease: ["breast-cancer", "melanoma", "solid-tumours"],
+  /**
+   * Hormone receptor status within a receptor group, for HER2-positive disease (added for the HER2-positive residual
+   * slice): ExteNET's residual-disease result and Yau's HER2-positive models are reported separately for HR-positive
+   * and HR-negative disease. A dimension rather than new `receptorStatus` values, because "her2-positive" already
+   * holds both and the values of one dimension must not overlap.
+   */
+  hormoneReceptor: ["positive", "negative"],
+  /**
+   * HER2-directed treatment given with neoadjuvant chemotherapy: trastuzumab alone (`single`) or trastuzumab with
+   * pertuzumab or another HER2 agent (`dual`). KATHERINE enrolled mostly after trastuzumab alone, DESTINY-Breast05
+   * mostly after dual blockade; the reader today has usually had dual blockade.
+   */
+  neoadjuvantHer2Therapy: ["single", "dual", "not-given"],
+  /**
+   * HER2-directed treatment completed after surgery before the statement applies: the background an extended-adjuvant
+   * trial's patients had (ExteNET: trastuzumab; none had trastuzumab emtansine), or the adjuvant drug a prognostic
+   * cohort was treated with.
+   */
+  adjuvantHer2Therapy: ["trastuzumab", "trastuzumab-pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

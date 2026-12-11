@@ -28,6 +28,8 @@ export const ENDPOINTS = [
   "overall-survival", "event-free-survival", "invasive-disease-free-survival", "disease-free-survival",
   "distant-disease-free-survival", "recurrence-free-survival", "progression-free-survival", "pathologic-complete-response",
   "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
+  // Appended for the HER2-positive residual slice: KATHERINE reports the brain as the site of first recurrence.
+  "cns-recurrence",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

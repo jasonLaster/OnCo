@@ -12633,6 +12633,131 @@
    "context": {
     "text": "Cohort T/FAC-3 was not included in the analyses of the proportion of RCB classes within phenotypic subsets (because the T/FAC-3 cohort was enriched for patients with residual disease), but it was included with the other T/FAC cohorts in the survival analyses."
    }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "symmans-rfs-10y-by-rcb-class-her2-htfec",
+   "cohort": "symmans-mdacc-htfec-her2",
+   "timeOrigin": "diagnosis",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer treated with neoadjuvant trastuzumab with sequential paclitaxel and FEC (MD Anderson H+T/FEC cohort, 2002-2011), all of whom also received adjuvant trastuzumab, including pCR",
+   "groupBasis": "observed-outcome",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "pCR (RCB-0)",
+     "percent": 95
+    },
+    {
+     "group": "RCB-I",
+     "percent": 77
+    },
+    {
+     "group": "RCB-II",
+     "percent": 47
+    },
+    {
+     "group": "RCB-III",
+     "percent": 21
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Estimates of 10-year relapse-free survival rates in the four RCB classes (pathologic complete response, RCB-I, RCB-II, and RCB-III) were 86%, 81%, 55%, and 23% for triple receptor-negative; 83%, 97%, 74%, and 52% for HR-positive/HER2-negative in the combined T/FAC cohorts; and 95%, 77%, 47%, and 21% in the H+T/FEC cohort."
+   },
+   "nAnalysed": 203,
+   "context": {
+    "text": "Five cohorts (T/FAC-1 [n = 219], T/FAC-2 [n = 262], T/FAC-3 [n = 342], FAC [n = 132], and H+T/FEC [n = 203]) had median event-free follow-up of 13.5, 9.1, 6.8, 16.4, and 7.1 years, respectively."
+   },
+   "endpointDefinition": "Relapse-free survival defined from the date of diagnosis using published standardized criteria",
+   "biomarkerRole": {
+    "supports": "single-regimen-association",
+    "describedAs": "prognostic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "symmans-rfs-5y-by-rcb-class-her2-htfec",
+   "cohort": "symmans-mdacc-htfec-her2",
+   "timeOrigin": "diagnosis",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer treated with neoadjuvant trastuzumab with sequential paclitaxel and FEC (MD Anderson H+T/FEC cohort, 2002-2011), all of whom also received adjuvant trastuzumab, including pCR",
+   "groupBasis": "observed-outcome",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "pCR (RCB-0)",
+     "percent": 95
+    },
+    {
+     "group": "RCB-I",
+     "percent": 81
+    },
+    {
+     "group": "RCB-II",
+     "percent": 74
+    },
+    {
+     "group": "RCB-III",
+     "percent": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall, patients who achieved pCR had excellent long-term prognoses (estimated RFS of 95% at 5 years and at 10 years), significantly better than other RCB classes (Table 3 and Fig 2D). The prognoses for RCB-I (estimated RFS of 81% at 5 years and 77% at 10 years) and RCB-II (estimated RFS of 74% at 5 years and 47% at 10 years) seemed to be similar. Few patients had RCB-III, with significant risk of early relapse (estimated RFS of 21% at 5 years and at 10 years).",
+    "location": "Results, HER2-Positive Breast Cancer: T/FEC Chemotherapy With Trastuzumab"
+   },
+   "nAnalysed": 203,
+   "context": {
+    "text": "Five cohorts (T/FAC-1 [n = 219], T/FAC-2 [n = 262], T/FAC-3 [n = 342], FAC [n = 132], and H+T/FEC [n = 203]) had median event-free follow-up of 13.5, 9.1, 6.8, 16.4, and 7.1 years, respectively."
+   },
+   "biomarkerRole": {
+    "supports": "single-regimen-association",
+    "describedAs": "prognostic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "symmans-rfs-hr-per-rcb-unit-her2-htfec",
+   "cohort": "symmans-mdacc-htfec-her2",
+   "timeOrigin": "diagnosis",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with HER2-positive breast cancer treated with neoadjuvant trastuzumab with sequential paclitaxel and FEC (MD Anderson H+T/FEC cohort, 2002-2011), all of whom also received adjuvant trastuzumab, including pCR",
+   "groupBasis": "measured-characteristic",
+   "estimate": 1.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.26,
+    "upper": 2.59
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In the multivariable model for RFS (stratified by use of hormonal therapy), only RCB index was independently prognostic (hazard ratio, 1.80; 95% CI, 1.26 to 2.59), whereas age, c-stage, grade, multifocality, and pCR were not.",
+    "location": "Results, HER2-Positive Breast Cancer: T/FEC Chemotherapy With Trastuzumab"
+   },
+   "adjustment": "adjusted",
+   "perUnit": "1 unit of RCB index",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "RCB index",
+     "age",
+     "c-stage",
+     "grade",
+     "multifocality",
+     "pCR"
+    ]
+   }
   }
  ],
  "34902335": [
@@ -12890,6 +13015,129 @@
    "context": {
     "text": "1774 (34·4%) of 5161 patients had hormone receptor-negative, HER2-negative tumours"
    }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "yau-efs-hr-per-rcb-unit-hrneg-her2pos-targeted-adjusted",
+   "cohort": "yau-rcb-pooled-hrneg-her2pos-targeted",
+   "timeOrigin": "start-of-neoadjuvant-therapy",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-negative, HER2-positive breast cancer who received neoadjuvant HER2-targeted therapy with chemotherapy in 12 pooled cohorts and trials, including those with pathologic complete response, with complete covariate data",
+   "groupBasis": "measured-characteristic",
+   "estimate": 2.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.68,
+    "upper": 2.62
+   },
+   "source": {
+    "section": "full-text",
+    "text": "| | RCB | | 1·69 (1·55–1·85)‡ | | 1·93 (1·74–2·13)‡ | | 2·09 (1·73–2·53)‡ | | 2·10 (1·68–2·62)‡ | | 1·66 (1·45–1·90)‡ | | 1·69 (1·45–1·97)‡ | | 1·52 (1·36–1·69)‡ |",
+    "location": "Table 2, column 'Hormone receptor-negative, HER2-positive (neoadjuvant HER2-targeted; n=440)' (fourth value in the RCB row)"
+   },
+   "adjustment": "adjusted",
+   "perUnit": "1 unit of RCB score",
+   "model": {
+    "type": "cox",
+    "name": "mixed-effects Cox model with random cohort and RCB effects",
+    "selection": "prespecified",
+    "covariates": [
+     "continuous RCB score",
+     "age",
+     "pretreatment T category (T0-1, T3, T4 vs T2)",
+     "pretreatment nodal status (positive vs negative)",
+     "pretreatment tumour grade (3 vs 1-2)"
+    ]
+   },
+   "analysis": "post-hoc",
+   "endpointDefinition": "Event-free survival measured from the start of neoadjuvant treatment to locoregional recurrence, distant recurrence or death from any cause (adapted from CTNeoBC)",
+   "context": {
+    "text": "For the two HER2-positive subtypes, post-hoc analyses of patient subsets who received neoadjuvant HER2-targeted therapies in addition to neoadjuvant chemotherapy, which is now standard of care, was also performed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "yau-efs-hr-per-rcb-unit-hrpos-her2pos-targeted-adjusted",
+   "cohort": "yau-rcb-pooled-hrpos-her2pos-targeted",
+   "timeOrigin": "start-of-neoadjuvant-therapy",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-positive breast cancer who received neoadjuvant HER2-targeted therapy with chemotherapy in 12 pooled cohorts and trials, including those with pathologic complete response, with complete covariate data",
+   "groupBasis": "measured-characteristic",
+   "estimate": 1.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.45,
+    "upper": 1.97
+   },
+   "source": {
+    "section": "full-text",
+    "text": "| | RCB | | 1·69 (1·55–1·85)‡ | | 1·93 (1·74–2·13)‡ | | 2·09 (1·73–2·53)‡ | | 2·10 (1·68–2·62)‡ | | 1·66 (1·45–1·90)‡ | | 1·69 (1·45–1·97)‡ | | 1·52 (1·36–1·69)‡ |",
+    "location": "Table 2, column 'Hormone receptor-positive, HER2-positive (neoadjuvant HER2-targeted; n=674)' (sixth value in the RCB row)"
+   },
+   "adjustment": "adjusted",
+   "perUnit": "1 unit of RCB score",
+   "model": {
+    "type": "cox",
+    "name": "mixed-effects Cox model with random cohort and RCB effects",
+    "selection": "prespecified",
+    "covariates": [
+     "continuous RCB score",
+     "age",
+     "pretreatment T category (T0-1, T3, T4 vs T2)",
+     "pretreatment nodal status (positive vs negative)",
+     "pretreatment tumour grade (3 vs 1-2)"
+    ]
+   },
+   "analysis": "post-hoc",
+   "endpointDefinition": "Event-free survival measured from the start of neoadjuvant treatment to locoregional recurrence, distant recurrence or death from any cause (adapted from CTNeoBC)",
+   "context": {
+    "text": "For the two HER2-positive subtypes, post-hoc analyses of patient subsets who received neoadjuvant HER2-targeted therapies in addition to neoadjuvant chemotherapy, which is now standard of care, was also performed."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "yau-efs-10y-rcb0-vs-rcb1-hrpos-her2pos-targeted",
+   "cohort": "yau-rcb-pooled-hrpos-her2pos-targeted",
+   "timeOrigin": "start-of-neoadjuvant-therapy",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-positive breast cancer who received neoadjuvant HER2-targeted therapy with chemotherapy in 12 pooled cohorts and trials, including those with pathologic complete response",
+   "groupBasis": "observed-outcome",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "RCB-0 (pCR)",
+     "percent": 91,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 86,
+      "upper": 97
+     }
+    },
+    {
+     "group": "RCB-1",
+     "percent": 83,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75,
+      "upper": 92
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Notably, in the hormone receptor-positive, HER2-positive group who received HER2-targeted therapy, patients within the RCB-0 and RCB-1 classes showed similar event-free survival in the first 5 years (5-year event-free survival 94% [95% CI 91–97] and 91% [85–96], respectively) before their prognosis diverged; at 10 years, the event-free survival of RCB-0 patients was 91% (95% CI 86–97), compared with 83% (75–92) for RCB-1 patients (post-hoc analysis; figure 4C).",
+    "location": "Results"
+   },
+   "analysis": "post-hoc",
+   "endpointDefinition": "Event-free survival measured from the start of neoadjuvant treatment to locoregional recurrence, distant recurrence or death from any cause (adapted from CTNeoBC)"
   }
  ],
  "41642482": [

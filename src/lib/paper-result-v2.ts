@@ -1,0 +1,729 @@
+import { z } from "zod";
+import { ANALYSIS_UNITS, ASSESSMENT_READERS, GROUP_BASES, SPATIAL_COMPARTMENTS, numericText } from "./paper-result";
+
+/**
+ * Version 2 of the publication result schema: a proposal, kept beside version 1 (src/lib/paper-result.ts) and not yet
+ * read by any page. See docs/proposals/paper-result-schema-v2.md.
+ *
+ * Four ideas carry it:
+ * - one `Quantity` for every printed number: its value as printed, its scale, a bound, its intervals, and the printed
+ *   words that stand in for a value ("not reached", "not estimable");
+ * - names given once per paper: groups, endpoints, cohorts and biomarkers live in keyed registries beside the results,
+ *   and results refer to them by key;
+ * - six kinds of result along one axis (what was reported) and a `statistic` saying which measure it was;
+ * - a typed anchor saying where in the article the numbers were read: prose, a table, or a figure.
+ *
+ * Every number in a result must still appear, as a whole printed number, in its source or context text.
+ */
+
+const label = z.string().min(1);
+const entityId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
+const count = z.number().int().nonnegative();
+const probability = z.number().min(0).max(1);
+/** A registry key: kebab-case, unique within the paper. */
+export const registryKey = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "keys are kebab-case");
+
+// ---------------------------------------------------------------------------------------------------------------
+// Quantity
+
+/**
+ * The scale a number was printed on. Values are never converted from one scale to another: a sensitivity printed as
+ * 0.86 is a proportion, and the same sensitivity printed as 86% is a percent.
+ * - percent, proportion: a share of the units counted (response rate, sensitivity, AUROC as printed).
+ * - percentage-points: a difference between two percentages.
+ * - count: a number of patients, events or features.
+ * - ratio: a hazard, odds or risk ratio. fold: a fold change. log2-fold: a log2 fold change.
+ * - coefficient: a correlation or agreement coefficient.
+ * - probability: a p-value, false discovery rate or posterior probability.
+ * - days, weeks, months, years: a time.
+ * - measure: anything measured on its own unit (mg/L, nM, points, mutations per megabase); `unit` holds it as printed.
+ */
+export const QUANTITY_SCALES = [
+  "percent", "proportion", "percentage-points", "count", "ratio", "fold", "log2-fold", "coefficient", "probability",
+  "days", "weeks", "months", "years", "measure",
+] as const;
+export const TIME_SCALES = ["days", "weeks", "months", "years"] as const;
+
+/** How a printed value relates to the truth: "P < 0.001" is less-than, "about 30%" approximately, ">= 2.2-fold" at-least. */
+export const RELATIONS = ["equal", "approximately", "less-than", "at-most", "greater-than", "at-least"] as const;
+
+/**
+ * What an interval is. confidence and credible carry a level; iqr and range are spreads of the data; sd, sem and
+ * median-absolute-deviation are a single printed value.
+ */
+export const INTERVAL_TYPES = ["confidence", "credible", "iqr", "range", "sd", "sem", "median-absolute-deviation"] as const;
+const SINGLE_VALUE_SPREADS = new Set(["sd", "sem", "median-absolute-deviation"]);
+
+const bound = z.union([z.number(), z.literal("not-reached")]);
+export const IntervalSchema = z.strictObject({
+  type: z.enum(INTERVAL_TYPES),
+  /** The confidence or credible level in percent, when printed. */
+  level: z.number().positive().lt(100).optional(),
+  lower: z.number().optional(),
+  /** "not-reached" when the upper bound of a median's interval was not reached. */
+  upper: bound.optional(),
+  /** For sd, sem and median absolute deviation: the one printed value. */
+  value: z.number().nonnegative().optional(),
+  /**
+   * Only when the publication prints the interval on a different scale from its value: "45.9%, 95% CI 0.38 to 0.54"
+   * is a percent with an interval on the proportion scale. Neither is converted to the other.
+   */
+  scale: z.enum(["percent", "proportion"]).optional(),
+})
+  .refine(i => SINGLE_VALUE_SPREADS.has(i.type)
+    ? i.value !== undefined && i.lower === undefined && i.upper === undefined
+    : i.value === undefined && i.lower !== undefined && i.upper !== undefined, "A spread has one value; an interval has two bounds")
+  .refine(i => i.level === undefined || i.type === "confidence" || i.type === "credible", "Only a confidence or credible interval has a level")
+  .refine(i => typeof i.upper !== "number" || i.lower === undefined || i.lower <= i.upper, "Reversed interval");
+export type Interval = z.infer<typeof IntervalSchema>;
+
+/**
+ * One printed number. `value` is exactly as printed, on `scale`. A value the publication prints as words ("not
+ * reached", "NE") is `printed` instead. A range printed with no central value ("1.6-fold to 6.4-fold") keeps only its
+ * interval. `direction` gives the sign of an unsigned printed change: "decreased by 36%" is 36 with "decrease".
+ */
+export const QuantitySchema = z.strictObject({
+  scale: z.enum(QUANTITY_SCALES),
+  /** The unit as printed, for scale "measure"; also kept where a scale alone would lose the publication's own term. */
+  unit: label.optional(),
+  value: z.number().optional(),
+  printed: z.enum(["not-reached", "not-estimable"]).optional(),
+  relation: z.enum(RELATIONS).optional(),
+  direction: z.enum(["increase", "decrease", "higher", "lower"]).optional(),
+  /** Usually one. A median can carry both its confidence interval and its range. */
+  intervals: z.array(IntervalSchema).min(1).optional(),
+})
+  .refine(q => q.value === undefined || q.printed === undefined, "A value is a number or printed words, not both")
+  .refine(q => q.value !== undefined || q.printed !== undefined || q.intervals !== undefined, "A quantity needs a value, printed words or an interval")
+  .refine(q => q.relation === undefined || q.value !== undefined, "A bound qualifies a value")
+  .refine(q => q.scale !== "percent" || q.value === undefined || (q.value >= 0 && q.value <= 100) || q.direction !== undefined || q.relation !== undefined, "A percent share lies between 0 and 100")
+  .refine(q => !["proportion", "probability"].includes(q.scale) || q.value === undefined || (q.value >= 0 && q.value <= 1), "A proportion or probability lies between 0 and 1");
+export type Quantity = z.infer<typeof QuantitySchema>;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Where a number was read
+
+/**
+ * Where in the article a result was read, verbatim. Every number in the result must appear in `text`, or in the
+ * result's `context`. A result read from a figure's bars or curves, not its printed numbers, has no anchor.
+ * - prose: a sentence in the abstract or body. `location` names the section when it helps ("Results, efficacy").
+ * - table: a row block from a table. `table` is the table as the article names it; `row` and `column` pin a cell.
+ * - figure: text printed in a figure or its legend.
+ */
+const anchorCommon = {
+  section: z.enum(["abstract", "full-text"]).optional(),
+};
+export const AnchorSchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("prose"), ...anchorCommon, location: label.optional(), text: label.max(700) }),
+  z.strictObject({
+    type: z.literal("table"), ...anchorCommon,
+    /** As the article names it: "Table 2", "Supplementary Table S4". */
+    table: label,
+    row: label.optional(),
+    column: label.optional(),
+    /** A table row block may run to 4,000 characters. */
+    text: label.max(4000),
+  }),
+  /** A legend may run to 4,000 characters. */
+  z.strictObject({ type: z.literal("figure"), ...anchorCommon, figure: label, text: label.max(4000) }),
+]);
+export type Anchor = z.infer<typeof AnchorSchema>;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Shared pieces
+
+const groupBasis = z.enum(GROUP_BASES);
+const unit = z.enum(ANALYSIS_UNITS);
+const adverseEventGrade = z.strictObject({
+  minimum: z.number().int().min(1).max(5),
+  maximum: z.number().int().min(1).max(5).optional(),
+}).refine(g => g.maximum === undefined || g.minimum <= g.maximum, "Reversed grade range");
+
+/** A hypothesis test. Its p-value and false discovery rate are quantities on the probability scale, with their bound. */
+export const TestSchema = z.strictObject({
+  /** The test as the publication names it: log-rank, Fisher's exact, Wilcoxon signed-rank. */
+  name: label.optional(),
+  p: QuantitySchema.optional(),
+  falseDiscoveryRate: QuantitySchema.optional(),
+  prespecifiedAlpha: probability.optional(),
+  sidedness: z.enum(["one-sided", "two-sided"]).optional(),
+  testType: z.enum(["superiority", "non-inferiority", "equivalence"]).optional(),
+  /** Prespecified non-inferiority or equivalence margin, as printed. */
+  margin: QuantitySchema.optional(),
+}).refine(t => t.p !== undefined || t.falseDiscoveryRate !== undefined, "A test needs a p-value or a false discovery rate")
+  .refine(t => [t.p, t.falseDiscoveryRate].every(q => q === undefined || q.scale === "probability"), "A p-value is a probability");
+export type Test = z.infer<typeof TestSchema>;
+
+/** How long the patients or animals in this result were followed. One shape for every follow-up. */
+export const FollowUpSchema = z.strictObject({
+  statistic: z.enum(["median", "mean", "minimum", "maximum"]),
+  time: QuantitySchema.refine(q => (TIME_SCALES as readonly string[]).includes(q.scale), "Follow-up is a time"),
+  /** reverse-kaplan-meier counts censoring as the event; survivors-only follows only those still alive. */
+  method: z.enum(["reverse-kaplan-meier", "survivors-only", "all-patients", "not-stated"]).optional(),
+});
+
+/**
+ * Whether and how the estimate was adjusted, in one place: the status, the method, the covariates, and the model that
+ * produced it. Version 1 kept these in `adjustment`, `model` and `comparisonContext.adjustment`.
+ */
+export const AdjustmentSchema = z.strictObject({
+  /** Whether the estimate came from a model with covariates. */
+  status: z.enum(["adjusted", "unadjusted"]).optional(),
+  /** Whether the groups were matched or weighted before they were compared. Independent of `status`. */
+  balancing: z.enum(["matched", "weighted"]).optional(),
+  method: label.optional(),
+  covariates: z.array(label).min(1).optional(),
+  /** The balance the publication reports after matching or weighting. */
+  balance: label.optional(),
+  model: z.strictObject({
+    /** Model family; a model the publication names in its own words keeps them in `name`. */
+    type: z.enum(["cox", "logistic", "fine-gray", "linear", "longitudinal", "other"]).optional(),
+    name: label.optional(),
+    selection: z.enum(["prespecified", "stepwise", "lasso", "other"]).optional(),
+    stratifiedBy: z.array(label).min(1).optional(),
+    interactionTerms: z.array(label).min(1).optional(),
+  }).optional(),
+  /** What the groups were matched or weighted on. */
+  balancedOn: z.array(label).min(1).optional(),
+}).refine(a => Object.values(a).some(v => v !== undefined), "State at least one adjustment detail")
+  .refine(a => a.status !== "unadjusted" || !a.covariates, "An unadjusted estimate has no covariates")
+  .refine(a => !a.balancedOn || a.balancing, "Only matched or weighted groups are balanced on covariates");
+
+/** When a result is measured: a label as printed ("at surgery", "20 weeks"), a fixed time, or a time the paper does not state. */
+const TimingSchema = z.strictObject({
+  label: label.optional(),
+  time: QuantitySchema.refine(q => (TIME_SCALES as readonly string[]).includes(q.scale), "A landmark is a time").optional(),
+  /** True when a rate is reported "during follow-up" with no fixed time point. */
+  timeNotStated: z.literal(true).optional(),
+}).refine(t => t.label !== undefined || t.time !== undefined || t.timeNotStated, "State when the result was measured")
+  .refine(t => !(t.time && t.timeNotStated), "A time is stated or it is not");
+
+const replicates = z.strictObject({
+  biological: z.number().int().positive().optional(),
+  technical: z.number().int().positive().optional(),
+  independentExperiments: z.number().int().positive().optional(),
+});
+const clustering = z.strictObject({ within: unit, count: z.number().int().positive(), accountedFor: z.boolean().optional() });
+const intervention = z.strictObject({ group: registryKey.optional(), agent: label, dose: label.optional(), route: label.optional(), schedule: label.optional() });
+const perturbation = z.strictObject({
+  group: registryKey.optional(),
+  target: label,
+  method: z.enum(["antibody-depletion", "neutralizing-antibody", "crispr-knockout", "sirna-knockdown", "shrna-knockdown", "overexpression", "reconstitution", "pharmacological-inhibition", "rescue", "gene-editing", "other"]),
+  role: z.enum(["loss-of-function", "gain-of-function", "rescue", "specificity-control"]).optional(),
+  detail: label.optional(),
+});
+const multiplicity = z.strictObject({
+  tests: z.number().int().positive().optional(),
+  adjusted: z.boolean(),
+  method: label.optional(),
+  reported: count.optional(),
+  selectionRule: label.optional(),
+  threshold: label.optional(),
+});
+const maturity = z.strictObject({
+  eventsObserved: count.optional(),
+  eventsPlanned: count.optional(),
+  final: z.boolean().optional(),
+  note: label.optional(),
+});
+const percent = z.number().min(0).max(100);
+const comparisonContext = z.strictObject({
+  comparatorKind: z.enum(["concurrent-randomized", "concurrent-nonrandomized", "historical", "mixed-era", "external"]).optional(),
+  coInterventions: z.array(z.strictObject({
+    phase: z.enum(["neoadjuvant", "adjuvant", "concurrent", "subsequent"]).optional(),
+    group: registryKey,
+    treatment: label,
+    percent: percent.optional(),
+  })).min(1).optional(),
+  confounders: z.array(label).min(1).optional(),
+  unmeasuredConfounders: z.array(label).min(1).optional(),
+  comparatorDrift: z.strictObject({
+    variable: label,
+    earlyPercent: percent.optional(),
+    latePercent: percent.optional(),
+    cutpoint: label.optional(),
+    note: label.optional(),
+  }).optional(),
+  attributionLimit: label.optional(),
+  clustering: z.strictObject({ clusterUnit: unit, nClusters: count.optional() }).optional(),
+  robustness: z.array(z.strictObject({
+    method: z.enum(["leave-k-out", "bootstrap", "permutation", "sensitivity-subset"]),
+    iterations: z.number().int().positive().optional(),
+    note: label.optional(),
+  })).min(1).optional(),
+});
+const biomarkerRole = z.strictObject({
+  supports: z.enum(["single-regimen-association", "prognostic", "predictive"]),
+  describedAs: z.enum(["predictive", "prognostic", "associated"]).optional(),
+  limitStated: z.boolean().optional(),
+});
+const externalComparator = z.strictObject({
+  description: label,
+  basis: z.enum(["assumed-in-design", "published-studies", "historical-cohort"]),
+  /** The outside figure: one value, or a range across outside estimates as its interval. */
+  value: QuantitySchema.optional(),
+  targetDifference: QuantitySchema.optional(),
+  statedDifference: QuantitySchema.optional(),
+  authorsConclusion: z.enum(["better", "similar", "worse", "target-met", "target-not-met"]).optional(),
+});
+const development = z.strictObject({
+  selection: z.enum(["prespecified", "stepwise", "lasso", "elastic-net", "machine-learning", "other"]).optional(),
+  candidatePredictors: z.number().int().positive().optional(),
+  modelsCompared: z.number().int().positive().optional(),
+  predictors: z.array(label).min(1).optional(),
+  calibration: z.strictObject({ test: label, p: QuantitySchema }).optional(),
+  resamples: z.number().int().positive().optional(),
+  chosenOnEvaluationData: z.boolean().optional(),
+});
+const posterior = z.strictObject({ statement: label, probability: QuantitySchema });
+
+/** A subgroup the result is confined to: a key into `groups`, with how that stratum was formed. */
+const subgroup = z.strictObject({
+  group: registryKey,
+  basis: groupBasis,
+  prespecified: z.boolean().optional(),
+  /** The larger population this subgroup lies inside, when results are reported for both. A key into `groups`. */
+  containedIn: registryKey.optional(),
+});
+
+/** A contrast whose effect may vary with a modifier: the interaction test, or a claim made without one. */
+const interaction = z.strictObject({
+  contrast: label,
+  modifier: label,
+  modifierBasis: groupBasis.optional(),
+  /** Keys into `groups`. */
+  strata: z.array(registryKey).min(2).optional(),
+});
+
+/** Fields every kind may carry. Most are optional; `source` is the only one every result needs. */
+const core = {
+  /** Stable within the paper: derived from what the result is about, not from its position or its numbers. */
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  /** A key into `endpoints`: the outcome, prediction task or reference standard. */
+  endpoint: registryKey.optional(),
+  /** A key into `cohorts`: the population, evaluation set or laboratory system. */
+  cohort: registryKey.optional(),
+  /** What was measured, when it is not the endpoint: "Pain score", "CD8 density", a pharmacokinetic readout. */
+  measure: label.optional(),
+  /** What one observation is, when not a patient. */
+  unit: unit.optional(),
+  /** How the compared groups were formed. single-group: one group reported with no comparison. */
+  basis: groupBasis.optional(),
+  groupAscertainment: z.enum(["self-reported", "genetic-ancestry", "medical-record", "not-stated"]).optional(),
+  subgroup: subgroup.optional(),
+  analysis: z.enum(["primary", "co-primary", "secondary", "exploratory", "post-hoc", "interim"]).optional(),
+  analysisSet: z.enum(["intention-to-treat", "modified-intention-to-treat", "per-protocol", "as-treated", "safety", "evaluable"]).optional(),
+  validation: z.enum(["apparent", "cross-validated", "bootstrap", "held-out", "external"]).optional(),
+  timing: TimingSchema.optional(),
+  /** How many units this result analysed, when it is not every unit of the cohort. Per-group sizes sit on each group. */
+  n: count.optional(),
+  /** Outcome events behind the estimate. */
+  events: count.optional(),
+  followUp: FollowUpSchema.optional(),
+  maturity: maturity.optional(),
+  multiplicity: multiplicity.optional(),
+  missingData: label.optional(),
+  adjustment: AdjustmentSchema.optional(),
+  comparisonContext: comparisonContext.optional(),
+  intervention: z.array(intervention).min(1).optional(),
+  perturbation: z.array(perturbation).min(1).optional(),
+  replicates: replicates.optional(),
+  clustering: clustering.optional(),
+  /** The biomarker a result was measured with: a key into `biomarkers`, the tissue compartment, and who read it. */
+  marker: z.strictObject({
+    biomarker: registryKey.optional(),
+    compartment: z.enum(SPATIAL_COMPARTMENTS).optional(),
+    reader: z.enum(ASSESSMENT_READERS).optional(),
+  }).optional(),
+  /** The assay or platform as printed, when the result names one: "ddPCR", "IHC", "rna-seq". */
+  assay: label.optional(),
+  test: TestSchema.optional(),
+  /** The authors' significance wording when no p-value is printed. */
+  statedSignificance: z.enum(["significant", "not-significant", "trend"]).optional(),
+  biomarkerRole: biomarkerRole.optional(),
+  externalComparator: externalComparator.optional(),
+  source: AnchorSchema,
+  /** A second verbatim span for numbers that describe the analysis: follow-up, doses, how many tests were run. */
+  context: AnchorSchema.optional(),
+  /** Where the same publication prints a different value for this result. Its numbers are not checked. */
+  conflict: z.strictObject({ anchor: AnchorSchema, note: label }).optional(),
+};
+
+/** One group's estimate within a result. Sizes and counts are integers; everything printed as a number is a quantity. */
+const GroupEstimateSchema = z.strictObject({
+  /** A key into `groups`; omitted when the estimate is for the whole cohort. */
+  group: registryKey.optional(),
+  /** The group's size in this analysis: the denominator of a proportion. */
+  n: count.optional(),
+  /** The units with the outcome: the numerator of a proportion, or an event count. */
+  count: count.optional(),
+  /** For a continuous summary: which average the value is. "observed" is an individual value or an unnamed one. */
+  summary: z.enum(["mean", "median", "geometric-mean", "observed"]).optional(),
+  value: QuantitySchema.optional(),
+  /** A per-group test against the result's `reference`. */
+  test: TestSchema.optional(),
+}).refine(g => g.count === undefined || g.n === undefined || g.count <= g.n, "Count exceeds group size")
+  .refine(g => g.n !== undefined || g.count !== undefined || g.value !== undefined, "An estimate needs a size, a count or a value");
+
+// ---------------------------------------------------------------------------------------------------------------
+// The six kinds
+
+/** Which statistic each kind may carry. The statistic says what the kind used to. */
+export const STATISTICS = {
+  estimate: [
+    "proportion", "percentage", "model-proportion", "landmark-rate", "median-time", "duration-bound", "event-count", "summary",
+    "ic50", "ec50", "gi50", "cc50", "kd",
+    "lowest-observed", "mean-detection-threshold", "lod95", "limit-of-detection", "analytical-specificity",
+    "half-life", "cmax", "tmax", "auc", "clearance", "volume-of-distribution", "dosing-interval", "peak-expansion", "persistence", "pharmacokinetic-other",
+    "pharmacokinetic-time-course",
+  ],
+  contrast: ["hazard-ratio", "odds-ratio", "score-difference", "fold-change", "percent-change", "difference"],
+  test: ["comparison", "interaction"],
+  agreement: ["correlation", "diagnostic-accuracy", "auroc", "c-index"],
+  table: ["adverse-events", "categorical", "dose-levels", "time-course", "qualitative", "differential-expression", "pathway-enrichment", "feature-importance"],
+  claim: ["stated-comparison", "effect-modification"],
+} as const;
+export type ResultKindV2 = keyof typeof STATISTICS;
+const PK_STATISTICS = new Set<string>(["half-life", "cmax", "tmax", "auc", "clearance", "volume-of-distribution", "dosing-interval", "peak-expansion", "persistence", "pharmacokinetic-other", "pharmacokinetic-time-course"]);
+/** True when no key appears twice; missing keys are ignored. */
+const distinct = (keys: (string | undefined)[]) => {
+  const present = keys.filter(k => k !== undefined);
+  return new Set(present).size === present.length;
+};
+
+/** Per-group estimates: a rate, a median, a mean, a count, a concentration, a pharmacokinetic parameter. */
+const EstimateSchema = z.strictObject({
+  kind: z.literal("estimate"),
+  statistic: z.enum(STATISTICS.estimate),
+  ...core,
+  estimates: z.array(GroupEstimateSchema).min(1).optional(),
+  /** The group per-group tests compare against. A key into `groups`. */
+  reference: registryKey.optional(),
+  /** A stated difference between the groups, never computed here. */
+  difference: z.strictObject({ value: QuantitySchema, between: label.optional() }).optional(),
+  /** For median-time: kaplan-meier, or the middle of a handful of observed times. */
+  estimator: z.enum(["kaplan-meier", "observed"]).optional(),
+  /** How a model-estimated proportion was estimated. */
+  method: label.optional(),
+  posterior: posterior.optional(),
+  adverseEventGrade: adverseEventGrade.optional(),
+  /** The agent a laboratory or pharmacokinetic estimate is about. */
+  agent: label.optional(),
+  specimen: label.optional(),
+  dose: label.optional(),
+}).refine(r => r.estimates !== undefined || r.difference !== undefined, "An estimate needs per-group estimates or a stated difference")
+  .refine(r => distinct((r.estimates ?? []).map(e => e.group)), "Each group appears once")
+  .refine(r => !PK_STATISTICS.has(r.statistic) || (r.estimates ?? []).every(e => e.value === undefined || e.value.unit !== undefined), "A pharmacokinetic value needs its unit")
+  .refine(r => r.basis !== "single-group" || (r.estimates?.length ?? 0) <= 1, "A single-group result has exactly one group");
+
+/** A contrast between two groups, or per unit of a continuous predictor: a hazard ratio, a score difference, a fold change. */
+const ContrastSchema = z.strictObject({
+  kind: z.literal("contrast"),
+  statistic: z.enum(STATISTICS.contrast),
+  ...core,
+  /** Keys into `groups`. `reference` is "not-stated" when the publication gives a ratio without naming its comparator. */
+  group: registryKey.optional(),
+  reference: z.union([registryKey, z.literal("not-stated")]).optional(),
+  /** For a continuous predictor: "per 10 percentage points of stromal TILs". */
+  perUnit: label.optional(),
+  /** Which groups are contrasted, in words, when they are not named as groups. */
+  between: label.optional(),
+  /** Group sizes as printed, when the contrast does not carry them elsewhere. */
+  sizes: z.array(z.strictObject({ group: registryKey, n: count })).min(1).optional(),
+  estimate: QuantitySchema,
+  /** Which group fared better, in the publication's words. */
+  statedDirection: label.optional(),
+  posterior: posterior.optional(),
+  /** For a score difference: the instrument, its item scale and its minimal important difference. */
+  instrument: label.optional(),
+  itemScale: z.strictObject({ min: z.number(), max: z.number(), higherIsBetter: z.boolean().optional() }).optional(),
+  minimalImportantDifference: QuantitySchema.optional(),
+}).refine(r => r.statistic !== "score-difference" || r.basis !== "single-group", "A score difference compares groups")
+  .refine(r => !["hazard-ratio", "odds-ratio"].includes(r.statistic) || r.estimate.intervals !== undefined || r.test !== undefined, "A ratio needs an interval or a test")
+  .refine(r => !["hazard-ratio", "odds-ratio"].includes(r.statistic) || (r.perUnit === undefined) === (r.group !== undefined && r.reference !== undefined),
+    "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both");
+
+/** A comparison reported only as a test: no size of effect is given, so none is held. */
+const TestResultSchema = z.strictObject({
+  kind: z.literal("test"),
+  statistic: z.enum(STATISTICS.test),
+  ...core,
+  groups: z.array(z.strictObject({ group: registryKey, n: count.optional() })).min(2).optional(),
+  reference: registryKey.optional(),
+  interaction: interaction.optional(),
+  statedDirection: label.optional(),
+}).refine(r => r.test !== undefined, "A test result needs its test")
+  .refine(r => r.basis !== "single-group", "A comparison has more than one group")
+  .refine(r => r.statistic !== "comparison" || r.groups !== undefined, "A comparison test names its groups")
+  .refine(r => r.statistic !== "interaction" || r.interaction !== undefined, "An interaction test names its contrast and modifier")
+  .refine(r => r.reference === undefined || (r.groups ?? []).some(g => g.group === r.reference), "Reference group must be one of the compared groups")
+  .refine(r => distinct((r.groups ?? []).map(g => g.group)), "Each group appears once");
+
+/** How two measures agree, or how well a test or model classifies: correlation, diagnostic accuracy, discrimination. */
+const AgreementSchema = z.strictObject({
+  kind: z.literal("agreement"),
+  statistic: z.enum(STATISTICS.agreement),
+  ...core,
+  /** For a correlation: the two measures. */
+  variables: z.tuple([label, label]).optional(),
+  coefficient: z.enum(["pearson", "spearman", "kendall", "intraclass", "r-squared", "concordance", "cohen-kappa", "not-stated", "cramers-v"]).optional(),
+  /** The stated sign of an association. */
+  sign: z.enum(["positive", "negative", "none"]).optional(),
+  /** The coefficient, AUROC or c-index, on the scale printed. */
+  value: QuantitySchema.optional(),
+  /** For diagnostic accuracy: the index test and its positivity rule. The reference standard is the endpoint. */
+  indexTest: label.optional(),
+  threshold: label.optional(),
+  counts: z.strictObject({ truePositive: count, falsePositive: count, falseNegative: count, trueNegative: count }).partial().optional(),
+  measures: z.array(z.strictObject({
+    measure: z.enum(["sensitivity", "specificity", "positive-predictive-value", "negative-predictive-value", "accuracy"]),
+    value: QuantitySchema,
+    count: count.optional(),
+    n: z.number().int().positive().optional(),
+  })).min(1).optional(),
+  /** For discrimination: the model, and the unit it was evaluated on, as printed. */
+  model: label.optional(),
+  evaluationUnit: label.optional(),
+  development: development.optional(),
+  decisionCurve: z.strictObject({
+    thresholdPercentMin: percent.optional(),
+    minExclusive: z.literal(true).optional(),
+    thresholdPercentMax: percent.optional(),
+    outperforms: label,
+  }).optional(),
+})
+  .refine(r => r.statistic !== "correlation" || (r.variables !== undefined && r.coefficient !== undefined && (r.value !== undefined || r.test !== undefined)), "A correlation names its variables and coefficient, and gives a value or a test")
+  .refine(r => r.statistic !== "diagnostic-accuracy" || (r.indexTest !== undefined && r.measures !== undefined), "Diagnostic accuracy names its test and gives its measures")
+  .refine(r => !["auroc", "c-index"].includes(r.statistic) || (r.model !== undefined && r.value !== undefined), "Discrimination names its model and gives its value")
+  .refine(r => r.coefficient !== "cramers-v" || (r.sign === undefined && (r.value?.value ?? 0) >= 0), "Cramer's V is an unsigned measure of association")
+  .refine(r => !r.decisionCurve || (r.decisionCurve.thresholdPercentMin ?? r.decisionCurve.thresholdPercentMax) !== undefined, "Give at least one threshold probability bound")
+  .refine(r => !r.decisionCurve?.minExclusive || r.decisionCurve.thresholdPercentMin !== undefined, "An exclusive minimum needs a lower bound")
+  .refine(r => { const d = r.decisionCurve; return !d || d.thresholdPercentMin === undefined || d.thresholdPercentMax === undefined || d.thresholdPercentMin <= d.thresholdPercentMax; }, "Reversed threshold probability range")
+  .refine(r => r.value === undefined || r.sign === undefined || r.value.value === undefined || r.sign === (r.value.value > 0 ? "positive" : r.value.value < 0 ? "negative" : "none"),
+    "The stated sign contradicts the coefficient");
+
+/** One row of a table. Which fields a row uses depends on the table's statistic; the doc lists them. */
+const TableCellSchema = z.strictObject({
+  /** The column: a key into `groups`, or a category label. */
+  group: registryKey.optional(),
+  category: label.optional(),
+  count: count.optional(),
+  value: QuantitySchema.optional(),
+}).refine(c => (c.group === undefined) !== (c.category === undefined), "A cell sits under a group or a category")
+  .refine(c => c.count !== undefined || c.value !== undefined, "A cell needs a count or a value");
+const TableRowSchema = z.strictObject({
+  /** The row as printed: an adverse event term, a dose level, a feature, a pathway. */
+  label: label.optional(),
+  /** A key into `groups`, when the row is a group. */
+  group: registryKey.optional(),
+  subject: label.optional(),
+  timepoint: label.optional(),
+  grade: adverseEventGrade.optional(),
+  regimen: label.optional(),
+  /** Units evaluated in this row (the denominator). For a dose level, the patients evaluable for toxicity. */
+  n: count.optional(),
+  /** For a dose level: the patients treated, when it differs from those evaluable. */
+  nTreated: count.optional(),
+  /** Units with the outcome in this row. */
+  count: count.optional(),
+  /** The named items behind a count, such as the dose-limiting toxicities seen. */
+  items: z.array(label).min(1).optional(),
+  value: QuantitySchema.optional(),
+  /** A qualitative reading, one of the table's `columns`. */
+  level: label.optional(),
+  detected: z.boolean().optional(),
+  rank: z.number().int().positive().optional(),
+  /** higher or lower in the first condition: up/down regulated, enriched/depleted. */
+  direction: z.enum(["higher", "lower"]).optional(),
+  statedDirection: label.optional(),
+  p: QuantitySchema.optional(),
+  adjustedP: QuantitySchema.optional(),
+  targetId: entityId.optional(),
+  validated: z.boolean().optional(),
+  cells: z.array(TableCellSchema).min(1).optional(),
+});
+
+/** A table read whole: adverse events by grade, categories by group, dose levels, a time course, a feature list. */
+const TableSchema = z.strictObject({
+  kind: z.literal("table"),
+  statistic: z.enum(STATISTICS.table),
+  ...core,
+  /** Column groups with their denominators. Keys into `groups`. */
+  groups: z.array(z.strictObject({ group: registryKey, n: count.optional() })).min(1).optional(),
+  /** Category or scale labels, in the publication's order. */
+  columns: z.array(label).min(2).optional(),
+  ordered: z.boolean().optional(),
+  rows: z.array(TableRowSchema).min(1),
+  gradingSystem: label.optional(),
+  /** Dose escalation: the rule, the DLT window, the recommended phase 2 dose and the maximum tolerated dose, as printed. */
+  design: label.optional(),
+  dltWindow: label.optional(),
+  rp2d: label.optional(),
+  mtd: label.optional(),
+  /** Screens: what was contrasted, in which cells, how many features were tested and selected, and by what rule. */
+  between: label.optional(),
+  cellType: label.optional(),
+  featuresTested: count.optional(),
+  featuresSelected: count.optional(),
+  higher: count.optional(),
+  lower: count.optional(),
+  thresholds: label.optional(),
+  database: label.optional(),
+  fdrThreshold: probability.optional(),
+  model: label.optional(),
+  method: label.optional(),
+  agent: label.optional(),
+  specimen: label.optional(),
+  dose: label.optional(),
+  /** For a time course: the pharmacokinetic parameter it tracks. */
+  parameter: z.enum(["half-life", "cmax", "tmax", "auc", "clearance", "volume-of-distribution", "dosing-interval", "peak-expansion", "persistence", "time-course", "other"]).optional(),
+}).refine(r => r.columns === undefined || r.rows.every(row => row.level === undefined || r.columns!.includes(row.level)), "Every reading must be one of the columns")
+  .refine(r => r.rows.every(row => (row.cells ?? []).every(c => c.category === undefined || r.columns?.includes(c.category))), "Every cell category must be one of the columns")
+  .refine(r => r.featuresTested === undefined || r.featuresSelected === undefined || r.featuresSelected <= r.featuresTested, "Selected features exceed tested features")
+  .refine(r => !r.groups || r.rows.every(row => (row.cells ?? []).every(c => c.group === undefined || r.groups!.some(g => g.group === c.group))), "Every cell names one of the table's groups")
+  .refine(r => distinct((r.groups ?? []).map(g => g.group)) && distinct(r.rows.map(row => row.group)), "Each group appears once")
+  .refine(r => r.statistic !== "dose-levels" || r.rows.every(row => {
+    const denominator = row.n ?? row.nTreated;
+    return row.count !== undefined && denominator !== undefined && row.count <= denominator && (row.nTreated === undefined || denominator <= row.nTreated);
+  }), "Toxicity counts need a consistent treated or evaluable denominator")
+  .refine(r => r.statistic !== "time-course" || r.rows.every(row => row.value !== undefined || row.detected !== undefined || (row.count !== undefined && row.n !== undefined)), "A time-course point needs a value, a detected flag, or detectable and evaluable counts")
+  .refine(r => r.rows.every(row => row.count === undefined || row.n === undefined || row.count <= row.n), "Count exceeds its denominator");
+
+/** A difference the text states with no value and no test, or an effect said to vary without a test of interaction. */
+const ClaimSchema = z.strictObject({
+  kind: z.literal("claim"),
+  statistic: z.enum(STATISTICS.claim),
+  ...core,
+  groups: z.array(z.strictObject({ group: registryKey, n: count.optional() })).min(2).optional(),
+  statedDirection: label.optional(),
+  interaction: interaction.optional(),
+  claim: z.enum(["differs", "consistent"]).optional(),
+  support: z.enum(["separate-stratum-tests", "stratum-estimates", "interval-overlap", "statement-only"]).optional(),
+  /** Where the numbers are, when the text gives none: "Figure 5A", "Supplementary Table S3". */
+  numbersIn: label.optional(),
+  /** The test the methods name for this comparison, when the text gives no value from it. */
+  testNamed: label.optional(),
+}).refine(r => r.test === undefined, "A claim with a p-value is a test")
+  .refine(r => r.basis !== "single-group", "A claim compares groups")
+  .refine(r => r.statistic !== "stated-comparison" || (r.groups !== undefined && r.statedDirection !== undefined), "A stated comparison names its groups and direction")
+  .refine(r => r.statistic !== "effect-modification" || (r.interaction?.strata !== undefined && r.claim !== undefined && r.support !== undefined), "An effect-modification claim names its strata, claim and support")
+  .refine(r => r.statistic !== "effect-modification" || r.statedSignificance === undefined, "Significance within a stratum belongs on the stratum result");
+
+export const PaperResultV2Schema = z.discriminatedUnion("kind", [
+  EstimateSchema, ContrastSchema, TestResultSchema, AgreementSchema, TableSchema, ClaimSchema,
+]).refine(r => r.statedSignificance === undefined || r.test === undefined, "Use stated significance only when a numeric test result is unavailable");
+export type PaperResultV2 = z.infer<typeof PaperResultV2Schema>;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Registries and the per-paper document
+
+/** Endpoints with a fixed meaning across papers. The paper's own definition stays on its endpoint. */
+export const CANONICAL_ENDPOINTS = ["pcr", "os", "efs", "dfs", "idfs", "ddfs", "rfs", "pfs", "orr", "css", "ttp", "dor", "cbr", "rcb", "dlt"] as const;
+
+export const GroupSchema = z.strictObject({
+  /** As the paper names it. */
+  label,
+  /** How the group was formed, when every comparison that uses it agrees. Arms are assigned; strata are measured or observed. */
+  basis: groupBasis.optional(),
+  /** The size the paper states for the whole group. Per-analysis sizes stay on each result. */
+  n: count.optional(),
+  /** The corpus drug the group received, when the corpus holds it. */
+  drugId: entityId.optional(),
+  /** The biomarker that formed the group: a key into `biomarkers`. */
+  biomarker: registryKey.optional(),
+});
+export const EndpointSchema = z.strictObject({
+  label,
+  /** The paper's own definition: "ypT0/is ypN0", "from randomization to recurrence or death". */
+  definition: label.optional(),
+  type: z.enum(["clinical", "surrogate", "patient-reported", "safety", "biomarker"]).optional(),
+  canonical: z.enum(CANONICAL_ENDPOINTS).optional(),
+  /** The `name` of the matching entry in the paper's own `endpoints` list. */
+  paperEndpoint: label.optional(),
+});
+export const CohortSchema = z.strictObject({
+  label,
+  /** The `name` of the matching entry in the paper's own `cohorts` list. */
+  paperCohort: label.optional(),
+});
+export const BiomarkerSchema = z.strictObject({
+  /** The `name` of the paper's `biomarkerDefinitions` entry. */
+  name: label,
+});
+
+const registry = <T extends z.ZodType>(entry: T) => z.record(registryKey, entry);
+
+/** All of one paper's results, with the names they share. */
+export const PaperResultsV2Schema = z.strictObject({
+  groups: registry(GroupSchema),
+  endpoints: registry(EndpointSchema),
+  cohorts: registry(CohortSchema),
+  biomarkers: registry(BiomarkerSchema),
+  results: z.array(PaperResultV2Schema).min(1),
+}).superRefine((doc, ctx) => {
+  const ids = new Set<string>();
+  doc.results.forEach((r, i) => {
+    if (ids.has(r.id)) ctx.addIssue({ code: "custom", path: ["results", i, "id"], message: `Duplicate result id ${r.id}` });
+    ids.add(r.id);
+    for (const [path, registryName, key] of registryRefs(r)) {
+      if (!(key in doc[registryName])) ctx.addIssue({ code: "custom", path: ["results", i, ...path], message: `${key} is not in ${registryName}` });
+    }
+  });
+  for (const [key, g] of Object.entries(doc.groups)) {
+    if (g.biomarker && !(g.biomarker in doc.biomarkers)) ctx.addIssue({ code: "custom", path: ["groups", key, "biomarker"], message: `${g.biomarker} is not in biomarkers` });
+  }
+});
+export type PaperResultsV2 = z.infer<typeof PaperResultsV2Schema>;
+
+type RegistryName = "groups" | "endpoints" | "cohorts" | "biomarkers";
+const GROUP_REF_KEYS = new Set(["group", "reference", "containedIn"]);
+
+/** Every registry key a result refers to, with its path. */
+export function registryRefs(result: PaperResultV2): [(string | number)[], RegistryName, string][] {
+  const out: [(string | number)[], RegistryName, string][] = [];
+  if (result.endpoint) out.push([["endpoint"], "endpoints", result.endpoint]);
+  if (result.cohort) out.push([["cohort"], "cohorts", result.cohort]);
+  if (result.marker?.biomarker) out.push([["marker", "biomarker"], "biomarkers", result.marker.biomarker]);
+  const walk = (v: unknown, path: (string | number)[]) => {
+    if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i]));
+    else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "source" || k === "context" || k === "conflict" || k === "marker") continue;
+        if (typeof x === "string" && GROUP_REF_KEYS.has(k)) {
+          if (x !== "not-stated") out.push([[...path, k], "groups", x]);
+        } else if (k === "strata" && Array.isArray(x)) x.forEach((s, i) => out.push([[...path, k, i], "groups", s as string]));
+        else walk(x, [...path, k]);
+      }
+    }
+  };
+  walk(result, []);
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Numbers and their sources
+
+/** Every number a result asserts: everything but its anchors and the levels of its intervals. */
+export function resultNumbersV2(value: unknown, out: number[] = []): number[] {
+  if (typeof value === "number") out.push(value);
+  else if (Array.isArray(value)) value.forEach(v => resultNumbersV2(v, out));
+  else if (value && typeof value === "object") {
+    for (const [key, v] of Object.entries(value)) if (key !== "source" && key !== "context" && key !== "conflict" && key !== "level") resultNumbersV2(v, out);
+  }
+  return out;
+}
+
+/**
+ * The numbers printed in a text, whole: "0.0150" is 0.015, but "238" is not 38 and "0.56" is not 0.5. Read after
+ * `numericText`, so "0·56", "1,047", "7.1 × 10^-3" and "six" are found as numbers.
+ */
+export function printedNumbers(text: string): Set<number> {
+  // A comma after a decimal is a list, not a thousands separator: "95% CI=0.1711,468.249" is two numbers.
+  return new Set((numericText(text.replace(/(\d\.\d+),(?=\d)/g, "$1, ")).match(/\d+(?:\.\d+)?(?:e-?\d+)?/g) ?? []).map(Number));
+}
+
+/** The numbers a version 2 result asserts that its source and context do not print as whole numbers. A sign is not required to be printed. */
+export function unsourcedNumbersV2(result: PaperResultV2): number[] {
+  const printed = printedNumbers(result.source.text + (result.context ? ` ${result.context.text}` : ""));
+  return resultNumbersV2(result).filter(n => !printed.has(Math.abs(n)));
+}

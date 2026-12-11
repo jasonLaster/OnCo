@@ -1,0 +1,66 @@
+import type { ModelInputInput } from "@/lib/reasoning/argument";
+
+const input = (card: string, id: string, label: string, values: number[], claim: string, derivation?: string): ModelInputInput =>
+  ({ use: "bcc-low-risk-treatment#" + card, id: "bcc-card-" + id, label, values, basis: "claim", claim: "bcc-" + claim, derivation });
+const gap = (card: string, id: string, label: string, values: number[], note: string): ModelInputInput =>
+  ({ use: "bcc-low-risk-treatment#" + card, id: "bcc-card-" + id, label, values, basis: "unsourced", note });
+const visits = "The leaflets describe the procedure without promising a single appointment.";
+const pdt = "The trial scheduled two treatment sessions. This excludes assessment and follow-up visits.";
+const time = "The leaflet prints the duration in words. Half a day is 0.5 day and a full day is 1 day.";
+
+export const inputs: ModelInputInput[] = [
+  input("surgery-highest", "sins-design", "SINS randomised participants and excision margin in mm", [501, 4], "sins-control"),
+  input("surgery-highest", "sins-five", "Five-year success, imiquimod and excision, percentages and counts", [5, 82.5, 170, 206, 97.7, 173, 177], "sins-control"),
+  input("surgery-highest", "sins-five-rr", "Risk ratio, confidence level, bounds and upper p bound", [0.84, 95, 0.77, 0.91, 0.001], "sins-control"),
+  input("surgery-highest", "sins-failure", "Approximate one in six and one in forty needing something else", [1, 6, 40], "retreatment",
+    "Complements of success give 36/206 and 4/177 failures, about one in 5.7 and one in 44.3. The card rounds these and assumes a need for retreatment."),
+  input("superficial-choice", "dutch-size", "Randomised participants, treatment arms and follow-up years", [601, 3, 5], "dutch-control",
+    "The three arms are MAL-PDT, imiquimod and fluorouracil in the reported comparison."),
+  input("superficial-choice", "ranking", "Claimed order of the three five-year estimates", [80.5, 70, 62.7], "dutch-ranking"),
+  input("superficial-choice", "dutch-pdt", "MAL-PDT tumour-free survival and confidence limits", [62.7, 95, 55.3, 69.2], "dutch-control"),
+  input("superficial-choice", "dutch-imi", "Imiquimod tumour-free survival and confidence limits", [80.5, 95, 74, 85.6], "dutch-control"),
+  input("superficial-choice", "dutch-fu", "Fluorouracil tumour-free survival and confidence limits", [70, 95, 62.9, 76], "dutch-control"),
+  input("superficial-choice", "dutch-frequency", "Daily applications and weeks for imiquimod and fluorouracil", [1, 6, 2, 4], "cream-schedule",
+    "Once and twice mean one and two applications on dosing days. The trial specifies five dosing days a week for imiquimod."),
+  input("superficial-choice", "pdt-visits", "PDT treatment visits", [2], "dutch-schedule", pdt),
+  input("nodular-not-superficial", "nodular-rates", "Three-year recurrence percentages, number of studies and participants", [3, 36.4, 0, 1, 68], "pdt-nodular"),
+  input("nodular-not-superficial", "nodular-rr", "MAL-PDT versus surgery risk ratio and confidence limits", [26.47, 95, 1.63, 429.92], "pdt-nodular"),
+  input("nodular-not-superficial", "sins-regimen", "SINS cream strength, applications per day, weeks by subtype and excision margin in mm", [5, 1, 6, 12, 4], "sins-control",
+    "The protocol says once daily, one application per day."),
+  input("high-risk-surgery", "review-scope", "Trials confined to low risk, all trials and total participants in the review", [48, 52, 6690], "review-scope"),
+  input("mohs-site", "primary", "Primary tumours, years, Mohs and excision recurrence, log-rank statistic and p", [408, 10, 4.4, 12.2, 2.704, 0.1], "mohs-primary"),
+  input("mohs-site", "recurrent", "Recurrent tumours, years, Mohs and excision recurrence, log-rank statistic and p", [204, 10, 3.9, 13.5, 5.166, 0.023], "mohs-recurrent"),
+  input("mohs-day", "mohs-hours", "Up to three hours for results and up to a day in hospital", [3, 1], "mohs-time", time),
+  input("mohs-day", "mohs-stages", "Percentage of skin cancers removed in one to two stages", [90, 1, 2], "mohs-time"),
+  gap("curettage", "curettage-visits", "One procedure appointment", [1], visits),
+  input("curettage", "no-stitches", "No stitches or stitch-removal visit", [0], "curettage", "No stitches means zero stitches to remove."),
+  input("cure-priority", "sins-three", "Three-year success, imiquimod and excision, counts and percentages", [3, 178, 84, 213, 185, 98, 188], "sins-control"),
+  input("cure-priority", "sins-three-rr", "Risk ratio, confidence level, bounds and upper p bound", [0.84, 98, 0.78, 0.91, 0.0001], "sins-control"),
+  input("cure-priority", "review-mohs", "Cochrane recurrence percentages at three and five years for high-risk primary facial disease", [3, 1.9, 2.9, 5, 3.2, 5.2], "mohs-primary"),
+  input("cream-what-it-costs", "cream-weeks", "SINS duration range and year of most failures", [6, 12, 1], "sins-control"),
+  { id: "bcc-card-photo-weeks", use: "bcc-low-risk-treatment#cream-what-it-costs", label: "Weeks for example photographs",
+    values: [2, 4], basis: "judgment", note: "The suggested question asks for examples at these weeks. It sets no review schedule." },
+  input("cream-what-it-costs", "symptoms", "Itching and weeping counts, imiquimod then excision", [211, 129, 160, 81], "sins-harms"),
+  input("cream-what-it-costs", "withdrawals", "Withdrawals for adverse events, counts and percentages", [12, 5, 4, 2], "sins-harms"),
+  input("cosmetic", "imi-observer", "Observer percentages, relative risk, confidence limits, study and participant counts", [60.6, 35.6, 1.70, 95, 1.35, 2.15, 1, 344], "imi-appearance"),
+  input("cosmetic", "imi-patient", "Participant relative risk, confidence limits, study and participant counts", [1, 95, 0.94, 1.06, 1, 326], "imi-appearance"),
+  input("cosmetic", "pdt-patient", "One-year participant relative risk, confidence limits and percentages", [1, 1.18, 95, 1.09, 1.27, 97.3, 82.5], "pdt-appearance"),
+  input("cosmetic", "pdt-observer", "One-year observer relative risk, confidence limits and percentages", [1, 1.87, 95, 1.54, 2.26, 87.1, 46.6], "pdt-appearance"),
+  input("cosmetic", "surgery-range", "Approximate thirds and halves for surgery in two different comparisons", [3, 2], "surgical-appearance",
+    "The observer-rated surgical percentages are 35.6% against imiquimod and 46.6% against PDT, rounded to one third and one half respectively."),
+  input("time-cost", "sins-time", "Equal allocation, strength, daily frequency, weeks and margin in mm", [1, 1, 5, 1, 6, 12, 4], "sins-control"),
+  input("time-cost", "mohs-time", "Mean duration in days and threshold for multiple injection sets", [0.5, 1], "mohs-time", time),
+  input("time-cost", "stitch-time", "Weeks before non-dissolvable stitch removal", [1, 2], "stitches", "One or two weeks in the surgery leaflet."),
+  gap("time-cost", "procedure-visits", "Single appointment for excision or curettage", [1], visits),
+  input("time-cost", "pdt-time", "PDT treatment visits", [2], "dutch-schedule", pdt),
+  input("radiotherapy", "rt-control", "Study and participant counts, years and recurrence percentages", [1, 347, 3, 5.2, 0], "rt-recurrence"),
+  input("radiotherapy", "rt-patient", "Four-year patient ratings, risk ratio, confidence limits and percentages", [4, 0.76, 95, 0.63, 0.91, 50.3, 66.1], "rt-appearance"),
+  input("radiotherapy", "rt-observer", "Four-year observer ratings, risk ratio, confidence limits and percentages", [4, 0.48, 95, 0.37, 0.62, 28.9, 60.3], "rt-appearance"),
+  { id: "bcc-card-rt-question", use: "bcc-low-risk-treatment#radiotherapy", label: "Years ahead in the question about skin appearance",
+    values: [5], basis: "judgment", note: "A suggested discussion horizon. The cited appearance ratings were at four years." },
+  input("no-treatment", "observation", "Qualitative criteria only, no numerical threshold on the card", [], "observation"),
+  input("immunosuppressed", "transplant", "SCC and upper BCC incidence multiples among transplant recipients and SPF", [150, 10, 50], "transplant"),
+  input("follow-up", "second", "Three-year subsequent BCC risk and lower bound on incidence multiple", [3, 44, 10], "new-primary"),
+  input("follow-up", "per-hundred", "Subsequent BCC per hundred", [44, 100], "new-primary", "44% means 44 per 100."),
+  input("follow-up", "checks", "Possible single appointment and skin checks per month", [1], "follow", "Single and once each denote one."),
+];

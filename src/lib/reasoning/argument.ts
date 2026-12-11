@@ -36,6 +36,8 @@ export const ENDPOINTS = [
   // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
   // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
   "time-to-recurrence", "treatment-received",
+  // Local control includes failure to clear the original lesion. A subsequent primary is a different tumour.
+  "local-treatment-success", "local-treatment-failure", "cosmetic-outcome", "second-primary",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

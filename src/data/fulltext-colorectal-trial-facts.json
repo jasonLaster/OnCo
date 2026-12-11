@@ -1,0 +1,310 @@
+{
+ "fresco": {
+  "sourcePmids": [
+   "29946728"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind"
+  },
+  "arms": [
+   {
+    "name": "Fruquintinib",
+    "role": "experimental",
+    "n": 278
+   },
+   {
+    "name": "Placebo",
+    "role": "placebo-comparator",
+    "n": 138
+   }
+  ],
+  "sampleSize": {
+   "target": 400,
+   "powerPercent": 80,
+   "alpha": 0.05,
+   "sidedness": "two-sided",
+   "design": "superiority"
+  }
+ },
+ "nct02368886": {
+  "sourcePmids": [
+   "31262657"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1:1:1",
+   "masking": "open-label"
+  },
+  "sampleSize": {
+   "target": 110,
+   "powerPercent": 80,
+   "alpha": 0.2,
+   "sidedness": "one-sided",
+   "design": "superiority"
+  }
+ },
+ "idea-collaboration": {
+  "sourcePmids": [
+   "33271092"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "3 months of adjuvant chemotherapy",
+    "role": "experimental"
+   },
+   {
+    "name": "6 months of adjuvant chemotherapy",
+    "role": "active-comparator"
+   }
+  ]
+ },
+ "cao-aro-aio-12": {
+  "sourcePmids": [
+   "34792531"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "Induction chemotherapy then chemoradiotherapy",
+    "role": "experimental",
+    "n": 156
+   },
+   {
+    "name": "Chemoradiotherapy then consolidation chemotherapy",
+    "role": "experimental",
+    "n": 150
+   }
+  ]
+ },
+ "stellar-rectal": {
+  "sourcePmids": [
+   "35263150"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "location",
+    "clinical stage",
+    "mesorectal fascia"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Short-course radiotherapy then CAPOX (TNT)",
+    "role": "experimental",
+    "n": 302
+   },
+   {
+    "name": "Long-course chemoradiotherapy",
+    "role": "active-comparator",
+    "n": 297
+   }
+  ],
+  "sampleSize": {
+   "target": 600,
+   "powerPercent": 80,
+   "alpha": 0.05,
+   "sidedness": "one-sided",
+   "margin": 1.43,
+   "marginScale": "hazard-ratio"
+  }
+ },
+ "rapido": {
+  "sourcePmids": [
+   "36661037"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1"
+  },
+  "arms": [
+   {
+    "name": "Short-course radiotherapy then chemotherapy before surgery",
+    "role": "experimental"
+   },
+   {
+    "name": "Long-course chemoradiotherapy",
+    "role": "active-comparator"
+   }
+  ]
+ },
+ "paradigm": {
+  "sourcePmids": [
+   "37071094"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Panitumumab plus mFOLFOX6",
+    "role": "experimental",
+    "n": 411
+   },
+   {
+    "name": "Bevacizumab plus mFOLFOX6",
+    "role": "active-comparator",
+    "n": 412
+   }
+  ],
+  "sampleSize": {
+   "target": 800,
+   "powerPercent": 80,
+   "alpha": 0.025,
+   "sidedness": "one-sided",
+   "design": "superiority"
+  }
+ },
+ "nct05468892": {
+  "sourcePmids": [
+   "37200022"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Panitumumab plus trifluridine-tipiracil",
+    "role": "experimental",
+    "n": 31
+   },
+   {
+    "name": "Trifluridine-tipiracil alone",
+    "role": "active-comparator",
+    "n": 31
+   }
+  ],
+  "sampleSize": {
+   "target": 112,
+   "powerPercent": 80,
+   "alpha": 0.1,
+   "sidedness": "two-sided",
+   "design": "superiority"
+  }
+ },
+ "prospect": {
+  "sourcePmids": [
+   "37272534"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "ECOG performance status 0 or 1 versus 2"
+   ]
+  },
+  "arms": [
+   {
+    "name": "FOLFOX with chemoradiotherapy only if needed",
+    "role": "experimental",
+    "kind": "strategy",
+    "n": 597
+   },
+   {
+    "name": "Chemoradiotherapy",
+    "role": "active-comparator",
+    "n": 597
+   }
+  ],
+  "sampleSize": {
+   "powerPercent": 85,
+   "margin": 1.29,
+   "marginScale": "hazard-ratio",
+   "alpha": 0.049,
+   "sidedness": "one-sided",
+   "assumption": "210 disease recurrences or deaths"
+  }
+ },
+ "opra": {
+  "sourcePmids": [
+   "37883738"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Induction chemotherapy then chemoradiation",
+    "role": "experimental",
+    "n": 158
+   },
+   {
+    "name": "Chemoradiation then consolidation chemotherapy",
+    "role": "experimental",
+    "n": 166
+   }
+  ]
+ },
+ "dynamic": {
+  "sourcePmids": [
+   "40055522"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "stratifiedBy": [
+    "Participating center location (regional or metropolitan)",
+    "T stage (T3 or T4)"
+   ]
+  },
+  "arms": [
+   {
+    "name": "ctDNA-guided management",
+    "role": "experimental",
+    "kind": "strategy",
+    "n": 294
+   },
+   {
+    "name": "Standard management",
+    "role": "active-comparator",
+    "kind": "strategy",
+    "n": 147
+   }
+  ],
+  "sampleSize": {
+   "target": 450,
+   "powerPercent": 80,
+   "design": "non-inferiority",
+   "margin": 8.5,
+   "marginScale": "percentage-points"
+  }
+ },
+ "scot": {
+  "sourcePmids": [
+   "41512219"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "3 months of adjuvant chemotherapy",
+    "role": "experimental",
+    "n": 3044
+   },
+   {
+    "name": "6 months of adjuvant chemotherapy",
+    "role": "active-comparator",
+    "n": 3044
+   }
+  ],
+  "sampleSize": {
+   "margin": 1.13,
+   "marginScale": "hazard-ratio"
+  }
+ }
+}

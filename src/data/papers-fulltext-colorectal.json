@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "paper-wille-jorgensen-colofol-follow-up-frequency-colorectal-jama-2018",
+  "kind": "paper",
+  "name": "COLOFOL: more versus less frequent CT and CEA follow-up after surgery for stage II or III colorectal cancer",
+  "tldr": "After surgery for bowel cancer, having a CT scan and a CEA blood test five times in three years did not lower the chance of dying within five years compared with having them twice. Recurrences were found sooner with more testing.",
+  "summary": "Unblinded randomized trial at 24 centers in Sweden, Denmark and Uruguay in 2509 patients with resected stage II or III colorectal cancer, comparing CT of the thorax and abdomen plus serum CEA at 6, 12, 18, 24 and 36 months with the same tests at 12 and 36 months. 5-year overall mortality was 13.0% with more frequent and 14.1% with less frequent testing (risk difference 1.1 percentage points, 95% CI -1.6 to 3.8), and 5-year cancer-specific mortality was 10.6% and 11.4%. Detected recurrence was 21.6% and 19.4%. The trial was designed to detect a 6% absolute difference in mortality, and fewer deaths occurred than expected.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA",
+  "year": 2018,
+  "doi": "10.1001/jama.2018.5623",
+  "pmid": "29800179",
+  "authors": "Wille-Jørgensen P, Syk I, Smedh K, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 2509,
+  "analysisTiming": {
+   "additionalFollowUp": [
+    {
+     "statistic": "median",
+     "value": 5,
+     "unit": "years",
+     "spread": {
+      "type": "iqr",
+      "lower": 5,
+      "upper": 5
+     },
+     "population": "Each of the two follow-up frequency groups",
+     "source": {
+      "location": "Figure 2 caption",
+      "text": "The median follow-up time was 5 years (interquartile range, 5-5 years) in each study group."
+     }
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Underwent surgery for colorectal cancer at participating centers",
+    "n": 13718
+   },
+   {
+    "stage": "Randomized",
+    "n": 2555
+   },
+   {
+    "stage": "Intention-to-treat analysis",
+    "n": 2509
+   },
+   {
+    "stage": "Completed the trial",
+    "n": 2365
+   }
+  ],
+  "findings": [
+   "5-year overall mortality was 13.0% with five rounds of CT and CEA and 14.1% with two (P = .43).",
+   "5-year colorectal cancer-specific mortality was 10.6% and 11.4% (P = .52).",
+   "Recurrence was detected in 21.6% and 19.4% (P = .15), and was found earlier with more frequent testing."
+  ],
+  "whatItMeans": "For people treated for stage II or III colorectal cancer, testing more often with CT and CEA did not measurably improve survival. The comparison does not tell us whether follow-up with no CT would be as good, because both groups had scans.",
+  "caveats": [
+   "Neither patients nor physicians were blinded.",
+   "Deaths were fewer than expected, so a small difference could have been missed.",
+   "The low-frequency schedule is less intensive than United States guidelines recommend.",
+   "Harms of testing and of treating recurrences were not systematically recorded.",
+   "Recurrence was analyzed with Kaplan-Meier methods that censor deaths from other causes."
+  ],
+  "cancers": [
+   "colorectal",
+   "colon-cancer",
+   "rectal-cancer"
+  ],
+  "technologies": [
+   "cea-surveillance-colorectal"
+  ],
+  "safetyReporting": {
+   "status": "not-assessed",
+   "note": "Potential adverse events were not systematically tracked."
+  },
+  "journals": [
+   "jama"
+  ],
+  "links": [
+   {
+    "label": "JAMA 2018",
+    "url": "https://doi.org/10.1001/jama.2018.5623"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29800179/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00225641",
+    "url": "https://clinicaltrials.gov/study/NCT00225641"
+   }
+  ]
+ },
+ {
+  "id": "paper-li-fresco-fruquintinib-metastatic-colorectal-cancer-jama-2018",
+  "kind": "paper",
+  "name": "FRESCO: fruquintinib versus placebo in previously treated metastatic colorectal cancer in China",
+  "tldr": "In people in China whose spread bowel cancer had grown after at least two lines of chemotherapy, the daily pill fruquintinib lengthened typical survival from 6.6 to 9.3 months. High blood pressure and hand-foot skin reaction were common.",
+  "summary": "Randomized, double-blind, placebo-controlled phase 3 trial at 28 hospitals in China. 416 patients were assigned 2:1 to fruquintinib 5 mg daily for 3 of every 4 weeks, or placebo, with best supportive care. Median overall survival was 9.30 against 6.57 months (hazard ratio 0.65, 95% CI 0.51 to 0.83) and median progression-free survival 3.71 against 1.84 months (0.26). Response rate was 4.7% against 0%. Grade 3 or higher treatment-emergent events occurred in 61.2% against 19.7%. About 30% had received a VEGF inhibitor before.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA",
+  "year": 2018,
+  "doi": "10.1001/jama.2018.7855",
+  "pmid": "29946728",
+  "authors": "Li J, Qin S, Xu RH, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 416,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 519
+   },
+   {
+    "stage": "Randomized",
+    "n": 416
+   },
+   {
+    "stage": "Safety analysis set",
+    "n": 415,
+    "excluded": [
+     {
+      "reason": "Not treated",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2017-01-17",
+   "medianFollowUpMonths": 13.3,
+   "population": "Fruquintinib group; 13.2 months with placebo"
+  },
+  "findings": [
+   "Median overall survival was 9.30 months with fruquintinib and 6.57 with placebo.",
+   "Median progression-free survival was 3.71 and 1.84 months.",
+   "Disease control was 62.2% against 12.3%.",
+   "Grade 3 or higher adverse events occurred in 61.2% against 19.7%."
+  ],
+  "whatItMeans": "Fruquintinib extended survival as a third-line or later option in a population where most had not had bevacizumab. The later FRESCO-2 trial tested it in more heavily treated patients.",
+  "caveats": [
+   "Chinese patients only, and about 30% had prior VEGF inhibitor therapy.",
+   "Proportional hazards did not hold for progression-free survival.",
+   "The survival hazard ratio in patients with prior VEGF inhibitors has a confidence interval that includes no effect.",
+   "Patients on fruquintinib were on treatment about twice as long, so had longer to report side effects."
+  ],
+  "trials": [
+   "fresco"
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "fruquintinib"
+  ],
+  "journals": [
+   "jama"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Summary events and treatment-related events above 10%."
+  },
+  "links": [
+   {
+    "label": "JAMA 2018",
+    "url": "https://doi.org/10.1001/jama.2018.7855"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29946728/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02314819",
+    "url": "https://clinicaltrials.gov/study/NCT02314819"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02314819",
+    "url": "https://clinicaltrials.gov/study/NCT02314819"
+   }
+  ]
+ },
+ {
+  "id": "paper-bekaii-saab-redos-regorafenib-dose-escalation-lancet-oncol-2019",
+  "kind": "paper",
+  "name": "ReDOS: weekly regorafenib dose escalation versus the standard starting dose in metastatic colorectal cancer",
+  "tldr": "People with bowel cancer that had spread and outlasted standard treatment started the tablet regorafenib either at the full dose or at half dose, building up weekly. More of those who built up reached a third month of treatment: 43 in 100 against 26 in 100. The trial was too small to show a difference in survival.",
+  "summary": "Randomized, open-label phase 2 trial at 39 US outpatient centres. 123 patients were assigned to four groups crossing two regorafenib dosing strategies with two clobetasol plans for hand-foot skin reaction; the clobetasol groups were pooled for this report and 116 patients were evaluable. The share starting cycle 3 was 43% with dose escalation and 26% with the standard dose (one-sided p=0.043). Median overall survival was 9.8 against 6.0 months (hazard ratio 0.72, 95% CI 0.47 to 1.10) and progression-free survival 2.8 against 2.0 months (0.84, 0.57 to 1.24).",
+  "asOf": "2026-12-10",
+  "journal": "The Lancet. Oncology",
+  "year": 2019,
+  "doi": "10.1016/s1470-2045(19)30272-4",
+  "pmid": "31262657",
+  "authors": "Bekaii-Saab TS, Ou FS, Ahn DH, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 123,
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 123
+   },
+   {
+    "stage": "Evaluable",
+    "n": 116,
+    "excluded": [
+     {
+      "reason": "Not eligible, consented and treated",
+      "n": 7
+     }
+    ]
+   }
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2018-07-24",
+   "additionalFollowUp": [
+    {
+     "statistic": "median",
+     "value": 1.18,
+     "unit": "years",
+     "spread": {
+      "type": "iqr",
+      "lower": 0.98,
+      "upper": 1.57
+     },
+     "population": "116 evaluable patients",
+     "source": {
+      "location": "Results",
+      "text": "At data cutoff on July 24, 2018, median follow-up was 1·18 years (IQR 0·98–1·57)."
+     }
+    }
+   ]
+  },
+  "findings": [
+   "43% with dose escalation and 26% with the standard dose started cycle 3.",
+   "Median overall survival was 9.8 and 6.0 months, a difference that was not statistically significant.",
+   "Grade 3 hypertension was 7% with escalation and 15% with the standard dose; hand-foot skin reaction was similar.",
+   "Several fatigue interference scores favoured escalation at week 2 but not at weeks 4, 6 or 8."
+  ],
+  "whatItMeans": "Starting regorafenib low and building up weekly is a way to keep more people on treatment without an apparent loss of activity. The trial was a phase 2 with a deliberately loose significance threshold.",
+  "caveats": [
+   "Phase 2 with a one-sided significance level of 0.2 for the primary endpoint.",
+   "Open label, and quality of life used complete cases only.",
+   "Not powered to compare survival or to show non-inferiority.",
+   "KRAS mutations were less common in the escalation group.",
+   "Among patients who reached cycle 3, a post hoc comparison in the appendix pointed the other way for survival (hazard ratio 2.34, 95% CI 0.86 to 6.40), in a small group defined after randomization."
+  ],
+  "trials": [
+   "nct02368886"
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "regorafenib"
+  ],
+  "journals": [
+   "lancet-oncology"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Grade 1 to 2 and each higher grade by dosing group; serious adverse events in the text."
+  },
+  "links": [
+   {
+    "label": "The Lancet. Oncology 2019",
+    "url": "https://doi.org/10.1016/s1470-2045(19)30272-4"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31262657/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02368886",
+    "url": "https://clinicaltrials.gov/study/NCT02368886"
+   }
+  ]
+ },
+ {
+  "id": "paper-tie-ctdna-serial-analysis-stage-iii-colon-jama-oncol-2019",
+  "kind": "paper",
+  "name": "Serial circulating tumor DNA after surgery and after chemotherapy in stage III colon cancer",
+  "tldr": "In 96 people with stage III colon cancer, finding tumor DNA in the blood after surgery or after chemotherapy went with a much higher chance of recurrence. The study was small and observational.",
+  "summary": "Multicenter Australian cohort of 96 patients with stage III colon cancer, with plasma collected after surgery and after chemotherapy and one tumor mutation tracked per patient; physicians did not see the results. ctDNA was detected after surgery in 20 of 96 and after chemotherapy in 15 of 88. Estimated 3-year recurrence-free interval was 47% with and 76% without ctDNA after surgery, and 30% and 77% after chemotherapy. With ctDNA as a time-varying variable, the adjusted hazard ratio was 7.5. Postsurgical ctDNA was positive in only 10 of the 24 patients who recurred.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2019,
+  "doi": "10.1001/jamaoncol.2019.3616",
+  "pmid": "31621801",
+  "authors": "Tie J, Cohen JD, Wang Y, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 96,
+  "analysisTiming": {
+   "dataCutoff": "2018-10-12",
+   "medianFollowUpMonths": 28.9,
+   "spread": {
+    "type": "range",
+    "lower": 11.6,
+    "upper": 46.4
+   },
+   "method": "not-stated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 100
+   },
+   {
+    "stage": "Analyzed",
+    "n": 96,
+    "excluded": [
+     {
+      "reason": "Postsurgical plasma could not be collected",
+      "n": 1
+     },
+     {
+      "reason": "Stage IV disease at diagnosis",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "findings": [
+   "3-year recurrence-free interval was 47% with ctDNA detected after surgery and 76% without.",
+   "After chemotherapy it was 30% with ctDNA detected and 77% without.",
+   "The adjusted hazard ratio for ctDNA was 7.5, and for high clinical risk 2.5.",
+   "Postsurgical ctDNA was positive in 10 of 24 patients who recurred."
+  ],
+  "whatItMeans": "Tumor DNA after chemotherapy picks out a group that is still at high risk after standard treatment. A negative result after surgery does not rule out recurrence.",
+  "caveats": [
+   "Small cohort with few events and no validation cohort.",
+   "Only one mutation was tracked in each patient.",
+   "Two printed confidence intervals do not contain their hazard ratios, and one lower limit differs between text and table."
+  ],
+  "cancers": [
+   "colon-cancer"
+  ],
+  "drugs": [
+   "fluorouracil",
+   "capecitabine",
+   "oxaliplatin"
+  ],
+  "technologies": [
+   "mrd-testing",
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd",
+   "tumour-informed-assay"
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2019",
+    "url": "https://doi.org/10.1001/jamaoncol.2019.3616"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31621801/"
+   }
+  ]
+ },
+ {
+  "id": "paper-andre-idea-final-overall-survival-3-versus-6-months-lancet-oncol-2020",
+  "kind": "paper",
+  "name": "Three versus six months of adjuvant chemotherapy for stage III colon cancer: overall survival and five-year results of the IDEA collaboration",
+  "tldr": "Six trials together followed 12,835 people with stage III colon cancer. Five-year survival was about the same after three or six months of chemotherapy, although the strict statistical test for the whole group was not passed. Three months caused much less nerve damage.",
+  "summary": "Prospective pooled analysis of individual patient data from six randomized phase 3 trials (SCOT, TOSCA, IDEA France, CALGB/SWOG 80702, ACHIEVE and HORG) comparing 3 with 6 months of adjuvant FOLFOX or CAPOX. With a median follow-up of 72.3 months and 2,584 deaths, 5-year overall survival was 82.4% with 3 months and 82.8% with 6 months (hazard ratio 1.02, 95% CI 0.95 to 1.11). The upper limit equaled the margin of 1.11 and the false discovery rate adjusted noninferiority P value of 0.058 did not meet the 0.025 threshold. Updated disease-free survival again did not show noninferiority overall. The regimen, which physicians chose and was not randomized, modified the disease-free survival result.",
+  "asOf": "2026-12-10",
+  "journal": "The Lancet. Oncology",
+  "year": 2020,
+  "doi": "10.1016/s1470-2045(20)30527-1",
+  "pmid": "33271092",
+  "authors": "André T, Meyerhardt J, Iveson T, et al.",
+  "paperType": "meta-analysis",
+  "studyRole": "pooled-analysis",
+  "participants": 12835,
+  "analysisTiming": {
+   "dataCutoff": "2020-01-20",
+   "medianFollowUpMonths": 72.3,
+   "spread": {
+    "type": "iqr",
+    "lower": 72.2,
+    "upper": 72.5
+   },
+   "method": "not-stated"
+  },
+  "findings": [
+   "5-year overall survival was 82.4% with 3 months and 82.8% with 6 months of treatment (hazard ratio 1.02, 95% CI 0.95 to 1.11).",
+   "With CAPOX the hazard ratio for death was 0.96; with FOLFOX it was 1.07.",
+   "Disease-free survival was significantly better with 6 months for FOLFOX (hazard ratio 1.16) and for high-risk disease (1.13).",
+   "Neurotoxicity of grade 2 or higher occurred in 16.0% with 3 months and 44.5% with 6 months."
+  ],
+  "whatItMeans": "The authors support three months of CAPOX for most people with stage III colon cancer, and say that if FOLFOX is used, six months gave better disease-free survival, particularly in high-risk disease.",
+  "caveats": [
+   "CAPOX and FOLFOX were not randomized, so differences between the regimens may reflect who was given which.",
+   "Noninferiority for overall survival was not established for the whole population after multiplicity adjustment.",
+   "Safety data were not updated after the first report."
+  ],
+  "trials": [
+   "idea-collaboration"
+  ],
+  "cancers": [
+   "colon-cancer"
+  ],
+  "terms": [
+   "non-inferiority"
+  ],
+  "drugs": [
+   "capox",
+   "folfox",
+   "oxaliplatin",
+   "capecitabine",
+   "fluorouracil"
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "Neurotoxicity figures repeat the first report; other adverse events were not updated."
+  },
+  "cohortOverlap": [
+   {
+    "paper": "IDEA disease-free survival report (Grothey et al., New England Journal of Medicine 2018; PubMed 29590544)",
+    "note": "Same pooled patients, with overall survival and longer follow-up"
+   },
+   {
+    "paper": "SCOT final results (PubMed 41512219)",
+    "note": "SCOT is one of the six pooled trials"
+   }
+  ],
+  "journals": [
+   "lancet-oncology"
+  ],
+  "links": [
+   {
+    "label": "The Lancet. Oncology 2020",
+    "url": "https://doi.org/10.1016/s1470-2045(20)30527-1"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33271092/"
+   }
+  ]
+ },
+ {
+  "id": "paper-kato-apollon-panitumumab-trifluridine-tipiracil-int-j-clin-oncol-2021",
+  "kind": "paper",
+  "name": "APOLLON: panitumumab plus trifluridine-tipiracil for previously treated RAS wild-type colorectal cancer",
+  "tldr": "In 54 people with spread bowel cancer who had not had an EGFR antibody before, panitumumab with a tablet chemotherapy shrank tumors in about a third. The trial missed its main target for the share without growth at six months.",
+  "summary": "Open-label, single-arm phase 1/2 trial at 25 Japanese centers of panitumumab plus trifluridine-tipiracil in RAS wild-type metastatic colorectal cancer after standard therapy, without prior anti-EGFR treatment. No dose-limiting toxicity occurred in 6 evaluable phase 1 patients. In 54 patients, 6-month progression-free survival was 33.3% (90% CI 22.8 to 45.3), which did not clear the 29% null, so the primary endpoint was not met. Median progression-free survival was 5.8 months and overall survival 14.1 months, with a response rate of 37.0%. Grade 3 or 4 adverse events occurred in 42 of 55.",
+  "asOf": "2026-12-10",
+  "journal": "International journal of clinical oncology",
+  "year": 2021,
+  "doi": "10.1007/s10147-021-01902-2",
+  "pmid": "33928486",
+  "authors": "Kato T, Kagawa Y, Kuboki Y, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 56,
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 56
+   },
+   {
+    "stage": "Safety analysis set",
+    "n": 55,
+    "excluded": [
+     {
+      "reason": "Did not receive treatment",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "stage": "Full analysis set",
+    "n": 54,
+    "excluded": [
+     {
+      "reason": "Infusion reaction before receiving the phase 2 dose",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2018-03-30",
+   "medianFollowUpMonths": 16.5
+  },
+  "findings": [
+   "6-month progression-free survival was 33.3% and the primary endpoint was not met.",
+   "Response rate was 37.0% and disease control rate 81.5%.",
+   "Median progression-free survival was 5.8 months and median overall survival 14.1 months.",
+   "Neutrophil count decrease of grade 3 or 4 was the most common severe adverse event."
+  ],
+  "whatItMeans": "The combination was active but did not meet the bar the investigators set, and without a control arm it cannot be ranked against other third-line choices.",
+  "caveats": [
+   "Single arm, with no central review of progression.",
+   "Only 7 patients had right-sided tumours.",
+   "Patients with known BRAF mutations were excluded but not all were tested.",
+   "The text and supplement disagree on how many patients had early tumour shrinkage."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "panitumumab",
+   "trifluridine-tipiracil"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "All grade, grade 3 and grade 4 treatment-emergent events in 55 patients."
+  },
+  "journals": [
+   "international-journal-of-clinical-oncology"
+  ],
+  "links": [
+   {
+    "label": "International journal of clinical oncology 2021",
+    "url": "https://doi.org/10.1007/s10147-021-01902-2"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33928486/"
+   }
+  ]
+ },
+ {
+  "id": "paper-fokas-cao-aro-aio-12-long-term-sequence-total-neoadjuvant-jama-oncol-2022",
+  "kind": "paper",
+  "name": "Chemoradiotherapy Plus Induction or Consolidation Chemotherapy as Total Neoadjuvant Therapy for Patients With Locally Advanced Rectal Cancer: Long-term Results of the CAO/ARO/AIO-12 Randomized Clinical Trial",
+  "tldr": "Whether chemotherapy came before or after chemoradiotherapy made no difference to staying cancer-free at three years, to long-term side effects or to quality of life. Bowel control got worse after surgery with both orders and had not fully returned by three years.",
+  "summary": "Long-term secondary endpoints of the German randomized phase 2 CAO/ARO/AIO-12 trial: 306 eligible patients with cT3-4 or node-positive rectal cancer received three cycles of fluorouracil, leucovorin and oxaliplatin before (group A, 156) or after (group B, 150) fluorouracil and oxaliplatin chemoradiotherapy to 50.4 Gy, then total mesorectal excision. At a median follow-up of 43 months, 3-year disease-free survival was 73% in both groups, 3-year locoregional recurrence 6% and 5%, and distant metastasis 18% and 16%. Grade 3 to 4 chronic toxicity at 36 months was 11.8% and 9.9%.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2022,
+  "doi": "10.1001/jamaoncol.2021.5445",
+  "pmid": "34792531",
+  "authors": "Fokas E, Schlenska-Lange A, Polat B, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 306,
+  "analysisTiming": {
+   "medianFollowUpMonths": 43,
+   "spread": {
+    "type": "range",
+    "lower": 35,
+    "upper": 60
+   }
+  },
+  "findings": [
+   "3-year disease-free survival was 73% with either sequence (hazard ratio 0.95).",
+   "3-year distant metastasis was 18% with induction and 16% with consolidation chemotherapy.",
+   "Grade 3 to 4 oxaliplatin neurotoxicity fell from 9.4% and 9.2% at 12 months to 1.2% and 2.5% at 36 months.",
+   "At 12 months, complete stool incontinence was reported by 22.6% and 28.8% of patients assessed."
+  ],
+  "whatItMeans": "With long-term outcomes alike, the authors prefer chemoradiotherapy first when organ preservation is the aim, because the earlier report found more pathological complete responses with that order.",
+  "caveats": [
+   "The trial was sized for pathological complete response, not for survival or toxicity.",
+   "Questionnaire completion fell from 89% at baseline to 41% at 36 months.",
+   "Quality of life and toxicity count only patients who were disease-free at each time point.",
+   "The article misprints one continence denominator."
+  ],
+  "trials": [
+   "cao-aro-aio-12"
+  ],
+  "cancers": [
+   "rectal-cancer"
+  ],
+  "terms": [
+   "total-neoadjuvant-therapy",
+   "organ-preservation"
+  ],
+  "drugs": [
+   "fluorouracil",
+   "oxaliplatin",
+   "leucovorin"
+  ],
+  "sampleFlow": [
+   {
+    "stage": "Recruited",
+    "n": 311,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Consent withdrawal or protocol entry violation",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "stage": "Eligible",
+    "n": 306,
+    "unit": "patients"
+   }
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2022",
+    "url": "https://doi.org/10.1001/jamaoncol.2021.5445"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34792531/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02363374",
+    "url": "https://clinicaltrials.gov/study/NCT02363374"
+   }
+  ]
+ },
+ {
+  "id": "paper-fakih-surveillance-ctdna-imaging-cea-colorectal-jama-netw-open-2022",
+  "kind": "paper",
+  "name": "ctDNA, imaging and CEA compared for finding recurrence of resected colorectal cancer",
+  "tldr": "In 48 people followed after surgery for bowel cancer, a tumor DNA blood test did not find recurrences better than scans plus the CEA blood test. Several recurrences, mostly small ones in the lung, were seen on scans while the DNA test was negative.",
+  "summary": "Retrospective single-center cohort of 48 patients with resected stage II to IV colorectal cancer who had a tumor-informed ctDNA assay every 3 months alongside CEA and guideline imaging. Of 15 confirmed recurrences, the sensitivity as first sign of recurrence was 53.3% for ctDNA, 60.0% for imaging, 20.0% for CEA and 73.3% for imaging plus CEA. Median time to first detection was 14.3 months with ctDNA and 15.0 months with imaging. Any positive ctDNA result counted as a confirmed recurrence, which favors ctDNA in the specificity and positive predictive value figures.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA network open",
+  "year": 2022,
+  "doi": "10.1001/jamanetworkopen.2022.1093",
+  "pmid": "35258578",
+  "authors": "Fakih M, Sandhu J, Wang C, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 48,
+  "findings": [
+   "Sensitivity for first detection was 53.3% for ctDNA, 60.0% for imaging, 20.0% for CEA and 73.3% for imaging plus CEA.",
+   "7 of 15 recurrences were seen on imaging while ctDNA was negative; ctDNA was first in 5.",
+   "5 of 15 patients with recurrence had treatment with curative intent."
+  ],
+  "whatItMeans": "A negative tumor DNA test did not rule out recurrence in this group, especially small spread to the lung, and the authors say scans remain needed.",
+  "caveats": [
+   "Small, retrospective, single-center study with 15 recurrences and mixed stages.",
+   "Any positive ctDNA result was counted as a true recurrence, so ctDNA specificity of 100% follows partly from the definition.",
+   "The methods describe a retrospective study and the conclusions call it prospective."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "signatera"
+  ],
+  "technologies": [
+   "mrd-testing",
+   "liquid-biopsy",
+   "continuous-ctdna-monitoring",
+   "cea-surveillance-colorectal"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd",
+   "tumour-informed-assay"
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "links": [
+   {
+    "label": "JAMA network open 2022",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2022.1093"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35258578/"
+   }
+  ]
+ },
+ {
+  "id": "paper-jin-stellar-short-course-radiotherapy-chemotherapy-rectal-jco-2022",
+  "kind": "paper",
+  "name": "Multicenter, Randomized, Phase III Trial of Short-Term Radiotherapy Plus Chemotherapy Versus Long-Term Chemoradiotherapy in Locally Advanced Rectal Cancer (STELLAR)",
+  "tldr": "For rectal cancer in the middle or lower rectum that had spread locally, one week of radiotherapy followed by chemotherapy before surgery met the trial's preset noninferiority margin against five weeks of chemoradiotherapy for disease-free survival, which counts recurrence, a second primary cancer or death. It brought more short-term side effects.",
+  "summary": "STELLAR, an open-label randomized phase 3 noninferiority trial at 16 hospitals in China, assigned 599 patients with cT3-4 or node-positive rectal adenocarcinoma of the middle or low rectum to 5 x 5 Gy then four cycles of CAPOX before surgery and two after (302), or 50 Gy in 25 fractions with capecitabine and six cycles of CAPOX after surgery (297). At a median follow-up of 35.0 months, 3-year disease-free survival was 64.5% and 62.3% (hazard ratio 0.883, one-sided 95% upper bound 1.11, margin 1.43). 3-year overall survival was 86.5% and 75.1% (hazard ratio 0.67, 95% CI 0.46 to 0.97), a secondary endpoint at limited follow-up. Grade III to V acute toxicity during preoperative treatment was 26.5% against 12.6%.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
+  "year": 2022,
+  "doi": "10.1200/jco.21.01667",
+  "pmid": "35263150",
+  "authors": "Jin J, Tang Y, Hu C, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 599,
+  "analysisTiming": {
+   "medianFollowUpMonths": 35,
+   "spread": {
+    "type": "range",
+    "lower": 8.3,
+    "upper": 63.9
+   }
+  },
+  "findings": [
+   "3-year disease-free survival was 64.5% with short-course radiotherapy and CAPOX against 62.3% with chemoradiotherapy, meeting noninferiority.",
+   "3-year overall survival was 86.5% against 75.1% (hazard ratio 0.67), with no significant difference in distant or locoregional recurrence.",
+   "Grade III to V acute toxicity was 26.5% against 12.6%.",
+   "Pathological or sustained clinical complete response was 21.8% against 12.3%."
+  ],
+  "whatItMeans": "It supports short-course radiotherapy with chemotherapy as an alternative to chemoradiotherapy for middle and low rectal cancer, at the price of more blood count toxicity before surgery.",
+  "caveats": [
+   "The noninferiority margin was wide (hazard ratio 1.43), which the authors themselves say could have been narrower.",
+   "The overall survival difference comes with no significant difference in recurrence and short follow-up.",
+   "Late toxicity and quality of life were not reported.",
+   "Open-label; patients aged 18 to 70 with performance status 0 or 1."
+  ],
+  "trials": [
+   "stellar-rectal"
+  ],
+  "cancers": [
+   "rectal-cancer"
+  ],
+  "terms": [
+   "total-neoadjuvant-therapy",
+   "non-inferiority",
+   "total-mesorectal-excision"
+  ],
+  "drugs": [
+   "capecitabine",
+   "oxaliplatin",
+   "capox"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Acute preoperative toxicity by grade, read from the table image; late toxicity was deferred."
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 629,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomized",
+    "n": 599,
+    "unit": "patients"
+   },
+   {
+    "stage": "Received protocol treatment",
+    "n": 591,
+    "unit": "patients"
+   },
+   {
+    "stage": "Had surgery",
+    "n": 465,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology 2022",
+    "url": "https://doi.org/10.1200/jco.21.01667"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35263150/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02533271",
+    "url": "https://clinicaltrials.gov/study/NCT02533271"
+   }
+  ]
+ },
+ {
+  "id": "paper-sartore-bianchi-chronos-ctdna-panitumumab-rechallenge-nat-med-2022",
+  "kind": "paper",
+  "name": "CHRONOS: choosing panitumumab rechallenge in colorectal cancer from resistance mutations in blood",
+  "tldr": "Before restarting an EGFR antibody for spread bowel cancer, doctors tested blood for mutations that cause resistance and treated only people without them. 8 of 27 had their tumors shrink. There was no comparison group.",
+  "summary": "CHRONOS was a multicenter single-arm phase 2 trial in Italy. Of 52 patients with RAS wild-type metastatic colorectal cancer who had earlier responded to an anti-EGFR regimen, 16 had resistance mutations in RAS, BRAF or the EGFR extracellular domain in ctDNA and were not treated. 27 eligible patients received panitumumab alone. 8 had partial responses, 6 confirmed and 2 unconfirmed, for a response rate of 30% (95% CI 12 to 47), meeting the primary endpoint. Median overall survival was 55 weeks. Grade 3 or 4 toxicity occurred in 7 of 32 treated patients.",
+  "asOf": "2026-12-10",
+  "journal": "Nature medicine",
+  "year": 2022,
+  "doi": "10.1038/s41591-022-01886-0",
+  "pmid": "35915157",
+  "authors": "Sartore-Bianchi A, Pietrantonio F, Lonardi S, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 27,
+  "sampleFlow": [
+   {
+    "stage": "Screened with ctDNA",
+    "n": 52
+   },
+   {
+    "stage": "Molecularly eligible",
+    "n": 36,
+    "excluded": [
+     {
+      "reason": "Resistance mutation in ctDNA",
+      "n": 16
+     }
+    ]
+   },
+   {
+    "stage": "Treated per protocol",
+    "n": 27,
+    "excluded": [
+     {
+      "reason": "Did not meet clinical inclusion criteria",
+      "n": 6
+     },
+     {
+      "reason": "Treated otherwise by physician choice",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "findings": [
+   "16 of 52 screened patients had at least one resistance mutation in ctDNA.",
+   "Response rate with panitumumab alone was 30% (8 of 27), including 2 unconfirmed responses.",
+   "Median duration of response was 17 weeks and median overall survival 55 weeks.",
+   "At progression, 15 of 21 tested patients had at least one alteration linked to EGFR resistance."
+  ],
+  "whatItMeans": "A blood test can screen out people whose tumors have become resistant before an EGFR antibody is tried again. Whether this beats standard later-line treatment needs a randomized comparison.",
+  "caveats": [
+   "Single arm with 27 patients, so there is no comparison with standard treatment or with unselected rechallenge.",
+   "The response rate counts 2 unconfirmed responses.",
+   "The entry rule was changed during the trial, and some patients were enrolled with protocol violations.",
+   "Five patients from the earlier protocol version are counted in safety but not in efficacy."
+  ],
+  "trials": [
+   "chronos"
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "panitumumab"
+  ],
+  "technologies": [
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "ctdna",
+   "anti-egfr-rechallenge"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Treatment-related adverse events by grade band in 32 treated patients."
+  },
+  "journals": [
+   "nature-medicine"
+  ],
+  "links": [
+   {
+    "label": "Nature medicine 2022",
+    "url": "https://doi.org/10.1038/s41591-022-01886-0"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35915157/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03227926",
+    "url": "https://clinicaltrials.gov/study/NCT03227926"
+   },
+   {
+    "label": "ClinicalTrials.gov 2016-002597-12",
+    "url": "https://clinicaltrials.gov/study/2016-002597-12"
+   }
+  ]
+ },
+ {
+  "id": "paper-dijkstra-rapido-locoregional-failure-5-year-ann-surg-2023",
+  "kind": "paper",
+  "name": "Locoregional Failure During and After Short-course Radiotherapy Followed by Chemotherapy and Surgery Compared With Long-course Chemoradiotherapy and Surgery: A 5-Year Follow-up of the RAPIDO Trial",
+  "tldr": "Five years on, giving short radiotherapy and then chemotherapy before surgery for high-risk rectal cancer still meant fewer cancers spreading to distant organs, but more cancers coming back in the pelvis than with five weeks of chemoradiotherapy. Overall survival did not differ significantly.",
+  "summary": "Five-year analysis of the randomized phase 3 RAPIDO trial in rectal cancer with high-risk features on MRI. The experimental group had 5 x 5 Gy radiotherapy, then 6 cycles of CAPOX or 9 of FOLFOX4, then surgery; standard care was long-course chemoradiotherapy with capecitabine, surgery, and optional adjuvant chemotherapy. At a median follow-up of 5.6 years, disease-related treatment failure was 27.8% against 34.0% and distant metastasis 23.0% against 30.4%, while 5-year overall survival was 81.7% against 80.2%. Locoregional recurrence after an R0 or R1 resection was 10.2% against 6.1% (P=0.027), and the adjusted hazard ratio was 1.87. The excess was seen with 3D conformal radiotherapy and where the mesorectum was breached, in unplanned comparisons that cannot show cause.",
+  "asOf": "2026-12-10",
+  "journal": "Annals of surgery",
+  "year": 2023,
+  "doi": "10.1097/sla.0000000000005799",
+  "pmid": "36661037",
+  "authors": "Dijkstra EA, Nilsson PJ, Hospers GAP, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 920,
+  "analysisTiming": {
+   "additionalFollowUp": [
+    {
+     "statistic": "median",
+     "value": 5.6,
+     "unit": "years",
+     "spread": {
+      "type": "iqr",
+      "lower": 5.4,
+      "upper": 7.5
+     },
+     "method": "reverse-kaplan-meier",
+     "population": "Patients in the locoregional failure and recurrence analyses",
+     "source": {
+      "location": "Results, study population",
+      "text": "The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+     }
+    }
+   ]
+  },
+  "findings": [
+   "5-year distant metastasis was 23.0% with short-course radiotherapy and chemotherapy against 30.4% with chemoradiotherapy (hazard ratio 0.73).",
+   "Locoregional recurrence after an R0 or R1 resection was 44/431 (10.2%) against 26/428 (6.1%).",
+   "5-year overall survival was 81.7% and 80.2%.",
+   "The mesorectum was breached at surgery in 11% against 6% of patients."
+  ],
+  "whatItMeans": "This total neoadjuvant schedule trades better distant control for weaker control in the pelvis, with no survival difference seen. Teams using it need restaging during chemotherapy and careful surgical planning from the baseline MRI.",
+  "caveats": [
+   "The trial was not powered for locoregional failure; the authors call for refinement rather than concluding cause.",
+   "Radiotherapy plans, MRI and pathology had not been centrally reviewed.",
+   "The standard-care denominator for recurrence is printed as both 426 and 428.",
+   "Radiotherapy technique and mesorectal breach comparisons were not randomized."
+  ],
+  "trials": [
+   "rapido"
+  ],
+  "cancers": [
+   "rectal-cancer"
+  ],
+  "terms": [
+   "total-neoadjuvant-therapy",
+   "total-mesorectal-excision"
+  ],
+  "drugs": [
+   "capecitabine",
+   "oxaliplatin"
+  ],
+  "cohortOverlap": [
+   {
+    "paper": "RAPIDO primary analysis (Bahadoer et al., Lancet Oncology 2021)",
+    "paperId": "paper-bahadoer-rapido-short-course-radiotherapy-lancet-oncol-2021",
+    "note": "Same randomized patients with longer follow-up"
+   }
+  ],
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 920,
+    "unit": "patients"
+   },
+   {
+    "stage": "Eligible for locoregional failure analysis",
+    "n": 906,
+    "unit": "patients"
+   },
+   {
+    "stage": "Underwent an R0 or R1 resection",
+    "n": 857,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "Annals of surgery 2023",
+    "url": "https://doi.org/10.1097/sla.0000000000005799"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36661037/"
+   }
+  ]
+ },
+ {
+  "id": "paper-mo-ctdna-methylation-colorectal-recurrence-jama-oncol-2023",
+  "kind": "paper",
+  "name": "Six-marker ctDNA methylation assay for detecting colorectal cancer recurrence from surgery through surveillance",
+  "tldr": "In 299 people treated for stage I to III bowel cancer in China, a blood test reading chemical marks on tumor DNA picked out those much more likely to relapse, and often turned positive a few months before scans.",
+  "summary": "Prospective two-center cohort in China of 299 patients with stage I to III colorectal cancer, using a 6-marker ctDNA methylation PCR assay before surgery, about 1 month after it, around adjuvant chemotherapy and every 3 months. At postoperative month 1, ctDNA-positive patients had a hazard ratio for recurrence of 17.5, with 78.0% sensitivity and 90.2% specificity. Adding CEA raised the area under the curve from 0.839 to 0.849 and sensitivity to 83.3%. Median lead time over radiologic recurrence was 3.3 months. The assay does not need tumor tissue.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2023,
+  "doi": "10.1001/jamaoncol.2023.0425",
+  "pmid": "37079312",
+  "authors": "Mo S, Ye L, Wang D, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 299,
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 350
+   },
+   {
+    "stage": "Evaluated",
+    "n": 299,
+    "excluded": [
+     {
+      "reason": "Insufficient follow-up or lost to follow-up",
+      "n": 51
+     }
+    ]
+   }
+  ],
+  "findings": [
+   "At postoperative month 1, the hazard ratio for recurrence with ctDNA detected was 17.5, and 17.0 after adjustment.",
+   "After adjuvant chemotherapy, 12 of 18 ctDNA-positive patients had recurrence and 121 of 131 ctDNA-negative patients did not.",
+   "Median lead time over radiologic recurrence was 3.3 months (IQR 0.5 to 6.5).",
+   "ctDNA combined with CEA had 83.3% sensitivity and 86.5% specificity."
+  ],
+  "whatItMeans": "A methylation test that does not need tumor tissue separated higher from lower risk of recurrence in this two-center cohort. The study did not compare it with tests that use tumor tissue, and whether changing treatment on its result helps has not been tested.",
+  "caveats": [
+   "Observational, two centers, all patients Asian.",
+   "Subgroups by chemotherapy duration are very small.",
+   "Persistently positive and negative groups are defined using all later samples."
+  ],
+  "cancers": [
+   "colorectal",
+   "colon-cancer",
+   "rectal-cancer"
+  ],
+  "technologies": [
+   "cfdna-methylation-testing",
+   "mrd-testing",
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd"
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2023",
+    "url": "https://doi.org/10.1001/jamaoncol.2023.0425"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37079312/"
+   }
+  ]
+ },
+ {
+  "id": "paper-napolitano-velo-panitumumab-trifluridine-tipiracil-rechallenge-jama-oncol-2023",
+  "kind": "paper",
+  "name": "VELO: panitumumab plus trifluridine-tipiracil rechallenge against trifluridine-tipiracil alone in RAS wild-type colorectal cancer",
+  "tldr": "In 62 people whose spread bowel cancer had responded to an EGFR antibody before, adding panitumumab to the standard tablet chemotherapy kept the cancer from growing for 4.0 months instead of 2.5. The trial was small and stopped enrolling early.",
+  "summary": "Randomized open-label phase 2 trial at 7 Italian centers comparing third-line panitumumab plus trifluridine-tipiracil with trifluridine-tipiracil alone, 31 patients per arm. Median progression-free survival was 4.0 against 2.5 months (hazard ratio 0.48, 95% CI 0.28 to 0.82). The benefit was seen in patients with RAS and BRAF wild-type plasma ctDNA, not in those with RAS variants. Grade 3 or 4 adverse events occurred in 51.6% against 29.0%. The planned 112 patients and 74 events were not reached because of the pandemic.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2023,
+  "doi": "10.1001/jamaoncol.2023.0655",
+  "pmid": "37200022",
+  "authors": "Napolitano S, De Falco V, Martini G, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 62,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 68
+   },
+   {
+    "stage": "Randomized",
+    "n": 62
+   },
+   {
+    "stage": "Pretreatment plasma sequencing",
+    "n": 46
+   }
+  ],
+  "findings": [
+   "Median progression-free survival was 4.0 months with panitumumab added and 2.5 months without.",
+   "With RAS and BRAF wild-type ctDNA, 6-month progression-free survival was 38.5% against 13.0%.",
+   "With RAS-mutated ctDNA there was no advantage (hazard ratio 0.72, 95% CI 0.15 to 1.75).",
+   "Grade 3 or 4 adverse events occurred in 16 of 31 patients with panitumumab and 9 of 31 without."
+  ],
+  "whatItMeans": "A blood test for resistance mutations before retreatment may pick out who can benefit from an EGFR antibody again. A larger phase 3 trial would be needed to show longer survival.",
+  "caveats": [
+   "Enrolment stopped at 62 of a planned 112 patients.",
+   "Open label, with progression as the main outcome. Overall survival is not reported in the article.",
+   "The design used a two-sided error rate of 0.1, looser than the usual 0.05.",
+   "The gene-panel subgroup of 15 patients was chosen after the fact and has no control comparison."
+  ],
+  "trials": [
+   "nct05468892"
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "panitumumab",
+   "trifluridine-tipiracil"
+  ],
+  "technologies": [
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "ctdna",
+   "anti-egfr-rechallenge"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Grade 1 to 2 and 3 to 4 events by arm."
+  },
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2023",
+    "url": "https://doi.org/10.1001/jamaoncol.2023.0655"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37200022/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT05468892",
+    "url": "https://clinicaltrials.gov/study/NCT05468892"
+   }
+  ]
+ },
+ {
+  "id": "paper-nakamura-galaxy-ctdna-mrd-survival-colorectal-nat-med-2024",
+  "kind": "paper",
+  "name": "GALAXY: tumor-informed ctDNA after surgery and survival in resectable colorectal cancer",
+  "tldr": "In 2,240 people who had surgery for bowel cancer, finding tumor DNA in the blood afterwards went with a much higher chance of the cancer coming back and of dying. This was an observational study, so it cannot show that acting on the test changes the outcome.",
+  "summary": "Updated analysis of GALAXY, the observational arm of CIRCULATE-Japan, using a tumor-informed assay in 2,240 patients with stage I to III colon cancer or stage IV colorectal cancer after curative-intent surgery (median follow-up 23 months). ctDNA detected 2 to 10 weeks after surgery was associated with shorter disease-free survival (hazard ratio 11.99) and overall survival (9.68). In high-risk stage II or III colon cancer, adjuvant chemotherapy was associated with a lower hazard in ctDNA-positive patients (adjusted hazard ratio 0.23) and no significant difference in ctDNA-negative patients (0.70). Sustained clearance on chemotherapy went with far better outcomes than transient or no clearance.",
+  "asOf": "2026-12-10",
+  "journal": "Nature medicine",
+  "year": 2024,
+  "doi": "10.1038/s41591-024-03254-6",
+  "pmid": "39284954",
+  "authors": "Nakamura Y, Watanabe J, Akazawa N, et al.",
+  "paperType": "observational",
+  "participants": 2240,
+  "analysisTiming": {
+   "dataCutoff": "2024-06-03",
+   "medianFollowUpMonths": 23,
+   "spread": {
+    "type": "range",
+    "lower": 2,
+    "upper": 49
+   },
+   "method": "not-stated"
+  },
+  "findings": [
+   "24-month disease-free survival was 20.57% with ctDNA detected after surgery and 85.10% without.",
+   "24-month overall survival was 83.65% and 98.50%.",
+   "Positivity at any surveillance timepoint went with a hazard ratio of 33.56 for recurrence.",
+   "In ctDNA-positive high-risk stage II or III disease, the adjusted hazard ratio for chemotherapy versus observation was 0.23; in ctDNA-negative disease it was 0.70 (95% CI 0.46 to 1.06).",
+   "ctDNA preceded radiological recurrence by a median of 5.91 months."
+  ],
+  "whatItMeans": "A positive tumor DNA test after surgery marks a high risk of recurrence. Whether adding or leaving out treatment on the strength of the test helps is being tested in randomized trials on the same platform.",
+  "caveats": [
+   "Treatment was chosen by clinicians, so differences between treated and observed patients are not randomized comparisons.",
+   "The authors say median follow-up of 23 months may be too short to capture the full effect on overall survival.",
+   "The text calls one set of models multivariable while the figure legend calls the plotted hazard ratios unadjusted.",
+   "Several authors are employees of Natera, which makes the test."
+  ],
+  "drugs": [
+   "signatera"
+  ],
+  "trials": [
+   "circulate-japan"
+  ],
+  "cancers": [
+   "colorectal",
+   "colon-cancer"
+  ],
+  "technologies": [
+   "mrd-testing",
+   "liquid-biopsy",
+   "continuous-ctdna-monitoring"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd",
+   "tumour-informed-assay"
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "journals": [
+   "nature-medicine"
+  ],
+  "links": [
+   {
+    "label": "Nature medicine 2024",
+    "url": "https://doi.org/10.1038/s41591-024-03254-6"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39284954/"
+   }
+  ]
+ },
+ {
+  "id": "paper-eng-fresco-2-fruquintinib-adverse-events-oncologist-2025",
+  "kind": "paper",
+  "name": "FRESCO-2 safety analysis of fruquintinib in refractory metastatic colorectal cancer",
+  "tldr": "A closer look at side effects in a trial of fruquintinib for bowel cancer that had spread and outlasted standard drugs. About two in three people taking it had a watched-for side effect linked to treatment, mostly high blood pressure, skin changes and thyroid changes. About 1 in 17 stopped the drug because of one.",
+  "summary": "Prespecified safety analysis of the randomized, double-blind, phase 3 FRESCO-2 trial: 686 treated patients, 456 on fruquintinib and 230 on placebo, each with best supportive care. Adverse events of special interest linked to treatment occurred in 64.9% against 23.0%, grade 3 or higher in 24.1% against 3.0%. They led to dose reduction in 10.3% against 0.4% and to stopping treatment in 5.9% against 0.9%. Median time on treatment was 3.06 against 1.84 months.",
+  "asOf": "2026-12-10",
+  "journal": "The oncologist",
+  "year": 2025,
+  "doi": "10.1093/oncolo/oyae360",
+  "pmid": "40163688",
+  "authors": "Eng C, Dasari A, Lonardi S, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 686,
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 691
+   },
+   {
+    "stage": "Safety population",
+    "n": 686,
+    "excluded": [
+     {
+      "reason": "Not treated",
+      "n": 5
+     }
+    ]
+   }
+  ],
+  "findings": [
+   "Treatment-related adverse events of special interest occurred in 64.9% with fruquintinib and 23.0% with placebo.",
+   "The commonest with fruquintinib were hypertension (28.9%), palmar-plantar erythrodysesthesia (18.6%), hypothyroidism (15.6%) and proteinuria (13.8%).",
+   "Hypertension and palmar-plantar erythrodysesthesia first appeared after a median of 21 days.",
+   "Treatment was stopped for one of these events in 5.9% with fruquintinib and 0.9% with placebo."
+  ],
+  "whatItMeans": "Most of the watched-for side effects were low grade and handled by lowering or pausing the dose. Blood pressure, urine protein, skin and thyroid function need checking, particularly in the first cycles.",
+  "caveats": [
+   "Descriptive safety analysis with no statistical tests between groups.",
+   "People on fruquintinib stayed on treatment longer, so had more time to report events.",
+   "Patients with performance status 2 or worse and with poorly controlled blood pressure were not enrolled.",
+   "Treatment relatedness was judged by the investigator."
+  ],
+  "trials": [
+   "fresco-2"
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "fruquintinib"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Treatment-related and any-cause adverse events of special interest, with timing and dose changes."
+  },
+  "links": [
+   {
+    "label": "The oncologist 2025",
+    "url": "https://doi.org/10.1093/oncolo/oyae360"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40163688/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04322539",
+    "url": "https://clinicaltrials.gov/study/NCT04322539"
+   }
+  ]
+ },
+ {
+  "id": "paper-martin-arana-whole-exome-tumor-agnostic-ctdna-colon-nat-cancer-2025",
+  "kind": "paper",
+  "name": "Whole-exome plasma sequencing without tumor tissue for residual disease detection and relapse biology in colon cancer",
+  "tldr": "In a small set of people whose colon cancer came back, sequencing all the protein-coding DNA in a blood sample taken after surgery picked up tumor DNA more often than tests built from the tumor itself. The study mostly looked at people already known to have relapsed, so it does not show how the test performs in everyone after surgery.",
+  "summary": "Two cohorts of people with stage 2 to 3 colon cancer who relapsed, 25 in Spain and 15 in Denmark, with whole-exome sequencing of plasma at baseline, after surgery and at relapse. Counting any one somatic variant after surgery, a tumor-agnostic approach was positive in 13 of 15 and 14 of 14 relapsed participants, and in 1 of 21 who had not relapsed. A 16-variant monitoring design chosen from baseline plasma (TAV16) detected 6 of 9 and 12 of 14 with two variants required. The study also describes how variants change between diagnosis and relapse and tests drugs in tumor organoids.",
+  "asOf": "2026-12-10",
+  "journal": "Nature cancer",
+  "year": 2025,
+  "doi": "10.1038/s43018-025-00960-z",
+  "pmid": "40301653",
+  "authors": "Martín-Arana J, Gimeno-Valiente F, Henriksen TV, et al.",
+  "paperType": "translational",
+  "studyRole": "primary-report",
+  "participants": 40,
+  "findings": [
+   "Any one somatic variant in postoperative plasma was found in 86.7% of relapsed discovery participants and 100% of relapsed validation participants.",
+   "Specificity was 95% in 21 discovery participants without relapse.",
+   "Requiring two of 16 tumor tissue variants detected 10 of 15 and 8 of 14 relapses.",
+   "Variants shared between baseline plasma and primary tumor were a minority, at 26.6% and 23.2%."
+  ],
+  "whatItMeans": "Sequencing a wide slice of DNA from blood may catch residual disease that narrow tumor-built tests miss. It needs testing in an unselected group followed forward, with specificity measured outside the discovery cohort.",
+  "caveats": [
+   "Cases were selected because they had relapsed, so predictive values and real-world detection rates cannot be estimated.",
+   "The number of tracked variants was chosen using the same cohorts that report its sensitivity.",
+   "Specificity comes from 21 people in one cohort.",
+   "The paper gives two different recruitment periods for the Spanish cohort, and states that the 16-variant assay is protected by patent."
+  ],
+  "cancers": [
+   "colon-cancer",
+   "colorectal"
+  ],
+  "technologies": [
+   "liquid-biopsy",
+   "mrd-testing",
+   "next-gen-short-read-platforms"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd",
+   "ngs"
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "journals": [
+   "nature-cancer"
+  ],
+  "links": [
+   {
+    "label": "Nature cancer 2025",
+    "url": "https://doi.org/10.1038/s43018-025-00960-z"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40301653/"
+   }
+  ]
+ },
+ {
+  "id": "paper-signorelli-retrita-regorafenib-dose-escalation-cancers-2025",
+  "kind": "paper",
+  "name": "ReTrITA sub-analysis of regorafenib dose escalation in routine care in Italy",
+  "tldr": "Italian hospitals looked back at 713 people given regorafenib for bowel cancer that had spread. People who started low and built up lived 7.4 months at the median and the others 6.7, which was not a significant difference. The paper contradicts itself about whether the cancer was held back longer, so that question stays open.",
+  "summary": "Retrospective study at 17 Italian centres, 2012 to 2023, comparing 313 patients given regorafenib with ReDOS-like weekly dose escalation and 400 given other schedules. Overall survival was similar (7.4 against 6.7 months, hazard ratio 1.00, 95% CI 0.85 to 1.18). Median progression-free survival was 3.1 months with escalation and 3.9 without. One section of the paper says escalation prolonged progression-free survival and another says the other schedule had the advantage, so no direction is recorded. A treatment-related grade 3 or 4 adverse event occurred in 111 of 313 and 158 of 400 patients.",
+  "asOf": "2026-12-10",
+  "journal": "Cancers",
+  "year": 2025,
+  "doi": "10.3390/cancers17203316",
+  "pmid": "41154373",
+  "authors": "Signorelli C, Basso M, Calegari MA, et al.",
+  "paperType": "observational",
+  "studyRole": "secondary-analysis",
+  "participants": 713,
+  "findings": [
+   "Median overall survival was 7.4 months with escalation and 6.7 months without.",
+   "The progression-free survival result is internally inconsistent in the publication.",
+   "Objective response was 2.0% and 2.6%.",
+   "A treatment-related grade 3 or 4 adverse event occurred in 35.4% and 39.5%."
+  ],
+  "whatItMeans": "In this retrospective comparison, overall survival did not differ significantly between escalation and other schedules. It cannot show whether escalation delays progression, because the paper contradicts itself, and the groups differed from the start.",
+  "caveats": [
+   "Results section 3.2 says escalation prolonged progression-free survival and section 3.3 says the other schedule did, so no hazard ratio is recorded for that comparison.",
+   "Retrospective and not randomized; performance status, mismatch repair testing and earlier treatments differed between groups.",
+   "The percentages by side effect type are shares of all grade 3 or 4 events, although the text describes some as shares of patients.",
+   "Subgroup tests were not adjusted for the number of comparisons."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "regorafenib"
+  ],
+  "journals": [
+   "cancers-mdpi"
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Treatment-related grade 3 and 4 events by type, counted as events."
+  },
+  "links": [
+   {
+    "label": "Cancers 2025",
+    "url": "https://doi.org/10.3390/cancers17203316"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41154373/"
+   }
+  ]
+ },
+ {
+  "id": "paper-iveson-scot-final-overall-survival-3-versus-6-months-jco-2026",
+  "kind": "paper",
+  "name": "Three Versus 6 Months of Adjuvant Oxaliplatin-Fluoropyrimidine Chemotherapy for Colorectal Cancer: Final Results of SCOT",
+  "tldr": "After surgery for bowel cancer, three months of oxaliplatin-based chemotherapy met the trial's preset noninferiority test against six months for overall survival, with 82.4% alive at five years in both groups. The test passed for the capecitabine tablet combination but not for the infusion combination or higher-risk stage III disease.",
+  "summary": "Final analysis of SCOT, an international randomized phase 3 noninferiority trial in which 6,088 patients with resected colorectal cancer received 3 or 6 months of adjuvant CAPOX (67.5%) or FOLFOX (32.5%). With a median follow-up of 75 months for overall survival, 5-year disease-free survival was 72.9% and 5-year overall survival 82.4% in both duration groups, and the hazard ratio for death with 3 months was 0.96 (95% CI 0.86 to 1.07), within the margin of 1.13. Noninferiority for overall survival held for CAPOX but not for FOLFOX, and for low-risk but not high-risk stage III disease. SCOT also enrolled 1,101 patients with rectal cancer who had not had preoperative chemotherapy. Toxicity and quality of life were not updated.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
+  "year": 2026,
+  "doi": "10.1200/jco-25-00621",
+  "pmid": "41512219",
+  "authors": "Iveson T, Saunders MP, Kelly C, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 6088,
+  "analysisTiming": {
+   "medianFollowUpMonths": 75,
+   "spread": {
+    "type": "iqr",
+    "lower": 61,
+    "upper": 91
+   },
+   "method": "reverse-kaplan-meier",
+   "population": "Overall survival analysis"
+  },
+  "findings": [
+   "5-year overall survival was 82.4% after both 3 and 6 months of treatment (hazard ratio 0.96, noninferiority P = .0033).",
+   "With FOLFOX, 5-year overall survival was 82.0% after 3 months and 84.4% after 6, and noninferiority was not shown.",
+   "In high-risk stage III disease, 5-year overall survival was 69.5% and 71.7% and noninferiority was not shown.",
+   "In rectal cancer, 5-year overall survival was 88.6% after 3 months and 87.3% after 6."
+  ],
+  "whatItMeans": "The authors argue that three months should be the usual duration of adjuvant chemotherapy for localized colon and rectal cancer, with six months an exception agreed after discussing the extra nerve damage.",
+  "caveats": [
+   "Subgroups by regimen, risk and tumour site are secondary analyses, and the regimen was chosen by the clinician, not randomized.",
+   "Proportional hazards did not hold for rectal cancer, so the hazard ratios there are an average over time.",
+   "Toxicity and quality of life data date from the first report."
+  ],
+  "trials": [
+   "scot"
+  ],
+  "cancers": [
+   "colon-cancer",
+   "rectal-cancer"
+  ],
+  "terms": [
+   "non-inferiority"
+  ],
+  "drugs": [
+   "capox",
+   "folfox",
+   "oxaliplatin",
+   "capecitabine",
+   "fluorouracil"
+  ],
+  "safetyReporting": {
+   "status": "not-reported",
+   "note": "Toxicity and quality of life were not updated after the first report."
+  },
+  "cohortOverlap": [
+   {
+    "paper": "SCOT primary report (Iveson et al., Lancet Oncology 2018; PubMed 29611518)",
+    "note": "Same randomized patients with longer follow-up and overall survival"
+   }
+  ],
+  "links": [
+   {
+    "label": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology 2026",
+    "url": "https://doi.org/10.1200/jco-25-00621"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41512219/"
+   }
+  ]
+ }
+]

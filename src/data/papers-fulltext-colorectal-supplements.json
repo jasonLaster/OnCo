@@ -1,0 +1,114 @@
+[
+ {
+  "id": "paper-tie-ctdna-minimal-residual-disease-stage-ii-colon-sci-transl-med-2016",
+  "pmid": "27384348",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "dataCutoff": "2015-11-25",
+   "medianFollowUpMonths": 27,
+   "spread": {
+    "type": "range",
+    "lower": 2,
+    "upper": 52
+   },
+   "method": "not-stated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 250
+   },
+   {
+    "stage": "Eligible with plasma collected",
+    "n": 231
+   },
+   {
+    "stage": "Evaluable with a tumor mutation",
+    "n": 230
+   }
+  ]
+ },
+ {
+  "id": "paper-reinert-ctdna-ultradeep-sequencing-colorectal-jama-oncol-2019",
+  "pmid": "31070691",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "medianFollowUpMonths": 12.5,
+   "spread": {
+    "type": "range",
+    "lower": 1.4,
+    "upper": 38.5
+   },
+   "method": "not-stated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 130
+   },
+   {
+    "stage": "Analyzed",
+    "n": 125,
+    "excluded": [
+     {
+      "reason": "Lost to follow-up",
+      "n": 3
+     },
+     {
+      "reason": "Reclassified as having stage IV disease"
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "The supplement table for the day 30 adjusted model also finds sex significant, which the authors consider likely false; the text calls ctDNA the only significant factor."
+  ]
+ },
+ {
+  "id": "paper-prospect-nejm-2023",
+  "pmid": "37272534",
+  "studyRole": "primary-report",
+  "analysisTiming": {
+   "medianFollowUpMonths": 58
+  },
+  "findings": [
+   "The hazard ratio for recurrence or death was 0.92 (90.2% CI 0.74 to 1.14) against a noninferiority margin of 1.29.",
+   "Grade 3 or higher events before surgery were 41.0% with FOLFOX and 22.8% with chemoradiotherapy; after surgery 25.6% and 32.6%."
+  ],
+  "caveats": [
+   "The primary analysis counts patients who started treatment: 54 assigned to chemoradiotherapy and 12 assigned to FOLFOX never did, and the all-randomized analysis agreed.",
+   "Disease-free survival and local recurrence were coprimary until a redesign after fewer events than expected."
+  ],
+  "drugs": [
+   "fluorouracil",
+   "oxaliplatin",
+   "capecitabine",
+   "leucovorin"
+  ],
+  "terms": [
+   "total-mesorectal-excision"
+  ],
+  "analysisStatus": {
+   "amendedAfterEnrolment": true,
+   "note": "Disease-free survival and local recurrence were coprimary until a redesign approved in May 2021 left disease-free survival alone."
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 1194,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "No protocol treatment",
+      "n": 66
+     }
+    ]
+   },
+   {
+    "stage": "Started treatment (primary analysis)",
+    "n": 1128,
+    "unit": "patients"
+   }
+  ]
+ }
+]

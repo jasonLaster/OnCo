@@ -1109,3 +1109,55 @@ describe("lung full-text reviews", () => {
     }
   });
 });
+
+describe("shapes the colorectal full texts needed", () => {
+  const find = <K extends PaperResult["kind"]>(pmid: string, kind: K, match: (r: Extract<PaperResult, { kind: K }>) => boolean) =>
+    paperResults[pmid].find((r): r is Extract<PaperResult, { kind: K }> => r.kind === kind && match(r as Extract<PaperResult, { kind: K }>))!;
+
+  it("names the events that compete with a cumulative incidence", () => {
+    // RAPIDO: disease-related treatment failure.
+    const rate = find("36661037", "landmark-rate", r => r.estimand === "cumulative-incidence" && r.competingRisks !== undefined);
+    expect(PaperResultSchema.safeParse({ ...rate, estimand: "event-free" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...rate, competingRisks: undefined }).success).toBe(true);
+  });
+
+  it("holds a one-sided bound on a ratio without inventing the other side", () => {
+    const ratio = find("35263150", "relative-effect", r => r.confidenceBound !== undefined);
+    expect(ratio.confidenceBound).toEqual({ direction: "upper", value: 1.11, levelPercent: 95 });
+    expect(ratio.confidenceInterval).toBeUndefined();
+    expect(PaperResultSchema.safeParse({ ...ratio, confidenceInterval: { lower: 0.5, upper: 1.11 } }).success).toBe(false);
+  });
+
+  it("reads toxicity grades printed as Roman numerals", () => {
+    expect(numericText("grade III-V adverse events")).toContain("3-5");
+    expect(numericText("phase III trial")).not.toContain("3");
+  });
+
+  it("separates treatment-related events, any-cause events and what the events led to", () => {
+    const tables = paperResults["40163688"].filter((r): r is Extract<PaperResult, { kind: "adverse-event-table" }> => r.kind === "adverse-event-table");
+    expect(new Set(tables.map(t => t.attribution))).toEqual(new Set(["treatment-related", "any-cause"]));
+    expect(new Set(tables.flatMap(t => t.leadingTo ?? []))).toEqual(new Set(["dose-reduction", "dose-interruption", "discontinuation", "death"]));
+    // Eight and three deaths followed an event of any cause; one of them was put down to treatment.
+    expect(tables.filter(t => t.leadingTo === "death").map(t => [t.attribution, t.events[0].counts.map(c => c.n)])).toEqual([["any-cause", [8, 3]], ["treatment-related", [1, 0]]]);
+    expect(PaperResultSchema.safeParse({ ...tables[0], attribution: "unrelated" }).success).toBe(false);
+  });
+
+  it("keeps follow-up printed in years in the unit and for the patients the article names", () => {
+    const timing = graph().kind("paper").find(p => p.pmid === "37883738")!.analysisTiming;
+    expect(timing).toMatchObject({ additionalFollowUp: [{ value: 5.1, unit: "years", method: "survivors-only" }] });
+    expect(timing).not.toHaveProperty("medianFollowUpMonths");
+  });
+
+  it("asserts no direction where the publication contradicts itself", () => {
+    // ReTrITA says escalation prolonged progression-free survival in one section and shortened it in the next.
+    expect(paperResults["41154373"].filter(r => r.kind === "relative-effect" && r.endpoint === "Progression-free survival")).toEqual([]);
+    expect(find("41154373", "median-time-to-event", r => r.endpoint === "Progression-free survival").sourceConflict?.note).toBeTruthy();
+    expect(find("41154373", "median-time-to-event", r => r.endpoint === "Duration of response").population).toContain("complete or partial response");
+  });
+
+  it("keeps a yearly difference whose arms were not printed apart from a rate", () => {
+    const early = find("33271092", "continuous-summary", r => r.endpoint === "Disease-free survival" && r.timepoint === "3 years");
+    expect(early.groups).toBeUndefined();
+    expect(early.difference).toMatchObject({ value: -0.9, comparison: "3 months minus 6 months" });
+  });
+});

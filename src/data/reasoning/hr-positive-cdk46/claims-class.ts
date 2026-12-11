@@ -25,13 +25,11 @@ export const classClaims: ClaimInput[] = [
         applicability: {
           axillaryNodes: "PALLAS enrolled stage II to III disease rather than restricting entry to node-positive high-risk patients; subgroup analyses by nodal status were also null.",
           intervention: "Tests palbociclib alone against endocrine therapy; disputes a class-wide effect.",
-          imprecise: "The 95% CI (0.77 to 1.01) crosses 1, which is why PALLAS disputes a class-wide effect.",
         } },
       { result: "penelope-b-idfs-hr-itt-2021", direction: "disputes", inference: "randomized-comparison",
         applicability: {
           axillaryNodes: "PENELOPE-B enrolled residual disease after neoadjuvant chemotherapy by CPS-EG score (majority ypN+, not restricted by node count alone).",
           intervention: "Tests palbociclib alone against placebo; disputes a class-wide effect.",
-          imprecise: "The 95% CI (0.74 to 1.17) crosses 1, which is why PENELOPE-B disputes a class-wide effect.",
         } },
     ],
   },

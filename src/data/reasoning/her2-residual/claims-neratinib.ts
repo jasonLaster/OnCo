@@ -42,11 +42,9 @@ export const neratinibClaims: ClaimInput[] = [
     intervention: ["neratinib"],
     evidence: [
       { result: "extenet-os-hr-hrpos-1y-residual", direction: "supports", inference: "randomized-subgroup",
-        applicability: { neoadjuvantHer2Therapy: NEOADJUVANT_HER2, subgroup: SUBSET,
-          imprecise: "The interval runs from a large reduction to a small one in 295 patients." } },
+        applicability: { neoadjuvantHer2Therapy: NEOADJUVANT_HER2, subgroup: SUBSET } },
       { result: "extenet-os-hr-itt", direction: "disputes", inference: "randomized-comparison",
-        applicability: { hormoneReceptor: WHOLE_TRIAL_HR, pathologicResponse: WHOLE_TRIAL_RESPONSE, neoadjuvantHer2Therapy: NEOADJUVANT_HER2,
-          imprecise: "The interval spans 0.75 to 1.21: it shows no survival difference across the trial and does not exclude one." },
+        applicability: { hormoneReceptor: WHOLE_TRIAL_HR, pathologicResponse: WHOLE_TRIAL_RESPONSE, neoadjuvantHer2Therapy: NEOADJUVANT_HER2 },
         overlapNote: SAME_TRIAL },
     ],
   },

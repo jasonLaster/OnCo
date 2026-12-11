@@ -31,7 +31,7 @@ export const durationClaims: ClaimInput[] = [
         applicability: { superseded: IDEA_2018 },
         overlapNote: "The first analysis of the same patients, cited because the card's figures come from it." },
       { result: "scot-dfs-hr-itt-2026", direction: "disputes", inference: "randomized-comparison",
-        applicability: { ...SCOT_POPULATION, imprecise: "The interval includes no effect: SCOT's finding is non-inferiority, and its final report confirmed it.", analysis: SCOT_IN_IDEA } },
+        applicability: { ...SCOT_POPULATION, analysis: SCOT_IN_IDEA } },
     ],
   },
   {

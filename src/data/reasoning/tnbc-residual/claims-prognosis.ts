@@ -21,7 +21,7 @@ export const prognosisClaims: ClaimInput[] = [
         applicability: { phase: "Followed from diagnosis, before neoadjuvant T/FAC.", pathologicResponse: "Rates are given by class; the claim's classes are three of the five.", clinicalStage: "Not restricted in the result." } },
       { result: "yau-efs-hr-per-rcb-unit-tnbc-adjusted", direction: "supports", inference: "prognostic-association",
         applicability: { phase: "Clock from the start of neoadjuvant treatment.", pathologicResponse: INCLUDES_PCR, clinicalStage: "Not restricted in the result.",
-          neoadjuvantImmunotherapy: "Not reported; the I-SPY2 contribution includes investigational arms.", subgroup: "Hormone-receptor-negative, HER2-negative disease within the pooled cohort." },
+          neoadjuvantImmunotherapy: "Not reported; the I-SPY2 contribution includes investigational arms." },
         overlapNote: "Not independent confirmation, and not the same quantity. Yau's 12 pooled cohorts include the MD Anderson cohort (protocols MDACC-LAB98-240 and MDACC-LAB02-010), which the paper cites to Symmans 2017, so some of the same patients may sit in both results; neither paper counts the overlap. What each adds is different: Symmans gives 10-year relapse-free survival rates by RCB class, counted from diagnosis in the MD Anderson paclitaxel-then-FAC cohorts, and is the only source of the card's rates; Yau gives one adjusted event-free survival hazard ratio per unit of RCB score across all 12 cohorts, counted from the start of neoadjuvant treatment, and this graph records no rate by class from it. The claim therefore rests its rates on Symmans alone and reads Yau as the per-unit gradient in a wider set of cohorts." },
     ],
   },

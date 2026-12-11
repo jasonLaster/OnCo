@@ -29,11 +29,9 @@ export const capecitabineClaims: ClaimInput[] = [
           analysis: "The 10-year update is a post-hoc follow-up of the full analysis set." } },
       { result: "geicam-ciboma-dfs-hr-neoadjuvant", direction: "disputes", inference: "randomized-subgroup",
         applicability: { clinicalStage: STAGE_NOTE, pathologicResponse: "The result is the neoadjuvant subgroup; it does not record what surgery found.",
-          imprecise: "The interval is wide; it neither shows a benefit nor excludes one the size of CREATE-X's.",
           subgroup: "A subgroup by phase of chemotherapy, not stated as prespecified.", analysis: "Exploratory, as the paper labels it." } },
       { result: "geicam-ciboma-dfs-hr-itt", direction: "disputes", inference: "randomized-comparison",
-        applicability: { clinicalStage: STAGE_NOTE, phase: CIBOMA_PHASE, pathologicResponse: CIBOMA_RESPONSE,
-          imprecise: "The primary analysis missed significance; the interval runs from a benefit about the size of CREATE-X's to none." } },
+        applicability: { clinicalStage: STAGE_NOTE, phase: CIBOMA_PHASE, pathologicResponse: CIBOMA_RESPONSE } },
     ],
   },
   {
@@ -51,8 +49,7 @@ export const capecitabineClaims: ClaimInput[] = [
           imprecise: "The interval reaches 1.01: compatible with no effect on survival at 10 years.",
           analysis: "The 10-year update is a post-hoc follow-up of the full analysis set." } },
       { result: "geicam-ciboma-os-hr-itt", direction: "disputes", inference: "randomized-comparison",
-        applicability: { clinicalStage: STAGE_NOTE, phase: CIBOMA_PHASE, pathologicResponse: CIBOMA_RESPONSE,
-          imprecise: "The interval includes both no effect and a benefit." } },
+        applicability: { clinicalStage: STAGE_NOTE, phase: CIBOMA_PHASE, pathologicResponse: CIBOMA_RESPONSE } },
     ],
   },
   {
@@ -72,7 +69,7 @@ export const capecitabineClaims: ClaimInput[] = [
       { result: "geicam-ciboma-dfs-hr-basal", direction: "disputes", inference: "randomized-subgroup",
         applicability: { clinicalStage: STAGE_NOTE, phase: CIBOMA_PHASE, pathologicResponse: CIBOMA_RESPONSE,
           intrinsicSubtype: "Basal disease, the complement of the claim's group: cited to show the benefit is not shared.",
-          imprecise: "The interval does not exclude a small benefit in basal disease.", analysis: "Exploratory." } },
+          analysis: "Exploratory." } },
     ],
   },
   {

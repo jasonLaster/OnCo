@@ -64,7 +64,7 @@ export const oxaliplatinClaims: ClaimInput[] = [
         applicability: { imprecise: "The interval includes no effect, which is what the claim states." },
         overlapNote: ACCENT_HAS_MOSAIC },
       { result: "accent-oxaliplatin-os-hr-high-risk-stage2-2024", direction: "disputes", inference: "randomized-subgroup",
-        applicability: { imprecise: "The interval includes both no effect and a benefit: it neither shows nor excludes a gain in high-risk stage II.",
+        applicability: {
           subgroup: "High-risk stage II defined after the trials by the current clinicopathologic classification; not stated as prespecified." } },
     ],
   },

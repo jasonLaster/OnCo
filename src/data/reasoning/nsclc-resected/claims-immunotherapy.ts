@@ -21,7 +21,7 @@ export const immunotherapyClaims: ClaimInput[] = [
     intervention: ["atezolizumab"],
     evidence: [
       { result: "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2025", direction: "supports", inference: "randomized-subgroup",
-        applicability: { driverAlteration: DRIVER_OPEN, analysis: FINAL_DFS } },
+        applicability: { driverAlteration: DRIVER_OPEN } },
       { result: "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2021", direction: "supports", inference: "randomized-subgroup",
         applicability: { driverAlteration: DRIVER_OPEN, superseded: FINAL_DFS,
           immature: "The interim disease-free survival analysis, at a median follow-up of 32.2 months." },
@@ -37,7 +37,7 @@ export const immunotherapyClaims: ClaimInput[] = [
     intervention: ["atezolizumab"],
     evidence: [
       { result: "impower010-dfs-hr-itt-2025", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_OPEN, imprecise: "The claim is that significance was lost: the interval crossing 1 is the finding.", analysis: FINAL_DFS } },
+        applicability: { driverAlteration: DRIVER_OPEN, imprecise: "The claim is that significance was lost: the interval crossing 1 is the finding." } },
       { result: "impower010-dfs-hr-itt-2021", direction: "supports", inference: "randomized-comparison",
         applicability: { driverAlteration: DRIVER_OPEN, superseded: "The interim estimate the claim contrasts with the final one.", immature: "Interim analysis." },
         overlapNote: "The same patients at the interim analysis; the claim is about the change between cuts." },

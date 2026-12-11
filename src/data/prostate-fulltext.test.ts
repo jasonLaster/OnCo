@@ -127,6 +127,22 @@ describe("prostate papers read in full", () => {
     }));
   });
 
+  it("keeps the registry's written inestimable median and its numeric lower bound", () => {
+    const result = byPmid("36353661").reportedResults?.find(
+      r => r.kind === "median-time-to-event" && r.endpoint === "Overall survival",
+    );
+    if (result?.kind !== "median-time-to-event") throw new Error("Expected the registry overall survival comparison");
+
+    expect(result.groups).toHaveLength(7);
+    expect(result.groups).toContainEqual({
+      group: "Docetaxel then abiraterone plus prednisone", n: 191, median: "not-estimable",
+      confidenceInterval: { levelPercent: 95, lower: 31.4, upper: "not-estimable" },
+    });
+    expect(result.groups.flatMap(g => g.confidenceInterval?.upper === "not-estimable" ? [g.confidenceInterval.lower] : [])).toEqual([
+      26.7, 17.1, 31.4, 20,
+    ]);
+  });
+
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
     const bounds = byPmid("36633877").reportedResults?.filter(r => r.kind === "interaction-test");
     expect(bounds?.map(r => [r.modifier, r.hypothesisTest.relation, r.hypothesisTest.pValue])).toEqual([

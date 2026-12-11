@@ -1187,6 +1187,19 @@ describe("shapes the colorectal full texts needed", () => {
     expect(PaperResultSchema.safeParse({ kind: "relative-effect", measure: "rate-ratio", endpoint: "E", population: "P", groupBasis: "assigned-treatment", group: "A", referenceGroup: "B", estimate: 1.08, confidenceInterval: { lower: 0.91, upper: 1.28 }, source }).success).toBe(true);
   });
 
+  it("keeps an area under the precision-recall curve out of the AUROC field", () => {
+    const source = { section: "full-text" as const, text: "AUPRC: 0.85 (0.829–0.90)" };
+    const pr = { kind: "model-discrimination", model: "M", predictionTask: "T", evaluationPopulation: "P", evaluationUnit: "patient", metric: "auprc", auprc: 0.85, confidenceInterval: { lower: 0.829, upper: 0.9 }, source };
+    expect(unsourcedNumbers(PaperResultSchema.parse(pr))).toEqual([]);
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...pr, auprc: 0.84 }))).not.toEqual([]);
+    const { auprc, ...bare } = pr;
+    expect(PaperResultSchema.safeParse(bare).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...bare, auroc: auprc }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pr, auroc: 0.96 }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pr, metric: "auroc" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pr, confidenceInterval: { lower: 82.9, upper: 90 } }).success).toBe(false);
+  });
+
   it("keeps a yearly difference whose arms were not printed apart from a rate", () => {
     const early = find("33271092", "continuous-summary", r => r.endpoint === "Disease-free survival" && r.timepoint === "3 years");
     expect(early.groups).toBeUndefined();

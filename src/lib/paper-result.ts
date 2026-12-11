@@ -767,11 +767,16 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     endpointDefinition: label.optional(),
     evaluationPopulation: label,
     evaluationUnit: label,
-    /** "c-index" for a concordance index from a survival model; "auroc" for the area under the ROC curve. */
-    metric: z.enum(["auroc", "c-index"]).default("auroc"),
+    /**
+     * "c-index" for a concordance index from a survival model; "auroc" for the area under the ROC curve; "auprc" for
+     * the area under the precision-recall curve, whose no-skill value is the share of positives rather than 0.5.
+     */
+    metric: z.enum(["auroc", "c-index", "auprc"]).default("auroc"),
     /** As printed: a proportion (0.83) or, where the publication prints one, a percentage (83%). Never converted. */
     auroc: probability.optional(),
     aurocPercent: percent.optional(),
+    /** The area under the precision-recall curve, as a proportion. Only with metric "auprc". */
+    auprc: probability.optional(),
     confidenceInterval: z.union([probabilityInterval, percentInterval]).optional(),
     /** For time-dependent discrimination: the horizon at which it was measured. */
     horizon: z.strictObject({ value: z.number().positive(), unit: timeUnit }).optional(),
@@ -799,7 +804,11 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     source,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
-  }).refine(r => (r.auroc === undefined) !== (r.aurocPercent === undefined), "Give the discrimination as a proportion or a percent, as printed"),
+  }).refine(r => r.metric === "auprc" || (r.auroc === undefined) !== (r.aurocPercent === undefined), "Give the discrimination as a proportion or a percent, as printed")
+    .refine(r => r.metric === "auprc"
+      ? r.auprc !== undefined && r.auroc === undefined && r.aurocPercent === undefined
+      : r.auprc === undefined, "An area under the precision-recall curve goes in auprc, and only there")
+    .refine(r => r.metric !== "auprc" || r.confidenceInterval === undefined || r.confidenceInterval.upper <= 1, "An area under the precision-recall curve has bounds between 0 and 1"),
   /** Agreement between predicted risks and observed outcomes in one model evaluation cohort. */
   z.strictObject({
     kind: z.literal("model-calibration"),

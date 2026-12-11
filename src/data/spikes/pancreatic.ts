@@ -83,6 +83,7 @@ const entities: EntityInput[] = [
   },
   {
     id: "prodige-24", technologies: ["cytotoxic-chemotherapy", "platinum", "topoisomerase-inhibitors"], kind: "trial", name: "PRODIGE 24 / CCTG PA6", nct: "NCT01526135", phase: "3", status: "positive", yearReported: 2018, sponsor: "UNICANCER / CCTG", asOf,
+    keyPapers: ["paper-prodige-24-five-year-outcomes-jama-oncol-2022"],
     setting: "Adjuvant therapy after resection of PDAC: mFOLFIRINOX vs gemcitabine",
     tldr: "Showed that giving the strong four-drug chemotherapy after pancreatic surgery adds years of life for fit patients.",
     summary: "PRODIGE 24, run with the Canadian Cancer Trials Group as CCTG PA6, trial NCT01526135 and reported in 2018, showed that giving modified FOLFIRINOX after pancreatic cancer surgery adds years of life for fit patients compared with gemcitabine. It randomised 493 patients and met its primary disease-free survival endpoint, and the overall survival benefit held in a five-year update in 2022, establishing modified FOLFIRINOX as the adjuvant standard for patients fit enough to receive it. OnCo links it to pancreatic ductal adenocarcinoma, to the FOLFIRINOX drug record and to Thierry Conroy, and the result is consistent with APACT for gemcitabine and nab-paclitaxel, which showed a smaller effect, and with the neoadjuvant PREOPANC-2 comparison. Whether the same regimen should be given before surgery rather than after is the open question. FOLFIRINOX has its own page.",
@@ -91,6 +92,7 @@ const entities: EntityInput[] = [
   },
   {
     id: "preopanc", kind: "trial", name: "PREOPANC-1", nct: "NTR3709", phase: "3", status: "mixed", yearReported: 2022, sponsor: "Dutch Pancreatic Cancer Group", asOf,
+    keyPapers: ["paper-preopanc-neoadjuvant-chemoradiotherapy-long-term-jco-2022"],
     setting: "Resectable and borderline-resectable PDAC at 16 Dutch centres: neoadjuvant gemcitabine-based chemoradiation (36 Gy in 15 fractions), surgery and adjuvant gemcitabine vs upfront surgery and adjuvant gemcitabine",
     tldr: "The Dutch trial testing whether treating before surgery beats operating first. Chemoradiation first fell short at the primary analysis but won at five years, with one in five patients alive against one in fifteen.",
     summary: "PREOPANC-1 randomised 246 patients between 2013 and 2017. The primary analysis (JCO 2020) gave median OS 16.0 vs 14.3 months (HR 0.78, p 0.096), short of significance, with a higher R0 resection rate (71% vs 40%) and better disease-free survival; the long-term analysis (JCO 2022, median follow-up 59 months) gave HR 0.73 (p 0.025) and 5-year OS 20.5% vs 6.5%, consistent in resectable and borderline patients. Its successor PREOPANC-2 (Lancet Oncology 2025) found neoadjuvant FOLFIRINOX no better than this regimen (21.9 vs 21.3 months), and PREOPANC-3 and ALLIANCE A021806 now test perioperative against adjuvant mFOLFIRINOX, while NORPACT-1 argued against neoadjuvant treatment for clearly resectable tumours; borderline-resectable disease is generally treated neoadjuvantly.",

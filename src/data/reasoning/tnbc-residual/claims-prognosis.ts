@@ -45,8 +45,8 @@ export const prognosisClaims: ClaimInput[] = [
     situation: RESIDUAL_AFTER_IO,
     evidence: [
       { result: "lee-dfs-hr-lvi-residual-tnbc-adjusted", direction: "supports", inference: "prognostic-association",
-        applicability: { neoadjuvantImmunotherapy: "No patient had immunotherapy.", clinicalStage: "Not restricted in the result.",
-          analysis: "LVI and RCB-III were chosen as risk factors on the same data, without external validation." } },
+        applicability: { neoadjuvantImmunotherapy: "No patient had immunotherapy.", clinicalStage: "Not restricted in the result." },
+        overlapNote: "Lee used the same cohort to select LVI and RCB-III as risk factors and estimate the adjusted association, without external validation." },
       { result: "lee-dfs-5y-by-lvi-residual-tnbc", direction: "supports", inference: "prognostic-association",
         applicability: { neoadjuvantImmunotherapy: "No patient had immunotherapy.", clinicalStage: "Not restricted in the result." },
         overlapNote: "The unadjusted rates behind the same comparison." },

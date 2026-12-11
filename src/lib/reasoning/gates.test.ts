@@ -681,7 +681,15 @@ describe("wave 2 engine", () => {
 
   it("finds uncited null strata under a positive effect claim", () => {
     const rows = g.citeClosure();
-    expect(rows.some(r => r.claim === "nsclc-osimertinib-os-egfr" && r.stratum === "adaura-os-hr-l858r-2026")).toBe(true);
+    // Drop the L858R null stratum from ADAURA OS in memory so the check stays non-vacuous once the real claim cites it.
+    const dropped = mutate(d => {
+      d.claims = d.claims.map(c =>
+        c.id === "nsclc-osimertinib-os-egfr"
+          ? { ...c, evidence: c.evidence.filter(l => l.result !== "adaura-os-hr-l858r-2026") }
+          : c,
+      );
+    });
+    expect(dropped.citeClosure().some(r => r.claim === "nsclc-osimertinib-os-egfr" && r.stratum === "adaura-os-hr-l858r-2026")).toBe(true);
     for (const r of rows) {
       const c = g.claims.get(r.claim)!;
       expect(c.evidence.some(l => l.result === r.stratum)).toBe(false);

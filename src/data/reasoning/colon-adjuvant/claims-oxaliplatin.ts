@@ -27,6 +27,9 @@ export const oxaliplatinClaims: ClaimInput[] = [
       { result: "mosaic-dfs-hr-itt-2004", direction: "supports", inference: "randomized-comparison",
         applicability: { superseded: "The first report; the 2009 analysis replaces it." },
         overlapNote: "The first report of the same patients." },
+      { result: "mosaic-dfs-hr-dmmr-2015", direction: "disputes", inference: "randomized-subgroup",
+        applicability: { subgroup: "The MOSAIC update does not say whether the analysis by mismatch repair status was planned." },
+        overlapNote: "The participants with mismatch repair deficiency are part of the same stage II and III population. Their disease-free survival interval includes no effect." },
     ],
   },
   {

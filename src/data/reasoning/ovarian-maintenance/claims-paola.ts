@@ -1,4 +1,4 @@
-import type { ClaimInput } from "@/lib/reasoning/argument";
+import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { afterBev, wildType, withHrd, withMutation, withoutHrd } from "./situations";
 
@@ -12,6 +12,10 @@ const uncertain = "The interval includes no effect and leaves room for benefit a
 
 function subgroup(key: string, situation: Situation, pfs: string, os: string, pfsUncertain = false, osUncertain = false): ClaimInput[] {
   const notes = { ...entry, analysis: exploratory };
+  const osLimits: EvidenceLine[] = key === "hrd" ? [
+    { result: "paola-os-wt", direction: "disputes", inference: "randomized-subgroup", applicability: notes,
+      overlapNote: "The HRD-positive group includes people whose tumours had no BRCA mutation. In that subset, the survival interval includes no effect." },
+  ] : [];
   return [
     {
       ...arms, situation, id: `ovarian-paola-pfs-${key}`, kind: "effect", statement: pfs,
@@ -27,6 +31,7 @@ function subgroup(key: string, situation: Situation, pfs: string, os: string, pf
           applicability: osUncertain ? { ...notes, imprecise: uncertain } : notes },
         { result: `paola-os-${key}-5y`, direction: "supports", inference: "rate-description",
           applicability: notes, overlapNote: "Five-year survival in the same subgroup at the final survival analysis." },
+        ...osLimits,
       ],
     },
   ];
@@ -37,8 +42,13 @@ export const paolaClaims: ClaimInput[] = [
     ...arms, situation: afterBev, id: "ovarian-paola-pfs", kind: "effect",
     statement: "Across PAOLA-1, adding olaparib to continued bevacizumab delayed progression or death versus bevacizumab alone (updated hazard ratio 0.63, 95% CI 0.53 to 0.74).",
     outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
-    evidence: [{ result: "paola-pfs-itt-2023", direction: "supports", inference: "randomized-comparison",
-      applicability: { ...entry, analysis: "The update at final survival analysis was descriptive. The primary analysis had already met its endpoint." } }],
+    evidence: [
+      { result: "paola-pfs-itt-2023", direction: "supports", inference: "randomized-comparison",
+        applicability: { ...entry, analysis: "The update at final survival analysis was descriptive. The primary analysis had already met its endpoint." } },
+      { result: "paola-pfs-negative-2023", direction: "disputes", inference: "randomized-subgroup",
+        applicability: { ...entry, analysis: exploratory },
+        overlapNote: "The HRD-negative subgroup contributed to the overall PAOLA-1 result. In this subgroup, the trial found no clear delay in progression or death." },
+    ],
   },
   {
     ...arms, situation: afterBev, id: "ovarian-paola-os", kind: "effect",

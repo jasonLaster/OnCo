@@ -12,8 +12,8 @@ const later = { superseded: "The longer follow-up of the same trial replaces thi
 const update = { analysis: "The MPACT authors describe the longer follow-up as post hoc." };
 const line = (result: string, applicability: EvidenceLine["applicability"] = {}, overlapNote?: string): EvidenceLine =>
   ({ result, direction: "supports", inference: "randomized-comparison", applicability, overlapNote });
-const pair = (id: string, notes: EvidenceLine["applicability"] = {}) => [
-  line(id + "-hr", notes, "The relative effect in this trial, with the same participants contributing the arm estimates."),
+const pair = (id: string, { imprecise, ...notes }: EvidenceLine["applicability"] = {}) => [
+  line(id + "-hr", imprecise ? { ...notes, imprecise } : notes, "The relative effect in this trial, with the same participants contributing the arm estimates."),
   line(id + "-median", notes, "Median times in the same comparison."),
 ];
 

@@ -253,6 +253,7 @@ const lungDrugSupplements: SpikeSupplement[] = [
  */
 const lungTrialSupplements: SpikeSupplement[] = [
   { id: "nct02486718", aka: ["IMpower010"], yearReported: 2021,
+    keyPapers: ["paper-felip-impower010-five-year-survival-jco-2025"],
     result: "Adjuvant atezolizumab after platinum chemotherapy improved disease-free survival in resected stage II to IIIA non-small-cell lung cancer, tested hierarchically and significant first in the PD-L1 1 percent or more subgroup.",
     replication: "KEYNOTE-091 found an adjuvant disease-free survival benefit for pembrolizumab in the whole population but not in the PD-L1-high subgroup, the opposite pattern.",
     notes: ["IMpower010 enrolled 1,280 patients at 227 sites in 22 countries between October 2015 and September 2018; 1,269 received adjuvant platinum-based chemotherapy and 1,005 were randomised to atezolizumab 1200 mg every 21 days for 16 cycles or one year (507) or to best supportive care (498). Disease-free survival was tested hierarchically: first in the stage II to IIIA subgroup whose tumours expressed PD-L1 on 1 percent or more of tumour cells by the SP263 assay, then in all stage II to IIIA patients, then in the stage IB to IIIA intention-to-treat population (Lancet 2021)."],
@@ -260,6 +261,7 @@ const lungTrialSupplements: SpikeSupplement[] = [
     trials: ["keynote-091", "adaura", "alina"] },
 
   { id: "nct03800134", aka: ["AEGEAN"], yearReported: 2023,
+    keyPapers: ["paper-heymach-aegean-updated-outcomes-jco-2026"],
     result: "Perioperative durvalumab with neoadjuvant platinum chemotherapy improved event-free survival (hazard ratio 0.69, 95 percent confidence interval 0.55 to 0.88 at the second interim analysis) and pathological complete response in resectable stage II to IIIB(N2) non-small-cell lung cancer.",
     notes: ["AEGEAN randomised patients with treatment-naive resectable stage II to IIIB(N2) disease 1:1 to four cycles of neoadjuvant platinum chemotherapy with durvalumab or placebo every three weeks, then twelve adjuvant cycles every four weeks. Efficacy was analysed in a modified intention-to-treat population of 740 that excluded documented EGFR and ALK aberrations. At the second planned interim analysis (data cutoff 10 May 2024, median follow-up 25.9 months) the event-free survival hazard ratio was 0.69 (0.55 to 0.88), with numerical improvements in disease-free survival (0.66, 0.47 to 0.92) and overall survival (0.89, 0.70 to 1.14). Maximum grade 3 or 4 adverse events during adjuvant treatment occurred in 15.4 percent on durvalumab and 10.6 percent on placebo (Journal of Clinical Oncology 2026)."],
     links: [doi("AEGEAN updated outcomes (Journal of Clinical Oncology 2026)", "10.1200/JCO-25-02659"), { label: "NICE TA1030: durvalumab with chemotherapy before surgery then alone after surgery for resectable non-small-cell lung cancer", url: "https://www.nice.org.uk/guidance/ta1030" }],

@@ -218,6 +218,7 @@ const drugs: DrugInput[] = [
 // ======================= TRIALS =======================
 const trials: TrialInput[] = [
   t({ id: "protect", name: "ProtecT", nct: "NCT02044172", phase: "3", status: "completed", yearReported: 2016, sponsor: "UK NIHR (Oxford, Bristol)",
+    keyPapers: ["paper-protect-15-year-nejm-2023"],
     setting: "PSA-detected localised prostate cancer: active monitoring vs prostatectomy vs radiotherapy",
     tldr: "Showed that men with screen-detected prostate cancer die of it rarely, whether monitored or treated, establishing active surveillance.",
     summary: "ProtecT, trial NCT02044172 sponsored by the UK National Institute for Health Research through Oxford and Bristol, showed that men with PSA-detected localised prostate cancer rarely die of it over fifteen years whether monitored, operated on or irradiated, and it established active surveillance as a legitimate choice. It randomised 1,643 men to active monitoring, prostatectomy or radiotherapy; at fifteen years prostate cancer mortality was low and not significantly different between arms, treatment roughly halved metastasis (9.4% with monitoring against 4.7% and 5.0%) at the cost of side effects, and 24.4% of monitored men were alive at the end of follow-up without having had any prostate cancer treatment. OnCo links it to active surveillance, MRI-first screening, Freddie C. Hamdy and the bottleneck of overdiagnosis. Whether modern MRI and biomarkers can pick out the minority who need treatment from the start is the open question.",

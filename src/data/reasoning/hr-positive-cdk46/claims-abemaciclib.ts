@@ -1,4 +1,4 @@
-import type { ClaimInput } from "@/lib/reasoning/argument";
+import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
 import { COHORT_2_READER, KI67_LOW, NODE_POSITIVE, RESIDUAL_AFTER_NAC } from "./situations";
 
 /**
@@ -7,6 +7,22 @@ import { COHORT_2_READER, KI67_LOW, NODE_POSITIVE, RESIDUAL_AFTER_NAC } from "./
  * that rested only on an old one would fail the build.
  */
 const SAME_TRIAL = "The same randomized trial: a second view of one comparison, not a second trial.";
+
+const cohort2: EvidenceLine = {
+  result: "monarche-idfs-hr-cohort2-2024", direction: "disputes", inference: "randomized-subgroup", applicability: {},
+  overlapNote: "Cohort 2 contributed to monarchE overall. Among patients with one to three positive nodes who qualified through high Ki-67 alone, the interval includes no effect.",
+};
+export const monarchESubgroups: EvidenceLine[] = [
+  {
+    result: "monarche-idfs-hr-nac-ypn-1-3-2022", direction: "disputes", inference: "randomized-subgroup",
+    applicability: {
+      analysis: "Exploratory analysis of patients who had chemotherapy before surgery.",
+      subgroup: "The split by number of positive nodes at surgery was not prespecified.",
+    },
+    overlapNote: "These patients were part of monarchE. For those with one to three positive nodes left at surgery, the interval includes no effect.",
+  },
+  cohort2,
+];
 
 export const abemaciclibClaims: ClaimInput[] = [
   {
@@ -19,6 +35,7 @@ export const abemaciclibClaims: ClaimInput[] = [
     evidence: [
       { result: "monarche-idfs-hr-itt-2026", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "monarche-idfs-7y-itt-2026", direction: "supports", inference: "randomized-comparison", applicability: {}, overlapNote: SAME_TRIAL },
+      ...monarchESubgroups,
     ],
   },
   {
@@ -75,7 +92,8 @@ export const abemaciclibClaims: ClaimInput[] = [
     evidence: [
       { result: "monarche-idfs-hr-cohort1-ki67-high-2024", direction: "supports", inference: "randomized-subgroup", applicability: {} },
       { result: "monarche-idfs-hr-cohort1-ki67-low-2024", direction: "supports", inference: "randomized-subgroup", applicability: {},
-        overlapNote: "The complementary subgroup of the same cohort: together the two show the effect does not depend on Ki-67." },
+        overlapNote: "The other Ki-67 group in cohort 1 had a similar estimate of benefit." },
+      { ...cohort2, overlapNote: "Cohort 2 was a separate group in the same trial. Its interval includes no effect, so the cohort 1 comparison cannot establish benefit for people who qualified through high Ki-67 alone." },
     ],
   },
   {

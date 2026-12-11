@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { monarchESubgroups } from "./claims-abemaciclib";
 import { AFTER_SURGERY, HR_POS, NODE_POSITIVE, RESIDUAL_GBRCA } from "./situations";
 
 /**
@@ -16,6 +17,9 @@ export const classClaims: ClaimInput[] = [
     evidence: [
       { result: "monarche-idfs-hr-itt-2026", direction: "supports", inference: "randomized-comparison",
         applicability: { intervention: "Tests abemaciclib alone against endocrine therapy; one of three drugs weighed in this class-level claim." } },
+      ...monarchESubgroups.map(line => ({
+        ...line, applicability: { ...line.applicability, intervention: "These monarchE subgroups inform only the abemaciclib comparison." },
+      })),
       { result: "natalee-idfs-hr-itt-6y", direction: "supports", inference: "randomized-comparison",
         applicability: {
           axillaryNodes: "NATALEE enrolled stage II to III disease including high-risk node-negative patients, broader than monarchE's node-positive entry.",

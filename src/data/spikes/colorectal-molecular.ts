@@ -923,7 +923,6 @@ const otherSupplements: SpikeSupplement[] = [
   sup<TrialInput>({ id: "paradigm", keyPapers: [SRC.arnold2017.paper, SRC.douillard2013.paper] }),
   sup<TrialInput>({ id: "dynamic", keyPapers: [SRC.tie2016.paper, SRC.reinert2019.paper] }),
   sup<TrialInput>({ id: "triumph", keyPapers: [SRC.triumph2021.paper] }),
-  sup<TrialInput>({ id: "checkmate-8hw", keyPapers: [SRC.le2015.paper] }),
   sup<TrialInput>({ id: "checkmate-142", keyPapers: [SRC.overman2017.paper] }),
   sup<TrialInput>({ id: "keynote-177", keyPapers: [SRC.le2015.paper, SRC.venderbosch2014.paper] }),
   sup<TrialInput>({ id: "niche-2", keyPapers: [SRC.le2015.paper, SRC.moreira2012.paper] }),

@@ -1590,6 +1590,49 @@
     "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
     "text": "Health utility | 0.87 (0.19) | 0.90 (0.16) | 0.88 (0.17) | 0.89 (0.17)"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline SF-12 mental health score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "SF-12",
+    "domain": "mental health",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 54.5,
+      "spread": {
+       "type": "sd",
+       "value": 6.3
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 53.9,
+      "spread": {
+       "type": "sd",
+       "value": 7.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Mental health score | 53. 4 (8.2) | 54.5 (6.3) | 53.9 (7.9) | 53.9 (7.5)"
+   }
   }
  ],
  "30355464": [
@@ -18158,10 +18201,11 @@
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Specific absorbed dose, kidneys",
+   "measure": "Specific absorbed dose, planar or hybrid SPECT/CT",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "kidneys",
+   "specimen": "Kidneys",
    "n": 27,
+   "analysisUnit": "patients",
    "summary": {
     "statistic": "median",
     "value": 0.63,
@@ -18173,28 +18217,29 @@
    },
    "unit": "Gy/GBq",
    "dose": "6.8 GBq per cycle",
-   "context": {
-    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
-   },
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table (organ | imaging | mean ± SD | median, range in Gy/GBq | 4-cycle cumulative Gy)",
+    "location": "Table 3, organ dosimetry",
     "text": "Kidneys | Planar (20[19†]) and hybrid‡ (7) | 0.73 ± 0.330.69 ± 0.25† | 0.63, 0.22-1.80.63, 0.22-1.5† | 19.918.8"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
    }
   },
   {
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Estimated mean cumulative absorbed dose over four cycles, kidneys, extrapolated from cycle 1",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar or hybrid SPECT/CT",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "kidneys",
+   "specimen": "Kidneys",
+   "analysisUnit": "patients",
    "value": 19.9,
    "unit": "Gy",
    "dose": "4 cycles of 6.8 GBq",
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table",
+    "location": "Table 3, organ dosimetry",
     "text": "Kidneys | Planar (20[19†]) and hybrid‡ (7) | 0.73 ± 0.330.69 ± 0.25† | 0.63, 0.22-1.80.63, 0.22-1.5† | 19.918.8"
    }
   },
@@ -18202,10 +18247,11 @@
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Specific absorbed dose, lacrimal glands",
+   "measure": "Specific absorbed dose, planar imaging",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "lacrimal glands",
+   "specimen": "Lacrimal glands",
    "n": 27,
+   "analysisUnit": "patients",
    "summary": {
     "statistic": "median",
     "value": 0.94,
@@ -18217,28 +18263,29 @@
    },
    "unit": "Gy/GBq",
    "dose": "6.8 GBq per cycle",
-   "context": {
-    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
-   },
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table (organ | imaging | mean ± SD | median, range in Gy/GBq | 4-cycle cumulative Gy)",
+    "location": "Table 3, organ dosimetry",
     "text": "Lacrimal glands | Planar (27) | 1.2 ± 1.2 | 0.94, 0.38-6.7 | 32.6"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
    }
   },
   {
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Estimated mean cumulative absorbed dose over four cycles, lacrimal glands, extrapolated from cycle 1",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "lacrimal glands",
+   "specimen": "Lacrimal glands",
+   "analysisUnit": "patients",
    "value": 32.6,
    "unit": "Gy",
    "dose": "4 cycles of 6.8 GBq",
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table",
+    "location": "Table 3, organ dosimetry",
     "text": "Lacrimal glands | Planar (27) | 1.2 ± 1.2 | 0.94, 0.38-6.7 | 32.6"
    }
   },
@@ -18246,10 +18293,103 @@
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Specific absorbed dose, salivary glands",
+   "measure": "Specific absorbed dose, planar imaging",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "salivary glands",
+   "specimen": "Left colon",
    "n": 27,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.47,
+    "spread": {
+     "type": "range",
+     "lower": 0.013,
+     "upper": 1.5
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Left colon | Planar (27) | 0.52 ± 0.28 | 0.47, 0.013-1.5 | 14.1"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Left colon",
+   "analysisUnit": "patients",
+   "value": 14.1,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Left colon | Planar (27) | 0.52 ± 0.28 | 0.47, 0.013-1.5 | 14.1"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Liver",
+   "n": 27,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.041,
+    "spread": {
+     "type": "range",
+     "lower": 0.025,
+     "upper": 0.24
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Liver | Planar (27) | 0.051 ± 0.042 | 0.041, 0.025-0.24 | 1.4"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Liver",
+   "analysisUnit": "patients",
+   "value": 1.4,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Liver | Planar (27) | 0.051 ± 0.042 | 0.041, 0.025-0.24 | 1.4"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Salivary glands",
+   "n": 27,
+   "analysisUnit": "patients",
    "summary": {
     "statistic": "median",
     "value": 0.25,
@@ -18261,28 +18401,29 @@
    },
    "unit": "Gy/GBq",
    "dose": "6.8 GBq per cycle",
-   "context": {
-    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
-   },
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table (organ | imaging | mean ± SD | median, range in Gy/GBq | 4-cycle cumulative Gy)",
+    "location": "Table 3, organ dosimetry",
     "text": "Salivary glands | Planar (27) | 0.34 ± 0.27 | 0.25, 0.14-1.5 | 9.2"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
    }
   },
   {
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Estimated mean cumulative absorbed dose over four cycles, salivary glands, extrapolated from cycle 1",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "salivary glands",
+   "specimen": "Salivary glands",
+   "analysisUnit": "patients",
    "value": 9.2,
    "unit": "Gy",
    "dose": "4 cycles of 6.8 GBq",
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table",
+    "location": "Table 3, organ dosimetry",
     "text": "Salivary glands | Planar (27) | 0.34 ± 0.27 | 0.25, 0.14-1.5 | 9.2"
    }
   },
@@ -18290,10 +18431,199 @@
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Specific absorbed dose, tumour lesions",
+   "measure": "Specific absorbed dose, planar imaging",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "tumour lesions",
+   "specimen": "Spleen",
+   "n": 27,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.1,
+    "spread": {
+     "type": "range",
+     "lower": 0.022,
+     "upper": 0.8
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Spleen | Planar (27) | 0.16 ± 0.17 | 0.10, 0.022-0.80 | 4.4"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Spleen",
+   "analysisUnit": "patients",
+   "value": 4.4,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Spleen | Planar (27) | 0.16 ± 0.17 | 0.10, 0.022-0.80 | 4.4"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Thyroid",
+   "n": 27,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.13,
+    "spread": {
+     "type": "range",
+     "lower": 0.011,
+     "upper": 0.77
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Thyroid | Planar (27) | 0.17 ± 0.15 | 0.13, 0.011-0.77 | 4.6"
+   },
+   "context": {
+    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, planar imaging",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Thyroid",
+   "analysisUnit": "patients",
+   "value": 4.6,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, organ dosimetry",
+    "text": "Thyroid | Planar (27) | 0.17 ± 0.15 | 0.13, 0.011-0.77 | 4.6"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, lumbar spine hybrid SPECT/CT",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Red marrow",
    "n": 7,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.037,
+    "spread": {
+     "type": "range",
+     "lower": 0.01,
+     "upper": 0.053
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, red marrow dosimetry",
+    "text": "Lumbar spine-basedHeart/blood-based§ | Hybrid (7)Planar (27) | 0.033 ± 0.0140.034 ± 0.019 | 0.037, 0.010-0.0530.027, 0.014-0.11 | 0.90.9"
+   },
+   "context": {
+    "section": "full-text",
+    "location": "Supplement: Expanded dosimetry methods, section 1.5",
+    "text": "The result of this quantification was used to scale the tumor, kidney, and lumbar time-activity curves determined from the planar imaging"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, lumbar spine hybrid SPECT/CT",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Red marrow",
+   "analysisUnit": "patients",
+   "value": 0.9,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, red marrow dosimetry",
+    "text": "Lumbar spine-basedHeart/blood-based§ | Hybrid (7)Planar (27) | 0.033 ± 0.0140.034 ± 0.019 | 0.037, 0.010-0.0530.027, 0.014-0.11 | 0.90.9"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, heart-region blood-based planar estimate",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Red marrow",
+   "n": 27,
+   "analysisUnit": "patients",
+   "summary": {
+    "statistic": "median",
+    "value": 0.027,
+    "spread": {
+     "type": "range",
+     "lower": 0.014,
+     "upper": 0.11
+    }
+   },
+   "unit": "Gy/GBq",
+   "dose": "6.8 GBq per cycle",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, red marrow dosimetry",
+    "text": "Lumbar spine-basedHeart/blood-based§ | Hybrid (7)Planar (27) | 0.033 ± 0.0140.034 ± 0.019 | 0.037, 0.010-0.0530.027, 0.014-0.11 | 0.90.9"
+   },
+   "context": {
+    "section": "full-text",
+    "location": "Supplement: Expanded dosimetry methods, section 1.6",
+    "text": "a blood-based method to determine red marrow activity was applied"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, heart-region blood-based planar estimate",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Red marrow",
+   "analysisUnit": "patients",
+   "value": 0.9,
+   "unit": "Gy",
+   "dose": "4 cycles of 6.8 GBq",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, red marrow dosimetry",
+    "text": "Lumbar spine-basedHeart/blood-based§ | Hybrid (7)Planar (27) | 0.033 ± 0.0140.034 ± 0.019 | 0.037, 0.010-0.0530.027, 0.014-0.11 | 0.90.9"
+   }
+  },
+  {
+   "kind": "pharmacokinetics",
+   "agent": "[177Lu]Lu-PNT2002",
+   "parameter": "absorbed-dose",
+   "measure": "Specific absorbed dose, hybrid SPECT/CT",
+   "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
+   "specimen": "Tumour lesions",
+   "n": 21,
+   "analysisUnit": "lesions",
    "summary": {
     "statistic": "median",
     "value": 2.1,
@@ -18305,28 +18635,31 @@
    },
    "unit": "Gy/GBq",
    "dose": "6.8 GBq per cycle",
-   "context": {
-    "text": "Of those, 84.4% (27/32) were PSMA-positive and met all study eligibility criteria"
-   },
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table (organ | imaging | mean ± SD | median, range in Gy/GBq | 4-cycle cumulative Gy)",
+    "location": "Table 3, tumour dosimetry",
     "text": "Tumor lesions(n=21 lesions) | Hybrid (21) | 4.3 ± 7.0 | 2.1, 0.32-33.4 | 117.0"
+   },
+   "context": {
+    "section": "full-text",
+    "location": "Supplement: Expanded dosimetry methods, section 1.5",
+    "text": "The result of this quantification was used to scale the tumor, kidney, and lumbar time-activity curves determined from the planar imaging"
    }
   },
   {
    "kind": "pharmacokinetics",
    "agent": "[177Lu]Lu-PNT2002",
    "parameter": "absorbed-dose",
-   "measure": "Estimated mean cumulative absorbed dose over four cycles, tumour lesions, extrapolated from cycle 1",
+   "measure": "Estimated mean cumulative absorbed dose over four cycles from cycle 1, hybrid SPECT/CT",
    "population": "SPLASH lead-in cohort: PSMA-positive metastatic castration-resistant prostate cancer after a hormone-pathway inhibitor (n=27)",
-   "specimen": "tumour lesions",
+   "specimen": "Tumour lesions",
+   "analysisUnit": "lesions",
    "value": 117.0,
    "unit": "Gy",
    "dose": "4 cycles of 6.8 GBq",
    "source": {
     "section": "full-text",
-    "location": "Dosimetry table",
+    "location": "Table 3, tumour dosimetry",
     "text": "Tumor lesions(n=21 lesions) | Hybrid (21) | 4.3 ± 7.0 | 2.1, 0.32-33.4 | 117.0"
    }
   },

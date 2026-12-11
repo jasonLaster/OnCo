@@ -86204,6 +86204,10 @@
     "section": "full-text",
     "location": "Supplemental Table S5, BRIP1 alteration, Time to initiation of cytotoxic chemotherapy",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0923753423007573-mmc12.pdf"
+   },
+   "context": {
+    "location": "Supplemental Table S5 footnote",
+    "text": "Nonestimable HRs are due to few or no events."
    }
   },
   {
@@ -87136,6 +87140,10 @@
     "section": "full-text",
     "location": "Supplemental Table S5, HDAC2 alteration, Time to initiation of cytotoxic chemotherapy",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0923753423007573-mmc12.pdf"
+   },
+   "context": {
+    "location": "Supplemental Table S5 footnote",
+    "text": "Nonestimable HRs are due to few or no events."
    }
   },
   {
@@ -91407,6 +91415,42 @@
     "location": "Results, graded adverse events",
     "note": "The prose gives a common P bound. Table 2 gives distinct tests for breast/nipple symptoms and nausea."
    }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Grade 3 adverse events",
+   "endpointType": "safety",
+   "population": "SALV-ENZA, published arm-specific safety results",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Enzalutamide plus salvage radiotherapy",
+     "events": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, adverse events narrative",
+    "text": "There were three grade 3 AEs in the enzalutamide arm (nocturia, lymphopenia, and back pain). No AEs higher than grade 3 were reported in the enzalutamide arm."
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Patients reporting grade 3 adverse events",
+   "endpointType": "safety",
+   "population": "SALV-ENZA, published arm-specific safety results",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Placebo plus salvage radiotherapy",
+     "events": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, adverse events narrative",
+    "text": "In the placebo arm, seven patients reported grade 3 AEs: erectile dysfunction, fall, humerus fracture, hypertension (two patients), nocturia, and back pain."
+   }
   }
  ],
  "41223345": [
@@ -91518,6 +91562,11 @@
    "context": {
     "text": "Although the protocol prespecified an ITT analysis including all randomly assigned patients, five participants in the SBRT group withdrew from the study immediately after random assignment. As no postrandomization data were available, these individuals were excluded from the primary analysis. There was no prespecified plan to replace patients who withdrew. The analysis was conducted on an as-randomized population including all patients with available postbaseline data.",
     "location": "Statistical analysis, postrandomization withdrawals"
+   },
+   "sourceConflict": {
+    "location": "Figure 2C, log-rank curve comparison",
+    "text": "Log-rank P = .0014",
+    "note": "The reported Cox P value appears inconsistent with the printed hazard ratio and interval. The figure also gives a separate log-rank test. The published Cox result is retained."
    }
   },
   {
@@ -91731,7 +91780,12 @@
     "section": "full-text",
     "text": "Thirteen patients (31%) in the SBRT group and 23 patients (52%) in the 177Lu + SBRT group had a PSA decline of ≥50% (P = .04, Fig 2A and Data Supplement, Fig S2).",
     "location": "Results, best PSA decline"
-   }
+   },
+   "context": {
+    "location": "Results, radiotherapy delivery",
+    "text": "The remaining 44 (98%) received SBRT after a median interval of 5.9 weeks (IQR, 5.0-7.1 weeks) from the second cycle of 177Lu-PNT2002."
+   },
+   "endpointDefinition": "The radioligand arm had 45 patients in the overall analysis and 44 received SBRT. Results gives 23 patients and 52% without an explicit denominator for this response."
   },
   {
    "kind": "observed-proportion",

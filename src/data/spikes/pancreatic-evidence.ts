@@ -3,6 +3,7 @@ import type { Spike } from "./index";
 import { PANC } from "./pancreatic-evidence-shared";
 import { pancreaticBiologyPapers, pancreaticGuidelinePapers, pancreaticSurgeryHistoryPapers } from "./pancreatic-evidence-papers-foundations";
 import { pancreaticDetectionPapers, pancreaticSupportivePapers, pancreaticTrialPapers } from "./pancreatic-evidence-papers-treatment";
+import { pancreaticFirstPapers } from "./pancreatic-first-papers";
 import { PANC_IDEAS, pancreaticIdeas, pancreaticRoadmap } from "./pancreatic-evidence-roadmap";
 
 /**
@@ -26,7 +27,7 @@ import { PANC_IDEAS, pancreaticIdeas, pancreaticRoadmap } from "./pancreatic-evi
  * (./pancreatic-evidence-shared.ts) and named in text only.
  */
 
-export const pancreaticEvidencePapers: PaperInput[] = [...pancreaticGuidelinePapers, ...pancreaticSurgeryHistoryPapers, ...pancreaticBiologyPapers, ...pancreaticTrialPapers, ...pancreaticDetectionPapers, ...pancreaticSupportivePapers];
+export const pancreaticEvidencePapers: PaperInput[] = [...pancreaticGuidelinePapers, ...pancreaticSurgeryHistoryPapers, ...pancreaticBiologyPapers, ...pancreaticTrialPapers, ...pancreaticFirstPapers, ...pancreaticDetectionPapers, ...pancreaticSupportivePapers];
 const ROADMAP: RoadmapInput["id"] = pancreaticRoadmap.id;
 
 /** Records owned by other files that bear on pancreatic cancer without linking to this roadmap (backlinks found in the 24 Sept 2026 reading). */
@@ -38,6 +39,7 @@ const backlinkSupplements: Spike["supplements"] = [
   // The four thin Europe PMC ingest records that shared a DOI with this file's records were merged into them on
   // 25 September 2026 (src/data/merged-records.ts), so the cross-links that stood in for the merge are gone.
   // Existing records whose Europe PMC ids were read for this file; the PMIDs let the watch script and the DOI checker match them.
+  { id: "paper-mpact-nab-paclitaxel-gemcitabine-nejm-2013", pmid: "24131140" } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-conroy-folfirinox-pancreatic-nejm-2011", pmid: "21561347", related: ["paper-napoli-1-nanoliposomal-irinotecan-lancet-2016"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-rojas-mrna-neoantigen-vaccine-pancreatic-nature-2023", related: ["paper-sethna-rna-neoantigen-vaccine-long-lived-t-cells-nature-2025"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-rahib-projecting-cancer-deaths-2030-cancerres-2014", related: ["paper-rahib-projection-us-cancer-2040-jama-netw-open-2021"] } satisfies { id: string } & Partial<PaperInput>,

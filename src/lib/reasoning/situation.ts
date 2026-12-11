@@ -140,6 +140,14 @@ export const DIMENSIONS = {
   prostateCpg: ["1", "2", "3", "4", "5"],
   /** The aid distinguishes declining immediate treatment from ruling out curative treatment altogether. */
   radicalTreatment: ["considering", "prefer-avoid", "not-suitable"],
+  /** Pancreatic scan class before treatment. Operability also depends on fitness. */
+  resectability: ["resectable", "borderline", "locally-advanced", "metastatic"],
+  /** WHO/ECOG scale. A Karnofsky threshold is not converted into a WHO/ECOG score. */
+  performanceStatus: ["0-1", "2", "3-4"],
+  /** Clinical fitness categories used by the pancreatic aid, distinct from trial performance scores. */
+  treatmentFitness: ["fit", "less-fit", "not-fit"],
+  /** Obstructive jaundice affects drainage before surgery or chemotherapy. */
+  obstructiveJaundice: ["yes", "no"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -1,0 +1,1103 @@
+{
+  "39282910": [
+    {
+      "id": "uro-niagara-efs",
+      "cohort": "uro-niagara",
+      "endpoint": "Event-free survival",
+      "population": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative durvalumab plus neoadjuvant gemcitabine and cisplatin",
+      "referenceGroup": "Neoadjuvant gemcitabine and cisplatin alone",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.82
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "endpointDefinition": "Progression, recurrence, failure to undergo radical cystectomy or death",
+      "source": {
+        "section": "abstract",
+        "text": "The estimated event-free survival at 24 months was 67.8% (95% confidence interval [CI], 63.6 to 71.7) in the durvalumab group and 59.8% (95% CI, 55.4 to 64.0) in the comparison group (hazard ratio for progression, recurrence, not undergoing radical cystectomy, or death from any cause, 0.68; 95% CI, 0.56 to 0.82; P<0.001 by stratified log-rank test)."
+      }
+    },
+    {
+      "id": "uro-niagara-os",
+      "cohort": "uro-niagara",
+      "endpoint": "Overall survival",
+      "population": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative durvalumab plus neoadjuvant gemcitabine and cisplatin",
+      "referenceGroup": "Neoadjuvant gemcitabine and cisplatin alone",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.93
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The estimated overall survival at 24 months was 82.2% (95% CI, 78.7 to 85.2) in the durvalumab group and 75.2% (95% CI, 71.3 to 78.8) in the comparison group (hazard ratio for death, 0.75; 95% CI, 0.59 to 0.93; P = 0.01 by stratified log-rank test)."
+      }
+    },
+    {
+      "id": "uro-niagara-safety",
+      "cohort": "uro-niagara-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Perioperative durvalumab plus neoadjuvant gemcitabine and cisplatin",
+          "percent": 40.6
+        },
+        {
+          "group": "Neoadjuvant gemcitabine and cisplatin alone",
+          "percent": 40.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of grade 3 or 4 in severity occurred in 40.6% of the patients in the durvalumab group and in 40.9% of those in the comparison group; treatment-related adverse events leading to death occurred in 0.6% in each group."
+      }
+    }
+  ],
+  "41678313": [
+    {
+      "id": "uro-niagara-pcr",
+      "cohort": "uro-niagara",
+      "endpoint": "Pathologic complete response",
+      "population": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At cystectomy",
+      "groups": [
+        {
+          "group": "Perioperative durvalumab plus neoadjuvant gemcitabine and cisplatin",
+          "percent": 33.8
+        },
+        {
+          "group": "Neoadjuvant gemcitabine and cisplatin alone",
+          "percent": 25.8
+        }
+      ],
+      "analysis": "co-primary",
+      "endpointType": "surrogate",
+      "source": {
+        "section": "full-text",
+        "text": "At the final analysis for pCR per central pathology review, there was no statistically significant difference in the pCR rate for the GC-D arm (pCR rate: 33.8%, 95% CI: 29.8% - 38.0%) compared with the GC arm (pCR rate: 25.8%, 95% CI: 22.2% - 29.8%).",
+        "location": "Efficacy, central pathology review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13127607/"
+      }
+    },
+    {
+      "id": "uro-niagara-pcr-reanalysis",
+      "cohort": "uro-niagara",
+      "endpoint": "Pathologic complete response, corrected assessments",
+      "population": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At cystectomy",
+      "groups": [
+        {
+          "group": "Perioperative durvalumab plus neoadjuvant gemcitabine and cisplatin",
+          "percent": 37.3
+        },
+        {
+          "group": "Neoadjuvant gemcitabine and cisplatin alone",
+          "percent": 27.5
+        }
+      ],
+      "analysis": "exploratory",
+      "endpointType": "surrogate",
+      "source": {
+        "section": "full-text",
+        "text": "However, per Applicant, there were 59 evaluable pCR assessments that had the wrong data cut-off date. Consequently, these 59 additional patients were all considered non-responders for the pCR calculation in the protocol-specified analysis. The pCR analyses were repeated including the actual results of the 59 pCR assessments, where 28 patients were assessed as having pCR. The updated analysis showed a difference in pCR rate of approximately 10% between the GC-D arm compared to the GC arm (37.3% vs 27.5%). These results were considered exploratory only.",
+        "location": "Efficacy, repeat pathology analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13127607/"
+      }
+    }
+  ],
+  "34077643": [
+    {
+      "id": "uro-cm274-dfs-primary",
+      "cohort": "uro-cm274",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 98.22,
+        "lower": 0.55,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "The percentage of patients who were alive and disease-free at 6 months was 74.9% with nivolumab and 60.3% with placebo (hazard ratio for disease recurrence or death, 0.70; 98.22% CI, 0.55 to 0.90; P<0.001)."
+      }
+    },
+    {
+      "id": "uro-cm274-dfs-positive-primary",
+      "cohort": "uro-cm274-positive",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, tumour PD-L1 expression of at least 1%",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 98.72,
+        "lower": 0.35,
+        "upper": 0.85
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among patients with a PD-L1 expression level of 1% or more, the percentage of patients was 74.5% and 55.7%, respectively (hazard ratio, 0.55; 98.72% CI, 0.35 to 0.85; P<0.001)."
+      }
+    },
+    {
+      "id": "uro-cm274-safety",
+      "cohort": "uro-cm274-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 17.9
+        },
+        {
+          "group": "Placebo",
+          "percent": 7.2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of grade 3 or higher occurred in 17.9% of the nivolumab group and 7.2% of the placebo group. Two treatment-related deaths due to pneumonitis were noted in the nivolumab group."
+      }
+    }
+  ],
+  "39393026": [
+    {
+      "id": "uro-cm274-dfs-update",
+      "cohort": "uro-cm274",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "uro-cm274-dfs-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Consistent DFS benefit with nivolumab versus placebo was observed in both the ITT (hazard ratio [HR], 0.71 [95% CI, 0.58 to 0.86]) and PD-L1 ≥1% (HR, 0.52 [95% CI, 0.37 to 0.72]) patients."
+      }
+    },
+    {
+      "id": "uro-cm274-dfs-positive-update",
+      "cohort": "uro-cm274-positive",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, tumour PD-L1 expression of at least 1%",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.72
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "supersedes": "uro-cm274-dfs-positive-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Consistent DFS benefit with nivolumab versus placebo was observed in both the ITT (hazard ratio [HR], 0.71 [95% CI, 0.58 to 0.86]) and PD-L1 ≥1% (HR, 0.52 [95% CI, 0.37 to 0.72]) patients."
+      }
+    },
+    {
+      "id": "uro-cm274-os-interim",
+      "cohort": "uro-cm274",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "source": {
+        "section": "abstract",
+        "text": "The HR for OS with nivolumab versus placebo was 0.76 (95% CI, 0.61 to 0.96) in the ITT population and 0.56 (95% CI, 0.36 to 0.86) in the PD-L1 ≥1 population."
+      }
+    }
+  ],
+  "41110694": [
+    {
+      "id": "uro-cm274-dfs",
+      "cohort": "uro-cm274",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "uro-cm274-dfs-update",
+      "source": {
+        "section": "abstract",
+        "text": "Median DFS was 21.9 months [95% confidence interval (CI) 18.8-36.9 months] with nivolumab versus 11.0 months (95% CI 8.3-16.6 months) with placebo in all randomized patients [hazard ratio (HR) 0.74, 95% CI 0.61-0.90], and 55.5 months (95% CI 25.8-66.5 months) versus 8.4 months (95% CI 5.6-20.0 months) in patients with tumor programmed death-ligand 1 expression ≥1% (HR 0.58, 95% CI 0.42-0.79)."
+      }
+    },
+    {
+      "id": "uro-cm274-dfs-positive",
+      "cohort": "uro-cm274-positive",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 274, tumour PD-L1 expression of at least 1%",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "supersedes": "uro-cm274-dfs-positive-update",
+      "source": {
+        "section": "abstract",
+        "text": "Median DFS was 21.9 months [95% confidence interval (CI) 18.8-36.9 months] with nivolumab versus 11.0 months (95% CI 8.3-16.6 months) with placebo in all randomized patients [hazard ratio (HR) 0.74, 95% CI 0.61-0.90], and 55.5 months (95% CI 25.8-66.5 months) versus 8.4 months (95% CI 5.6-20.0 months) in patients with tumor programmed death-ligand 1 expression ≥1% (HR 0.58, 95% CI 0.42-0.79)."
+      }
+    },
+    {
+      "id": "uro-cm274-os",
+      "cohort": "uro-cm274",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.02
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "supersedes": "uro-cm274-os-interim",
+      "source": {
+        "section": "abstract",
+        "text": "In all randomized patients, median OS was 75.0 months (95% CI 56.7 months-not estimable) with nivolumab versus 50.1 months (95% CI 38.0-72.1 months) with placebo (HR 0.83, 95% CI 0.67-1.02)."
+      }
+    }
+  ],
+  "39282902": [
+    {
+      "id": "uro-ambassador-dfs",
+      "cohort": "uro-ambassador",
+      "endpoint": "Disease-free survival",
+      "population": "AMBASSADOR (NCT03244384), high-risk disease after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median disease-free survival was 29.6 months (95% confidence interval [CI], 20.0 to 40.7) with pembrolizumab and 14.2 months (95% CI, 11.0 to 20.2) with observation (hazard ratio for disease progression or death, 0.73; 95% CI, 0.59 to 0.90; two-sided P = 0.003)."
+      }
+    },
+    {
+      "id": "uro-ambassador-os",
+      "cohort": "uro-ambassador",
+      "endpoint": "Overall survival",
+      "population": "AMBASSADOR (NCT03244384), high-risk disease after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.26
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "text": "At the time of the second interim analysis at a median follow-up of 36.9 months (range 0–63.9 months; 36.9 months for the pembrolizumab arm and 36.9 months for the observation arm), 131 deaths occurred in the pembrolizumab arm compared to 126 deaths in the observation arm. The 3-year survival rate in the ITT population was 60.8% (95% CI 55.3–66.9) in the pembrolizumab arm and 61.9% (95% CI, 56.5–67.9) in the observation arm (HR for death, 0.98; 95% CI, 0.76–1.26) (Fig. 4).",
+        "location": "Results, overall survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11698643/"
+      }
+    }
+  ],
+  "33721560": [
+    {
+      "id": "uro-im010-dfs",
+      "cohort": "uro-im010",
+      "endpoint": "Disease-free survival",
+      "population": "IMvigor010 (NCT02450331), high-risk disease after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 1.08
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median disease-free survival was 19·4 months (95% CI 15·9-24·8) with atezolizumab and 16·6 months (11·2-24·8) with observation (stratified hazard ratio 0·89 [95% CI 0·74-1·08]; p=0·24)."
+      }
+    }
+  ],
+  "34135506": [
+    {
+      "id": "uro-im010-dfs-positive",
+      "cohort": "uro-im010-positive",
+      "endpoint": "Disease-free survival",
+      "population": "IMvigor010, baseline ctDNA detected",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "ctDNA detected at cycle 1 day 1",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Notably, patients who were positive for ctDNA had improved disease-free survival and overall survival in the atezolizumab arm versus the observation arm (disease-free survival hazard ratio = 0.58 (95% confidence interval: 0.43-0.79); P = 0.0024, overall survival hazard ratio = 0.59 (95% confidence interval: 0.41-0.86))."
+      }
+    },
+    {
+      "id": "uro-im010-os-positive-initial",
+      "cohort": "uro-im010-positive",
+      "endpoint": "Overall survival",
+      "population": "IMvigor010, baseline ctDNA detected",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "ctDNA detected at cycle 1 day 1",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Notably, patients who were positive for ctDNA had improved disease-free survival and overall survival in the atezolizumab arm versus the observation arm (disease-free survival hazard ratio = 0.58 (95% confidence interval: 0.43-0.79); P = 0.0024, overall survival hazard ratio = 0.59 (95% confidence interval: 0.41-0.86))."
+      }
+    }
+  ],
+  "37500339": [
+    {
+      "id": "uro-im010-os",
+      "cohort": "uro-im010",
+      "endpoint": "Overall survival",
+      "population": "IMvigor010 (NCT02450331), high-risk disease after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.13
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Atezolizumab did not improve OS versus observation in ITT patients (hazard ratio [HR] 0.91 [95% confidence interval {CI} 0.73-1.13]; median follow-up 46.8 mo [interquartile range, 36.1-53.6])."
+      }
+    },
+    {
+      "id": "uro-im010-os-positive",
+      "cohort": "uro-im010-positive",
+      "endpoint": "Overall survival",
+      "population": "IMvigor010, baseline ctDNA detected",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Observation",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.83
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "ctDNA detected at cycle 1 day 1",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "exploratory",
+      "supersedes": "uro-im010-os-positive-initial",
+      "source": {
+        "section": "abstract",
+        "text": "The ctDNA positivity identified patients with an OS benefit favoring atezolizumab versus observation (HR 0.59 [95% CI 0.42-0.83])."
+      }
+    }
+  ],
+  "41124204": [
+    {
+      "id": "uro-im011-dfs",
+      "cohort": "uro-im011",
+      "endpoint": "Disease-free survival",
+      "population": "IMvigor011, eligible patients randomised after ctDNA detection",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median disease-free survival was 9.9 months with atezolizumab, as compared with 4.8 months with placebo (hazard ratio for first event of disease recurrence or death, 0.64; 95% confidence interval [CI], 0.47 to 0.87; P = 0.005)."
+      }
+    },
+    {
+      "id": "uro-im011-os",
+      "cohort": "uro-im011",
+      "endpoint": "Overall survival",
+      "population": "IMvigor011, eligible patients randomised after ctDNA detection",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 32.8 months with atezolizumab, as compared with 21.1 months with placebo (hazard ratio for death, 0.59; 95% CI, 0.39 to 0.90; P = 0.01)."
+      }
+    },
+    {
+      "id": "uro-im011-safety",
+      "cohort": "uro-im011-safety",
+      "endpoint": "Grade 3 or 4 adverse events of any cause",
+      "population": "IMvigor011, eligible patients randomised after ctDNA detection, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 28
+        },
+        {
+          "group": "Placebo",
+          "percent": 22
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "A total of 28% of the patients who received atezolizumab and 22% of those who received placebo had adverse events of grade 3 or 4 (related to atezolizumab or placebo in 7% vs. 4%); 3% and 2% of the patients, respectively, had fatal adverse events (related to atezolizumab or placebo in 2% vs. none)."
+      }
+    }
+  ],
+  "38446675": [
+    {
+      "id": "uro-ev-pfs-initial",
+      "cohort": "uro-ev",
+      "endpoint": "Progression-free survival",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab",
+      "referenceGroup": "Gemcitabine plus cisplatin or carboplatin",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.54
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival was longer in the enfortumab vedotin-pembrolizumab group than in the chemotherapy group (median, 12.5 months vs. 6.3 months; hazard ratio for disease progression or death, 0.45; 95% confidence interval [CI], 0.38 to 0.54; P<0.001), as was overall survival (median, 31.5 months vs. 16.1 months; hazard ratio for death, 0.47; 95% CI, 0.38 to 0.58; P<0.001)."
+      }
+    },
+    {
+      "id": "uro-ev-os-initial",
+      "cohort": "uro-ev",
+      "endpoint": "Overall survival",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab",
+      "referenceGroup": "Gemcitabine plus cisplatin or carboplatin",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.58
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival was longer in the enfortumab vedotin-pembrolizumab group than in the chemotherapy group (median, 12.5 months vs. 6.3 months; hazard ratio for disease progression or death, 0.45; 95% confidence interval [CI], 0.38 to 0.54; P<0.001), as was overall survival (median, 31.5 months vs. 16.1 months; hazard ratio for death, 0.47; 95% CI, 0.38 to 0.58; P<0.001)."
+      }
+    },
+    {
+      "id": "uro-ev-safety",
+      "cohort": "uro-ev-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 55.9
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 69.5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of grade 3 or higher occurred in 55.9% of the patients in the enfortumab vedotin-pembrolizumab group and in 69.5% of those in the chemotherapy group."
+      }
+    }
+  ],
+  "40460988": [
+    {
+      "id": "uro-ev-pfs",
+      "cohort": "uro-ev",
+      "endpoint": "Progression-free survival",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab",
+      "referenceGroup": "Gemcitabine plus cisplatin or carboplatin",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.57
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "uro-ev-pfs-initial",
+      "source": {
+        "section": "abstract",
+        "text": "The median PFS by blinded independent central review was 12.5 months [95% confidence interval (CI) 10.4-16.6 months] for the EV+P arm and 6.3 months (95% CI 6.2-6.5 months) for the chemotherapy arm [hazard ratio (HR) 0.48, 95% CI 0.41-0.57]."
+      }
+    },
+    {
+      "id": "uro-ev-os",
+      "cohort": "uro-ev",
+      "endpoint": "Overall survival",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab",
+      "referenceGroup": "Gemcitabine plus cisplatin or carboplatin",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.61
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "uro-ev-os-initial",
+      "source": {
+        "section": "abstract",
+        "text": "The median OS was 33.8 months (95% CI 26.1-39.3 months) for the EV+P arm and 15.9 months (95% CI 13.6-18.3 months) for the chemotherapy arm (HR 0.51, 95% CI 0.43-0.61)."
+      }
+    }
+  ],
+  "39230571": [
+    {
+      "id": "uro-ev-orr",
+      "cohort": "uro-ev-measurable",
+      "endpoint": "Confirmed objective response",
+      "population": "EV-302, measurable disease at baseline by central review",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by blinded central review",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 67.7
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 44.4
+        }
+      ],
+      "analysis": "secondary",
+      "context": {
+        "text": "Includes only patients with measurable disease at baseline (n=437 for PADCEV in combination with pembrolizumab, n=441 for chemotherapy).",
+        "location": "Table 3, footnote d"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Confirmed Objective Response Rate d\nORR (%) (95% CI) 67.7 (63.1, 72.1) 44.4 (39.7, 49.2)",
+        "location": "Table 3, confirmed response by central review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11530298/"
+      }
+    },
+    {
+      "id": "uro-ev-rash",
+      "cohort": "uro-ev-safety",
+      "endpoint": "Rash, grouped reactions of any grade",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 68
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 15
+        }
+      ],
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Selected adverse reactions, n (%) All grades Grade 3–4 All grades Grade 3–4\nRashc 297 (68) 64 (15) 64 (15) 0\nPeripheral neuropathyd 293 (67) 34 (8) 60 (14) 0",
+        "location": "Table 4, selected adverse reactions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11530298/"
+      }
+    },
+    {
+      "id": "uro-ev-neuropathy",
+      "cohort": "uro-ev-safety",
+      "endpoint": "Peripheral neuropathy, grouped reactions of any grade",
+      "population": "EV-302, untreated locally advanced or metastatic urothelial carcinoma, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 67
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 14
+        }
+      ],
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Selected adverse reactions, n (%) All grades Grade 3–4 All grades Grade 3–4\nRashc 297 (68) 64 (15) 64 (15) 0\nPeripheral neuropathyd 293 (67) 34 (8) 60 (14) 0",
+        "location": "Table 4, selected adverse reactions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11530298/"
+      }
+    }
+  ],
+  "40795788": [
+    {
+      "id": "uro-ev-orr-eligible",
+      "cohort": "uro-ev-eligible",
+      "endpoint": "Confirmed objective response",
+      "population": "EV-302, measurable disease in the cisplatin-eligible subgroup",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by blinded central review",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 70.8
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 53
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Cisplatin-eligible at enrolment",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Further analyses showed that confirmed ORR by BICR was 70.8% and 53.0% with EV+P and chemotherapy, respectively, for cisplatin-eligible patients (absolute difference, 17.8%; 95% CI, 9.1% to 26.2%) and 63.9% and 34.9% with EV+P and chemotherapy, respectively, for cisplatin-ineligible patients (absolute difference, 29.0%; 95% CI, 19.4% to 38.0%) (Figure 1, Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105544).",
+        "location": "Results, cisplatin eligibility",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12361773/"
+      }
+    },
+    {
+      "id": "uro-ev-orr-ineligible",
+      "cohort": "uro-ev-ineligible",
+      "endpoint": "Confirmed objective response",
+      "population": "EV-302, measurable disease in the cisplatin-ineligible subgroup",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by blinded central review",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab",
+          "percent": 63.9
+        },
+        {
+          "group": "Gemcitabine plus cisplatin or carboplatin",
+          "percent": 34.9
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Cisplatin-ineligible at enrolment",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Further analyses showed that confirmed ORR by BICR was 70.8% and 53.0% with EV+P and chemotherapy, respectively, for cisplatin-eligible patients (absolute difference, 17.8%; 95% CI, 9.1% to 26.2%) and 63.9% and 34.9% with EV+P and chemotherapy, respectively, for cisplatin-ineligible patients (absolute difference, 29.0%; 95% CI, 19.4% to 38.0%) (Figure 1, Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105544).",
+        "location": "Results, cisplatin eligibility",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12361773/"
+      }
+    }
+  ],
+  "37870949": [
+    {
+      "id": "uro-cm901-os",
+      "cohort": "uro-cm901",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 901, cisplatin-eligible randomised chemotherapy substudy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus gemcitabine and cisplatin then nivolumab",
+      "referenceGroup": "Gemcitabine and cisplatin",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 33.6 months, overall survival was longer with nivolumab-combination therapy than with gemcitabine-cisplatin alone (hazard ratio for death, 0.78; 95% confidence interval [CI], 0.63 to 0.96; P = 0.02); the median survival was 21.7 months (95% CI, 18.6 to 26.4) as compared with 18.9 months (95% CI, 14.7 to 22.4), respectively."
+      }
+    },
+    {
+      "id": "uro-cm901-pfs",
+      "cohort": "uro-cm901",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 901, cisplatin-eligible randomised chemotherapy substudy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus gemcitabine and cisplatin then nivolumab",
+      "referenceGroup": "Gemcitabine and cisplatin",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival was also longer with nivolumab-combination therapy than with gemcitabine-cisplatin alone (hazard ratio for progression or death, 0.72; 95% CI, 0.59 to 0.88; P = 0.001)."
+      }
+    },
+    {
+      "id": "uro-cm901-safety",
+      "cohort": "uro-cm901-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "CheckMate 901, cisplatin-eligible randomised chemotherapy substudy, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus gemcitabine and cisplatin then nivolumab",
+          "percent": 61.8
+        },
+        {
+          "group": "Gemcitabine and cisplatin",
+          "percent": 51.7
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Adverse events of any grade that were deemed by the investigator to be related to a trial treatment occurred in 97.4% of the patients in the nivolumab-combination group and in 92.7% of those in the gemcitabine–cisplatin group; the corresponding percentages of patients with adverse events of grade 3 or higher were 61.8% and 51.7% (Table 3).",
+        "location": "Safety, Table 3 discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12314471/"
+      }
+    }
+  ],
+  "32945632": [
+    {
+      "id": "uro-javelin-os-primary",
+      "cohort": "uro-javelin",
+      "endpoint": "Overall survival",
+      "population": "JAVELIN Bladder 100, no progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab and best supportive care",
+      "referenceGroup": "Best supportive care alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 1 year was 71.3% in the avelumab group and 58.4% in the control group (median overall survival, 21.4 months vs. 14.3 months; hazard ratio for death, 0.69; 95% confidence interval [CI], 0.56 to 0.86; P = 0.001)."
+      }
+    },
+    {
+      "id": "uro-javelin-os-positive",
+      "cohort": "uro-javelin-positive",
+      "endpoint": "Overall survival",
+      "population": "JAVELIN Bladder 100, PD-L1-positive by trial assay",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab and best supportive care",
+      "referenceGroup": "Best supportive care alone",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "subgroup": {
+        "definition": "PD-L1 positive by SP263 trial criteria",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Avelumab also significantly prolonged overall survival in the PD-L1-positive population; overall survival at 1 year was 79.1% in the avelumab group and 60.4% in the control group (hazard ratio, 0.56; 95% CI, 0.40 to 0.79; P<0.001)."
+      }
+    },
+    {
+      "id": "uro-javelin-safety",
+      "cohort": "uro-javelin-safety",
+      "endpoint": "Grade 3 or higher adverse events of any cause",
+      "population": "JAVELIN Bladder 100, no progression after first-line platinum chemotherapy, safety analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab and best supportive care",
+          "percent": 47.4
+        },
+        {
+          "group": "Best supportive care alone",
+          "percent": 25.2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of adverse events from any cause was 98.0% in the avelumab group and 77.7% in the control group; the incidence of adverse events of grade 3 or higher was 47.4% and 25.2%, respectively."
+      }
+    }
+  ],
+  "37071838": [
+    {
+      "id": "uro-javelin-os",
+      "cohort": "uro-javelin",
+      "endpoint": "Overall survival",
+      "population": "JAVELIN Bladder 100, no progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab and best supportive care",
+      "referenceGroup": "Best supportive care alone",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "supersedes": "uro-javelin-os-primary",
+      "source": {
+        "section": "full-text",
+        "text": "In the overall population, OS was prolonged with avelumab versus control (Fig 1A); the median OS was 23.8 months (95% CI, 19.9 to 28.8) versus 15.0 months (95% CI, 13.5 to 18.2), respectively (hazard ratio [HR], 0.76 [95% CI, 0.63 to 0.91]; 2-sided P = .0036); 2-year OS rates were 49.8% (95% CI, 44.3 to 55.0) versus 38.4% (95% CI, 33.2 to 43.7), respectively.",
+        "location": "Results, overall survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306435/"
+      }
+    }
+  ]
+}

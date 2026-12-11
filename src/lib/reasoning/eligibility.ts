@@ -29,7 +29,9 @@ const dimensions = [
   "her2LowStatus", "gallbladderSpill", "pdl1Cps", "checkpointEligibility", "her2Expression",
   "nsclcHistology", "mgmtMethylation", "gbmAgeGroup", "gbmSetting", "cnsMetastasisStatus",
   "prostateDiseaseState", "metastaticVolume", "mhspcPresentation", "latitudeRisk", "priorArpi",
-  "priorTaxane", "arpiProgression", "psmaPet", "hrrAlteration", "brafV600",
+  "priorTaxane", "arpiProgression", "psmaPet", "hrrAlteration",
+  "platinumFitness", "urothelialPathology", "urothelialNac", "urothelialMargins",
+  "adjuvantCisplatin", "javelinPdL1", "urothelialFirstLine", "brafV600",
   "melanomaNodalPresentation", "melanomaPrimary", "imdcRisk", "rccHistology",
   "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
 ];

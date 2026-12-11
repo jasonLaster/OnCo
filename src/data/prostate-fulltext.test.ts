@@ -69,4 +69,19 @@ describe("prostate papers read in full", () => {
       ]),
     });
   });
+
+  it("preserves the printed response risk ratios from both niraparib trials", () => {
+    const risks = (pmid: string) => byPmid(pmid).reportedResults?.filter(
+      r => r.kind === "relative-effect" && r.measure === "risk-ratio",
+    );
+    expect(risks("36952634")).toMatchObject([
+      { endpoint: "Objective response", estimate: 2.13 },
+      { endpoint: "Objective response", estimate: 1.86 },
+    ]);
+    expect(risks("41057655")).toHaveLength(6);
+    expect(risks("41057655")).toContainEqual(expect.objectContaining({
+      endpoint: "Objective response", estimate: 0.97,
+      confidenceInterval: { levelPercent: 95, lower: 0.83, upper: 1.15 },
+    }));
+  });
 });

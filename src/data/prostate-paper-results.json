@@ -13412,6 +13412,68 @@
     "text": "D: ORRs in BRCA1/2 subgroup | CR: 17.9 (10 of 56) | 14.6 (7 of 48) | PR: 33.9 (19 of 56) | 16.7 (8 of 48) | RR, 1.86 | Nominal P = .04",
     "location": "Figure 5D (printed labels, transcribed)"
    }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "estimate": 2.13,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "B: ORRs in HRR+ cohort | CR: 21.7 (20 of 92) | 11.0 (9 of 82) | PR: 38.0 (35 of 92) | 17.1 (14 of 82) | RR, 2.13 | Nominal P < .001",
+    "location": "Figure 5B (printed labels, transcribed)"
+   },
+   "context": {
+    "text": "RR, relative risk.",
+    "location": "Figure 5 caption"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR+ cohort"
+   },
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "estimate": 1.86,
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "D: ORRs in BRCA1/2 subgroup | CR: 17.9 (10 of 56) | 14.6 (7 of 48) | PR: 33.9 (19 of 56) | 16.7 (8 of 48) | RR, 1.86 | Nominal P = .04",
+    "location": "Figure 5D (printed labels, transcribed)"
+   },
+   "context": {
+    "text": "RR, relative risk.",
+    "location": "Figure 5 caption"
+   }
   }
  ],
  "37269841": [
@@ -23211,6 +23273,216 @@
     "section": "full-text",
     "location": "Extended Data Table 3 (printed cells, transcribed)",
     "text": "HRR effector | Objective response | 58/76 (76.3) | 58/79 (73.4) | 1.04 (0.87–1.25) | 0.68"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "population": "AMPLITUDE patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.26
+   },
+   "hypothesisTest": {
+    "pValue": 0.73
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "BRCA | Objective response | 48/63 (76.2) | 53/72 (73.6) | 1.04 (0.85–1.26) | 0.73"
+   },
+   "context": {
+    "text": "Value is relative risk."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Confirmed PSA response",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.42
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "BRCA | Confirmed PSA response | 88.5 | 85.7 | 1.03 (0.96–1.12) | 0.42"
+   },
+   "context": {
+    "text": "Value is relative risk. dA PSA response was defined as a decrease of at least 50% from the baseline value."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "population": "AMPLITUDE patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.87,
+    "upper": 1.25
+   },
+   "hypothesisTest": {
+    "pValue": 0.68
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "HRR effector | Objective response | 58/76 (76.3) | 58/79 (73.4) | 1.04 (0.87–1.25) | 0.68"
+   },
+   "context": {
+    "text": "Value is relative risk."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Confirmed PSA response",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "HRR effector gene alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR-altered intention-to-treat population"
+   },
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.94,
+    "upper": 1.09
+   },
+   "hypothesisTest": {
+    "pValue": 0.73
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "HRR effector | Confirmed PSA response | 87.0 | 85.8 | 1.01 (0.94–1.09) | 0.73"
+   },
+   "context": {
+    "text": "Value is relative risk. dA PSA response was defined as a decrease of at least 50% from the baseline value."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "population": "AMPLITUDE patients with measurable disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.83,
+    "upper": 1.15
+   },
+   "hypothesisTest": {
+    "pValue": 0.75
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "ITT | Objective response | 76/106 (71.7) | 81/110 (73.6) | 0.97 (0.83–1.15) | 0.75"
+   },
+   "context": {
+    "text": "Value is relative risk."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Confirmed PSA response",
+   "endpointType": "surrogate",
+   "population": "Men with metastatic castration-sensitive prostate cancer and a homologous recombination repair gene alteration, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "analysis": "exploratory",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.08
+   },
+   "hypothesisTest": {
+    "pValue": 0.57
+   },
+   "multiplicity": {
+    "adjusted": false
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3 (printed risk ratio, transcribed)",
+    "text": "ITT | Confirmed PSA response | 87.6 | 86.2 | 1.02 (0.96–1.08) | 0.57"
+   },
+   "context": {
+    "text": "Value is relative risk. dA PSA response was defined as a decrease of at least 50% from the baseline value."
    }
   }
  ],

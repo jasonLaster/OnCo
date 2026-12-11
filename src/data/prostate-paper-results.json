@@ -38088,7 +38088,7 @@
     "basis": "observed-outcome"
    },
    "endpoint": "Resumption of any hormonal therapy",
-   "assessment": "After suspension and through the data cutoff",
+   "assessment": "After treatment suspension at week 37 and through the data cutoff",
    "groups": [
     {
      "group": "Enzalutamide monotherapy",
@@ -38105,6 +38105,10 @@
     "section": "full-text",
     "location": "Results, Time to Resumption of Any Hormonal Therapy Following Treatment Suspension, Figure 2D",
     "text": "Following suspension of enzalutamide monotherapy (n = 304) or leuprolide alone (n = 240), 279 (91.8%) and 217 (90.4%) patients, respectively, resumed treatment with hormonal therapy. The 5-year rate (95% CI) of remaining free from resumption of any hormonal therapy was 5.6% (3.3-8.8) for enzalutamide monotherapy and 7.8% (4.4-12.3) for leuprolide alone (Figure 2, D). The median (95% CI) time to resumption of any hormonal therapy was shorter for enzalutamide monotherapy (10.5 months [8.9-11.5]) compared with leuprolide alone (16.8 months [14.3-17.1]). Treatment with enzalutamide monotherapy was associated with an increase in the risk of resumption of any hormonal therapy compared with treatment with leuprolide alone (HR 1.66; 95% CI: 1.38-1.98; P < .0001). The time to resumption of any hormonal therapy is defined as a time-to-event end point to account for 8% to 20% of patients who were censored across treatment arms at the data cutoff. This end point is summarized using the Kaplan–Meier method. This differs from the previously published duration of treatment suspension, which was summarized using descriptive statistics without considering censoring.14 In addition, there were a few cases (approximately 5%) in which patients resumed hormonal therapy with treatments other than the study drug reinitiation."
+   },
+   "context": {
+    "location": "Journal of Urology erratum, Figure 2D horizontal axis",
+    "text": "Time since treatment suspension at week 37 due to undetectable PSA (months)"
    }
   },
   {
@@ -38154,7 +38158,12 @@
    "sourceConflict": {
     "location": "Figure 2D, five-year labels and horizontal axis (transcribed)",
     "text": "Figure 2D | Time since randomization (months) | 5-year rate | 7.8% green | 5.6% blue",
-    "note": "The labels’ colors reverse the arm assignment reported in the Results prose and implied by the ordering of the curves at 60 months. The figure axis reads time since randomization. The printed Results rates and intervals are shown here, and the protocol endpoint clock still requires confirmation."
+    "note": "The labels’ colors reverse the arm assignment stated in the Results. The journal erratum supersedes the old axis label and gives week 37 treatment suspension as the time origin. The rates shown here follow the Results."
+   },
+   "endpointDefinition": "Time from treatment suspension at week 37 due to undetectable PSA until resumption of any hormonal therapy",
+   "context": {
+    "location": "Journal of Urology erratum, Figure 2D horizontal axis",
+    "text": "Time since treatment suspension at week 37 due to undetectable PSA (months)"
    }
   },
   {
@@ -38198,7 +38207,12 @@
     "location": "Results, Time to Resumption of Any Hormonal Therapy Following Treatment Suspension, Figure 2D",
     "text": "Following suspension of enzalutamide monotherapy (n = 304) or leuprolide alone (n = 240), 279 (91.8%) and 217 (90.4%) patients, respectively, resumed treatment with hormonal therapy. The 5-year rate (95% CI) of remaining free from resumption of any hormonal therapy was 5.6% (3.3-8.8) for enzalutamide monotherapy and 7.8% (4.4-12.3) for leuprolide alone (Figure 2, D). The median (95% CI) time to resumption of any hormonal therapy was shorter for enzalutamide monotherapy (10.5 months [8.9-11.5]) compared with leuprolide alone (16.8 months [14.3-17.1]). Treatment with enzalutamide monotherapy was associated with an increase in the risk of resumption of any hormonal therapy compared with treatment with leuprolide alone (HR 1.66; 95% CI: 1.38-1.98; P < .0001). The time to resumption of any hormonal therapy is defined as a time-to-event end point to account for 8% to 20% of patients who were censored across treatment arms at the data cutoff. This end point is summarized using the Kaplan–Meier method. This differs from the previously published duration of treatment suspension, which was summarized using descriptive statistics without considering censoring.14 In addition, there were a few cases (approximately 5%) in which patients resumed hormonal therapy with treatments other than the study drug reinitiation."
    },
-   "estimator": "kaplan-meier"
+   "estimator": "kaplan-meier",
+   "endpointDefinition": "Time from treatment suspension at week 37 due to undetectable PSA until resumption of any hormonal therapy",
+   "context": {
+    "location": "Journal of Urology erratum, Figure 2D horizontal axis",
+    "text": "Time since treatment suspension at week 37 due to undetectable PSA (months)"
+   }
   },
   {
    "kind": "relative-effect",
@@ -38236,6 +38250,11 @@
    },
    "model": {
     "type": "cox"
+   },
+   "endpointDefinition": "Time from treatment suspension at week 37 due to undetectable PSA until resumption of any hormonal therapy",
+   "context": {
+    "location": "Journal of Urology erratum, Figure 2D horizontal axis",
+    "text": "Time since treatment suspension at week 37 due to undetectable PSA (months)"
    }
   },
   {

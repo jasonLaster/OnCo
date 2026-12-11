@@ -28,6 +28,10 @@ export const ENDPOINTS = [
   "overall-survival", "event-free-survival", "invasive-disease-free-survival", "disease-free-survival",
   "distant-disease-free-survival", "recurrence-free-survival", "progression-free-survival", "pathologic-complete-response",
   "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
+  // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
+  // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
+  // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
+  "time-to-recurrence", "treatment-received",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

@@ -521,7 +521,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => r.timeScale === undefined || (r.landmark !== "time-not-stated" && r.landmark.unit === "years"), "An attained age is a number of years")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
-   * Median time to an event per group. "not-reached" when fewer than half the group had the event. `estimator` is
+   * Median time to an event per group. "not-reached" when fewer than half the group had the event. "not-estimable"
+   * preserves that distinct wording from the report. `estimator` is
    * "observed" when the median is the middle of a handful of individual times rather than a Kaplan-Meier estimate.
    */
   z.strictObject({
@@ -532,7 +533,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     groups: groups(z.strictObject({
       group: label,
       n: count.optional(),
-      median: z.union([z.number().nonnegative(), notReached]),
+      median: z.union([z.number().nonnegative(), notReached, notEstimable]),
       confidenceInterval: interval(z.union([z.number(), notReached, notEstimable])).optional(),
       range: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() }).optional(),
       /** The quartiles printed around the median. A spread of the observed times, not an interval around the estimate. */

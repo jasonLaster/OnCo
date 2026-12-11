@@ -1,4 +1,4 @@
-import { PaperResultSchema } from "./paper-result";
+import { ANALYSIS_UNITS, PaperResultSchema } from "./paper-result";
 import { z } from "zod";
 import { EVIDENCE_TIERS, KINDS, MACHINE_FAMILIES, PROTOCOL_ACTORS, PROTOCOL_DOMAINS, PROTOCOL_PLACES, STATUSES, TARGET_DISTRIBUTIONS, TARGET_ROLES, TARGET_SPECIFICITIES } from "./kinds";
 import { DATE_PRECISIONS, YEAR_EVENT_GROUPS } from "./year-groups";
@@ -24,6 +24,8 @@ export type { Kind, Status, RelField, TargetRole, EvidenceTier, TargetSpecificit
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD");
+/** A paper's data cutoff, to the day or, as many publications print it, to the month. */
+const paperCutoff = z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, "YYYY-MM or YYYY-MM-DD");
 const url = z.string().url();
 
 export const ExternalLinkSchema = z.object({
@@ -538,11 +540,13 @@ export const PaperSchema = Base.extend({
   authors: z.string(),
   /** Timing of the analysis described in this publication. */
   analysisTiming: z.union([
-    z.object({ dataCutoff: z.iso.date().optional(), medianFollowUpMonths: z.number().nonnegative() }),
+    z.object({ dataCutoff: paperCutoff.optional(), medianFollowUpMonths: z.number().nonnegative() }),
     z.object({
-      dataCutoff: z.iso.date().optional(),
+      dataCutoff: paperCutoff.optional(),
       arms: z.array(z.object({ name: z.string(), medianFollowUpMonths: z.number().nonnegative() })).min(2),
     }),
+    /** A cutoff stated without a median follow-up. Last, and strict, so the arms variant is tried first. */
+    z.strictObject({ dataCutoff: paperCutoff }),
   ]).optional(),
   /** Controlled publication types and registry accessions indexed by PubMed for this article. */
   pubmedIndex: z.object({
@@ -552,8 +556,55 @@ export const PaperSchema = Base.extend({
     registrations: z.array(z.string().regex(/^NCT\d{8}$/)),
     pmcid: z.string().regex(/^PMC\d+$/).optional(),
   }).optional(),
-  paperType: z.enum(["rct", "nonrandomized-trial", "meta-analysis", "observational", "real-world", "basic", "translational", "review", "guideline", "methods"]),
+  /** "computational" is analysis of existing public data with no new samples: a signature built on TCGA and METABRIC. */
+  paperType: z.enum(["rct", "nonrandomized-trial", "meta-analysis", "observational", "real-world", "basic", "translational", "computational", "review", "guideline", "methods"]),
+  /**
+   * What this publication is relative to the study it reports. A biomarker substudy of a randomized trial inherits the
+   * randomization only for the arms; its marker groups were measured, not assigned. The study itself is in `trials`.
+   */
+  studyRole: z.enum(["primary-report", "updated-analysis", "secondary-analysis", "biomarker-substudy", "pooled-analysis"]).optional(),
   reportedResults: z.array(PaperResultSchema).optional(),
+  /** Who was screened, enrolled, analysed and left out, in order, as the publication counts them. */
+  sampleFlow: z.array(z.strictObject({
+    stage: z.string().min(1),
+    n: z.number().int().nonnegative(),
+    unit: z.enum(ANALYSIS_UNITS).optional(),
+    excluded: z.array(z.strictObject({ reason: z.string().min(1), n: z.number().int().positive().optional() })).min(1).optional(),
+  })).min(1).optional(),
+  /** Separate cohorts in one publication, such as a discovery set and a validation set, each with its own size. */
+  cohorts: z.array(z.strictObject({
+    name: z.string().min(1),
+    role: z.enum(["discovery", "training", "validation", "external-validation", "comparison"]),
+    /** The trial, registry or public dataset the cohort comes from. */
+    from: z.string().min(1).optional(),
+    n: z.number().int().positive(),
+    unit: z.enum(ANALYSIS_UNITS).optional(),
+  })).min(2).optional(),
+  /**
+   * The biomarkers the results group patients by, as this publication measured them. The same name can mean different
+   * tests: PD-L1 by 22C3 combined positive score is not PD-L1 by SP142 on immune cells, and a cutoff chosen on the
+   * cohort it is then tested in will look better than it is.
+   */
+  biomarkerDefinitions: z.array(z.strictObject({
+    name: z.string().min(1),
+    /** Assay, platform, antibody clone or vendor test, as printed: "PD-L1 IHC 22C3 pharmDx", "Myriad myChoice HRD". */
+    method: z.string().min(1),
+    specimen: z.string().min(1).optional(),
+    timepoint: z.string().min(1).optional(),
+    /** The positivity rule as printed: "CPS of 10 or more", "HRD score of 42 or more, or a BRCA1/2 mutation". */
+    positivity: z.string().min(1).optional(),
+    /** established: a published or regulatory cutoff; prespecified: fixed in this study's plan; data-derived: chosen from this cohort's results; cohort-percentile: a median, tertile or quartile of this cohort. */
+    cutoffBasis: z.enum(["established", "prespecified", "data-derived", "cohort-percentile"]).optional(),
+  })).min(1).optional(),
+  /** Laboratory models, for preclinical work: what was grown or implanted, and in what. */
+  experimentalModels: z.array(z.strictObject({
+    system: z.enum(["cell-line", "cell-line-xenograft", "patient-derived-xenograft", "syngeneic", "genetically-engineered", "organoid", "ex-vivo-patient-cells"]),
+    name: z.string().min(1),
+    host: z.string().min(1).optional(),
+  })).min(1).optional(),
+  /** Funders as the publication names them, and whether any is a company with an interest in the result. */
+  fundedBy: z.strictObject({ sources: z.array(z.string().min(1)).min(1), industry: z.boolean() }).optional(),
+  dataAvailability: z.enum(["public-repository", "in-supplement", "on-request", "restricted", "not-stated"]).optional(),
   /** The key results, one per item, with the numbers. */
   findings: z.array(z.string()).default([]),
   /** Plain English: what this changes for patients, clinicians or the field. */

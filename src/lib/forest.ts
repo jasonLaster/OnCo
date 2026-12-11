@@ -4,7 +4,8 @@ export const FAMILY_LABEL: Record<string, string> = { os: "Overall survival", pf
 /** Bucket the free-text trial setting into a handful of comparable stages. */
 export function settingClass(setting: string): string {
   const s = setting.toLowerCase();
-  if (/neoadjuvant|perioperative|before surgery|pre-?operative/.test(s)) return "Neoadjuvant or perioperative";
+  // "Post-neoadjuvant" is the setting after neoadjuvant treatment (residual disease), not neoadjuvant itself.
+  if (/(?<!post-?)\bneoadjuvant|perioperative|before surgery|pre-?operative/.test(s)) return "Neoadjuvant or perioperative";
   if (/adjuvant|after surgery|post-?operative|early-stage|early stage|stage i\b|stage ii\b|stage iii\b|resect|localised|localized|consolidation|maintenance after/.test(s)) return "Adjuvant, early stage or consolidation";
   if (/screening|detection|surveillance/.test(s)) return "Screening or detection";
   if (/first-line|\b1l\b|untreated|newly diagnosed|front-line|treatment-na[iï]ve|hormone-sensitive|castration-sensitive/.test(s)) return "First-line advanced";

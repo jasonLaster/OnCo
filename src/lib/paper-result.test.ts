@@ -1,16 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
-import { PaperResultSchema, resultNumbers, type PaperResult } from "./paper-result";
+import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
 import { paperResults } from "../data/paper-results";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
 const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
   paperResults[pmid].find((r): r is Extract<PaperResult, { kind: K }> => r.kind === kind)!;
-
-/** Publications print 0·56 and .006 for 0.56 and 0.006; thin spaces separate digits from units. */
-const numericText = (text: string) => text.normalize("NFKC")
-  .replace(/·/g, ".")
-  .replace(/(^|[^0-9])\.(\d)/g, "$10.$2");
 
 describe("publication results", () => {
   it("preserves each reviewed result in the graph", () => {
@@ -21,12 +16,7 @@ describe("publication results", () => {
   });
 
   it("finds every recorded number in the sentence it was read from", () => {
-    const missing = all.flatMap(({ pmid, r }) => {
-      const text = numericText(r.source.text);
-      return resultNumbers(r)
-        .filter(n => ![String(n), n.toFixed(1), n.toFixed(2), n.toFixed(3)].some(form => text.includes(form)))
-        .map(n => `${pmid} ${r.kind}: ${n}`);
-    });
+    const missing = all.flatMap(({ pmid, r }) => unsourcedNumbers(r).map(n => `${pmid} ${r.kind}: ${n}`));
     expect(missing).toEqual([]);
   });
 
@@ -49,7 +39,7 @@ describe("publication results", () => {
   it("keeps the two co-primary significance decisions distinct", () => {
     const decisions = paperResults["32966830"].map(r => {
       const test = r.kind === "observed-proportion" ? r.hypothesisTest : undefined;
-      return test?.prespecifiedAlpha === undefined ? undefined : test.pValue < test.prespecifiedAlpha;
+      return test?.prespecifiedAlpha === undefined || test.pValue === undefined ? undefined : test.pValue < test.prespecifiedAlpha;
     });
     expect(decisions).toEqual([true, false]);
   });
@@ -64,5 +54,26 @@ describe("publication results", () => {
 
   it("keeps medians that were not reached as a stated value rather than a number", () => {
     expect(pick("32644110", "median-time-to-event").groups.map(g => g.median)).toEqual([32.5, "not-reached"]);
+  });
+
+  it("reads numbers the way publications print them, without inventing any", () => {
+    expect(numericText("six of 13; Twenty-seven; 1,047 specimens; P = 7.1 × 10^-3; r − 0.76")).toBe("6 of 13; 27; 1047 specimens; P = 7.1 0.0071; r -0.76");
+    expect(numericText("one-sided")).not.toContain("2");
+  });
+
+  it("keeps a single group single, and a ratio either between groups or per unit", () => {
+    const hr = pick("35139274", "relative-effect");
+    expect(PaperResultSchema.safeParse({ ...hr, perUnit: "per 10 percentage points" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...hr, group: undefined, referenceGroup: undefined, perUnit: "per 10 percentage points" }).success).toBe(true);
+    const pcr = pick("32966830", "observed-proportion");
+    expect(PaperResultSchema.safeParse({ ...pcr, groupBasis: "single-group" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...pcr, groupBasis: "single-group", groups: [pcr.groups[0]] }).success).toBe(true);
+  });
+
+  it("holds what full texts report beyond counts and ratios", () => {
+    const kinds = new Set(all.map(({ r }) => r.kind));
+    for (const k of ["comparison-test", "interaction-test", "continuous-summary", "correlation", "diagnostic-accuracy"] as const) expect(kinds.has(k), k).toBe(true);
+    // A randomized contrast inside a measured stratum says that the stratum itself was not randomized.
+    expect(all.some(({ r }) => "subgroup" in r && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "measured-characteristic")).toBe(true);
   });
 });

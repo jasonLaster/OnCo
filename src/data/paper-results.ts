@@ -2,6 +2,7 @@ import incidentalGallbladder from "./paper-results-incidental-gallbladder-2026-1
 import { z } from "zod";
 import { PaperResultSchema, type PaperResult } from "@/lib/paper-result";
 import reviewed from "./paper-results.json";
+import metastaticNsclc from "./paper-results-metastatic-nsclc-2026-12.json";
 import lung from "./paper-results-lung.json";
 import ovarianMaintenance from "./paper-results-ovarian-maintenance-2026-12.json";
 import ovarian from "./paper-results-ovarian-2026-12.json";
@@ -25,7 +26,7 @@ import colonAdjuvant from "./paper-results-colon-adjuvant-2026-12.json";
  * Later batches keep their own files; when two slices extract distinct results from a shared foundational paper
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
-const batches: Record<string, unknown[]>[] = [reviewed, lung, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder];
+const batches: Record<string, unknown[]>[] = [reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

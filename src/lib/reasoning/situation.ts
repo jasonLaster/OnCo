@@ -181,6 +181,8 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  /** First-line NSCLC chemotherapy backbones differ by histology. */
+  nsclcHistology: ["non-squamous", "squamous"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -684,6 +684,8 @@ export const PaperSchema = Base.extend({
     }),
     /** A cutoff stated without a median follow-up. Last, and strict, so the arms variant is tried first. */
     z.strictObject({ dataCutoff: paperCutoff, additionalFollowUp: additionalPaperFollowUp }),
+    /** Follow-up printed only in weeks or years with no cutoff. Months are never converted from it. */
+    z.strictObject({ additionalFollowUp: additionalPaperFollowUp.unwrap() }),
   ]).optional(),
   /** Controlled publication types and registry accessions indexed by PubMed for this article. */
   pubmedIndex: z.object({

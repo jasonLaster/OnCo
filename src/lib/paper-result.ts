@@ -492,7 +492,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     estimand: z.enum(["event-free", "cumulative-incidence"]).optional(),
     groups: groups(z.strictObject({
       group: label,
-      /** Stated survival or event-free percentage, or "not-estimable" when a stratum is printed as NE. */
+      /** Stated percentage for the estimand, or "not-estimable" when the publication prints NE. */
       percent: z.union([percent, z.literal("not-estimable")]).optional(),
       /** The same estimate where the publication prints a proportion (0.54) instead. Never converted from one to the other. */
       proportion: probability.optional(),
@@ -663,8 +663,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     clustering: clustering.optional(),
     /** The stratum the correlation was measured in, such as an ancestry-restricted subset of a cohort. */
     subgroup: subgroup.optional(),
-    /** "not-stated" when the publication prints "r = 0.7" without naming the coefficient, or names no coefficient at all. */
-    coefficient: z.enum(["pearson", "spearman", "kendall", "intraclass", "r-squared", "concordance", "cohen-kappa", "not-stated", "cramers-v"]),
+    /**
+     * "not-stated" when the publication prints "r = 0.7" without naming the coefficient, or names no coefficient at all.
+     * "fleiss-kappa" is agreement among more than two readers and "kendall-w" is Kendall's coefficient of concordance
+     * across several raters. Neither is interchangeable with Cohen's two-reader kappa or Kendall's rank correlation.
+     */
+    coefficient: z.enum(["pearson", "spearman", "kendall", "intraclass", "r-squared", "concordance", "cohen-kappa", "fleiss-kappa", "kendall-w", "not-stated", "cramers-v"]),
     value: z.number().min(-1).max(1).optional(),
     /** The direction the publication states: "positively correlated", "inverse correlation", "no correlation". */
     direction: z.enum(["positive", "negative", "none"]).optional(),
@@ -704,7 +708,11 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     development: development.optional(),
     counts: z.strictObject({ truePositive: count, falsePositive: count, falseNegative: count, trueNegative: count }).partial().optional(),
     measures: z.array(z.strictObject({
-      measure: z.enum(["sensitivity", "specificity", "positive-predictive-value", "negative-predictive-value", "accuracy"]),
+      /**
+       * The "percent-agreement" measures compare a test with another test, not with the truth: a publication that
+       * prints positive percent agreement has not shown sensitivity. `referenceStandard` then names the comparator.
+       */
+      measure: z.enum(["sensitivity", "specificity", "positive-predictive-value", "negative-predictive-value", "accuracy", "positive-percent-agreement", "negative-percent-agreement", "overall-percent-agreement"]),
       /** As printed: a percentage (86 percent) or a proportion (0.86). Never converted from one to the other. */
       percent: percent.optional(),
       proportion: probability.optional(),

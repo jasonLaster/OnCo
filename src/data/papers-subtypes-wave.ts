@@ -874,13 +874,13 @@ export const papersSubtypesWave: PaperInput[] = [
   // paper-destiny-crc01-lancet-oncol-2021 merged into paper-siena-destiny-crc01-trastuzumab-deruxtecan-lancet-oncol-2021 on 2026-09-25: see src/data/merged-records.ts.
 
   p({ id: "paper-krystal-1-crc-yaeger-nejm-2023", name: "KRYSTAL-1: adagrasib with or without cetuximab in KRAS G12C-mutated colorectal cancer",
-    tldr: "The KRAS G12C inhibitor adagrasib on its own shrank about one in five previously treated colorectal cancers, but combined with the EGFR antibody cetuximab the response rate rose to nearly half, showing the two drugs are needed together in this disease.",
+    tldr: "The KRAS G12C inhibitor adagrasib on its own shrank about one in five previously treated colorectal cancers, and combined with the EGFR antibody cetuximab it shrank nearly half. The two groups were not randomised, so this is not a direct comparison.",
     summary: "Phase 1/2 study including 44 patients with KRAS G12C-mutated metastatic colorectal cancer treated with adagrasib alone and 32 treated with adagrasib plus cetuximab, all heavily pretreated.\n\nObjective response was 19 percent with monotherapy (median progression-free survival 5.6 months) and 46 percent with the combination (median progression-free survival 6.9 months, median overall survival 13.4 months).",
     journal: "New England Journal of Medicine", year: 2023, doi: "10.1056/NEJMoa2212419", pmid: "36546659",
-    authors: "Yaeger R, Weiss J, Pelster MS, et al.", paperType: "observational", participants: 76, changedPractice: true,
+    authors: "Yaeger R, Weiss J, Pelster MS, et al.", paperType: "nonrandomized-trial", participants: 76, changedPractice: true,
     findings: ["Objective response 19 percent with adagrasib alone vs 46 percent with adagrasib plus cetuximab.", "Median overall survival 13.4 months with the combination."],
-    whatItMeans: "Adagrasib plus cetuximab received US accelerated approval on 21 June 2024 for previously treated KRAS G12C colorectal cancer, and that indication was removed from the US label in August 2026; sotorasib plus panitumumab remains approved. Monotherapy is not enough because EGFR signalling reactivates the pathway.",
-    caveats: ["Small single-arm cohorts.", "Responses are shorter than in KRAS G12C lung cancer."],
+    whatItMeans: "Adagrasib plus cetuximab received US accelerated approval on 21 June 2024 for previously treated KRAS G12C colorectal cancer, and that indication was removed from the US label in August 2026; sotorasib plus panitumumab remains approved. The reason for adding cetuximab is that EGFR signalling can switch the pathway back on when KRAS G12C is blocked alone.",
+    caveats: ["Small cohorts."],
     links: [{ label: "N Engl J Med 2023", url: "https://doi.org/10.1056/NEJMoa2212419" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/36546659/" }],
     cancers: ["kras-g12c-colorectal"], drugs: ["adagrasib", "cetuximab"], journals: ["nejm"], people: ["rona-yaeger"] }),
 

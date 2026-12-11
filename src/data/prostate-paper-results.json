@@ -19402,6 +19402,9 @@
  ],
  "39293462": [
   {
+   "id": "psmafore-rpfs-primary",
+   "cohort": "psmafore-itt",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival",
@@ -19464,6 +19467,10 @@
    }
   },
   {
+   "id": "psmafore-rpfs-updated",
+   "cohort": "psmafore-itt",
+   "supersedes": "psmafore-rpfs-primary",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival, updated",
@@ -40604,6 +40611,9 @@
  ],
  "38043558": [
   {
+   "id": "therap-os-rmst",
+   "cohort": "therap-itt",
+   "timeOrigin": "randomization",
    "kind": "restricted-mean-time",
    "population": "Men with post-docetaxel mCRPC eligible by both PSMA and FDG PET in TheraP",
    "groupBasis": "assigned-treatment",
@@ -45395,6 +45405,10 @@
    }
   },
   {
+   "id": "chaarted-os-10y",
+   "cohort": "chaarted-itt",
+   "supersedes": "chaarted-os-2018",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "CHAARTED randomized population with metastatic hormone-sensitive prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -45564,6 +45578,9 @@
    }
   },
   {
+   "id": "chaarted-os-synchronous-low-volume-10y",
+   "cohort": "chaarted-synchronous-low-volume",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "CHAARTED randomized population with metastatic hormone-sensitive prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -45738,6 +45755,9 @@
    }
   },
   {
+   "id": "chaarted-os-metachronous-low-volume-10y",
+   "cohort": "chaarted-metachronous-low-volume",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "CHAARTED randomized population with metastatic hormone-sensitive prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -45825,6 +45845,10 @@
    }
   },
   {
+   "id": "chaarted-os-high-volume-10y",
+   "cohort": "chaarted-high-volume",
+   "supersedes": "chaarted-os-high-volume-2018",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "CHAARTED randomized population with metastatic hormone-sensitive prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -48161,6 +48185,9 @@
  ],
  "40680993": [
   {
+   "id": "psmafore-os-final",
+   "cohort": "psmafore-itt",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "PSMA-positive taxane-naive metastatic castration-resistant prostate cancer after one ARPI",
    "groupBasis": "assigned-treatment",
@@ -48486,6 +48513,9 @@
    }
   },
   {
+   "id": "psmafore-os-crossover-adjusted",
+   "cohort": "psmafore-itt",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "population": "PSMA-positive taxane-naive metastatic castration-resistant prostate cancer after one ARPI",
    "groupBasis": "assigned-treatment",

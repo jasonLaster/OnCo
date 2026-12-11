@@ -1,7 +1,8 @@
 import type { EntityInput, PaperInput, RoadmapInput } from "@/lib/schema";
 import type { Spike } from "./index";
 import { localisedPilotPapers } from "./prostate-localised-papers";
-import { PROSTATE } from "./prostate-evidence-shared";
+import { metastaticPilotPapers } from "./metastatic-prostate-papers";
+import { PROSTATE, pubmed } from "./prostate-evidence-shared";
 import { prostateAndrogenPapers, prostateArpiPapers, prostateChemotherapyPapers, prostateSchedulePapers } from "./prostate-evidence-papers-hormonal";
 import { prostateImagingPapers, prostateLocalisedPapers, prostatePolicyPapers, prostatePsaPapers, prostateRiskPapers, prostateScreeningTrialPapers } from "./prostate-evidence-papers-screening";
 import { prostateDnaRepairPapers, prostateGenomePapers, prostateResistancePapers } from "./prostate-evidence-papers-genomics";
@@ -36,6 +37,7 @@ import { PROSTATE_IDEAS, prostateIdeas, prostateRoadmap } from "./prostate-evide
 
 export const prostateEvidencePapers: PaperInput[] = [
   ...localisedPilotPapers,
+  ...metastaticPilotPapers,
   ...prostateAndrogenPapers, ...prostateChemotherapyPapers, ...prostateArpiPapers, ...prostateSchedulePapers,
   ...prostatePsaPapers, ...prostateScreeningTrialPapers, ...prostatePolicyPapers, ...prostateLocalisedPapers,
   ...prostateImagingPapers, ...prostateRiskPapers,
@@ -82,12 +84,12 @@ const backlinkSupplements: Spike["supplements"] = [
   { id: "paper-chaarted-nejm-2015", cancers: [PROSTATE], related: [ROADMAP, "paper-gravis-getug-afu-15-docetaxel-lancet-oncol-2013", "paper-vale-stopcap-docetaxel-bisphosphonates-lancet-oncol-2016", "paper-tannock-tax-327-docetaxel-prednisone-nejm-2004"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-stampede-lancet-2016", cancers: [PROSTATE], related: [ROADMAP, "paper-gravis-getug-afu-15-docetaxel-lancet-oncol-2013", "paper-vale-stopcap-docetaxel-bisphosphonates-lancet-oncol-2016"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-latitude-nejm-2017", cancers: [PROSTATE], related: [ROADMAP, "paper-attard-abiraterone-phase-1-cyp17-jco-2008"] } satisfies { id: string } & Partial<PaperInput>,
-  { id: "paper-stampede-abiraterone-nejm-2017", cancers: [PROSTATE], related: [ROADMAP, "paper-vale-stopcap-docetaxel-bisphosphonates-lancet-oncol-2016"] } satisfies { id: string } & Partial<PaperInput>,
+  { id: "paper-stampede-abiraterone-nejm-2017", pmid: "28578639", trials: ["stampede"], cancers: [PROSTATE], related: [ROADMAP, "paper-vale-stopcap-docetaxel-bisphosphonates-lancet-oncol-2016"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-profound-nejm-2020", cancers: [PROSTATE], related: [ROADMAP, "paper-mateo-toparp-a-olaparib-dna-repair-nejm-2015", "paper-fizazi-triton3-rucaparib-nejm-2023", PROSTATE_IDEAS.hrrTiming] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-propel-lancet-oncol-2023", cancers: [PROSTATE], related: [ROADMAP, "paper-mateo-toparp-a-olaparib-dna-repair-nejm-2015", PROSTATE_IDEAS.hrrTiming] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-talapro-2-lancet-2023", cancers: [PROSTATE], related: [ROADMAP, "paper-fizazi-triton3-rucaparib-nejm-2023", PROSTATE_IDEAS.hrrTiming] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-magnitude-j-clin-oncol-2023", cancers: [PROSTATE], related: [ROADMAP, "paper-chung-comprehensive-genomic-profiling-prostate-jco-po-2019", PROSTATE_IDEAS.hrrTiming] } satisfies { id: string } & Partial<PaperInput>,
-  { id: "paper-vision-nejm-2021", cancers: [PROSTATE], related: [ROADMAP, "paper-therap-lancet-2021", PROSTATE_IDEAS.sequence] } satisfies { id: string } & Partial<PaperInput>,
+  { id: "paper-vision-nejm-2021", pmid: "34161051", links: [pubmed("34161051")], cancers: [PROSTATE], related: [ROADMAP, "paper-therap-lancet-2021", PROSTATE_IDEAS.sequence] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-therap-lancet-2021", cancers: [PROSTATE], related: [ROADMAP, "paper-de-bono-tropic-cabazitaxel-lancet-2010", PROSTATE_IDEAS.sequence] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-propsma-hofman-lancet-2020", cancers: [PROSTATE], related: [ROADMAP] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-beltran-nepc-divergent-evolution-nat-med-2016", cancers: [PROSTATE], related: [ROADMAP, "paper-mu-sox2-lineage-plasticity-science-2017", PROSTATE_IDEAS.plasticity] } satisfies { id: string } & Partial<PaperInput>,

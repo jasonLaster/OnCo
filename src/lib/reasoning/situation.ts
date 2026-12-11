@@ -181,6 +181,23 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  // Metastatic prostate cancer. A dimension left open counts both values.
+  prostateDiseaseState: ["mhspc", "mcrpc"],
+  /** CHAARTED volume: visceral metastases or four or more bone metastases with one beyond the spine and pelvis. */
+  metastaticVolume: ["high", "low"],
+  /** Metastatic at first diagnosis, or after earlier treatment of localised disease. */
+  mhspcPresentation: ["de-novo", "metachronous"],
+  /** LATITUDE high risk: two or more of Gleason 8 or more, three or more bone lesions, measurable visceral metastasis. */
+  latitudeRisk: ["high", "low"],
+  /** Abiraterone, enzalutamide, apalutamide or darolutamide already given, in any setting. */
+  priorArpi: ["given", "not-given"],
+  priorTaxane: ["given", "not-given"],
+  /** How soon the last androgen receptor pathway inhibitor failed. CARD required 12 months or less. */
+  arpiProgression: ["within-12-months", "after-12-months"],
+  /** PSMA PET as each trial read it. VISION used 68Ga-PSMA-11. TheraP also excluded FDG-discordant disease. */
+  psmaPet: ["positive", "negative"],
+  /** PROfound cohort A was BRCA1, BRCA2 or ATM. Cohort B had one of twelve other repair genes. */
+  hrrAlteration: ["brca1-brca2-atm", "other-hrr", "none-detected"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

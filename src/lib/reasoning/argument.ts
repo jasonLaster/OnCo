@@ -46,6 +46,8 @@ export const ENDPOINTS = [
   "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
   // Death from the index cancer excludes other causes. Port-site deposits are specific to surgical access sites.
   "disease-specific-survival", "port-site-metastasis",
+  // Metastatic prostate cancer. Imaging-based progression includes death. A PSA fall is a surrogate.
+  "radiographic-progression-free-survival", "psa-response",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

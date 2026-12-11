@@ -86,6 +86,15 @@ export const DIMENSIONS = {
   stagingEdition: ["ajcc-7", "ajcc-8"],
   /** Platinum-based adjuvant chemotherapy after resection, before the treatment the statement is about. */
   adjuvantChemotherapy: ["given", "not-given"],
+  /**
+   * Positive axillary lymph nodes counted at surgery (pN, or ypN after neoadjuvant treatment). Added for the adjuvant
+   * CDK4/6 slice: monarchE, NATALEE and PALLAS draw their risk groups on the node count, not on stage alone.
+   */
+  axillaryNodes: ["none", "1-3", "4-or-more"],
+  /** Ki-67 index of the primary tumour, at the 20% cut monarchE used for its cohort 2 and its Ki-67 analyses. */
+  ki67: ["below-20-percent", "20-percent-or-more"],
+  /** Histologic grade of the primary tumour: monarchE's cohort 1 admits one to three nodes only with grade 3 (or a tumour of 5 cm or more). */
+  histologicGrade: ["1", "2", "3"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

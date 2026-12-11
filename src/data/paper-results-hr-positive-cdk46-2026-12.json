@@ -1,0 +1,2080 @@
+{
+ "32954927": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2020",
+   "cohort": "monarche-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a preplanned efficacy interim analysis, among 5,637 randomly assigned patients, 323 IDFS events were observed in the intent-to-treat population. Abemaciclib plus ET demonstrated superior IDFS versus ET alone (P = .01; hazard ratio, 0.75; 95% CI, 0.60 to 0.93), with 2-year IDFS rates of 92.2% versus 88.7%, respectively."
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 323,
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "context": {
+    "text": "The primary end point was invasive disease-free survival (IDFS) per the Standardized Definitions for Efficacy End Points in Adjuvant Breast Cancer Trials (STEEP) criteria17 and was measured from the date of randomization to the date of first occurrence of ipsilateral invasive breast tumor recurrence, local/regional invasive breast cancer recurrence, distant recurrence, death attributable to any cause, contralateral invasive breast cancer, or second primary nonbreast invasive cancer.",
+    "location": "Methods"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-2y-itt-2020",
+   "cohort": "monarche-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 92.2
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 88.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a preplanned efficacy interim analysis, among 5,637 randomly assigned patients, 323 IDFS events were observed in the intent-to-treat population. Abemaciclib plus ET demonstrated superior IDFS versus ET alone (P = .01; hazard ratio, 0.75; 95% CI, 0.60 to 0.93), with 2-year IDFS rates of 92.2% versus 88.7%, respectively."
+   },
+   "analysis": "interim",
+   "context": {
+    "text": "The primary end point was invasive disease-free survival (IDFS) per the Standardized Definitions for Efficacy End Points in Adjuvant Breast Cancer Trials (STEEP) criteria17 and was measured from the date of randomization to the date of first occurrence of ipsilateral invasive breast tumor recurrence, local/regional invasive breast cancer recurrence, distant recurrence, death attributable to any cause, contralateral invasive breast cancer, or second primary nonbreast invasive cancer.",
+    "location": "Methods"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "monarche-abemaciclib-ae-discontinuation-2020",
+   "cohort": "monarche-safety",
+   "endpoint": "Discontinuation of abemaciclib because of adverse events",
+   "endpointType": "safety",
+   "population": "Patients in the abemaciclib arm who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the 2-year treatment period, at the interim analysis",
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "numerator": 463,
+     "denominator": 2791
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "A total of 5,591 patients (2,791 in the abemaciclib arm and 2,800 in the control arm) were included in the safety analysis. The median duration of ET was approximately 15 months in each arm. The median duration of abemaciclib was 14 months. Abemaciclib dose adjustments due to AEs occurred in 1,901 patients (68.1%), with 56.9% having dose omissions and 41.2% having reductions. In the abemaciclib arm, 463 patients (16.6%) discontinued abemaciclib because of AEs, of whom 306 remained on ET when abemaciclib was discontinued.",
+    "location": "Results, Safety"
+   }
+  }
+ ],
+ "34656740": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2021-primary",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.87
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the primary outcome analysis, with 19 months median follow-up time, abemaciclib + ET resulted in a 29% reduction in the risk of developing an IDFS event [hazard ratio (HR) = 0.71, 95% confidence interval (CI) 0.58-0.87; nominal P = 0.0009]."
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-idfs-hr-itt-2020",
+   "hypothesisTest": {
+    "pValue": 0.0009,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 19,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2021-followup",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.82
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the additional follow-up analysis, with 27 months median follow-up and 90% of patients off treatment, IDFS (HR = 0.70, 95% CI 0.59-0.82; nominal P < 0.0001) and DRFS (HR = 0.69, 95% CI 0.57-0.83; nominal P < 0.0001) benefit was maintained."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-idfs-hr-itt-2021-primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 27,
+    "unit": "months"
+   }
+  }
+ ],
+ "35653145": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-nac-2022",
+   "cohort": "monarche-nac",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE patients who received neoadjuvant chemotherapy before enrolment (node-positive, high-risk, hormone receptor-positive, HER2-negative)",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In this subgroup, treatment with abemaciclib and ET demonstrated clinically meaningful benefit in IDFS (hazard ratio, 0.61; 95% CI, 0.47-0.80) and DRFS (hazard ratio, 0.61; 95% CI, 0.46-0.81), which corresponded with an absolute improvement of 6.6% in 2-year IDFS rates and 6.7% in 2-year DRFS rates."
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Neoadjuvant chemotherapy before enrolment (a stratification factor)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE intention-to-treat population"
+   },
+   "context": {
+    "text": "Prior chemotherapy (NAC vs adjuvant vs none) was a stratification factor in monarchE, and and a prespecified exploratory analysis included outcomes in patients who received NAC. The data presented in this article are from the primary outcome analysis (395 invasive disease-free survival [IDFS] events; cutoff date, July 8, 2020; median follow-up 19 months [IQR, 15.6-23.9 months])."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-2y-event-nac-vs-itt-control",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival event (recurrence) by 2 years, endocrine therapy arm",
+   "endpointType": "clinical",
+   "population": "monarchE endocrine-therapy-alone arm: patients who had neoadjuvant chemotherapy against the whole intention-to-treat control arm",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Endocrine therapy alone, neoadjuvant chemotherapy subgroup",
+     "percent": 19
+    },
+    {
+     "group": "Endocrine therapy alone, intention-to-treat",
+     "percent": 11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "In this prespecified analysis of the monarchE randomized clinical trial, patients who received NAC had a poorer prognosis than the monarchE intent-to-treat population, as suggested by the higher risk of recurrence at 2 years (19% vs 11% in the control arms).",
+    "location": "Discussion"
+   },
+   "estimand": "cumulative-incidence",
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-nac-ypn-1-3-2022",
+   "cohort": "monarche-nac-ypn-1-3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE patients who received neoadjuvant chemotherapy and had one to three positive axillary nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 1.23
+   },
+   "source": {
+    "section": "full-text",
+    "text": "1-3 | NA | NA | 0.73 (0.43-1.23) | NA | NA | 0.76 (0.44-1.33) | Patients, No. | 334 | 340 | NA | 334 | 340 | NA | Events, No. | 24 | 33 | NA | 22 | 29 | NA | 2-Year rates | 90.8 | 87.6 | NA | 92.1 | 89 | NA |",
+    "location": "Table (IDFS and DRFS Based on Tumor Size in Patients Who Received NAC), rows by number of positive nodes assessed at surgery after NAC"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "One to three positive axillary nodes at surgery after neoadjuvant chemotherapy",
+    "basis": "observed-outcome",
+    "containedIn": "monarchE neoadjuvant chemotherapy subgroup"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-2y-nac-ypn-1-3-2022",
+   "cohort": "monarche-nac-ypn-1-3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE patients who received neoadjuvant chemotherapy and had one to three positive axillary nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 90.8
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 87.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "1-3 | NA | NA | 0.73 (0.43-1.23) | NA | NA | 0.76 (0.44-1.33) | Patients, No. | 334 | 340 | NA | 334 | 340 | NA | Events, No. | 24 | 33 | NA | 22 | 29 | NA | 2-Year rates | 90.8 | 87.6 | NA | 92.1 | 89 | NA |",
+    "location": "Table (IDFS and DRFS Based on Tumor Size in Patients Who Received NAC), rows by number of positive nodes assessed at surgery after NAC"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "One to three positive axillary nodes at surgery after neoadjuvant chemotherapy",
+    "basis": "observed-outcome",
+    "containedIn": "monarchE neoadjuvant chemotherapy subgroup"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-nac-ypn-4plus-2022",
+   "cohort": "monarche-nac-ypn-4plus",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE patients who received neoadjuvant chemotherapy and had four or more positive axillary nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.81
+   },
+   "source": {
+    "section": "full-text",
+    "text": "≥4 | NA | NA | 0.57 (0.41-0.81) | NA | NA | 0.57 (0.39-0.83) | Patients, No. | 521 | 516 | NA | 521 | 516 | NA | Events, No. | 51 | 87 | NA | 42 | 73 | NA | 2-Year rates | 85.1 | 77.2 | NA | 87.7 | 79.7 | NA |",
+    "location": "Table (IDFS and DRFS Based on Tumor Size in Patients Who Received NAC), rows by number of positive nodes assessed at surgery after NAC"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Four or more positive axillary nodes at surgery after neoadjuvant chemotherapy",
+    "basis": "observed-outcome",
+    "containedIn": "monarchE neoadjuvant chemotherapy subgroup"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-2y-nac-ypn-4plus-2022",
+   "cohort": "monarche-nac-ypn-4plus",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE patients who received neoadjuvant chemotherapy and had four or more positive axillary nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 85.1
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 77.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "≥4 | NA | NA | 0.57 (0.41-0.81) | NA | NA | 0.57 (0.39-0.83) | Patients, No. | 521 | 516 | NA | 521 | 516 | NA | Events, No. | 51 | 87 | NA | 42 | 73 | NA | 2-Year rates | 85.1 | 77.2 | NA | 87.7 | 79.7 | NA |",
+    "location": "Table (IDFS and DRFS Based on Tumor Size in Patients Who Received NAC), rows by number of positive nodes assessed at surgery after NAC"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Four or more positive axillary nodes at surgery after neoadjuvant chemotherapy",
+    "basis": "observed-outcome",
+    "containedIn": "monarchE neoadjuvant chemotherapy subgroup"
+   }
+  }
+ ],
+ "35337972": [
+  {
+   "kind": "reported-percentage",
+   "id": "monarche-grade3plus-ae-2022",
+   "cohort": "monarche-safety",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "monarchE patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 27 months",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 49.7
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 16.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The addition of abemaciclib to ET resulted in higher incidence of grade ≥3 AEs (49.7% versus 16.3% with ET alone), predominantly laboratory cytopenias [e.g. neutropenia (19.6%)] without clinical complications."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "monarche-ae-discontinuation-2022",
+   "cohort": "monarche-safety",
+   "endpoint": "Discontinuation of abemaciclib and/or endocrine therapy because of adverse events",
+   "endpointType": "safety",
+   "population": "Patients in the abemaciclib arm of the monarchE safety population",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 27 months",
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 18.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Discontinuation of abemaciclib and/or ET due to AEs occurred in 18.5% of patients, mainly due to grade 1/2 AEs (66.8%). AEs were managed with comedications (e.g. antidiarrheals), abemaciclib dose holds (61.7%), and/or dose reductions (43.4%)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "monarche-vte-2022",
+   "cohort": "monarche-safety",
+   "endpoint": "Venous thromboembolic events",
+   "endpointType": "safety",
+   "population": "monarchE patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 27 months",
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 2.5
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 0.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Venous thromboembolic events (VTEs) were higher with abemaciclib + ET (2.5%) versus ET (0.6%); in the abemaciclib arm, increased VTE risk was observed with tamoxifen versus aromatase inhibitors (4.3% versus 1.8%)."
+   }
+  }
+ ],
+ "36493792": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2023",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.664,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.578,
+    "upper": 0.762
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 42 months (IQR 37-47), median invasive disease-free survival was not reached in either group and the invasive disease-free survival benefit previously reported was sustained: HR 0·664 (95% CI 0·578-0·762, nominal p<0·0001)."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-idfs-hr-itt-2021-followup",
+   "context": {
+    "text": "This was a prespecified overall survival interim analysis planned to occur 2 years after the primary outcome analysis for invasive disease-free survival."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-4y-itt-2023",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 85.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 84.2,
+      "upper": 87.3
+     }
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 79.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 77.5,
+      "upper": 81.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At 4 years, the absolute difference in invasive disease-free survival between the groups was 6·4% (85·8% [95% CI 84·2-87·3] in the abemaciclib plus endocrine therapy group vs 79·4% [77·5-81·1] in the endocrine therapy alone group)."
+   },
+   "difference": {
+    "percentagePoints": 6.4
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-os-hr-itt-2023",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.929,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.748,
+    "upper": 1.153
+   },
+   "source": {
+    "section": "abstract",
+    "text": "157 (5·6%) of 2808 patients in the abemaciclib plus endocrine therapy group died compared with 173 (6·1%) of 2829 patients in the endocrine therapy alone group (HR 0·929, 95% CI 0·748-1·153; p=0·50)."
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.5,
+    "relation": "equal"
+   },
+   "context": {
+    "text": "This was a prespecified overall survival interim analysis planned to occur 2 years after the primary outcome analysis for invasive disease-free survival."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "monarche-diarrhoea-grade3-4-2023",
+   "cohort": "monarche-safety",
+   "endpoint": "Grade 3-4 diarrhoea",
+   "endpointType": "safety",
+   "population": "monarchE patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 42 months",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "numerator": 218,
+     "denominator": 2791
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "numerator": 6,
+     "denominator": 2800
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3-4 adverse events were neutropenia (in 548 [19·6%] of 2791 patients receiving abemaciclib plus endocrine therapy vs 24 [0·9%] of 2800 patients in the endocrine therapy alone group), leukopenia (318 [11·4%] vs 11 [0·4%]), and diarrhoea (218 [7·8%] vs six [0·2%])."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "monarche-neutropenia-grade3-4-2023",
+   "cohort": "monarche-safety",
+   "endpoint": "Grade 3-4 neutropenia",
+   "endpointType": "safety",
+   "population": "monarchE patients who received at least one dose of study treatment",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 42 months",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "numerator": 548,
+     "denominator": 2791
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "numerator": 24,
+     "denominator": 2800
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3-4 adverse events were neutropenia (in 548 [19·6%] of 2791 patients receiving abemaciclib plus endocrine therapy vs 24 [0·9%] of 2800 patients in the endocrine therapy alone group), leukopenia (318 [11·4%] vs 11 [0·4%]), and diarrhoea (218 [7·8%] vs six [0·2%])."
+   }
+  }
+ ],
+ "38194616": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2024",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.599,
+    "upper": 0.772
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the intent-to-treat population, with a median follow-up of 54 months, the benefit of abemaciclib was sustained with hazard ratios of 0.680 (95% CI, 0.599 to 0.772) for IDFS and 0.675 (95% CI, 0.588 to 0.774) for DRFS."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-idfs-hr-itt-2023"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-5y-itt-2024",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 83.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 82,
+      "upper": 85.1
+     }
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 76,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74.1,
+      "upper": 77.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "IDFS | No. of events, No. | 407 | 585 | 382 | 553 | 176 | 251 | 116 | 171 | 25 | 32 | Five-year event rate, % (95% CI) | 83.6 (82 to 85.1) | 76 (74.1 to 77.8) | 83.2 (81.5 to 84.7) | 75.3 (73.4 to 77.2) | 81 (78.1 to 83.4) | 72 (68.7 to 75) | 86.3 (83.6 to 88.6) | 80.2 (77.2 to 82.9) | — | — | HR (95% CI) | 0.680 (0.599 to 0.772) | 0.670 (0.588 to 0.764) | 0.643 (0.530 to 0.781) | 0.662 (0.522 to 0.839) | 0.827 (0.484 to 1.414) |",
+    "location": "Table 1 (Summary of Efficacy Results), IDFS rows; the row labelled 'Five-year event rate' gives the invasive disease-free survival rate"
+   },
+   "context": {
+    "text": "Efficacy Result | ITT | Cohort 1 | Cohort 1 Ki-67–High | Cohort 1 Ki-67–Low | Cohort 2 |",
+    "location": "Table 1 column order"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-os-hr-itt-2024",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.903,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.749,
+    "upper": 1.088
+   },
+   "source": {
+    "section": "full-text",
+    "text": "While fewer deaths were noted in the abemaciclib plus ET arm compared with the ET-alone arm, the difference in OS did not reach statistical significance (HR, 0.903 [95% CI, 0.749 to 1.088]; P = .284; Fig 1C).",
+    "location": "Results"
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-os-hr-itt-2023",
+   "hypothesisTest": {
+    "pValue": 0.284,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-cohort1-2024",
+   "cohort": "monarche-cohort-1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE cohort 1: four or more positive axillary nodes, or one to three with grade 3 disease or tumour 5 cm or larger",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.588,
+    "upper": 0.764
+   },
+   "source": {
+    "section": "full-text",
+    "text": "IDFS | No. of events, No. | 407 | 585 | 382 | 553 | 176 | 251 | 116 | 171 | 25 | 32 | Five-year event rate, % (95% CI) | 83.6 (82 to 85.1) | 76 (74.1 to 77.8) | 83.2 (81.5 to 84.7) | 75.3 (73.4 to 77.2) | 81 (78.1 to 83.4) | 72 (68.7 to 75) | 86.3 (83.6 to 88.6) | 80.2 (77.2 to 82.9) | — | — | HR (95% CI) | 0.680 (0.599 to 0.772) | 0.670 (0.588 to 0.764) | 0.643 (0.530 to 0.781) | 0.662 (0.522 to 0.839) | 0.827 (0.484 to 1.414) |",
+    "location": "Table 1 (Summary of Efficacy Results), IDFS rows; the row labelled 'Five-year event rate' gives the invasive disease-free survival rate"
+   },
+   "context": {
+    "text": "Cohort 1 (n = 5,120 [91%]) included patients with either at least four positive pathologic axillary lymph nodes (pALNs) or one to three pALNs with additional high-risk features of either grade 3 disease or tumor ≥5 cm."
+   },
+   "subgroup": {
+    "definition": "Cohort 1 (enrolment cohort defined by nodes, grade and size)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE intention-to-treat population"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-cohort2-2024",
+   "cohort": "monarche-cohort-2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE cohort 2: one to three positive axillary nodes and central Ki-67 of 20% or more, without the cohort 1 features",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.827,
+   "confidenceInterval": {
+    "lower": 0.484,
+    "upper": 1.414
+   },
+   "source": {
+    "section": "full-text",
+    "text": "IDFS | No. of events, No. | 407 | 585 | 382 | 553 | 176 | 251 | 116 | 171 | 25 | 32 | Five-year event rate, % (95% CI) | 83.6 (82 to 85.1) | 76 (74.1 to 77.8) | 83.2 (81.5 to 84.7) | 75.3 (73.4 to 77.2) | 81 (78.1 to 83.4) | 72 (68.7 to 75) | 86.3 (83.6 to 88.6) | 80.2 (77.2 to 82.9) | — | — | HR (95% CI) | 0.680 (0.599 to 0.772) | 0.670 (0.588 to 0.764) | 0.643 (0.530 to 0.781) | 0.662 (0.522 to 0.839) | 0.827 (0.484 to 1.414) |",
+    "location": "Table 1 (Summary of Efficacy Results), IDFS rows; the row labelled 'Five-year event rate' gives the invasive disease-free survival rate"
+   },
+   "context": {
+    "text": "Cohort 2 (n = 517 [9%]) included patients with one to three positive pALNs and central Ki-67 ≥ 20%."
+   },
+   "nAnalysed": 517,
+   "subgroup": {
+    "definition": "Cohort 2 (enrolment cohort defined by central Ki-67)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE intention-to-treat population"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-cohort1-ki67-high-2024",
+   "cohort": "monarche-cohort-1-ki67-high",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE cohort 1 with central Ki-67 of 20% or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.643,
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.781
+   },
+   "source": {
+    "section": "full-text",
+    "text": "IDFS | No. of events, No. | 407 | 585 | 382 | 553 | 176 | 251 | 116 | 171 | 25 | 32 | Five-year event rate, % (95% CI) | 83.6 (82 to 85.1) | 76 (74.1 to 77.8) | 83.2 (81.5 to 84.7) | 75.3 (73.4 to 77.2) | 81 (78.1 to 83.4) | 72 (68.7 to 75) | 86.3 (83.6 to 88.6) | 80.2 (77.2 to 82.9) | — | — | HR (95% CI) | 0.680 (0.599 to 0.772) | 0.670 (0.588 to 0.764) | 0.643 (0.530 to 0.781) | 0.662 (0.522 to 0.839) | 0.827 (0.484 to 1.414) |",
+    "location": "Table 1 (Summary of Efficacy Results), IDFS rows (columns: ITT | Cohort 1 | Cohort 1 Ki-67-High | Cohort 1 Ki-67-Low | Cohort 2)"
+   },
+   "context": {
+    "text": "Higher IDFS and DRFS event rates were observed in patients with Ki-67 ≥ 20% tumors, but treatment benefit was consistent across Ki-67 subgroups (Table 1 and Appendix Fig A5).",
+    "location": "Results"
+   },
+   "subgroup": {
+    "definition": "Central Ki-67 of 20% or more within cohort 1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE cohort 1"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-cohort1-ki67-low-2024",
+   "cohort": "monarche-cohort-1-ki67-low",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "monarchE cohort 1 with central Ki-67 below 20%",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.662,
+   "confidenceInterval": {
+    "lower": 0.522,
+    "upper": 0.839
+   },
+   "source": {
+    "section": "full-text",
+    "text": "IDFS | No. of events, No. | 407 | 585 | 382 | 553 | 176 | 251 | 116 | 171 | 25 | 32 | Five-year event rate, % (95% CI) | 83.6 (82 to 85.1) | 76 (74.1 to 77.8) | 83.2 (81.5 to 84.7) | 75.3 (73.4 to 77.2) | 81 (78.1 to 83.4) | 72 (68.7 to 75) | 86.3 (83.6 to 88.6) | 80.2 (77.2 to 82.9) | — | — | HR (95% CI) | 0.680 (0.599 to 0.772) | 0.670 (0.588 to 0.764) | 0.643 (0.530 to 0.781) | 0.662 (0.522 to 0.839) | 0.827 (0.484 to 1.414) |",
+    "location": "Table 1 (Summary of Efficacy Results), IDFS rows (columns: ITT | Cohort 1 | Cohort 1 Ki-67-High | Cohort 1 Ki-67-Low | Cohort 2)"
+   },
+   "context": {
+    "text": "Higher IDFS and DRFS event rates were observed in patients with Ki-67 ≥ 20% tumors, but treatment benefit was consistent across Ki-67 subgroups (Table 1 and Appendix Fig A5).",
+    "location": "Results"
+   },
+   "subgroup": {
+    "definition": "Central Ki-67 below 20% within cohort 1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE cohort 1"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-os-hr-cohort1-ki67-high-2024",
+   "cohort": "monarche-cohort-1-ki67-high",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "monarchE cohort 1 with central Ki-67 of 20% or more",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.717,
+   "confidenceInterval": {
+    "lower": 0.546,
+    "upper": 0.941
+   },
+   "source": {
+    "section": "full-text",
+    "text": "OS (immature) | No. of events, No. | 208 | 234 | 197 | 223 | 92 | 121 | 56 | 62 | 11 | 11 | HR (95% CI) | 0.903 (0.749 to 1.088) | 0.894 (0.738 to 1.084) | 0.717 (0.546 to 0.941) | 0.911 (0.633 to 1.309) | 1.078 (0.465 to 2.501) |",
+    "location": "Table 1 (Summary of Efficacy Results), OS rows"
+   },
+   "context": {
+    "text": "Efficacy Result | ITT | Cohort 1 | Cohort 1 Ki-67–High | Cohort 1 Ki-67–Low | Cohort 2 |",
+    "location": "Table 1 column order"
+   },
+   "analysis": "interim",
+   "subgroup": {
+    "definition": "Central Ki-67 of 20% or more within cohort 1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "monarchE cohort 1"
+   }
+  }
+ ],
+ "41110697": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-os-hr-itt-2026",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.842,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.722,
+    "upper": 0.981
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the intent-to-treat population, with a median follow-up of 76.2 months, abemaciclib-ET resulted in a 15.8% lower risk of death than ET [661 deaths; hazard ratio 0.842, 95% confidence interval (CI) 0.722-0.981, P = 0.027], meeting the prespecified boundary for significance."
+   },
+   "analysisSet": "intention-to-treat",
+   "nEvents": 661,
+   "supersedes": "monarche-os-hr-itt-2024",
+   "hypothesisTest": {
+    "pValue": 0.027,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 76.2,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-os-7y-itt-2026",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 86.8
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 85.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 7-year OS was 86.8% with abemaciclib-ET and 85.0% with ET (absolute difference, 1.8%)."
+   },
+   "difference": {
+    "percentagePoints": 1.8
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "monarche-idfs-hr-itt-2026",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.734,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.657,
+    "upper": 0.82
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Sustained improvement was demonstrated in IDFS and DRFS (hazard ratio 0.734, 95% CI 0.657-0.820 and hazard ratio 0.746, 95% CI 0.662-0.840, respectively)."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "monarche-idfs-hr-itt-2024"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "monarche-idfs-7y-itt-2026",
+   "cohort": "monarche-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative, node-positive early breast cancer at high risk of recurrence (four or more positive axillary nodes, or one to three with grade 3, tumour 5 cm or larger, or central Ki-67 of 20% or more), after surgery and any (neo)adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Abemaciclib plus endocrine therapy",
+     "percent": 77.4
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 70.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Seven-year IDFS was 77.4% with abemaciclib-ET and 70.9% with ET (absolute difference, 6.5%) and 7-year DRFS were 80.0% and 74.9% (absolute difference, 5.1%)."
+   },
+   "difference": {
+    "percentagePoints": 6.5
+   }
+  }
+ ],
+ "38507751": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-itt-2023-interim",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.91
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, invasive disease-free survival was 90.4% with ribociclib plus an NSAI and 87.1% with an NSAI alone (hazard ratio for invasive disease, recurrence, or death, 0.75; 95% confidence interval, 0.62 to 0.91; P = 0.003)."
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 426,
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "context": {
+    "text": "As of the data-cutoff date for this prespecified interim analysis (January 11, 2023), a total of 426 patients had had invasive disease, recurrence, or death."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "natalee-idfs-3y-itt-2023-interim",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 90.4
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 87.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, invasive disease-free survival was 90.4% with ribociclib plus an NSAI and 87.1% with an NSAI alone (hazard ratio for invasive disease, recurrence, or death, 0.75; 95% confidence interval, 0.62 to 0.91; P = 0.003)."
+   },
+   "analysis": "interim"
+  }
+ ],
+ "39442617": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-itt-final",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.749,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.628,
+    "upper": 0.892
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Ribociclib plus NSAI demonstrated significant iDFS benefit over NSAI alone [hazard ratio 0.749, 95% confidence interval (CI) 0.628-0.892; P = 0.0012]. The 3-year iDFS rates were 90.7% (95% CI 89.3% to 91.8%) versus 87.6% (95% CI 86.1% to 88.9%)."
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-idfs-hr-itt-2023-interim",
+   "hypothesisTest": {
+    "pValue": 0.0012,
+    "relation": "equal"
+   },
+   "context": {
+    "text": "At data cut-off (21 July 2023), ribociclib was stopped for 1996 patients (78.3%); 1091 (42.8%) completed 3 years of ribociclib, and ribociclib treatment was ongoing for 528 (20.7%). Median follow-up for iDFS was 33.3 months."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "natalee-idfs-3y-itt-final",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 90.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 89.3,
+      "upper": 91.8
+     }
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 87.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 86.1,
+      "upper": 88.9
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ribociclib plus NSAI demonstrated significant iDFS benefit over NSAI alone [hazard ratio 0.749, 95% confidence interval (CI) 0.628-0.892; P = 0.0012]. The 3-year iDFS rates were 90.7% (95% CI 89.3% to 91.8%) versus 87.6% (95% CI 86.1% to 88.9%)."
+   },
+   "analysis": "primary",
+   "supersedes": "natalee-idfs-3y-itt-2023-interim"
+  }
+ ],
+ "40996773": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-itt-4y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 0.84
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Ribociclib plus NSAI continued to show iDFS benefit over NSAI alone (hazard ratio, 0.72; 95% CI, 0.61-0.84), with 3-year iDFS rates of 90.8% vs 88.1% (difference, 2.7 percentage points) and 4-year rates of 88.5% vs 83.6% (difference, 4.9 percentage points)."
+   },
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-idfs-hr-itt-final",
+   "followUp": {
+    "statistic": "median",
+    "value": 44.2,
+    "unit": "months"
+   },
+   "context": {
+    "text": "Among 5101 patients included in the analysis (median [range] age, 52 [24-90] years; 5081 [99.6%] female), the median follow-up for iDFS was 44.2 months (range, 0-63 months)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "natalee-idfs-3y-itt-4y-cut",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 90.8
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 88.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ribociclib plus NSAI continued to show iDFS benefit over NSAI alone (hazard ratio, 0.72; 95% CI, 0.61-0.84), with 3-year iDFS rates of 90.8% vs 88.1% (difference, 2.7 percentage points) and 4-year rates of 88.5% vs 83.6% (difference, 4.9 percentage points)."
+   },
+   "analysis": "exploratory",
+   "supersedes": "natalee-idfs-3y-itt-final",
+   "difference": {
+    "percentagePoints": 2.7
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "natalee-idfs-4y-itt",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 88.5
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 83.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ribociclib plus NSAI continued to show iDFS benefit over NSAI alone (hazard ratio, 0.72; 95% CI, 0.61-0.84), with 3-year iDFS rates of 90.8% vs 88.1% (difference, 2.7 percentage points) and 4-year rates of 88.5% vs 83.6% (difference, 4.9 percentage points)."
+   },
+   "analysis": "exploratory",
+   "difference": {
+    "percentagePoints": 4.9
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-os-hr-itt-4y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival data remain immature, although a trend in favor of ribociclib plus NSAI over NSAI alone was observed (hazard ratio, 0.83; 95% CI, 0.64-1.07)."
+   },
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": false,
+    "note": "Described as immature by the authors"
+   }
+  }
+ ],
+ "41320342": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-itt-5y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.716,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.618,
+    "upper": 0.829
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median iDFS follow-up of 55.4 months, ribociclib + NSAI demonstrated persistent iDFS benefit versus NSAI alone [hazard ratio 0.716, 95% confidence interval (CI) 0.618-0.829, nominal one-sided log-rank P < 0.0001]. Absolute iDFS improvement between treatment arms increased from the 3- (Δ2.7%) to the 5-year (Δ4.5%) time points."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-idfs-hr-itt-4y",
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-n0-5y",
+   "cohort": "natalee-n0",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "NATALEE patients with node-negative (N0) disease, enrolled only with high-risk features",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.606,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.372,
+    "upper": 0.986
+   },
+   "source": {
+    "section": "full-text",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3).",
+    "location": "Results"
+   },
+   "context": {
+    "text": "Patients with stage IIA N0 disease were included only if exhibiting additional high-risk features [T3, T4, T2 (grade 3, or grade 2 with Ki-67 ≥20%, or grade 2 with high genomic risk)].",
+    "location": "Discussion"
+   },
+   "subgroup": {
+    "definition": "Node-negative (N0) by AJCC, from the most advanced stage derived per surgical specimen or at diagnosis",
+    "basis": "measured-characteristic",
+    "containedIn": "NATALEE intention-to-treat population"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-os-hr-itt-5y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.637,
+    "upper": 1.003
+   },
+   "source": {
+    "section": "abstract",
+    "text": "As OS continues to mature, numerical improvement in favor of ribociclib was observed (hazard ratio 0.800, 95% CI 0.637-1.003, nominal one-sided log-rank P = 0.026)."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-os-hr-itt-4y",
+   "maturity": {
+    "final": false,
+    "note": "The authors say overall survival continues to mature"
+   }
+  }
+ ],
+ "42918423": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-os-hr-itt-6y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.809,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.661,
+    "upper": 0.989
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median OS follow-up of 66.5 months, ribociclib plus NSAI demonstrated an OS benefit over NSAI alone [6-year ΔOS 2.1%, HR 0.809, 95% confidence interval (CI) 0.661-0.989, nominal one-sided P = 0.019], which was generally consistent across key subgroups."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-os-hr-itt-5y",
+   "followUp": {
+    "statistic": "median",
+    "value": 66.5,
+    "unit": "months"
+   },
+   "context": {
+    "text": "This prespecified descriptive 6-year OS analysis demonstrated positive OS results with a clinically relevant benefit of ribociclib plus NSAI, consistent with the increasing reduction in recurrence risk."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "natalee-idfs-hr-itt-6y",
+   "cohort": "natalee-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.741,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.646,
+    "upper": 0.849
+   },
+   "source": {
+    "section": "abstract",
+    "text": "An increasing iDFS benefit with ribociclib plus NSAI was also observed (6-year ΔiDFS 5.3%, HR 0.741, 95% CI 0.646-0.849, nominal one-sided P < 0.0001), which was also generally consistent across key subgroups."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "natalee-idfs-hr-itt-5y"
+  }
+ ],
+ "42968162": [
+  {
+   "kind": "reported-percentage",
+   "id": "natalee-liver-grade3plus-2024",
+   "cohort": "natalee-safety",
+   "endpoint": "Grade 3 or higher liver-related adverse events (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety analysis set (patients who received study treatment), data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 45.7 months",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 8.6
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 1.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade ≥ 3 AEs occurring with ribociclib + NSAI vs. NSAI alone, respectively, were neutropenia (grouped term; 44.4% vs. 0.9%), liver-related AEs (grouped term; 8.6% vs. 1.7%), and leukopenia (grouped term; 8.0% vs. 0.4%)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "natalee-neutropenia-grade3plus-2024",
+   "cohort": "natalee-safety",
+   "endpoint": "Grade 3 or higher neutropenia (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety analysis set (patients who received study treatment), data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 45.7 months",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 44.4
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade ≥ 3 AEs occurring with ribociclib + NSAI vs. NSAI alone, respectively, were neutropenia (grouped term; 44.4% vs. 0.9%), liver-related AEs (grouped term; 8.6% vs. 1.7%), and leukopenia (grouped term; 8.0% vs. 0.4%)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "natalee-ribociclib-ae-discontinuation-2024",
+   "cohort": "natalee-safety",
+   "endpoint": "Discontinuation of ribociclib because of adverse events",
+   "endpointType": "safety",
+   "population": "Patients in the ribociclib arm of the NATALEE safety set",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 45.7 months, all patients off ribociclib",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 509,
+     "denominator": 2526
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Ribociclib discontinuation | 509 (20.2) | – |",
+    "location": "Table 2 (AE-related discontinuations, dose interruptions, and dose reductions in the safety set)"
+   },
+   "context": {
+    "text": "At this 45.7-month median follow-up (data cutoff: April 29, 2024), the safety analysis set comprised 4967 patients receiving ribociclib + NSAI (n = 2526) or NSAI alone (n = 2441)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "natalee-liver-ae-discontinuation-2024",
+   "cohort": "natalee-safety",
+   "endpoint": "Treatment discontinuation because of liver-related adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety analysis set (patients who received study treatment), data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "At a median follow-up of 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 9.0
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "In the ribociclib + NSAI arm, liver-related AEs led to treatment discontinuation in 9.0% (vs. 0.1% with NSAI alone), dose interruption in 12.5% (vs. 0.4% with NSAI alone), and ribociclib dose reduction in 2.",
+    "location": "Results, liver-related AEs"
+   }
+  }
+ ],
+ "33460574": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "pallas-idfs-hr-itt-2021",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.15
+   },
+   "source": {
+    "section": "abstract",
+    "text": "3-year invasive disease-free survival was 88·2% (95% CI 85·2-90·6) for palbociclib plus endocrine therapy and 88·5% (85·8-90·7) for endocrine therapy alone (hazard ratio 0·93 [95% CI 0·76-1·15]; log-rank p=0·51)."
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.51,
+    "relation": "equal",
+    "test": "log-rank"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "pallas-idfs-3y-itt-2021",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 88.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.2,
+      "upper": 90.6
+     }
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 88.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.8,
+      "upper": 90.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "3-year invasive disease-free survival was 88·2% (95% CI 85·2-90·6) for palbociclib plus endocrine therapy and 88·5% (85·8-90·7) for endocrine therapy alone (hazard ratio 0·93 [95% CI 0·76-1·15]; log-rank p=0·51)."
+   },
+   "analysis": "interim"
+  }
+ ],
+ "34874182": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "pallas-idfs-hr-itt-2022",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.81,
+    "upper": 1.14
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the final protocol-defined analysis, at a median follow-up of 31 months, iDFS events occurred in 253 of 2,884 (8.8%) patients who received palbociclib plus endocrine therapy and in 263 of 2,877 (9.1%) patients who received endocrine therapy alone, with similar results between the two treatment groups (iDFS at 4 years: 84.2% v 84.5%; hazard ratio, 0.96; CI, 0.81 to 1.14; P = .65)."
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "supersedes": "pallas-idfs-hr-itt-2021",
+   "hypothesisTest": {
+    "pValue": 0.65,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "pallas-idfs-4y-itt-2022",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 84.2
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 84.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the final protocol-defined analysis, at a median follow-up of 31 months, iDFS events occurred in 253 of 2,884 (8.8%) patients who received palbociclib plus endocrine therapy and in 263 of 2,877 (9.1%) patients who received endocrine therapy alone, with similar results between the two treatment groups (iDFS at 4 years: 84.2% v 84.5%; hazard ratio, 0.96; CI, 0.81 to 1.14; P = .65)."
+   },
+   "analysis": "primary"
+  }
+ ],
+ "41110701": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "pallas-idfs-hr-itt-2026",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 1.01
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 59.8 months, the 5-year iDFS was 84.2% [95% confidence interval (CI) 82.7% to 85.6%] in the palbociclib plus ET arm and 82.4% (95% CI 80.8% to 83.9%) in the ET-alone arm [hazard ratio (HR) 0.88, 95% CI 0.77-1.01, log-rank P = 0.0614]."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "pallas-idfs-hr-itt-2022",
+   "hypothesisTest": {
+    "pValue": 0.0614,
+    "relation": "equal",
+    "test": "log-rank"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "pallas-idfs-5y-itt-2026",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 84.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 82.7,
+      "upper": 85.6
+     }
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 82.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80.8,
+      "upper": 83.9
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 59.8 months, the 5-year iDFS was 84.2% [95% confidence interval (CI) 82.7% to 85.6%] in the palbociclib plus ET arm and 82.4% (95% CI 80.8% to 83.9%) in the ET-alone arm [hazard ratio (HR) 0.88, 95% CI 0.77-1.01, log-rank P = 0.0614]."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "pallas-os-hr-itt-2026",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Endocrine therapy alone",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.33
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year OS was 92.6% (95% CI 91.5% to 93.6%) in the palbociclib plus ET arm and 93.2% (95% CI 92.1% to 94.1%) in the ET-alone arm (HR 1.09, 95% CI 0.89-1.33, log-rank P = 0.4051)."
+   },
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.4051,
+    "relation": "equal",
+    "test": "log-rank"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "pallas-os-5y-itt-2026",
+   "cohort": "pallas-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II-III hormone receptor-positive, HER2-negative early breast cancer within 12 months of diagnosis",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 92.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 91.5,
+      "upper": 93.6
+     }
+    },
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 93.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 92.1,
+      "upper": 94.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year OS was 92.6% (95% CI 91.5% to 93.6%) in the palbociclib plus ET arm and 93.2% (95% CI 92.1% to 94.1%) in the ET-alone arm (HR 1.09, 95% CI 0.89-1.33, log-rank P = 0.4051)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "pallas-subsequent-cdk46-after-recurrence-2026",
+   "cohort": "pallas-itt",
+   "endpoint": "CDK4/6 inhibitor given after recurrence",
+   "endpointType": "clinical",
+   "population": "PALLAS patients with recurrence",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At a median follow-up of 59.8 months",
+   "groups": [
+    {
+     "group": "Endocrine therapy alone",
+     "percent": 65.7
+    },
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 33.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "More patients in the ET-alone arm (65.7%) than in the palbociclib plus ET arm (33.0%) received cyclin-dependent kinase 4/6 inhibitors after recurrence."
+   }
+  }
+ ],
+ "34995105": [
+  {
+   "kind": "observed-proportion",
+   "id": "pallas-palbociclib-early-discontinuation",
+   "cohort": "pallas-palbociclib-initiators",
+   "endpoint": "Stopping palbociclib before 2 years",
+   "endpointType": "safety",
+   "population": "PALLAS patients who started palbociclib",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Before completing 2 years of palbociclib",
+   "groups": [
+    {
+     "group": "Palbociclib, any reason",
+     "numerator": 1199,
+     "denominator": 2840
+    },
+    {
+     "group": "Palbociclib, for adverse effects",
+     "numerator": 772,
+     "denominator": 2840
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of the 5,743 patient analysis population (2,840 initiating palbociclib), 1,199 (42.2%) stopped palbociclib before 2 years, the majority (772, 27.2%) for adverse effects, most commonly neutropenia and fatigue."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "pallas-idfs-hr-weighted-per-protocol",
+   "cohort": "pallas-analysis-population",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "PALLAS analysis population, inverse-probability-weighted per-protocol analysis",
+   "groupBasis": "received-treatment",
+   "group": "Receiving palbociclib",
+   "referenceGroup": "Not receiving palbociclib",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the weighted per-protocol analysis, no improvement in iDFS was observed in patients receiving palbociclib versus not (hazard ratio 0.89; 95% CI, 0.72 to 1.11)."
+   },
+   "analysisSet": "per-protocol",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "context": {
+    "text": "Landmark and inverse probability weighted per-protocol analyses were performed to assess the impact of drug persistence and exposure on iDFS."
+   }
+  }
+ ],
+ "33793299": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "penelope-b-idfs-hr-itt-2021",
+   "cohort": "penelope-b-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Women with hormone receptor-positive, HER2-negative breast cancer without a pathological complete response after taxane-containing neoadjuvant chemotherapy and a CPS-EG score of 3 or more, or 2 with positive nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.17
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Palbociclib did not improve iDFS versus placebo added to ET-stratified hazard ratio, 0.93 (95% repeated CI, 0.74 to 1.17) and two-sided weighted log-rank test (Cui, Hung, and Wang) P = .525."
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 308,
+   "hypothesisTest": {
+    "pValue": 0.525,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 42.8,
+    "unit": "months"
+   },
+   "context": {
+    "text": "After a median follow-up of 42.8 months (92% complete), 308 events were confirmed."
+   }
+  }
+ ],
+ "40139460": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "penelope-b-os-hr-itt-2025",
+   "cohort": "penelope-b-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Women with hormone receptor-positive, HER2-negative breast cancer without a pathological complete response after taxane-containing neoadjuvant chemotherapy and a CPS-EG score of 3 or more, or 2 with positive nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.14
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 77.8 months, we recorded 225 deaths (108 palbociclib; 117 placebo) with a 6-year overall survival (OS) rate of 82.4% in the palbociclib arm versus 80.3% in the placebo arm (hazard ratio 0.87, 95% confidence interval (CI) 0.67-1.14, P = 0.31)."
+   },
+   "analysisSet": "intention-to-treat",
+   "nEvents": 225,
+   "hypothesisTest": {
+    "pValue": 0.31,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 77.8,
+    "unit": "months"
+   },
+   "context": {
+    "text": "The PENELOPE-B trial investigated whether adding 1 year of palbociclib to ET in hormone receptor-positive (HR-positive), human epidermal growth factor receptor 2-negative (HER2-negative) breast cancer (BC) patients with residual disease and high relapse risk (clinical and pathological stage + estrogen receptor status and histological grade score ≥3 or 2 and ypN+) after taxane-based neoadjuvant chemotherapy would improve patient survival. Patients (n = 1250) were randomly assigned to receive either palbociclib 125 mg or placebo d1-21 q4w for 13 cycles in addition to ET."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "penelope-b-os-6y-itt-2025",
+   "cohort": "penelope-b-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Women with hormone receptor-positive, HER2-negative breast cancer without a pathological complete response after taxane-containing neoadjuvant chemotherapy and a CPS-EG score of 3 or more, or 2 with positive nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Palbociclib plus endocrine therapy",
+     "percent": 82.4
+    },
+    {
+     "group": "Placebo plus endocrine therapy",
+     "percent": 80.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 77.8 months, we recorded 225 deaths (108 palbociclib; 117 placebo) with a 6-year overall survival (OS) rate of 82.4% in the palbociclib arm versus 80.3% in the placebo arm (hazard ratio 0.87, 95% confidence interval (CI) 0.67-1.14, P = 0.31)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "penelope-b-idfs-hr-lobular-2025",
+   "cohort": "penelope-b-lobular",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "PENELOPE-B patients with lobular breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.97
+   },
+   "source": {
+    "section": "abstract",
+    "text": "However, exploratory post hoc analyses of the lobular BC (LBC) subgroup indicated a trend toward better survival outcomes in favor of palbociclib (hazard ratio 0.45, 95% CI 0.19-1.07, P = 0.062 for OS and hazard ratio 0.52, 95% CI 0.28-0.97, P = 0.035 for iDFS)."
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Lobular histology",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "PENELOPE-B intention-to-treat population"
+   },
+   "hypothesisTest": {
+    "pValue": 0.035,
+    "relation": "equal"
+   }
+  }
+ ],
+ "38838498": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "penelope-b-idfs-hr-premenopausal",
+   "cohort": "penelope-b-premenopausal",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Premenopausal women in PENELOPE-B",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 42.8 months (97.2% completeness) no difference in iDFS between palbociclib and placebo was observed [hazard ratio = 0.95, 95% confidence interval (CI) 0.69-1.30, P = 0.737]."
+   },
+   "nAnalysed": 616,
+   "hypothesisTest": {
+    "pValue": 0.737,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Premenopausal",
+    "basis": "measured-characteristic",
+    "containedIn": "PENELOPE-B intention-to-treat population"
+   },
+   "context": {
+    "text": "Overall, 616 of 1250 randomized patients were premenopausal; of these, 30.0% were <40 years of age, 47.4% had four or more metastatic lymph nodes, and 58.2% had a CPS-EG score ≥3."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "penelope-b-idfs-hr-premenopausal-tamoxifen-ofs",
+   "cohort": "penelope-b-premenopausal-tamoxifen-ofs",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "Premenopausal women in PENELOPE-B given tamoxifen with ovarian function suppression",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.27,
+    "upper": 1.02
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients receiving tamoxifen plus OFS showed a favorable iDFS with palbociclib (83.0% versus 74.1%, hazard ratio = 0.52, 95% CI 0.27-1.02, P = 0.057)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.057,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Tamoxifen plus ovarian function suppression as the endocrine therapy given (not randomized)",
+    "basis": "received-treatment",
+    "containedIn": "PENELOPE-B premenopausal women"
+   }
+  }
+ ]
+}

@@ -12758,6 +12758,47 @@
      "pCR"
     ]
    }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "symmans-rfs-10y-by-rcb-class-hr-positive",
+   "endpoint": "Relapse-free survival",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "pCR (RCB-0)",
+     "percent": 83
+    },
+    {
+     "group": "RCB-I",
+     "percent": 97
+    },
+    {
+     "group": "RCB-II",
+     "percent": 74
+    },
+    {
+     "group": "RCB-III",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Estimates of 10-year relapse-free survival rates in the four RCB classes (pathologic complete response, RCB-I, RCB-II, and RCB-III) were 86%, 81%, 55%, and 23% for triple receptor-negative; 83%, 97%, 74%, and 52% for HR-positive/HER2-negative in the combined T/FAC cohorts; and 95%, 77%, 47%, and 21% in the H+T/FEC cohort."
+   },
+   "population": "Patients with hormone receptor-positive, HER2-negative breast cancer treated with neoadjuvant paclitaxel followed by FAC (combined MD Anderson T/FAC cohorts), including those with pathologic complete response",
+   "cohort": "symmans-mdacc-tfac-hr-positive",
+   "timeOrigin": "diagnosis",
+   "endpointDefinition": "Relapse-free survival defined from the date of diagnosis using published standardized criteria",
+   "endpointType": "clinical",
+   "groupBasis": "observed-outcome",
+   "biomarkerRole": {
+    "supports": "single-regimen-association",
+    "describedAs": "prognostic"
+   }
   }
  ],
  "34902335": [
@@ -13138,6 +13179,57 @@
    },
    "analysis": "post-hoc",
    "endpointDefinition": "Event-free survival measured from the start of neoadjuvant treatment to locoregional recurrence, distant recurrence or death from any cause (adapted from CTNeoBC)"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "yau-efs-hr-per-rcb-unit-hr-positive-adjusted",
+   "perUnit": "1 unit of continuous RCB score (pCR scored 0)",
+   "direction": "Higher RCB score, worse event-free survival",
+   "estimate": 1.52,
+   "confidenceInterval": {
+    "lower": 1.36,
+    "upper": 1.69,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable analysis",
+    "text": "For event-free survival, the adjusted HR associated with a one-unit increase in RCB score ranged from 1·52 (95% CI 1·36–1·69) in the hormone receptor-positive, HER2-negative group to 2·09 (1·73–2·53) in the hormone receptor-negative, HER2-positive group (p<0·0001 for all subtypes; appendix p 7)."
+   },
+   "context": {
+    "text": "In addition, multivariable mixed-effects Cox analysis incorporating random cohort and RCB effects and adjusting for age, pretreatment T category (T0–1, T3, or T4 vs T2), pretreatment nodal status (positive vs negative), and pretreatment tumour grade (3 vs 1–2; all as fixed effects) as covariates were done (overall and within each subtype) to evaluate whether or not RCB remains significantly prognostic independent of these clinical covariates."
+   },
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "Event-free survival measured from the start of neoadjuvant treatment to locoregional recurrence, distant recurrence or death from any cause (adapted from CTNeoBC)",
+   "endpointType": "clinical",
+   "population": "Patients with hormone receptor-positive, HER2-negative breast cancer treated with neoadjuvant chemotherapy in 12 pooled cohorts and trials, including those with pathologic complete response, with complete covariate data",
+   "cohort": "yau-rcb-pooled-hr-positive",
+   "timeOrigin": "start-of-neoadjuvant-therapy",
+   "groupBasis": "measured-characteristic",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "mixed-effects Cox model with random cohort and RCB effects",
+    "selection": "prespecified",
+    "covariates": [
+     "continuous RCB score",
+     "age",
+     "pretreatment T category (T0-1, T3, T4 vs T2)",
+     "pretreatment nodal status (positive vs negative)",
+     "pretreatment tumour grade (3 vs 1-2)"
+    ]
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "prognostic"
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive, HER2-negative subtype",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "yau-rcb-pooled"
+   }
   }
  ],
  "41642482": [

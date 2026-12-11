@@ -193,6 +193,8 @@ export const DIMENSIONS = {
   checkpointEligibility: ["eligible", "ineligible"],
   /** Within HER2-negative breast cancer, low means IHC 1+ or IHC 2+ with negative ISH. */
   her2Expression: ["zero", "low"],
+  /** First-line NSCLC chemotherapy backbones differ by histology. */
+  nsclcHistology: ["non-squamous", "squamous"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

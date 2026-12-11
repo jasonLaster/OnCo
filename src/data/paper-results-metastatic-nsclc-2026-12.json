@@ -1,0 +1,849 @@
+{
+ "29151359": [
+  {
+   "kind": "relative-effect",
+   "id": "flaura-pfs-hr-primary",
+   "cohort": "flaura-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Osimertinib",
+   "referenceGroup": "Gefitinib or erlotinib",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.57
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Investigator assessment",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was significantly longer with osimertinib than with standard EGFR-TKIs (18.9 months vs. 10.2 months; hazard ratio for disease progression or death, 0.46; 95% confidence interval [CI], 0.37 to 0.57; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "flaura-os-hr-interim",
+   "cohort": "flaura-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Osimertinib",
+   "referenceGroup": "Gefitinib or erlotinib",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.88
+   },
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "The survival rate at 18 months was 83% (95% CI, 78 to 87) with osimertinib and 71% (95% CI, 65 to 76) with standard EGFR-TKIs (hazard ratio for death, 0.63; 95% CI, 0.45 to 0.88; P=0.007 [nonsignificant in the interim analysis])."
+   }
+  }
+ ],
+ "31751012": [
+  {
+   "kind": "relative-effect",
+   "id": "flaura-os-hr-final",
+   "cohort": "flaura-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Osimertinib",
+   "referenceGroup": "Gefitinib or erlotinib",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95.05,
+    "lower": 0.64,
+    "upper": 1
+   },
+   "analysis": "secondary",
+   "supersedes": "flaura-os-hr-interim",
+   "maturity": {
+    "final": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.046
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 38.6 months (95% confidence interval [CI], 34.5 to 41.8) in the osimertinib group and 31.8 months (95% CI, 26.6 to 36.0) in the comparator group (hazard ratio for death, 0.80; 95.05% CI, 0.64 to 1.00; P = 0.046)."
+   }
+  }
+ ],
+ "37937763": [
+  {
+   "kind": "relative-effect",
+   "id": "flaura2-pfs-hr-primary",
+   "cohort": "flaura2-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA2 randomized component)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Osimertinib plus platinum-pemetrexed",
+   "referenceGroup": "Osimertinib",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.79
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Investigator assessment",
+   "source": {
+    "section": "abstract",
+    "text": "Investigator-assessed progression-free survival was significantly longer in the osimertinib-chemotherapy group than in the osimertinib group (hazard ratio for disease progression or death, 0.62; 95% confidence interval [CI], 0.49 to 0.79; P<0.001)."
+   }
+  }
+ ],
+ "41104938": [
+  {
+   "kind": "relative-effect",
+   "id": "flaura2-os-hr-final",
+   "cohort": "flaura2-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA2 randomized component)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Osimertinib plus platinum-pemetrexed",
+   "referenceGroup": "Osimertinib",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 0.96
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 47.5 months in the osimertinib plus platinum-pemetrexed group and 37.6 months in the osimertinib monotherapy group (hazard ratio for death, 0.77; 95% confidence interval, 0.61 to 0.96; P = 0.02)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "flaura2-grade-3-ae",
+   "cohort": "flaura2-itt",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA2 randomized component)",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the reported cutoff",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Osimertinib plus platinum-pemetrexed",
+     "percent": 70
+    },
+    {
+     "group": "Osimertinib",
+     "percent": 34
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or higher adverse events of any cause were reported in 70% of the patients in the osimertinib plus platinum-pemetrexed group and in 34% of the patients in the osimertinib monotherapy group; adverse events leading to the discontinuation of osimertinib were reported in 12% and 7%, respectively."
+   }
+  }
+ ],
+ "38924756": [
+  {
+   "kind": "relative-effect",
+   "id": "mariposa-pfs-hr-primary",
+   "cohort": "mariposa-comparison",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (MARIPOSA combination and osimertinib arms only, 429 each)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Amivantamab plus lazertinib",
+   "referenceGroup": "Osimertinib",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.85
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Blinded independent central review",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was significantly longer in the amivantamab-lazertinib group than in the osimertinib group (23.7 vs. 16.6 months; hazard ratio for disease progression or death, 0.70; 95% confidence interval [CI], 0.58 to 0.85; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "mariposa-os-hr-interim",
+   "cohort": "mariposa-comparison",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (MARIPOSA combination and osimertinib arms only, 429 each)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Amivantamab plus lazertinib",
+   "referenceGroup": "Osimertinib",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.05
+   },
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "In a planned interim overall survival analysis of amivantamab-lazertinib as compared with osimertinib, the hazard ratio for death was 0.80 (95% CI, 0.61 to 1.05)."
+   }
+  }
+ ],
+ "40923797": [
+  {
+   "kind": "relative-effect",
+   "id": "mariposa-os-hr-final",
+   "cohort": "mariposa-comparison",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (MARIPOSA combination and osimertinib arms only, 429 each)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Amivantamab plus lazertinib",
+   "referenceGroup": "Osimertinib",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 0.92
+   },
+   "analysis": "secondary",
+   "supersedes": "mariposa-os-hr-interim",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Over a median follow-up of 37.8 months, amivantamab-lazertinib led to significantly longer overall survival than osimertinib (hazard ratio for death, 0.75; 95% confidence interval, 0.61 to 0.92; P = 0.005); 3-year overall survival was 60% and 51%, respectively."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "mariposa-grade-3-ae",
+   "cohort": "mariposa-comparison",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (MARIPOSA combination and osimertinib arms only, 429 each)",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the reported cutoff",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Amivantamab plus lazertinib",
+     "percent": 80
+    },
+    {
+     "group": "Osimertinib",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher were more common with amivantamab-lazertinib (in 80% of participants) than with osimertinib (in 52%), particularly skin-related events, venous thromboembolism, and infusion-related events; these findings were consistent with the established safety profile of each treatment."
+   }
+  }
+ ],
+ "28586279": [
+  {
+   "kind": "relative-effect",
+   "id": "alex-pfs-hr-primary",
+   "cohort": "alex-itt",
+   "population": "Untreated stage III or IV ALK-positive NSCLC (ALEX)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Alectinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.65
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Investigator assessment",
+   "source": {
+    "section": "abstract",
+    "text": "The rate of investigator-assessed progression-free survival was significantly higher with alectinib than with crizotinib (12-month event-free survival rate, 68.4% [95% confidence interval (CI), 61.0 to 75.9] with alectinib vs. 48.7% [95% CI, 40.4 to 56.9] with crizotinib; hazard ratio for disease progression or death, 0.47 [95% CI, 0.34 to 0.65]; P<0.001); the median progression-free survival with alectinib was not reached."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "alex-grade-3-5-ae",
+   "cohort": "alex-itt",
+   "population": "Untreated stage III or IV ALK-positive NSCLC (ALEX)",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 to 5 adverse events",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the reported cutoff",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Alectinib",
+     "percent": 41
+    },
+    {
+     "group": "Crizotinib",
+     "percent": 50
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 to 5 adverse events were less frequent with alectinib (41% vs. 50% with crizotinib)."
+   }
+  }
+ ],
+ "32418886": [
+  {
+   "kind": "relative-effect",
+   "id": "alex-pfs-hr-final",
+   "cohort": "alex-itt",
+   "population": "Untreated stage III or IV ALK-positive NSCLC (ALEX)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Alectinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 0.58
+   },
+   "analysis": "primary",
+   "supersedes": "alex-pfs-hr-primary",
+   "endpointDefinition": "Investigator assessment",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Mature PFS data showed significantly prolonged investigator-assessed PFS with alectinib [hazard ratio (HR) 0.43, 95% confidence interval (CI) 0.32-0.58; median PFS 34.8 versus 10.9 months crizotinib]."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "alex-os-hr-immature",
+   "cohort": "alex-itt",
+   "population": "Untreated stage III or IV ALK-positive NSCLC (ALEX)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Alectinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.98
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": false
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was not reached with alectinib versus 57.4 months with crizotinib (stratified HR 0.67, 95% CI 0.46-0.98)."
+   }
+  }
+ ],
+ "41110693": [
+  {
+   "kind": "relative-effect",
+   "id": "alex-os-hr-final",
+   "cohort": "alex-itt",
+   "population": "Untreated stage III or IV ALK-positive NSCLC (ALEX)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Alectinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.08
+   },
+   "analysis": "secondary",
+   "supersedes": "alex-os-hr-immature",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the updated data cut-off (28 April 2025), after a median follow-up of 53.5 (alectinib) and 23.3 (crizotinib) months, median OS was 81.1 [95% confidence interval (CI) 62.3 months-not estimable] versus 54.2 (95% CI 34.6-75.6 months) months, respectively [hazard ratio (HR) 0.78; 95% CI 0.56-1.08]."
+   }
+  }
+ ],
+ "33207094": [
+  {
+   "kind": "relative-effect",
+   "id": "crown-pfs-hr-primary",
+   "cohort": "crown-itt",
+   "population": "Untreated advanced ALK-positive NSCLC (CROWN)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Lorlatinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.19,
+    "upper": 0.41
+   },
+   "analysis": "interim",
+   "endpointDefinition": "Blinded independent central review",
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients who were alive without disease progression at 12 months was 78% (95% confidence interval [CI], 70 to 84) in the lorlatinib group and 39% (95% CI, 30 to 48) in the crizotinib group (hazard ratio for disease progression or death, 0.28; 95% CI, 0.19 to 0.41; P<0.001)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "crown-grade-3-4-ae",
+   "cohort": "crown-itt",
+   "population": "Untreated advanced ALK-positive NSCLC (CROWN)",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the reported cutoff",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Lorlatinib",
+     "percent": 72
+    },
+    {
+     "group": "Crizotinib",
+     "percent": 56
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Lorlatinib was associated with more grade 3 or 4 adverse events (mainly altered lipid levels) than crizotinib (in 72% vs. 56%)."
+   }
+  }
+ ],
+ "38819031": [
+  {
+   "kind": "relative-effect",
+   "id": "crown-pfs-hr-5y",
+   "cohort": "crown-itt",
+   "population": "Untreated advanced ALK-positive NSCLC (CROWN)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Lorlatinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.27
+   },
+   "analysis": "post-hoc",
+   "supersedes": "crown-pfs-hr-primary",
+   "endpointDefinition": "Investigator assessment",
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up for PFS of 60.2 and 55.1 months, respectively, median PFS was not reached (NR [95% CI, 64.3 to NR]) with lorlatinib and 9.1 months (95% CI, 7.4 to 10.9) with crizotinib (hazard ratio [HR], 0.19 [95% CI, 0.13 to 0.27]); 5-year PFS was 60% (95% CI, 51 to 68) and 8% (95% CI, 3 to 14), respectively."
+   }
+  }
+ ],
+ "42217582": [
+  {
+   "kind": "relative-effect",
+   "id": "crown-pfs-hr-7y",
+   "cohort": "crown-itt",
+   "population": "Untreated advanced ALK-positive NSCLC (CROWN)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Lorlatinib",
+   "referenceGroup": "Crizotinib",
+   "estimate": 0.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.26
+   },
+   "analysis": "post-hoc",
+   "supersedes": "crown-pfs-hr-5y",
+   "endpointDefinition": "Investigator assessment",
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 83.0 and 77.2 months, median PFS was not reached (NR) with lorlatinib [95% confidence interval (CI), 68.5-NR] and was 9.1 months (95% CI 7.4-10.9) with crizotinib [hazard ratio (HR) 0.19, 95% CI 0.13-0.26]; 7-year PFS was 55% and 3%, respectively."
+   }
+  }
+ ],
+ "27718847": [
+  {
+   "kind": "relative-effect",
+   "id": "keynote-024-pfs-hr-primary",
+   "cohort": "keynote-024-itt",
+   "population": "KEYNOTE-024 (NCT02142738), untreated metastatic NSCLC without sensitizing EGFR or ALK alterations, PD-L1 TPS at least 50%",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Platinum chemotherapy",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.68
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Blinded independent central review",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 10.3 months (95% confidence interval [CI], 6.7 to not reached) in the pembrolizumab group versus 6.0 months (95% CI, 4.2 to 6.2) in the chemotherapy group (hazard ratio for disease progression or death, 0.50; 95% CI, 0.37 to 0.68; P<0.001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "keynote-024-os-hr-initial",
+   "cohort": "keynote-024-itt",
+   "population": "KEYNOTE-024 (NCT02142738), untreated metastatic NSCLC without sensitizing EGFR or ALK alterations, PD-L1 TPS at least 50%",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Platinum chemotherapy",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.89
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The estimated rate of overall survival at 6 months was 80.2% in the pembrolizumab group versus 72.4% in the chemotherapy group (hazard ratio for death, 0.60; 95% CI, 0.41 to 0.89; P=0.005)."
+   }
+  }
+ ],
+ "29658856": [
+  {
+   "kind": "relative-effect",
+   "id": "keynote-189-os-hr-initial",
+   "cohort": "keynote-189-itt",
+   "population": "KEYNOTE-189 (NCT02578680), untreated metastatic non-squamous NSCLC without EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab plus platinum-pemetrexed",
+   "referenceGroup": "Placebo plus platinum-pemetrexed",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.64
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 10.5 months, the estimated rate of overall survival at 12 months was 69.2% (95% confidence interval [CI], 64.1 to 73.8) in the pembrolizumab-combination group versus 49.4% (95% CI, 42.1 to 56.2) in the placebo-combination group (hazard ratio for death, 0.49; 95% CI, 0.38 to 0.64; P<0.001)."
+   }
+  }
+ ],
+ "36809080": [
+  {
+   "kind": "relative-effect",
+   "id": "keynote-189-os-hr-5y",
+   "cohort": "keynote-189-itt",
+   "population": "KEYNOTE-189 (NCT02578680), untreated metastatic non-squamous NSCLC without EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab plus platinum-pemetrexed",
+   "referenceGroup": "Placebo plus platinum-pemetrexed",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.72
+   },
+   "analysis": "co-primary",
+   "supersedes": "keynote-189-os-hr-initial",
+   "source": {
+    "section": "abstract",
+    "text": "Hazard ratio (95% CI) for OS was 0.60 (0.50 to 0.72) and PFS was 0.50 (0.42 to 0.60) for pembrolizumab plus platinum-pemetrexed versus placebo plus platinum-pemetrexed."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "keynote-189-os-rate-5y",
+   "cohort": "keynote-189-itt",
+   "population": "KEYNOTE-189 (NCT02578680), untreated metastatic non-squamous NSCLC without EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "unit": "years",
+    "value": 5
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus platinum-pemetrexed",
+     "percent": 19.4
+    },
+    {
+     "group": "Placebo plus platinum-pemetrexed",
+     "percent": 11.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "5-year OS rates were 19.4% versus 11.3%."
+   }
+  }
+ ],
+ "30280635": [
+  {
+   "kind": "relative-effect",
+   "id": "keynote-407-os-hr-initial",
+   "cohort": "keynote-407-itt",
+   "population": "KEYNOTE-407, untreated metastatic squamous NSCLC",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.85
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 7.8 months, the median overall survival was 15.9 months (95% confidence interval [CI], 13.2 to not reached) in the pembrolizumab-combination group and 11.3 months (95% CI, 9.5 to 14.8) in the placebo-combination group (hazard ratio for death, 0.64; 95% CI, 0.49 to 0.85; P<0.001)."
+   }
+  }
+ ],
+ "43057628": [
+  {
+   "kind": "relative-effect",
+   "id": "checkmate-227-os-hr-positive",
+   "cohort": "checkmate-227-positive",
+   "population": "CheckMate 227 Part 1, stage IV or recurrent NSCLC without sensitizing EGFR or ALK alterations, PD-L1 at least 1%, dual immunotherapy and chemotherapy control arms",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 0.91
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of 91.9 months, nivolumab plus ipilimumab continued to demonstrate long-term OS benefit versus chemotherapy in patients with tumor PD-L1 ≥1% (7-year OS rates, 19% versus 10%; hazard ratio [HR], 0.78; 95% CI: 0.67-0.91) or tumor PD-L1 <1% (7-year OS rates, 14% versus 4%; HR, 0.64; 95% CI: 0.51-0.79)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "checkmate-227-os-hr-negative",
+   "cohort": "checkmate-227-negative",
+   "population": "CheckMate 227 Part 1, stage IV or recurrent NSCLC without sensitizing EGFR or ALK alterations, PD-L1 below 1%, dual immunotherapy and chemotherapy control arms",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.79
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of 91.9 months, nivolumab plus ipilimumab continued to demonstrate long-term OS benefit versus chemotherapy in patients with tumor PD-L1 ≥1% (7-year OS rates, 19% versus 10%; hazard ratio [HR], 0.78; 95% CI: 0.67-0.91) or tumor PD-L1 <1% (7-year OS rates, 14% versus 4%; HR, 0.64; 95% CI: 0.51-0.79)."
+   }
+  }
+ ],
+ "40446626": [
+  {
+   "kind": "relative-effect",
+   "id": "checkmate-9la-os-hr-final",
+   "cohort": "checkmate-9la-itt",
+   "population": "CheckMate 9LA, untreated stage IV or recurrent NSCLC without sensitizing EGFR or ALK alterations",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab and two cycles of chemotherapy",
+   "referenceGroup": "Four cycles of chemotherapy",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.87
+   },
+   "analysis": "primary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With 68.6 months' minimum follow-up, nivolumab plus ipilimumab with chemotherapy demonstrated continued OS benefit versus chemotherapy (hazard ratio 0.74, 95% confidence interval 0.63-0.87, 6-year OS rates 16% versus 10%), regardless of tumor programmed death ligand 1 (PD-L1) expression (PD-L1 <1%, 20% versus 7%; PD-L1 ≥1%, 15% versus 10%) and histology (squamous, 14% versus 5%; non-squamous, 17% versus 12%)."
+   }
+  }
+ ],
+ "42927854": [
+  {
+   "kind": "relative-effect",
+   "id": "persee-pfs-hr-primary",
+   "cohort": "persee-itt",
+   "population": "PERSEE, untreated stage IV or unresectable stage III NSCLC with PD-L1 at least 50%",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab plus platinum-based chemotherapy",
+   "referenceGroup": "Pembrolizumab",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.74
+   },
+   "analysis": "primary",
+   "endpointDefinition": "Blinded independent central review",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 38.7 months, median PFS was significantly longer with combination therapy than with monotherapy [16.1 months (95% CI 11.0-34.1) versus 6.9 months (95% CI 5.5-9.3); hazard ratio (HR) 0.56, 95% CI 0.43-0.74, P < 0.001]."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "persee-os-hr-secondary",
+   "cohort": "persee-itt",
+   "population": "PERSEE, untreated stage IV or unresectable stage III NSCLC with PD-L1 at least 50%",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab plus platinum-based chemotherapy",
+   "referenceGroup": "Pembrolizumab",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.05
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was 50.2 versus 29.9 months, respectively (HR 0.77, 95% CI 0.56-1.05)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "persee-grade-3-trae",
+   "cohort": "persee-itt",
+   "population": "PERSEE, untreated stage IV or unresectable stage III NSCLC with PD-L1 at least 50%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the reported cutoff",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus platinum-based chemotherapy",
+     "percent": 54
+    },
+    {
+     "group": "Pembrolizumab",
+     "percent": 19
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade ≥3 treatment-related adverse events occurred in 54% and 19% of patients, respectively; grade ≥3 immune-related adverse events occurred in 13% of patients in each group."
+   }
+  }
+ ]
+}

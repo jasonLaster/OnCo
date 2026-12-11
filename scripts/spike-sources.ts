@@ -163,7 +163,7 @@ export const NON_SPIKE_FILES = ["index", "gap-cancers",
   // The care protocol fill rounds (11 November 2026): protocol-upgrade ideas, entity modules of the same shape.
   "protocol-upgrades-administration", "protocol-upgrades-pharmacy-access", "protocol-upgrades-fill-gi", "protocol-upgrades-fill-skin", "protocol-upgrades-fill-body",
   // Helpers of the lung-evidence spike, including the resected-NSCLC argument pilot papers.
-  "nsclc-resected-adjuvant-papers",
+  "nsclc-resected-adjuvant-papers", "metastatic-nsclc-papers",
   // Closing the census gaps (16 November 2026): protocol-upgrade ideas, same shape.
   "protocol-upgrades-census-b", "protocol-upgrades-census-d", "protocol-upgrades-census-e", "protocol-upgrades-census-g", "protocol-upgrades-census-h"];
 

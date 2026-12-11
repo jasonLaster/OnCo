@@ -226,8 +226,24 @@ describe("prostate papers read in full", () => {
   it("keeps randomized TheraP survival and the observational PET eligibility comparison separate", () => {
     const means = byPmid("38043558").reportedResults?.filter(r => r.kind === "restricted-mean-time");
     expect(means).toMatchObject([
-      { groupBasis: "assigned-treatment", restriction: { value: 36, unit: "months" }, difference: { value: -0.5 } },
-      { groupBasis: "measured-characteristic", difference: { value: 7.8 } },
+      {
+        groupBasis: "assigned-treatment",
+        endpoint: "Overall survival",
+        restriction: { value: 36, unit: "months" },
+        difference: { value: -0.5 },
+      },
+      {
+        groupBasis: "assigned-treatment",
+        endpoint: "Progression-free survival",
+        restriction: { value: 24, unit: "months" },
+        difference: { value: 2.1 },
+      },
+      {
+        groupBasis: "measured-characteristic",
+        endpoint: "Overall survival",
+        restriction: { value: 31.3, unit: "months" },
+        difference: { value: 7.8 },
+      },
     ]);
   });
 });

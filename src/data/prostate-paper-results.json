@@ -32485,7 +32485,65 @@
     "text": "Median progression-free survival was unchanged from\nour previous report;2\n5·1 months (95% CI 3·4–5·7) in the\n[¹⁷⁷Lu]Lu-PSMA-617 group and 5·1 months (2·8–6·0) in\nthe cabazitaxel group.",
     "location": "Results, PSA or radiographic progression"
    },
-   "endpointDefinition": "The publication reports progression assessed using PSA or radiography."
+   "endpointDefinition": "Per the statistical plan, time from randomization to PSA, pain or radiographic progression, or all-cause death.",
+   "context": {
+    "text": "Progression free survival (PFS) is defined as the interval from the date of randomisation to the date of first evidence of PSA progression (See Section 2.5), pain progression (See Section 2.6), radiographic progression (See Section 2.7), or death from any cause, whichever occurs first",
+    "location": "Supplementary statistical analysis plan, §2.4"
+   }
+  },
+  {
+   "kind": "restricted-mean-time",
+   "population": "Men with post-docetaxel mCRPC eligible by both PSMA and FDG PET in TheraP",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "endpointType": "surrogate",
+   "endpoint": "Progression-free survival",
+   "endpointDefinition": "Per the statistical plan, time from randomization to PSA, pain or radiographic progression, or all-cause death.",
+   "restriction": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Lutetium-177 PSMA-617",
+     "mean": 7.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.9,
+      "upper": 8.4
+     }
+    },
+    {
+     "group": "Cabazitaxel",
+     "mean": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 5.8
+     }
+    }
+   ],
+   "difference": {
+    "value": 2.1,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.7,
+     "upper": 3.6
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "source": {
+    "section": "full-text",
+    "text": "for progression-free survival of 7·1 months (95% CI\n5·9–8·4) versus 5·0 months (4·2–5·8; difference\n2·1 months [0·7–3·6], p=0·0050; appendix p 6).",
+    "location": "Results and Supplementary Figure S3"
+   },
+   "context": {
+    "text": "a 24-month restriction time will be applied as this approximately corresponded to the median follow-up for PFS at the time of analysis.",
+    "location": "Supplementary statistical analysis plan addendum 2, PDF p. 40"
+   }
   },
   {
    "kind": "observed-proportion",
@@ -32594,7 +32652,7 @@
    "groupBasis": "measured-characteristic",
    "analysis": "secondary",
    "restriction": {
-    "value": 36,
+    "value": 31.3,
     "unit": "months"
    },
    "groups": [
@@ -32635,8 +32693,8 @@
     "location": "Results, PET-ineligible comparison"
    },
    "context": {
-    "text": "A 36-month restriction time was applied for overall\nsurvival, approximately corresponding to the median\nduration of follow-up.",
-    "location": "Statistical analysis"
+    "text": "RMST truncated at 31.3 months as this was the maximum observed in the “ineligible” cohort",
+    "location": "Supplementary Figure S5, printed p. 8"
    }
   },
   {

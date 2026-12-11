@@ -9520,6 +9520,2884 @@
     "text": "The most common AEs of special interest for Dato-DXd in Arm 4 in the neoadjuvant period were oral mucositis or stomatitis (40.7%), ocular surface events (20.4%)",
     "location": "Results"
    }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "All randomized NeoCOAST-2 patients in Arms 1, 2 and 4, intention to treat",
+   "analysisSet": "intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 15,
+     "denominator": 76,
+     "percent": 19.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.5,
+      "upper": 30.5
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 18,
+     "denominator": 72,
+     "percent": 25.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.5,
+      "upper": 36.6
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 19,
+     "denominator": 54,
+     "percent": 35.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.7,
+      "upper": 49.4
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 5, pCR, Overall pCR rate, n/N (%) [95% CI]",
+    "text": "Arm 1 (N=76) | Arm 2 (N=72) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI] | 15/76 (19.7) [11.5–30.5] | 18/72 (25.0) [15.5–36.6] | 19/54 (35.2) [22.7–49.4]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "All randomized NeoCOAST-2 patients in Arms 1, 2 and 4, intention to treat",
+   "analysisSet": "intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 31,
+     "denominator": 76,
+     "percent": 40.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.6,
+      "upper": 52.7
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 35,
+     "denominator": 72,
+     "percent": 48.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 36.7,
+      "upper": 60.7
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 34,
+     "denominator": 54,
+     "percent": 63.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48.7,
+      "upper": 75.7
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 5, mPR, Overall mPR rate, n/N (%) [95% CI]",
+    "text": "Arm 1 (N=76) | Arm 2 (N=72) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI] | 31/76 (40.8) [29.6–52.7] | 35/72 (48.6) [36.7–60.7] | 34/54 (63.0) [48.7–75.7]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 4,
+     "denominator": 25,
+     "percent": 16.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.5,
+      "upper": 36.1
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 5,
+     "denominator": 28,
+     "percent": 17.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.1,
+      "upper": 36.9
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 5,
+     "denominator": 16,
+     "percent": 31.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.0,
+      "upper": 58.7
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, PD-L1 <1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nPD-L1 <1% | 4/25 (16.0) [4.5–36.1] | 5/28 (17.9) [6.1–36.9] | 5/16 (31.3) [11.0–58.7]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS below 1%",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 11,
+     "denominator": 49,
+     "percent": 22.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.8,
+      "upper": 36.6
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 13,
+     "denominator": 42,
+     "percent": 31.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.6,
+      "upper": 47.1
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 14,
+     "denominator": 38,
+     "percent": 36.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.8,
+      "upper": 54.0
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, PD-L1 ≥1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nPD-L1 ≥1% | 11/49 (22.4) [11.8–36.6] | 13/42 (31.0) [17.6–47.1] | 14/38 (36.8) [21.8–54.0]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% or more",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 2,
+     "denominator": 20,
+     "percent": 10.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.2,
+      "upper": 31.7
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 4,
+     "denominator": 18,
+     "percent": 22.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.4,
+      "upper": 47.6
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 8,
+     "denominator": 21,
+     "percent": 38.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.1,
+      "upper": 61.6
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, PD-L1 1–49%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nPD-L1 1–49% | 2/20 (10.0) [1.2–31.7] | 4/18 (22.2) [6.4–47.6] | 8/21 (38.1) [18.1–61.6]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% to 49%",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 9,
+     "denominator": 29,
+     "percent": 31.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.3,
+      "upper": 50.8
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 9,
+     "denominator": 24,
+     "percent": 37.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.8,
+      "upper": 59.4
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 6,
+     "denominator": 17,
+     "percent": 35.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.2,
+      "upper": 61.7
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, PD-L1 ≥50%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nPD-L1 ≥50% | 9/29 (31.0) [15.3–50.8] | 9/24 (37.5) [18.8–59.4] | 6/17 (35.3) [14.2–61.7]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 10,
+     "denominator": 49,
+     "percent": 20.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.2,
+      "upper": 34.3
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 9,
+     "denominator": 46,
+     "percent": 19.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.4,
+      "upper": 33.9
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 10,
+     "denominator": 33,
+     "percent": 30.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.6,
+      "upper": 48.7
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, Adenocarcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nAdenocarcinoma | 10/49 (20.4) [10.2–34.3] | 9/46 (19.6) [9.4–33.9] | 10/33 (30.3) [15.6–48.7]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Adenocarcinoma histology",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No viable tumour cells in the resected specimen including sampled regional lymph nodes",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 5,
+     "denominator": 23,
+     "percent": 21.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.5,
+      "upper": 43.7
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 8,
+     "denominator": 19,
+     "percent": 42.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.3,
+      "upper": 66.5
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 7,
+     "denominator": 17,
+     "percent": 41.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.4,
+      "upper": 67.1
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, pCR, Squamous cell carcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall pCR rate, n/N (%) [95% CI]\nSquamous cell carcinoma | 5/23 (21.7) [7.5–43.7] | 8/19 (42.1) [20.3–66.5] | 7/17 (41.2) [18.4–67.1]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "pCR rate was defined as the proportion of patients with no viable tumor cells after complete evaluation of the resected specimen, including all sampled regional lymph nodes.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Squamous cell carcinoma histology",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 10,
+     "denominator": 25,
+     "percent": 40.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.1,
+      "upper": 61.3
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 10,
+     "denominator": 28,
+     "percent": 35.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.6,
+      "upper": 55.9
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 10,
+     "denominator": 16,
+     "percent": 62.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.4,
+      "upper": 84.8
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, PD-L1 <1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nPD-L1 <1% | 10/25 (40.0) [21.1–61.3] | 10/28 (35.7) [18.6–55.9] | 10/16 (62.5) [35.4–84.8]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS below 1%",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 21,
+     "denominator": 49,
+     "percent": 42.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.8,
+      "upper": 57.8
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 25,
+     "denominator": 42,
+     "percent": 59.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.3,
+      "upper": 74.4
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 24,
+     "denominator": 38,
+     "percent": 63.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.0,
+      "upper": 78.2
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, PD-L1 ≥1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nPD-L1 ≥1% | 21/49 (42.9) [28.8–57.8] | 25/42 (59.5) [43.3–74.4] | 24/38 (63.2) [46.0–78.2]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% or more",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 6,
+     "denominator": 20,
+     "percent": 30.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.9,
+      "upper": 54.3
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 8,
+     "denominator": 18,
+     "percent": 44.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.5,
+      "upper": 69.2
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 14,
+     "denominator": 21,
+     "percent": 66.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.0,
+      "upper": 85.4
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, PD-L1 1–49%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nPD-L1 1–49% | 6/20 (30.0) [11.9–54.3] | 8/18 (44.4) [21.5–69.2] | 14/21 (66.7) [43.0–85.4]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% to 49%",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 15,
+     "denominator": 29,
+     "percent": 51.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.5,
+      "upper": 70.6
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 17,
+     "denominator": 24,
+     "percent": 70.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48.9,
+      "upper": 87.4
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 10,
+     "denominator": 17,
+     "percent": 58.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.9,
+      "upper": 81.6
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, PD-L1 ≥50%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nPD-L1 ≥50% | 15/29 (51.7) [32.5–70.6] | 17/24 (70.8) [48.9–87.4] | 10/17 (58.8) [32.9–81.6]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 17,
+     "denominator": 49,
+     "percent": 34.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.7,
+      "upper": 49.6
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 21,
+     "denominator": 46,
+     "percent": 45.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.9,
+      "upper": 61.0
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 19,
+     "denominator": 33,
+     "percent": 57.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.2,
+      "upper": 74.5
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, Adenocarcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nAdenocarcinoma | 17/49 (34.7) [21.7–49.6] | 21/46 (45.7) [30.9–61.0] | 19/33 (57.6) [39.2–74.5]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Adenocarcinoma histology",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "At most 10% residual viable tumour in the primary tumour",
+   "assessment": "At surgery after neoadjuvant treatment",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "central",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 14,
+     "denominator": 23,
+     "percent": 60.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38.5,
+      "upper": 80.3
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 11,
+     "denominator": 19,
+     "percent": 57.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.5,
+      "upper": 79.7
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 12,
+     "denominator": 17,
+     "percent": 70.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.0,
+      "upper": 89.7
+     }
+    }
+   ],
+   "missingData": "Patients ineligible for assessment or without a surgical specimen counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, mPR, Squamous cell carcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nOverall mPR rate, n/N (%) [95% CI]\nSquamous cell carcinoma | 14/23 (60.9) [38.5–80.3] | 11/19 (57.9) [33.5–79.7] | 12/17 (70.6) [44.0–89.7]"
+   },
+   "context": {
+    "location": "Methods, central pathology review",
+    "text": "Patients with resected lung cancer specimens containing ≤10% residual viable tumor cells in the primary tumor were considered to have a mPR.\nPatients were considered to have no response if they were not eligible for assessment or if a surgical specimen was not available."
+   },
+   "subgroup": {
+    "definition": "Squamous cell carcinoma histology",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS below 1%",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 15.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 5.0,
+       "upper": 70.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 35.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.5,
+       "upper": 62.5
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 7.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 47.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), PD-L1 <1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nPD-L1 <1% | 15.0 (5.0–70.0) | 35.0 (3.5–62.5) | 7.5 (0–47.5)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% or more",
+    "basis": "measured-characteristic"
+   },
+   "biomarker": "PD-L1 tumour proportion score",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 20.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 45.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 30.0
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 4.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 15.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), PD-L1 ≥1%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nPD-L1 ≥1% | 20.0 (0–45.0) | 5.0 (0–30.0) | 4.0 (0–15.0)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 1% to 49%",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 35.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 4.0,
+       "upper": 45.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 30.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.0,
+       "upper": 45.0
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 3.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 15.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), PD-L1 1–49%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nPD-L1 1–49% | 35.0 (4.0–45.0) | 30.0 (2.0–45.0) | 3.5 (0–15.0)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Baseline PD-L1 TPS 50% or more",
+    "basis": "measured-characteristic",
+    "containedIn": "Baseline PD-L1 TPS 1% or more"
+   },
+   "biomarker": "PD-L1 tumour proportion score",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 40.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 3.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 25.0
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 4.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 20.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), PD-L1 ≥50%",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nPD-L1 ≥50% | 5.0 (0–40.0) | 3.0 (0–25.0) | 4.0 (0–20.0)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Adenocarcinoma histology",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 32.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.0,
+       "upper": 60.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 25.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.0,
+       "upper": 45.0
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 30.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), Adenocarcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nAdenocarcinoma | 32.5 (2.0–60.0) | 25.0 (2.0–45.0) | 5.0 (0–30.0)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Residual viable tumour",
+   "endpointType": "surrogate",
+   "measure": "Residual viable tumour",
+   "measureUnit": "percent",
+   "endpointDefinition": "Residual viable tumour percentage at surgery after neoadjuvant treatment",
+   "population": "Modified intention-to-treat patients who completed surgery",
+   "reader": "central",
+   "analysisSet": "modified-intention-to-treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "subgroup": {
+    "definition": "Squamous cell carcinoma histology",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 30.0
+      }
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 35.0
+      }
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "summary": {
+      "statistic": "median",
+      "value": 2.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 10.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 6, % residual viable tumor, median (IQR), Squamous cell carcinoma",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\n% residual viable tumor, median (IQR)\nSquamous cell carcinoma | 5.0 (0–30.0) | 5.0 (0–35.0) | 2.0 (0–10.0)"
+   },
+   "context": {
+    "location": "Results, surgical specimens",
+    "text": "Among those who completed surgery"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response before surgery",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "endpointType": "surrogate",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "local",
+   "assessment": "Investigator-assessed RECIST v1.1 before surgery",
+   "endpointDefinition": "Confirmed or unconfirmed complete or partial response on preoperative imaging",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 47,
+     "denominator": 74,
+     "percent": 63.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 51.5,
+      "upper": 74.4
+     }
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 41,
+     "denominator": 70,
+     "percent": 58.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.2,
+      "upper": 70.2
+     }
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 37,
+     "denominator": 54,
+     "percent": 68.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54.4,
+      "upper": 80.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 7, objective response",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nObjective response rate* [95% CI] | 47 (63.5) [51.5–74.4] | 41 (58.6) [46.2–70.2] | 37 (68.5) [54.4–80.5]"
+   },
+   "context": {
+    "location": "Extended Data Table 7, footnote",
+    "text": "Objective response rate was defined as a confirmed or unconfirmed complete or partial response from baseline to the pre-surgery scan per RECIST v1.1 based on investigator assessment."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Best overall radiographic response before surgery",
+   "population": "Resectable stage IIA to IIIB non-small-cell lung cancer without sensitizing EGFR mutation or ALK translocation, modified intention to treat",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "endpointType": "surrogate",
+   "analysisSet": "modified-intention-to-treat",
+   "reader": "local",
+   "categories": [
+    "Complete response",
+    "Partial response",
+    "Stable disease",
+    "Progressive disease",
+    "Not evaluable"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 74,
+     "counts": [
+      {
+       "category": "Complete response",
+       "n": 0
+      },
+      {
+       "category": "Partial response",
+       "n": 47,
+       "percent": 63.5
+      },
+      {
+       "category": "Stable disease",
+       "n": 21,
+       "percent": 28.4
+      },
+      {
+       "category": "Progressive disease",
+       "n": 3,
+       "percent": 4.1
+      },
+      {
+       "category": "Not evaluable",
+       "n": 3,
+       "percent": 4.1
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 70,
+     "counts": [
+      {
+       "category": "Complete response",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "category": "Partial response",
+       "n": 40,
+       "percent": 57.1
+      },
+      {
+       "category": "Stable disease",
+       "n": 21,
+       "percent": 30.0
+      },
+      {
+       "category": "Progressive disease",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "category": "Not evaluable",
+       "n": 7,
+       "percent": 10.0
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 54,
+     "counts": [
+      {
+       "category": "Complete response",
+       "n": 1,
+       "percent": 1.9
+      },
+      {
+       "category": "Partial response",
+       "n": 36,
+       "percent": 66.7
+      },
+      {
+       "category": "Stable disease",
+       "n": 14,
+       "percent": 25.9
+      },
+      {
+       "category": "Progressive disease",
+       "n": 0
+      },
+      {
+       "category": "Not evaluable",
+       "n": 3,
+       "percent": 5.6
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 7, Best overall radiographic response before surgery",
+    "text": "Arm 1 (N=74) | Arm 2 (N=70) | Arm 4 (N=54)\nComplete response | 0 | 1 (1.4) | 1 (1.9)\nPartial response | 47 (63.5) | 40 (57.1) | 36 (66.7)\nStable disease | 21 (28.4) | 21 (30.0) | 14 (25.9)\nProgressive disease | 3 (4.1) | 1 (1.4) | 0\nNot evaluable | 3 (4.1) | 7 (10.0) | 3 (5.6)"
+   },
+   "context": {
+    "location": "Extended Data Table 7, footnote",
+    "text": "Objective response rate was defined as a confirmed or unconfirmed complete or partial response from baseline to the pre-surgery scan per RECIST v1.1 based on investigator assessment."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed surgery",
+   "endpointType": "clinical",
+   "population": "Safety population patients who underwent surgery after neoadjuvant treatment",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "assessment": "After neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 69,
+     "denominator": 69,
+     "percent": 100.0
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 66,
+     "denominator": 66,
+     "percent": 100.0
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 50,
+     "denominator": 51,
+     "percent": 98.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, surgery completed",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients who underwent surgery | 69 (93.2) | 66 (93.0) | 51 (94.4)\nPatients who completed surgery* | 69 (100) | 66 (100) | 50 (98.0)"
+   },
+   "context": {
+    "location": "Extended Data Table 3, note *",
+    "text": "Denominator is number of patients in the safety population who underwent surgery."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Surgical procedure",
+   "population": "Safety population patients who completed surgery",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "categories": [
+    "Lobectomy",
+    "Sleeve resection",
+    "Bilobectomy",
+    "Sleeve resection (arterial)",
+    "Segmentectomy",
+    "Pneumonectomy",
+    "Wedge resection",
+    "Other",
+    "Missing"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69,
+     "counts": [
+      {
+       "category": "Lobectomy",
+       "n": 58,
+       "percent": 84.1
+      },
+      {
+       "category": "Sleeve resection",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "category": "Bilobectomy",
+       "n": 5,
+       "percent": 7.2
+      },
+      {
+       "category": "Sleeve resection (arterial)",
+       "n": 0
+      },
+      {
+       "category": "Segmentectomy",
+       "n": 0
+      },
+      {
+       "category": "Pneumonectomy",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "category": "Wedge resection",
+       "n": 0
+      },
+      {
+       "category": "Other",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "category": "Missing",
+       "n": 1,
+       "percent": 1.4
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66,
+     "counts": [
+      {
+       "category": "Lobectomy",
+       "n": 50,
+       "percent": 75.8
+      },
+      {
+       "category": "Sleeve resection",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Bilobectomy",
+       "n": 4,
+       "percent": 6.1
+      },
+      {
+       "category": "Sleeve resection (arterial)",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Segmentectomy",
+       "n": 0
+      },
+      {
+       "category": "Pneumonectomy",
+       "n": 4,
+       "percent": 6.1
+      },
+      {
+       "category": "Wedge resection",
+       "n": 0
+      },
+      {
+       "category": "Other",
+       "n": 5,
+       "percent": 7.6
+      },
+      {
+       "category": "Missing",
+       "n": 1,
+       "percent": 1.5
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 50,
+     "counts": [
+      {
+       "category": "Lobectomy",
+       "n": 42,
+       "percent": 84.0
+      },
+      {
+       "category": "Sleeve resection",
+       "n": 0
+      },
+      {
+       "category": "Bilobectomy",
+       "n": 3,
+       "percent": 6.0
+      },
+      {
+       "category": "Sleeve resection (arterial)",
+       "n": 0
+      },
+      {
+       "category": "Segmentectomy",
+       "n": 1,
+       "percent": 2.0
+      },
+      {
+       "category": "Pneumonectomy",
+       "n": 3,
+       "percent": 6.0
+      },
+      {
+       "category": "Wedge resection",
+       "n": 1,
+       "percent": 2.0
+      },
+      {
+       "category": "Other",
+       "n": 0
+      },
+      {
+       "category": "Missing",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, Surgical procedure",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients who underwent surgery | 69 (93.2) | 66 (93.0) | 51 (94.4)\nPatients who completed surgery* | 69 (100) | 66 (100) | 50 (98.0)\nSurgery/procedure performed†\nLobectomy | 58 (84.1) | 50 (75.8) | 42 (84.0)\nSleeve resection | 1 (1.4) | 1 (1.5) | 0\nBilobectomy | 5 (7.2) | 4 (6.1) | 3 (6.0)\nSleeve resection (arterial) | 0 | 1 (1.5) | 0\nSegmentectomy | 0 | 0 | 1 (2.0)\nPneumonectomy | 2 (2.9) | 4 (6.1) | 3 (6.0)\nWedge resection | 0 | 0 | 1 (2.0)\nOther | 2 (2.9) | 5 (7.6) | 0\nMissing | 1 (1.4) | 1 (1.5) | 0"
+   },
+   "context": {
+    "location": "Extended Data Table 3, note †",
+    "text": "Denominator is number of patients in the safety population who completed surgery."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Surgical resection margin",
+   "population": "Safety population patients who completed surgery",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "categories": [
+    "R0",
+    "R1",
+    "R2",
+    "Missing"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69,
+     "counts": [
+      {
+       "category": "R0",
+       "n": 63,
+       "percent": 91.3
+      },
+      {
+       "category": "R1",
+       "n": 5,
+       "percent": 7.2
+      },
+      {
+       "category": "R2",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "category": "Missing",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66,
+     "counts": [
+      {
+       "category": "R0",
+       "n": 61,
+       "percent": 92.4
+      },
+      {
+       "category": "R1",
+       "n": 4,
+       "percent": 6.1
+      },
+      {
+       "category": "R2",
+       "n": 0
+      },
+      {
+       "category": "Missing",
+       "n": 1,
+       "percent": 1.5
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 50,
+     "counts": [
+      {
+       "category": "R0",
+       "n": 44,
+       "percent": 88.0
+      },
+      {
+       "category": "R1",
+       "n": 6,
+       "percent": 12.0
+      },
+      {
+       "category": "R2",
+       "n": 0
+      },
+      {
+       "category": "Missing",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, Surgical resection margin",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients who underwent surgery | 69 (93.2) | 66 (93.0) | 51 (94.4)\nPatients who completed surgery* | 69 (100) | 66 (100) | 50 (98.0)\nMargins†\nR0 | 63 (91.3) | 61 (92.4) | 44 (88.0)\nR1 | 5 (7.2) | 4 (6.1) | 6 (12.0)\nR2 | 1 (1.4) | 0 | 0\nMissing | 0 | 1 (1.5) | 0"
+   },
+   "context": {
+    "location": "Extended Data Table 3, note †",
+    "text": "Denominator is number of patients in the safety population who completed surgery."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Any surgical complication",
+   "endpointType": "safety",
+   "population": "Safety population patients who underwent surgery after neoadjuvant treatment",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "assessment": "After neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "numerator": 25,
+     "denominator": 69,
+     "percent": 36.2
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "numerator": 20,
+     "denominator": 66,
+     "percent": 30.3
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "numerator": 15,
+     "denominator": 51,
+     "percent": 29.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, any surgical complication",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients who underwent surgery | 69 (93.2) | 66 (93.0) | 51 (94.4)\nPatients with any surgical complication*‡^\nTotal | 25 (36.2) | 20 (30.3) | 15 (29.4)"
+   },
+   "context": {
+    "location": "Extended Data Table 3, note *",
+    "text": "Denominator is number of patients in the safety population who underwent surgery."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Maximum reported Clavien–Dindo grade of surgical complication",
+   "population": "Safety population patients who underwent surgery after neoadjuvant treatment",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpointDefinition": "Each patient is represented only at their maximum reported surgical complication grade.",
+   "categories": [
+    "Grade 1",
+    "Grade 2",
+    "Grade 3a",
+    "Grade 3b",
+    "Grade 4a",
+    "Grade 5",
+    "Missing"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69,
+     "counts": [
+      {
+       "category": "Grade 1",
+       "n": 6,
+       "percent": 8.7
+      },
+      {
+       "category": "Grade 2",
+       "n": 6,
+       "percent": 8.7
+      },
+      {
+       "category": "Grade 3a",
+       "n": 4,
+       "percent": 5.8
+      },
+      {
+       "category": "Grade 3b",
+       "n": 3,
+       "percent": 4.3
+      },
+      {
+       "category": "Grade 4a",
+       "n": 0
+      },
+      {
+       "category": "Grade 5",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "category": "Missing",
+       "n": 4,
+       "percent": 5.8
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66,
+     "counts": [
+      {
+       "category": "Grade 1",
+       "n": 9,
+       "percent": 13.6
+      },
+      {
+       "category": "Grade 2",
+       "n": 5,
+       "percent": 7.6
+      },
+      {
+       "category": "Grade 3a",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Grade 3b",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Grade 4a",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Grade 5",
+       "n": 3,
+       "percent": 4.5
+      },
+      {
+       "category": "Missing",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 51,
+     "counts": [
+      {
+       "category": "Grade 1",
+       "n": 8,
+       "percent": 15.7
+      },
+      {
+       "category": "Grade 2",
+       "n": 4,
+       "percent": 7.8
+      },
+      {
+       "category": "Grade 3a",
+       "n": 1,
+       "percent": 2.0
+      },
+      {
+       "category": "Grade 3b",
+       "n": 0
+      },
+      {
+       "category": "Grade 4a",
+       "n": 0
+      },
+      {
+       "category": "Grade 5",
+       "n": 1,
+       "percent": 2.0
+      },
+      {
+       "category": "Missing",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, Maximum reported Clavien–Dindo grade of surgical complication",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients who underwent surgery | 69 (93.2) | 66 (93.0) | 51 (94.4)\nPatients with any surgical complication*‡^\nGrade 1 | 6 (8.7) | 9 (13.6) | 8 (15.7)\nGrade 2 | 6 (8.7) | 5 (7.6) | 4 (7.8)\nGrade 3a | 4 (5.8) | 1 (1.5) | 1 (2.0)\nGrade 3b | 3 (4.3) | 1 (1.5) | 0\nGrade 4a | 0 | 1 (1.5) | 0\nGrade 5 | 2 (2.9) | 3 (4.5) | 1 (2.0)\nMissing | 4 (5.8) | 0 | 1 (2.0)"
+   },
+   "context": {
+    "location": "Extended Data Table 3, notes * and ‡",
+    "text": "Denominator is number of patients in the safety population who underwent surgery.\nEach patient is only represented at the maximum reported Clavien-Dindo classification grade."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "30-day mortality after surgery",
+   "endpointType": "clinical",
+   "population": "Safety population patients who underwent surgery after neoadjuvant treatment",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "assessment": "After neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "percent": 1.4
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "percent": 4.5
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "percent": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, postoperative mortality",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients with any surgical complication*‡^\n30-day mortality in Arms 1, 2 and 4 was 1.4%, 4.5%, and 2%, respectively."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "90-day mortality after surgery",
+   "endpointType": "clinical",
+   "population": "Safety population patients who underwent surgery after neoadjuvant treatment",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "assessment": "After neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "percent": 2.9
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "percent": 4.5
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "percent": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, postoperative mortality",
+    "text": "Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nPatients with any surgical complication*‡^\n90-day mortality in Arms 1, 2 and 4 was 2.9%, 4.5%, and 2%, respectively."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Duration of surgical delay",
+   "population": "Patients who received at least one administration of neoadjuvant treatment and underwent surgery",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "ordered": true,
+   "endpointDefinition": "Delay begins after the 40-day surgery window. Percentages use all patients who underwent surgery after neoadjuvant treatment.",
+   "categories": [
+    "<2 weeks",
+    "2–4 weeks",
+    "4–6 weeks",
+    "6–8 weeks",
+    ">8 weeks"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69,
+     "counts": [
+      {
+       "category": "<2 weeks",
+       "n": 7,
+       "percent": 10.1
+      },
+      {
+       "category": "2–4 weeks",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "category": "4–6 weeks",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "category": "6–8 weeks",
+       "n": 0
+      },
+      {
+       "category": ">8 weeks",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66,
+     "counts": [
+      {
+       "category": "<2 weeks",
+       "n": 7,
+       "percent": 10.6
+      },
+      {
+       "category": "2–4 weeks",
+       "n": 2,
+       "percent": 3.0
+      },
+      {
+       "category": "4–6 weeks",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "6–8 weeks",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": ">8 weeks",
+       "n": 1,
+       "percent": 1.5
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 51,
+     "counts": [
+      {
+       "category": "<2 weeks",
+       "n": 6,
+       "percent": 11.8
+      },
+      {
+       "category": "2–4 weeks",
+       "n": 4,
+       "percent": 7.8
+      },
+      {
+       "category": "4–6 weeks",
+       "n": 3,
+       "percent": 5.9
+      },
+      {
+       "category": "6–8 weeks",
+       "n": 0
+      },
+      {
+       "category": ">8 weeks",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 4, Duration of surgical delay",
+    "text": "Arm 1 | Arm 2 | Arm 4\nPatients who received at least one administration of neoadjuvant treatment and surgery | 69 (100) | 66 (100) | 51 (100)\nAny surgical delay | 10 (14.5) | 12 (18.2) | 14 (27.5)\n<2 weeks | 7 (10.1) | 7 (10.6) | 6 (11.8)\n2–4 weeks | 2 (2.9) | 2 (3.0) | 4 (7.8)\n4–6 weeks | 1 (1.4) | 1 (1.5) | 3 (5.9)\n6–8 weeks | 0 | 1 (1.5) | 0\n>8 weeks | 0 | 1 (1.5) | 1 (2.0)"
+   },
+   "context": {
+    "location": "Extended Data Table 4, footnote",
+    "text": "A surgical delay is defined as surgery occurring >40 days after the last dose of investigational product in the neoadjuvant period."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Reason for surgical delay",
+   "population": "Patients who received at least one administration of neoadjuvant treatment and underwent surgery",
+   "groupBasis": "assigned-treatment",
+   "comparisonContext": {
+    "attributionLimit": "Non-comparative platform arms with no control arm and no statistical comparisons between arms."
+   },
+   "analysisSet": "safety",
+   "categories": [
+    "Treatment-emergent adverse event",
+    "Investigator decision",
+    "Other",
+    "Reason missing"
+   ],
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69,
+     "counts": [
+      {
+       "category": "Treatment-emergent adverse event",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "category": "Investigator decision",
+       "n": 0
+      },
+      {
+       "category": "Other",
+       "n": 4,
+       "percent": 5.8
+      },
+      {
+       "category": "Reason missing",
+       "n": 4,
+       "percent": 5.8
+      }
+     ]
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66,
+     "counts": [
+      {
+       "category": "Treatment-emergent adverse event",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Investigator decision",
+       "n": 1,
+       "percent": 1.5
+      },
+      {
+       "category": "Other",
+       "n": 8,
+       "percent": 12.1
+      },
+      {
+       "category": "Reason missing",
+       "n": 2,
+       "percent": 3.0
+      }
+     ]
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 51,
+     "counts": [
+      {
+       "category": "Treatment-emergent adverse event",
+       "n": 4,
+       "percent": 7.8
+      },
+      {
+       "category": "Investigator decision",
+       "n": 2,
+       "percent": 3.9
+      },
+      {
+       "category": "Other",
+       "n": 4,
+       "percent": 7.8
+      },
+      {
+       "category": "Reason missing",
+       "n": 4,
+       "percent": 7.8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 4, Reason for surgical delay",
+    "text": "Arm 1 | Arm 2 | Arm 4\nPatients who received at least one administration of neoadjuvant treatment and surgery | 69 (100) | 66 (100) | 51 (100)\nAny surgical delay | 10 (14.5) | 12 (18.2) | 14 (27.5)\nTEAE | 2 (2.9) | 1 (1.5) | 4 (7.8)\nInvestigator decision | 0 | 1 (1.5) | 2 (3.9)\nOther* | 4 (5.8) | 8 (12.1) | 4 (7.8)\nMissing | 4 (5.8) | 2 (3.0) | 4 (7.8)"
+   },
+   "context": {
+    "location": "Extended Data Table 4, footnote and note *",
+    "text": "A surgical delay is defined as surgery occurring >40 days after the last dose of investigational product in the neoadjuvant period.\nAll surgical delays reported as Other were confirmed to be due to logistical, patient preference, or other scheduling issues."
+   },
+   "endpointDefinition": "The Other category includes logistical, patient preference and other scheduling reasons."
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Patients who received at least one administration of neoadjuvant treatment and underwent surgery (drug-related reasons for surgical delay)",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 51
+    }
+   ],
+   "events": [
+    {
+     "term": "Surgical delay due to an adverse event related to durvalumab",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    },
+    {
+     "term": "Surgical delay due to an adverse event related to oleclumab, monalizumab or Dato-DXd",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    },
+    {
+     "term": "Surgical delay due to an adverse event related to platinum-doublet chemotherapy or single-agent platinum",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 4, treatment-related reasons for surgical delay",
+    "text": "Arm 1 | Arm 2 | Arm 4\nPatients who received at least one administration of neoadjuvant treatment and surgery | 69 (100) | 66 (100) | 51 (100)\nAny surgical delay | 10 (14.5) | 12 (18.2) | 14 (27.5)\nTEAE | 2 (2.9) | 1 (1.5) | 4 (7.8)\nRelated to durvalumab | 1 (1.4) | 0 | 1 (2.0)\nRelated to ole/mona/Dato-DXd | 0 | 0 | 1 (2.0)\nRelated to CT/Plt | 0 | 0 | 1 (2.0)"
+   },
+   "context": {
+    "location": "Extended Data Table 4, footnote",
+    "text": "A surgical delay is defined as surgery occurring >40 days after the last dose of investigational product in the neoadjuvant period."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Safety population receiving neoadjuvant study treatment",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v5.0",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 74
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 71
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 54
+    }
+   ],
+   "events": [
+    {
+     "term": "Any TEAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 74,
+       "percent": 100.0
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 70,
+       "percent": 98.6
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 53,
+       "percent": 98.1
+      }
+     ]
+    },
+    {
+     "term": "Any AE possibly related to any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 72,
+       "percent": 97.3
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 66,
+       "percent": 93.0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 52,
+       "percent": 96.3
+      }
+     ]
+    },
+    {
+     "term": "Grade ≥3 TEAE",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 27,
+       "percent": 36.5
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 30,
+       "percent": 42.3
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 13,
+       "percent": 24.1
+      }
+     ]
+    },
+    {
+     "term": "Any grade ≥3 AE possibly related to any investigational treatment or chemotherapy",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 23,
+       "percent": 31.1
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 23,
+       "percent": 32.4
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 10,
+       "percent": 18.5
+      }
+     ]
+    },
+    {
+     "term": "AE leading to discontinuation of any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 7,
+       "percent": 9.5
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 12,
+       "percent": 16.9
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 6,
+       "percent": 11.1
+      }
+     ]
+    },
+    {
+     "term": "Any SAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 12,
+       "percent": 16.2
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 11,
+       "percent": 15.5
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 10,
+       "percent": 18.5
+      }
+     ]
+    },
+    {
+     "term": "SAE with outcome of death",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, neoadjuvant safety",
+    "text": "Neoadjuvant | Arm 1 (N=74) | Arm 2 (N=71) | Arm 4 (N=54)\nAny TEAE | 74 (100) | 70 (98.6) | 53 (98.1)\nAny AE possibly related to any investigational treatment or chemotherapy | 72 (97.3) | 66 (93.0) | 52 (96.3)\nGrade ≥3 TEAE | 27 (36.5) | 30 (42.3) | 13 (24.1)\nAny grade ≥3 AE possibly related to any investigational treatment or chemotherapy | 23 (31.1) | 23 (32.4) | 10 (18.5)\nAE leading to discontinuation of any investigational treatment or chemotherapy | 7 (9.5) | 12 (16.9) | 6 (11.1)\nAny SAE | 12 (16.2) | 11 (15.5) | 10 (18.5)\nSAE with outcome of death | 1 (1.4) | 0 | 0"
+   },
+   "context": {
+    "location": "Methods, safety period definitions",
+    "text": "Neoadjuvant period: from the date of the first dose of neoadjuvant study treatment until the date of surgery for patients who underwent surgery; for patients who did not undergo surgery, this period extended to the minimum of either the date of the last dose of neoadjuvant treatment plus 90 days, the date of the first dose of subsequent anticancer therapy (excluding radiotherapy) or the date of data cutoff"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Safety population after surgery and before adjuvant treatment, up to the postsurgery censoring limits",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v5.0",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 69
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 66
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 51
+    }
+   ],
+   "events": [
+    {
+     "term": "Any TEAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 47,
+       "percent": 68.1
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 43,
+       "percent": 65.2
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 32,
+       "percent": 62.7
+      }
+     ]
+    },
+    {
+     "term": "Any AE possibly related to any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 12,
+       "percent": 17.4
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 9,
+       "percent": 13.6
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 8,
+       "percent": 15.7
+      }
+     ]
+    },
+    {
+     "term": "Grade ≥3 TEAE",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 17,
+       "percent": 24.6
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 15,
+       "percent": 22.7
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 7,
+       "percent": 13.7
+      }
+     ]
+    },
+    {
+     "term": "Any grade ≥3 AE possibly related to any investigational treatment or chemotherapy",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 1,
+       "percent": 1.4
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    },
+    {
+     "term": "AE leading to discontinuation of any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    },
+    {
+     "term": "Any SAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 11,
+       "percent": 15.9
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 15,
+       "percent": 22.7
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 7,
+       "percent": 13.7
+      }
+     ]
+    },
+    {
+     "term": "SAE with outcome of death",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 2,
+       "percent": 2.9
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 3,
+       "percent": 4.5
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, postsurgery safety",
+    "text": "Postsurgery | Arm 1 (N=69) | Arm 2 (N=66) | Arm 4 (N=51)\nAny TEAE | 47 (68.1) | 43 (65.2) | 32 (62.7)\nAny AE possibly related to any investigational treatment or chemotherapy | 12 (17.4) | 9 (13.6) | 8 (15.7)\nGrade ≥3 TEAE | 17 (24.6) | 15 (22.7) | 7 (13.7)\nAny grade ≥3 AE possibly related to any investigational treatment or chemotherapy | 1 (1.4) | 0 | 1 (2.0)\nAE leading to discontinuation of any investigational treatment or chemotherapy | 2 (2.9) | 0 | 1 (2.0)\nAny SAE | 11 (15.9) | 15 (22.7) | 7 (13.7)\nSAE with outcome of death | 2 (2.9) | 3 (4.5) | 1 (2.0)"
+   },
+   "context": {
+    "location": "Methods, safety period definitions",
+    "text": "Postsurgery period: from the day of surgery extending to the minimum of the day of first dose of study treatment postsurgery, the date of data cutoff, the date of first dose of subsequent anticancer therapy (excluding radiotherapy) or the date of surgery plus 90 days"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Safety population receiving adjuvant study treatment, interim safety analysis",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v5.0",
+   "groups": [
+    {
+     "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+     "denominator": 57
+    },
+    {
+     "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+     "denominator": 53
+    },
+    {
+     "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+     "denominator": 47
+    }
+   ],
+   "events": [
+    {
+     "term": "Any TEAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 55,
+       "percent": 96.5
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 44,
+       "percent": 83.0
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 40,
+       "percent": 85.1
+      }
+     ]
+    },
+    {
+     "term": "Any AE possibly related to any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 41,
+       "percent": 71.9
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 31,
+       "percent": 58.5
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 26,
+       "percent": 55.3
+      }
+     ]
+    },
+    {
+     "term": "Grade ≥3 TEAE",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 5,
+       "percent": 8.8
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 11,
+       "percent": 20.8
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 8,
+       "percent": 17.0
+      }
+     ]
+    },
+    {
+     "term": "Any grade ≥3 AE possibly related to any investigational treatment or chemotherapy",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 3,
+       "percent": 5.3
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 7,
+       "percent": 13.2
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 3,
+       "percent": 6.4
+      }
+     ]
+    },
+    {
+     "term": "AE leading to discontinuation of any investigational treatment or chemotherapy",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 4,
+       "percent": 7.0
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 4,
+       "percent": 7.5
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Any SAE",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 5,
+       "percent": 8.8
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 8,
+       "percent": 15.1
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 5,
+       "percent": 10.6
+      }
+     ]
+    },
+    {
+     "term": "SAE with outcome of death",
+     "counts": [
+      {
+       "group": "Arm 1: durvalumab, oleclumab, chemotherapy",
+       "n": 0
+      },
+      {
+       "group": "Arm 2: durvalumab, monalizumab, chemotherapy",
+       "n": 1,
+       "percent": 1.9
+      },
+      {
+       "group": "Arm 4: durvalumab, datopotamab deruxtecan, platinum",
+       "n": 1,
+       "percent": 2.1
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, adjuvant safety",
+    "text": "Adjuvant | Arm 1 (N=57) | Arm 2 (N=53) | Arm 4 (N=47)\nAny TEAE | 55 (96.5) | 44 (83.0) | 40 (85.1)\nAny AE possibly related to any investigational treatment or chemotherapy | 41 (71.9) | 31 (58.5) | 26 (55.3)\nGrade ≥3 TEAE | 5 (8.8) | 11 (20.8) | 8 (17.0)\nAny grade ≥3 AE possibly related to any investigational treatment or chemotherapy | 3 (5.3) | 7 (13.2) | 3 (6.4)\nAE leading to discontinuation of any investigational treatment or chemotherapy | 4 (7.0) | 4 (7.5) | 0\nAny SAE | 5 (8.8) | 8 (15.1) | 5 (10.6)\nSAE with outcome of death | 0 | 1 (1.9) | 1 (2.1)"
+   },
+   "context": {
+    "location": "Methods, safety period definitions",
+    "text": "Adjuvant period: from the date of first dose of study treatment postsurgery until the minimum of the date of the last study treatment postsurgery plus 90 days, the date of data cutoff or the date of first dose of subsequent anticancer therapy (excluding radiotherapy)"
+   }
   }
  ],
  "36735893": [

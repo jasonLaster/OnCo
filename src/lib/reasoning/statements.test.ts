@@ -1,0 +1,455 @@
+import { describe, expect, it } from "vitest";
+import { DECISION_TOOLS } from "@/lib/decision-tools";
+import { argumentData } from "@/data/reasoning";
+import { REGULATORY_RECORDS, RegulatoryRecordSchema, type RegulatoryRecord } from "@/data/reasoning/regulatory";
+import type { ArgumentData } from "./argument";
+import {
+  auditRegulatoryRecords, buildStatementRegistry, dateSpan, derivedImpact, diffStatementSnapshots, extractDocumentId, extractIssuer,
+  extractSection, hashStatement, isMutableSource, normalizeStatement, rawSha256, regulatoryKey, replayRegulatoryAsOf, shingleSimilarity,
+  statementsOfRecord, StatementRecordSchema, truncationReasons,
+} from "./statements";
+
+/**
+ * Eval v3, probes 9 and 10.
+ *
+ *   9  statement-record-roundtrip   every quote in the 13 slices and 9 decision tools is one hashed statement; change
+ *                                   one character of a stored snapshot and exactly the claims, defeaters, cards and
+ *                                   inputs that rest on it go stale, and no others.
+ *   10 regulatory-chain-replay      every regulatory record names real claims and cards, its supersession chain is
+ *                                   acyclic and moves forward, and a replay from a snapshot date lists every change since.
+ *
+ * The expected sets here are computed from the raw data by loops that do not touch the registry's indexes, so the
+ * registry is checked against the data and not against itself.
+ */
+const registry = buildStatementRegistry(argumentData, DECISION_TOOLS);
+const SNAPSHOT = "2026-09-24", TODAY = "2026-12-11";
+
+/** Every quote in the raw data with where it sits, read without the registry. */
+function rawQuotes(data: ArgumentData = argumentData) {
+  const out: { text: string; claim?: string; defeater?: string; card?: string }[] = [];
+  for (const c of data.claims) for (const l of c.evidence) if (l.quote) out.push({ text: l.quote.text, claim: c.id });
+  for (const d of data.defeaters) {
+    if ("quote" in d.basis) out.push({ text: d.basis.quote.text, defeater: d.id });
+    if (d.resolution && "quote" in d.resolution.basis) out.push({ text: d.resolution.basis.quote.text, defeater: d.id });
+  }
+  for (const t of DECISION_TOOLS) for (const c of t.cards) for (const q of c.quotes) out.push({ text: q.text, card: `${t.id}#${c.id}` });
+  return out;
+}
+
+/** What goes stale when the statement with this hash changes, by brute force over the raw data. */
+function bruteForceStale(sha: string) {
+  const quotes = rawQuotes().filter(q => hashStatement(q.text) === sha);
+  const claims = new Set(quotes.flatMap(q => (q.claim ? [q.claim] : [])));
+  const defeaters = new Set(quotes.flatMap(q => (q.defeater ? [q.defeater] : [])));
+  const cards = new Set(quotes.flatMap(q => (q.card ? [q.card] : [])));
+  for (const d of argumentData.defeaters) if (defeaters.has(d.id) && "claim" in d.target) claims.add(d.target.claim);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const c of argumentData.claims) if (!claims.has(c.id) && c.premises.some(p => claims.has(p))) { claims.add(c.id); grew = true; }
+  }
+  for (const k of argumentData.consumers) if (k.claims.some(c => claims.has(c))) cards.add(`${k.tool}#${k.card}`);
+  const inputs = argumentData.inputs.filter(i => i.claim && claims.has(i.claim)).map(i => i.id);
+  const sort = (xs: Iterable<string>) => [...xs].sort();
+  return { claims: sort(claims), defeaters: sort(defeaters), cards: sort(cards), inputs: sort(inputs) };
+}
+
+/** One character of a snapshot changed: the last character is replaced, so the text can never normalise back. */
+const edit = (text: string) => text.slice(0, -1) + (text.endsWith("X") ? "Y" : "X");
+
+describe("hashing", () => {
+  it("is SHA-256 of whitespace-normalised text, with a separate hash of the stored bytes", () => {
+    expect(rawSha256("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    expect(hashStatement("  a  b\n c\t")).toBe(hashStatement("a b c"));
+    expect(rawSha256("  a  b\n c\t")).not.toBe(rawSha256("a b c"));
+    expect(normalizeStatement("a b")).toBe("a b");
+  });
+
+  it("changes on one character, and only whitespace is normalised", () => {
+    const text = "Offer capecitabine in combination with oxaliplatin (CAPOX) for 3 months.";
+    expect(hashStatement(text)).not.toBe(hashStatement(text.replace("3", "6")));
+    expect(hashStatement(text)).not.toBe(hashStatement(text.toLowerCase()));
+    expect(hashStatement(text)).not.toBe(hashStatement(text.replace("(", "[")));
+  });
+});
+
+describe("issuer and source kind", () => {
+  const cases: [string, string, string, string][] = [
+    ["https://www.nice.org.uk/guidance/ng131/chapter/Recommendations", "NICE NG131, 1.3.14", "nice", "guideline"],
+    ["https://www.nice.org.uk/guidance/ta886/chapter/1-Recommendations", "NICE TA886", "nice", "appraisal"],
+    ["https://www.nice.org.uk/guidance/ta1052", "NICE TA1052", "nice", "appraisal"],
+    ["https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287", "KEYTRUDA", "dailymed", "regulatory-label"],
+    ["https://www.fda.gov/drugs/cancer-approvals/x", "FDA, approval", "fda", "regulatory-label"],
+    ["https://www.ema.europa.eu/en/medicines/human/EPAR/teysuno", "EMA, Teysuno", "ema", "regulatory-label"],
+    ["https://www.cancerresearchuk.org/about-cancer/pancreatic-cancer/treatment/treatment-decisions", "Cancer Research UK, treatment options", "cruk", "patient-charity"],
+    ["https://www.pancreaticcancer.org.uk/information-and-support/x/", "Pancreatic Cancer UK, chemotherapy", "pancreatic-cancer-uk", "patient-charity"],
+    ["https://www.macmillan.org.uk/x", "Macmillan, removing the breast", "macmillan", "patient-charity"],
+    ["https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1455", "NCCN Guidelines", "nccn", "guideline"],
+    ["https://www.baoms.org.uk/_userfiles/x/bad_guideline_basal_cell_carcinoma_2021.pdf", "Nasr et al., BAD guideline for adults with BCC, 2021", "bad", "guideline"],
+    ["https://www.skinhealthinfo.org.uk/condition/basal-cell-carcinoma/", "BAD patient leaflet", "bad", "other"],
+    ["https://www.nhs.uk/conditions/pancreatic-cancer/treatment/", "NHS, pancreatic cancer treatment", "nhs", "other"],
+    ["https://europepmc.org/article/PMC/PMC9038818", "Foley et al., recommendation 4", "esgar", "guideline"],
+    ["https://doi.org/10.1007/s00330-021-08384-w", "Foley et al., updated joint guidelines", "esgar", "guideline"],
+    ["https://pubmed.ncbi.nlm.nih.gov/30856044/", "ASCO adjuvant therapy guideline", "asco", "guideline"],
+    ["https://pubmed.ncbi.nlm.nih.gov/36681415/", "ASCOT, interpretation", "journal", "other"],
+    ["https://pubmed.ncbi.nlm.nih.gov/26172135/", "AHPBA expert consensus, abstract", "ahpba", "guideline"],
+  ];
+  it.each(cases)("%s -> %s", (url, label, issuer, kind) => {
+    const r = extractIssuer(url, label);
+    expect([r.issuer, r.sourceKind]).toEqual([issuer, kind]);
+  });
+
+  it("never types a patient charity as a guideline", () => {
+    expect(registry.records.filter(r => r.sourceKind === "patient-charity").every(r => ["cruk", "pancreatic-cancer-uk", "macmillan", "breast-cancer-now", "lbbc"].includes(r.issuer))).toBe(true);
+    expect(registry.records.filter(r => r.sourceKind === "guideline").some(r => ["cruk", "pancreatic-cancer-uk", "macmillan", "breast-cancer-now", "lbbc", "nhs"].includes(r.issuer))).toBe(false);
+  });
+
+  it("names the document and the section a label points at, and not a year", () => {
+    expect(extractDocumentId("https://www.nice.org.uk/guidance/ng122/chapter/Management")).toBe("ng122");
+    expect(extractDocumentId("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc")).toBe("setid-abc");
+    expect(extractDocumentId("https://pubmed.ncbi.nlm.nih.gov/26172135/")).toBe("pmid-26172135");
+    expect(extractSection("NICE NG131, 1.3.14")).toBe("1.3.14");
+    expect(extractSection("NICE TA886: olaparib for adjuvant treatment, recommendation 1.1 (May 2023)")).toBe("1.1");
+    expect(extractSection("Enhertu US label (DailyMed), 14 DESTINY-Breast05")).toBe("14");
+    expect(extractSection("KEYTRUDA US prescribing information, section 14 (DailyMed, effective 16 October 2026)")).toBe("14");
+    expect(extractSection("NICE CSG8, Box 1, community excision by GPs under DES/LES")).toBe("box-1");
+    expect(extractSection("NICE NG131: prostate cancer, diagnosis and management (May 2019, last updated 15 December 2021)")).toBeUndefined();
+    expect(extractSection("Foley et al., recommendation 4")).toBe("4");
+  });
+
+  it("calls a page mutable unless it is a fixed text", () => {
+    expect(isMutableSource("https://www.nice.org.uk/guidance/ng131/chapter/Recommendations")).toBe(true);
+    expect(isMutableSource("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=x")).toBe(true);
+    expect(isMutableSource("https://doi.org/10.1007/s00330-021-08384-w")).toBe(false);
+    expect(isMutableSource("https://pubmed.ncbi.nlm.nih.gov/26172135/")).toBe(false);
+    expect(isMutableSource("https://europepmc.org/article/PMC/PMC9038818")).toBe(false);
+  });
+});
+
+describe("probe 9: the statement registry over the 13 slices and 9 decision tools", () => {
+  it("reads every quote once: 302 claim lines, 38 defeater bases, 314 card quotes at the time of writing, matching a raw recount", () => {
+    const raw = rawQuotes();
+    expect(registry.quoteCounts.total).toBe(raw.length);
+    expect(registry.quoteCounts.claimLines + registry.quoteCounts.defeaterBases + registry.quoteCounts.defeaterResolutions).toBe(raw.filter(q => !q.card).length);
+    expect(registry.quoteCounts.toolCardQuotes).toBe(raw.filter(q => q.card).length);
+    // The corpus only grows: the brief's floor of 340 slice quotes and 314 tool quotes.
+    expect(registry.quoteCounts.claimLines + registry.quoteCounts.defeaterBases).toBeGreaterThanOrEqual(340);
+    expect(registry.quoteCounts.toolCardQuotes).toBeGreaterThanOrEqual(314);
+  });
+
+  it("holds each record to its schema, with a unique id and a hash that is its text's", () => {
+    expect(new Set(registry.records.map(r => r.id)).size).toBe(registry.records.length);
+    for (const r of registry.records) {
+      expect(StatementRecordSchema.safeParse(r).success, r.id).toBe(true);
+      expect(r.sha256, r.id).toBe(hashStatement(r.text));
+      expect(r.rawSha256, r.id).toBe(rawSha256(r.text));
+      expect(r.id.endsWith(r.sha256.slice(0, 12)), r.id).toBe(true);
+    }
+    expect(new Set(registry.records.map(r => r.sha256)).size).toBe(registry.records.length);
+  });
+
+  it("deduplicates by content: every quote in the data resolves to exactly the statement its text hashes to, and cites it back", () => {
+    const idBySha = new Map(registry.records.map(r => [r.sha256, r.id]));
+    for (const q of rawQuotes()) {
+      const id = idBySha.get(hashStatement(q.text));
+      expect(id, q.text.slice(0, 60)).toBeDefined();
+      const l = registry.links.get(id!)!;
+      if (q.claim) expect(l.citedByClaims).toContain(q.claim);
+      if (q.defeater) expect(l.citedByDefeaters).toContain(q.defeater);
+      if (q.card) expect(l.citedByToolCards).toContain(q.card);
+    }
+    expect(registry.records.length).toBeLessThan(registry.quoteCounts.total);
+  });
+
+  it("has no statement that nothing cites", () => {
+    for (const r of registry.records) {
+      const l = registry.links.get(r.id)!;
+      expect(l.citedByClaims.length + l.citedByDefeaters.length + l.citedByToolCards.length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("records a model input against a statement exactly when the input's claim quotes it", () => {
+    for (const r of registry.records) {
+      const l = registry.links.get(r.id)!;
+      const expected = argumentData.inputs.filter(i => i.claim && l.citedByClaims.includes(i.claim)).map(i => i.id).sort();
+      expect([...l.citedByInputs].sort(), r.id).toEqual(expected);
+    }
+    expect(registry.records.some(r => registry.links.get(r.id)!.citedByInputs.length > 0)).toBe(true);
+  });
+
+  it("changes one character of a shared statement and finds exactly the claims, defeaters, cards and inputs that rest on it", () => {
+    // The statement quoted by the most claims and cards: the most places to go wrong.
+    const shared = [...registry.records].sort((a, b) => {
+      const n = (r: typeof a) => registry.links.get(r.id)!.citedByClaims.length + registry.links.get(r.id)!.citedByToolCards.length;
+      return n(b) - n(a) || (a.id < b.id ? -1 : 1);
+    })[0]!;
+    const l = registry.links.get(shared.id)!;
+    expect(l.citedByClaims.length + l.citedByToolCards.length).toBeGreaterThan(1);
+    const diff = diffStatementSnapshots(registry, { [shared.id]: edit(shared.text) });
+    const want = bruteForceStale(shared.sha256);
+    expect(diff.changed.map(c => c.id)).toEqual([shared.id]);
+    expect(diff.unknown).toEqual([]);
+    expect(diff.staleClaims).toEqual(want.claims);
+    expect(diff.staleDefeaters).toEqual(want.defeaters);
+    expect(diff.staleCards).toEqual(want.cards);
+    expect(diff.staleInputs).toEqual(want.inputs);
+    // Zero unrelated: a claim that does not quote it, is not aimed at by a defeater that does, and has no stale premise.
+    const unrelated = argumentData.claims.filter(c => !want.claims.includes(c.id));
+    expect(unrelated.length).toBeGreaterThan(0);
+    expect(unrelated.some(c => diff.staleClaims.includes(c.id))).toBe(false);
+    expect(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)).filter(c => !want.cards.includes(c)).some(c => diff.staleCards.includes(c))).toBe(false);
+  });
+
+  it("is exact for every statement, not only a shared one", () => {
+    for (const r of registry.records) {
+      const diff = diffStatementSnapshots(registry, { [r.id]: edit(r.text) });
+      const want = bruteForceStale(r.sha256);
+      expect(diff.staleClaims, r.id).toEqual(want.claims);
+      expect(diff.staleDefeaters, r.id).toEqual(want.defeaters);
+      expect(diff.staleCards, r.id).toEqual(want.cards);
+      expect(diff.staleInputs, r.id).toEqual(want.inputs);
+      // The directly citing claims are always stale, and the rest are premises-dependants.
+      const l = registry.links.get(r.id)!;
+      for (const c of l.citedByClaims) expect(diff.staleClaims).toContain(c);
+      for (const c of l.citedByToolCards) expect(diff.staleCards).toContain(c);
+      for (const c of diff.staleViaPremises) expect(l.citedByClaims).not.toContain(c);
+    }
+  });
+
+  it("marks a claim stale through the premises it rests on, and through a defeater aimed at it", () => {
+    const withPremise = argumentData.claims.find(c => c.premises.length && argumentData.claims.some(p => c.premises.includes(p.id) && p.evidence.some(l => l.quote)));
+    if (withPremise) {
+      const premise = argumentData.claims.find(p => withPremise.premises.includes(p.id) && p.evidence.some(l => l.quote))!;
+      const id = registry.records.find(r => registry.links.get(r.id)!.citedByClaims.includes(premise.id))!.id;
+      const diff = diffStatementSnapshots(registry, { [id]: edit(registry.byId.get(id)!.text) });
+      expect(diff.staleClaims).toContain(withPremise.id);
+      expect(diff.staleViaPremises.length).toBeGreaterThanOrEqual(0);
+    }
+    const aimed = argumentData.defeaters.find(d => "quote" in d.basis && "claim" in d.target);
+    expect(aimed).toBeDefined();
+    const id = registry.records.find(r => registry.links.get(r.id)!.citedByDefeaters.includes(aimed!.id))!.id;
+    const diff = diffStatementSnapshots(registry, { [id]: edit(registry.byId.get(id)!.text) });
+    expect(diff.staleDefeaters).toContain(aimed!.id);
+    expect(diff.staleClaims).toContain((aimed!.target as { claim: string }).claim);
+  });
+
+  it("round-trips: a stored snapshot, an edit and the edit undone leave nothing stale", () => {
+    const r = registry.records[0]!;
+    expect(diffStatementSnapshots(registry, { [r.id]: r.text })).toMatchObject({ changed: [], staleClaims: [], staleCards: [], staleInputs: [], staleDefeaters: [] });
+    const edited = diffStatementSnapshots(registry, { [r.id]: edit(r.text) });
+    expect(edited.changed).toHaveLength(1);
+    expect(edited.changed[0]).toMatchObject({ before: r.text, after: edit(r.text) });
+    expect(diffStatementSnapshots(registry, { [r.id]: edit(edit(r.text)) }).changed).toHaveLength(1);
+    expect(diffStatementSnapshots(registry, { [r.id]: r.text.slice(0, -1) + r.text.slice(-1) }).changed).toEqual([]);
+  });
+
+  it("does not call a whitespace-only edit a change, and names an id it does not hold", () => {
+    const r = registry.records.find(x => x.text.includes(" "))!;
+    const diff = diffStatementSnapshots(registry, { [r.id]: `  ${r.text.replace(" ", "   ")}\n`, "nice:ng999:9.9.9:000000000000": "x" });
+    expect(diff.changed).toEqual([]);
+    expect(diff.unchanged).toEqual([r.id]);
+    expect(diff.unknown).toEqual(["nice:ng999:9.9.9:000000000000"]);
+    expect(diff.staleClaims).toEqual([]);
+  });
+
+  it("takes the union of two edits", () => {
+    const [a, b] = [registry.records.find(r => registry.links.get(r.id)!.citedByClaims.length > 0)!, registry.records.filter(r => registry.links.get(r.id)!.citedByClaims.length > 0).at(-1)!];
+    const both = diffStatementSnapshots(registry, { [a.id]: edit(a.text), [b.id]: edit(b.text) });
+    const one = diffStatementSnapshots(registry, { [a.id]: edit(a.text) }), two = diffStatementSnapshots(registry, { [b.id]: edit(b.text) });
+    expect(both.staleClaims).toEqual([...new Set([...one.staleClaims, ...two.staleClaims])].sort());
+    expect(both.staleCards).toEqual([...new Set([...one.staleCards, ...two.staleCards])].sort());
+  });
+});
+
+describe("probe 9: diagnostics", () => {
+  const d = registry.diagnostics;
+
+  it("finds a tool quote that no claim or defeater of its document backs, and only that", () => {
+    expect(d.unlinkedToolQuotes.length).toBeGreaterThan(0);
+    for (const u of d.unlinkedToolQuotes) {
+      const l = registry.links.get(u.statementId)!;
+      expect(l.citedByClaims).toEqual([]);
+      expect(l.citedByDefeaters).toEqual([]);
+      expect(l.citedByToolCards.length).toBeGreaterThan(0);
+      const mine = normalizeStatement(registry.byId.get(u.statementId)!.text);
+      const doc = registry.byId.get(u.statementId)!.documentId;
+      expect(registry.records.some(o => o.documentId === doc && registry.links.get(o.id)!.citedByClaims.length + registry.links.get(o.id)!.citedByDefeaters.length > 0 && normalizeStatement(o.text).includes(mine))).toBe(false);
+    }
+    const linked = new Set([...d.unlinkedToolQuotes, ...d.excerptLinkedToolQuotes].map(u => u.statementId));
+    const toolOnly = registry.records.filter(r => { const l = registry.links.get(r.id)!; return l.citedByToolCards.length && !l.citedByClaims.length && !l.citedByDefeaters.length; });
+    expect(new Set(toolOnly.map(r => r.id))).toEqual(linked);
+  });
+
+  it("types a charity cited as a guideline from the lines that cite it", () => {
+    expect(d.charityTypedAsGuideline.length).toBeGreaterThan(0);
+    for (const c of d.charityTypedAsGuideline) {
+      expect(registry.byId.get(c.statementId)!.sourceKind).toBe("patient-charity");
+      for (const claim of c.claims) {
+        const lines = argumentData.claims.find(x => x.id === claim)!.evidence.filter(l => l.quote && hashStatement(l.quote.text) === registry.byId.get(c.statementId)!.sha256);
+        expect(lines.some(l => l.inference === "guideline" || l.inference === "regulatory")).toBe(true);
+      }
+    }
+  });
+
+  it("lists every live page once, and the label dates that vouch for it", () => {
+    const urls = d.mutableLabelUrls.map(u => u.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toContain("https://www.nice.org.uk/guidance/ng131/chapter/Recommendations");
+    expect(urls.some(u => u.includes("doi.org"))).toBe(false);
+    expect(d.mutableLabelUrls.find(u => u.url.includes("ng131"))!.labelDates.length).toBeGreaterThan(0);
+  });
+
+  it("flags a quote that stops mid-thought", () => {
+    expect(truncationReasons("Offer follow-up if any of the following apply:")).toEqual(['ends with ":"']);
+    expect(truncationReasons("Offer follow-up.")).toEqual([]);
+    expect(truncationReasons("Median 58.7 (39.2, NR)")).toEqual([]);
+    expect(truncationReasons("Offer follow-up to people who")).toEqual(["no closing punctuation"]);
+    expect(truncationReasons(`${"x ".repeat(330)}end.`)[0]).toMatch(/near the 700 cap/);
+    for (const t of d.possibleTruncations) expect(truncationReasons(registry.byId.get(t.statementId)!.text)).toEqual(t.reasons);
+  });
+
+  it("finds one numbered recommendation held as two edited texts, and not two clauses of it", () => {
+    expect(d.conflictingSectionTexts).toEqual([]);
+    const claim = argumentData.claims.find(c => c.evidence.some(l => l.quote && /^NICE NG131, 1\.\d+\.\d+$/.test(l.quote.label) && l.quote.text.split(" ").length > 12))!;
+    const line = claim.evidence.find(l => l.quote && /^NICE NG131, 1\.\d+\.\d+$/.test(l.quote.label) && l.quote.text.split(" ").length > 12)!;
+    const edited = { ...claim, evidence: [...claim.evidence, { ...line, quote: { ...line.quote!, text: line.quote!.text.replace(/\b(\w{4,})\b/, "changed") } }] };
+    const faulted = buildStatementRegistry({ ...argumentData, claims: argumentData.claims.map(c => (c.id === claim.id ? edited : c)) }, DECISION_TOOLS);
+    expect(faulted.diagnostics.conflictingSectionTexts.length).toBeGreaterThan(0);
+    expect(faulted.diagnostics.conflictingSectionTexts[0]!.similarity).toBeGreaterThanOrEqual(0.5);
+    expect(shingleSimilarity("a b c d e f", "a b c d e f")).toBe(1);
+    expect(shingleSimilarity("a b c d", "w x y z")).toBe(0);
+  });
+
+  it("names the corpus's own rows quoted as sources", () => {
+    expect(d.selfCited.length).toBeGreaterThan(0);
+    for (const s of d.selfCited) expect(s.label).toMatch(/^OnCo/);
+  });
+});
+
+describe("probe 10: the regulatory chain", () => {
+  const audit = auditRegulatoryRecords(REGULATORY_RECORDS, registry);
+  const byId = new Map(REGULATORY_RECORDS.map(r => [r.id, r]));
+
+  it("passes the audit against the registry", () => {
+    expect(audit.problems).toEqual([]);
+    expect(audit.counts.statementsOwned).toBe(audit.counts.statementsRegulatory);
+  });
+
+  it("parses every record and gives each a distinct id", () => {
+    expect(new Set(REGULATORY_RECORDS.map(r => r.id)).size).toBe(REGULATORY_RECORDS.length);
+    for (const r of REGULATORY_RECORDS) expect(RegulatoryRecordSchema.safeParse(r).success, r.id).toBe(true);
+  });
+
+  it("names only real claims and real tool#card ids", () => {
+    const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
+    for (const r of REGULATORY_RECORDS) {
+      for (const c of r.affectedClaims) expect(registry.claimsById.has(c), `${r.id} -> ${c}`).toBe(true);
+      for (const c of r.affectedToolCards) expect(cards.has(c), `${r.id} -> ${c}`).toBe(true);
+    }
+  });
+
+  it("covers each regulatory document's quotes, no more and no fewer", () => {
+    for (const r of REGULATORY_RECORDS.filter(x => x.status !== "superseded")) {
+      const d = derivedImpact(registry, r);
+      expect([...r.affectedClaims].sort(), r.id).toEqual(d.claims);
+      expect([...r.affectedToolCards].sort(), r.id).toEqual(d.cards);
+      expect(statementsOfRecord(registry, r).length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("has an acyclic supersedes chain that moves forward in time", () => {
+    for (const r of REGULATORY_RECORDS) {
+      const seen = new Set([r.id]);
+      for (let cur = r.supersedes ? byId.get(r.supersedes) : undefined; cur; cur = cur.supersedes ? byId.get(cur.supersedes) : undefined) {
+        expect(seen.has(cur.id), `${r.id} cycles at ${cur.id}`).toBe(false);
+        seen.add(cur.id);
+      }
+      if (r.supersedes) {
+        const prior = byId.get(r.supersedes)!;
+        expect(dateSpan(r.effectiveDate!).first > dateSpan(prior.effectiveDate!).first).toBe(true);
+        expect(prior.status).toBe("superseded");
+      }
+    }
+    expect(REGULATORY_RECORDS.filter(r => r.supersedes).length).toBe(audit.counts.superseded);
+  });
+
+  it("catches a cycle, a dangling supersedes, an invented claim and a drifted list", () => {
+    const base = REGULATORY_RECORDS.find(r => r.id === "nice-ng131-2021-12-15")!;
+    const prior = byId.get("nice-ng131-2019-05")!;
+    const swap = (edit: RegulatoryRecord[]) => auditRegulatoryRecords(edit, registry).problems;
+    const rest = REGULATORY_RECORDS.filter(r => r.id !== prior.id && r.id !== base.id);
+    expect(swap([...rest, base, { ...prior, supersedes: base.id }]).some(p => p.includes("returns to"))).toBe(true);
+    expect(swap([...rest, { ...base, supersedes: "nice-ng131-1999" }, prior]).some(p => p.includes("unknown record"))).toBe(true);
+    expect(swap([...rest, { ...base, affectedClaims: [...base.affectedClaims, "no-such-claim"] }, prior]).some(p => p.includes("does not exist"))).toBe(true);
+    expect(swap([...rest, { ...base, affectedClaims: base.affectedClaims.slice(1) }, prior]).some(p => p.includes("affectedClaims differ"))).toBe(true);
+    expect(swap(REGULATORY_RECORDS.filter(r => r.id !== "nice-ta1052-2025-04-02")).some(p => p.includes("belongs to no regulatory record"))).toBe(true);
+    expect(swap([...rest, { ...base, effectiveDate: "2019-05" }, prior]).some(p => p.includes("not after"))).toBe(true);
+    expect(swap([...rest, { ...base, effectiveDate: "2027-01-01" }, prior]).some(p => p.includes("after it was read"))).toBe(true);
+  });
+
+  it("replays 2026-09-24 against 2026-12-11: the KEYTRUDA label, and nothing else", () => {
+    const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
+    expect(replay.transitions.map(t => t.recordId)).toEqual(["fda-keytruda-label-2026-10-16"]);
+    expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-10-16", to: "active-label" });
+    expect(replay.affectedClaims).toEqual(byId.get("fda-keytruda-label-2026-10-16")!.affectedClaims);
+    expect(replay.affectedToolCards).toEqual([]);
+    expect(replay.statusChanges).toEqual([{ recordId: "fda-keytruda-label-2026-10-16", asOf: "not-recorded", current: "active-label" }]);
+    // The labels and approvals with no date are named, not guessed.
+    expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
+    expect(replay.undated.length).toBeGreaterThan(0);
+  });
+
+  it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
+    const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
+    expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
+      "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
+    ].sort());
+    const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
+    expect(ng101.supersedes).toBe("nice-ng101-2018");
+    expect(ng101.affectedClaims).toEqual([...byId.get("nice-ng101-2025-04")!.affectedClaims].sort());
+    expect(replay.statusChanges.find(c => c.recordId === "nice-ng101-2018")).toEqual({ recordId: "nice-ng101-2018", asOf: "guidance", current: "superseded" });
+    expect(replay.statusChanges.find(c => c.recordId === "nice-ng101-2025-04")).toEqual({ recordId: "nice-ng101-2025-04", asOf: "not-recorded", current: "guidance" });
+    expect(replay.statusChanges.find(c => c.recordId === "nice-ta1052-2025-04-02")).toEqual({ recordId: "nice-ta1052-2025-04-02", asOf: "not-recorded", current: "terminated" });
+  });
+
+  it("treats a month as possible when the window cuts it, and a change on the snapshot day as already seen", () => {
+    const mid = replayRegulatoryAsOf(REGULATORY_RECORDS, "2025-04-15", "2025-12-31");
+    expect(mid.transitions.find(t => t.recordId === "nice-ng101-2025-04")).toMatchObject({ certainty: "possible", precision: "month" });
+    expect(mid.transitions.find(t => t.recordId === "nice-ta1052-2025-04-02")).toBeUndefined();
+    const onTheDay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2025-04-02", "2025-12-31");
+    expect(onTheDay.transitions.find(t => t.recordId === "nice-ta1052-2025-04-02")).toBeUndefined();
+    expect(replayRegulatoryAsOf(REGULATORY_RECORDS, "2025-04-01", "2025-04-02").transitions.map(t => t.recordId)).toContain("nice-ta1052-2025-04-02");
+    expect(dateSpan("2024-02")).toEqual({ first: "2024-02-01", last: "2024-02-29", precision: "month" });
+    expect(dateSpan("2018")).toEqual({ first: "2018-01-01", last: "2018-12-31", precision: "year" });
+  });
+
+  it("replays from before everything: every dated record appears once, in date order", () => {
+    const all = replayRegulatoryAsOf(REGULATORY_RECORDS, "1999-12-31", TODAY);
+    const dated = REGULATORY_RECORDS.filter(r => r.effectiveDate);
+    expect(all.transitions.map(t => t.recordId).sort()).toEqual(dated.map(r => r.id).sort());
+    const firsts = all.transitions.map(t => dateSpan(t.date).first);
+    expect([...firsts].sort()).toEqual(firsts);
+    expect(all.transitions.every(t => t.certainty === "certain")).toBe(true);
+  });
+
+  it("is empty over an empty window, refuses a reversed one, and does not depend on record order", () => {
+    expect(replayRegulatoryAsOf(REGULATORY_RECORDS, TODAY, TODAY).transitions).toEqual([]);
+    expect(() => replayRegulatoryAsOf(REGULATORY_RECORDS, TODAY, SNAPSHOT)).toThrow();
+    expect(replayRegulatoryAsOf([...REGULATORY_RECORDS].reverse(), "2024-12-31", "2025-12-31")).toEqual(replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31"));
+  });
+
+  it("hands a replay's claims to the statement diff: a changed label leaves its own claims stale", () => {
+    const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
+    for (const t of replay.transitions) {
+      const rec = byId.get(t.recordId)!;
+      const edits = Object.fromEntries(statementsOfRecord(registry, rec).map(s => [s.id, edit(s.text)]));
+      const diff = diffStatementSnapshots(registry, edits);
+      for (const c of t.affectedClaims) expect(diff.staleClaims).toContain(c);
+      for (const c of t.affectedToolCards) expect(diff.staleCards).toContain(c);
+    }
+  });
+
+  it("keys a NICE chapter and its landing page to one document", () => {
+    expect(regulatoryKey("https://www.nice.org.uk/guidance/ng122/chapter/Management")).toBe(regulatoryKey("https://www.nice.org.uk/guidance/ng122/chapter/Diagnosis-and-staging"));
+    expect(regulatoryKey("https://www.nice.org.uk/guidance/ta886/chapter/1-Recommendations")).not.toBe(regulatoryKey("https://www.nice.org.uk/guidance/ta851/chapter/1-Recommendations"));
+  });
+});

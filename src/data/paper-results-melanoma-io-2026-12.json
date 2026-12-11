@@ -1,0 +1,1370 @@
+{
+ "38828984": [
+  {
+   "id": "nadina-efs-hr-2024",
+   "cohort": "nadina-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "population": "NADINA: resectable, macroscopic stage III melanoma, randomized to two cycles of neoadjuvant ipilimumab plus nivolumab then surgery, with adjuvant treatment only after a partial or no response, or to surgery then 12 cycles of adjuvant nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Neoadjuvant ipilimumab plus nivolumab",
+   "referenceGroup": "Adjuvant nivolumab",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 99.9,
+    "lower": 0.15,
+    "upper": 0.66
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The difference in restricted mean survival time was 8.00 months (99.9% CI, 4.94 to 11.05; P<0.001; hazard ratio for progression, recurrence, or death, 0.32; 99.9% CI, 0.15 to 0.66)."
+   },
+   "endpointDefinition": "progression, recurrence, or death",
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.9,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At a median follow-up of 9.9 months, the estimated 12-month event-free survival was 83.7%"
+   }
+  },
+  {
+   "id": "nadina-efs-12m-2024",
+   "cohort": "nadina-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "population": "NADINA: resectable, macroscopic stage III melanoma, randomized to two cycles of neoadjuvant ipilimumab plus nivolumab then surgery, with adjuvant treatment only after a partial or no response, or to surgery then 12 cycles of adjuvant nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Neoadjuvant ipilimumab plus nivolumab",
+     "percent": 83.7,
+     "confidenceInterval": {
+      "levelPercent": 99.9,
+      "lower": 73.8,
+      "upper": 94.8
+     }
+    },
+    {
+     "group": "Adjuvant nivolumab",
+     "percent": 57.2,
+     "confidenceInterval": {
+      "levelPercent": 99.9,
+      "lower": 45.1,
+      "upper": 72.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 9.9 months, the estimated 12-month event-free survival was 83.7% (99.9% confidence interval [CI], 73.8 to 94.8) in the neoadjuvant group and 57.2% (99.9% CI, 45.1 to 72.7) in the adjuvant group."
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.9,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "nadina-mpr-2024",
+   "cohort": "nadina-neoadjuvant-arm",
+   "kind": "reported-percentage",
+   "endpoint": "Major pathological response",
+   "population": "The neoadjuvant group of NADINA after two cycles of ipilimumab plus nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At surgery after two neoadjuvant cycles",
+   "groups": [
+    {
+     "group": "Neoadjuvant ipilimumab plus nivolumab",
+     "percent": 59.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the neoadjuvant group, 59.0% of patients had a major pathological response, 8.0% had a partial response, 26.4% had a nonresponse (>50% residual viable tumor), and 2.4% had progression; in 4.2%, surgery had not yet been performed or was omitted."
+   },
+   "endpointType": "surrogate"
+  },
+  {
+   "id": "nadina-rfs-12m-by-response-2024",
+   "cohort": "nadina-neoadjuvant-arm",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free survival",
+   "population": "The neoadjuvant group of NADINA, grouped by pathological response at surgery.",
+   "groupBasis": "observed-outcome",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Major pathological response",
+     "percent": 95.1
+    },
+    {
+     "group": "Partial response",
+     "percent": 76.1
+    },
+    {
+     "group": "Nonresponse",
+     "percent": 57.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The estimated 12-month recurrence-free survival was 95.1% in patients in the neoadjuvant group who had a major pathological response, 76.1% among those with a partial response, and 57.0% among those with a nonresponse."
+   }
+  },
+  {
+   "id": "nadina-grade3-ae-2024",
+   "cohort": "nadina-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher adverse events related to systemic treatment",
+   "population": "NADINA: resectable, macroscopic stage III melanoma, randomized to two cycles of neoadjuvant ipilimumab plus nivolumab then surgery, with adjuvant treatment only after a partial or no response, or to surgery then 12 cycles of adjuvant nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During neoadjuvant or adjuvant systemic treatment",
+   "groups": [
+    {
+     "group": "Neoadjuvant ipilimumab plus nivolumab",
+     "percent": 29.7
+    },
+    {
+     "group": "Adjuvant nivolumab",
+     "percent": 14.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher that were related to systemic treatment occurred in 29.7% of patients in the neoadjuvant group and in 14.7% in the adjuvant group."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  }
+ ],
+ "36856617": [
+  {
+   "id": "s1801-efs-2y-2023",
+   "cohort": "s1801-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "population": "SWOG S1801: clinically detectable, measurable, resectable stage IIIB to IVC melanoma, randomized to pembrolizumab before and after surgery or after surgery only.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Neoadjuvant-adjuvant pembrolizumab",
+     "percent": 72,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64,
+      "upper": 80
+     }
+    },
+    {
+     "group": "Adjuvant-only pembrolizumab",
+     "percent": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41,
+      "upper": 59
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In a landmark analysis, event-free survival at 2 years was 72% (95% confidence interval [CI], 64 to 80) in the neoadjuvant-adjuvant group and 49% (95% CI, 41 to 59) in the adjuvant-only group."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.7,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At a median follow-up of 14.7 months, the neoadjuvant-adjuvant group (154 patients) had significantly longer event-free survival than the adjuvant-only group (159 patients) (P = 0.004 by the log-rank test)."
+   }
+  },
+  {
+   "id": "s1801-efs-logrank-2023",
+   "cohort": "s1801-itt",
+   "timeOrigin": "not-stated",
+   "kind": "comparison-test",
+   "endpoint": "Event-free survival",
+   "population": "SWOG S1801: clinically detectable, measurable, resectable stage IIIB to IVC melanoma, randomized to pembrolizumab before and after surgery or after surgery only.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "groups": [
+    "Neoadjuvant-adjuvant pembrolizumab",
+    "Adjuvant-only pembrolizumab"
+   ],
+   "referenceGroup": "Adjuvant-only pembrolizumab",
+   "groupSizes": [
+    {
+     "group": "Neoadjuvant-adjuvant pembrolizumab",
+     "n": 154
+    },
+    {
+     "group": "Adjuvant-only pembrolizumab",
+     "n": 159
+    }
+   ],
+   "direction": "longer event-free survival with neoadjuvant-adjuvant pembrolizumab",
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 14.7 months, the neoadjuvant-adjuvant group (154 patients) had significantly longer event-free survival than the adjuvant-only group (159 patients) (P = 0.004 by the log-rank test)."
+   }
+  },
+  {
+   "id": "s1801-grade3-trae-2023",
+   "cohort": "s1801-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events of grade 3 or higher",
+   "population": "SWOG S1801: clinically detectable, measurable, resectable stage IIIB to IVC melanoma, randomized to pembrolizumab before and after surgery or after surgery only.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During therapy",
+   "groups": [
+    {
+     "group": "Neoadjuvant-adjuvant pembrolizumab",
+     "percent": 12
+    },
+    {
+     "group": "Adjuvant-only pembrolizumab",
+     "percent": 14
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with treatment-related adverse events of grades 3 or higher during therapy was 12% in the neoadjuvant-adjuvant group and 14% in the adjuvant-only group."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  }
+ ],
+ "29658430": [
+  {
+   "id": "keynote-054-rfs-hr-2018",
+   "cohort": "keynote-054-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "EORTC 1325/KEYNOTE-054: completely resected high-risk stage III melanoma, randomized after surgery to pembrolizumab or placebo for about a year.",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 98.4,
+    "lower": 0.43,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 15 months, pembrolizumab was associated with significantly longer recurrence-free survival than placebo in the overall intention-to-treat population (1-year rate of recurrence-free survival, 75.4% [95% confidence interval {CI}, 71.3 to 78.9] vs. 61.0% [95% CI, 56.5 to 65.1]; hazard ratio for recurrence or death, 0.57; 98.4% CI, 0.43 to 0.74; P<0.001)"
+   },
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 15,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "keynote-054-grade3-trae-2018",
+   "cohort": "keynote-054-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events of grades 3 to 5",
+   "population": "EORTC 1325/KEYNOTE-054: completely resected high-risk stage III melanoma, randomized after surgery to pembrolizumab or placebo for about a year.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During up to a year of treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 14.7
+    },
+    {
+     "group": "Placebo",
+     "percent": 3.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grades 3 to 5 that were related to the trial regimen were reported in 14.7% of the patients in the pembrolizumab group and in 3.4% of patients in the placebo group."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   }
+  }
+ ],
+ "39288737": [
+  {
+   "id": "keynote-054-rfs-hr-7y-2024",
+   "cohort": "keynote-054-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "EORTC 1325/KEYNOTE-054: completely resected high-risk stage III melanoma, randomized after surgery to pembrolizumab or placebo for about a year.",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the overall intention-to-treat population, RFS was longer in the pembrolizumab group than in the placebo group (HR 0.63, 95 % CI 0.53 to 0.74)."
+   },
+   "analysisSet": "intention-to-treat",
+   "supersedes": "keynote-054-rfs-hr-2018",
+   "followUp": {
+    "statistic": "median",
+    "value": 6.9,
+    "unit": "years"
+   },
+   "context": {
+    "text": "The median follow-up was 6.9 years."
+   }
+  },
+  {
+   "id": "keynote-054-rfs-7y-2024",
+   "cohort": "keynote-054-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free survival",
+   "population": "EORTC 1325/KEYNOTE-054: completely resected high-risk stage III melanoma, randomized after surgery to pembrolizumab or placebo for about a year.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46,
+      "upper": 55
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 36,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 41
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "RFS at 7 years was 50 % (95 % CI 46 % to 55 %) in the pembrolizumab and 36 % (95 % CI 32 % to 41 %) in the placebo group."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "28891423": [
+  {
+   "id": "checkmate-238-rfs-hr-2017",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 97.56,
+    "lower": 0.51,
+    "upper": 0.83
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of 18 months, the 12-month rate of recurrence-free survival was 70.5% (95% confidence interval [CI], 66.1 to 74.5) in the nivolumab group and 60.8% (95% CI, 56.0 to 65.2) in the ipilimumab group (hazard ratio for disease recurrence or death, 0.65; 97.56% CI, 0.51 to 0.83; P<0.001)."
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 18,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "checkmate-238-grade3-4-trae-2017",
+   "cohort": "checkmate-238-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related grade 3 or 4 adverse events",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During up to a year of treatment",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 14.4
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 45.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related grade 3 or 4 adverse events were reported in 14.4% of the patients in the nivolumab group and in 45.9% of those in the ipilimumab group; treatment was discontinued because of any adverse event in 9.7% and 42.6% of the patients, respectively."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "37058595": [
+  {
+   "id": "checkmate-238-rfs-hr-5y-2023",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 0.86
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of 62 months, RFS with nivolumab remained superior to ipilimumab (HR = 0.72; 95% confidence interval, 0.60-0.86; 5-year rates of 50% vs. 39%)."
+   },
+   "supersedes": "checkmate-238-rfs-hr-2017",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 62,
+    "unit": "months"
+   }
+  }
+ ],
+ "41124198": [
+  {
+   "id": "checkmate-238-rfs-hr-9y",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.9
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of nearly 9 years (107 months), the median duration of recurrence-free survival was 61.1 months with nivolumab and 24.2 months with ipilimumab (hazard ratio for recurrence or death, 0.76; 95% confidence interval [CI], 0.63 to 0.90); 9-year recurrence-free survival was 44% and 37%, respectively."
+   },
+   "supersedes": "checkmate-238-rfs-hr-5y-2023",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 107,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "checkmate-238-rfs-9y",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 9,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 44
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 37
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of nearly 9 years (107 months), the median duration of recurrence-free survival was 61.1 months with nivolumab and 24.2 months with ipilimumab (hazard ratio for recurrence or death, 0.76; 95% confidence interval [CI], 0.63 to 0.90); 9-year recurrence-free survival was 44% and 37%, respectively."
+   }
+  },
+  {
+   "id": "checkmate-238-os-hr-9y",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "levelPercent": 95.03,
+    "lower": 0.69,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was more than 9 years in both trial groups, with 9-year survival of 69% in the nivolumab group and 65% in the ipilimumab group (hazard ratio for death, 0.88; 95.03% CI, 0.69 to 1.11)."
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true,
+    "note": "Described by the authors as the 9-year final data."
+   }
+  },
+  {
+   "id": "checkmate-238-os-9y",
+   "cohort": "checkmate-238-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 238: resected stage IIIB, IIIC or IV melanoma, randomized to a year of nivolumab or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 9,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 69
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 65
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was more than 9 years in both trial groups, with 9-year survival of 69% in the nivolumab group and 65% in the ipilimumab group (hazard ratio for death, 0.88; 95.03% CI, 0.69 to 1.11)."
+   },
+   "analysis": "secondary"
+  }
+ ],
+ "28891408": [
+  {
+   "id": "combi-ad-rfs-hr-2017",
+   "cohort": "combi-ad-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Relapse-free survival",
+   "population": "COMBI-AD: completely resected stage III melanoma with a BRAF V600E or V600K mutation, randomized to 12 months of dabrafenib plus trametinib or placebo.",
+   "groupBasis": "assigned-treatment",
+   "group": "Dabrafenib plus trametinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.58
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 2.8 years, the estimated 3-year rate of relapse-free survival was 58% in the combination-therapy group and 39% in the placebo group (hazard ratio for relapse or death, 0.47; 95% confidence interval [CI], 0.39 to 0.58; P<0.001)."
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 2.8,
+    "unit": "years"
+   }
+  },
+  {
+   "id": "combi-ad-os-hr-2017",
+   "cohort": "combi-ad-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "COMBI-AD: completely resected stage III melanoma with a BRAF V600E or V600K mutation, randomized to 12 months of dabrafenib plus trametinib or placebo.",
+   "groupBasis": "assigned-treatment",
+   "group": "Dabrafenib plus trametinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.79
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 3-year overall survival rate was 86% in the combination-therapy group and 77% in the placebo group (hazard ratio for death, 0.57; 95% CI, 0.42 to 0.79; P=0.0006), but this level of improvement did not cross the prespecified interim analysis boundary of P=0.000019."
+   },
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.0006,
+    "prespecifiedAlpha": 1.9e-05
+   }
+  }
+ ],
+ "38899716": [
+  {
+   "id": "combi-ad-rfs-hr-final",
+   "cohort": "combi-ad-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Relapse-free survival",
+   "population": "COMBI-AD: completely resected stage III melanoma with a BRAF V600E or V600K mutation, randomized to 12 months of dabrafenib plus trametinib or placebo.",
+   "groupBasis": "assigned-treatment",
+   "group": "Dabrafenib plus trametinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.63
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Relapse-free survival favored dabrafenib plus trametinib over placebo (hazard ratio for relapse or death, 0.52; 95% CI, 0.43 to 0.63), as did distant metastasis-free survival (hazard ratio for distant metastasis or death, 0.56; 95% CI, 0.44 to 0.71)."
+   },
+   "supersedes": "combi-ad-rfs-hr-2017"
+  },
+  {
+   "id": "combi-ad-os-hr-final",
+   "cohort": "combi-ad-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "COMBI-AD: completely resected stage III melanoma with a BRAF V600E or V600K mutation, randomized to 12 months of dabrafenib plus trametinib or placebo.",
+   "groupBasis": "assigned-treatment",
+   "group": "Dabrafenib plus trametinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 1.01
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Kaplan-Meier estimates for overall survival favored dabrafenib plus trametinib over placebo, although the benefit was not significant (hazard ratio for death, 0.80; 95% confidence interval [CI], 0.62 to 1.01; P = 0.06 by stratified log-rank test)."
+   },
+   "supersedes": "combi-ad-os-hr-2017",
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "test": "stratified log-rank"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 8.33,
+    "unit": "years"
+   },
+   "context": {
+    "text": "The median duration of follow-up was 8.33 years for dabrafenib plus trametinib and 6.87 years for placebo."
+   }
+  },
+  {
+   "id": "combi-ad-os-hr-v600e-final",
+   "cohort": "combi-ad-v600e",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "COMBI-AD patients whose melanoma carried BRAF V600E.",
+   "groupBasis": "assigned-treatment",
+   "group": "Dabrafenib plus trametinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.96
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A consistent survival benefit was seen across several prespecified subgroups, including the 792 patients with melanoma with a BRAF V600E mutation (hazard ratio for death, 0.75; 95% CI, 0.58 to 0.96)."
+   },
+   "subgroup": {
+    "definition": "BRAF V600E mutation",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "COMBI-AD intention-to-treat population"
+   }
+  }
+ ],
+ "39282897": [
+  {
+   "id": "checkmate-067-os-hr-nivo-ipi-vs-nivo-10y",
+   "cohort": "checkmate-067-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.05
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In a descriptive analysis, the hazard ratio for death with nivolumab-plus-ipilimumab versus nivolumab was 0.85 (95% CI, 0.69 to 1.05).",
+    "location": "Results, Overall survival (author manuscript, PMC12080919)"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "The trial was not designed or powered for a formal statistical comparison between the nivolumab-plus-ipilimumab group versus the nivolumab group, but descriptive analyses were performed."
+   }
+  },
+  {
+   "id": "checkmate-067-os-10y",
+   "cohort": "checkmate-067-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 43
+    },
+    {
+     "group": "Nivolumab",
+     "percent": 37
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Median overall survival was 71.9 months (95% CI, 38.2 to 114.4) with nivolumab-plus-ipilimumab, 36.9 months (95% CI, 28.2 to 58.7) with nivolumab, and 19.9 months (95% CI, 16.8 to 24.6) with ipilimumab, with 10-year overall survival rates of 43%, 37%, and 19% in these groups, respectively.",
+    "location": "Results, Overall survival (author manuscript, PMC12080919)"
+   }
+  }
+ ],
+ "31562797": [
+  {
+   "id": "checkmate-067-os-median-5y",
+   "cohort": "checkmate-067-itt",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Nivolumab",
+     "median": 36.9
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 19.9
+    }
+   ],
+   "followUp": {
+    "statistic": "minimum",
+    "value": 60,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a minimum follow-up of 60 months, the median overall survival was more than 60.0 months (median not reached) in the nivolumab-plus-ipilimumab group and 36.9 months in the nivolumab group, as compared with 19.9 months in the ipilimumab group (hazard ratio for death with nivolumab plus ipilimumab vs. ipilimumab, 0.52; hazard ratio for death with nivolumab vs. ipilimumab, 0.63)."
+   }
+  }
+ ],
+ "34818112": [
+  {
+   "id": "checkmate-067-os-median-6-5y",
+   "cohort": "checkmate-067-itt",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "supersedes": "checkmate-067-os-median-5y",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": 72.1
+    },
+    {
+     "group": "Nivolumab",
+     "median": 36.9
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 19.9
+    }
+   ],
+   "followUp": {
+    "statistic": "minimum",
+    "value": 6.5,
+    "unit": "years"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median OS (minimum follow-up, 6.5 years) was 72.1, 36.9, and 19.9 months in the combination, nivolumab, and ipilimumab groups, respectively."
+   }
+  },
+  {
+   "id": "checkmate-067-os-6-5y-braf-mutant",
+   "cohort": "checkmate-067-braf-mutant",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 067 patients with BRAF-mutant tumours.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 6.5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 57
+    },
+    {
+     "group": "Nivolumab",
+     "percent": 43
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median MSS was not reached, 58.7, and 21.9 months, respectively; 6.5-year OS rates were 57%, 43%, and 25% in patients with BRAF-mutant tumors and 46%, 42%, and 22% in those with BRAF-wild-type tumors, respectively."
+   },
+   "subgroup": {
+    "definition": "BRAF-mutant tumour",
+    "basis": "measured-characteristic",
+    "containedIn": "CheckMate 067 intention-to-treat population"
+   }
+  }
+ ],
+ "26027431": [
+  {
+   "id": "checkmate-067-grade3-4-trae-2015",
+   "cohort": "checkmate-067-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events of grade 3 or 4",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At the first analysis of progression-free survival",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 16.3
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 55.0
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 27.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related adverse events of grade 3 or 4 occurred in 16.3% of the patients in the nivolumab group, 55.0% of those in the nivolumab-plus-ipilimumab group, and 27.3% of those in the ipilimumab group."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "34986285": [
+  {
+   "id": "relativity-047-pfs-hr-2022",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 10.1 months (95% confidence interval [CI], 6.4 to 15.7) with relatlimab-nivolumab as compared with 4.6 months (95% CI, 3.4 to 5.6) with nivolumab (hazard ratio for progression or death, 0.75 [95% CI, 0.62 to 0.92]; P = 0.006 by the log-rank test)."
+   },
+   "analysis": "primary",
+   "endpointDefinition": "by blinded independent central review"
+  }
+ ],
+ "38320023": [
+  {
+   "id": "relativity-047-pfs-hr-2023",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 0.94
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 19.3 months, median PFS according to BICR was 10.2 months (95% confidence interval [CI], 6.5 to 14.8) with nivolumab + relatlimab versus 4.6 months (95% CI, 3.5 to 6.4) with nivolumab (hazard ratio, 0.78; 95% CI, 0.64 to 0.94)."
+   },
+   "supersedes": "relativity-047-pfs-hr-2022",
+   "followUp": {
+    "statistic": "median",
+    "value": 19.3,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "relativity-047-os-hr-2023",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.01
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was not reached (NR) (95% CI, 34.2 to NR) with nivolumab + relatlimab versus 34.1 months (95% CI, 25.2 to NR) with nivolumab (hazard ratio, 0.80; 95% CI, 0.64 to 1.01; P=0.059) (prespecified value for statistical significance, P≤0.043)."
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.059,
+    "prespecifiedAlpha": 0.043
+   }
+  },
+  {
+   "id": "relativity-047-grade3-4-trae-2023",
+   "cohort": "relativity-047-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3/4 treatment-related adverse events",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At a median follow-up of 19.3 months",
+   "groups": [
+    {
+     "group": "Nivolumab plus relatlimab",
+     "percent": 21.1
+    },
+    {
+     "group": "Nivolumab",
+     "percent": 11.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3/4 treatment-related adverse events were observed in 21.1% of patients treated with nivolumab + relatlimab versus 11.1% treated with nivolumab."
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "39671533": [
+  {
+   "id": "relativity-047-pfs-hr-3y",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.66,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median PFS was 10.2 months (95% CI, 6.5 to 15.4) with nivolumab plus relatlimab and 4.6 months (95% CI, 3.5 to 6.5) with nivolumab (hazard ratio [HR], 0.79 [95% CI, 0.66 to 0.95]); median OS was 51.0 months (95% CI, 34.0 to not reached) and 34.1 (95% CI, 25.2 to 44.7) months, respectively (HR, 0.80 [95% CI, 0.66 to 0.99])."
+   },
+   "supersedes": "relativity-047-pfs-hr-2023",
+   "followUp": {
+    "statistic": "median",
+    "value": 33.8,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated descriptive efficacy and safety results from RELATIVITY-047 with a median follow-up of 33.8 months."
+   }
+  },
+  {
+   "id": "relativity-047-os-hr-3y",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.66,
+    "upper": 0.99
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median PFS was 10.2 months (95% CI, 6.5 to 15.4) with nivolumab plus relatlimab and 4.6 months (95% CI, 3.5 to 6.5) with nivolumab (hazard ratio [HR], 0.79 [95% CI, 0.66 to 0.95]); median OS was 51.0 months (95% CI, 34.0 to not reached) and 34.1 (95% CI, 25.2 to 44.7) months, respectively (HR, 0.80 [95% CI, 0.66 to 0.99])."
+   },
+   "supersedes": "relativity-047-os-hr-2023",
+   "followUp": {
+    "statistic": "median",
+    "value": 33.8,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated descriptive efficacy and safety results from RELATIVITY-047 with a median follow-up of 33.8 months."
+   }
+  },
+  {
+   "id": "relativity-047-os-3y",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus relatlimab",
+     "percent": 54.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 49.2,
+      "upper": 59.6
+     }
+    },
+    {
+     "group": "Nivolumab",
+     "percent": 48.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42.7,
+      "upper": 53.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Median OS was 51.0 months (95% CI, 34.0 to not reached [NR]) with nivolumab plus relatlimab and 34.1 months (95% CI, 25.2 to 44.7) with nivolumab (HR, 0.80 [95% CI, 0.66 to 0.99]); 3-year OS rates were 54.6% (95% CI, 49.2 to 59.6) and 48.0% (95% CI, 42.7 to 53.1), respectively (Fig 2 B).",
+    "location": "Results (PMC12054981)"
+   }
+  }
+ ],
+ "42926136": [
+  {
+   "id": "relativity-047-pfs-hr-5y",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In this prespecified 5-year analysis, with a minimum follow-up of 57.3 months, nivolumab plus relatlimab demonstrated continued clinically significant benefit versus nivolumab for PFS (hazard ratio (HR) = 0.77; 95% confidence interval (CI): 0.65-0.92), OS (HR = 0.78; 95% CI: 0.64-0.95) and MSS (HR = 0.71; 95% CI: 0.57-0.88)."
+   },
+   "supersedes": "relativity-047-pfs-hr-3y",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 57.3,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "relativity-047-os-hr-5y",
+   "cohort": "relativity-047-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "RELATIVITY-047: previously untreated unresectable or metastatic melanoma, randomized to fixed-dose nivolumab plus relatlimab or nivolumab.",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus relatlimab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In this prespecified 5-year analysis, with a minimum follow-up of 57.3 months, nivolumab plus relatlimab demonstrated continued clinically significant benefit versus nivolumab for PFS (hazard ratio (HR) = 0.77; 95% confidence interval (CI): 0.65-0.92), OS (HR = 0.78; 95% CI: 0.64-0.95) and MSS (HR = 0.71; 95% CI: 0.57-0.88)."
+   },
+   "supersedes": "relativity-047-os-hr-3y",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 57.3,
+    "unit": "months"
+   }
+  }
+ ],
+ "36166727": [
+  {
+   "id": "dreamseq-os-2y",
+   "cohort": "dreamseq-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "DREAMseq: treatment-naive BRAF V600-mutant metastatic melanoma, randomized to nivolumab plus ipilimumab or dabrafenib plus trametinib first, with the other at progression.",
+   "groupBasis": "assigned-strategy",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab/ipilimumab first (arm A)",
+     "percent": 71.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62.5,
+      "upper": 79.1
+     }
+    },
+    {
+     "group": "Dabrafenib/trametinib first (arm B)",
+     "percent": 51.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.7,
+      "upper": 60.4
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 2-year OS for those starting on arm A was 71.8% (95% CI, 62.5 to 79.1) and arm B 51.5% (95% CI, 41.7 to 60.4; log-rank P = .010)."
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "log-rank"
+   }
+  },
+  {
+   "id": "dreamseq-crossover",
+   "cohort": "dreamseq-progressed",
+   "kind": "reported-percentage",
+   "endpoint": "Crossover to the second regimen",
+   "population": "DREAMseq patients with documented disease progression on the first regimen.",
+   "groupBasis": "single-group",
+   "assessment": "At progression on the first regimen",
+   "groups": [
+    {
+     "group": "Both sequences",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Crossover occurred in 52% of patients with documented disease progression."
+   },
+   "context": {
+    "text": "A total of 265 patients were enrolled, with 73 going onto step 2 (27 in arm C and 46 in arm D)."
+   }
+  },
+  {
+   "id": "dreamseq-grade3-trae",
+   "cohort": "dreamseq-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "population": "DREAMseq: treatment-naive BRAF V600-mutant metastatic melanoma, randomized to nivolumab plus ipilimumab or dabrafenib plus trametinib first, with the other at progression.",
+   "groupBasis": "assigned-strategy",
+   "assessment": "Step 1 (arms A and B) and step 2 (arms C and D)",
+   "groups": [
+    {
+     "group": "Nivolumab/ipilimumab first (arm A)",
+     "percent": 59.5
+    },
+    {
+     "group": "Dabrafenib/trametinib first (arm B)",
+     "percent": 53.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The incidence of grade ≥ 3 treatment-related adverse events was 59.5% in arm A, 53.1% in arm B, 53.8% in arm C, and 50.0% in arm D (Table 4 ).",
+    "location": "Results, Safety (PMC9839305)"
+   },
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  }
+ ],
+ "36049147": [
+  {
+   "id": "secombit-os-2y",
+   "cohort": "secombit-itt",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "population": "SECOMBIT: untreated BRAF V600-mutant metastatic melanoma, randomized to three noncomparative sequences of encorafenib plus binimetinib and ipilimumab plus nivolumab.",
+   "groupBasis": "assigned-strategy",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Arm A: encorafenib plus binimetinib, then ipilimumab plus nivolumab",
+     "percent": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54,
+      "upper": 76
+     }
+    },
+    {
+     "group": "Arm B: ipilimumab plus nivolumab, then encorafenib plus binimetinib",
+     "percent": 73,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62,
+      "upper": 84
+     }
+    },
+    {
+     "group": "Arm C: 8 weeks of encorafenib plus binimetinib, then ipilimumab plus nivolumab",
+     "percent": 69,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59,
+      "upper": 80
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 2-year and 3-year OS rates were 65% (95% CI, 54 to 76) and 54% (95% CI, 41 to 67) in arm A, 73% (95% CI, 62 to 84) and 62% (95% CI, 48 to 76) in arm B, and 69% (95% CI, 59 to 80) and 60% (95% CI, 58 to 72) in arm C."
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 32.2,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 27.9,
+     "upper": 41.6
+    }
+   },
+   "context": {
+    "text": "At a median follow-up of 32.2 (interquartile range, 27.9-41.6) months, median OS was not reached in any arm and more than 30 patients were alive in all arms."
+   }
+  }
+ ]
+}

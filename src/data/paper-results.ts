@@ -18,6 +18,7 @@ import pancreaticFirst from "./paper-results-pancreatic-first-2026-12.json";
 import gallbladderPolyp from "./paper-results-gallbladder-polyp-2026-12.json";
 import rectalNeoadjuvant from "./paper-results-rectal-neoadjuvant-2026-12.json";
 import colonAdjuvant from "./paper-results-colon-adjuvant-2026-12.json";
+import melanomaIo from "./paper-results-melanoma-io-2026-12.json";
 
 /**
  * PubMed-keyed results read from each article. Each result carries the verbatim sentence it came from,
@@ -25,7 +26,7 @@ import colonAdjuvant from "./paper-results-colon-adjuvant-2026-12.json";
  * Later batches keep their own files; when two slices extract distinct results from a shared foundational paper
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
-const batches: Record<string, unknown[]>[] = [reviewed, lung, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder];
+const batches: Record<string, unknown[]>[] = [reviewed, lung, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, melanomaIo];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

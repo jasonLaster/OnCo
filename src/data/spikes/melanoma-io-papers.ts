@@ -1,0 +1,145 @@
+import type { PaperInput } from "@/lib/schema";
+import type { Spike } from "./index";
+
+// Later data cuts of the melanoma immunotherapy and BRAF/MEK trials read for the argument pilot in
+// src/data/reasoning/melanoma-io. Identities resolved through Europe PMC and Crossref and abstracts read on
+// 11 December 2026; results with verbatim sources are in paper-results-melanoma-io-2026-12.json. The supplements give
+// existing records the PubMed ids and trial links they lacked, and list the new reports under their trials.
+function paper(p: Omit<PaperInput, "kind" | "asOf" | "paperType" | "links"> & { doi: string; pmid: string; nct: string }): PaperInput {
+  const { nct, ...rest } = p;
+  return {
+    ...rest, kind: "paper", asOf: "2026-12-11", paperType: "rct", tags: ["reasoning-pilot"],
+    links: [
+      { label: p.journal, url: `https://doi.org/${p.doi}` },
+      { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` },
+      { label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` },
+    ],
+  };
+}
+
+const spike: Spike = {
+  cancerId: "melanoma",
+  patch: {},
+  entities: [
+    paper({
+      id: "paper-keynote-054-seven-year-eur-j-cancer-2024",
+      name: "Seven-year analysis of adjuvant pembrolizumab versus placebo in stage III melanoma in the EORTC1325 / KEYNOTE-054 trial",
+      authors: "Eggermont AM, Kicinski M, Blank CU, et al.", journal: "Eur J Cancer", year: 2024,
+      doi: "10.1016/j.ejca.2024.114327", pmid: "39288737", nct: "NCT02362594", participants: 1019, studyRole: "updated-analysis",
+      tldr: "Seven years on, people who had a year of pembrolizumab after surgery for stage III melanoma were still less likely to have had the cancer come back than those given placebo.",
+      summary: "KEYNOTE-054 randomized 1019 patients with resected high-risk stage III melanoma to pembrolizumab 200 mg or placebo every 3 weeks for 18 doses. At a median follow-up of 6.9 years, recurrence-free survival remained longer with pembrolizumab (hazard ratio 0.63, 95% CI 0.53 to 0.74), with 7-year rates of 50% and 36%. Distant metastasis-free survival was also longer (hazard ratio 0.64). The abstract reports no overall survival.",
+      findings: ["7-year recurrence-free survival was 50% with pembrolizumab and 36% with placebo.", "7-year distant metastasis-free survival was 54% against 42%.", "The effect was seen in BRAF-mutant and BRAF wild-type disease and across substages IIIA to IIIC."],
+      whatItMeans: "The delay in recurrence from a year of adjuvant pembrolizumab lasts; whether it lengthens life is not reported here.",
+      caveats: ["No overall survival is reported in the abstract."],
+      cancers: ["stage-iii-melanoma"], drugs: ["pembrolizumab"], trials: ["nct02362594"],
+    }),
+    paper({
+      id: "paper-checkmate-238-five-year-clin-cancer-res-2023",
+      name: "Adjuvant Nivolumab versus Ipilimumab in Resected Stage III/IV Melanoma: 5-Year Efficacy and Biomarker Results from CheckMate 238",
+      authors: "Larkin J, Del Vecchio M, Mandalá M, et al.", journal: "Clin Cancer Res", year: 2023,
+      doi: "10.1158/1078-0432.CCR-22-3145", pmid: "37058595", nct: "NCT02388906", studyRole: "updated-analysis",
+      tldr: "Five years after surgery, nivolumab still kept melanoma away longer than ipilimumab, though survival was similar in both groups.",
+      summary: "CheckMate 238 randomized patients with resected stage IIIB-C or IV melanoma to a year of nivolumab or ipilimumab. At a minimum follow-up of 62 months, recurrence-free survival remained longer with nivolumab (hazard ratio 0.72, 95% CI 0.60 to 0.86; 5-year rates 50% and 39%). Five-year overall survival was 76% and 72%, at 75% data maturity. Tumour mutational burden, PD-L1, CD8 T cells and an interferon-gamma signature were associated with outcome on both drugs, with limited predictive value.",
+      findings: ["5-year recurrence-free survival 50% with nivolumab against 39% with ipilimumab.", "5-year overall survival 76% against 72%."],
+      whatItMeans: "An interim view of the comparison the 9-year report closes.",
+      cancers: ["stage-iii-melanoma"], drugs: ["nivolumab", "ipilimumab"], trials: ["checkmate-238"],
+    }),
+    paper({
+      id: "paper-checkmate-238-nine-year-nejm-2026",
+      name: "Nivolumab for Resected Stage III or IV Melanoma at 9 Years",
+      authors: "Ascierto PA, Del Vecchio M, Merelli B, et al.", journal: "N Engl J Med", year: 2026,
+      doi: "10.1056/NEJMoa2504966", pmid: "41124198", nct: "NCT02388906", studyRole: "updated-analysis",
+      tldr: "In the final report of CheckMate 238, a year of nivolumab after surgery kept melanoma away longer than ipilimumab, but about as many people were alive after nine years in each group.",
+      summary: "At a minimum follow-up of 107 months, median recurrence-free survival was 61.1 months with nivolumab and 24.2 months with ipilimumab (hazard ratio 0.76, 95% CI 0.63 to 0.90; 9-year rates 44% and 37%). Nine-year overall survival was 69% and 65% (hazard ratio 0.88, 95.03% CI 0.69 to 1.11), and death from melanoma 26% and 30%. Fewer patients on nivolumab went on to further systemic treatment (37.3% against 44.6%). No new late adverse events were reported.",
+      findings: ["Recurrence-free survival hazard ratio 0.76 at 9 years, narrower than at earlier cuts.", "No clear difference in overall survival (hazard ratio 0.88).", "No new late adverse events."],
+      whatItMeans: "Nivolumab's advantage over ipilimumab is in delaying recurrence; the trial does not show it lengthens life against ipilimumab, and it never compared nivolumab with no treatment.",
+      caveats: ["The comparator, ipilimumab, is an active adjuvant drug."],
+      cancers: ["stage-iii-melanoma"], drugs: ["nivolumab", "ipilimumab"], trials: ["checkmate-238"],
+    }),
+    paper({
+      id: "paper-combi-ad-final-nejm-2024",
+      name: "Final Results for Adjuvant Dabrafenib plus Trametinib in Stage III Melanoma",
+      authors: "Long GV, Hauschild A, Santinami M, et al.", journal: "N Engl J Med", year: 2024,
+      doi: "10.1056/NEJMoa2404139", pmid: "38899716", nct: "NCT01682083", participants: 870, studyRole: "updated-analysis",
+      tldr: "After nearly ten years, a year of dabrafenib plus trametinib after surgery for BRAF-mutant stage III melanoma still delayed relapse, but the survival difference was not statistically significant.",
+      summary: "COMBI-AD randomized 870 patients with resected BRAF V600-mutant stage III melanoma to 12 months of dabrafenib plus trametinib or placebo. Median follow-up was 8.33 years with the combination and 6.87 years with placebo. Overall survival favoured the combination without reaching significance (hazard ratio 0.80, 95% CI 0.62 to 1.01; P = 0.06); in the 792 patients with a V600E mutation it was 0.75 (0.58 to 0.96). Relapse-free survival (0.52, 0.43 to 0.63) and distant metastasis-free survival (0.56, 0.44 to 0.71) favoured the combination. No new safety signals were reported.",
+      findings: ["Relapse-free survival hazard ratio 0.52.", "Overall survival hazard ratio 0.80, not significant (P = 0.06).", "Overall survival hazard ratio 0.75 in the prespecified V600E subgroup."],
+      whatItMeans: "Adjuvant dabrafenib plus trametinib reliably delays relapse; a survival gain is suggested but not shown.",
+      caveats: ["The overall survival estimate moved from the interim analysis to the final one."],
+      cancers: ["braf-v600-melanoma", "stage-iii-melanoma"], drugs: ["dabrafenib", "trametinib"], trials: ["combi-ad"],
+    }),
+    paper({
+      id: "paper-checkmate-067-five-year-nejm-2019",
+      name: "Five-Year Survival with Combined Nivolumab and Ipilimumab in Advanced Melanoma",
+      authors: "Larkin J, Chiarion-Sileni V, Gonzalez R, et al.", journal: "N Engl J Med", year: 2019,
+      doi: "10.1056/NEJMoa1910836", pmid: "31562797", nct: "NCT01844505", studyRole: "updated-analysis",
+      tldr: "Five years after starting treatment for advanced melanoma, about half of those given nivolumab plus ipilimumab were alive, against a quarter of those given ipilimumab alone.",
+      summary: "At a minimum follow-up of 60 months, median overall survival had not been reached with nivolumab plus ipilimumab, and was 36.9 months with nivolumab and 19.9 months with ipilimumab (hazard ratios for death against ipilimumab 0.52 and 0.63). Five-year overall survival was 52%, 44% and 26%. No sustained deterioration of quality of life and no new late toxic effects were reported.",
+      findings: ["5-year overall survival 52% with nivolumab plus ipilimumab, 44% with nivolumab, 26% with ipilimumab."],
+      whatItMeans: "Survival gains from first-line nivolumab, alone or with ipilimumab, over ipilimumab lasted at least five years; the 10-year report supersedes these figures.",
+      cancers: ["advanced-melanoma"], drugs: ["nivolumab", "ipilimumab"], trials: ["checkmate-067"],
+    }),
+    paper({
+      id: "paper-checkmate-067-six-and-a-half-year-jco-2022",
+      name: "Long-Term Outcomes With Nivolumab Plus Ipilimumab or Nivolumab Alone Versus Ipilimumab in Patients With Advanced Melanoma",
+      authors: "Wolchok JD, Chiarion-Sileni V, Gonzalez R, et al.", journal: "J Clin Oncol", year: 2022,
+      doi: "10.1200/JCO.21.02229", pmid: "34818112", nct: "NCT01844505", participants: 945, studyRole: "updated-analysis",
+      tldr: "At six and a half years, the median survival with nivolumab plus ipilimumab for advanced melanoma passed six years, and the gap over nivolumab alone looked widest in BRAF-mutant melanoma.",
+      summary: "CheckMate 067 randomized untreated unresectable stage III or IV melanoma to nivolumab plus ipilimumab (n = 314), nivolumab (n = 316) or ipilimumab (n = 315). At a minimum follow-up of 6.5 years, median overall survival was 72.1, 36.9 and 19.9 months. Six-and-a-half-year overall survival was 57%, 43% and 25% in BRAF-mutant tumours and 46%, 42% and 22% in BRAF wild-type tumours. Comparisons between the two nivolumab arms are descriptive. No new safety signals were seen since the 5-year analysis.",
+      findings: ["Median overall survival 72.1 months with nivolumab plus ipilimumab.", "In BRAF-mutant melanoma, 6.5-year overall survival 57% with the combination against 43% with nivolumab alone (descriptive)."],
+      whatItMeans: "The combination's edge over nivolumab alone is descriptive, and looked larger in BRAF-mutant than in BRAF wild-type melanoma.",
+      cancers: ["advanced-melanoma"], drugs: ["nivolumab", "ipilimumab"], trials: ["checkmate-067"],
+    }),
+    paper({
+      id: "paper-relativity-047-three-year-jco-2025",
+      name: "Three-Year Overall Survival With Nivolumab Plus Relatlimab in Advanced Melanoma From RELATIVITY-047",
+      authors: "Tawbi HA, Hodi FS, Lipson EJ, et al.", journal: "J Clin Oncol", year: 2025,
+      doi: "10.1200/JCO.24.01124", pmid: "39671533", nct: "NCT03470922", studyRole: "updated-analysis",
+      tldr: "Three years on, nivolumab plus relatlimab still delayed progression of advanced melanoma more than nivolumab alone, and in this descriptive update the survival interval no longer included no difference.",
+      summary: "Descriptive update at a median follow-up of 33.8 months. Median progression-free survival was 10.2 months with nivolumab plus relatlimab and 4.6 months with nivolumab (hazard ratio 0.79, 95% CI 0.66 to 0.95); median overall survival was 51.0 and 34.1 months (hazard ratio 0.80, 95% CI 0.66 to 0.99). Objective response rate was 43.7% and 33.7%. No new safety signals were identified.",
+      findings: ["Overall survival hazard ratio 0.80, with the interval's upper bound below 1 for the first time.", "The earlier formal overall survival analysis had not been statistically significant."],
+      whatItMeans: "The progression-free survival benefit of adding relatlimab held up; the survival difference is supportive but comes from an analysis made after the formal test.",
+      cancers: ["advanced-melanoma"], drugs: ["relatlimab-nivolumab", "nivolumab"], trials: ["relativity-047"],
+    }),
+    paper({
+      id: "paper-relativity-047-five-year-nat-med-2026",
+      name: "Relatlimab plus nivolumab versus nivolumab for advanced melanoma: 5-year survival and biomarker analyses of the phase 3 RELATIVITY-047 trial",
+      authors: "Long GV, Dolfi S, Hodi FS, et al.", journal: "Nat Med", year: 2026,
+      doi: "10.1038/s41591-026-04756-1", pmid: "42926136", nct: "NCT03470922", participants: 714, studyRole: "updated-analysis",
+      tldr: "After five years, adding relatlimab to nivolumab for advanced melanoma was still associated with longer survival and longer time before progression than nivolumab alone.",
+      summary: "RELATIVITY-047 randomized 714 patients with untreated metastatic or unresectable melanoma to nivolumab plus relatlimab (n = 355) or nivolumab (n = 359). In this prespecified 5-year analysis, at a minimum follow-up of 57.3 months, the hazard ratios were 0.77 (95% CI 0.65 to 0.92) for progression-free survival, 0.78 (0.64 to 0.95) for overall survival and 0.71 (0.57 to 0.88) for melanoma-specific survival, the last a post hoc analysis. Exploratory biomarker analyses linked high LAG-3-positive CD8 cell levels to worse outcomes on nivolumab alone.",
+      findings: ["Overall survival hazard ratio 0.78 at 5 years.", "Melanoma-specific survival hazard ratio 0.71 (post hoc)."],
+      whatItMeans: "The advantage of nivolumab plus relatlimab over nivolumab alone persisted to five years; it has not been compared with nivolumab plus ipilimumab.",
+      caveats: ["The overall survival comparison is descriptive: the trial's formal test of overall survival had already missed its threshold."],
+      cancers: ["advanced-melanoma"], drugs: ["relatlimab-nivolumab", "nivolumab"], trials: ["relativity-047"],
+    }),
+    paper({
+      id: "paper-secombit-jco-2023",
+      name: "Sequencing of Ipilimumab Plus Nivolumab and Encorafenib Plus Binimetinib for Untreated BRAF-Mutated Metastatic Melanoma (SECOMBIT): A Randomized, Three-Arm, Open-Label Phase II Trial",
+      authors: "Ascierto PA, Mandalà M, Ferrucci PF, et al.", journal: "J Clin Oncol", year: 2023,
+      doi: "10.1200/JCO.21.02961", pmid: "36049147", nct: "NCT02631447", participants: 209, studyRole: "primary-report",
+      tldr: "A trial of three orders of immunotherapy and targeted therapy for BRAF-mutant melanoma found that every order did better than its preset bar for survival; it was not designed to say which order is best.",
+      summary: "SECOMBIT randomized 209 patients with untreated BRAF V600-mutant metastatic melanoma at 37 sites in nine countries to encorafenib plus binimetinib until progression then ipilimumab plus nivolumab (arm A, 69), the reverse (arm B, 71), or 8 weeks of encorafenib plus binimetinib then ipilimumab plus nivolumab, then encorafenib plus binimetinib at progression (arm C, 69). At a median follow-up of 32.2 months, median overall survival was not reached in any arm and the overall survival end point, against a null hypothesis of median overall survival of 15 months or less, was met in all three. Two-year overall survival was 65%, 73% and 69%.",
+      findings: ["2-year overall survival 65% with targeted therapy first, 73% with immunotherapy first and 69% with a short targeted induction.", "The arms were not compared with one another."],
+      whatItMeans: "Supports trying immunotherapy before encorafenib plus binimetinib, as DREAMseq found for dabrafenib plus trametinib, but cannot rank the orders on its own.",
+      caveats: ["Noncomparative phase 2 design."],
+      cancers: ["advanced-melanoma", "braf-v600-melanoma"], drugs: ["encorafenib", "binimetinib", "ipilimumab", "nivolumab"],
+    }),
+  ],
+  supplements: [
+    { id: "paper-nadina-nejm-2024", pmid: "38828984", trials: ["nadina"] },
+    { id: "paper-relativity-047-nejm-2022", pmid: "34986285", trials: ["relativity-047"] },
+    { id: "paper-keynote-054-eggermont-nejm-2018", trials: ["nct02362594"] },
+    { id: "paper-swog-s1801-n-engl-j-med-2023", cancers: ["stage-iii-melanoma"] },
+    { id: "paper-nivolumab-melanoma-n-engl-j-med-2015", cancers: ["advanced-melanoma"] },
+    { id: "paper-relativity-047-nejm-evid-2023-update", cancers: ["advanced-melanoma"] },
+    { id: "dreamseq", keyPapers: ["paper-dreamseq-jco-2023"], related: ["paper-secombit-jco-2023"] },
+    { id: "binimetinib", related: ["paper-secombit-jco-2023"] },
+    { id: "nct02362594", keyPapers: ["paper-keynote-054-seven-year-eur-j-cancer-2024"] },
+    { id: "checkmate-238", keyPapers: ["paper-checkmate-238-five-year-clin-cancer-res-2023", "paper-checkmate-238-nine-year-nejm-2026"] },
+    { id: "combi-ad", keyPapers: ["paper-combi-ad-final-nejm-2024"] },
+    { id: "checkmate-067", keyPapers: ["paper-nivolumab-melanoma-n-engl-j-med-2015", "paper-checkmate-067-five-year-nejm-2019", "paper-checkmate-067-six-and-a-half-year-jco-2022"] },
+    { id: "relativity-047", keyPapers: ["paper-relativity-047-three-year-jco-2025", "paper-relativity-047-five-year-nat-med-2026"] },
+  ],
+};
+export default spike;

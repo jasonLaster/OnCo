@@ -17,6 +17,7 @@ import { gallbladderPolyp } from "./gallbladder-polyp";
 import { rectalNeoadjuvant, resolveRectalCard } from "./rectal-neoadjuvant";
 import { ovarianMaintenance } from "./ovarian-maintenance";
 import { colonAdjuvant } from "./colon-adjuvant";
+import { melanomaIo } from "./melanoma-io";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
@@ -26,7 +27,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
 const slices = [
   tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46,
   { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
-  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
+  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder, melanomaIo,
 ];
 
 /** Every publication result that carries an id, by id. */

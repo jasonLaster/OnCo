@@ -46,6 +46,8 @@ export const ENDPOINTS = [
   "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
   // Death from the index cancer excludes other causes. Port-site deposits are specific to surgical access sites.
   "disease-specific-survival", "port-site-metastasis",
+  // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
+  "major-pathologic-response",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

@@ -36436,13 +36436,17 @@
    ],
    "hypothesisTest": {
     "pValue": 0.001,
-    "method": "Likelihood ratio test",
+    "test": "Likelihood ratio test",
     "relation": "less-than"
    },
    "source": {
     "section": "full-text",
     "location": "Results, Survival Outcomes",
     "text": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 year was 82% for SUVmax 4 vs 66% for SUVmax 16, and 3‐year BRFS was 66% vs 42%."
+   },
+   "context": {
+    "text": "Differences and relative fit between models were assessed with the likelihood ratio test and Akaike information criteria (AIC).",
+    "location": "Methods, Statistical Analysis"
    }
   },
   {
@@ -36458,12 +36462,16 @@
    ],
    "hypothesisTest": {
     "pValue": 0.019,
-    "method": "Likelihood ratio test"
+    "test": "Likelihood ratio test"
    },
    "source": {
     "section": "full-text",
     "location": "Results, Survival Outcomes",
     "text": "For models with post‐surgical variables, the value of including SUVmax was less certain with AIC marginally superior (2527 vs 2530) though the models with and without SUVmax were still significantly different (P = 0.019). Plots of the predicted survival curves showed appreciable differences according to magnitude of SUVmax for surgical margin negative disease (Fig. 2). For example, a patient aged 65 years with a PSA level of 8 ng/mL, pT3a, Gleason score ≥4 + 5 disease with negative surgical margins, the predicted 3‐year BRFS proportion varied from 76% if the SUVmax was 4 to 61% if the SUVmax was 16. However, this variation was less pronounced in surgical margin positive disease (Fig. 2)."
+   },
+   "context": {
+    "text": "Differences and relative fit between models were assessed with the likelihood ratio test and Akaike information criteria (AIC).",
+    "location": "Methods, Statistical Analysis"
    }
   },
   {
@@ -37380,7 +37388,7 @@
     "text": "At the data cutoff, 40 patients treated with enzalutamide monotherapy (11.3%) and 59 patients treated with leuprolide alone (16.5%) experienced distant metastases (Table 2). Bone was the most common site of distant metastasis for both treatment groups. Soft tissue distant metastases (visceral only, nonvisceral only, or both visceral and nonvisceral) were proportionally lower with enzalutamide monotherapy (n = 15 [4.2%]) compared with leuprolide alone (n = 30 [8.4%]). The 5-year rate (95% CI) of remaining free from distant metastases was 86.8% (82.3-90.2) for enzalutamide monotherapy and 81.5% (76.3-85.7) for leuprolide alone. Patients treated with enzalutamide monotherapy had a 39% reduction in their risk of distant metastasis compared with leuprolide alone (Figure 2, B; HR 0.61; 95% CI: 0.41-0.92; P = .017); medians were not reached in either group."
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    }
   },
@@ -37412,10 +37420,10 @@
    },
    "hypothesisTest": {
     "pValue": 0.017,
-    "method": "Stratified log-rank"
+    "test": "Stratified log-rank"
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    },
    "model": {
@@ -37494,7 +37502,7 @@
     "text": "Following treatment with enzalutamide monotherapy and leuprolide alone, 117 (33.0%) and 169 (47.2%) patients, respectively, experienced symptomatic progression. Most patients who experienced symptomatic progression initiated a new systemic antineoplastic therapy (monotherapy, 21.7%; leuprolide alone, 32.1%). In contrast, fewer initiated opiates (monotherapy, 9.9%; leuprolide alone, 12.0%) or had a skeletal-related event (monotherapy, 1.4%; leuprolide alone, 3.1%). Notably, the percentage of patients that met any of the 3 individual end points was lower with monotherapy vs leuprolide alone (monotherapy, 33.0%; leuprolide alone, 47.2%). The 5-year rate (95% CI) of remaining free from symptomatic progression was 66.6% (61.2-71.4) for enzalutamide monotherapy and 53.3% (47.6-58.6) for leuprolide alone (Figure 2, C), with a 38% reduction in risk of symptomatic progression with enzalutamide monotherapy compared with leuprolide alone (HR 0.62; 95% CI: 0.49-0.79; P < .0001). The median (95% CI) time to symptomatic progression was not reached for enzalutamide monotherapy (83.6–not reached) and was 63.8 months (56.4-74.9) for leuprolide alone."
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    }
   },
@@ -37526,11 +37534,11 @@
    },
    "hypothesisTest": {
     "pValue": 0.0001,
-    "method": "Stratified log-rank",
+    "test": "Stratified log-rank",
     "relation": "less-than"
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    },
    "model": {
@@ -37619,7 +37627,7 @@
     "text": "Fourteen patients treated with enzalutamide monotherapy (3.9%) and 32 patients treated with leuprolide alone (8.9%) experienced a symptomatic skeletal event. Most of these patients had radiation therapy to bone (monotherapy, 1.4%; leuprolide alone, 3.9%) or opiate use due to bone pain (monotherapy, 1.4%; leuprolide alone, 3.4%); the remaining cause of events (e.g., surgery to bone, pathological bone fracture, spinal cord compression) comprised < 1% of patients in both treatment groups. The 5-year rate (95% CI) of remaining free from a first symptomatic skeletal event was 95.8% (92.9-97.6) for enzalutamide monotherapy and 91.5% (87.8-94.1) for leuprolide alone (Supplementary Figure 1, https://www.jurology.com). Patients who received enzalutamide monotherapy had a 58% reduction in the risk of their first symptomatic skeletal event compared with leuprolide alone (HR 0.42; 95% CI: 0.23-0.79; P = .0057); medians were not reached in either group."
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    }
   },
@@ -37651,10 +37659,10 @@
    },
    "hypothesisTest": {
     "pValue": 0.0057,
-    "method": "Stratified log-rank"
+    "test": "Stratified log-rank"
    },
    "context": {
-    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively.",
+    "text": "Treatment effect by HR and associated 95% CI was estimated by stratified Cox regression models for the comparisons between treatment arms, and time-to-event end points were summarized using the Kaplan–Meier method. The median, quartiles, and probabilities of an event at specific time points were estimated by the Kaplan–Meier method in each treatment arm, respectively. For all efficacy time-to-event end points, P values from a stratified log-rank test were used for treatment comparisons and considered nominal.",
     "location": "Methods, Statistical Analysis"
    },
    "model": {
@@ -38224,7 +38232,7 @@
    "hypothesisTest": {
     "pValue": 0.0001,
     "relation": "less-than",
-    "method": "Stratified log-rank"
+    "test": "Stratified log-rank"
    },
    "model": {
     "type": "cox"

@@ -1,0 +1,1210 @@
+{
+ "30575490": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-p24-os-early-hr",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Modified FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.48,
+    "upper": 0.86,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 54.4 months in the modified-FOLFIRINOX group and 35.0 months in the gemcitabine group (stratified hazard ratio for death, 0.64; 95% CI, 0.48 to 0.86; P=0.003)."
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-p24-os-early-median",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "median": 54.4
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 35
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 54.4 months in the modified-FOLFIRINOX group and 35.0 months in the gemcitabine group (stratified hazard ratio for death, 0.64; 95% CI, 0.48 to 0.86; P=0.003)."
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "panc-p24-os-3y",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 63.4
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 48.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The overall survival rate at 3 years was 63.4% in the modified-FOLFIRINOX group and 48.6% in the gemcitabine group."
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "relative-effect",
+   "id": "panc-p24-dfs-early-hr",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Modified FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.73,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 33.6 months, the median disease-free survival was 21.6 months in the modified-FOLFIRINOX group and 12.8 months in the gemcitabine group (stratified hazard ratio for cancer-related event, second cancer, or death, 0.58; 95% confidence interval [CI], 0.46 to 0.73; P<0.001)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-p24-dfs-early-median",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "median": 21.6
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 12.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 33.6 months, the median disease-free survival was 21.6 months in the modified-FOLFIRINOX group and 12.8 months in the gemcitabine group (stratified hazard ratio for cancer-related event, second cancer, or death, 0.58; 95% confidence interval [CI], 0.46 to 0.73; P<0.001)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "panc-p24-dfs-3y",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 39.7
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 21.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The disease-free survival rate at 3 years was 39.7% in the modified-FOLFIRINOX group and 21.4% in the gemcitabine group."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-p24-ae",
+   "cohort": "panc-p24",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 75.9
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 52.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or 4 occurred in 75.9% of the patients in the modified-FOLFIRINOX group and in 52.9% of those in the gemcitabine group."
+   }
+  }
+ ],
+ "36048453": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-p24-os-final-hr",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Modified FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.85,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 53.5 months (95% CI, 43.5-58.4) vs 35.5 months (95% CI, 30.1-40.3) (HR, 0.68; 95% CI, 0.54-0.85; P = .001), and 5-year overall survival was 43.2% vs 31.4%;"
+   },
+   "context": {
+    "text": "A total of 493 patients were randomized (1:1) to receive treatment with modified FOLFIRINOX (oxaliplatin, 85 mg/m2 of body surface area; irinotecan, 150-180 mg/m2; leucovorin, 400 mg/m2; and fluorouracil, 2400 mg/m2, every 2 weeks) or gemcitabine (1000 mg/m2, days 1, 8, and 15, every 4 weeks) as adjuvant therapy for 24 weeks."
+   },
+   "timeOrigin": "not-stated",
+   "supersedes": "panc-p24-os-early-hr"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-p24-os-final-median",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "median": 53.5
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 35.5
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 53.5 months (95% CI, 43.5-58.4) vs 35.5 months (95% CI, 30.1-40.3) (HR, 0.68; 95% CI, 0.54-0.85; P = .001), and 5-year overall survival was 43.2% vs 31.4%;"
+   },
+   "timeOrigin": "not-stated",
+   "supersedes": "panc-p24-os-early-median"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "panc-p24-os-5y",
+   "cohort": "panc-p24",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 43.2
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 31.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 53.5 months (95% CI, 43.5-58.4) vs 35.5 months (95% CI, 30.1-40.3) (HR, 0.68; 95% CI, 0.54-0.85; P = .001), and 5-year overall survival was 43.2% vs 31.4%;"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "relative-effect",
+   "id": "panc-p24-dfs-final-hr",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Modified FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In patients receiving chemotherapy with modified FOLFIRINOX vs gemcitabine, median disease-free survival was 21.4 months (95% CI, 17.5-26.7) vs 12.8 months (95% CI, 11.6-15.2) (hazard ratio [HR], 0.66; 95% CI, 0.54-0.82; P < .001) and 5-year disease-free survival was 26.1% vs 19.0%;"
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-p24-dfs-early-hr"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-p24-dfs-final-median",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "median": 21.4
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 12.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "In patients receiving chemotherapy with modified FOLFIRINOX vs gemcitabine, median disease-free survival was 21.4 months (95% CI, 17.5-26.7) vs 12.8 months (95% CI, 11.6-15.2) (hazard ratio [HR], 0.66; 95% CI, 0.54-0.82; P < .001) and 5-year disease-free survival was 26.1% vs 19.0%;"
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-p24-dfs-early-median"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "panc-p24-dfs-5y",
+   "cohort": "panc-p24",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 24/CCTG PA.6, resected pancreatic ductal adenocarcinoma, WHO performance status 0 or 1, no prior chemotherapy or radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 26.1
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 19
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In patients receiving chemotherapy with modified FOLFIRINOX vs gemcitabine, median disease-free survival was 21.4 months (95% CI, 17.5-26.7) vs 12.8 months (95% CI, 11.6-15.2) (hazard ratio [HR], 0.66; 95% CI, 0.54-0.82; P < .001) and 5-year disease-free survival was 26.1% vs 19.0%;"
+   },
+   "timeOrigin": "randomization"
+  }
+ ],
+ "28129987": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-espac4-os-primary-hr",
+   "cohort": "panc-espac4-primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ESPAC-4, resected pancreatic ductal adenocarcinoma, patients in the original analysis",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Gemcitabine plus capecitabine",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 0.98,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival for patients in the gemcitabine plus capecitabine group was 28·0 months (95% CI 23·5-31·5) compared with 25·5 months (22·7-27·9) in the gemcitabine group (hazard ratio 0·82 [95% CI 0·68-0·98], p=0·032)."
+   },
+   "context": {
+    "text": "We randomly assigned patients (1:1) within 12 weeks of surgery to receive six cycles of either 1000 mg/m2 gemcitabine alone administered once a week for three of every 4 weeks (one cycle) or with 1660 mg/m2 oral capecitabine administered for 21 days followed by 7 days' rest (one cycle)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-espac4-os-primary-median",
+   "cohort": "panc-espac4-primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ESPAC-4, resected pancreatic ductal adenocarcinoma, patients in the original analysis",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Gemcitabine plus capecitabine",
+     "median": 28
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 25.5
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival for patients in the gemcitabine plus capecitabine group was 28·0 months (95% CI 23·5-31·5) compared with 25·5 months (22·7-27·9) in the gemcitabine group (hazard ratio 0·82 [95% CI 0·68-0·98], p=0·032)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "panc-espac4-ae",
+   "cohort": "panc-espac4-safety",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "population": "ESPAC-4 patients who received trial treatment, primary report safety analysis",
+   "groupBasis": "received-treatment",
+   "assessment": "Trial safety analysis",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Gemcitabine plus capecitabine",
+     "numerator": 226,
+     "denominator": 359
+    },
+    {
+     "group": "Gemcitabine",
+     "numerator": 196,
+     "denominator": 366
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "608 grade 3-4 adverse events were reported by 226 of 359 patients in the gemcitabine plus capecitabine group compared with 481 grade 3-4 adverse events in 196 of 366 patients in the gemcitabine group."
+   },
+   "timeOrigin": "randomization"
+  }
+ ],
+ "39637340": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-espac4-os-long-hr",
+   "cohort": "panc-espac4",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ESPAC-4, resected pancreatic ductal adenocarcinoma, WHO performance status up to 2, long-term report",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Gemcitabine plus capecitabine",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 0.98
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median OS was 29.5 months (27.5-32.1) for all patients, 28.4 months (25.2-32.0) in the gemcitabine group and 31.6 months (26.5-38.0) in the GemCap group (hazard ratio [HR], 0.83 [0.71 to 0.98]; P = .031)."
+   },
+   "context": {
+    "text": "Analysis was now carried out after a median follow-up of 104 months (101-108) and 566 deaths."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-espac4-os-primary-hr"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-espac4-os-long-median",
+   "cohort": "panc-espac4",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ESPAC-4, resected pancreatic ductal adenocarcinoma, WHO performance status up to 2, long-term report",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Gemcitabine plus capecitabine",
+     "median": 31.6
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 28.4
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS was 29.5 months (27.5-32.1) for all patients, 28.4 months (25.2-32.0) in the gemcitabine group and 31.6 months (26.5-38.0) in the GemCap group (hazard ratio [HR], 0.83 [0.71 to 0.98]; P = .031)."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-espac4-os-primary-median"
+  }
+ ],
+ "32105518": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-preopanc-os-primary-hr",
+   "cohort": "panc-preopanc",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "measure": "hazard-ratio",
+   "group": "Preoperative gemcitabine chemoradiotherapy, surgery and adjuvant gemcitabine",
+   "referenceGroup": "Immediate surgery and adjuvant gemcitabine",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival by intention to treat was 16.0 months with preoperative chemoradiotherapy and 14.3 months with immediate surgery (hazard ratio, 0.78; 95% CI, 0.58 to 1.05; P = .096)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-preopanc-os-primary-median",
+   "cohort": "panc-preopanc",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "groups": [
+    {
+     "group": "Preoperative gemcitabine chemoradiotherapy, surgery and adjuvant gemcitabine",
+     "median": 16
+    },
+    {
+     "group": "Immediate surgery and adjuvant gemcitabine",
+     "median": 14.3
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival by intention to treat was 16.0 months with preoperative chemoradiotherapy and 14.3 months with immediate surgery (hazard ratio, 0.78; 95% CI, 0.58 to 1.05; P = .096)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-preopanc-sae",
+   "cohort": "panc-preopanc",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Preoperative chemoradiotherapy then surgery",
+     "percent": 52
+    },
+    {
+     "group": "Immediate surgery",
+     "percent": 41
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The proportion of patients who suffered serious adverse events was 52% versus 41% (P = .096)."
+   }
+  }
+ ],
+ "35084987": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-preopanc-os-long-hr",
+   "cohort": "panc-preopanc",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "measure": "hazard-ratio",
+   "group": "Preoperative gemcitabine chemoradiotherapy, surgery and adjuvant gemcitabine",
+   "referenceGroup": "Immediate surgery and adjuvant gemcitabine",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.56,
+    "upper": 0.96,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 59 months, the OS was better in the neoadjuvant chemoradiotherapy group than in the upfront surgery group (hazard ratio, 0.73; 95% CI, 0.56 to 0.96; P = .025). Although the difference in median survival was only 1.4 months (15.7 months v 14.3 months), the 5-year OS rate was 20.5% (95% CI, 14.2 to 29.8) with neoadjuvant chemoradiotherapy and 6.5% (95% CI, 3.1 to 13.7) with upfront surgery."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-preopanc-os-primary-hr"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-preopanc-os-long-median",
+   "cohort": "panc-preopanc",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "groups": [
+    {
+     "group": "Preoperative gemcitabine chemoradiotherapy, surgery and adjuvant gemcitabine",
+     "median": 15.7
+    },
+    {
+     "group": "Immediate surgery and adjuvant gemcitabine",
+     "median": 14.3
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 59 months, the OS was better in the neoadjuvant chemoradiotherapy group than in the upfront surgery group (hazard ratio, 0.73; 95% CI, 0.56 to 0.96; P = .025). Although the difference in median survival was only 1.4 months (15.7 months v 14.3 months), the 5-year OS rate was 20.5% (95% CI, 14.2 to 29.8) with neoadjuvant chemoradiotherapy and 6.5% (95% CI, 3.1 to 13.7) with upfront surgery."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-preopanc-os-primary-median"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "panc-preopanc-os-5y",
+   "cohort": "panc-preopanc",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PREOPANC, eligible patients with resectable or borderline resectable pancreatic cancer in the intention-to-treat analysis, WHO performance status up to 1",
+   "groupBasis": "assigned-strategy",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Preoperative gemcitabine chemoradiotherapy, surgery and adjuvant gemcitabine",
+     "percent": 20.5
+    },
+    {
+     "group": "Immediate surgery and adjuvant gemcitabine",
+     "percent": 6.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Although the difference in median survival was only 1.4 months (15.7 months v 14.3 months), the 5-year OS rate was 20.5% (95% CI, 14.2 to 29.8) with neoadjuvant chemoradiotherapy and 6.5% (95% CI, 3.1 to 13.7) with upfront surgery."
+   },
+   "timeOrigin": "randomization"
+  }
+ ],
+ "38237621": [
+  {
+   "kind": "landmark-rate",
+   "id": "panc-norpact-os-18m",
+   "cohort": "panc-norpact",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "NORPACT-1, resectable pancreatic head tumours suspected to be adenocarcinoma, WHO performance status 0 or 1, intention to treat",
+   "groupBasis": "assigned-strategy",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Neoadjuvant FOLFIRINOX then surgery and adjuvant chemotherapy",
+     "percent": 60
+    },
+    {
+     "group": "Upfront surgery then adjuvant chemotherapy",
+     "percent": 73
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The proportion of patients alive at 18 months by ITT was 60% (95% CI 49-71) in the neoadjuvant FOLFIRINOX group versus 73% (62-84) in the upfront surgery group (p=0·032), and median overall survival by ITT was 25·1 months (95% CI 17·2-34·9) versus 38·5 months (27·6-not reached; hazard ratio [HR] 1·52 [95% CI 1·00-2·33], log-rank p=0·050)."
+   },
+   "timeOrigin": "randomization"
+  }
+ ],
+ "36521500": [
+  {
+   "kind": "landmark-rate",
+   "id": "panc-espac5-os-1y",
+   "cohort": "panc-espac5-analysis",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "ESPAC5, borderline resectable pancreatic head cancer, four patients excluded after randomization",
+   "groupBasis": "assigned-strategy",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Immediate surgery",
+     "percent": 39
+    },
+    {
+     "group": "Gemcitabine plus capecitabine",
+     "percent": 78
+    },
+    {
+     "group": "FOLFIRINOX",
+     "percent": 84
+    },
+    {
+     "group": "Capecitabine-based chemoradiotherapy",
+     "percent": 60
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "1-year overall survival was 39% (95% CI 24-61) for immediate surgery, 78% (60-100) for gemcitabine plus capecitabine, 84% (70-100) for FOLFIRINOX, and 60% (37-97) for capecitabine-based chemoradiotherapy (p=0·0028)."
+   },
+   "timeOrigin": "not-stated"
+  }
+ ],
+ "35834226": [
+  {
+   "kind": "landmark-rate",
+   "id": "panc-alliance-os-18m",
+   "cohort": "panc-alliance-chemo",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Alliance A021501, evaluable patients with borderline resectable disease on the modified FOLFIRINOX arm, including enrolment after the radiation arm closed",
+   "groupBasis": "single-group",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Modified FOLFIRINOX",
+     "percent": 66.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 18-month OS rate of evaluable patients was 66.7% (95% CI, 56.1%-79.4%) in arm 1 and 47.3% (95% CI 35.8%-62.5%) in arm 2."
+   },
+   "context": {
+    "text": "Arm 1: 8 treatment cycles of mFOLFIRINOX (oxaliplatin, 85 mg/m2; irinotecan, 180 mg/m2; leucovorin, 400 mg/m2; and infusional fluorouracil, 2400 mg/m2) over 46 hours, administered every 2 weeks."
+   },
+   "timeOrigin": "not-stated"
+  }
+ ],
+ "40448572": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-panova-os-hr",
+   "cohort": "panc-panova",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PANOVA-3, newly diagnosed unresectable locally advanced pancreatic adenocarcinoma, ECOG 0 to 2",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Tumor treating fields with Nab-paclitaxel plus gemcitabine",
+   "referenceGroup": "Nab-paclitaxel plus gemcitabine",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 0.99,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "OS was significantly prolonged using TTFields with gemcitabine/nab-paclitaxel versus gemcitabine/nab-paclitaxel (median, 16.2 months [95% CI, 15.0 to 18.0] v 14.2 months [95% CI, 12.8 to 15.4]; hazard ratio [HR], 0.82 [95% CI, 0.68 to 0.99]; P = .039)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-panova-os-median",
+   "cohort": "panc-panova",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PANOVA-3, newly diagnosed unresectable locally advanced pancreatic adenocarcinoma, ECOG 0 to 2",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Tumor treating fields with Nab-paclitaxel plus gemcitabine",
+     "median": 16.2
+    },
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "median": 14.2
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "OS was significantly prolonged using TTFields with gemcitabine/nab-paclitaxel versus gemcitabine/nab-paclitaxel (median, 16.2 months [95% CI, 15.0 to 18.0] v 14.2 months [95% CI, 12.8 to 15.4]; hazard ratio [HR], 0.82 [95% CI, 0.68 to 0.99]; P = .039)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-panova-skin",
+   "cohort": "panc-panova",
+   "endpoint": "Device-related skin adverse events",
+   "endpointType": "safety",
+   "population": "PANOVA-3, newly diagnosed unresectable locally advanced pancreatic adenocarcinoma, ECOG 0 to 2",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Tumor treating fields with Nab-paclitaxel plus gemcitabine",
+     "percent": 76.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Device-related skin adverse events (AEs) were experienced by 76.3% of patients."
+   }
+  }
+ ],
+ "21561347": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-p4-os-hr",
+   "cohort": "panc-p4",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.73,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 11.1 months in the FOLFIRINOX group as compared with 6.8 months in the gemcitabine group (hazard ratio for death, 0.57; 95% confidence interval [CI], 0.45 to 0.73; P<0.001)."
+   },
+   "context": {
+    "text": "We randomly assigned 342 patients with an Eastern Cooperative Oncology Group performance status score of 0 or 1 (on a scale of 0 to 5, with higher scores indicating a greater severity of illness) to receive FOLFIRINOX (oxaliplatin, 85 mg per square meter of body-surface area; irinotecan, 180 mg per square meter; leucovorin, 400 mg per square meter; and fluorouracil, 400 mg per square meter given as a bolus followed by 2400 mg per square meter given as a 46-hour continuous infusion, every 2 weeks) or gemcitabine at a dose of 1000 mg per square meter weekly for 7 of 8 weeks and then weekly for 3 of 4 weeks."
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-p4-os-median",
+   "cohort": "panc-p4",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "FOLFIRINOX",
+     "median": 11.1
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 6.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 11.1 months in the FOLFIRINOX group as compared with 6.8 months in the gemcitabine group (hazard ratio for death, 0.57; 95% confidence interval [CI], 0.45 to 0.73; P<0.001)."
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-p4-fever",
+   "cohort": "panc-p4",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "FOLFIRINOX",
+     "percent": 5.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "More adverse events were noted in the FOLFIRINOX group; 5.4% of patients in this group had febrile neutropenia."
+   }
+  }
+ ],
+ "24131140": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-mpact-os-primary-hr",
+   "cohort": "panc-mpact",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MPACT, metastatic pancreatic adenocarcinoma with Karnofsky score at least 70",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Nab-paclitaxel plus gemcitabine",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 8.5 months in the nab-paclitaxel-gemcitabine group as compared with 6.7 months in the gemcitabine group (hazard ratio for death, 0.72; 95% confidence interval [CI], 0.62 to 0.83; P<0.001)."
+   },
+   "context": {
+    "text": "We randomly assigned patients with a Karnofsky performance-status score of 70 or more (on a scale from 0 to 100, with higher scores indicating better performance status) to nab-paclitaxel (125 mg per square meter of body-surface area) followed by gemcitabine (1000 mg per square meter) on days 1, 8, and 15 every 4 weeks or gemcitabine monotherapy (1000 mg per square meter) weekly for 7 of 8 weeks (cycle 1) and then on days 1, 8, and 15 every 4 weeks (cycle 2 and subsequent cycles)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-mpact-os-primary-median",
+   "cohort": "panc-mpact",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MPACT, metastatic pancreatic adenocarcinoma with Karnofsky score at least 70",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "median": 8.5
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 6.7
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 8.5 months in the nab-paclitaxel-gemcitabine group as compared with 6.7 months in the gemcitabine group (hazard ratio for death, 0.72; 95% confidence interval [CI], 0.62 to 0.83; P<0.001)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-mpact-neuropathy",
+   "cohort": "panc-mpact",
+   "endpoint": "Grade 3 or higher neuropathy",
+   "endpointType": "safety",
+   "population": "MPACT, metastatic pancreatic adenocarcinoma with Karnofsky score at least 70",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "percent": 17
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse events of grade 3 or higher were neutropenia (38% in the nab-paclitaxel-gemcitabine group vs. 27% in the gemcitabine group), fatigue (17% vs. 7%), and neuropathy (17% vs. 1%)."
+   }
+  }
+ ],
+ "25638248": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-mpact-os-long-hr",
+   "cohort": "panc-mpact",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MPACT, metastatic pancreatic adenocarcinoma with Karnofsky score at least 70",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Nab-paclitaxel plus gemcitabine",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS was statistically significantly longer for nab-paclitaxel plus gemcitabine vs gemcitabine alone (8.7 vs 6.6 months, hazard ratio [HR] = 0.72, 95% confidence interval [CI] = 0.62 to 0.83, P < .001)."
+   },
+   "context": {
+    "text": "Efficacy data for this post hoc analysis were collected through May 9, 2013."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-mpact-os-primary-hr"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-mpact-os-long-median",
+   "cohort": "panc-mpact",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MPACT, metastatic pancreatic adenocarcinoma with Karnofsky score at least 70",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "median": 8.7
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 6.6
+    }
+   ],
+   "unit": "months",
+   "analysis": "post-hoc",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS was statistically significantly longer for nab-paclitaxel plus gemcitabine vs gemcitabine alone (8.7 vs 6.6 months, hazard ratio [HR] = 0.72, 95% confidence interval [CI] = 0.62 to 0.83, P < .001)."
+   },
+   "timeOrigin": "randomization",
+   "supersedes": "panc-mpact-os-primary-median"
+  }
+ ],
+ "37708904": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-napoli-os-hr",
+   "cohort": "panc-napoli",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "NAPOLI 3, treatment-naive metastatic pancreatic ductal adenocarcinoma, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "NALIRIFOX",
+   "referenceGroup": "Nab-paclitaxel plus gemcitabine",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 0.99,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 11·1 months (95% CI 10·0-12·1) with NALIRIFOX versus 9·2 months (8·3-10·6) with nab-paclitaxel-gemcitabine (hazard ratio 0·83; 95% CI 0·70-0·99; p=0·036)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-napoli-os-median",
+   "cohort": "panc-napoli",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "NAPOLI 3, treatment-naive metastatic pancreatic ductal adenocarcinoma, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "NALIRIFOX",
+     "median": 11.1
+    },
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "median": 9.2
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 11·1 months (95% CI 10·0-12·1) with NALIRIFOX versus 9·2 months (8·3-10·6) with nab-paclitaxel-gemcitabine (hazard ratio 0·83; 95% CI 0·70-0·99; p=0·036)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "panc-napoli-ae",
+   "cohort": "panc-napoli-treated",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "population": "NAPOLI 3, patients receiving at least one dose of study treatment",
+   "groupBasis": "received-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "NALIRIFOX",
+     "numerator": 322,
+     "denominator": 370
+    },
+    {
+     "group": "Nab-paclitaxel plus gemcitabine",
+     "numerator": 326,
+     "denominator": 379
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or higher treatment-emergent adverse events occurred in 322 (87%) of 370 patients receiving NALIRIFOX and 326 (86%) of 379 patients receiving nab-paclitaxel-gemcitabine; treatment-related deaths occurred in six (2%) patients in the NALIRIFOX group and eight (2%) patients in the nab-paclitaxel-gemcitabine group."
+   },
+   "timeOrigin": "randomization"
+  }
+ ],
+ "31157963": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-polo-pfs-hr",
+   "cohort": "panc-polo",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "POLO, germline BRCA-mutated metastatic pancreatic adenocarcinoma without progression after at least 16 weeks of first-line platinum chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Maintenance olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "lower": 0.35,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was significantly longer in the olaparib group than in the placebo group (7.4 months vs. 3.8 months; hazard ratio for disease progression or death, 0.53; 95% confidence interval [CI], 0.35 to 0.82; P = 0.004)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-polo-pfs-median",
+   "cohort": "panc-polo",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "POLO, germline BRCA-mutated metastatic pancreatic adenocarcinoma without progression after at least 16 weeks of first-line platinum chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Maintenance olaparib",
+     "median": 7.4
+    },
+    {
+     "group": "Placebo",
+     "median": 3.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was significantly longer in the olaparib group than in the placebo group (7.4 months vs. 3.8 months; hazard ratio for disease progression or death, 0.53; 95% confidence interval [CI], 0.35 to 0.82; P = 0.004)."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "panc-polo-ae",
+   "cohort": "panc-polo",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "POLO, germline BRCA-mutated metastatic pancreatic adenocarcinoma without progression after at least 16 weeks of first-line platinum chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Maintenance olaparib",
+     "percent": 40
+    },
+    {
+     "group": "Placebo",
+     "percent": 23
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of grade 3 or higher adverse events was 40% in the olaparib group and 23% in the placebo group (between-group difference, 16 percentage points; 95% CI, -0.02 to 31); 5% and 2% of the patients, respectively, discontinued the trial intervention because of an adverse event."
+   }
+  }
+ ],
+ "35834777": [
+  {
+   "kind": "relative-effect",
+   "id": "panc-polo-os-hr",
+   "cohort": "panc-polo",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "POLO, germline BRCA-mutated metastatic pancreatic adenocarcinoma without progression after at least 16 weeks of first-line platinum chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Maintenance olaparib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.56,
+    "upper": 1.22,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "No statistically significant OS benefit was observed (median 19.0 v 19.2 months; hazard ratio [HR], 0.83; 95% CI, 0.56 to 1.22; P = .3487)."
+   },
+   "context": {
+    "text": "Patients with a deleterious or suspected deleterious germline BRCA mutation whose disease had not progressed after ≥ 16 weeks of first-line platinum-based chemotherapy were randomly assigned 3:2 to active maintenance olaparib (300 mg twice daily) or placebo."
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "panc-polo-os-median",
+   "cohort": "panc-polo",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "POLO, germline BRCA-mutated metastatic pancreatic adenocarcinoma without progression after at least 16 weeks of first-line platinum chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Maintenance olaparib",
+     "median": 19
+    },
+    {
+     "group": "Placebo",
+     "median": 19.2
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "No statistically significant OS benefit was observed (median 19.0 v 19.2 months; hazard ratio [HR], 0.83; 95% CI, 0.56 to 1.22; P = .3487)."
+   },
+   "timeOrigin": "randomization"
+  }
+ ]
+}

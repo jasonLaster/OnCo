@@ -95938,6 +95938,9 @@
     "unit": "percent",
     "description": "Null-hypothesis confirmed response rate of 5%, against an alternative of 30%",
     "authorsConclusion": "target-met"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The tissue-positive and ctDNA-positive groups shared 22 of the 30 enrolled patients, so similar rates do not show that the two tests are equivalent"
    }
   },
   {
@@ -95976,6 +95979,9 @@
     "unit": "percent",
     "description": "Null-hypothesis confirmed response rate of 5%, against an alternative of 30%",
     "authorsConclusion": "target-met"
+   },
+   "comparisonContext": {
+    "attributionLimit": "The tissue-positive and ctDNA-positive groups shared 22 of the 30 enrolled patients, so similar rates do not show that the two tests are equivalent"
    }
   },
   {
@@ -98117,6 +98123,11 @@
    "context": {
     "location": "Extended Data Fig. 2 legend",
     "text": "Data are n (%) or median (range). Tissue+ctDNA− patients more commonly received prior colorectal resection (two-sided P = 0.036, Fisher’s exact test) and had higher number of metastatic organs (two-sided P = 0.040, Mann-Whitney U test) than tissue+ctDNA− patients. ctDNA, circulating tumor DNA."
+   },
+   "sourceConflict": {
+    "location": "Extended Data Fig. 2 legend",
+    "text": "Tissue+ctDNA− patients more commonly received prior colorectal resection (two-sided P = 0.036, Fisher’s exact test) and had higher number of metastatic organs (two-sided P = 0.040, Mann-Whitney U test) than tissue+ctDNA− patients.",
+    "note": "The legend says the tissue-positive, ctDNA-negative group had the higher number of metastatic organs and names that group as its own comparator. The plotted medians are 2 (1 to 4) in that group and 3 (1 to 5) in the concordant positives, which the figure's asterisk compares it with."
    }
   },
   {
@@ -98984,7 +98995,7 @@
    "sourceConflict": {
     "location": "Figure 3 (image, transcribed visually)",
     "text": "FIG 3A. 2-Year Recurrence | Control 76/354 | NAC 117/699 | RR (95% CI) 0.72 (0.54 to 0.98), P = .037 | Percentage recurred at 2 years: control 23, NAC 17 | at 5 years: control 29, NAC 22",
-    "note": "Figure 3A prints 117 of 699 for the neoadjuvant group; the text and abstract print 118 of 699, and Figure 4's two strata add to 118."
+    "note": "Figure 3A prints 117 of 699 for the neoadjuvant group; the text and abstract print 118 of 699, and Figure 4's two strata add to 118. Figure 1's flow diagram prints a third pair, 117 neoadjuvant and 75 control."
    },
    "groupBasis": "assigned-treatment"
   },
@@ -99365,7 +99376,7 @@
    "sourceConflict": {
     "location": "Abstract",
     "text": "Of 699 patients allocated to NAC, 674 (96%) started and 606 (87%) completed NAC.",
-    "note": "The abstract divides by all 699 allocated; the results text divides by the 691 with follow-up and reports 90% completion."
+    "note": "A difference of denominators, not of counts: 674 is 97.5% of the 691 allocated with clinical follow-up and 96% of all 699 allocated."
    }
   },
   {
@@ -99389,7 +99400,7 @@
    "sourceConflict": {
     "location": "Treatment Delivery",
     "text": "Of 691 allocated to NAC who provided clinical follow-up (Fig 1), 674 (97.5%) started NAC, at a median of 11 (IQR, 7-14) days after random assignment, and 606 (90%) completed the full 6-week course (Data Supplement)",
-    "note": "The results text prints 606 as 90%, a smaller denominator than the abstract's."
+    "note": "A difference of denominators, not of counts: the abstract's 87% is 606 of all 699 allocated; the results text's 90% is completion among the 674 who started."
    }
   },
   {
@@ -100525,6 +100536,11 @@
     "location": "Figure 2 (image, transcribed visually)",
     "text": "FIG 2B. NAC group, regression grade, Recurrence/N and 5-year percentage recurred | No regression 64/232, 29 | Mild regression 60/300, 22 | Moderate regression 12/84, 13 | Marked regression 2/28, 7 | Complete regression 0/24, 0",
     "note": "The text prints 30% five-year recurrence with no regression; Figure 2B prints 29."
+   },
+   "endpointDefinition": "Recurrence after surgery, as the Figure 2 caption words it; the primary comparison counts from random assignment instead",
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "(A) Tumor regression grade by treatment allocation in the NAC group, and recurrence after surgery by regression grade in (B) NAC and (C) control groups. NAC, neoadjuvant chemotherapy; RR, rate ratio."
    }
   },
   {
@@ -100553,6 +100569,11 @@
     "location": "Figure 2 (image, transcribed visually)",
     "text": "FIG 2C. Control group, Recurrence/N and 5-year percentage recurred | Mild/moderate regression 18/60, 34 | No regression 58/273, 25 | RR = 1.69 (95% CI 0.92 to 3.11), P = .090",
     "note": "The text prints a rate ratio of 1.66 (0.91 to 3.03), P = .102; Figure 2C prints 1.69 (0.92 to 3.11), P = .090."
+   },
+   "endpointDefinition": "Recurrence after surgery, as the Figure 2 caption words it; the primary comparison counts from random assignment instead",
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "(A) Tumor regression grade by treatment allocation in the NAC group, and recurrence after surgery by regression grade in (B) NAC and (C) control groups. NAC, neoadjuvant chemotherapy; RR, rate ratio."
    }
   },
   {
@@ -100605,7 +100626,12 @@
     "location": "Figure 2 (image, transcribed visually)",
     "text": "FIG 2C. Control group, Recurrence/N and 5-year percentage recurred | Mild/moderate regression 18/60, 34 | No regression 58/273, 25 | RR = 1.69 (95% CI 0.92 to 3.11), P = .090"
    },
-   "groupBasis": "measured-characteristic"
+   "groupBasis": "measured-characteristic",
+   "endpointDefinition": "Recurrence after surgery, as the Figure 2 caption words it; the primary comparison counts from random assignment instead",
+   "context": {
+    "location": "Figure 2 caption",
+    "text": "(A) Tumor regression grade by treatment allocation in the NAC group, and recurrence after surgery by regression grade in (B) NAC and (C) control groups. NAC, neoadjuvant chemotherapy; RR, rate ratio."
+   }
   },
   {
    "kind": "continuous-summary",

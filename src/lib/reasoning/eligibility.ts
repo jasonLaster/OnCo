@@ -31,6 +31,7 @@ const dimensions = [
   "prostateDiseaseState", "metastaticVolume", "mhspcPresentation", "latitudeRisk", "priorArpi",
   "priorTaxane", "arpiProgression", "psmaPet", "hrrAlteration", "brafV600",
   "melanomaNodalPresentation", "melanomaPrimary", "imdcRisk", "rccHistology",
+  "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

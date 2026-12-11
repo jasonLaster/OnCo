@@ -233,6 +233,22 @@ export const DIMENSIONS = {
   imdcRisk: ["favorable", "intermediate", "poor"],
   /** Histology of the tumour: clear-cell, or any other (papillary, chromophobe, unclassified), which the first-line and adjuvant trials largely excluded. */
   rccHistology: ["clear-cell", "non-clear-cell"],
+  /*
+   * Added for diffuse large B-cell lymphoma (src/data/reasoning/dlbcl-treatment), the first haematologic slice. Lymphoma
+   * is staged by the line of treatment and by when the last one failed, not by receptor status or pathologic stage.
+   */
+  /** Line of systemic therapy the statement is about: first-line treatment, the line after one failure, or after two or more. */
+  dlbclLine: ["first-line", "second-line", "third-line-or-later"],
+  /** International Prognostic Index at diagnosis. POLARIX enrolled the intermediate and high-risk groups. */
+  dlbclIpi: ["0-1", "2", "3-5"],
+  /** When first-line therapy failed. The second-line CAR T-cell trials took the first two values; late relapse was excluded. */
+  dlbclRelapseTiming: ["primary-refractory", "relapse-within-12-months", "relapse-after-12-months"],
+  /** Fit for high-dose chemotherapy with autologous stem-cell transplantation, as each trial defined it. */
+  transplantEligibility: ["eligible", "ineligible"],
+  /** Cell of origin by gene-expression profiling unless a claim says immunohistochemistry (Hans algorithm); the two disagree. */
+  dlbclCellOfOrigin: ["abc", "gcb", "unclassified"],
+  /** CD19 CAR T-cell therapy given before the treatment the statement is about. */
+  priorCarT: ["given", "not-given"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -292,6 +308,7 @@ const GALLBLADDER = ["gallbladder"] as const;
 const GBM = ["brain-tumours"] as const;
 const MELANOMA = ["melanoma"] as const;
 const RCC = ["rcc"] as const;
+const DLBCL = ["dlbcl"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -388,6 +405,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   melanomaPrimary: { cancers: MELANOMA },
   imdcRisk: { cancers: RCC },
   rccHistology: { cancers: RCC },
+  dlbclLine: { cancers: DLBCL },
+  dlbclIpi: { cancers: DLBCL },
+  dlbclRelapseTiming: { cancers: DLBCL },
+  transplantEligibility: { cancers: DLBCL },
+  dlbclCellOfOrigin: { cancers: DLBCL },
+  priorCarT: { cancers: DLBCL },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

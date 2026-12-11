@@ -56,6 +56,10 @@ export const ENDPOINTS = [
   "radiographic-progression-free-survival", "psa-response",
   // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
   "major-pathologic-response",
+  // Lymphoma response is graded by the Lugano criteria. The glofitamab trial's primary endpoint was complete response, EPCORE NHL-1's overall response.
+  "complete-response", "objective-response",
+  // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
+  "time-to-treatment",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

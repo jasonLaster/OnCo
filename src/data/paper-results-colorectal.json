@@ -33349,6 +33349,660 @@
     "text": "Overall, surgical resection of the LRR was performed in 22/44 (50%) patients in the EXP group and 11/26 (42%) patients in the STD group."
    },
    "groupBasis": "observed-outcome"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: lateral",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 8,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 7,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: presacral",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 19,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 9,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: anterior",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 11,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 9,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: anastomosis",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 14,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: perineal",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 5,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Locoregional recurrence involving this site: other location",
+   "population": "Patients with a locoregional recurrence",
+   "assessment": "At a median follow-up of 5.6 years",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "numerator": 0,
+     "denominator": 44
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3"
+   },
+   "analysis": "exploratory",
+   "groupBasis": "assigned-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 5.6,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 5.4,
+     "upper": 7.5
+    },
+    "method": "reverse-kaplan-meier"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Nine hundred and twenty patients were randomized in the RAPIDO trial, of whom 906 (460 in the EXP and 446 patients in the STD group) were eligible for the LRF analyses (Fig. 1). Patients who underwent an R0/R1 resection, 857/906, were included in the LRR analysis (431 in the EXP and 426 in the STD group). The median follow-up was 5.6 years (interquartile range: 5.4–7.5)."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Number of sites in locoregional recurrence",
+   "population": "Patients with a locoregional recurrence",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "categories": [
+    "Single location",
+    "Multifocal"
+   ],
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then chemotherapy before surgery",
+     "denominator": 44,
+     "counts": [
+      {
+       "category": "Single location",
+       "n": 32
+      },
+      {
+       "category": "Multifocal",
+       "n": 12
+      }
+     ]
+    },
+    {
+     "group": "Long-course chemoradiotherapy",
+     "denominator": 26,
+     "counts": [
+      {
+       "category": "Single location",
+       "n": 18
+      },
+      {
+       "category": "Multifocal",
+       "n": 8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S5",
+    "text": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3 Single location of LRR N=32 N=18 Lateral 4 3 Presacral 12 3 Anterior 7 5 Anastomosis 7 2 Perineal 2 2 Other location - 3 Multifocal locations LRR N=12 N=8"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by treatment group",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Short-course radiotherapy then chemotherapy before surgery",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.22,
+    "upper": 1.75,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.361
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by clinical T4",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Clinical T4",
+   "referenceGroup": "Not clinical T4",
+   "estimate": 1.34,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 4.27,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.586
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by clinical N2",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Clinical N2",
+   "referenceGroup": "Not clinical N2",
+   "estimate": 2.22,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 9.96,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.296
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by enlarged lateral lymph nodes",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Enlarged lateral lymph nodes",
+   "referenceGroup": "No enlarged lateral lymph nodes",
+   "estimate": 5.44,
+   "confidenceInterval": {
+    "lower": 1.87,
+    "upper": 15.87,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.002
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by extramural vascular invasion",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Extramural vascular invasion",
+   "referenceGroup": "No extramural vascular invasion",
+   "estimate": 3.82,
+   "confidenceInterval": {
+    "lower": 1.32,
+    "upper": 11.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.014
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by involved mesorectal fascia",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "Involved mesorectal fascia",
+   "referenceGroup": "Uninvolved mesorectal fascia",
+   "estimate": 3.07,
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 13.74,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.142
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by distance from the anal verge, 5 to 10 cm",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "5 to 10 cm from the anal verge",
+   "referenceGroup": "Under 5 cm from the anal verge",
+   "estimate": 6.01,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 51.51,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by distance from the anal verge, 10 cm or more",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "group": "10 cm or more from the anal verge",
+   "referenceGroup": "Under 5 cm from the anal verge",
+   "estimate": 12.95,
+   "confidenceInterval": {
+    "lower": 1.55,
+    "upper": 108.3,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by distance from the anal verge, 5 to 10 cm",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "group": "5 to 10 cm from the anal verge",
+   "referenceGroup": "Under 5 cm from the anal verge",
+   "estimate": 5.43,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 46.9,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "distance from the anal verge",
+     "enlarged lateral lymph nodes",
+     "extramural vascular invasion"
+    ]
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by distance from the anal verge, 10 cm or more",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "group": "10 cm or more from the anal verge",
+   "referenceGroup": "Under 5 cm from the anal verge",
+   "estimate": 9.88,
+   "confidenceInterval": {
+    "lower": 1.11,
+    "upper": 88.11,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "distance from the anal verge",
+     "enlarged lateral lymph nodes",
+     "extramural vascular invasion"
+    ]
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by enlarged lateral lymph nodes",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "group": "Enlarged lateral lymph nodes",
+   "referenceGroup": "No enlarged lateral lymph nodes",
+   "estimate": 3.2,
+   "confidenceInterval": {
+    "lower": 0.85,
+    "upper": 12,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.084
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "distance from the anal verge",
+     "enlarged lateral lymph nodes",
+     "extramural vascular invasion"
+    ]
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "No curative resection",
+   "population": "Eligible patients, by extramural vascular invasion",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "adjustment": "adjusted",
+   "group": "Extramural vascular invasion",
+   "referenceGroup": "No extramural vascular invasion",
+   "estimate": 2,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 7.66,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S3",
+    "text": "Treatment Standard-care 20 1 Experimental 29 0.61 (0.22-1.75) 0.361 Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm 13 12.95 (1.55-108.30) 13 9.88 (1.11-88.11) Clinical T4 No 37 1 Yes 12 1.34 (0.42-4.27) 0.586 Clinical N2 No 12 1 Yes 37 2.22 (0.50-9.96) 0.296 Enlarged lateral lymph nodes No 40 1 40 1 Yes 9 5.44 (1.87-15.87) 0.002 7 3.20 (0.85-12.00) 0.084 EMVI+ No 34 1 33 1 Yes 15 3.82 (1.32-11.05) 0.014 14 2.00 (0.52-7.66) 0.312 MRF+ No 15 1 Yes 34 3.07 (0.69-13.74) 0.142"
+   },
+   "context": {
+    "location": "Supplementary Table S3 footnote",
+    "text": "No curative resection entails no resection for any reason or an R2 resection"
+   },
+   "hypothesisTest": {
+    "pValue": 0.312
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "distance from the anal verge",
+     "enlarged lateral lymph nodes",
+     "extramural vascular invasion"
+    ]
+   }
   }
  ],
  "37071094": [
@@ -38206,6 +38860,90 @@
    "source": {
     "section": "full-text",
     "text": "Five-year DFS was similar for patients who underwent TME after restaging (64% [95% CI, 53 to 78]) and patients who underwent TME after tumor regrowth (64% [95% CI, 53 to 78]; P = .94, Fig 2C)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Time to tumour regrowth",
+   "population": "Patients managed with watch-and-wait",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "groups": [
+    "Induction chemotherapy then chemoradiation",
+    "Chemoradiation then consolidation chemotherapy"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel A Regrowth, watch-and-wait patients: INCT-CRT 46 events; CRT-CNCT 35 events; Log-rank P = .02"
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Total mesorectal excision or another TME-free survival event",
+   "population": "324 patients with stage II or III rectal cancer randomized to one of two total neoadjuvant sequences",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "groups": [
+    {
+     "group": "Induction chemotherapy then chemoradiation",
+     "events": 89
+    },
+    {
+     "group": "Chemoradiation then consolidation chemotherapy",
+     "events": 73
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel B TME-Free Survival: INCT-CRT 89 events; CRT-CNCT 73 events; Log-rank P = .012"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Disease-free survival from surgery",
+   "population": "Patients recommended total mesorectal excision at restaging or after regrowth, by intention to treat",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "groups": [
+    "Surgery recommended at restaging",
+    "Surgery recommended after regrowth"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.61,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel D DFS, TME at restaging 26 events; TME at regrowth 28 events; Log-rank P = .61"
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Disease-free survival events",
+   "population": "Patients recommended total mesorectal excision at restaging or after regrowth, by intention to treat",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "groups": [
+    {
+     "group": "Surgery recommended at restaging",
+     "events": 26
+    },
+    {
+     "group": "Surgery recommended after regrowth",
+     "events": 28
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel D DFS, TME at restaging 26 events; TME at regrowth 28 events; Log-rank P = .61"
    }
   }
  ],

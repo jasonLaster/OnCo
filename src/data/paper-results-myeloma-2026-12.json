@@ -1,0 +1,1361 @@
+{
+ "38084760": [
+  {
+   "id": "mm-perseus-pfs-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-perseus",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "PERSEUS randomised transplant-eligible patients with newly diagnosed myeloma to a strategy with or without daratumumab around transplant and during maintenance.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "D-VRd then daratumumab plus lenalidomide",
+   "referenceGroup": "VRd then lenalidomide",
+   "estimate": 0.42,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.59
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "prespecifiedAlpha": 0.0126
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The estimated percentage of patients with progression-free survival at 48 months was 84.3% in the D-VRd group and 67.7% in the VRd group (hazard ratio for disease progression or death, 0.42; 95% confidence interval, 0.30 to 0.59; P<0.001); the P value crossed the prespecified stopping boundary (P = 0.0126)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-perseus-pfs-48m",
+   "kind": "landmark-rate",
+   "cohort": "mm-perseus",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "PERSEUS randomised transplant-eligible patients with newly diagnosed myeloma to a strategy with or without daratumumab around transplant and during maintenance.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "D-VRd then daratumumab plus lenalidomide",
+     "percent": 84.3
+    },
+    {
+     "group": "VRd then lenalidomide",
+     "percent": 67.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The estimated percentage of patients with progression-free survival at 48 months was 84.3% in the D-VRd group and 67.7% in the VRd group (hazard ratio for disease progression or death, 0.42; 95% confidence interval, 0.30 to 0.59; P<0.001); the P value crossed the prespecified stopping boundary (P = 0.0126)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-perseus-cr",
+   "kind": "reported-percentage",
+   "cohort": "mm-perseus",
+   "endpoint": "Complete response or better",
+   "endpointType": "surrogate",
+   "population": "PERSEUS randomised transplant-eligible patients with newly diagnosed myeloma to a strategy with or without daratumumab around transplant and during maintenance.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "D-VRd then daratumumab plus lenalidomide",
+     "percent": 87.9
+    },
+    {
+     "group": "VRd then lenalidomide",
+     "percent": 70.1
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with a complete response or better was higher in the D-VRd group than in the VRd group (87.9% vs. 70.1%, P<0.001), as was the percentage of patients with MRD-negative status (75.2% vs. 47.5%, P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-perseus-mrd",
+   "kind": "reported-percentage",
+   "cohort": "mm-perseus",
+   "endpoint": "MRD-negative status",
+   "endpointType": "biomarker",
+   "population": "PERSEUS randomised transplant-eligible patients with newly diagnosed myeloma to a strategy with or without daratumumab around transplant and during maintenance.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "D-VRd then daratumumab plus lenalidomide",
+     "percent": 75.2
+    },
+    {
+     "group": "VRd then lenalidomide",
+     "percent": 47.5
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with a complete response or better was higher in the D-VRd group than in the VRd group (87.9% vs. 70.1%, P<0.001), as was the percentage of patients with MRD-negative status (75.2% vs. 47.5%, P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-perseus-sae",
+   "kind": "reported-percentage",
+   "cohort": "mm-perseus-safety",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "PERSEUS safety population during the transplant and maintenance strategy.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "D-VRd then daratumumab plus lenalidomide",
+     "percent": 57
+    },
+    {
+     "group": "VRd then lenalidomide",
+     "percent": 49.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Serious adverse events occurred in 57.0% of the patients in the D-VRd group and 49.3% of those in the VRd group."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "31171419": [
+  {
+   "id": "mm-cassiopeia-scr",
+   "kind": "reported-percentage",
+   "cohort": "mm-cassiopeia",
+   "endpoint": "Stringent complete response",
+   "endpointType": "surrogate",
+   "population": "CASSIOPEIA first randomisation to treatment before and after transplant, before the separate maintenance comparison.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Day 100 after transplantation",
+   "groups": [
+    {
+     "group": "D-VTd",
+     "percent": 29
+    },
+    {
+     "group": "VTd",
+     "percent": 20
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "At day 100 after transplantation, 157 (29%) of 543 patients in the D-VTd group and 110 (20%) of 542 patients in the VTd group in the intention-to-treat population had achieved a stringent complete response (odds ratio 1·60, 95% CI 1·21-2·12, p=0·0010)."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "38832972": [
+  {
+   "id": "mm-imroz-pfs-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-imroz",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "IMROZ randomised patients aged 18 to 80 with newly diagnosed myeloma who were ineligible for transplant.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Isa-VRd",
+   "referenceGroup": "VRd",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 98.5,
+    "lower": 0.41,
+    "upper": 0.88
+   },
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 59.7 months, the estimated progression-free survival at 60 months was 63.2% in the isatuximab-VRd group, as compared with 45.2% in the VRd group (hazard ratio for disease progression or death, 0.60; 98.5% confidence interval, 0.41 to 0.88; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-imroz-pfs-60m",
+   "kind": "landmark-rate",
+   "cohort": "mm-imroz",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "IMROZ randomised patients aged 18 to 80 with newly diagnosed myeloma who were ineligible for transplant.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Isa-VRd",
+     "percent": 63.2
+    },
+    {
+     "group": "VRd",
+     "percent": 45.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 59.7 months, the estimated progression-free survival at 60 months was 63.2% in the isatuximab-VRd group, as compared with 45.2% in the VRd group (hazard ratio for disease progression or death, 0.60; 98.5% confidence interval, 0.41 to 0.88; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-imroz-mrd-cr",
+   "kind": "reported-percentage",
+   "cohort": "mm-imroz",
+   "endpoint": "MRD-negative complete response or better",
+   "endpointType": "surrogate",
+   "population": "IMROZ randomised patients aged 18 to 80 with newly diagnosed myeloma who were ineligible for transplant.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "Isa-VRd",
+     "percent": 55.5
+    },
+    {
+     "group": "VRd",
+     "percent": 40.9
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with a complete response or better was significantly higher in the isatuximab-VRd group than in the VRd group (74.7% vs. 64.1%, P = 0.01), as was the percentage of patients with MRD-negative status and a complete response (55.5% vs. 40.9%, P = 0.003)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-imroz-sae",
+   "kind": "reported-percentage",
+   "cohort": "mm-imroz-safety",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "IMROZ treated patients in the two randomised groups.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Isa-VRd",
+     "percent": 70.7
+    },
+    {
+     "group": "VRd",
+     "percent": 67.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Safety, paragraph citing Table S10",
+    "url": "https://doi.org/10.1056/nejmoa2400712",
+    "text": "Serious adverse events were reported in 70.7% of the patients who received isatuximab-VRd and in 67.4% of those who received VRd (Table S10)."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "31141632": [
+  {
+   "id": "mm-maia-pfs-first",
+   "kind": "relative-effect",
+   "cohort": "mm-maia",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "D-Rd",
+   "referenceGroup": "Rd",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.73
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The estimated percentage of patients who were alive without disease progression at 30 months was 70.6% (95% confidence interval [CI], 65.0 to 75.4) in the daratumumab group and 55.6% (95% CI, 49.5 to 61.3) in the control group (hazard ratio for disease progression or death, 0.56; 95% CI, 0.43 to 0.73; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "40016302": [
+  {
+   "id": "mm-maia-pfs-updated",
+   "kind": "relative-effect",
+   "cohort": "mm-maia",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "D-Rd",
+   "referenceGroup": "Rd",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.67
+   },
+   "supersedes": "mm-maia-pfs-first",
+   "source": {
+    "section": "abstract",
+    "text": "The primary endpoint, PFS, was improved with D-Rd versus Rd (median, 61.9 vs 34.4 months; hazard ratio [HR], 0.55; 95% confidence interval [CI], 0.45-0.67; P < 0.0001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-maia-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "mm-maia",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "D-Rd",
+     "median": 61.9
+    },
+    {
+     "group": "Rd",
+     "median": 34.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The primary endpoint, PFS, was improved with D-Rd versus Rd (median, 61.9 vs 34.4 months; hazard ratio [HR], 0.55; 95% confidence interval [CI], 0.45-0.67; P < 0.0001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-maia-os-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-maia",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "D-Rd",
+   "referenceGroup": "Rd",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.83
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was not reached in the D-Rd group versus 65.5 months in the Rd group (HR, 0.66; 95% CI, 0.53-0.83; P = 0.0003); estimated 60-month OS rates were 66.6% and 53.6%, respectively."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-maia-os-60m",
+   "kind": "landmark-rate",
+   "cohort": "mm-maia",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "D-Rd",
+     "percent": 66.6
+    },
+    {
+     "group": "Rd",
+     "percent": 53.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was not reached in the D-Rd group versus 65.5 months in the Rd group (HR, 0.66; 95% CI, 0.53-0.83; P = 0.0003); estimated 60-month OS rates were 66.6% and 53.6%, respectively."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-maia-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-maia-safety",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MAIA participants who received at least one dose, at the long-term analysis.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "D-Rd",
+     "percent": 42.6
+    },
+    {
+     "group": "Rd",
+     "percent": 29.6
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11976258/",
+    "text": "Grade 3/4 infection rates were 42.6% with D-Rd and 29.6% with Rd."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "39910273": [
+  {
+   "id": "mm-cepheus-pfs-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-cepheus",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CEPHEUS randomised people with newly diagnosed myeloma who were transplant-ineligible or deferred transplant, with a frailty index below two.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "D-VRd then D-Rd",
+   "referenceGroup": "VRd then Rd",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.79
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Risk of progression or death was 43% lower for D-VRd versus VRd (hazard ratio, 0.57; 95% CI, 0.41-0.79; P = 0.0005)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-cepheus-mrd-cr",
+   "kind": "reported-percentage",
+   "cohort": "mm-cepheus",
+   "endpoint": "MRD-negative complete response or better",
+   "endpointType": "surrogate",
+   "population": "CEPHEUS randomised people with newly diagnosed myeloma who were transplant-ineligible or deferred transplant, with a frailty index below two.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After randomisation and before progression or subsequent therapy",
+   "groups": [
+    {
+     "group": "D-VRd then D-Rd",
+     "percent": 60.9
+    },
+    {
+     "group": "VRd then Rd",
+     "percent": 39.4
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "location": "Results, Fig. 2a",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003169/",
+    "text": "With a median follow-up of 58.7 months (range 0.1–64.7 months), the overall minimal residual disease (MRD)-negativity rate (MRD-negative status (10−5) with complete response or better (≥CR)) was significantly higher with D-VRd versus VRd (60.9% versus 39.4%; odds ratio, 2.37; 95% confidence interval (CI), 1.58–3.55; P < 0.0001; Fig. 2a)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-cepheus-neutropenia",
+   "kind": "reported-percentage",
+   "cohort": "mm-cepheus-safety",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "endpointType": "safety",
+   "population": "CEPHEUS patients who received at least one dose of assigned therapy.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "D-VRd then D-Rd",
+     "percent": 44.2
+    },
+    {
+     "group": "VRd then Rd",
+     "percent": 29.7
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003169/",
+    "text": "The most common grade 3 or 4 TEAEs were neutropenia (44.2% for D-VRd and 29.7% for VRd) and thrombocytopenia (28.4% and 20.0%, respectively)."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "37272512": [
+  {
+   "id": "mm-cartitude-pfs-first",
+   "kind": "relative-effect",
+   "cohort": "mm-cartitude",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CARTITUDE-4 randomised patients with lenalidomide-refractory myeloma after one to three lines including a proteasome inhibitor and an immunomodulatory drug.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Cilta-cel strategy",
+   "referenceGroup": "PVd or DPd",
+   "estimate": 0.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.18,
+    "upper": 0.38
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 15.9 months (range, 0.1 to 27.3), the median progression-free survival was not reached in the cilta-cel group and was 11.8 months in the standard-care group (hazard ratio, 0.26; 95% confidence interval [CI], 0.18 to 0.38; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-cartitude-os-first",
+   "kind": "relative-effect",
+   "cohort": "mm-cartitude",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CARTITUDE-4 randomised patients with lenalidomide-refractory myeloma after one to three lines including a proteasome inhibitor and an immunomodulatory drug.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Cilta-cel strategy",
+   "referenceGroup": "PVd or DPd",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 1.2
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Death from any cause was reported in 39 patients and 46 patients, respectively (hazard ratio, 0.78; 95% CI, 0.5 to 1.2)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-cartitude-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-cartitude-infused",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "CARTITUDE-4 patients who received cilta-cel in the initial as-treated analysis.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Cilta-cel",
+     "percent": 76.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among the 176 patients who received cilta-cel in the as-treated population, 134 (76.1%) had cytokine release syndrome (grade 3 or 4, 1.1%; no grade 5), 8 (4.5%) had immune effector cell-associated neurotoxicity syndrome (all grade 1 or 2), 1 had movement and neurocognitive symptoms (grade 1), 16 (9.1%) had cranial nerve palsy (grade 2, 8.0%; grade 3, 1.1%), and 5 (2.8%) had CAR-T-related peripheral neuropathy (grade 1 or 2, 2.3%; grade 3, 0.6%)."
+   },
+   "analysisSet": "as-treated"
+  },
+  {
+   "id": "mm-cartitude-icans",
+   "kind": "reported-percentage",
+   "cohort": "mm-cartitude-infused",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+   "endpointType": "safety",
+   "population": "CARTITUDE-4 patients who received cilta-cel in the initial as-treated analysis.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Cilta-cel",
+     "percent": 4.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among the 176 patients who received cilta-cel in the as-treated population, 134 (76.1%) had cytokine release syndrome (grade 3 or 4, 1.1%; no grade 5), 8 (4.5%) had immune effector cell-associated neurotoxicity syndrome (all grade 1 or 2), 1 had movement and neurocognitive symptoms (grade 1), 16 (9.1%) had cranial nerve palsy (grade 2, 8.0%; grade 3, 1.1%), and 5 (2.8%) had CAR-T-related peripheral neuropathy (grade 1 or 2, 2.3%; grade 3, 0.6%)."
+   },
+   "analysisSet": "as-treated"
+  },
+  {
+   "id": "mm-cartitude-palsy",
+   "kind": "reported-percentage",
+   "cohort": "mm-cartitude-infused",
+   "endpoint": "Cranial nerve palsy",
+   "endpointType": "safety",
+   "population": "CARTITUDE-4 patients who received cilta-cel in the initial as-treated analysis.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Cilta-cel",
+     "percent": 9.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among the 176 patients who received cilta-cel in the as-treated population, 134 (76.1%) had cytokine release syndrome (grade 3 or 4, 1.1%; no grade 5), 8 (4.5%) had immune effector cell-associated neurotoxicity syndrome (all grade 1 or 2), 1 had movement and neurocognitive symptoms (grade 1), 16 (9.1%) had cranial nerve palsy (grade 2, 8.0%; grade 3, 1.1%), and 5 (2.8%) had CAR-T-related peripheral neuropathy (grade 1 or 2, 2.3%; grade 3, 0.6%)."
+   },
+   "analysisSet": "as-treated"
+  },
+  {
+   "id": "mm-cartitude-movement",
+   "kind": "observed-proportion",
+   "cohort": "mm-cartitude-infused",
+   "endpoint": "Movement and neurocognitive symptoms",
+   "endpointType": "safety",
+   "population": "CARTITUDE-4 patients who received cilta-cel in the initial as-treated analysis.",
+   "groupBasis": "single-group",
+   "assessment": "After infusion",
+   "groups": [
+    {
+     "group": "Cilta-cel",
+     "numerator": 1,
+     "denominator": 176
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among the 176 patients who received cilta-cel in the as-treated population, 134 (76.1%) had cytokine release syndrome (grade 3 or 4, 1.1%; no grade 5), 8 (4.5%) had immune effector cell-associated neurotoxicity syndrome (all grade 1 or 2), 1 had movement and neurocognitive symptoms (grade 1), 16 (9.1%) had cranial nerve palsy (grade 2, 8.0%; grade 3, 1.1%), and 5 (2.8%) had CAR-T-related peripheral neuropathy (grade 1 or 2, 2.3%; grade 3, 0.6%)."
+   },
+   "analysisSet": "as-treated"
+  }
+ ],
+ "41519141": [
+  {
+   "id": "mm-cartitude-pfs-updated",
+   "kind": "relative-effect",
+   "cohort": "mm-cartitude",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CARTITUDE-4 randomised patients with lenalidomide-refractory myeloma after one to three lines including a proteasome inhibitor and an immunomodulatory drug.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Cilta-cel strategy",
+   "referenceGroup": "PVd or DPd",
+   "estimate": 0.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.39
+   },
+   "supersedes": "mm-cartitude-pfs-first",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 33·6 months (IQR 20·3-35·0), median progression-free survival was not reached (95% CI 34·5 months-not evaluable) in the cilta-cel group versus 11·8 months (9·7-14·0) in the standard-of-care group (HR 0·29 [95% CI 0·22-0·39])."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-cartitude-os-updated",
+   "kind": "relative-effect",
+   "cohort": "mm-cartitude",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CARTITUDE-4 randomised patients with lenalidomide-refractory myeloma after one to three lines including a proteasome inhibitor and an immunomodulatory drug.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Cilta-cel strategy",
+   "referenceGroup": "PVd or DPd",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.79
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Prespecified second interim analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0009,
+    "relation": "equal"
+   },
+   "supersedes": "mm-cartitude-os-first",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was not reached (95% CI not evaluable) with cilta-cel versus not reached (37·7 months-not evaluable) with standard of care (HR 0·55 [95% CI 0·39-0·79]; p=0·0009)."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "36762851": [
+  {
+   "id": "mm-karmma-pfs-first",
+   "kind": "relative-effect",
+   "cohort": "mm-karmma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "KarMMa-3 randomised patients after two to four regimens including a proteasome inhibitor, an immunomodulatory drug and daratumumab, with disease refractory to the last regimen.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Ide-cel strategy",
+   "referenceGroup": "Choice of five standard regimens",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.65
+   },
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 18.6 months, the median progression-free survival was 13.3 months in the ide-cel group, as compared with 4.4 months in the standard-regimen group (hazard ratio for disease progression or death, 0.49; 95% confidence interval, 0.38 to 0.65; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-karmma-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-karmma-infused",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "KarMMa-3 patients who received ide-cel.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Ide-cel",
+     "percent": 88
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among the 225 patients who received ide-cel, cytokine release syndrome occurred in 88%, with 5% having an event of grade 3 or higher, and investigator-identified neurotoxic effects occurred in 15%, with 3% having an event of grade 3 or higher."
+   },
+   "analysisSet": "as-treated"
+  }
+ ],
+ "39197072": [
+  {
+   "id": "mm-karmma-pfs-final",
+   "kind": "relative-effect",
+   "cohort": "mm-karmma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "KarMMa-3 randomised patients after two to four regimens including a proteasome inhibitor, an immunomodulatory drug and daratumumab, with disease refractory to the last regimen.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Ide-cel strategy",
+   "referenceGroup": "Choice of five standard regimens",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.63
+   },
+   "maturity": {
+    "final": true
+   },
+   "supersedes": "mm-karmma-pfs-first",
+   "source": {
+    "section": "abstract",
+    "text": "At final PFS analysis (median follow-up, 30.9 months), ide-cel further improved median PFS vs SRs (13.8 vs 4.4 months; hazard ratio [HR], 0.49; 95% confidence interval [CI], 0.38-0.63)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-karmma-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "mm-karmma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "KarMMa-3 randomised patients after two to four regimens including a proteasome inhibitor, an immunomodulatory drug and daratumumab, with disease refractory to the last regimen.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ide-cel strategy",
+     "median": 13.8
+    },
+    {
+     "group": "Choice of five standard regimens",
+     "median": 4.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At final PFS analysis (median follow-up, 30.9 months), ide-cel further improved median PFS vs SRs (13.8 vs 4.4 months; hazard ratio [HR], 0.49; 95% confidence interval [CI], 0.38-0.63)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-karmma-os-interim",
+   "kind": "relative-effect",
+   "cohort": "mm-karmma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "KarMMa-3 randomised patients after two to four regimens including a proteasome inhibitor, an immunomodulatory drug and daratumumab, with disease refractory to the last regimen.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Ide-cel strategy",
+   "referenceGroup": "Choice of five standard regimens",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 1.4
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false
+   },
+   "context": {
+    "text": "Patient-centric design allowed crossover from SRs (56%) to ide-cel upon progressive disease, confounding overall survival (OS) interpretation."
+   },
+   "comparisonContext": {
+    "coInterventions": [
+     {
+      "group": "Choice of five standard regimens",
+      "treatment": "Crossover to ide-cel at progression",
+      "phase": "subsequent",
+      "percent": 56
+     }
+    ]
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At IA of OS, median was 41.4 (95% CI, 30.9 to not reached [NR]) vs 37.9 (95% CI, 23.4 to NR) months with ide-cel and SRs, respectively (HR, 1.01; 95% CI, 0.73-1.40); median OS in both arms was longer than historical data (9-22 months)."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "35661166": [
+  {
+   "id": "mm-majestec-orr",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec",
+   "endpoint": "Overall response",
+   "endpointType": "surrogate",
+   "population": "MajesTEC-1 phase 1–2 single-arm teclistamab cohort after at least three prior lines and exposure to three drug classes, without prior BCMA therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 63
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 14.1 months, the overall response rate was 63.0%, with 65 patients (39.4%) having a complete response or better."
+   }
+  },
+  {
+   "id": "mm-majestec-pfs",
+   "kind": "median-time-to-event",
+   "cohort": "mm-majestec",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-1 phase 1–2 single-arm teclistamab cohort after at least three prior lines and exposure to three drug classes, without prior BCMA therapy.",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "median": 11.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.8,
+      "upper": 17.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median duration of progression-free survival was 11.3 months (95% CI, 8.8 to 17.1)."
+   }
+  },
+  {
+   "id": "mm-majestec-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MajesTEC-1 phase 1–2 single-arm teclistamab cohort after at least three prior lines and exposure to three drug classes, without prior BCMA therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 44.8
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Infections were frequent (in 76.4%; grade 3 or 4, 44.8%)."
+   },
+   "analysisSet": "safety"
+  },
+  {
+   "id": "mm-majestec-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "MajesTEC-1 phase 1–2 single-arm teclistamab cohort after at least three prior lines and exposure to three drug classes, without prior BCMA therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 72.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Common adverse events included cytokine release syndrome (in 72.1% of the patients; grade 3, 0.6%; no grade 4), neutropenia (in 70.9%; grade 3 or 4, 64.2%), anemia (in 52.1%; grade 3 or 4, 37.0%), and thrombocytopenia (in 40.0%; grade 3 or 4, 21.2%)."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "39172760": [
+  {
+   "id": "mm-majestec-c-orr",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-c",
+   "endpoint": "Overall response",
+   "endpointType": "surrogate",
+   "population": "MajesTEC-1 cohort C received teclistamab after a BCMA antibody-drug conjugate, CAR-T or both.",
+   "groupBasis": "single-group",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 52.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The overall response rate was 52.5%; 47.5% of patients achieved very good partial response or better, and 30.0% achieved complete response or better."
+   }
+  },
+  {
+   "id": "mm-majestec-c-pfs",
+   "kind": "median-time-to-event",
+   "cohort": "mm-majestec-c",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-1 cohort C received teclistamab after a BCMA antibody-drug conjugate, CAR-T or both.",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "median": 4.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median duration of response was 14.8 months, the median progression-free survival was 4.5 months, and the median overall survival was 15.5 months."
+   }
+  },
+  {
+   "id": "mm-majestec-c-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-c",
+   "endpoint": "Grade 5 infection",
+   "endpointType": "safety",
+   "population": "MajesTEC-1 cohort C received teclistamab after a BCMA antibody-drug conjugate, CAR-T or both.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 10
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Infections occurred in 28 patients (70.0%; maximum grade 3/4, n = 13 [32.5%]; grade 5, n = 4 [10%])."
+   },
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   }
+  }
+ ],
+ "37582952": [
+  {
+   "id": "mm-magnetismm-orr",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 61
+    }
+   ],
+   "reader": "central",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "The primary endpoint of confirmed objective response rate (ORR) by blinded independent central review was met with an ORR of 61.0% (75/123); 35.0% ≥complete response."
+   }
+  },
+  {
+   "id": "mm-magnetismm-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 39.8
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Common adverse events (any grade; grade 3-4) included infections (69.9%, 39.8%), cytokine release syndrome (57.7%, 0%), anemia (48.8%, 37.4%), and neutropenia (48.8%, 48.8%)."
+   },
+   "analysisSet": "safety"
+  },
+  {
+   "id": "mm-magnetismm-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 57.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Common adverse events (any grade; grade 3-4) included infections (69.9%, 39.8%), cytokine release syndrome (57.7%, 0%), anemia (48.8%, 37.4%), and neutropenia (48.8%, 48.8%)."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "42637879": [
+  {
+   "id": "mm-maia-os-final",
+   "kind": "relative-effect",
+   "cohort": "mm-maia",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 89.3 months (range, 0.0-102.2; interquartile range, 85.3-93.0), median OS was 90.3 months (95% confidence interval [CI], 80.8-not estimable [NE]) with D-Rd versus 64.1 months (56.0-70.8) with Rd (hazard ratio [HR], 0.67; 95% CI, 0.55-0.82); estimated 7-year OS rates were 53.1% (95% CI, 47.8-58.2) and 39.3% (34.1-44.5), respectively."
+   },
+   "maturity": {
+    "final": true
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 89.3,
+    "unit": "months"
+   },
+   "measure": "hazard-ratio",
+   "group": "D-Rd",
+   "referenceGroup": "Rd",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.82
+   },
+   "supersedes": "mm-maia-os-hr"
+  },
+  {
+   "id": "mm-maia-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "mm-maia",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 89.3 months (range, 0.0-102.2; interquartile range, 85.3-93.0), median OS was 90.3 months (95% confidence interval [CI], 80.8-not estimable [NE]) with D-Rd versus 64.1 months (56.0-70.8) with Rd (hazard ratio [HR], 0.67; 95% CI, 0.55-0.82); estimated 7-year OS rates were 53.1% (95% CI, 47.8-58.2) and 39.3% (34.1-44.5), respectively."
+   },
+   "maturity": {
+    "final": true
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 89.3,
+    "unit": "months"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "D-Rd",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80.8,
+      "upper": "not-estimable"
+     },
+     "median": 90.3
+    },
+    {
+     "group": "Rd",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 56,
+      "upper": 70.8
+     },
+     "median": 64.1
+    }
+   ]
+  },
+  {
+   "id": "mm-maia-os-7y",
+   "kind": "landmark-rate",
+   "cohort": "mm-maia",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MAIA randomised transplant-ineligible patients with newly diagnosed myeloma to lenalidomide and dexamethasone with or without daratumumab.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 89.3 months (range, 0.0-102.2; interquartile range, 85.3-93.0), median OS was 90.3 months (95% confidence interval [CI], 80.8-not estimable [NE]) with D-Rd versus 64.1 months (56.0-70.8) with Rd (hazard ratio [HR], 0.67; 95% CI, 0.55-0.82); estimated 7-year OS rates were 53.1% (95% CI, 47.8-58.2) and 39.3% (34.1-44.5), respectively."
+   },
+   "maturity": {
+    "final": true
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 89.3,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "D-Rd",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 47.8,
+      "upper": 58.2
+     },
+     "percent": 53.1
+    },
+    {
+     "group": "Rd",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.1,
+      "upper": 44.5
+     },
+     "percent": 39.3
+    }
+   ]
+  }
+ ],
+ "39055646": [
+  {
+   "id": "mm-magnetismm-orr-updated",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Best response during trial follow-up",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 61
+    }
+   ],
+   "reader": "central",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "location": "Longer follow-up, March 2024 data cutoff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269363/",
+    "text": "As of the data cutoff of March 26, 2024 (approximately 26 months after the last patient's initial dose), with a median follow‐up of 28.4 months (95% confidence interval [CI], 28.0–29.0; estimated by reverse Kaplan–Meier), the ORR was 61.0%, with 37.4% of patients achieving CR or better."
+   },
+   "supersedes": "mm-magnetismm-orr"
+  },
+  {
+   "id": "mm-magnetismm-infection-updated",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 42.3
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Longer follow-up, March 2024 data cutoff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269363/",
+    "text": "Other adverse events of interest observed in patients included infections (70.7%; 42.3% maximum grade 3/4; 6.5% grade 5), cytokine release syndrome (57.7%; all grade ≤2), and immune effector cell–associated neurotoxicity (4.9%; all grade ≤2)."
+   },
+   "analysisSet": "safety",
+   "supersedes": "mm-magnetismm-infection"
+  },
+  {
+   "id": "mm-magnetismm-crs-updated",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 57.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Longer follow-up, March 2024 data cutoff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269363/",
+    "text": "Other adverse events of interest observed in patients included infections (70.7%; 42.3% maximum grade 3/4; 6.5% grade 5), cytokine release syndrome (57.7%; all grade ≤2), and immune effector cell–associated neurotoxicity (4.9%; all grade ≤2)."
+   },
+   "analysisSet": "safety",
+   "supersedes": "mm-magnetismm-crs"
+  },
+  {
+   "id": "mm-magnetismm-pfs",
+   "kind": "median-time-to-event",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "median": 17.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.8,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Longer follow-up, March 2024 data cutoff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269363/",
+    "text": "The median PFS was 17.2 months (95% CI, 9.8–not‐estimable [NE]) (Figure 1) and the median OS was 24.6 months (95% CI, 13.4–NE) (Figure 2)."
+   }
+  },
+  {
+   "id": "mm-magnetismm-os",
+   "kind": "median-time-to-event",
+   "cohort": "mm-magnetismm-a",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MagnetisMM-3 phase 2 single-arm cohort A with no prior BCMA-directed therapy.",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "median": 24.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.4,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Longer follow-up, March 2024 data cutoff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269363/",
+    "text": "The median PFS was 17.2 months (95% CI, 9.8–not‐estimable [NE]) (Figure 1) and the median OS was 24.6 months (95% CI, 13.4–NE) (Figure 2)."
+   }
+  }
+ ]
+}

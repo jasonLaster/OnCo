@@ -28,6 +28,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
 import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
 import { urothelialTreatment } from "./urothelial-treatment";
+import { myelomaTreatment } from "./myeloma-treatment";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
@@ -58,6 +59,7 @@ export const namedSlices = [
   ["rcc-treatment", rccTreatment],
   ["dlbcl-treatment", dlbclTreatment],
   ["urothelial-treatment", urothelialTreatment],
+  ["myeloma-treatment", myelomaTreatment],
 ] as const;
 
 const slices = namedSlices.map(([, slice]) => slice);

@@ -60,6 +60,8 @@ export const ENDPOINTS = [
   "complete-response", "objective-response",
   // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
   "time-to-treatment",
+  // Myeloma response depth and measurable residual disease have different denominators and criteria.
+  "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

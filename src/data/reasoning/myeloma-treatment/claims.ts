@@ -1,0 +1,21 @@
+import type { ClaimInput } from "@/lib/reasoning/argument";
+import { absenceClaims } from "./claims-absence";
+import { firstLine } from "./claims-first-line";
+import { relapseClaims } from "./claims-relapse";
+import { bcmaNaive, ineligible } from "./situations";
+
+export const claims: ClaimInput[] = [
+  ...firstLine, ...relapseClaims, ...absenceClaims,
+  {
+    id: "mm-quadruplet-choice", kind: "translation", situation: ineligible,
+    statement: "Both quadruplets delayed progression against their respective controls, leaving their relative benefit uncertain in transplant-ineligible patients.",
+    premises: ["mm-cepheus-pfs", "mm-imroz-pfs", "mm-no-quadruplet-comparison"],
+    assumption: "Applying both estimates to one person assumes comparable fitness and applicability of the mixed CEPHEUS population, which included people who deferred transplant.",
+  },
+  {
+    id: "mm-bcma-choice", kind: "translation", situation: bcmaNaive,
+    statement: "Separate comparisons against standard therapy and uncontrolled response rates cannot rank CAR-T products and bispecific antibodies.",
+    premises: ["mm-cartitude-pfs", "mm-karmma-pfs", "mm-majestec-response", "mm-magnetismm-response", "mm-no-bcma-head-to-head"],
+    assumption: "A cross-trial ranking would require comparable prior therapy, resistance, follow-up and time at risk, including waiting for an infusion. The studies do not establish these conditions.",
+  },
+];

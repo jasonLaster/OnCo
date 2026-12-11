@@ -262,6 +262,17 @@ export const DIMENSIONS = {
   dlbclCellOfOrigin: ["abc", "gcb", "unclassified"],
   /** CD19 CAR T-cell therapy given before the treatment the statement is about. */
   priorCarT: ["given", "not-given"],
+  // Myeloma. Each prior-line count can sit in more than one trial's entry window.
+  myelomaSetting: ["newly-diagnosed", "relapsed-refractory"],
+  myelomaTransplant: ["eligible", "ineligible", "deferred"],
+  myelomaAge: ["18-70", "71-79", "80", "over-80"],
+  myelomaFrailty: ["fit-or-intermediate", "frail"],
+  priorMyelomaLines: ["one", "two", "three", "four", "five-or-more"],
+  lenalidomideRefractory: ["yes", "no"],
+  // All three classes means a proteasome inhibitor, an immunomodulatory drug and an anti-CD38 antibody.
+  myelomaExposure: ["pi-imid-only", "triple-class", "triple-class-refractory", "other"],
+  lastRegimenRefractory: ["yes", "no"],
+  priorBcma: ["none", "car-t", "adc", "car-t-and-adc", "bispecific-or-other"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -323,6 +334,7 @@ const MELANOMA = ["melanoma"] as const;
 const RCC = ["rcc"] as const;
 const DLBCL = ["dlbcl"] as const;
 const UROTHELIAL = ["urothelial"] as const;
+const MYELOMA = ["multiple-myeloma"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -331,7 +343,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   clinicalStage: { cancers: "all" },
   phase: { cancers: "all" },
   pathologicResponse: { cancers: BREAST },
-  neoadjuvantImmunotherapy: { cancers: [...BREAST, ...LUNG] },
+  neoadjuvantImmunotherapy: { cancers: [...BREAST, ...LUNG, ...UROTHELIAL] },
   neoadjuvantPlatinum: { cancers: BREAST },
   neoadjuvantAnthracyclineTaxane: { cancers: BREAST },
   germlineBrca: { cancers: BRCA_HRD },
@@ -432,6 +444,15 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   transplantEligibility: { cancers: DLBCL },
   dlbclCellOfOrigin: { cancers: DLBCL },
   priorCarT: { cancers: DLBCL },
+  myelomaSetting: { cancers: MYELOMA },
+  myelomaTransplant: { cancers: MYELOMA },
+  myelomaAge: { cancers: MYELOMA },
+  myelomaFrailty: { cancers: MYELOMA },
+  priorMyelomaLines: { cancers: MYELOMA },
+  lenalidomideRefractory: { cancers: MYELOMA },
+  myelomaExposure: { cancers: MYELOMA },
+  lastRegimenRefractory: { cancers: MYELOMA },
+  priorBcma: { cancers: MYELOMA },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

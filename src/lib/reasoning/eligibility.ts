@@ -34,6 +34,8 @@ const dimensions = [
   "adjuvantCisplatin", "javelinPdL1", "urothelialFirstLine", "brafV600",
   "melanomaNodalPresentation", "melanomaPrimary", "imdcRisk", "rccHistology",
   "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
+  "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
+  "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

@@ -116,6 +116,7 @@ import lymphomaTreatmentTcell from "../src/data/spikes/lymphoma-treatment-tcell"
 import breastResidualSubclones from "../src/data/spikes/breast-residual-subclones";
 import rnaTests from "../src/data/spikes/rna-tests";
 import dipgTreatment from "../src/data/spikes/dipg-treatment";
+import metastaticHer2Papers from "../src/data/spikes/metastatic-her2-papers";
 import her2ResidualAdjuvantPapers from "../src/data/spikes/her2-residual-adjuvant-papers";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
@@ -125,6 +126,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "dipg-wiring": dipgWiring, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,
   "breast-residual-subclones": breastResidualSubclones, "rna-tests": rnaTests,
   "dipg-treatment": dipgTreatment,
+  "metastatic-her2-papers": metastaticHer2Papers,
   "her2-residual-adjuvant-papers": her2ResidualAdjuvantPapers,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "glioblastoma-reasoning-papers": glioblastomaReasoningPapers, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
   "head-and-neck": headAndNeck, thyroid, colorectal, "colorectal-core": colorectalCore, "colorectal-fulltext-papers": colorectalFulltextPapers, gastric, esophageal, sclc, mesothelioma, urothelial, rcc, ovarian, endometrial, cervical, aml, "all-leukemia": allLeukemia,

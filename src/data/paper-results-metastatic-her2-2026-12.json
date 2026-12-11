@@ -1,0 +1,969 @@
+{
+ "22149875": [
+  {
+   "id": "mher2-cleo-pfs",
+   "cohort": "mher2-cleo",
+   "endpoint": "Progression-free survival by independent review",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/22149875",
+    "text": "The median progression-free survival was 12.4 months in the control group, as compared with 18.5 months in the pertuzumab group (hazard ratio for progression or death, 0.62; 95% confidence interval, 0.51 to 0.75; P<0.001)."
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.75
+   }
+  }
+ ],
+ "23602601": [
+  {
+   "id": "mher2-cleo-os-2013",
+   "cohort": "mher2-cleo",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/23602601",
+    "text": "Median overall survival was 37.6 months (95% CI 34.3-NE [not estimable]) in the placebo group but had not been reached (95% CI 42.4-NE) in the pertuzumab group (hazard ratio 0.66, 95% CI 0.52-0.84; p=0.0008)."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.84
+   }
+  }
+ ],
+ "32171426": [
+  {
+   "id": "mher2-cleo-os-2020",
+   "cohort": "mher2-cleo",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/32171426",
+    "text": "Median overall survival was 57·1 months (95% CI 50-72) in the pertuzumab group and 40·8 months (36-48) in the placebo group (hazard ratio 0·69, 95% CI 0·58-0·82); 8-year landmark overall survival rates were 37% (95% CI 31-42) in the pertuzumab group and 23% (19-28) in the placebo group."
+   },
+   "supersedes": "mher2-cleo-os-2013",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.82
+   }
+  },
+  {
+   "id": "mher2-cleo-os-8y",
+   "cohort": "mher2-cleo",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/32171426",
+    "text": "Median overall survival was 57·1 months (95% CI 50-72) in the pertuzumab group and 40·8 months (36-48) in the placebo group (hazard ratio 0·69, 95% CI 0·58-0·82); 8-year landmark overall survival rates were 37% (95% CI 31-42) in the pertuzumab group and 23% (19-28) in the placebo group."
+   },
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 8,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 37,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31,
+      "upper": 42
+     }
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 23,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19,
+      "upper": 28
+     }
+    }
+   ]
+  }
+ ],
+ "41160818": [
+  {
+   "id": "mher2-db09-pfs",
+   "cohort": "mher2-db09",
+   "endpoint": "Progression-free survival by blinded central review",
+   "population": "HER2-positive advanced or metastatic breast cancer without previous chemotherapy or HER2-directed therapy for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/41160818",
+    "text": "At the data-cutoff date (February 26, 2025), the median progression-free survival was 40.7 months with trastuzumab deruxtecan plus pertuzumab (383 patients) and 26.9 months with THP (387 patients) (hazard ratio for progression or death, 0.56; 95% confidence interval [CI], 0.44 to 0.71; P<0.00001 [P-value boundary for superiority, 0.00043])."
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "T-DXd plus pertuzumab",
+   "referenceGroup": "Taxane plus trastuzumab and pertuzumab",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.71
+   }
+  },
+  {
+   "id": "mher2-db09-ild",
+   "cohort": "mher2-db09-safety",
+   "endpoint": "Drug-related interstitial lung disease or pneumonitis, adjudicated",
+   "population": "HER2-positive advanced or metastatic breast cancer without previous chemotherapy or HER2-directed therapy for metastatic disease",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/41160818",
+    "text": "Adjudicated drug-related interstitial lung disease or pneumonitis occurred in 12.1% of patients receiving trastuzumab deruxtecan plus pertuzumab (grade 1 or 2 in 44 patients and grade 5 [death] in 2 patients) and in 1.0% of those receiving THP (all grade 1 or 2)."
+   },
+   "analysis": "interim",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "Through the reported data cutoff",
+   "groups": [
+    {
+     "group": "T-DXd plus pertuzumab",
+     "percent": 12.1
+    },
+    {
+     "group": "Taxane plus trastuzumab and pertuzumab",
+     "percent": 1
+    }
+   ]
+  }
+ ],
+ "35320644": [
+  {
+   "id": "mher2-db03-pfs-2022",
+   "cohort": "mher2-db03",
+   "endpoint": "Progression-free survival by blinded central review",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/35320644",
+    "text": "Among 524 randomly assigned patients, the percentage of those who were alive without disease progression at 12 months was 75.8% (95% confidence interval [CI], 69.8 to 80.7) with trastuzumab deruxtecan and 34.1% (95% CI, 27.7 to 40.5) with trastuzumab emtansine (hazard ratio for progression or death from any cause, 0.28; 95% CI, 0.22 to 0.37; P<0.001)."
+   },
+   "analysis": "interim",
+   "timeOrigin": "registration",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.37
+   }
+  },
+  {
+   "id": "mher2-db03-os-2022",
+   "cohort": "mher2-db03",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/35320644",
+    "text": "The percentage of patients who were alive at 12 months was 94.1% (95% CI, 90.3 to 96.4) with trastuzumab deruxtecan and 85.9% (95% CI, 80.9 to 89.7) with trastuzumab emtansine (hazard ratio for death, 0.55; 95% CI, 0.36 to 0.86; prespecified significance boundary not reached)."
+   },
+   "analysis": "interim",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 0.86
+   }
+  }
+ ],
+ "36495879": [
+  {
+   "id": "mher2-db03-pfs-2023",
+   "cohort": "mher2-db03",
+   "endpoint": "Progression-free survival by blinded central review",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/36495879",
+    "text": "Median progression-free survival by blinded independent central review was 28·8 months (95% CI 22·4-37·9) with trastuzumab deruxtecan and 6·8 months (5·6-8·2) with trastuzumab emtansine (hazard ratio [HR] 0·33 [95% CI 0·26-0·43]; nominal p<0·0001)."
+   },
+   "supersedes": "mher2-db03-pfs-2022",
+   "timeOrigin": "registration",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 0.43
+   }
+  },
+  {
+   "id": "mher2-db03-os-2023",
+   "cohort": "mher2-db03",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/36495879",
+    "text": "Median overall survival was not reached (95% CI 40·5 months-not estimable), with 72 (28%) overall survival events, in the trastuzumab deruxtecan group and was not reached (34·0 months-not estimable), with 97 (37%) overall survival events, in the trastuzumab emtansine group (HR 0·64; 95% CI 0·47-0·87]; p=0·0037)."
+   },
+   "analysis": "interim",
+   "supersedes": "mher2-db03-os-2022",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.87
+   }
+  }
+ ],
+ "38825627": [
+  {
+   "id": "mher2-db03-os-2024",
+   "cohort": "mher2-db03",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/38825627",
+    "text": "At data cutoff, 20 November 2023, median PFS by investigator assessment was 29.0 versus 7.2 months (hazard ratio (HR), 0.30; 95% confidence interval (CI), 0.24-0.38), the 36-month PFS rate was 45.7% versus 12.4% and median OS was 52.6 versus 42.7 months (HR, 0.73; 95% CI, 0.56-0.94) with T-DXd versus T-DM1, respectively."
+   },
+   "analysis": "exploratory",
+   "supersedes": "mher2-db03-os-2023",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.94
+   }
+  },
+  {
+   "id": "mher2-db03-ild",
+   "cohort": "mher2-db03-safety",
+   "endpoint": "Drug-related interstitial lung disease or pneumonitis, adjudicated",
+   "population": "HER2-positive unresectable or metastatic breast cancer after trastuzumab and a taxane",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333275/",
+    "text": "Adjudicated drug-related ILD and/or pneumonitis occurred in 43 patients (16.7%) in the T-DXd group and in nine patients (3.4%) in the T-DM1 group during the entire study period through the 20 November 2023 data cutoff (Table 4)."
+   },
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "Through the reported data cutoff",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 16.7
+    },
+    {
+     "group": "Trastuzumab emtansine",
+     "percent": 3.4
+    }
+   ]
+  }
+ ],
+ "31825569": [
+  {
+   "id": "mher2-climb-pfs-primary",
+   "cohort": "mher2-climb-primary",
+   "endpoint": "Progression-free survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/31825569",
+    "text": "Progression-free survival at 1 year was 33.1% in the tucatinib-combination group and 12.3% in the placebo-combination group (hazard ratio for disease progression or death, 0.54; 95% confidence interval [CI], 0.42 to 0.71; P<0.001), and the median duration of progression-free survival was 7.8 months and 5.6 months, respectively."
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.71
+   }
+  },
+  {
+   "id": "mher2-climb-os-2020",
+   "cohort": "mher2-climb",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/31825569",
+    "text": "Overall survival at 2 years was 44.9% in the tucatinib-combination group and 26.6% in the placebo-combination group (hazard ratio for death, 0.66; 95% CI, 0.50 to 0.88; P = 0.005), and the median overall survival was 21.9 months and 17.4 months, respectively."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.88
+   }
+  }
+ ],
+ "34954044": [
+  {
+   "id": "mher2-climb-os-final",
+   "cohort": "mher2-climb",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/34954044",
+    "text": "At a median OS follow-up of 29.6 months, median duration of OS was 24.7 months for the tucatinib combination group versus 19.2 months for the placebo combination group [hazard ratio (HR) for death: 0.73, 95% confidence interval (CI): 0.59-0.90, P = 0.004] and OS at 2 years was 51% and 40%, respectively."
+   },
+   "supersedes": "mher2-climb-os-2020",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.9
+   }
+  },
+  {
+   "id": "mher2-climb-pfs-itt",
+   "cohort": "mher2-climb",
+   "endpoint": "Progression-free survival by investigator assessment",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/34954044",
+    "text": "Median duration of PFS was 7.6 months for the tucatinib combination group versus 4.9 months for the placebo combination group (HR for progression or death: 0.57, 95% CI: 0.47-0.70, P < 0.00001) and PFS at 1 year was 29% and 14%, respectively."
+   },
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.7
+   }
+  }
+ ],
+ "32468955": [
+  {
+   "id": "mher2-climb-active-cns-2020",
+   "cohort": "mher2-climb-active",
+   "endpoint": "CNS progression-free survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated or previously treated and progressing brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403000/",
+    "text": "Risk of progression in the brain or death was reduced by 64% in the tucatinib arm versus the control arm (HR, 0.36; 95% CI, 0.22 to 0.57; P < .0001; Fig 2A)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression in the brain or death from any cause",
+   "subgroup": {
+    "definition": "Untreated brain metastases or progression after local therapy, without need for immediate local therapy.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.36,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.57
+   }
+  },
+  {
+   "id": "mher2-climb-active-os-2020",
+   "cohort": "mher2-climb-active",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated or previously treated and progressing brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403000/",
+    "text": "Risk of death was reduced by 51% in the tucatinib arm versus the control arm (HR, 0.49; 95% CI, 0.30 to 0.80; P = .004; Fig 2B)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Untreated brain metastases or progression after local therapy, without need for immediate local therapy.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.8
+   }
+  }
+ ],
+ "36454580": [
+  {
+   "id": "mher2-climb-active-cns",
+   "cohort": "mher2-climb-active",
+   "endpoint": "CNS progression-free survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated or previously treated and progressing brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "Risk of progression was reduced by 66.1% in the tucatinib-combination group vs the placebo-combination group (HR, 0.34 [95% CI, 0.22-0.54]; P < .001)."
+   },
+   "analysis": "exploratory",
+   "supersedes": "mher2-climb-active-cns-2020",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression in the brain or death from any cause",
+   "subgroup": {
+    "definition": "Untreated brain metastases or progression after local therapy, without need for immediate local therapy.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.54
+   }
+  },
+  {
+   "id": "mher2-climb-active-os",
+   "cohort": "mher2-climb-active",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated or previously treated and progressing brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "Risk of death was reduced by 47.6% in the tucatinib-combination group vs the placebo-combination group (HR, 0.52 [95% CI, 0.36-0.77]; P < .001)."
+   },
+   "analysis": "exploratory",
+   "supersedes": "mher2-climb-active-os-2020",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Untreated brain metastases or progression after local therapy, without need for immediate local therapy.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 0.77
+   }
+  },
+  {
+   "id": "mher2-climb-stable-cns",
+   "cohort": "mher2-climb-stable",
+   "endpoint": "CNS progression-free survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with treated, stable brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "Risk of progression was reduced by 59.4% in the tucatinib-combination group vs the placebo-combination group (HR, 0.41 [95% CI, 0.20-0.85]; P = .014)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression in the brain or death from any cause",
+   "subgroup": {
+    "definition": "Brain metastases stable after prior local treatment.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 0.85
+   }
+  },
+  {
+   "id": "mher2-climb-stable-os",
+   "cohort": "mher2-climb-stable",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with treated, stable brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "Risk of death was reduced by 30.5% in the tucatinib-combination group vs the placebo-combination group (HR, 0.70 [95% CI, 0.42-1.16]; P = .16)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Brain metastases stable after prior local treatment.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-brain"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Tucatinib plus trastuzumab and capecitabine",
+   "referenceGroup": "Placebo plus trastuzumab and capecitabine",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 1.16
+   }
+  },
+  {
+   "id": "mher2-climb-untreated-cns",
+   "cohort": "mher2-climb-untreated",
+   "endpoint": "CNS progression-free survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "In the subgroup of patients with untreated BMs, median CNS-PFS was 6.5 months longer in the tucatinib-combination group than in the placebo-combination group (9.6 vs 3.1 months; 95% CI, 5.5-11.6 vs 1.4-7.6)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression in the brain or death from any cause",
+   "subgroup": {
+    "definition": "Untreated lesions only, nested in the active brain metastasis subgroup.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-active"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab and capecitabine",
+     "median": 9.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.5,
+      "upper": 11.6
+     }
+    },
+    {
+     "group": "Placebo plus trastuzumab and capecitabine",
+     "median": 3.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.4,
+      "upper": 7.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-climb-untreated-os",
+   "cohort": "mher2-climb-untreated",
+   "endpoint": "Overall survival",
+   "population": "HER2-positive advanced breast cancer after trastuzumab, pertuzumab and T-DM1 with untreated brain metastases",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/",
+    "text": "A total of 66 patients enrolled with untreated BMs at baseline (Figure 1). Median OS was 6.3 months longer in the tucatinib-combination group compared with the placebo-combination group (19.7 [95% CI, 13.2-28.5] vs 13.4 [95% CI, 6.0 to inestimable] months)."
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Untreated lesions only, nested in the active brain metastasis subgroup.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-climb-active"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab and capecitabine",
+     "median": 19.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.2,
+      "upper": 28.5
+     }
+    },
+    {
+     "group": "Placebo plus trastuzumab and capecitabine",
+     "median": 13.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  }
+ ],
+ "39271844": [
+  {
+   "id": "mher2-db12-brain-pfs",
+   "cohort": "mher2-db12-brain",
+   "endpoint": "Progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with stable or active brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall PFS at 12 months was 61.6% (95% CI: 54.9–67.6) in all patients with BMs (Fig. 2a and Table 2) and 62.9% (95% CI: 54.0–70.5) and 59.6% (95% CI: 49.0–68.7) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "analysis": "primary",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 61.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54.9,
+      "upper": 67.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-brain-cns",
+   "cohort": "mher2-db12-brain",
+   "endpoint": "CNS progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with stable or active brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall, CNS (including intracranial) progression was reported in 101 (38.4%) patients treated with T-DXd; CNS PFS at 12 months was 58.9% (95% CI: 51.9–65.3) (Fig. 2c and Table 2) and 57.8% (95% CI: 48.2–66.1) and 60.1% (95% CI: 49.2–69.4) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "endpointDefinition": "CNS progression or death",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 58.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 51.9,
+      "upper": 65.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-active-pfs",
+   "cohort": "mher2-db12-active",
+   "endpoint": "Progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with active brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall PFS at 12 months was 61.6% (95% CI: 54.9–67.6) in all patients with BMs (Fig. 2a and Table 2) and 62.9% (95% CI: 54.0–70.5) and 59.6% (95% CI: 49.0–68.7) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Active brain metastases, 39 untreated and 67 progressing after treatment.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-db12-brain"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 59.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 49,
+      "upper": 68.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-active-cns",
+   "cohort": "mher2-db12-active",
+   "endpoint": "CNS progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with active brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall, CNS (including intracranial) progression was reported in 101 (38.4%) patients treated with T-DXd; CNS PFS at 12 months was 58.9% (95% CI: 51.9–65.3) (Fig. 2c and Table 2) and 57.8% (95% CI: 48.2–66.1) and 60.1% (95% CI: 49.2–69.4) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "endpointDefinition": "CNS progression or death",
+   "subgroup": {
+    "definition": "Active brain metastases, 39 untreated and 67 progressing after treatment.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-db12-brain"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 60.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 49.2,
+      "upper": 69.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-stable-pfs",
+   "cohort": "mher2-db12-stable",
+   "endpoint": "Progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with treated and stable brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall PFS at 12 months was 61.6% (95% CI: 54.9–67.6) in all patients with BMs (Fig. 2a and Table 2) and 62.9% (95% CI: 54.0–70.5) and 59.6% (95% CI: 49.0–68.7) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Previously treated, stable brain metastases.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-db12-brain"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 62.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54,
+      "upper": 70.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-stable-cns",
+   "cohort": "mher2-db12-stable",
+   "endpoint": "CNS progression-free survival",
+   "population": "Previously treated HER2-positive advanced breast cancer with treated and stable brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Overall, CNS (including intracranial) progression was reported in 101 (38.4%) patients treated with T-DXd; CNS PFS at 12 months was 58.9% (95% CI: 51.9–65.3) (Fig. 2c and Table 2) and 57.8% (95% CI: 48.2–66.1) and 60.1% (95% CI: 49.2–69.4) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "endpointDefinition": "CNS progression or death",
+   "subgroup": {
+    "definition": "Previously treated, stable brain metastases.",
+    "basis": "measured-characteristic",
+    "containedIn": "mher2-db12-brain"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 57.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48.2,
+      "upper": 66.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mher2-db12-ild",
+   "cohort": "mher2-db12-brain",
+   "endpoint": "Investigator-reported interstitial lung disease or pneumonitis",
+   "population": "Previously treated HER2-positive advanced breast cancer with stable or active brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "text": "Investigator-reported ILD/pneumonitis occurred in 42 patients (16.0%) with baseline BMs; most events were grade 1 (n = 26 (9.9%)), and there were six (2.3%) grade 5 events (Extended Data Tables 2 and 3)."
+   },
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "Through the reported data cutoff",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 16
+    }
+   ]
+  }
+ ],
+ "38568692": [
+  {
+   "id": "mher2-post-tdxd-pfs",
+   "cohort": "mher2-french",
+   "endpoint": "Progression-free survival",
+   "population": "French cohort with HER2-positive metastatic breast cancer treated with the triplet after T-DXd exposure",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "url": "https://europepmc.org/article/MED/38568692",
+    "text": "The median PFS was 4.7 (95% CI, 3.9-5.6) months; median TTNT, 5.2 (95% CI, 4.5-7.0) months; and median OS, 13.4 (95% CI, 11.1 to not reached [NR]) months."
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab and capecitabine",
+     "median": 4.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": 5.6
+     }
+    }
+   ]
+  }
+ ]
+}

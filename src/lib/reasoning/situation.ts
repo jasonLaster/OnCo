@@ -200,6 +200,8 @@ export const DIMENSIONS = {
   gbmAgeGroup: ["under-65", "65-or-older"],
   /** EF-14 randomised only after chemoradiation, excluding progressive disease. */
   gbmSetting: ["initial", "maintenance-without-progression"],
+  /** Brain metastases at the treatment decision. HER2CLIMB and DESTINY-Breast12 pool the two active groups. */
+  cnsMetastasisStatus: ["none", "stable-treated", "active-untreated", "active-progressing"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

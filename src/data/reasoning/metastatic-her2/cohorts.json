@@ -1,0 +1,100 @@
+[
+ {
+  "id": "mher2-cleo",
+  "description": "CLEOPATRA first-line randomized population without current CNS metastases.",
+  "trial": "cleopatra",
+  "n": 808
+ },
+ {
+  "id": "mher2-db09",
+  "description": "DESTINY-Breast09 interim comparison of T-DXd plus pertuzumab against taxane, trastuzumab and pertuzumab (383 and 387 patients). The blinded arm is outside this comparison.",
+  "trial": "destiny-breast09"
+ },
+ {
+  "id": "mher2-db09-safety",
+  "description": "Patients receiving the two reported regimens in DESTINY-Breast09.",
+  "trial": "destiny-breast09",
+  "containedIn": "mher2-db09"
+ },
+ {
+  "id": "mher2-db03",
+  "description": "DESTINY-Breast03 after trastuzumab and a taxane, including early progression after perioperative therapy.",
+  "trial": "destiny-breast03",
+  "n": 524
+ },
+ {
+  "id": "mher2-db03-safety",
+  "description": "DESTINY-Breast03 participants given at least one dose of assigned treatment.",
+  "trial": "destiny-breast03",
+  "containedIn": "mher2-db03"
+ },
+ {
+  "id": "mher2-climb",
+  "description": "HER2CLIMB randomized population after trastuzumab, pertuzumab and T-DM1.",
+  "trial": "her2climb",
+  "n": 612
+ },
+ {
+  "id": "mher2-climb-primary",
+  "description": "First patients randomized, the primary PFS population.",
+  "trial": "her2climb",
+  "n": 480,
+  "containedIn": "mher2-climb",
+  "overlapsWith": [
+   "mher2-climb-brain"
+  ]
+ },
+ {
+  "id": "mher2-climb-brain",
+  "description": "HER2CLIMB participants with brain metastases at baseline or a history of them.",
+  "trial": "her2climb",
+  "n": 291,
+  "containedIn": "mher2-climb"
+ },
+ {
+  "id": "mher2-climb-active",
+  "description": "Untreated brain metastases or progression after local therapy, without need for immediate local therapy.",
+  "trial": "her2climb",
+  "n": 174,
+  "containedIn": "mher2-climb-brain"
+ },
+ {
+  "id": "mher2-climb-stable",
+  "description": "Brain metastases stable after prior local treatment.",
+  "trial": "her2climb",
+  "n": 117,
+  "containedIn": "mher2-climb-brain"
+ },
+ {
+  "id": "mher2-climb-untreated",
+  "description": "Untreated lesions only, nested in the active brain metastasis subgroup.",
+  "trial": "her2climb",
+  "n": 66,
+  "containedIn": "mher2-climb-active"
+ },
+ {
+  "id": "mher2-db12-brain",
+  "description": "DESTINY-Breast12 prospective single-arm cohort treated with T-DXd with baseline brain metastases.",
+  "trial": "destiny-breast12",
+  "n": 263
+ },
+ {
+  "id": "mher2-db12-active",
+  "description": "Active brain metastases, 39 untreated and 67 progressing after treatment.",
+  "trial": "destiny-breast12",
+  "n": 106,
+  "containedIn": "mher2-db12-brain"
+ },
+ {
+  "id": "mher2-db12-stable",
+  "description": "Previously treated, stable brain metastases.",
+  "trial": "destiny-breast12",
+  "n": 157,
+  "containedIn": "mher2-db12-brain"
+ },
+ {
+  "id": "mher2-french",
+  "description": "French cohort given tucatinib, trastuzumab and capecitabine after T-DXd exposure, including discontinuations for toxicity (Frenel 2024).",
+  "n": 101
+ }
+]

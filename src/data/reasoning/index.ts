@@ -7,6 +7,7 @@ import {
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { breastSurgery } from "./breast-surgery";
+import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
 import { nsclcResected } from "./nsclc-resected";
@@ -29,7 +30,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
  * holds them to the rules.
  */
 const slices = [
-  tnbcResidual, metastaticTnbc, her2Residual, nsclcResected, metastaticNsclc, hrPositiveCdk46, metastaticHrpos,
+  tnbcResidual, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, metastaticNsclc, hrPositiveCdk46, metastaticHrpos,
   { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
   rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
   glioblastomaMgmt,

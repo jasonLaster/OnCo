@@ -1,0 +1,85 @@
+import type { DecisionModelInput } from "@/lib/reasoning/decision";
+import { BCS, BREAST, LIMITED, MACRO, MASTECTOMY, NEEDLE, OMISSION, PLANNING } from "./situations";
+
+// Options describe discussions at successive visits. Procedure and pathology are prerequisites,
+// while intervention and requiresPrior are reserved for corpus drugs.
+export const decisions: DecisionModelInput[] = [{
+  id: "breast-surgery-decision",
+  title: "Local treatment for early breast cancer, from surgical planning to postoperative radiotherapy",
+  situation: BREAST,
+  options: [
+    {
+      id: "conserve-rt", label: "Plan breast conservation with radiotherapy",
+      appliesTo: { ...PLANNING, conservationWithRt: ["feasible"] }, conflictsWith: ["mastectomy"],
+      argumentsFor: [
+        { claim: "bsurg-survival", summary: "The long-term trials found no significant survival advantage for mastectomy." },
+        { claim: "bsurg-rt-recurrence", summary: "Radiotherapy reduced recurrence after conservation." },
+        { claim: "bsurg-rt-death", summary: "The pooled trials also showed fewer breast cancer deaths." },
+      ],
+      argumentsAgainst: [
+        { claim: "bsurg-margin", summary: "The margin can lead to further surgery." },
+        { claim: "bsurg-local", summary: "Milan I found more local recurrences with conservation." },
+      ],
+    },
+    {
+      id: "mastectomy", label: "Plan mastectomy", appliesTo: PLANNING, conflictsWith: ["conserve-rt"],
+      argumentsFor: [{ claim: "bsurg-extent", summary: "Disease extent may make conservation unsuitable." },
+        { claim: "bsurg-prior-rt", summary: "Prior chest irradiation can constrain the radiation plan." }],
+      argumentsAgainst: [{ claim: "bsurg-pmrt", summary: "Radiotherapy may still be indicated." }],
+    },
+    {
+      id: "reconstruction", label: "Discuss immediate, delayed or no reconstruction before mastectomy", appliesTo: PLANNING,
+      argumentsFor: [{ claim: "bsurg-timing", summary: "Possible radiotherapy alone does not rule out immediate reconstruction." },
+        { claim: "bsurg-reconstruct", summary: "Declining reconstruction is also a choice." }],
+      argumentsAgainst: [{ claim: "bsurg-trade", summary: "An immediate implant can be affected by radiotherapy." },
+        { claim: "bsurg-delay", summary: "Complications can delay chemotherapy." }],
+    },
+    {
+      id: "sentinel", label: "Stage the clinically negative axilla by sentinel biopsy",
+      appliesTo: { ...PLANNING, axillaryFinding: ["clinically-negative"] },
+      argumentsFor: [{ claim: "bsurg-stage", summary: "NICE uses ultrasound and needle sampling to guide staging." }],
+    },
+    {
+      id: "clearance", label: "Discuss axillary clearance", appliesTo: [NEEDLE, MACRO],
+      argumentsFor: [{ claim: "bsurg-clear", summary: "NICE offers clearance for preoperative needle-proven disease." },
+        { claim: "bsurg-further", summary: "Clearance is also an option after sentinel macrometastases." }],
+      argumentsAgainst: [{ claim: "bsurg-needle-context", summary: "AMAROS arm morbidity rates are indirect for needle-positive disease." },
+        { claim: "bsurg-arm", summary: "More arm swelling followed clearance in AMAROS." }],
+      conflictsWith: ["axillary-rt", "no-further-axilla"],
+    },
+    {
+      id: "axillary-rt", label: "Discuss axillary irradiation instead of clearance", appliesTo: MACRO,
+      argumentsFor: [{ claim: "bsurg-arm", summary: "Fewer people had lymphoedema with irradiation." },
+        { claim: "bsurg-axillary-control", summary: "Axillary recurrence was uncommon with both treatments." }],
+      conflictsWith: ["clearance", "no-further-axilla"],
+    },
+    {
+      id: "no-further-axilla", label: "Discuss no additional axillary treatment", appliesTo: LIMITED,
+      argumentsFor: [{ claim: "bsurg-discuss", summary: "NICE specifies when to discuss omission." },
+        { claim: "bsurg-z0011", summary: "Z0011 met the survival criterion for omitting dissection in its selected population." }],
+      conflictsWith: ["clearance", "axillary-rt"],
+    },
+    {
+      id: "whole-breast", label: "Discuss irradiation after clear-margin breast conservation", appliesTo: BCS,
+      argumentsFor: [{ claim: "bsurg-whole", summary: "NICE normally offers whole-breast irradiation after clear-margin surgery for invasive disease." }],
+      uncertainties: ["bsurg-debra-pending"], conflictsWith: ["omit-breast"],
+    },
+    {
+      id: "omit-breast", label: "Discuss omitting irradiation in the very low risk group", appliesTo: OMISSION,
+      argumentsFor: [{ claim: "bsurg-omit", summary: "All NICE omission criteria must be met." }],
+      argumentsAgainst: [{ claim: "bsurg-omit-rates", summary: "More local recurrences occur without irradiation." }],
+      conflictsWith: ["whole-breast"],
+    },
+    {
+      id: "pmrt", label: "Offer or consider radiotherapy after primary mastectomy according to pathology",
+      appliesTo: { ...MASTECTOMY, phase: ["adjuvant-after-primary-surgery"], postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear"] },
+      argumentsFor: [{ claim: "bsurg-pmrt", summary: "Offer for involved margins or macrometastases and consider for node-negative T3 or T4 disease." }],
+      uncertainties: ["bsurg-tailor-pending"],
+    },
+    {
+      id: "omit-pmrt", label: "Avoid routine irradiation after low-risk primary mastectomy",
+      appliesTo: { ...MASTECTOMY, phase: ["adjuvant-after-primary-surgery"], postMastectomyRisk: ["low"] },
+      argumentsFor: [{ claim: "bsurg-pmrt-low", summary: "NICE advises against irradiation when local risk is low." }],
+    },
+  ],
+}];

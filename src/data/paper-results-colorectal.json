@@ -47745,6 +47745,259 @@
     "pValue": 0.0001,
     "relation": "less-than"
    }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Age under 70 years",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA negative result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 152,
+     "denominator": 219
+    },
+    {
+     "group": "Observation",
+     "numerator": 142,
+     "denominator": 312
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1",
+    "text": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90 (41.1) 145 (46.5) Primary location Left-sided colon 121 (55.3) 160 (51.3) 0.35 Rectum 8 (3.6) 7 (2.2) T1-2 9 (4.1) 8 (2.6) Pathological T stage 0.31 T3-4 210 (95.9) 304 (97.4) N0 39 (17.8) 194 (62.2) Pathological N stage 0.0001 N1-2 180 (82.2) 118 (37.8) 38 (17.3) 187 (60) High risk Stage II Pathological stage 0.0001 Stage III 181 (82.7) 125 (40) RAS/BRAF wild- 108 (49.3) 149 (48.1) type RAS/BRAF status 0.95 RAS mutant 87 (39.7) 125 (40.3) BRAF mutant 24 (11) 36 (11.6) MSI-High 21 (9.6) 52 (16.7) MSI status 0.01 MSS 198 (90.4) 260 (83.3)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ECOG performance status 1",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA negative result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 19,
+     "denominator": 219
+    },
+    {
+     "group": "Observation",
+     "numerator": 58,
+     "denominator": 312
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1",
+    "text": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90 (41.1) 145 (46.5) Primary location Left-sided colon 121 (55.3) 160 (51.3) 0.35 Rectum 8 (3.6) 7 (2.2) T1-2 9 (4.1) 8 (2.6) Pathological T stage 0.31 T3-4 210 (95.9) 304 (97.4) N0 39 (17.8) 194 (62.2) Pathological N stage 0.0001 N1-2 180 (82.2) 118 (37.8) 38 (17.3) 187 (60) High risk Stage II Pathological stage 0.0001 Stage III 181 (82.7) 125 (40) RAS/BRAF wild- 108 (49.3) 149 (48.1) type RAS/BRAF status 0.95 RAS mutant 87 (39.7) 125 (40.3) BRAF mutant 24 (11) 36 (11.6) MSI-High 21 (9.6) 52 (16.7) MSI status 0.01 MSS 198 (90.4) 260 (83.3)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological N1 or N2",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA negative result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 180,
+     "denominator": 219
+    },
+    {
+     "group": "Observation",
+     "numerator": 118,
+     "denominator": 312
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1",
+    "text": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90 (41.1) 145 (46.5) Primary location Left-sided colon 121 (55.3) 160 (51.3) 0.35 Rectum 8 (3.6) 7 (2.2) T1-2 9 (4.1) 8 (2.6) Pathological T stage 0.31 T3-4 210 (95.9) 304 (97.4) N0 39 (17.8) 194 (62.2) Pathological N stage 0.0001 N1-2 180 (82.2) 118 (37.8) 38 (17.3) 187 (60) High risk Stage II Pathological stage 0.0001 Stage III 181 (82.7) 125 (40) RAS/BRAF wild- 108 (49.3) 149 (48.1) type RAS/BRAF status 0.95 RAS mutant 87 (39.7) 125 (40.3) BRAF mutant 24 (11) 36 (11.6) MSI-High 21 (9.6) 52 (16.7) MSI status 0.01 MSS 198 (90.4) 260 (83.3)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological stage III",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA negative result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 181,
+     "denominator": 219
+    },
+    {
+     "group": "Observation",
+     "numerator": 125,
+     "denominator": 312
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1",
+    "text": "Supplementary Table 1. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA negative result (4-week) further stratified by ACT status No-Adjuvant Adjuvant chemotherapy Chemotherapy High-risk stage II-III patients with P-value** N= 219 (%) (Observation) postsurgical ctDNA-negative status N=312 (%) Median (range) 66 (25-89) 71 (44-93) - Age < 70 years old 152 (69.4) 142 (45.5) 0.0001 >70 years old 67 (30.6) 170 (54.5) Male 109 (49.8) 156 (50) Sex 0.96 Female 110 (50.2) 156 (50) 0 200 (91.3) 254 (81.4) ECOG PS 0.001 1 19 (8.7) 58 (18.6) Right-sided colon 90 (41.1) 145 (46.5) Primary location Left-sided colon 121 (55.3) 160 (51.3) 0.35 Rectum 8 (3.6) 7 (2.2) T1-2 9 (4.1) 8 (2.6) Pathological T stage 0.31 T3-4 210 (95.9) 304 (97.4) N0 39 (17.8) 194 (62.2) Pathological N stage 0.0001 N1-2 180 (82.2) 118 (37.8) 38 (17.3) 187 (60) High risk Stage II Pathological stage 0.0001 Stage III 181 (82.7) 125 (40) RAS/BRAF wild- 108 (49.3) 149 (48.1) type RAS/BRAF status 0.95 RAS mutant 87 (39.7) 125 (40.3) BRAF mutant 24 (11) 36 (11.6) MSI-High 21 (9.6) 52 (16.7) MSI status 0.01 MSS 198 (90.4) 260 (83.3)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Age under 70 years",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA positive result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 44,
+     "denominator": 72
+    },
+    {
+     "group": "Observation",
+     "numerator": 15,
+     "denominator": 41
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Supplementary Table 2. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA positive result (4-week) further stratified by ACT status No-Adjuvant High-risk stage II-III patients with postsurgical Adjuvant chemotherapy ctDNA-positive status chemotherapy P-value** (Observation) N=72 (%) N=41 (%) Median (range) 67.5 (39-85) 73 (42-88) - Age < 70 years old 44 (61.1) 15 (36.6) 0.01 >70 years old 28 (38.9) 26 (63.4) Male 40 (55.6) 30 (73.2) Sex 0.06 Female 32 (44.4) 11 (26.8) 0 65 (90.3) 30 (73.2) ECOG PS 0.01 1 7 (9.7) 11 (76.8) Right-sided colon 29 (40.3) 14 (34.1) Primary location 0.76 Left-sided colon 42 (58.3) 26 (63.4)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ECOG performance status 1",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA positive result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 7,
+     "denominator": 72
+    },
+    {
+     "group": "Observation",
+     "numerator": 11,
+     "denominator": 41
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Supplementary Table 2. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA positive result (4-week) further stratified by ACT status No-Adjuvant High-risk stage II-III patients with postsurgical Adjuvant chemotherapy ctDNA-positive status chemotherapy P-value** (Observation) N=72 (%) N=41 (%) Median (range) 67.5 (39-85) 73 (42-88) - Age < 70 years old 44 (61.1) 15 (36.6) 0.01 >70 years old 28 (38.9) 26 (63.4) Male 40 (55.6) 30 (73.2) Sex 0.06 Female 32 (44.4) 11 (26.8) 0 65 (90.3) 30 (73.2) ECOG PS 0.01 1 7 (9.7) 11 (76.8) Right-sided colon 29 (40.3) 14 (34.1) Primary location 0.76 Left-sided colon 42 (58.3) 26 (63.4)"
+   },
+   "sourceConflict": {
+    "text": "7 (9.7) 11 (76.8)",
+    "location": "Supplementary Table 2",
+    "note": "The percentage printed beside 11 of 41 does not match the counts. The counts are stored."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological N1 or N2",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA positive result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 62,
+     "denominator": 72
+    },
+    {
+     "group": "Observation",
+     "numerator": 29,
+     "denominator": 41
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Rectum 1 (1.4) 1 (2.5) T1-2 5 (7) 0 (0) Pathological T stage 0.08 T3-4 67 (93) 41 (100) N0 10 (13.9) 12 (29.3) Pathological N stage 0.05 N1-2 62 (86.1) 29 (70.7) Stage II 9 (12.5) 13 (31.7) Pathological stage 0.01 Stage III 63 (87.5) 28 (68.3) RAS/BRAF wild-type 35 (49.3) 21 (51.2) RAS/BRAF status RAS mutant 35 (49.3) 17 (41.5) 0.23 BRAF mutant 1 (1.4) 3 (7.3)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, header",
+    "text": "Supplementary Table 2. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA positive result (4-week) further stratified by ACT status No-Adjuvant High-risk stage II-III patients with postsurgical Adjuvant chemotherapy ctDNA-positive status chemotherapy P-value** (Observation) N=72 (%) N=41 (%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological stage III",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II or stage III disease and a ctDNA positive result 4 weeks after surgery",
+   "assessment": "Baseline",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Adjuvant chemotherapy",
+     "numerator": 63,
+     "denominator": 72
+    },
+    {
+     "group": "Observation",
+     "numerator": 28,
+     "denominator": 41
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Chi-square",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Rectum 1 (1.4) 1 (2.5) T1-2 5 (7) 0 (0) Pathological T stage 0.08 T3-4 67 (93) 41 (100) N0 10 (13.9) 12 (29.3) Pathological N stage 0.05 N1-2 62 (86.1) 29 (70.7) Stage II 9 (12.5) 13 (31.7) Pathological stage 0.01 Stage III 63 (87.5) 28 (68.3) RAS/BRAF wild-type 35 (49.3) 21 (51.2) RAS/BRAF status RAS mutant 35 (49.3) 17 (41.5) 0.23 BRAF mutant 1 (1.4) 3 (7.3)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, header",
+    "text": "Supplementary Table 2. Baseline characteristics of high-risk stage II and III patients with post-surgical ctDNA positive result (4-week) further stratified by ACT status No-Adjuvant High-risk stage II-III patients with postsurgical Adjuvant chemotherapy ctDNA-positive status chemotherapy P-value** (Observation) N=72 (%) N=41 (%)"
+   }
   }
  ],
  "36661037": [

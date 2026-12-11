@@ -2008,5 +2008,398 @@
     "cohort": "Participants who had received prior androgen deprivation"
    }
   ]
+ },
+ {
+  "id": "paper-precise-multicentre-serial-mri-eurradiol-2026",
+  "kind": "paper",
+  "name": "Multicentre validation of the PRECISE scoring system for prostate MRI during active surveillance.",
+  "asOf": "2026-12-11",
+  "pmid": "42080884",
+  "journal": "European radiology",
+  "year": 2026,
+  "doi": "10.1007/s00330-026-12570-z",
+  "authors": "Giganti F, Leni R, Wagaskar V, et al.",
+  "paperType": "observational",
+  "cancers": [
+   "prostate",
+   "prostate-low-risk",
+   "prostate-intermediate-risk"
+  ],
+  "technologies": [
+   "mri"
+  ],
+  "participants": 1667,
+  "sampleFlow": [
+   {
+    "stage": "Eligible for serial MRI and biopsy cohort",
+    "n": 1667
+   },
+   {
+    "stage": "Biopsied after first follow-up MRI without an intervening scan",
+    "n": 1248
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PRECISE change on serial prostate MRI",
+    "method": "Local genitourinary radiologists re-read the serial scans, blinded to subsequent clinical outcomes, with PRECISE 1 or 2 for regression, 3 for stability, and 4 or 5 for progression.",
+    "technologyId": "mri",
+    "timepoint": "Follow-up MRI relative to the preceding scan",
+    "reader": "local"
+   }
+  ],
+  "cohortOverlap": [
+   {
+    "paper": "Giganti et al., Natural history of prostate cancer on active surveillance: stratification by MRI using the PRECISE recommendations in a UK cohort",
+    "note": "The authors state that some University College London Hospital patients had been reported previously."
+   },
+   {
+    "paper": "Caglic et al., MRI-derived PRECISE scores for predicting pathologically-confirmed radiological progression in prostate cancer patients on active surveillance",
+    "note": "The authors state that some Cambridge patients had been reported previously."
+   }
+  ],
+  "tldr": "Worsening on repeat prostate MRI was associated with higher-grade cancer on follow-up biopsy in a multicentre active surveillance cohort.",
+  "summary": "This retrospective study compared local expert review of repeat MRI with subsequent biopsy in men under active surveillance. The investigators estimated diagnostic performance separately by visit and biopsy definition, then split the first-visit analysis by MRI protocol.",
+  "findings": [
+   "Among the 1248 patients biopsied directly after the first follow-up MRI, 300 met the main progression definition and 77 met the Grade Group 3 or higher definition.",
+   "At a PRECISE score threshold of 4 or higher at the first follow-up MRI, sensitivity was 57% and specificity 79% for the primary biopsy definition. A threshold of 3 or higher increased sensitivity to 95% and reduced specificity to 14%."
+  ],
+  "caveats": [
+   "Biopsies were done for cause or per protocol depending on the centre. Accuracy applies to the selected patients biopsied after each scan and varied with the threshold used.",
+   "Only 47 first follow-up scans in the diagnostic sample were biparametric. Estimates in that group have wide intervals."
+  ],
+  "links": [
+   {
+    "label": "European Radiology",
+    "url": "https://doi.org/10.1007/s00330-026-12570-z"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42080884/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13574842/"
+   },
+   {
+    "label": "Electronic supplement",
+    "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00330-026-12570-z/MediaObjects/330_2026_12570_MOESM1_ESM.docx"
+   }
+  ]
+ },
+ {
+  "id": "paper-enzamet-within-trial-cost-utility-eclinmedicine-2026",
+  "kind": "paper",
+  "name": "Cost-effectiveness of adding enzalutamide vs standard non-steroidal antiandrogen drugs for patients with metastatic hormone-sensitive prostate cancer undergoing standard first-line therapy: a within-trial, secondary end-point analysis of the ENZAMET phase 3, international randomized trial (ANZUP 1304).",
+  "asOf": "2026-12-11",
+  "pmid": "42890411",
+  "journal": "EClinicalMedicine",
+  "year": 2026,
+  "doi": "10.1016/j.eclinm.2026.104207",
+  "authors": "Law CK, Stockler MR, Martin AJ, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "drugs": [
+   "enzalutamide"
+  ],
+  "trials": [
+   "enzamet"
+  ],
+  "participants": 1125,
+  "analysisTiming": {
+   "dataCutoff": "2022-01-19",
+   "medianFollowUpMonths": 68
+  },
+  "cohorts": [
+   {
+    "name": "Randomized ENZAMET participants",
+    "role": "study-cohort",
+    "n": 1125
+   },
+   {
+    "name": "Participants with health-related quality-of-life data",
+    "role": "reanalysis",
+    "n": 1105
+   },
+   {
+    "name": "Consenting Australian participants with Medicare Benefits Schedule linkage",
+    "role": "reanalysis",
+    "n": 504
+   },
+   {
+    "name": "Consenting Australian participants with Pharmaceutical Benefits Scheme linkage",
+    "role": "reanalysis",
+    "n": 500
+   }
+  ],
+  "tldr": "This economic analysis of ENZAMET estimated more quality-adjusted survival with enzalutamide and higher costs at the Australian prices used in the study.",
+  "summary": "The authors evaluated Australian health-system costs and survival over the first 60 months of ENZAMET. They used trial questionnaires for on-treatment health utility, a published ARCHES estimate for off-treatment utility, and linked Australian Medicare claims for consenting participants. The analysis applied a 5% annual discount to outcomes and costs beyond the first year.",
+  "findings": [
+   "In the discounted base case, enzalutamide had an additional cost of AUD 127,262 per patient and an estimated gain of 0.15 quality-adjusted life-years. The corresponding incremental ratio was AUD 835,580 per quality-adjusted life-year gained.",
+   "The estimated ratio depended strongly on enzalutamide price and on the weights used to translate questionnaire responses into utility."
+  ],
+  "caveats": [
+   "The five-year model uses 2023 Australian costs, trial treatment patterns and an assumed off-treatment utility. Transfer to another country or treatment setting depends on those inputs.",
+   "Claims could only be linked for consenting Australian participants. Post-progression quality of life was not collected systematically in ENZAMET."
+  ],
+  "links": [
+   {
+    "label": "eClinicalMedicine",
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104207"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42890411/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13673054/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02446405",
+    "url": "https://clinicaltrials.gov/study/NCT02446405"
+   },
+   {
+    "label": "Economic analysis supplement",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2589537026004608-mmc1.docx"
+   }
+  ]
+ },
+ {
+  "id": "paper-lucape-lutetium-psma-capecitabine-phase-ia-ejnmmi-2026",
+  "kind": "paper",
+  "name": "Lutetium-177-PSMA I&T (Lu-PSMA) with radiosensitising capecitabine in patients with metastatic castration-resistant prostate cancer (mCRPC): results of phase Ia study.",
+  "asOf": "2026-12-11",
+  "pmid": "42315637",
+  "journal": "European journal of nuclear medicine and molecular imaging",
+  "year": 2026,
+  "doi": "10.1007/s00259-026-08006-x",
+  "authors": "Leslie C, Al-Ogaili Z, Oh L, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "lu177-psma-it",
+   "capecitabine"
+  ],
+  "targets": [
+   "psma"
+  ],
+  "technologies": [
+   "psma-pet"
+  ],
+  "participants": 12,
+  "analysisTiming": {
+   "dataCutoff": "2025-12-08"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Recruited",
+    "n": 16,
+    "excluded": [
+     {
+      "reason": "Withdrew before starting treatment",
+      "n": 2
+     },
+     {
+      "reason": "Did not meet screening criteria",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "stage": "Treated and included in the safety analysis",
+    "n": 12
+   }
+  ],
+  "tldr": "Twelve men with previously treated metastatic castration-resistant prostate cancer received the LuCape combination in a phase Ia dose-escalation study.",
+  "summary": "The study used PSMA and FDG PET to select patients for lutetium-177 PSMA I&T plus capecitabine. The investigators assessed dose-limiting toxicity during the first cycle, recorded PSA and imaging response, and used Kaplan–Meier methods for progression and survival.",
+  "findings": [
+   "No dose-limiting toxicities were reported at the tested dose levels. All treated participants had an adverse event, and 25% had an event of grade 3 or higher.",
+   "Six of 12 participants had a PSA decline of at least 50%, and repeat testing confirmed five of those responses. There was one partial radiologic response."
+  ],
+  "caveats": [
+   "This dose-escalation report combines all tested dose levels in a small, single-arm cohort. It cannot establish whether capecitabine improved outcomes compared with lutetium-177 PSMA I&T alone.",
+   "The Safety and Treatment response paragraphs give different death counts. The supplementary overall survival figure agrees with the Treatment response count."
+  ],
+  "links": [
+   {
+    "label": "European Journal of Nuclear Medicine and Molecular Imaging",
+    "url": "https://doi.org/10.1007/s00259-026-08006-x"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42315637/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526046/"
+   },
+   {
+    "label": "Australian New Zealand trial registration",
+    "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=386489&isReview=true"
+   },
+   {
+    "label": "Trial appendix",
+    "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00259-026-08006-x/MediaObjects/259_2026_8006_MOESM1_ESM.pdf"
+   }
+  ]
+ },
+ {
+  "id": "paper-goteborg-screening-22-year-outcomes-jurol-2022",
+  "kind": "paper",
+  "name": "Results from 22 years of Followup in the Göteborg Randomized Population-Based Prostate Cancer Screening Trial.",
+  "asOf": "2026-12-11",
+  "pmid": "35422134",
+  "journal": "The Journal of urology",
+  "year": 2022,
+  "doi": "10.1097/JU.0000000000002696",
+  "authors": "Frånlund M, Månsson M, Godtman RA, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "cancers": [
+   "prostate"
+  ],
+  "trials": [
+   "erspc"
+  ],
+  "participants": 19894,
+  "analysisTiming": {
+   "dataCutoff": "2016-12-31"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 20000
+   },
+   {
+    "stage": "Eligible after exclusions",
+    "n": 19894
+   }
+  ],
+  "cohortOverlap": [
+   {
+    "paper": "European Randomized Study of Screening for Prostate Cancer, 23-year follow-up",
+    "paperId": "paper-erspc-twenty-three-year-follow-up-nejm-2025",
+    "note": "The Göteborg trial became the Swedish section of ERSPC in 1996. This report and the pooled publication are overlapping evidence."
+   }
+  ],
+  "tldr": "In Göteborg, inviting men to regular PSA screening increased prostate cancer diagnoses and reduced deaths from prostate cancer over long follow-up.",
+  "summary": "Men in Göteborg were randomized to biennial PSA invitations or no organized invitation. Men in the control group could still have opportunistic PSA testing. Linked registries captured diagnoses and vital status. An independent committee blinded to group allocation determined causes of death.",
+  "findings": [
+   "By 22 years, 1528 of 9945 men assigned to screening and 1124 of 9949 controls were diagnosed with prostate cancer. There were 112 versus 158 deaths from prostate cancer, with a mortality rate ratio of 0.71 (95% CI 0.55 to 0.91).",
+   "Table 3 reports 217 invitations and 9 excess diagnoses per prostate cancer death prevented at 22 years. The abstract gives 221 invitations."
+  ],
+  "caveats": [
+   "Attendance comparisons within the screening arm are observational. The invitation comparison reflects local screening ages, biopsy thresholds and opportunistic PSA use.",
+   "This trial contributed to the Swedish part of ERSPC, so its results overlap with the pooled ERSPC report."
+  ],
+  "links": [
+   {
+    "label": "Journal of Urology",
+    "url": "https://doi.org/10.1097/JU.0000000000002696"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35422134/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9275849/"
+   }
+  ]
+ },
+ {
+  "id": "paper-rtog0126-decipher-genomic-classifier-ijrobp-2023",
+  "kind": "paper",
+  "name": "Genomic Classifier Performance in Intermediate-Risk Prostate Cancer: Results From NRG Oncology/RTOG 0126 Randomized Phase 3 Trial.",
+  "asOf": "2026-12-11",
+  "pmid": "37137444",
+  "journal": "International journal of radiation oncology, biology, physics",
+  "year": 2023,
+  "doi": "10.1016/j.ijrobp.2023.04.010",
+  "authors": "Spratt DE, Liu VYT, Michalski J, et al.",
+  "paperType": "rct",
+  "studyRole": "biomarker-substudy",
+  "cancers": [
+   "prostate",
+   "prostate-intermediate-risk"
+  ],
+  "related": [
+   "decipher-prostate"
+  ],
+  "participants": 215,
+  "sampleFlow": [
+   {
+    "stage": "Randomized in parent trial",
+    "n": 1532
+   },
+   {
+    "stage": "Trial eligible and analyzable",
+    "n": 1499
+   },
+   {
+    "stage": "Archived biopsy available",
+    "n": 847
+   },
+   {
+    "stage": "Genomic classifier score available",
+    "n": 449
+   },
+   {
+    "stage": "Passed genomic assay quality control",
+    "n": 215
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Decipher 22-gene genomic classifier",
+    "method": "RNA oligonucleotide microarray and a locked genomic classifier",
+    "specimen": "Pretreatment formalin-fixed, paraffin-embedded prostate biopsy",
+    "sampling": "Central pathology selected the highest-grade tumour focus for microdissection.",
+    "panelSize": 22,
+    "cutoffBasis": "established",
+    "positivity": "Commercial categories use cut points of 0.45 and 0.60. Archival tissue analyses use separate cut points of 0.27 and 0.40."
+   }
+  ],
+  "tldr": "The Decipher score was associated with progression risk among trial participants with a usable pretreatment biopsy.",
+  "summary": "This ancillary study used archived biopsies from a randomized trial of standard versus dose-escalated external beam radiation without androgen deprivation. Central pathology selected the highest-grade focus. The investigators adjusted Fine–Gray or Cox models for the original trial stratification factors and accounted for assigned dose.",
+  "findings": [
+   "Among 215 patients whose samples passed assay quality control, the adjusted subdistribution hazard ratio for the progression composite was 1.12 (95% CI 1.00 to 1.26) per 0.1 increase in the genomic score.",
+   "At ten years, estimated distant metastasis incidence was 4% in the low genomic risk group and 16% in the high genomic risk group."
+  ],
+  "caveats": [
+   "The analysis used a subset of the randomized cohort with usable archived specimens. The dose interaction was exploratory, used small strata, and had no multiple-testing adjustment.",
+   "The original treatment assignment compared radiation doses. Both groups received radiation without androgen deprivation."
+  ],
+  "links": [
+   {
+    "label": "International Journal of Radiation Oncology, Biology, Physics",
+    "url": "https://doi.org/10.1016/j.ijrobp.2023.04.010"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37137444/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949135/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00033631",
+    "url": "https://clinicaltrials.gov/study/NCT00033631"
+   },
+   {
+    "label": "Erratum on online supplement",
+    "url": "https://doi.org/10.1016/j.ijrobp.2024.08.044"
+   }
+  ]
  }
 ]

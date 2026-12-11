@@ -13,6 +13,7 @@ const followUpPmids = new Set([
   "39413377", "39266383", "38261983", "38043558", "36353661",
   "41198235", "39262180", "41349040", "40854410", "37866028",
   "38814624", "40680993", "42941658", "41160819", "40332939",
+  "35422134", "42080884", "42890411", "37137444", "42315637",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -51,6 +52,63 @@ describe("prostate papers read in full", () => {
     expect(kinds("33634707").some(r => r.kind === "diagnostic-accuracy" && r.measures.some(m => m.percentRange))).toBe(true);
     expect(kinds("39839782").some(r => r.kind === "pharmacokinetics" && r.parameter === "absorbed-dose")).toBe(true);
     expect(kinds("35598359").some(r => r.kind === "adverse-event-table" && r.events.some(e => e.counts.some(c => c.exposureRate)))).toBe(true);
+  });
+
+  it("distinguishes screening invitations and excess diagnoses per prostate cancer death prevented", () => {
+    const erSPC = byPmid("41160819").reportedResults?.filter(r => r.kind === "number-needed");
+    expect(erSPC).toHaveLength(10);
+    expect(erSPC).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        action: "invite", estimate: 456, horizon: { value: 23, unit: "years" },
+        confidenceInterval: { levelPercent: 95, lower: 306, upper: 943 },
+      }),
+      expect.objectContaining({
+        action: "diagnose", estimate: 73, horizon: { value: 9, unit: "years" },
+        confidenceInterval: { levelPercent: 95, lower: 34, upper: 567 },
+      }),
+    ]));
+    const goteborg = byPmid("35422134");
+    const screening = goteborg.reportedResults?.filter(r => r.kind === "number-needed");
+    expect(screening).toHaveLength(6);
+    expect(screening).toContainEqual(expect.objectContaining({
+      action: "invite", estimate: 217, horizon: { value: 22, unit: "years" },
+      sourceConflict: expect.objectContaining({ location: "Abstract", text: expect.stringContaining("221") }),
+    }));
+    expect(screening?.find(r => r.action === "diagnose")?.confidenceInterval).toBeUndefined();
+    expect(goteborg.cohortOverlap?.[0].paperId).toBe(byPmid("41160819").id);
+  });
+
+  it("keeps MRI test performance on its published scale and by scan protocol", () => {
+    const results = byPmid("42080884").reportedResults?.filter(r => r.kind === "diagnostic-accuracy");
+    expect(results).toHaveLength(40);
+    expect(results).toContainEqual(expect.objectContaining({
+      population: expect.stringContaining("biparametric MRI"),
+      threshold: "PRECISE ≥ 4",
+      referenceStandard: "Histopathology at the subsequent biopsy without intervening MRI",
+      measures: expect.arrayContaining([{
+        measure: "sensitivity", proportion: 0.56, confidenceInterval: { levelPercent: 95, lower: 0.30, upper: 0.80 },
+      }]),
+    }));
+  });
+
+  it("retains patient-reported utility, modeled costs, and safety attribution separately", () => {
+    const economics = byPmid("42890411").reportedResults;
+    expect(economics).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        endpointType: "patient-reported",
+        patientReported: expect.objectContaining({ instrument: "EQ-5D-5L", meaningfulChange: { points: 0.03, direction: "either" } }),
+      }),
+      expect.objectContaining({
+        endpoint: "Incremental cost-effectiveness ratio per quality-adjusted life-year",
+        groups: [expect.objectContaining({ summary: { statistic: "model-estimate", value: 835580 } })],
+      }),
+    ]));
+    const harms = byPmid("42315637").reportedResults?.filter(r => r.kind === "adverse-event-table");
+    expect(harms).toHaveLength(2);
+    const pain = (attribution: "any-cause" | "treatment-related") =>
+      harms?.find(r => r.attribution === attribution)?.events.find(e => e.term === "Pain" && !e.adverseEventGrade)?.counts[0];
+    expect(pain("any-cause")).toMatchObject({ n: 12, percent: 100 });
+    expect(pain("treatment-related")).toMatchObject({ n: 2, percent: 17 });
   });
 
   it("keeps one comparison's design off a platform trial's record", () => {

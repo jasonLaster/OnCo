@@ -123,6 +123,13 @@ export const DIMENSIONS = {
   ageBand: ["under-70", "70-or-older"],
   // Breast local treatment. Separate planned surgery from pathology known only after it.
   breastProcedure: ["planning", "conservation", "mastectomy"],
+  /** Operation being discussed on the affected side. Contralateral surgery is a separate decision. */
+  mastectomyType: ["nipple-sparing", "skin-sparing", "total-simple", "breast-conserving"],
+  /** Clinical or imaging involvement takes precedence over distance. Middle band is >1 through 2 cm. */
+  tumourToNippleDistance: ["up-to-1cm", "1-to-2cm", "over-2cm", "nipple-involved"],
+  nippleMargin: ["negative", "positive", "not-assessed"],
+  breastFocality: ["unifocal", "multifocal-multicentric"],
+  contralateralRisk: ["average", "germline-brca-or-high-risk"],
   /** Whether clear margins, acceptable shape and planned radiotherapy are feasible together. */
   conservationWithRt: ["feasible", "unsuitable"],
   /** How nodal disease was found matters even at the same node count. Sentinel values follow a clinically negative axilla. */
@@ -374,6 +381,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   rectalStageIIIPreop: { cancers: COLORECTAL },
   ageBand: { cancers: "all", exhaustive: true },
   breastProcedure: { cancers: BREAST },
+  mastectomyType: { cancers: BREAST },
+  tumourToNippleDistance: { cancers: BREAST },
+  nippleMargin: { cancers: BREAST },
+  breastFocality: { cancers: BREAST },
+  contralateralRisk: { cancers: BREAST },
   conservationWithRt: { cancers: BREAST },
   axillaryFinding: { cancers: BREAST },
   breastRtOmission: { cancers: BREAST },

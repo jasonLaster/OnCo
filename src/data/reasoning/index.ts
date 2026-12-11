@@ -7,6 +7,7 @@ import {
   ArgumentGraph, cancerParentsFrom, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
+import { mastectomyType } from "./mastectomy-type";
 import { breastSurgery } from "./breast-surgery";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
@@ -60,6 +61,7 @@ export const namedSlices = [
   ["dlbcl-treatment", dlbclTreatment],
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
+  ["mastectomy-type", mastectomyType],
 ] as const;
 
 const slices = namedSlices.map(([, slice]) => slice);

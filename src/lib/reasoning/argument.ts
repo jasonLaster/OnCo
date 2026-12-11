@@ -38,6 +38,8 @@ export const ENDPOINTS = [
   "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
   // Appended for the HER2-positive residual slice: KATHERINE reports the brain as the site of first recurrence.
   "cns-recurrence",
+  // Local events in the retained nipple are a subset of local recurrences. Regional events extend beyond the breast.
+  "nipple-areola-recurrence", "locoregional-recurrence", "contralateral-breast-cancer", "reconstruction-complication",
   // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
   // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
   // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
@@ -130,6 +132,8 @@ export const cohortParents = (c: Cohort | undefined): string[] =>
  */
 export const INFERENCES = [
   "randomized-comparison", "randomized-subgroup", "single-arm", "observational-comparison", "prognostic-association",
+  // Selected surgical series and syntheses of nonrandomised studies start low even for a reported rate.
+  "observational-rate", "systematic-review",
   "cross-trial", "surrogate", "rate-description", "guideline", "regulatory",
 ] as const;
 

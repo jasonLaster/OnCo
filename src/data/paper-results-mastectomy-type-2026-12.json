@@ -1,0 +1,760 @@
+{
+ "27898991": [
+  {
+   "id": "mst-cochrane-os",
+   "cohort": "mst-cochrane",
+   "population": "Two cohorts comparing nipple and skin preservation in the Cochrane review",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Nipple-sparing mastectomy",
+   "referenceGroup": "Skin-sparing mastectomy",
+   "estimate": 0.7,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "lower": 0.28,
+    "upper": 1.73,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For overall survival, the hazard ratio (HR) for NSM compared to SSM was 0.70 (95% CI 0.28 to 1.73; 2 studies; 781 participants) and the HR for NSM compared to MRM was 0.72 (95% CI 0.46 to 1.13; 2 studies, 1202 participants)."
+   }
+  }
+ ],
+ "20224371": [
+  {
+   "id": "mst-skin-local",
+   "cohort": "mst-skin",
+   "population": "Seven observational studies of skin preservation with immediate reconstruction versus conventional mastectomy without reconstruction",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Skin-sparing mastectomy",
+   "referenceGroup": "Non-skin-sparing mastectomy",
+   "estimate": 1.25,
+   "measure": "odds-ratio",
+   "confidenceInterval": {
+    "lower": 0.81,
+    "upper": 1.94,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There was no significant difference in local recurrence between the SSM versus NSSM groups (7 studies, 3436 patients, 6.2% vs. 4.0%, odds ratio = 1.25, 95% CI: 0.81-1.94) and there was no significant heterogeneity between the studies."
+   }
+  }
+ ],
+ "42252358": [
+  {
+   "id": "mst-review-local",
+   "cohort": "mst-review-long",
+   "population": "Patients followed for ten years after nipple-sparing surgery in the updated systematic review",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "percent": 15.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with 10 years of follow-up (n = 391), OS was 82.0% (80.9-93.2%), DFS 60.7% (58.8-62.7%), LR 15.1% (13.9-16.2%), and NACR 1.1% (1.0-1.1%)."
+   }
+  },
+  {
+   "id": "mst-review-nipple",
+   "cohort": "mst-review-long",
+   "population": "Patients followed for ten years after nipple-sparing surgery in the updated systematic review",
+   "endpoint": "Recurrence in the nipple-areola complex",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "percent": 1.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with 10 years of follow-up (n = 391), OS was 82.0% (80.9-93.2%), DFS 60.7% (58.8-62.7%), LR 15.1% (13.9-16.2%), and NACR 1.1% (1.0-1.1%)."
+   }
+  }
+ ],
+ "30225833": [
+  {
+   "id": "mst-milan-local",
+   "cohort": "mst-milan-invasive",
+   "population": "Women with invasive cancer in the Milan nipple-sparing series",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "numerator": 91,
+     "denominator": 1711
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 94 months (interquartile range 70-117), 91/1711 (5.3%) patients with invasive cancer had local recurrence (4.8% invasive disease, 0.5% in situ disease), and 11/278 (4.0%) patients with in situ disease had local recurrence (1.8% invasive disease, 2.2% in situ disease)."
+   }
+  }
+ ],
+ "31461141": [
+  {
+   "id": "mst-asan-nipple",
+   "cohort": "mst-asan",
+   "population": "Invasive cancer treated with nipple preservation and immediate reconstruction without neoadjuvant systemic treatment at Asan",
+   "endpoint": "Recurrence in the nipple-areola complex",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "percent": 3.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year cumulative incidence of cancer recurrence at the NAC was 3.5% (n = 34)."
+   },
+   "context": {
+    "text": "Among the 944 study patients (median age at diagnosis, 43 years [range, 23-67 years]) during a median follow-up of 85 months (range, 14-185 months), 39 cases (4.1%) of cancer recurrence at the NAC were identified as the first event after NSM."
+   }
+  },
+  {
+   "id": "mst-focality",
+   "cohort": "mst-asan",
+   "population": "Invasive cancer treated with nipple preservation and immediate reconstruction without neoadjuvant systemic treatment at Asan",
+   "endpoint": "Recurrence in the nipple-areola complex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "group": "Multifocal or multicentric",
+   "referenceGroup": "Unifocal",
+   "estimate": 3.309,
+   "measure": "hazard-ratio",
+   "timeOrigin": "surgery",
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "lower": 1.501,
+    "upper": 7.294,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In multivariate analyses, multifocality or multicentricity (hazard ratio [HR], 3.309; 95% CI, 1.501-7.294; P = .003), negative hormone receptor or ERBB2 (formerly HER2 or HER2/neu)-positive subtype (HR, 3.051; 95% CI, 1.194-7.796; P = .02), high histologic grade (HR, 2.641; 95% CI, 1.132-6.160; P = .03), and extensive intraductal component (HR, 3.338; 95% CI, 1.262-8.824; P = .02) were independently associated with cancer recurrence at the NAC after NSM."
+   }
+  }
+ ],
+ "33423119": [
+  {
+   "id": "mst-distance-local",
+   "cohort": "mst-matched",
+   "population": "Matched patients undergoing nipple-sparing mastectomy with immediate reconstruction, grouped by imaging distance",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "At most 1 cm",
+     "percent": 8.1
+    },
+    {
+     "group": "Over 1 cm",
+     "percent": 6.3
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.268
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There were no significant differences between groups with respect to the 5-year cumulative local recurrence (8.1% vs. 6.3%; p = 0.268), NAC recurrence (5.1% vs. 2.8%; p = 0.072), regional recurrence (2.0% vs. 3.6%; p = 0.125), or distant recurrence (5.9% vs. 4.8%; p = 0.480) rates."
+   },
+   "context": {
+    "text": "After propensity score matching, 495 patients with a TND ≤ 1 cm (group A) and 495 patients with a TND > 1 cm (group B) on imaging were selected to compare long-term oncologic outcomes."
+   }
+  },
+  {
+   "id": "mst-distance-nipple",
+   "cohort": "mst-matched",
+   "population": "Matched patients undergoing nipple-sparing mastectomy with immediate reconstruction, grouped by imaging distance",
+   "endpoint": "Recurrence in the nipple-areola complex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "At most 1 cm",
+     "percent": 5.1
+    },
+    {
+     "group": "Over 1 cm",
+     "percent": 2.8
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.072
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There were no significant differences between groups with respect to the 5-year cumulative local recurrence (8.1% vs. 6.3%; p = 0.268), NAC recurrence (5.1% vs. 2.8%; p = 0.072), regional recurrence (2.0% vs. 3.6%; p = 0.125), or distant recurrence (5.9% vs. 4.8%; p = 0.480) rates."
+   },
+   "context": {
+    "text": "After propensity score matching, 495 patients with a TND ≤ 1 cm (group A) and 495 patients with a TND > 1 cm (group B) on imaging were selected to compare long-term oncologic outcomes."
+   }
+  }
+ ],
+ "32209903": [
+  {
+   "id": "mst-pretreated-regional",
+   "cohort": "mst-pretreated",
+   "population": "Breasts reconstructed immediately after chemotherapy and nipple-sparing mastectomy",
+   "endpoint": "Locoregional recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "percent": 11
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year cumulative LRR and NR rates were 11.0% and 1.9%, respectively."
+   },
+   "context": {
+    "text": "A total of 310 breast cancer patients (319 breasts) who underwent NACT and NSM between February 2010 and November 2016 were retrospectively analyzed."
+   }
+  },
+  {
+   "id": "mst-pretreated-nipple",
+   "cohort": "mst-pretreated",
+   "population": "Breasts reconstructed immediately after chemotherapy and nipple-sparing mastectomy",
+   "endpoint": "Recurrence in the nipple-areola complex",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Nipple-sparing mastectomy",
+     "percent": 1.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year cumulative LRR and NR rates were 11.0% and 1.9%, respectively."
+   },
+   "context": {
+    "text": "A total of 310 breast cancer patients (319 breasts) who underwent NACT and NSM between February 2010 and November 2016 were retrospectively analyzed."
+   }
+  }
+ ],
+ "30907805": [
+  {
+   "id": "mst-mri-distance",
+   "cohort": "mst-mri",
+   "population": "Therapeutic procedures with MRI available to assess distance to the nipple",
+   "endpoint": "Locoregional recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "At most 2 cm",
+     "percent": 8.7
+    },
+    {
+     "group": "Over 2 cm",
+     "percent": 2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Tumor-to-nipple distance of 1 cm or less (25.0 percent versus 2.4 percent; p = 0.0031/p = 0.1129) and of 2 cm or less (8.7 percent versus 2.0 percent; p = 0.0218/p = 0.1345) trended to higher rates of locoregional recurrence."
+   },
+   "context": {
+    "text": "In all, 171 nipple-sparing mastectomies had magnetic resonance imaging available with which to assess tumor-to-nipple distance."
+   }
+  }
+ ],
+ "25811561": [
+  {
+   "id": "mst-explant",
+   "cohort": "mst-implant",
+   "population": "Immediate implant reconstructions after nipple-sparing mastectomy",
+   "endpoint": "Explantation",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Postoperative radiotherapy",
+   "referenceGroup": "No radiotherapy",
+   "estimate": 5.634,
+   "measure": "odds-ratio",
+   "confidenceInterval": {
+    "lower": 1.405,
+    "upper": 22.603,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Preoperative radiotherapy had a higher risk of total complications (p = 0.04; OR, 2.225; 95 percent CI, 1.040 to 4.758) and postoperative radiotherapy had a higher risk of explantation (p = 0.015; OR, 5.634; 95 percent CI, 1.405 to 22.603)."
+   }
+  }
+ ],
+ "28903167": [
+  {
+   "id": "mst-prevention",
+   "cohort": "mst-preventive",
+   "population": "BRCA carriers undergoing risk-reducing nipple-sparing procedures, counting only the prophylactic side",
+   "endpoint": "New ipsilateral breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Prophylactic NSM",
+     "events": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, observed versus expected events",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5838709/",
+    "text": "Using incidence rates from the BOADICEA model and from Chen and Parmigiani, we would have expected 21.8 and 22.1 new primary breast cancer events, respectively, had our patients not undergone prophylactic mastectomies, compared with 0 observed events in our study group (comparing observed number of events to expected number of events, P < .001; Table)."
+   },
+   "context": {
+    "text": "With median and mean follow-up of 34 and 56 months, respectively, no ipsilateral breast cancers occurred after prophylactic NSM."
+   }
+  }
+ ],
+ "33950173": [
+  {
+   "id": "mst-sweden",
+   "cohort": "mst-sweden",
+   "population": "Swedish national cohort with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.79,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "lower": 1.66,
+    "upper": 1.92,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After stepwise adjustment for all covariates, OS and BCSS were significantly worse after Mx-RT (hazard ratio [HR], 1.79; 95% CI, 1.66-1.92 and HR, 1.66; 95% CI, 1.45-1.90, respectively) and Mx+RT (HR, 1.24; 95% CI, 1.13-1.37 and HR, 1.26; 95% CI, 1.08-1.46, respectively) than after BCS+RT."
+   }
+  }
+ ],
+ "27344114": [
+  {
+   "id": "mst-dutch",
+   "cohort": "mst-dutch",
+   "population": "Dutch registry of invasive T1–2 N0–1 M0 disease",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Breast conservation with radiotherapy",
+   "referenceGroup": "Mastectomy",
+   "estimate": 0.81,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "lower": 0.78,
+    "upper": 0.85
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For both unadjusted and adjusted analysis accounting for various confounding factors, breast-conserving surgery plus radiotherapy was significantly associated with improved 10 year overall survival in the whole cohort overall compared with mastectomy (HR 0·51 [95% CI 0·49-0·53]; p<0·0001; adjusted HR 0·81 [0·78-0·85]; p<0·0001), and this improvement remained significant for all subgroups of different T and N stages of breast cancer."
+   }
+  }
+ ],
+ "29337092": [
+  {
+   "id": "mst-posh",
+   "cohort": "mst-posh",
+   "population": "Prospective UK cohort with invasive breast cancer diagnosed by age 40",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "group": "BRCA carriers",
+   "referenceGroup": "Non-carriers",
+   "estimate": 0.96,
+   "measure": "hazard-ratio",
+   "timeOrigin": "diagnosis",
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.22,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There was no significant difference in overall survival between BRCA-positive and BRCA-negative patients in multivariable analyses at any timepoint (at 2 years: 97·0% [95% CI 94·5-98·4] vs 96·6% [95·8-97·3]; at 5 years: 83·8% [79·3-87·5] vs 85·0% [83·5-86·4]; at 10 years: 73·4% [67·4-78·5] vs 70·1% [67·7-72·3]; hazard ratio [HR] 0·96 [95% CI 0·76-1·22]; p=0·76)."
+   },
+   "context": {
+    "text": "We did a prospective cohort study of female patients recruited from 127 hospitals in the UK aged 40 years or younger at first diagnosis (by histological confirmation) of invasive breast cancer."
+   }
+  }
+ ],
+ "34766244": [
+  {
+   "id": "mst-brca-local",
+   "cohort": "mst-brca",
+   "population": "Five cohorts of people with germline BRCA variants receiving conservation or mastectomy",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Breast-conserving therapy",
+   "referenceGroup": "Mastectomy",
+   "estimate": 3.838,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "lower": 2.376,
+    "upper": 6.201,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "BCT had a significant higher risk for local recurrence than M (HR 3.838, 95% CI = 2.376-6.201, p < 0.001). The pooled results revealed no significant impact of BCT on disease-free survival (DFS), metastasis-free survival (MFS), breast cancer-specific survival (BCSS) and overall survival (OS)."
+   }
+  }
+ ],
+ "34057990": [
+  {
+   "id": "mst-tnbc",
+   "cohort": "mst-tnbc",
+   "population": "Studies of surgery for triple-negative breast cancer",
+   "endpoint": "Locoregional recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Breast-conserving surgery",
+   "referenceGroup": "Mastectomy",
+   "estimate": 0.64,
+   "measure": "odds-ratio",
+   "confidenceInterval": {
+    "lower": 0.48,
+    "upper": 0.85
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The pooled OR for LRR was 0.64 (0.48 to 0.85; P = 0.002), indicating a statistically significantly lower odds of LRR among women who had BCS relative to mastectomy."
+   },
+   "context": {
+    "text": "Patients with smaller tumours were more likely to be selected for BCS (pooled odds ratio (OR) for T1 tumours 1.95, 95 per cent c.i."
+   }
+  }
+ ],
+ "42345010": [
+  {
+   "id": "mst-young",
+   "cohort": "mst-young",
+   "population": "Observational studies of stage I–III disease diagnosed at age 40 or younger",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Breast conservation with radiotherapy",
+   "referenceGroup": "Mastectomy",
+   "estimate": 0.99,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "lower": 0.88,
+    "upper": 1.1,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "OS showed no difference between BCT and mastectomy (pooled HR = 0.99, 95% CI: 0.88-1.10, I 2 = 54%)."
+   },
+   "context": {
+    "text": "Our review included 6 studies that compared OS between BCT and mastectomy in patients aged 40 years or younger diagnosed with stage I-III breast cancer."
+   }
+  }
+ ],
+ "39052262": [
+  {
+   "id": "mst-opposite",
+   "cohort": "mst-seer",
+   "population": "Matched SEER groups with unilateral stage 0–III disease",
+   "endpoint": "Contralateral breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Bilateral mastectomy",
+     "events": 97
+    },
+    {
+     "group": "Unilateral mastectomy",
+     "events": 728
+    },
+    {
+     "group": "Lumpectomy",
+     "events": 766
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "During the 20-year follow-up, there were 766 contralateral breast cancers observed in the lumpectomy group, 728 contralateral breast cancers in the unilateral mastectomy group, and 97 contralateral cancers in the bilateral mastectomy group."
+   },
+   "context": {
+    "text": "After matching, there were 36 028 women in each of the 3 treatment groups."
+   }
+  },
+  {
+   "id": "mst-mortality",
+   "cohort": "mst-seer",
+   "population": "Matched SEER groups with unilateral stage 0–III disease",
+   "endpoint": "Breast cancer mortality",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Observed during follow-up, crude percentages",
+   "groups": [
+    {
+     "group": "Bilateral mastectomy",
+     "percent": 8.5
+    },
+    {
+     "group": "Unilateral mastectomy",
+     "percent": 9.07
+    },
+    {
+     "group": "Lumpectomy",
+     "percent": 8.54
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Deaths from breast cancer totaled 3077 women (8.54%) in the lumpectomy group, 3269 women (9.07%) in the unilateral mastectomy group, and 3062 women (8.50%) in the bilateral mastectomy group."
+   },
+   "context": {
+    "text": "After matching, there were 36 028 women in each of the 3 treatment groups."
+   }
+  }
+ ],
+ "25182099": [
+  {
+   "id": "mst-california",
+   "cohort": "mst-california",
+   "population": "California registry, unilateral stage 0–III breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Bilateral mastectomy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.02,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "lower": 0.94,
+    "upper": 1.11,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There was no significant mortality difference compared with bilateral mastectomy (HR, 1.02 [95% CI, 0.94-1.11]; 10-year mortality, 18.8% [95% CI, 18.6%-19.0%])."
+   },
+   "context": {
+    "text": "Compared with breast-conserving surgery with radiation (10-year mortality, 16.8% [95% CI, 16.6%-17.1%]), unilateral mastectomy was associated with higher all-cause mortality (hazard ratio [HR], 1.35 [95% CI, 1.32-1.39]; 10-year mortality, 20.1% [95% CI, 19.9%-20.4%])."
+   }
+  }
+ ],
+ "36977292": [
+  {
+   "id": "mst-multiple",
+   "cohort": "mst-z11102",
+   "population": "Z11102 participants with two or three ipsilateral foci completing breast conservation",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Breast conservation with radiotherapy",
+     "percent": 3.1,
+     "confidenceInterval": {
+      "lower": 1.3,
+      "upper": 6.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 66.4 months (range, 1.3-90.6 months), six patients developed LR for an estimated 5-year cumulative incidence of LR of 3.1% (95% CI, 1.3 to 6.4)."
+   },
+   "context": {
+    "text": "Women age 40 years and older with two to three foci of biopsy-proven cN0-1 BC were eligible. Patients underwent lumpectomies with negative margins followed by whole breast radiation with boost to all lumpectomy beds."
+   }
+  }
+ ],
+ "40347973": [
+  {
+   "id": "mst-young-risk",
+   "cohort": "mst-bcy",
+   "population": "International retrospective cohort of BRCA carriers diagnosed by age 40 with stage I–III breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Risk-reducing mastectomy",
+   "referenceGroup": "No risk-reducing mastectomy",
+   "estimate": 0.65,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.78,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 8·2 years (IQR 4·7-12·8), RRM was associated with significantly better overall survival compared with no RRM (adjusted HR [aHR] 0·65, 95% CI 0·53-0·78; 20-year restricted mean overall survival time 17·89 years [95% CI 17·61-18·17] with RRM vs 16·65 years [16·38-16·92] without RRM)."
+   },
+   "context": {
+    "text": "The BRCA BCY Collaboration is an international, hospital-based, retrospective cohort study, conducted at 109 centres in five continents, including women harbouring germline BRCA1, BRCA2, or both, pathogenic or likely pathogenic variants and diagnosed with stage I-III invasive breast cancer at the age of 40 years or younger between Jan 1, 2000, and Dec 31, 2020."
+   }
+  }
+ ],
+ "41697510": [
+  {
+   "id": "mst-carrier-cpm",
+   "cohort": "mst-carrier-cpm",
+   "population": "BRCA carriers with primary breast cancer in cohorts reporting breast cancer-specific survival",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "group": "Contralateral risk-reducing mastectomy",
+   "referenceGroup": "No contralateral risk-reducing mastectomy",
+   "estimate": 0.601,
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "source": {
+    "section": "abstract",
+    "text": "BCSS (567 CRRM and 623 Non-CRRM patients), likewise demonstrated an advantage for the CRRM group (HR 0.601; P = 0.005)."
+   }
+  }
+ ],
+ "28361955": [
+  {
+   "id": "mst-direct",
+   "cohort": "mst-direct",
+   "population": "Early unilateral invasive breast cancer, prospective nonrandomised comparison",
+   "endpoint": "Deaths during follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Endoscopic NSM with immediate implant",
+     "numerator": 5,
+     "denominator": 157
+    },
+    {
+     "group": "Breast conservation with radiotherapy",
+     "numerator": 6,
+     "denominator": 189
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, before Figure 8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5374499/",
+    "text": "In the follow-up range from 52 months to 111 months (median follow-up time: 74 months) of all patients, distant recurrence in metastasis occurred in 7 cases of ENSM group, without local recurrence, but 5 deaths. Recurrent metastasis occurred in 9 cases of BCS group, including 6 cases of local recurrence, and 6 deaths."
+   },
+   "context": {
+    "text": "we made a prospective, non-randomized study reviewed a total of 346 cases of breast cancer from January 2007 to December 2011, including 189 cases of BCS and 157 cases of ENSM.",
+    "location": "Abstract, group sizes"
+   }
+  }
+ ]
+}

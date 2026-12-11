@@ -1,0 +1,174 @@
+import { describe, expect, it } from "vitest";
+import type { PaperResult } from "@/lib/paper-result";
+import { auditYield, impactOf, topBackfill, type PaperMeta, type YieldInputs } from "./ingestion-yield";
+
+/**
+ * The extraction-yield audit, on small synthetic corpora, so each checklist item and each wiring step is pinned
+ * independently of the real data. The last block runs it on the real corpus and holds the pilot papers to the lift
+ * that docs/INGESTION-WORKFLOW.md reports.
+ */
+
+const r = (o: Record<string, unknown>) => o as unknown as PaperResult;
+const SRC = { section: "abstract", text: "Median overall survival was 20 months (hazard ratio 0.7; 95% CI 0.5 to 0.9)." };
+const hr = (o: Record<string, unknown> = {}) =>
+  r({ kind: "relative-effect", measure: "hazard-ratio", endpoint: "Progression-free survival", value: 0.7, source: SRC, ...o });
+
+const empty = (o: Partial<YieldInputs> = {}): YieldInputs => ({ paperResults: {}, papers: [], claims: [], bindings: [], defeaters: [], cohorts: [], ...o });
+const trial = (pmid: string, o: Partial<PaperMeta> = {}): PaperMeta => ({ pmid, paperType: "rct", trials: ["t1"], registrations: ["NCT01234567"], ...o });
+const only = (inputs: YieldInputs, pmid = "1") => auditYield(inputs).papers.find(p => p.pmid === pmid)!;
+const item = (p: ReturnType<typeof only>, id: string) => p.items.find(i => i.id === id)!;
+
+describe("extraction checklist", () => {
+  it("scores a bare hazard ratio low: nothing but the number", () => {
+    const p = only(empty({ paperResults: { "1": [hr()] }, papers: [trial("1")] }));
+    expect(item(p, "primary-efficacy").score).toBeCloseTo(0.4);
+    expect(item(p, "survival").score).toBe(0);
+    expect(item(p, "safety").score).toBe(0);
+    expect(p.score).toBeLessThan(35);
+    expect(p.gaps.join(" ")).toMatch(/no overall survival result/);
+  });
+
+  it("credits an interval and a test on the primary efficacy result", () => {
+    const rich = hr({ analysis: "primary", confidenceInterval: { lower: 0.5, upper: 0.9, levelPercent: 95 }, hypothesisTest: { pValue: 0.01 } });
+    const p = only(empty({ paperResults: { "1": [rich] }, papers: [trial("1")] }));
+    expect(item(p, "primary-efficacy").score).toBe(1);
+  });
+
+  it("caps the primary item when the result has no verbatim span", () => {
+    const noSpan = hr({ analysis: "primary", confidenceInterval: { lower: 0.5, upper: 0.9, levelPercent: 95 }, hypothesisTest: { pValue: 0.01 }, source: { section: "abstract", text: " " } });
+    const p = only(empty({ paperResults: { "1": [noSpan] }, papers: [trial("1")] }));
+    expect(item(p, "primary-efficacy").score).toBeCloseTo(0.4);
+    expect(item(p, "primary-efficacy").missing).toContain("no verbatim source span");
+  });
+
+  it("asks for overall survival, harms and subgroups only of a trial paper that reports efficacy", () => {
+    const patientReported = r({ kind: "observed-proportion", endpoint: "Quality of life", endpointType: "patient-reported", source: SRC });
+    const p = only(empty({ paperResults: { "1": [patientReported] }, papers: [trial("1")] }));
+    for (const id of ["survival", "safety", "subgroup"]) expect(item(p, id).applicable).toBe(false);
+    const cohortStudy = only(empty({ paperResults: { "1": [hr()] }, papers: [{ pmid: "1", paperType: "cohort-study" }] }));
+    for (const id of ["survival", "safety", "subgroup"]) expect(item(cohortStudy, id).applicable).toBe(false);
+  });
+
+  it("scores survival and safety when the results are there", () => {
+    const os = hr({ endpoint: "Overall survival", maturity: { final: true } });
+    const ae = r({ kind: "observed-proportion", endpoint: "Grade 3 or higher adverse events", endpointType: "safety", source: SRC });
+    const p = only(empty({ paperResults: { "1": [hr(), os, ae] }, papers: [trial("1")] }));
+    expect(item(p, "survival").score).toBe(1);
+    expect(item(p, "safety").score).toBe(1);
+  });
+
+  it("gives half credit for a stated effect modification and full credit for a tested interaction", () => {
+    const stated = r({ kind: "effect-modification-claim", endpoint: "Progression-free survival", source: SRC });
+    const tested = r({ kind: "interaction-test", endpoint: "Progression-free survival", source: SRC });
+    const withStated = only(empty({ paperResults: { "1": [hr(), stated] }, papers: [trial("1")] }));
+    const withTested = only(empty({ paperResults: { "1": [hr(), tested] }, papers: [trial("1")] }));
+    expect(item(withStated, "subgroup").score).toBeCloseTo(0.6);
+    expect(item(withTested, "subgroup").score).toBe(1);
+  });
+
+  it("types time origins only where a result is timed, and counts honest not-stated as missing", () => {
+    const p = only(empty({ paperResults: { "1": [hr({ timeOrigin: "not-stated" }), hr({ timeOrigin: "randomization" })] }, papers: [trial("1")] }));
+    expect(item(p, "typing").applicable).toBe(true);
+    expect(item(p, "typing").score).toBeCloseTo(0.5);
+  });
+});
+
+describe("supersession", () => {
+  const older = trial("1", { studyRole: "primary-report", year: 2019 });
+  const newer = trial("2", { studyRole: "updated-analysis", year: 2023 });
+  const os = (extra: Record<string, unknown> = {}) => hr({ endpoint: "Overall survival", ...extra });
+
+  it("is not owed by a trial's only paper", () => {
+    const p = only(empty({ paperResults: { "1": [os()] }, papers: [older] }));
+    expect(item(p, "supersession").applicable).toBe(false);
+  });
+
+  it("is owed when another cut reports the same endpoint family, and met by a supersedes edge", () => {
+    const base = { papers: [older, newer] };
+    const bare = empty({ ...base, paperResults: { "1": [os({ id: "a" })], "2": [os({ id: "b" })] } });
+    expect(item(only(bare, "2"), "supersession")).toMatchObject({ applicable: true, score: 0 });
+    const chained = empty({ ...base, paperResults: { "1": [os({ id: "a" })], "2": [os({ id: "b", supersedes: "a" })] } });
+    expect(item(only(chained, "2"), "supersession").score).toBe(1);
+    expect(item(only(chained, "1"), "supersession").score).toBe(1);
+  });
+
+  it("does not treat a PFS paper and a later OS paper as cuts of each other", () => {
+    const pfs = hr({ id: "a", endpoint: "Progression-free survival" });
+    const p = only(empty({ papers: [older, newer], paperResults: { "1": [pfs], "2": [os({ id: "b" })] } }));
+    expect(item(p, "supersession").applicable).toBe(false);
+  });
+});
+
+describe("wiring", () => {
+  const rich = hr({ id: "hr-1", analysis: "primary", cohort: "c1", confidenceInterval: { lower: 0.5, upper: 0.9, levelPercent: 95 }, hypothesisTest: { pValue: 0.01 } });
+  const inputs = (o: Partial<YieldInputs> = {}) => empty({ paperResults: { "1": [rich] }, papers: [trial("1")], cohorts: [{ id: "c1", n: 100, trial: "t1" }], ...o });
+
+  it("lifts the score as a result gains an id, a binding and a citation", () => {
+    const unbound = only(inputs());
+    const bound = only(inputs({ bindings: [{ result: "hr-1" }] }));
+    const cited = only(inputs({ bindings: [{ result: "hr-1" }], claims: [{ id: "k", evidence: [{ result: "hr-1" }] }] }));
+    expect(unbound.wiring).toBeCloseTo(33.3, 0);
+    expect(bound.wiring).toBeCloseTo(66.7, 0);
+    expect(cited.wiring).toBe(100);
+    expect(cited.score).toBeGreaterThan(bound.score);
+    expect(bound.score).toBeGreaterThan(unbound.score);
+  });
+
+  it("counts a result with no id as unciteable debt", () => {
+    const report = auditYield(inputs({ paperResults: { "1": [hr(), rich] } }));
+    expect(report.debt.noId).toBe(1);
+    expect(report.debt.idNotBound).toBe(1);
+    const wired = auditYield(inputs({ bindings: [{ result: "hr-1" }] }));
+    expect(wired.debt).toMatchObject({ idNotBound: 0, boundNotCited: 1 });
+  });
+
+  it("credits a defeater aimed at a claim that cites the result", () => {
+    const base = inputs({ bindings: [{ result: "hr-1" }], claims: [{ id: "k", evidence: [{ result: "hr-1" }] }] });
+    expect(item(only(base), "defeaters").score).toBe(0);
+    const defeated = { ...base, defeaters: [{ target: { claim: "k" } }] };
+    expect(item(only(defeated), "defeaters").score).toBe(1);
+  });
+});
+
+describe("ranking", () => {
+  it("puts a well-linked, thin trial report ahead of a thin, unlinked one", () => {
+    const report = auditYield(empty({
+      paperResults: { "1": [hr()], "2": [hr()] },
+      papers: [trial("1", { degree: 40 }), trial("2", { degree: 0, trials: [] })],
+    }));
+    const top = topBackfill(report, 2);
+    expect(top.map(p => p.pmid)).toEqual(["1", "2"]);
+    expect(top[0].backfillValue).toBeGreaterThan(top[1].backfillValue);
+  });
+
+  it("lists trial papers with no extracted result at all", () => {
+    const report = auditYield(empty({ paperResults: { "1": [hr()] }, papers: [trial("1"), trial("9")] }));
+    expect(report.unextractedTrialPapers.map(p => p.pmid)).toEqual(["9"]);
+  });
+
+  it("weighs impact by inbound links, trial reports, primary reports and citing claims", () => {
+    expect(impactOf(undefined, 0)).toBe(0);
+    expect(impactOf(trial("1", { degree: 5, studyRole: "primary-report" }), 2)).toBe(5 + 25 + 10 + 6);
+  });
+});
+
+describe("the real corpus", () => {
+  it("holds the papers of the December 2026 ingestion pilot to the yield their backfill reached", async () => {
+    const { corpusYieldReport } = await import("./ingestion-corpus");
+    const report = corpusYieldReport();
+    const floors: Record<string, number> = {
+      "38422473": 80, // ASCENT final analysis, ingested new
+      "37966841": 80, // KEYNOTE-522 Asia subgroup, ingested new
+      "33278935": 70, // KEYNOTE-355, backfilled from 45
+      "30335131": 60, // GeparSixto, backfilled from 13
+      "32053137": 60, // I-SPY2 pembrolizumab, backfilled from 12
+    };
+    for (const [pmid, floor] of Object.entries(floors)) {
+      const p = report.papers.find(x => x.pmid === pmid);
+      expect(p, `PMID ${pmid} has extracted results`).toBeDefined();
+      expect(p!.score, `PMID ${pmid}`).toBeGreaterThanOrEqual(floor);
+      expect(p!.boundCount).toBeGreaterThan(0);
+      expect(p!.citedInClaimsCount).toBeGreaterThan(0);
+    }
+  }, 120_000);
+});

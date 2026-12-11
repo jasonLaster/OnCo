@@ -29,13 +29,14 @@ import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
 import { urothelialTreatment } from "./urothelial-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
+import { ingestionBackfill } from "./ingestion-backfill-2026-12";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-export const namedSlices = [
+const rawSlices = [
   ["tnbc-residual", tnbcResidual],
   ["metastatic-tnbc", metastaticTnbc],
   ["her2-residual", her2Residual],
@@ -61,6 +62,24 @@ export const namedSlices = [
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
 ] as const;
+
+/**
+ * A slice with what the article-ingestion rounds added to it (docs/INGESTION-WORKFLOW.md): the additions live in their
+ * own files so that a backfill never rewrites a slice's hand-built claims.
+ */
+function extend<S extends { claims: readonly unknown[]; defeaters: readonly unknown[]; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
+  const add = ingestionBackfill[name];
+  if (!add) return slice;
+  return {
+    ...slice,
+    claims: [...slice.claims, ...add.claims],
+    defeaters: [...slice.defeaters, ...add.defeaters],
+    bindings: [...slice.bindings, ...add.bindings],
+    cohorts: [...slice.cohorts, ...add.cohorts],
+  };
+}
+
+export const namedSlices = rawSlices.map(([name, slice]) => [name, extend(name, slice)] as const) as unknown as typeof rawSlices;
 
 const slices = namedSlices.map(([, slice]) => slice);
 

@@ -1,0 +1,1324 @@
+{
+ "38422473": [
+  {
+   "id": "ascent-final-pfs-hr-itt",
+   "cohort": "ascent-final-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer, intention-to-treat population (with or without baseline brain metastases)",
+   "groupBasis": "assigned-treatment",
+   "group": "Sacituzumab govitecan",
+   "referenceGroup": "Treatment of physician's choice chemotherapy",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.52
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nAnalysed": 529,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "number of previous chemotherapies",
+     "region"
+    ]
+   },
+   "maturity": {
+    "final": true,
+    "note": "Final preplanned analysis of the secondary end points"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "SG improved median PFS (SG, 4.8 months; TPC, 1.7 months; hazard ratio (HR), 0.41 [95% CI, 0.33 to 0.52])",
+    "location": "Results, ITT population"
+   },
+   "context": {
+    "text": "Patients (N = 529; SG, n = 267; TPC, n = 262; Table 118-20; Data Supplement, Figs S1 and S2) had median follow-ups of 11.2 months (SG; range, 0.3-30.8) and 6.3 months (TPC; range, 0-29.4).",
+    "location": "Results, Patients"
+   }
+  },
+  {
+   "id": "ascent-final-pfs-median-itt",
+   "cohort": "ascent-final-itt",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer, intention-to-treat population (with or without baseline brain metastases)",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "n": 267,
+     "median": 4.8
+    },
+    {
+     "group": "Treatment of physician's choice chemotherapy",
+     "n": 262,
+     "median": 1.7
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": true,
+    "note": "Final preplanned analysis of the secondary end points"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "SG improved median PFS (SG, 4.8 months; TPC, 1.7 months;"
+   },
+   "context": {
+    "text": "Patients (N = 529; SG, n = 267; TPC, n = 262;"
+   }
+  },
+  {
+   "id": "ascent-final-os-hr-itt",
+   "cohort": "ascent-final-itt",
+   "timeOrigin": "not-stated",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer, intention-to-treat population (with or without baseline brain metastases)",
+   "groupBasis": "assigned-treatment",
+   "group": "Sacituzumab govitecan",
+   "referenceGroup": "Treatment of physician's choice chemotherapy",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.63
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nAnalysed": 529,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "number of previous chemotherapies",
+     "region"
+    ]
+   },
+   "maturity": {
+    "final": true,
+    "note": "Final preplanned analysis of the secondary end points"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "median OS (SG, 11.8 months; TPC, 6.9 months; HR, 0.51 [95% CI, 0.42 to 0.63])"
+   },
+   "context": {
+    "text": "Patients (N = 529; SG, n = 267; TPC, n = 262; Table 118-20; Data Supplement, Figs S1 and S2) had median follow-ups of 11.2 months (SG; range, 0.3-30.8) and 6.3 months (TPC; range, 0-29.4).",
+    "location": "Results, Patients"
+   }
+  },
+  {
+   "id": "ascent-final-os-median-itt",
+   "cohort": "ascent-final-itt",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer, intention-to-treat population (with or without baseline brain metastases)",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "n": 267,
+     "median": 11.8
+    },
+    {
+     "group": "Treatment of physician's choice chemotherapy",
+     "n": 262,
+     "median": 6.9
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": true,
+    "note": "Final preplanned analysis of the secondary end points"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "median OS (SG, 11.8 months; TPC, 6.9 months;"
+   },
+   "context": {
+    "text": "Patients (N = 529; SG, n = 267; TPC, n = 262;"
+   }
+  },
+  {
+   "id": "ascent-final-os-trop2-interaction",
+   "cohort": "ascent-final-trop2-evaluable",
+   "timeOrigin": "not-stated",
+   "kind": "interaction-test",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer and known Trop-2 expression",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Sacituzumab govitecan versus treatment of physician's choice chemotherapy",
+   "modifier": "Trop-2 membrane H-score quartile",
+   "strata": [
+    "first quartile",
+    "second quartile",
+    "third quartile",
+    "fourth quartile"
+   ],
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Trop-2 membrane H-score quartile, in patients with known Trop-2 expression",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.054,
+    "relation": "equal",
+    "test": "type III Wald chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "interaction between treatment and Trop-2 H-score quartiles for OS was trending toward significance (P = .054; Data Supplement, Table S5)",
+    "location": "Results, Trop-2-evaluable population"
+   },
+   "context": {
+    "text": "Post hoc subgroup analyses were by Trop-2 expression and human epidermal growth factor receptor 2 (HER2) status in the ITT population. Membrane histochemical score (H-score) and percentage of membrane cells were used for Trop-2 membrane expression. Expression was determined using a validated immunohistochemistry (IHC) assay,17 categorized on the basis of numerical scores, and then divided into equally sized quartiles. Interaction between treatment and Trop-2 expression was assessed using the type III Wald chi-square test.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "ascent-final-pfs-trop2-interaction",
+   "cohort": "ascent-final-trop2-evaluable",
+   "timeOrigin": "not-stated",
+   "kind": "effect-modification-claim",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer and known Trop-2 expression",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Sacituzumab govitecan versus treatment of physician's choice chemotherapy",
+   "modifier": "Trop-2 membrane expression (H-score and percentage of membrane cells)",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "lowest Trop-2 quartile",
+    "highest Trop-2 quartile"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Trop-2 membrane H-score quartile, in patients with known Trop-2 expression",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "No significant interaction between treatment and Trop-2 expression was observed for PFS (range, P = .24 to 0.73).",
+    "location": "Results, Trop-2-evaluable population"
+   },
+   "context": {
+    "text": "Post hoc subgroup analyses were by Trop-2 expression and human epidermal growth factor receptor 2 (HER2) status in the ITT population. Membrane histochemical score (H-score) and percentage of membrane cells were used for Trop-2 membrane expression. Expression was determined using a validated immunohistochemistry (IHC) assay,17 categorized on the basis of numerical scores, and then divided into equally sized quartiles. Interaction between treatment and Trop-2 expression was assessed using the type III Wald chi-square test.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "ascent-final-pfs-her2-subgroups",
+   "cohort": "ascent-final-her2-evaluable",
+   "timeOrigin": "not-stated",
+   "kind": "effect-modification-claim",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer evaluable for HER2 status",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Sacituzumab govitecan versus treatment of physician's choice chemotherapy",
+   "modifier": "HER2 immunohistochemistry status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "HER2 IHC0",
+    "HER2-low"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Data Supplement, Table S2 and Fig S5",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "HER2 IHC0 or HER2-low (IHC1+, or IHC2+ and ISH-negative)",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "SG improved PFS and OS for both HER2 expression subgroups (Data Supplement, Table S2, Fig S5).",
+    "location": "Results, HER2-evaluable population"
+   },
+   "context": {
+    "text": "Limitations include the exploratory nature of the subgroup analyses, the relatively small number of patients in each subgroup, the use of archival tissue, and the lack of a prespecified analysis.",
+    "location": "Discussion"
+   }
+  },
+  {
+   "id": "ascent-final-os-her2-subgroups",
+   "cohort": "ascent-final-her2-evaluable",
+   "timeOrigin": "not-stated",
+   "kind": "effect-modification-claim",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer evaluable for HER2 status",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Sacituzumab govitecan versus treatment of physician's choice chemotherapy",
+   "modifier": "HER2 immunohistochemistry status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "HER2 IHC0",
+    "HER2-low"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Data Supplement, Table S2 and Fig S5",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "HER2 IHC0 or HER2-low (IHC1+, or IHC2+ and ISH-negative)",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "SG improved PFS and OS for both HER2 expression subgroups (Data Supplement, Table S2, Fig S5).",
+    "location": "Results, HER2-evaluable population"
+   },
+   "context": {
+    "text": "Limitations include the exploratory nature of the subgroup analyses, the relatively small number of patients in each subgroup, the use of archival tissue, and the lack of a prespecified analysis.",
+    "location": "Discussion"
+   }
+  },
+  {
+   "id": "ascent-final-discontinuation",
+   "cohort": "ascent-final-safety",
+   "timeOrigin": "not-stated",
+   "kind": "stated-comparison",
+   "endpoint": "Discontinuation of treatment because of adverse events",
+   "endpointType": "safety",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer who received at least one dose",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "n": 258
+    },
+    {
+     "group": "Treatment of physician's choice chemotherapy",
+     "n": 224
+    }
+   ],
+   "direction": "similar in both groups, at 5% or less",
+   "source": {
+    "section": "full-text",
+    "text": "Discontinuation rates (≤5%) were similar in both the groups.",
+    "location": "Results, Safety"
+   },
+   "context": {
+    "text": "The most frequent treatment-emergent adverse events (TEAEs), any grade, were the same as those in the previous analysis (safety population, N = 482; SG, n = 258; TPC, n = 224)."
+   }
+  },
+  {
+   "id": "ascent-final-grade3-neutropenia-sg",
+   "cohort": "ascent-final-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher neutropenia, treatment-emergent",
+   "endpointType": "safety",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer who received at least one dose of sacituzumab govitecan",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "percent": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "the most common SG grade ≥3 TEAEs were neutropenia (52%), diarrhea (12%), and leukopenia (11%).",
+    "location": "Discussion, restating the earlier analysis"
+   },
+   "context": {
+    "text": "The most frequent treatment-emergent adverse events (TEAEs), any grade, were the same as those in the previous analysis (safety population, N = 482; SG, n = 258; TPC, n = 224)."
+   }
+  },
+  {
+   "id": "ascent-final-grade3-diarrhea-sg",
+   "cohort": "ascent-final-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher diarrhea, treatment-emergent",
+   "endpointType": "safety",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer who received at least one dose of sacituzumab govitecan",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "percent": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "the most common SG grade ≥3 TEAEs were neutropenia (52%), diarrhea (12%), and leukopenia (11%).",
+    "location": "Discussion, restating the earlier analysis"
+   },
+   "context": {
+    "text": "The most frequent treatment-emergent adverse events (TEAEs), any grade, were the same as those in the previous analysis (safety population, N = 482; SG, n = 258; TPC, n = 224)."
+   }
+  },
+  {
+   "id": "ascent-final-grade3-leukopenia-sg",
+   "cohort": "ascent-final-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher leukopenia, treatment-emergent",
+   "endpointType": "safety",
+   "population": "Patients with relapsed or refractory metastatic triple-negative breast cancer who received at least one dose of sacituzumab govitecan",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "percent": 11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "the most common SG grade ≥3 TEAEs were neutropenia (52%), diarrhea (12%), and leukopenia (11%).",
+    "location": "Discussion, restating the earlier analysis"
+   },
+   "context": {
+    "text": "The most frequent treatment-emergent adverse events (TEAEs), any grade, were the same as those in the previous analysis (safety population, N = 482; SG, n = 258; TPC, n = 224)."
+   }
+  }
+ ],
+ "37966841": [
+  {
+   "id": "kn522-asia-pcr",
+   "cohort": "keynote-522-asia-pcr-analysis",
+   "kind": "observed-proportion",
+   "endpoint": "Pathologic complete response (ypT0/Tis ypN0)",
+   "endpointDefinition": "No primary tumor or carcinoma in situ, and no regional lymph node involvement, after neoadjuvant therapy",
+   "endpointType": "surrogate",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "At definitive surgery",
+   "analysis": "interim",
+   "missingData": "Patients without pCR data for any reason, or who received neoadjuvant chemotherapy not specified in the protocol, were counted as non-pCR",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 44,
+     "denominator": 75,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.7,
+      "upper": 69.9
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 20,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.4,
+      "upper": 54.8
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 18.7,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.7,
+     "upper": 35.4
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Pathologic complete response was achieved in 44 of 75 patients (58.7%; 95% CI, 46.7%-69.9%) in the pembrolizumab plus chemotherapy group and 20 of 50 patients (40.0%; 95% CI, 26.4%-54.8%) in the placebo plus chemotherapy group, for a treatment difference of 18.7% (95% CI, 0.7%-35.4%)"
+   },
+   "context": {
+    "text": "For pCR, the estimated treatment difference was based on the unstratified Miettinen and Nurminen method; patients without pCR data for any reason or who received neoadjuvant chemotherapy not specified in the protocol were counted as non-pCR.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "id": "kn522-asia-pcr-pdl1-positive",
+   "cohort": "keynote-522-asia-pcr-analysis",
+   "kind": "observed-proportion",
+   "endpoint": "Pathologic complete response (ypT0/Tis ypN0)",
+   "endpointType": "surrogate",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, PD-L1 combined positive score of 1 or higher",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or higher",
+    "basis": "measured-characteristic",
+    "containedIn": "Patients enrolled in East and Southeast Asia"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "At definitive surgery",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 35,
+     "denominator": 57,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 47.6,
+      "upper": 74.0
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 15,
+     "denominator": 36,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.5,
+      "upper": 59.2
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 19.7,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.2,
+     "upper": 39.0
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with PD-L1 CPS of 1 or higher, pCR was attained in 35 of 57 patients (61.4%; 95% CI, 47.6%-74.0%) in the pembrolizumab plus chemotherapy group and 15 of 36 patients (41.7%; 95% CI, 25.5%-59.2%) in the placebo plus chemotherapy group, for a treatment difference of 19.7% (95% CI, −1.2% to 39.0%)."
+   },
+   "context": {
+    "text": "For pCR, the estimated treatment difference was based on the unstratified Miettinen and Nurminen method; patients without pCR data for any reason or who received neoadjuvant chemotherapy not specified in the protocol were counted as non-pCR.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "id": "kn522-asia-pcr-pdl1-negative",
+   "cohort": "keynote-522-asia-pcr-analysis",
+   "kind": "observed-proportion",
+   "endpoint": "Pathologic complete response (ypT0/Tis ypN0)",
+   "endpointType": "surrogate",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, PD-L1 combined positive score below 1",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score below 1",
+    "basis": "measured-characteristic",
+    "containedIn": "Patients enrolled in East and Southeast Asia"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "At definitive surgery",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 9,
+     "denominator": 18
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 5,
+     "denominator": 14
+    }
+   ],
+   "difference": {
+    "percentagePoints": 14.3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -20.4,
+     "upper": 45.3
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with PD-L1 CPS less than 1, pCR was achieved in 9 of 18 patients (50.0%) in the pembrolizumab plus chemotherapy group and 5 of 14 patients (35.7%) in the placebo plus chemotherapy group, for a treatment difference of 14.3% (95% CI, −20.4% to 45.3%)."
+   },
+   "context": {
+    "text": "For pCR, the estimated treatment difference was based on the unstratified Miettinen and Nurminen method; patients without pCR data for any reason or who received neoadjuvant chemotherapy not specified in the protocol were counted as non-pCR.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "id": "kn522-asia-pcr-pdl1-consistency",
+   "cohort": "keynote-522-asia-pcr-analysis",
+   "timeOrigin": "not-stated",
+   "kind": "effect-modification-claim",
+   "endpoint": "Pathologic complete response (ypT0/Tis ypN0)",
+   "endpointType": "surrogate",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Pembrolizumab plus chemotherapy versus placebo plus chemotherapy",
+   "modifier": "PD-L1 combined positive score",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "PD-L1 combined positive score of 1 or higher",
+    "PD-L1 combined positive score below 1"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "numbersIn": "Figure 2B",
+   "source": {
+    "section": "abstract",
+    "text": "Pathologic complete response was 58.7% (95% CI, 46.7%-69.9%) with pembrolizumab plus chemotherapy and 40.0% (95% CI, 26.4%-54.8%) with placebo plus chemotherapy; benefit was observed regardless of PD-L1 status."
+   }
+  },
+  {
+   "id": "kn522-asia-efs-hr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "Time from randomization to disease progression that precluded definitive surgery, local or distant recurrence, a second primary cancer, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.17,
+    "upper": 0.71
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis 4; the global study was the unit powered, no alpha was assigned to this subgroup"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.8,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 30.4,
+     "upper": 46.9
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "(HR, 0.35; 95% CI, 0.17-0.71)",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "At the data cutoff date for the interim EFS and OS analyses (March 23, 2021), median time from randomization to data cutoff was 39.8 months (range, 30.4-46.9 months) in the pembrolizumab plus chemotherapy group and 40.8 months (range, 30.1-46.9 months) in the placebo plus chemotherapy group.",
+    "location": "Results, Patients"
+   }
+  },
+  {
+   "id": "kn522-asia-efs-events",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "observed-proportion",
+   "endpoint": "Event-free survival events",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "At the interim analysis, data cutoff March 23, 2021",
+   "analysis": "interim",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 13,
+     "denominator": 136
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 20,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "A total of 13 of 136 patients (9.6%) in the pembrolizumab plus chemotherapy group and 20 of 80 patients (25.0%) in the placebo plus chemotherapy group experienced an EFS event",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "The data cutoff date for the EFS and OS analyses (interim analysis 4) was March 23, 2021.",
+    "location": "Results, Efficacy"
+   }
+  },
+  {
+   "id": "kn522-asia-efs-36m",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "Time from randomization to disease progression that precluded definitive surgery, local or distant recurrence, a second primary cancer, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "n": 136,
+     "percent": 91.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.0,
+      "upper": 94.9
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "n": 80,
+     "percent": 77.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 66.3,
+      "upper": 85.0
+     }
+    }
+   ],
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Median event-free survival was not reached in either group"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "At 36 months, the EFS rate was 91.2% (95% CI, 85.0%-94.9%) in the pembrolizumab plus chemotherapy group and 77.2% (95% CI, 66.3%-85.0%) in the placebo plus chemotherapy group",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "A total of 13 of 136 patients (9.6%) in the pembrolizumab plus chemotherapy group and 20 of 80 patients (25.0%) in the placebo plus chemotherapy group experienced an EFS event (HR, 0.35; 95% CI, 0.17-0.71) (eTable 2 in Supplement 2; Figure 3A). The most common first EFS event in both treatment groups was distant recurrence, which occurred in 8 patients (5.9%) in the pembrolizumab plus chemotherapy group and 15 patients (18.8%) in the placebo plus chemotherapy group (eTable 2 in Supplement 2). Median EFS was not reached in either treatment group.",
+    "location": "Results, Efficacy"
+   }
+  },
+  {
+   "id": "kn522-asia-efs-36m-by-pcr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival in patients with a pathologic complete response",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, with a pathologic complete response (ypT0/Tis ypN0)",
+   "subgroup": {
+    "definition": "Pathologic complete response (ypT0/Tis ypN0) at surgery",
+    "basis": "observed-outcome",
+    "prespecified": true,
+    "containedIn": "Patients enrolled in East and Southeast Asia"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 100,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 100,
+      "upper": 100
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 94.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 79.6,
+      "upper": 98.6
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "text": "the 36-month EFS rate was 100% (95% CI, 100%-100%) in the pembrolizumab plus chemotherapy group, and 2 of 36 patients (5.6%) experienced an EFS event and the 36-month EFS rate was 94.4% (95% CI, 79.6%-98.6%) in the placebo plus chemotherapy group",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Event-free survival according to the outcome (yes or no) of pCR (ypT0/Tis ypN0) was a prespecified, nonrandomized, exploratory analysis.",
+    "location": "Results, Efficacy"
+   }
+  },
+  {
+   "id": "kn522-asia-efs-36m-no-pcr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival in patients without a pathologic complete response",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, without a pathologic complete response",
+   "subgroup": {
+    "definition": "No pathologic complete response (ypT0/Tis ypN0) at surgery",
+    "basis": "observed-outcome",
+    "prespecified": true,
+    "containedIn": "Patients enrolled in East and Southeast Asia"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 77.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64.1,
+      "upper": 86.7
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 62.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.6,
+      "upper": 75.3
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "text": "the 36-month EFS rate was 77.7% (95% CI, 64.1%-86.7%); 18 of 44 patients (40.9%) in the placebo plus chemotherapy group had an EFS event, and the 36-month EFS rate was 62.8% (95% CI, 46.6%-75.3%).",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Event-free survival according to the outcome (yes or no) of pCR (ypT0/Tis ypN0) was a prespecified, nonrandomized, exploratory analysis.",
+    "location": "Results, Efficacy"
+   }
+  },
+  {
+   "id": "kn522-asia-os-hr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.09,
+    "upper": 0.62
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis 4; overall survival was a secondary end point and the subgroup was not powered"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Six of 136 patients (4.4%) died in the pembrolizumab plus chemotherapy group, and 14 of 80 patients (17.5%) died in the placebo plus chemotherapy group (HR, 0.24; 95% CI, 0.09-0.62)",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "The study was powered to test hypotheses in the global population; no α was assigned to analyses in the subgroup of patients enrolled in Asia; therefore, the results reported herein are descriptive only.",
+    "location": "Methods, Statistical Analysis"
+   }
+  },
+  {
+   "id": "kn522-asia-os-36m",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522",
+   "subgroup": {
+    "definition": "Patients enrolled in East and Southeast Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 95.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 90.4,
+      "upper": 98.0
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 81.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.9,
+      "upper": 88.7
+     }
+    }
+   ],
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis 4"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The 36-month OS rate was 95.6% (95% CI, 90.4%-98.0%) in the pembrolizumab plus chemotherapy group and 81.6% (95% CI, 70.9%-88.7%) in the placebo plus chemotherapy group.",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "The data cutoff date for the EFS and OS analyses (interim analysis 4) was March 23, 2021.",
+    "location": "Results, Efficacy"
+   }
+  },
+  {
+   "cohort": "keynote-522-asia-safety",
+   "kind": "observed-proportion",
+   "endpointType": "safety",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, who received study treatment",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Combined neoadjuvant and adjuvant phases, data cutoff March 23, 2021",
+   "id": "kn522-asia-grade3-4-trae",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 109,
+     "denominator": 136
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 64,
+     "denominator": 79
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Grade 3 or 4 treatment-related AEs were experienced by 109 patients (80.1%) in the pembrolizumab plus chemotherapy group and 64 patients (81.0%) in the placebo plus chemotherapy group.",
+    "location": "Results, Safety"
+   },
+   "context": {
+    "text": "treatment-related AEs of any grade were reported in 135 of 136 patients (99.3%) in the pembrolizumab plus chemotherapy group and 79 of 79 patients (100%) in the placebo plus chemotherapy group.",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "cohort": "keynote-522-asia-safety",
+   "kind": "observed-proportion",
+   "endpointType": "safety",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, who received study treatment",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Combined neoadjuvant and adjuvant phases, data cutoff March 23, 2021",
+   "id": "kn522-asia-trae-discontinuation",
+   "endpoint": "Treatment-related adverse events leading to discontinuation of any study treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 19,
+     "denominator": 136
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 7,
+     "denominator": 79
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Treatment-related AEs leading to discontinuation of any study treatment occurred in 19 patients (14.0%) in the pembrolizumab plus chemotherapy group and 7 patients (8.9%) in the placebo plus chemotherapy group.",
+    "location": "Results, Safety"
+   },
+   "context": {
+    "text": "treatment-related AEs of any grade were reported in 135 of 136 patients (99.3%) in the pembrolizumab plus chemotherapy group and 79 of 79 patients (100%) in the placebo plus chemotherapy group.",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "cohort": "keynote-522-asia-safety",
+   "kind": "observed-proportion",
+   "endpointType": "safety",
+   "population": "Patients with early triple-negative breast cancer enrolled in East and Southeast Asia (Korea, Japan, Taiwan, Singapore) in KEYNOTE-522, who received study treatment",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Combined neoadjuvant and adjuvant phases, data cutoff March 23, 2021",
+   "id": "kn522-asia-immune-mediated-grade3-4",
+   "endpoint": "Grade 3 or 4 immune-mediated adverse events and infusion reactions",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 17,
+     "denominator": 136
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 1,
+     "denominator": 79
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Grade 3 or 4 immune-mediated AEs and infusion reactions were experienced by 17 patients (12.5%) in the pembrolizumab plus chemotherapy group and 1 patient (1.3%) in the placebo plus chemotherapy group.",
+    "location": "Results, Safety"
+   },
+   "context": {
+    "text": "Immune-mediated AEs and infusion reactions in the combined neoadjuvant and adjuvant phases were reported in 50 of 136 patients (36.8%) in the pembrolizumab plus chemotherapy group and 17 of 79 patients (21.5%) in the placebo plus chemotherapy group;",
+    "location": "Results, Safety"
+   }
+  }
+ ],
+ "32053137": [
+  {
+   "id": "ispy2-pembro-pcr-erbb2-negative",
+   "cohort": "ispy2-pembrolizumab",
+   "kind": "model-estimated-proportion",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "population": "ERBB2-negative high-risk early breast cancer in I-SPY2",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "method": "Bayesian model in an adaptively randomized trial",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus neoadjuvant chemotherapy",
+     "estimatedPercent": 44
+    },
+    {
+     "group": "Neoadjuvant chemotherapy control",
+     "estimatedPercent": 17
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Final estimated pCR rates, evaluated in March 2017, were 44% vs 17%, 30% vs 13%, and 60% vs 22% for pembrolizumab vs control in the ERBB2-negative, HR-positive/ERBB2-negative, and triple-negative cohorts, respectively."
+   },
+   "context": {
+    "text": "Investigational arms graduated when demonstrating an 85% predictive probability of success in a hypothetical confirmatory phase 3 trial."
+   }
+  },
+  {
+   "id": "ispy2-pembro-pcr-hr-positive",
+   "cohort": "ispy2-pembrolizumab-hr-positive",
+   "kind": "model-estimated-proportion",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "population": "Hormone receptor-positive, ERBB2-negative high-risk early breast cancer in I-SPY2",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "method": "Bayesian model in an adaptively randomized trial",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus neoadjuvant chemotherapy",
+     "estimatedPercent": 30
+    },
+    {
+     "group": "Neoadjuvant chemotherapy control",
+     "estimatedPercent": 13
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Final estimated pCR rates, evaluated in March 2017, were 44% vs 17%, 30% vs 13%, and 60% vs 22% for pembrolizumab vs control in the ERBB2-negative, HR-positive/ERBB2-negative, and triple-negative cohorts, respectively."
+   },
+   "context": {
+    "text": "Investigational arms graduated when demonstrating an 85% predictive probability of success in a hypothetical confirmatory phase 3 trial."
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive, ERBB2-negative signature",
+    "basis": "measured-characteristic",
+    "containedIn": "ERBB2-negative patients randomized to pembrolizumab in I-SPY2"
+   }
+  },
+  {
+   "id": "ispy2-pembro-safety-thyroid",
+   "cohort": "ispy2-pembrolizumab",
+   "kind": "reported-percentage",
+   "endpoint": "Thyroid abnormalities, an immune-related endocrinopathy",
+   "endpointType": "safety",
+   "population": "Women randomized to pembrolizumab plus neoadjuvant chemotherapy in I-SPY2",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus neoadjuvant chemotherapy",
+     "percent": 13.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events included immune-related endocrinopathies, notably thyroid abnormalities (13.0%) and adrenal insufficiency (8.7%)."
+   }
+  },
+  {
+   "id": "ispy2-pembro-safety-adrenal-insufficiency",
+   "cohort": "ispy2-pembrolizumab",
+   "kind": "reported-percentage",
+   "endpoint": "Adrenal insufficiency, an immune-related endocrinopathy",
+   "endpointType": "safety",
+   "population": "Women randomized to pembrolizumab plus neoadjuvant chemotherapy in I-SPY2",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus neoadjuvant chemotherapy",
+     "percent": 8.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events included immune-related endocrinopathies, notably thyroid abnormalities (13.0%) and adrenal insufficiency (8.7%)."
+   }
+  },
+  {
+   "id": "ispy2-pembro-efs-3y-pcr",
+   "cohort": "ispy2-pembrolizumab",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival in patients with a pathologic complete response",
+   "endpointType": "clinical",
+   "population": "Women with a pathologic complete response after pembrolizumab plus neoadjuvant chemotherapy in I-SPY2",
+   "subgroup": {
+    "definition": "Pathologic complete response after pembrolizumab plus chemotherapy",
+    "basis": "observed-outcome",
+    "containedIn": "Women randomized to pembrolizumab in I-SPY2"
+   },
+   "groupBasis": "observed-outcome",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pathologic complete response after pembrolizumab plus neoadjuvant chemotherapy",
+     "percent": 93
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 2.8,
+    "unit": "years",
+    "method": "not-stated"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Achieving a pCR appeared predictive of long-term outcome, where patients with pCR following pembrolizumab plus chemotherapy had high event-free survival rates (93% at 3 years with 2.8 years' median follow-up)."
+   }
+  }
+ ],
+ "33278935": [
+  {
+   "id": "mtnbc-keynote-355-pdl1-enrichment",
+   "cohort": "mtnbc-keynote-355",
+   "timeOrigin": "not-stated",
+   "kind": "effect-modification-claim",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Pembrolizumab plus chemotherapy versus placebo plus chemotherapy",
+   "modifier": "PD-L1 combined positive score",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "CPS of 10 or more",
+    "CPS of 1 or more",
+    "Intention-to-treat population"
+   ],
+   "claim": "differs",
+   "support": "stratum-estimates",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "The pembrolizumab treatment effect increased with PD-L1 enrichment."
+   }
+  },
+  {
+   "id": "mtnbc-keynote-355-followup-interim2",
+   "cohort": "mtnbc-keynote-355",
+   "kind": "continuous-summary",
+   "endpoint": "Median follow-up at the second interim analysis",
+   "endpointType": "clinical",
+   "population": "Patients with previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "measure": "Median follow-up",
+   "measureUnit": "months",
+   "timepoint": "Second interim analysis, data cutoff Dec 11, 2019",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "n": 566,
+     "summary": {
+      "statistic": "median",
+      "value": 25.9,
+      "spread": {
+       "type": "iqr",
+       "lower": 22.8,
+       "upper": 29.9
+      }
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "n": 281,
+     "summary": {
+      "statistic": "median",
+      "value": 26.3,
+      "spread": {
+       "type": "iqr",
+       "lower": 22.7,
+       "upper": 29.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis (data cutoff, Dec 11, 2019), median follow-up was 25·9 months (IQR 22·8-29·9) in the pembrolizumab-chemotherapy group and 26·3 months (22·7-29·7) in the placebo-chemotherapy group."
+   },
+   "context": {
+    "text": "Between Jan 9, 2017, and June 12, 2018, of 1372 patients screened, 847 were randomly assigned to treatment, with 566 patients in the pembrolizumab-chemotherapy group and 281 patients in the placebo-chemotherapy group."
+   }
+  }
+ ],
+ "30335131": [
+  {
+   "id": "geparsixto-hrd-carboplatin-pcr-interaction",
+   "cohort": "geparsixto-tnbc-hrd-evaluable",
+   "kind": "interaction-test",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "endpointType": "surrogate",
+   "population": "Patients with triple-negative breast cancer and a measured homologous recombination deficiency status in GeparSixto",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Carboplatin added to paclitaxel plus liposomal doxorubicin versus no carboplatin",
+   "modifier": "Homologous recombination deficiency (HRD score of 42 or more and/or tumor BRCA mutation)",
+   "strata": [
+    "Homologous recombination deficient",
+    "Homologous recombination nondeficient"
+   ],
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Homologous recombination deficiency, measured in tumor samples",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.327,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "(from 20.0% to 29.6%, P = 0.540; test for interaction P = 0.327)"
+   },
+   "context": {
+    "text": "HRD was among the exploratory analyses in GeparSixto and was successfully measured in formalin-fixed, paraffin-embedded tumor samples of 193/315 (61.3%) participants with TNBC."
+   }
+  },
+  {
+   "id": "geparsixto-os-tnbc",
+   "cohort": "geparsixto-tnbc",
+   "timeOrigin": "not-stated",
+   "kind": "stated-comparison",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with triple-negative breast cancer in GeparSixto",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin plus carboplatin"
+    },
+    {
+     "group": "Paclitaxel plus liposomal doxorubicin"
+    }
+   ],
+   "direction": "better with carboplatin, not statistically significant",
+   "source": {
+    "section": "abstract",
+    "text": "The improvement of OS with PMCb was not statistically significant."
+   },
+   "context": {
+    "text": "Median follow-up was 47.3 months."
+   }
+  }
+ ]
+}

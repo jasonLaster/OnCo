@@ -1,0 +1,72 @@
+/**
+ * How much of each paper's content OnCo has extracted into the argument graph, and where the next backfill should go.
+ *
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --summary
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --slice metastatic-tnbc
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --paper 32101663
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --summary --json
+ *
+ * The score and checklist are defined in src/lib/reasoning/ingestion-yield.ts; the workflow that raises it is
+ * docs/INGESTION-WORKFLOW.md.
+ */
+import { corpusYieldReport } from "../../src/lib/reasoning/ingestion-corpus";
+import { topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
+
+const args = process.argv.slice(2);
+const flag = (name: string) => args.includes(name);
+const value = (name: string): string | undefined => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const json = flag("--json");
+const report = corpusYieldReport();
+
+const short = (s: string | undefined, n: number) => (s ?? "").replace(/\s+/g, " ").slice(0, n);
+const row = (p: PaperYield) =>
+  `${String(p.score).padStart(5)}  ${p.pmid.padEnd(9)} ext ${String(p.extraction).padStart(5)} wire ${String(p.wiring).padStart(5)}  ` +
+  `res ${String(p.resultsCount).padStart(3)} id ${String(p.citableCount).padStart(3)} bound ${String(p.boundCount).padStart(3)} cited ${String(p.citedInClaimsCount).padStart(3)}  ` +
+  `impact ${String(p.impact).padStart(4)}  ${short(p.name ?? p.trials.join(","), 70)}`;
+
+function paperDetail(p: PaperYield): string {
+  const lines = [row(p), `  trials: ${p.trials.join(", ") || "-"}   slices: ${p.slices.join(", ") || "-"}   type: ${p.paperType ?? "unknown"}   backfill value: ${p.backfillValue}`];
+  for (const i of p.items) {
+    lines.push(`  ${i.applicable ? `${(i.score * 100).toFixed(0).padStart(3)}%` : " n/a"}  ${i.id.padEnd(13)} ${i.picks.slice(0, 2).join(", ")}${i.missing.length ? `   <- ${i.missing.join("; ")}` : ""}`);
+  }
+  return lines.join("\n");
+}
+
+function summary(r: YieldReport): string {
+  const out: string[] = [];
+  const total = r.papers.reduce((n, p) => n + p.resultsCount, 0);
+  out.push(`Extraction yield: ${r.papers.length} papers with extracted results, ${total} results`);
+  out.push(`  corpus score        ${r.corpusScore}/100  (mean over every paper with results)`);
+  out.push(`  claim-cited score   ${r.citedScore}/100  (mean over papers an argument slice cites)`);
+  out.push(`  trial papers with no extracted result at all: ${r.unextractedTrialPapers.length}`);
+  out.push("", "Checklist coverage (mean score where the item applies):");
+  for (const i of r.itemCoverage) out.push(`  ${String(i.mean).padStart(5)}  ${i.id.padEnd(13)} ${String(i.applicable).padStart(4)} papers   ${i.label}`);
+  out.push("", "Unbound result debt:");
+  out.push(`  ${r.debt.noId} clinical results carry no id (cannot be cited)`);
+  out.push(`  ${r.debt.idNotBound} results have an id but no typed binding`);
+  out.push(`  ${r.debt.boundNotCited} bound results are cited by no claim`);
+  out.push(`  ${r.debt.coreUnwired} load-bearing results (the checklist's picks) lack an id, a binding or a citation`);
+  out.push("", "By argument slice (lowest yield first):");
+  for (const s of r.bySlice) out.push(`  ${String(s.score).padStart(5)}  ${s.slice.padEnd(26)} ${s.papers} papers`);
+  return out.join("\n");
+}
+
+if (value("--paper")) {
+  const p = report.papers.find(x => x.pmid === value("--paper"));
+  if (!p) {
+    const miss = report.unextractedTrialPapers.find(x => x.pmid === value("--paper"));
+    const msg = miss ? `PMID ${miss.pmid} is in the corpus (${miss.id}) with NO extracted results: extract it from scratch.` : `PMID ${value("--paper")} is not in paper-results: new paper (check the corpus with npm run dedupe first).`;
+    console.log(json ? JSON.stringify({ pmid: value("--paper"), extracted: false, note: msg }) : msg);
+  } else console.log(json ? JSON.stringify(p, null, 1) : paperDetail(p));
+} else if (value("--slice")) {
+  const s = report.bySlice.find(x => x.slice === value("--slice"));
+  const ps = report.papers.filter(p => p.slices.includes(value("--slice")!)).sort((a, b) => a.score - b.score);
+  if (!s) { console.error(`unknown slice ${value("--slice")}; known: ${report.bySlice.map(x => x.slice).join(", ")}`); process.exit(2); }
+  console.log(json ? JSON.stringify({ ...s, papers: ps }, null, 1) : [`${value("--slice")}: ${s.score}/100 over ${s.papers} papers`, ...ps.map(row)].join("\n"));
+} else if (value("--top-backfill")) {
+  const top = topBackfill(report, Number(value("--top-backfill")) || 30);
+  console.log(json ? JSON.stringify(top, null, 1) : [`Top ${top.length} under-extracted high-impact papers (impact x missing yield):`, ...top.map((p, i) => `${String(i + 1).padStart(2)}. value ${String(p.backfillValue).padStart(5)} ${row(p)}\n      ${p.gaps.slice(0, 3).join(" | ")}`)].join("\n"));
+} else {
+  console.log(json ? JSON.stringify({ corpusScore: report.corpusScore, citedScore: report.citedScore, papers: report.papers.length, debt: report.debt, bySlice: report.bySlice, itemCoverage: report.itemCoverage, unextractedTrialPapers: report.unextractedTrialPapers.length }, null, 1) : summary(report));
+}

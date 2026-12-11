@@ -8384,7 +8384,10 @@
    "hypothesisTest": {
     "pValue": 0.022,
     "relation": "equal"
-   }
+   },
+   "id": "geparsixto-dfs-hr-tnbc",
+   "cohort": "geparsixto-tnbc",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -8407,7 +8410,9 @@
    "source": {
     "section": "abstract",
     "text": "odds ratio (OR) 2.60, 95% CI 1.26-5.37, P = 0.008"
-   }
+   },
+   "id": "geparsixto-hrd-pcr-or",
+   "cohort": "geparsixto-tnbc-hrd-evaluable"
   },
   {
    "kind": "reported-percentage",
@@ -8432,6 +8437,12 @@
    "source": {
     "section": "abstract",
     "text": "from 33.9% to 63.5% in HR deficient tumors (P = 0.001)"
+   },
+   "id": "geparsixto-pcr-carboplatin-hrd",
+   "cohort": "geparsixto-tnbc-hrd-evaluable",
+   "subgroup": {
+    "definition": "Homologous recombination deficient tumors (HRD score 42 or more and/or tumor BRCA mutation)",
+    "basis": "measured-characteristic"
    }
   },
   {
@@ -8457,6 +8468,12 @@
    "source": {
     "section": "abstract",
     "text": "(from 20.0% to 29.6%, P = 0.540"
+   },
+   "id": "geparsixto-pcr-carboplatin-hrd-nondeficient",
+   "cohort": "geparsixto-tnbc-hrd-evaluable",
+   "subgroup": {
+    "definition": "Homologous recombination nondeficient tumors",
+    "basis": "measured-characteristic"
    }
   },
   {
@@ -8479,6 +8496,13 @@
    "hypothesisTest": {
     "pValue": 0.059,
     "relation": "equal"
+   },
+   "id": "geparsixto-dfs-hr-hrd",
+   "cohort": "geparsixto-tnbc-hrd-evaluable",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "Homologous recombination deficient tumors (HRD score 42 or more and/or tumor BRCA mutation)",
+    "basis": "measured-characteristic"
    }
   },
   {
@@ -8501,6 +8525,13 @@
    "hypothesisTest": {
     "pValue": 0.086,
     "relation": "equal"
+   },
+   "id": "geparsixto-dfs-hr-hrd-nondeficient",
+   "cohort": "geparsixto-tnbc-hrd-evaluable",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "Homologous recombination nondeficient tumors",
+    "basis": "measured-characteristic"
    }
   }
  ],
@@ -11840,7 +11871,9 @@
    "source": {
     "section": "abstract",
     "text": "Final estimated pCR rates, evaluated in March 2017, were 44% vs 17%, 30% vs 13%, and 60% vs 22% for pembrolizumab vs control in the ERBB2-negative, HR-positive/ERBB2-negative, and triple-negative cohorts, respectively."
-   }
+   },
+   "id": "ispy2-pembro-pcr-triple-negative",
+   "cohort": "ispy2-pembrolizumab-tnbc"
   }
  ],
  "32071339": [
@@ -15864,7 +15897,22 @@
     "section": "abstract",
     "text": "median progression-free survival was 9·7 months with pembrolizumab-chemotherapy and 5·6 months with placebo-chemotherapy"
    },
-   "analysis": "primary"
+   "analysis": "primary",
+   "id": "mtnbc-keynote-355-pfs-median-cps10",
+   "cohort": "mtnbc-keynote-355-cps10",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 10 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; follow-up to assess overall survival is continuing"
+   },
+   "context": {
+    "text": "The definitive assessment of progression-free survival was done at this interim analysis; follow-up to assess overall survival is continuing. For progression-free survival, a hierarchical testing strategy was used, such that testing was done first in patients with CPS of 10 or more (prespecified statistical criterion was α=0·00411 at this interim analysis), then in patients with CPS of 1 or more (α=0·00111 at this interim analysis, with partial alpha from progression-free survival in patients with CPS of 10 or more passed over), and finally in the intention-to-treat population (α=0·00111 at this interim analysis)."
+   }
   },
   {
    "id": "mtnbc-keynote-355-pfs",
@@ -15896,7 +15944,15 @@
    "hypothesisTest": {
     "pValue": 0.0012,
     "relation": "equal",
-    "sidedness": "one-sided"
+    "sidedness": "one-sided",
+    "prespecifiedAlpha": 0.00411
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; follow-up to assess overall survival is continuing"
+   },
+   "context": {
+    "text": "The definitive assessment of progression-free survival was done at this interim analysis; follow-up to assess overall survival is continuing. For progression-free survival, a hierarchical testing strategy was used, such that testing was done first in patients with CPS of 10 or more (prespecified statistical criterion was α=0·00411 at this interim analysis), then in patients with CPS of 1 or more (α=0·00111 at this interim analysis, with partial alpha from progression-free survival in patients with CPS of 10 or more passed over), and finally in the intention-to-treat population (α=0·00111 at this interim analysis)."
    }
   },
   {
@@ -15919,7 +15975,22 @@
     "section": "abstract",
     "text": "Median progression-free survival was 7·6 and 5·6 months"
    },
-   "analysis": "primary"
+   "analysis": "primary",
+   "id": "mtnbc-keynote-355-pfs-median-cps1",
+   "cohort": "mtnbc-keynote-355-cps1",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; follow-up to assess overall survival is continuing"
+   },
+   "context": {
+    "text": "The definitive assessment of progression-free survival was done at this interim analysis; follow-up to assess overall survival is continuing. For progression-free survival, a hierarchical testing strategy was used, such that testing was done first in patients with CPS of 10 or more (prespecified statistical criterion was α=0·00411 at this interim analysis), then in patients with CPS of 1 or more (α=0·00111 at this interim analysis, with partial alpha from progression-free survival in patients with CPS of 10 or more passed over), and finally in the intention-to-treat population (α=0·00111 at this interim analysis)."
+   }
   },
   {
    "kind": "relative-effect",
@@ -15942,7 +16013,27 @@
    "hypothesisTest": {
     "pValue": 0.0014,
     "relation": "equal",
-    "sidedness": "one-sided"
+    "sidedness": "one-sided",
+    "prespecifiedAlpha": 0.00111
+   },
+   "id": "mtnbc-keynote-355-pfs-hr-cps1",
+   "cohort": "mtnbc-keynote-355-cps1",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; follow-up to assess overall survival is continuing"
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Hierarchical testing strategy"
+   },
+   "context": {
+    "text": "The definitive assessment of progression-free survival was done at this interim analysis; follow-up to assess overall survival is continuing. For progression-free survival, a hierarchical testing strategy was used, such that testing was done first in patients with CPS of 10 or more (prespecified statistical criterion was α=0·00411 at this interim analysis), then in patients with CPS of 1 or more (α=0·00111 at this interim analysis, with partial alpha from progression-free survival in patients with CPS of 10 or more passed over), and finally in the intention-to-treat population (α=0·00111 at this interim analysis)."
    }
   },
   {
@@ -15962,7 +16053,21 @@
     "lower": 0.69,
     "upper": 0.97
    },
-   "analysis": "primary"
+   "analysis": "primary",
+   "id": "mtnbc-keynote-355-pfs-hr-itt",
+   "cohort": "mtnbc-keynote-355",
+   "timeOrigin": "not-stated",
+   "maturity": {
+    "final": false,
+    "note": "Second interim analysis; follow-up to assess overall survival is continuing"
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Hierarchical testing strategy"
+   },
+   "context": {
+    "text": "The definitive assessment of progression-free survival was done at this interim analysis; follow-up to assess overall survival is continuing. For progression-free survival, a hierarchical testing strategy was used, such that testing was done first in patients with CPS of 10 or more (prespecified statistical criterion was α=0·00411 at this interim analysis), then in patients with CPS of 1 or more (α=0·00111 at this interim analysis, with partial alpha from progression-free survival in patients with CPS of 10 or more passed over), and finally in the intention-to-treat population (α=0·00111 at this interim analysis)."
+   }
   },
   {
    "kind": "reported-percentage",
@@ -15987,7 +16092,10 @@
    "adverseEventGrade": {
     "minimum": 3,
     "maximum": 5
-   }
+   },
+   "id": "mtnbc-keynote-355-grade3-5-trae",
+   "cohort": "mtnbc-keynote-355",
+   "endpointType": "safety"
   }
  ],
  "33599688": [

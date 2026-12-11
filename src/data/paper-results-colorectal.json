@@ -30781,6 +30781,884 @@
     "location": "Table A2 (image, transcribed visually)",
     "text": "cCR | 2/28 (7.1) | 1/10 (10.0)"
    }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients aged under 55 years",
+   "subgroup": {
+    "definition": "Patients aged under 55 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.872,
+   "confidenceInterval": {
+    "lower": 0.579,
+    "upper": 1.314,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.514
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Age, years | < 55 | DFS 0.872 (0.579 to 1.314) P .514 | OS 0.581 (0.331 to 1.017) P .057"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients aged under 55 years",
+   "subgroup": {
+    "definition": "Patients aged under 55 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.581,
+   "confidenceInterval": {
+    "lower": 0.331,
+    "upper": 1.017,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.057
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Age, years | < 55 | DFS 0.872 (0.579 to 1.314) P .514 | OS 0.581 (0.331 to 1.017) P .057"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients aged 55 years or over",
+   "subgroup": {
+    "definition": "Patients aged 55 years or over",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.896,
+   "confidenceInterval": {
+    "lower": 0.616,
+    "upper": 1.303,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.565
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Age, years | ≥ 55 | DFS 0.896 (0.616 to 1.303) P .565 | OS 0.757 (0.451 to 1.270) P .292"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients aged 55 years or over",
+   "subgroup": {
+    "definition": "Patients aged 55 years or over",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.757,
+   "confidenceInterval": {
+    "lower": 0.451,
+    "upper": 1.27,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.292
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Age, years | ≥ 55 | DFS 0.896 (0.616 to 1.303) P .565 | OS 0.757 (0.451 to 1.270) P .292"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Male patients",
+   "subgroup": {
+    "definition": "Male patients",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.955,
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 1.321,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.78
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Sex | Male | DFS 0.955 (0.690 to 1.321) P .780 | OS 0.752 (0.482 to 1.174) P .209"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Male patients",
+   "subgroup": {
+    "definition": "Male patients",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.752,
+   "confidenceInterval": {
+    "lower": 0.482,
+    "upper": 1.174,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.209
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Sex | Male | DFS 0.955 (0.690 to 1.321) P .780 | OS 0.752 (0.482 to 1.174) P .209"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Female patients",
+   "subgroup": {
+    "definition": "Female patients",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.715,
+   "confidenceInterval": {
+    "lower": 0.421,
+    "upper": 1.215,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.215
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Sex | Female | DFS 0.715 (0.421 to 1.215) P .215 | OS 0.494 (0.237 to 1.027) P .059"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Female patients",
+   "subgroup": {
+    "definition": "Female patients",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.494,
+   "confidenceInterval": {
+    "lower": 0.237,
+    "upper": 1.027,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.059
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Sex | Female | DFS 0.715 (0.421 to 1.215) P .215 | OS 0.494 (0.237 to 1.027) P .059"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with ECOG score 0",
+   "subgroup": {
+    "definition": "Patients with ECOG score 0",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.845,
+   "confidenceInterval": {
+    "lower": 0.623,
+    "upper": 1.146,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.279
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "ECOG score | 0 | DFS 0.845 (0.623 to 1.146) P .279 | OS 0.690 (0.455 to 1.047) P .081"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with ECOG score 0",
+   "subgroup": {
+    "definition": "Patients with ECOG score 0",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "lower": 0.455,
+    "upper": 1.047,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.081
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "ECOG score | 0 | DFS 0.845 (0.623 to 1.146) P .279 | OS 0.690 (0.455 to 1.047) P .081"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with ECOG score 1",
+   "subgroup": {
+    "definition": "Patients with ECOG score 1",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 1.117,
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 2.15,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.741
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "ECOG score | 1 | DFS 1.117 (0.580 to 2.150) P .741 | OS 0.498 (0.199 to 1.245) P .136"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with ECOG score 1",
+   "subgroup": {
+    "definition": "Patients with ECOG score 1",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.498,
+   "confidenceInterval": {
+    "lower": 0.199,
+    "upper": 1.245,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.136
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "ECOG score | 1 | DFS 1.117 (0.580 to 2.150) P .741 | OS 0.498 (0.199 to 1.245) P .136"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with MRI stage cT2-3 tumours",
+   "subgroup": {
+    "definition": "Patients with MRI stage cT2-3 tumours",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.916,
+   "confidenceInterval": {
+    "lower": 0.674,
+    "upper": 1.245,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.575
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI T stage | cT2-3 | DFS 0.916 (0.674 to 1.245) P .575 | OS 0.752 (0.493 to 1.149) P .187"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with MRI stage cT2-3 tumours",
+   "subgroup": {
+    "definition": "Patients with MRI stage cT2-3 tumours",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.752,
+   "confidenceInterval": {
+    "lower": 0.493,
+    "upper": 1.149,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.187
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI T stage | cT2-3 | DFS 0.916 (0.674 to 1.245) P .575 | OS 0.752 (0.493 to 1.149) P .187"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with MRI stage cT4 tumours",
+   "subgroup": {
+    "definition": "Patients with MRI stage cT4 tumours",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.621,
+   "confidenceInterval": {
+    "lower": 0.328,
+    "upper": 1.177,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.144
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI T stage | cT4 | DFS 0.621 (0.328 to 1.177) P .144 | OS 0.362 (0.152 to 0.859) P .021"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with MRI stage cT4 tumours",
+   "subgroup": {
+    "definition": "Patients with MRI stage cT4 tumours",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.362,
+   "confidenceInterval": {
+    "lower": 0.152,
+    "upper": 0.859,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.021
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI T stage | cT4 | DFS 0.621 (0.328 to 1.177) P .144 | OS 0.362 (0.152 to 0.859) P .021"
+   },
+   "sourceConflict": {
+    "text": "Although a better 3-year OS rate was observed in the TNT group, there was no significant difference in OS upon subgroup analysis.",
+    "location": "Discussion",
+    "note": "The figure prints an interval that excludes one for this subgroup."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with MRI stage cN0",
+   "subgroup": {
+    "definition": "Patients with MRI stage cN0",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.987,
+   "confidenceInterval": {
+    "lower": 0.469,
+    "upper": 2.075,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.973
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI N stage | cN0 | DFS 0.987 (0.469 to 2.075) P .973 | OS 0.500 (0.184 to 1.357) P .173"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with MRI stage cN0",
+   "subgroup": {
+    "definition": "Patients with MRI stage cN0",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "lower": 0.184,
+    "upper": 1.357,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.173
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI N stage | cN0 | DFS 0.987 (0.469 to 2.075) P .973 | OS 0.500 (0.184 to 1.357) P .173"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with MRI stage cN1-2",
+   "subgroup": {
+    "definition": "Patients with MRI stage cN1-2",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.865,
+   "confidenceInterval": {
+    "lower": 0.642,
+    "upper": 1.164,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.337
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI N stage | cN1-2 | DFS 0.865 (0.642 to 1.164) P .337 | OS 0.694 (0.461 to 1.045) P .080"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with MRI stage cN1-2",
+   "subgroup": {
+    "definition": "Patients with MRI stage cN1-2",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.694,
+   "confidenceInterval": {
+    "lower": 0.461,
+    "upper": 1.045,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.08
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRI N stage | cN1-2 | DFS 0.865 (0.642 to 1.164) P .337 | OS 0.694 (0.461 to 1.045) P .080"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with a negative mesorectal fascia",
+   "subgroup": {
+    "definition": "Patients with a negative mesorectal fascia",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.878,
+   "confidenceInterval": {
+    "lower": 0.563,
+    "upper": 1.369,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.567
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRF | Negative | DFS 0.878 (0.563 to 1.369) P .567 | OS 0.700 (0.381 to 1.287) P .251"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with a negative mesorectal fascia",
+   "subgroup": {
+    "definition": "Patients with a negative mesorectal fascia",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "lower": 0.381,
+    "upper": 1.287,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.251
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRF | Negative | DFS 0.878 (0.563 to 1.369) P .567 | OS 0.700 (0.381 to 1.287) P .251"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with an involved mesorectal fascia",
+   "subgroup": {
+    "definition": "Patients with an involved mesorectal fascia",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.886,
+   "confidenceInterval": {
+    "lower": 0.623,
+    "upper": 1.26,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.499
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRF | Positive | DFS 0.886 (0.623 to 1.260) P .499 | OS 0.648 (0.400 to 1.051) P .079"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with an involved mesorectal fascia",
+   "subgroup": {
+    "definition": "Patients with an involved mesorectal fascia",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.648,
+   "confidenceInterval": {
+    "lower": 0.4,
+    "upper": 1.051,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.079
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "MRF | Positive | DFS 0.886 (0.623 to 1.260) P .499 | OS 0.648 (0.400 to 1.051) P .079"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients without extramural vascular invasion",
+   "subgroup": {
+    "definition": "Patients without extramural vascular invasion",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 1.003,
+   "confidenceInterval": {
+    "lower": 0.653,
+    "upper": 1.539,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.99
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "EMVI | Negative | DFS 1.003 (0.653 to 1.539) P .990 | OS 0.701 (0.375 to .310) P .265"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with extramural vascular invasion",
+   "subgroup": {
+    "definition": "Patients with extramural vascular invasion",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 1.046,
+   "confidenceInterval": {
+    "lower": 0.679,
+    "upper": 1.61,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.839
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "EMVI | Positive | DFS 1.046 (0.679 to 1.610) P .839 | OS 0.899 (0.495 to 1.632) P .726"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with extramural vascular invasion",
+   "subgroup": {
+    "definition": "Patients with extramural vascular invasion",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.899,
+   "confidenceInterval": {
+    "lower": 0.495,
+    "upper": 1.632,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.726
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "EMVI | Positive | DFS 1.046 (0.679 to 1.610) P .839 | OS 0.899 (0.495 to 1.632) P .726"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with a tumour 5 cm or less from the anal verge",
+   "subgroup": {
+    "definition": "Patients with a tumour 5 cm or less from the anal verge",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.706,
+   "confidenceInterval": {
+    "lower": 0.485,
+    "upper": 1.028,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.07
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Distance to anal verge, cm | ≤ 5 | DFS 0.706 (0.485 to 1.028) P .070 | OS 0.540 (0.318 to 0.916) P .022"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with a tumour 5 cm or less from the anal verge",
+   "subgroup": {
+    "definition": "Patients with a tumour 5 cm or less from the anal verge",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.318,
+    "upper": 0.916,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.022
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Distance to anal verge, cm | ≤ 5 | DFS 0.706 (0.485 to 1.028) P .070 | OS 0.540 (0.318 to 0.916) P .022"
+   },
+   "sourceConflict": {
+    "text": "Although a better 3-year OS rate was observed in the TNT group, there was no significant difference in OS upon subgroup analysis.",
+    "location": "Discussion",
+    "note": "The figure prints an interval that excludes one for this subgroup."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with a tumour more than 5 cm from the anal verge",
+   "subgroup": {
+    "definition": "Patients with a tumour more than 5 cm from the anal verge",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "lower": 0.744,
+    "upper": 1.687,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.587
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Distance to anal verge, cm | > 5 | DFS 1.120 (0.744 to 1.687) P .587 | OS 0.808 (0.468 to 1.394) P .443"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Patients with a tumour more than 5 cm from the anal verge",
+   "subgroup": {
+    "definition": "Patients with a tumour more than 5 cm from the anal verge",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Short-course radiotherapy then CAPOX (TNT)",
+   "referenceGroup": "Long-course chemoradiotherapy",
+   "estimate": 0.808,
+   "confidenceInterval": {
+    "lower": 0.468,
+    "upper": 1.394,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.443
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (read from the figure)",
+    "text": "Distance to anal verge, cm | > 5 | DFS 1.120 (0.744 to 1.687) P .587 | OS 0.808 (0.468 to 1.394) P .443"
+   }
   }
  ],
  "35915157": [
@@ -36732,6 +37610,72 @@
     "section": "full-text",
     "location": "Results",
     "text": "Among the patients who received any adjuvant therapy (Table S2B), severe (grade ≥3) postoperative adverse events occurred in a lower percentage of patients in the FOLFOX group than in the chemoradiotherapy group (25.6% vs. 32.6%)."
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Disease recurrence or death",
+   "population": "1128 patients who started treatment (585 FOLFOX, 543 chemoradiotherapy), stage cT2 node-positive or cT3 rectal cancer suitable for sphincter-sparing surgery",
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "per-protocol",
+   "groups": [
+    {
+     "group": "FOLFOX with chemoradiotherapy only if needed",
+     "events": 114
+    },
+    {
+     "group": "Chemoradiotherapy",
+     "events": 113
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel B Disease-free Survival: FOLFOX group 114/585; Chemoradiotherapy group 113/543"
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Death from any cause",
+   "population": "1128 patients who started treatment (585 FOLFOX, 543 chemoradiotherapy), stage cT2 node-positive or cT3 rectal cancer suitable for sphincter-sparing surgery",
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "per-protocol",
+   "groups": [
+    {
+     "group": "FOLFOX with chemoradiotherapy only if needed",
+     "events": 74
+    },
+    {
+     "group": "Chemoradiotherapy",
+     "events": 67
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel C Overall Survival: FOLFOX group 74/585; Chemoradiotherapy group 67/543"
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Local recurrence",
+   "population": "1128 patients who started treatment (585 FOLFOX, 543 chemoradiotherapy), stage cT2 node-positive or cT3 rectal cancer suitable for sphincter-sparing surgery",
+   "groupBasis": "assigned-strategy",
+   "analysisSet": "per-protocol",
+   "groups": [
+    {
+     "group": "FOLFOX with chemoradiotherapy only if needed",
+     "events": 9
+    },
+    {
+     "group": "Chemoradiotherapy",
+     "events": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2 (read from the figure)",
+    "text": "Panel D Freedom from Local Recurrence: FOLFOX group 9/585; Chemoradiotherapy group 7/543"
    }
   }
  ],

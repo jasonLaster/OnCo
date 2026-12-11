@@ -1,9 +1,11 @@
 import { z } from "zod";
-import { InterventionSchema } from "./intervention";
+import { InterventionSchema, PRIOR_OUTCOMES, lineInClass, type PriorLine } from "./intervention";
 import {
-  DIMENSION_NAMES, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, situationBranches, situationGaps,
-  type Dimension, type DimensionGap, type Situation,
+  DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
+  normalizeSituation, situationBranches, situationGaps, type AtomicValues, type Dimension, type DimensionGap, type Situation,
 } from "./situation";
+
+export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
 
 /**
@@ -49,6 +51,16 @@ export const DecisionOptionSchema = z.strictObject({
   requiresPrior: z.array(id).default([]),
   /** Other option ids in the same decision model that cannot be combined with this option without untested sequencing. */
   conflictsWith: z.array(id).default([]),
+  /**
+   * Atomic criteria an option needs beyond its situation, when a composite group is not the criterion: NICE's
+   * docetaxel discussion needs T3/T4, Gleason 8 to 10 or PSA above 40, which CPG 4 by PSA above 20 alone does not
+   * meet. Evaluated against the patient's measured atoms (`EvaluationContext.atoms`).
+   */
+  atomicCriteria: RequirementSchema.optional(),
+  /** Prior lines by drug class the option requires: fulvestrant with a CDK4/6 inhibitor after progression on one. */
+  requiresPriorClass: z.array(z.strictObject({ drugClass: id, outcome: z.enum(["progressed", "completed", "any"]).optional() })).min(1).optional(),
+  /** Prior lines that rule the option out; with no class, any line of that outcome. `[{ outcome: "any" }]` is first line only. */
+  excludesPriorOutcome: z.array(z.strictObject({ drugClass: id.optional(), outcome: z.enum([...PRIOR_OUTCOMES, "any"]) })).min(1).optional(),
 }).refine(
   o => o.argumentsFor.length > 0 || o.argumentsAgainst.length > 0 || o.uncertainties.length > 0,
   "A decision option must cite at least one claim for, against, or as an uncertainty",
@@ -83,6 +95,13 @@ export type OptionEvaluation = {
   eligibility: Eligibility;
   /** The dimensions whose values would decide an undetermined option, across its undetermined branches. */
   missingDimensions: Dimension[];
+  /**
+   * What else decided eligibility, beyond the situation: an atomic criterion or a prior-line rule that was met, failed
+   * or could not be judged. Empty for an option that states neither.
+   */
+  criteria: { kind: "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line"; eligibility: Eligibility; detail: string }[];
+  /** Eligibility by the situation alone, before `criteria`. */
+  situationEligibility: Eligibility;
   /** Minimum set of dimension gaps preventing `patient` from matching any eligibility branch of `appliesTo`. */
   eligibilityGaps: DimensionGap[];
   argumentsFor: { claim: string; summary: string; openDoubts: number; acceptedDoubts: number; independentCohorts: number }[];
@@ -111,9 +130,11 @@ export function eligibilityOf(patient: Situation, appliesTo: Situation | readonl
     if (cancer !== "match" && cancer !== "narrower") continue;
     const open: Dimension[] = [];
     let contradicted = false;
+    // A branch binds on what it writes and on what that implies (`normalizeSituation`).
+    const implied = normalizeSituation(b, cancerParents);
     for (const d of DIMENSION_NAMES) {
-      if (!b[d]) continue;
-      const rel = dimensionRelation(b, patient, d);
+      if (!b[d] && !implied[d]) continue;
+      const rel = dimensionRelation(implied, patient, d, cancerParents);
       if (rel === "match" || rel === "narrower") continue;
       if (rel === "differs") { contradicted = true; break; }
       open.push(d);
@@ -121,7 +142,10 @@ export function eligibilityOf(patient: Situation, appliesTo: Situation | readonl
     if (contradicted) continue;
     if (!open.length) return { eligibility: "applies", missingDimensions: [] };
     undetermined = true;
-    open.forEach(d => missing.add(d));
+    // A dimension the branch only implies is settled by supplying the one it is implied from, so it is named only
+    // when nothing the branch writes is open.
+    const written = open.filter(d => b[d]);
+    (written.length ? written : open).forEach(d => missing.add(d));
   }
   return undetermined
     ? { eligibility: "undetermined", missingDimensions: DIMENSION_NAMES.filter(d => missing.has(d)) }
@@ -129,17 +153,61 @@ export function eligibilityOf(patient: Situation, appliesTo: Situation | readonl
 }
 
 /**
- * Evaluate every option in a `DecisionModel` for a specific patient situation against the live `ArgumentGraph`.
- * An option applies when `patient` falls within at least one situation branch in `option.appliesTo`; it is
- * undetermined when what would decide it is not yet known (`eligibilityOf`).
+ * What is known about a patient beyond their situation. `atoms`: measured values a composite group is made of (PSA,
+ * grade group, T stage). `priorLines`: treatment already had, by drug or class and outcome; undefined when the history
+ * is not known, which leaves an option with a history rule undetermined rather than judged.
  */
-export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, patient: Situation): OptionEvaluation[] {
+export type EvaluationContext = { atoms?: AtomicValues; priorLines?: readonly PriorLine[] };
+
+const ORDER: Record<Eligibility, number> = { applies: 0, undetermined: 1, ineligible: 2 };
+const worst = (xs: Eligibility[]): Eligibility => xs.reduce((a, b) => (ORDER[b] > ORDER[a] ? b : a), "applies" as Eligibility);
+
+/** Whether a prior line meets an outcome a rule names: "any" is every outcome, otherwise the same outcome. */
+const outcomeMeets = (l: PriorLine, outcome: string | undefined) => outcome === undefined || outcome === "any" || l.outcome === outcome;
+
+/**
+ * An option's atomic criteria and prior-line rules, judged for one patient. Each is three-valued. A prerequisite is met
+ * by a prior line of the class with the outcome it names; a line of another class never meets it. An exclusion is met
+ * by any line matching it. Unknown history (no `priorLines`) and unmeasured atoms leave a rule undetermined.
+ */
+export function optionCriteria(opt: DecisionOption, context: EvaluationContext = {}): OptionEvaluation["criteria"] {
+  const out: OptionEvaluation["criteria"] = [];
+  if (opt.atomicCriteria) {
+    const r = evaluateCompositeRequirement(opt.atomicCriteria, context.atoms ?? {});
+    out.push({ kind: "atomic-criteria", eligibility: r.eligibility, detail: r.eligibility === "undetermined" ? `turns on ${r.missing.join(", ")}, not measured` : r.eligibility === "applies" ? "atomic criteria met" : "atomic criteria not met by the measured values" });
+  }
+  const lines = context.priorLines;
+  for (const req of opt.requiresPriorClass ?? []) {
+    const what = `a prior ${req.drugClass} line${req.outcome && req.outcome !== "any" ? ` that ${req.outcome}` : ""}`;
+    if (!lines) { out.push({ kind: "requires-prior-line", eligibility: "undetermined", detail: `requires ${what}; history not given` }); continue; }
+    const met = lines.some(l => lineInClass(l, req.drugClass) && outcomeMeets(l, req.outcome));
+    out.push({ kind: "requires-prior-line", eligibility: met ? "applies" : "ineligible", detail: met ? `${what} recorded` : `requires ${what}; none recorded` });
+  }
+  for (const ex of opt.excludesPriorOutcome ?? []) {
+    const what = `a prior ${ex.drugClass ?? "treatment"} line${ex.outcome !== "any" ? ` that ${ex.outcome}` : ""}`;
+    if (!lines) { out.push({ kind: "excluded-by-prior-line", eligibility: "undetermined", detail: `excluded after ${what}; history not given` }); continue; }
+    const hit = lines.find(l => (ex.drugClass === undefined || lineInClass(l, ex.drugClass)) && outcomeMeets(l, ex.outcome));
+    out.push({ kind: "excluded-by-prior-line", eligibility: hit ? "ineligible" : "applies", detail: hit ? `excluded after ${what}: ${hit.drug ?? hit.drugClass} (${hit.outcome})` : `no ${what}` });
+  }
+  return out;
+}
+
+/**
+ * Evaluate every option in a `DecisionModel` for a specific patient situation against the live `ArgumentGraph`.
+ * An option applies when `patient` falls within at least one situation branch in `option.appliesTo` and meets its
+ * atomic criteria and prior-line rules; it is undetermined when what would decide it is not yet known (`eligibilityOf`,
+ * `optionCriteria`), and ineligible when anything known rules it out.
+ */
+export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
   return model.options.map(opt => {
     const branches = optionSituations(opt);
-    const { eligibility, missingDimensions } = eligibilityOf(patient, branches, graph.cancerParents);
+    const situational = eligibilityOf(patient, branches, graph.cancerParents);
+    const criteria = optionCriteria(opt, context);
+    const eligibility = worst([situational.eligibility, ...criteria.map(c => c.eligibility)]);
+    const missingDimensions = eligibility === "undetermined" ? situational.missingDimensions : [];
     const applies = eligibility === "applies";
     // A patient narrower than a branch is inside it on that dimension; only the other gaps stand in the way.
-    const eligibilityGaps = applies
+    const eligibilityGaps = situational.eligibility === "applies"
       ? []
       : branches.map(b => situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
@@ -180,6 +248,8 @@ export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, pat
       applies,
       eligibility,
       missingDimensions,
+      criteria,
+      situationEligibility: situational.eligibility,
       eligibilityGaps,
       argumentsFor: summarize(opt.argumentsFor),
       argumentsAgainst: summarize(opt.argumentsAgainst),

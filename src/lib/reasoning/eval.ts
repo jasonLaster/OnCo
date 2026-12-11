@@ -1,6 +1,6 @@
 import { graph as corpusGraph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
 import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose: a probe that calls an API the engine does not have fails as that probe, with the name
 // of what is missing, instead of failing the whole run at load time. That is how the v2 baseline was measured.
@@ -9,6 +9,7 @@ import * as D from "./decision";
 import * as P from "./patterns";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
+import { runV3Probes } from "./eval-v3";
 import type { ArgumentData, ArgumentGraph, Claim, CitedResult, Defeater, EvidenceLine, ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
 import type { Dimension, Situation } from "./situation";
@@ -52,24 +53,23 @@ export type EvalReport = {
   compositePct: number;
   /** Sub-assertions across every probe: a finer measure than whole probes. */
   assertionPct: number;
+  /** Wall time of the whole run, in milliseconds. */
+  elapsedMs: number;
   summary: { slices: number; claims: number; defeaters: number; inputs: number; decisions: number; patternGaps: number };
 };
 
-const SLICES = [
-  { slice: "tnbc-residual", decisionId: "tnbc-residual-adjuvant-decision" },
-  { slice: "her2-residual", decisionId: "her2-residual-adjuvant-decision" },
-  { slice: "nsclc-resected", decisionId: "nsclc-resected-adjuvant-decision" },
-  { slice: "hr-positive-cdk46", decisionId: "hr-positive-cdk46-adjuvant-decision" },
-  { slice: "colon-adjuvant", decisionId: "colon-adjuvant-decision" },
-  { slice: "rectal-neoadjuvant", decisionId: "rectal-neoadjuvant-decision" },
-  { slice: "breast-surgery", decisionId: "breast-surgery-decision" },
-  { slice: "bcc-treatment", decisionId: "bcc-treatment-decision" },
-  { slice: "prostate-localised", decisionId: "prostate-localised-decision" },
-  { slice: "pancreatic-first", decisionId: "pancreatic-first-decision" },
-  { slice: "gallbladder-polyp", decisionId: "gallbladder-polyp-decision" },
-  { slice: "ovarian-maintenance", decisionId: "ovarian-maintenance-decision" },
-  { slice: "incidental-gallbladder", decisionId: "incidental-gallbladder-decision" },
-] as const;
+/**
+ * One decisions probe per decision model, named for the slice that holds it (`reasoningSlices`), so a slice added to
+ * src/data/reasoning/index.ts is probed without editing this file. A slice with several models numbers them.
+ */
+function sliceProbes(): { slice: string; decisionId: string }[] {
+  return decisionModels.map(m => {
+    const owner = reasoningSlices.find(r => r.decisionIds.includes(m.id));
+    if (!owner) throw new Error(`decision model ${m.id} is in no registered slice`);
+    const n = owner.decisionIds.length > 1 ? `-${owner.decisionIds.indexOf(m.id) + 1}` : "";
+    return { slice: `${owner.slice}${n}`, decisionId: m.id };
+  });
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Harness helpers
@@ -166,6 +166,7 @@ const supportingResultLines = (c: Claim) => c.evidence.filter(l => l.result && l
 // ---------------------------------------------------------------------------------------------------------------------
 
 export function runReasoningEval(): EvalReport {
+  const startedAt = performance.now();
   const corpus = corpusGraph();
   // Wiring: argumentGraph() itself should read the corpus cancer hierarchy. Checked before the harness sets it.
   const wiredParents = argumentGraph().cancerParents.size;
@@ -469,6 +470,7 @@ export function runReasoningEval(): EvalReport {
   // AXIS 2: DECISIONS (all nine slices)
   // =====================================================================================================================
 
+  const SLICES = sliceProbes();
   for (const { slice, decisionId } of SLICES) {
     probe("decisions", `dec-${slice}`, `Decision model for ${slice} evaluates, resolves every claim, and each branch applies to itself`, L => {
       const m = model(decisionId);
@@ -989,6 +991,12 @@ export function runReasoningEval(): EvalReport {
     L.note(`corpus: ${rows.length} cross-trial claims cite a non-head cut`);
   });
 
+  // =====================================================================================================================
+  // EVAL v3 (src/lib/reasoning/eval-v3.ts). Parallel probe files take the same context and are called beside it.
+  // =====================================================================================================================
+
+  runV3Probes({ g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt });
+
   // ---------------------------------------------------------------------------------------------------------------------
   const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness"];
   const axes: AxisScore[] = axisOrder.map(axis => {
@@ -999,11 +1007,12 @@ export function runReasoningEval(): EvalReport {
   const totalPassed = checks.filter(c => c.passed).length;
   const ap = checks.reduce((n, c) => n + (c.assertions?.passed ?? 0), 0), at = checks.reduce((n, c) => n + (c.assertions?.total ?? 0), 0);
   return {
-    version: "v2",
+    version: "v3",
     checks,
     axes,
     compositePct: Math.round((totalPassed / checks.length) * 100),
     assertionPct: at ? Math.round((ap / at) * 100) : 0,
-    summary: { slices: SLICES.length, claims: g.claims.size, defeaters: g.defeaters.length, inputs: g.inputs.length, decisions: decisionModels.length, patternGaps: pat.gaps.length },
+    elapsedMs: Math.round(performance.now() - startedAt),
+    summary: { slices: reasoningSlices.length, claims: g.claims.size, defeaters: g.defeaters.length, inputs: g.inputs.length, decisions: decisionModels.length, patternGaps: pat.gaps.length },
   };
 }

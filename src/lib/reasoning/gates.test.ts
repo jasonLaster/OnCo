@@ -3,13 +3,17 @@ import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
 import {
-  allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, InterventionSchema, interventionDrugs, resultEstimateNumbers,
-  statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem,
+  allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
+  statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem, type ResultBinding,
 } from "./argument";
 import { DecisionOptionSchema, eligibilityOf, evaluateDecision, optionSituations, type DecisionModel } from "./decision";
 import { auditPatterns, claimEndpoints, withLineDefaults } from "./patterns";
-import { GRADE_TIERS } from "./reasoner";
-import { DIMENSION_NAMES, dimensionRelation, jointCoverageGaps, SituationOrUnionSchema, situationBranches, situationGaps, within, type Situation } from "./situation";
+import { auditCrossover, GRADE_TIERS } from "./reasoner";
+import { drugClassesOf, lineInClass, payloadClassOf, PriorLineSchema } from "./intervention";
+import {
+  classifyComposite, classifyNumeric, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, dimensionRelation, evaluateCompositeRequirement, jointCoverageGaps,
+  normalizeSituation, NUMERIC_DIMENSIONS, numericBands, SituationOrUnionSchema, situationBranches, situationGaps, validateSituationScope, within, type Situation,
+} from "./situation";
 
 /**
  * The rules an argument graph is held to. Each is a property a reader cannot check by eye across a few hundred
@@ -708,3 +712,126 @@ describe("wave 2 engine", () => {
     expect(withText.length).toBeLessThan(auditPatterns(g).gaps.filter(x => x.slot === "model-inputs").length);
   });
 });
+
+describe("dimension scope, liveness and implication", () => {
+  const every = () => [
+    ...claims.map(c => c.situation),
+    ...[...g.bindings.values()].map(b => b.population),
+    ...decisionModels.flatMap(m => [m.situation, ...m.options.flatMap(o => optionSituations(o))]),
+  ];
+
+  it("declares a cancer scope for every dimension and accepts every situation the graph writes", () => {
+    for (const d of DIMENSION_NAMES) expect(DIMENSION_META[d], d).toBeDefined();
+    const violations = every().flatMap(s => validateSituationScope(s, cancerParents));
+    expect(violations).toEqual([]);
+  });
+
+  it("rejects a breast dimension written on a lung situation", () => {
+    const v = validateSituationScope({ cancer: "lung-cancer", receptorStatus: ["triple-negative"] } as Situation, cancerParents);
+    expect(v.map(x => x.dimension)).toEqual(["receptorStatus"]);
+  });
+
+  it("keeps no dimension that nothing in the graph writes", () => {
+    expect(dimensionLiveness(every()).dead).toEqual([]);
+  });
+
+  it("reads pancreatic metastatic disease as stage IV, and the reverse, but implies nothing for another cancer", () => {
+    const met = normalizeSituation({ cancer: "pancreatic", resectability: ["metastatic"] } as Situation, cancerParents);
+    expect(met.clinicalStage).toEqual(["IV"]);
+    const iv = normalizeSituation({ cancer: "pancreatic", clinicalStage: ["IV"] } as Situation, cancerParents);
+    expect(iv.resectability).toEqual(["metastatic"]);
+    expect(normalizeSituation({ cancer: "lung-cancer", clinicalStage: ["IV"] } as Situation, cancerParents).resectability).toBeUndefined();
+  });
+
+  it("drops a restriction to every value of an exhaustive band, so it matches an open situation", () => {
+    const all = normalizeSituation({ cancer: "gallbladder", polypSizeBand: [...NUMERIC_DIMENSIONS.polypSizeBand.bands] } as Situation, cancerParents);
+    expect(all.polypSizeBand).toBeUndefined();
+  });
+
+  it("does not ask for a dimension a branch only implies", () => {
+    const panc = decisionModels.find(m => m.id === "pancreatic-first-decision")!;
+    for (const e of evaluateDecision(g, panc, panc.situation)) expect(e.missingDimensions, e.id).not.toContain("clinicalStage");
+  });
+});
+
+describe("numeric bands, composites and prior lines", () => {
+  it("partitions every numeric dimension at its documented cuts", () => {
+    for (const [name, def] of Object.entries(NUMERIC_DIMENSIONS)) {
+      const bands = numericBands(name);
+      expect(bands.map(b => b.value)).toEqual([...def.bands]);
+      def.cuts.forEach((c, i) => {
+        expect(classifyNumeric(name, c - 0.01), `${name} below ${c}`).toBe(def.bands[i]);
+        expect(classifyNumeric(name, c + 0.01), `${name} above ${c}`).toBe(def.bands[i + 1]);
+        expect(classifyNumeric(name, c), `${name} at ${c}`).toBe(bands[i].maxInclusive ? def.bands[i] : def.bands[i + 1]);
+      });
+    }
+    expect(classifyNumeric("psa", 20)).toBe("10-to-20");
+    expect(classifyNumeric("psa", 40)).toBe("above-20-to-40");
+    expect(classifyNumeric("polypSizeBand", 6)).toBe("6to9");
+    expect(classifyNumeric("polypSizeBand", -1)).toBeUndefined();
+  });
+
+  it("assigns NICE CPG from atoms, and leaves it open when a missing atom would decide", () => {
+    expect(classifyComposite("prostateCpg", { gleasonGradeGroup: 1, psa: 5, tStage: "T1" })).toBe("1");
+    expect(classifyComposite("prostateCpg", { gleasonGradeGroup: 2, psa: 15, tStage: "T2" })).toBe("3");
+    expect(classifyComposite("prostateCpg", { gleasonGradeGroup: 3, psa: 25, tStage: "T2" })).toBe("4");
+    expect(classifyComposite("prostateCpg", { gleasonGradeGroup: 4, psa: 25, tStage: "T2" })).toBe("5");
+    expect(classifyComposite("prostateCpg", { gleasonGradeGroup: 1, tStage: "T1" })).toBeUndefined();
+  });
+
+  it("evaluates any-of, all-of and at-least in three values", () => {
+    const above40 = { criterion: { quantity: "psa", min: 40, minInclusive: false } };
+    const req = { anyOf: [{ criterion: { quantity: "tStage", values: ["T3", "T4"] } }, above40] };
+    expect(evaluateCompositeRequirement(req, { tStage: "T3" }).eligibility).toBe("applies");
+    expect(evaluateCompositeRequirement(req, { tStage: "T2", psa: 25 }).eligibility).toBe("ineligible");
+    expect(evaluateCompositeRequirement(req, { tStage: "T2", psa: 45 }).eligibility).toBe("applies");
+    expect(evaluateCompositeRequirement(req, { tStage: "T2" })).toEqual({ eligibility: "undetermined", missing: ["psa"] });
+    expect(evaluateCompositeRequirement({ atLeast: 2, of: [above40, { criterion: { quantity: "gleasonGradeGroup", values: [4] } }] }, { psa: 50, gleasonGradeGroup: 3 }).eligibility).toBe("ineligible");
+  });
+
+  it("requires a prior line to name a drug or a class, and places a drug in its classes", () => {
+    expect(PriorLineSchema.safeParse({ outcome: "progressed" }).success).toBe(false);
+    expect(PriorLineSchema.safeParse({ drug: "palbociclib", outcome: "progressed" }).success).toBe(true);
+    expect(lineInClass({ drug: "palbociclib", outcome: "progressed" }, "cdk46-inhibitor")).toBe(true);
+    expect(lineInClass({ drug: "carboplatin", outcome: "progressed" }, "cdk46-inhibitor")).toBe(false);
+    expect(drugClassesOf("trastuzumab-deruxtecan")).toEqual(["her2-adc", "top1i-adc"]);
+    expect(drugClassesOf("palbociclib")).toEqual(["cdk46-inhibitor"]);
+  });
+
+  it("gives antibody-drug conjugates the payload class that predicts shared resistance", () => {
+    expect(payloadClassOf("sacituzumab-govitecan")).toBe(payloadClassOf("trastuzumab-deruxtecan"));
+    expect(payloadClassOf("trastuzumab-emtansine")).not.toBe(payloadClassOf("trastuzumab-deruxtecan"));
+    expect(payloadClassOf("capecitabine")).toBeUndefined();
+  });
+});
+
+describe("cuts, provenance, grading and crossover", () => {
+  it("reports a source interval whose cut is not the bound band's", () => {
+    const b = (max: number, maxInclusive: boolean): ResultBinding => ({ ...[...g.bindings.values()][0], population: { cancer: "gallbladder", polypSizeBand: ["le5"] } as Situation, sourceInterval: { dimension: "polypSizeBand", max, maxInclusive, unit: "mm" } });
+    expect(cutMisalignment(b(6, false))).toBeUndefined();
+    expect(cutMisalignment(b(7, false))?.dimension).toBe("polypSizeBand");
+    expect(cutMisalignment(b(6, true))?.dimension).toBe("polypSizeBand");
+  });
+
+  it("grades no claim high when every randomized line under it is a subgroup", () => {
+    for (const c of claims) {
+      const randomized = c.evidence.filter(l => l.direction === "supports" && l.inference.startsWith("randomized"));
+      if (!randomized.length || !randomized.every(l => g.isSubgroupLine(l))) continue;
+      expect(g.gradeClaim(c.id).tier, c.id).not.toBe("high");
+    }
+  });
+
+  it("finds the PALLAS subsequent CDK4/6 imbalance and that its OS claim states it", () => {
+    const rows = auditCrossover(g);
+    const pallas = rows.find(r => r.result === "pallas-subsequent-cdk46-after-recurrence-2026");
+    expect(pallas?.imbalancePp).toBeGreaterThanOrEqual(15);
+    expect(pallas?.claims).toContain("hrpos-palbociclib-os-pallas");
+    expect(pallas?.stated).toContain("hrpos-palbociclib-os-pallas");
+  });
+
+  it("reports every supersedes edge that changes landmark, and still answers an input it warns on", () => {
+    expect(g.auditSupersession().landmarkMismatches.some(x => x.earlier === "opra-dfs-3y" && x.later === "opra-dfs-5y")).toBe(true);
+    for (const i of g.inputs) expect(Array.isArray(g.inputStanding(i).warnings), i.id).toBe(true);
+  });
+});
+

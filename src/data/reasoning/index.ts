@@ -24,11 +24,32 @@ import { colonAdjuvant } from "./colon-adjuvant";
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-const slices = [
-  tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46,
-  { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
-  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
-];
+const named = {
+  "tnbc-residual": tnbcResidual,
+  "her2-residual": her2Residual,
+  "nsclc-resected": nsclcResected,
+  "hr-positive-cdk46": hrPositiveCdk46,
+  "colon-adjuvant": { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
+  "rectal-neoadjuvant": rectalNeoadjuvant,
+  "breast-surgery": breastSurgery,
+  "bcc-treatment": bccTreatment,
+  "prostate-localised": prostateLocalised,
+  "pancreatic-first": pancreaticFirst,
+  "gallbladder-polyp": gallbladderPolyp,
+  "ovarian-maintenance": ovarianMaintenance,
+  "incidental-gallbladder": incidentalGallbladder,
+};
+const slices = Object.values(named);
+
+const decisionsOf = (s: (typeof slices)[number]): DecisionModelInput[] =>
+  "decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [];
+
+/**
+ * Each slice by its folder name, with the decision models it holds, in registry order. The eval enumerates its
+ * per-slice probes from this and `decisionModels`, so a new slice is probed by being registered here.
+ */
+export const reasoningSlices: readonly { slice: string; decisionIds: readonly string[] }[] =
+  Object.entries(named).map(([slice, s]) => ({ slice, decisionIds: decisionsOf(s).map(d => d.id) }));
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {
@@ -53,9 +74,7 @@ export const argumentData = {
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };
 
-export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(
-  slices.flatMap(s => ("decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [])),
-);
+export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf));
 
 let cached: ArgumentGraph | undefined;
 /**

@@ -120,6 +120,7 @@ import { portfolioOf, STAGE_LABEL, stageOf, ycBatchLabel } from "@/lib/startups"
 import { BiomarkerDetail, ReadoutStrip, ReadoutsForDrug, ReadoutsForTerm } from "./BiomarkerDetail";
 import { companyProducts, connectedGroups, protocolsFor, technologyProducts, type MemberItem } from "@/lib/members";
 import { ProtocolBestInClass, ProtocolEvidence, ProtocolList, ProtocolOverview } from "./ProtocolDetail";
+import { hasReasoningStanding, ReasoningStandingSection } from "./ReasoningStandingSection";
 
 const STRUCTURES = structureIndex as Record<string, StructureEntry[]>;
 
@@ -179,7 +180,10 @@ export function EntityDetail({ e }: { e: Entity }) {
   const openMedical = (e.kind === "section" || e.kind === "technology") ? <OpenMedicalPanel id={e.id} kind={e.kind} limit={e.kind === "section" ? 12 : undefined} /> : null;
   const openSource = (e.kind === "technology" || e.kind === "collection" || e.kind === "institution" || e.kind === "company") ? <OpenSourcePanel id={e.id} name={e.name} kind={e.kind} /> : null;
   const software = (e.kind === "technology" || e.kind === "company" || e.kind === "institution" || e.kind === "cancer") ? <SoftwarePanel id={e.id} name={e.name} kind={e.kind} /> : null;
-  const afterTabs = (openSource || openMedical || software) ? <>{openSource}{software}{openMedical}</> : null;
+  // What the argument graph holds about a trial, medicine or cancer it models: a server-rendered section under the
+  // record's own sections, and nothing at all on the records it does not model (src/lib/reasoning/entity-views.ts).
+  const standing = hasReasoningStanding(e) ? <ReasoningStandingSection e={e} /> : null;
+  const afterTabs = (standing || openSource || openMedical || software) ? <>{standing}{openSource}{software}{openMedical}</> : null;
 
   return (
     <>

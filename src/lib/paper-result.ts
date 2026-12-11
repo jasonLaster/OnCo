@@ -6,6 +6,7 @@ const probability = z.number().min(0).max(1);
 const percent = z.number().min(0).max(100);
 const count = z.number().int().nonnegative();
 const notReached = z.literal("not-reached");
+const notEstimable = z.literal("not-estimable");
 
 /**
  * The sentence(s) a result was read from, verbatim. Every number in the result must appear here.
@@ -532,7 +533,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       group: label,
       n: count.optional(),
       median: z.union([z.number().nonnegative(), notReached]),
-      confidenceInterval: interval(z.union([z.number(), notReached])).optional(),
+      confidenceInterval: interval(z.union([z.number(), notReached, notEstimable])).optional(),
       range: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() }).optional(),
       /** The quartiles printed around the median. A spread of the observed times, not an interval around the estimate. */
       interquartileRange: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() })

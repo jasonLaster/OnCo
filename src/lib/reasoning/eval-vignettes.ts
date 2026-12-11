@@ -1,0 +1,489 @@
+/**
+ * Synthetic tumour boards over OnCo's published decision vocabulary. These are
+ * tests of the encoded evidence and its limits, never treatment recommendations.
+ * The patient facts and expected answers are independent of the eligibility rules.
+ */
+import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { evaluateDecision, optionSituations, type DecisionModel } from "./decision";
+import { evaluateEligibilityLite } from "./eligibility";
+import { interventionDrugs } from "./intervention";
+import { compareOptions, covariateOverlaps, validatePlan, type PlanIssue } from "./reasoner";
+import { SituationSchema, within, type Dimension, type Situation } from "./situation";
+
+type Visit = {
+  patient: Situation;
+  applies?: string[];
+  excludes?: string[];
+  unknown?: Record<string, Dimension[]>;
+  // Both options must apply. Direct comparisons must name a randomized claim.
+  pair?: [a: string, b: string, directClaim?: string];
+  uncertainty?: [option: string, claim: string];
+  open?: [option: string, defeater: string][];
+  // Some scope limitations live on a graph claim only, outside option warnings.
+  scope?: [claim: string, defeater: string, status: "open" | "residual", inPopulation: boolean][];
+  overlaps?: boolean;
+  select?: string[];
+};
+type Episode = {
+  model: string;
+  visits: Visit[];
+  prior?: string[];
+  errors?: [option: string, kind: PlanIssue["kind"], detail: string][];
+  warnings?: [option: string, kind: PlanIssue["kind"], detail: string][];
+};
+type Case = [id: string, question: string, ...episodes: Episode[]];
+
+const single = (model: string, patient: Situation, checks: Omit<Visit, "patient">): Episode =>
+  ({ model, visits: [{ patient, ...checks }] });
+const choice = (patient: Situation, ...select: string[]): Visit => ({ patient, select });
+const conflict = (model: string, patient: Situation, a: string, b: string): Episode =>
+  ({ model, visits: [choice(patient, a, b)], errors: [[a, "conflict", b]] });
+const prerequisite = (model: string, patient: Situation, option: string, ...drugs: string[]): Episode =>
+  ({ model, visits: [choice(patient, option)], errors: drugs.map(drug => [option, "requires-prior", drug]) });
+
+const her2 = "her2-residual-adjuvant-decision";
+const mHer2 = "metastatic-her2-decision";
+const hr = "hr-positive-cdk46-adjuvant-decision";
+const mHr = "metastatic-hrpos-sequencing-decision";
+const tn = "tnbc-residual-adjuvant-decision";
+const mTn = "metastatic-tnbc-sequencing-decision";
+const lung = "metastatic-nsclc-1l-decision";
+const mel = "melanoma-stage-iii-perioperative-decision";
+const advancedMel = "melanoma-io-decision";
+const prostate = "prostate-localised-decision";
+const mProstate = "metastatic-prostate-decision";
+const ovarian = "ovarian-maintenance-decision";
+const gbm = "glioblastoma-1l-decision";
+const incidental = "incidental-gallbladder-decision";
+const pancreas = "pancreatic-first-decision";
+
+const residual: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["II"], phase: ["post-neoadjuvant"],
+  hormoneReceptor: ["positive"], pathologicResponse: ["rcb-ii"], neoadjuvantHer2Therapy: ["dual"],
+};
+const nodePositive: Situation = { ...residual, residualNodes: ["ypn-positive"] };
+const extended: Situation = { ...nodePositive, phase: ["extended-adjuvant"], adjuvantHer2Therapy: ["trastuzumab-emtansine"] };
+const active: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["IV"],
+  phase: ["metastatic-later-line"], cnsMetastasisStatus: ["active-progressing"],
+};
+const highRisk: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["hr-positive-her2-negative"], clinicalStage: ["III"],
+  axillaryNodes: ["4-or-more"], phase: ["adjuvant-after-primary-surgery"],
+};
+const firstHr: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["hr-positive-her2-negative"], clinicalStage: ["IV"], phase: ["metastatic-first-line"],
+};
+const laterHr: Situation = { ...firstHr, phase: ["metastatic-later-line"] };
+const dual: Situation = { ...laterHr, esr1Mutation: ["mutated"], pi3kAktPten: ["pik3ca-mutated"] };
+const low: Situation = { ...dual, her2LowStatus: ["her2-low"] };
+const residualTn: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["III"], pathologicResponse: ["rcb-ii"],
+  phase: ["post-neoadjuvant"], neoadjuvantImmunotherapy: ["given"],
+};
+const firstTn: Situation = {
+  cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["IV"],
+  phase: ["metastatic-first-line"], checkpointEligibility: ["eligible"],
+};
+const cpsHigh: Situation = { ...firstTn, pdl1Cps: ["10-or-more"] };
+const lungFirst: Situation = { cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], nsclcHistology: ["non-squamous"] };
+const egfr: Situation = { ...lungFirst, driverAlteration: ["egfr-sensitizing"] };
+const noDriver: Situation = { ...lungFirst, driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["50-or-more"] };
+const resectedMel: Situation = { cancer: "melanoma", clinicalStage: ["III"], melanomaPrimary: ["cutaneous"], phase: ["adjuvant-after-primary-surgery"] };
+const firstMel: Situation = { ...resectedMel, clinicalStage: ["IV"], phase: ["metastatic-first-line"], brafV600: ["mutant"] };
+const laterMel: Situation = { ...firstMel, phase: ["metastatic-later-line"] };
+const local: Situation = { cancer: "prostate", radicalTreatment: ["considering"] };
+const sensitive: Situation = { cancer: "prostate", prostateDiseaseState: ["mhspc"], metastaticVolume: ["high"], mhspcPresentation: ["de-novo"] };
+const resistant: Situation = { cancer: "prostate", prostateDiseaseState: ["mcrpc"], priorArpi: ["given"], priorTaxane: ["given"] };
+const responder: Situation = {
+  cancer: "ovarian", clinicalStage: ["IV"], ovarianGrade: ["high-grade"],
+  platinumResponse: ["complete-or-partial"], firstLineBevacizumab: ["not-given"],
+};
+const initial: Situation = { cancer: "glioblastoma", gbmSetting: ["initial"], treatmentFitness: ["fit"] };
+const indexSurgery: Situation = {
+  cancer: "incidental-gallbladder-cancer", gallbladderOperation: ["after-cholecystectomy"],
+  cysticDuctMargin: ["clear"], treatmentFitness: ["fit"], resectability: ["resectable"],
+};
+const operable: Situation = { cancer: "pancreatic", phase: ["neoadjuvant"], treatmentFitness: ["fit"], performanceStatus: ["0-1"] };
+
+const tdxd = "opt-her2-tdxd", tdm1 = "opt-her2-tdm1", neratinib = "opt-her2-neratinib";
+const abema = "opt-hrpos-abemaciclib", ribo = "opt-hrpos-ribociclib";
+const elacestrant = "mhrpos-elacestrant-after-ribociclib", alpelisib = "mhrpos-alpelisib-after-ribociclib";
+const capivasertib = "mhrpos-capivasertib-after-ribociclib";
+const pembro = "opt-tnbc-adjuvant-pembrolizumab", cape = "opt-tnbc-adjuvant-capecitabine";
+const flaura2 = "opt-mnsclc-flaura2", mariposa = "opt-mnsclc-mariposa";
+const kn189 = "opt-mnsclc-keynote-189", kn407 = "opt-mnsclc-keynote-407";
+const io = "opt-mel-first-nivo-ipi", relatlimab = "opt-mel-first-nivo-relatlimab";
+const secondTargeted = "opt-mel-second-braf-mek-after-io", secondIo = "opt-mel-second-io-after-braf-mek";
+const adjuvantTargeted = "opt-mel-adjuvant-dabrafenib-trametinib";
+const daro = "mprost-triplet-darolutamide", abi = "mprost-triplet-abiraterone", card = "mprost-cabazitaxel";
+
+const missing: Case[] = [
+  ["db05-nodes", "Stage II after dual blockade, nodal pathology pending",
+    single(her2, residual, { unknown: { [tdxd]: ["residualNodes"] }, applies: [tdm1] })],
+  ["emerald-esr1", "After ribociclib and letrozole, ESR1 testing pending", {
+    ...single(mHr, { ...laterHr, pi3kAktPten: ["unaltered"] }, { unknown: { [elacestrant]: ["esr1Mutation"] }, excludes: [alpelisib], select: [elacestrant] }),
+    prior: ["ribociclib", "letrozole"], warnings: [[elacestrant, "eligibility-undetermined", "esr1Mutation"]],
+  }],
+  ["db06-ihc", "After endocrine progression, HER2 staining not reported",
+    single(mHr, laterHr, { unknown: {
+      "mhrpos-tdxd-low": ["her2LowStatus"], "mhrpos-tdxd-ultralow": ["her2LowStatus"], "mhrpos-tdxd-after-chemo": ["her2LowStatus"],
+    } })],
+  ["cps-pending", "First-line TNBC, checkpoint eligible but CPS pending",
+    single(mTn, firstTn, { unknown: { "mtnbc-pembro-chemo": ["pdl1Cps"], "mtnbc-pembro-sg": ["pdl1Cps"], "mtnbc-first-sg": ["pdl1Cps"] } })],
+  ["mgmt-pending", "Older, less fit at diagnosis, MGMT pending",
+    single(gbm, { ...initial, gbmAgeGroup: ["65-or-older"], treatmentFitness: ["less-fit"], performanceStatus: ["2"] },
+      { unknown: { "tmz-alone": ["mgmtMethylation"], "rt-alone": ["mgmtMethylation"] }, applies: ["short"] })],
+  ["combi-ad-braf", "Resected cutaneous stage III, V600 untested",
+    single(mel, resectedMel, { unknown: { [adjuvantTargeted]: ["brafV600"] }, applies: ["opt-mel-adjuvant-nivolumab"] })],
+  ["vision-pet", "Castration resistance after ARPI and taxane, PET pending",
+    single(mProstate, resistant, { unknown: { "mprost-lu-psma-after-taxane": ["psmaPet"] }, excludes: ["mprost-lu-psma-before-taxane"] })],
+  ["solo-prima", "Stage IV platinum response without bevacizumab, both BRCA tests and HRD pending",
+    single(ovarian, responder, { unknown: { "ovarian-olaparib": ["germlineBrca", "tumourBrca"], "ovarian-niraparib": ["hrdStatus"] }, excludes: ["ovarian-combination"] })],
+  ["paola-hrd", "Bevacizumab given, either tumour BRCA or HRD could qualify",
+    single(ovarian, { ...responder, firstLineBevacizumab: ["given"] }, { unknown: { "ovarian-combination": ["hrdStatus", "tumourBrca"] }, applies: ["ovarian-bevacizumab"] })],
+  ["polyp-morphology", "First asymptomatic polyp at most 5 mm, risk factors unrecorded",
+    single("gallbladder-polyp-decision", {
+      cancer: "gallbladder", polypSizeBand: ["le5"], polypGrowth: ["first"], polypSymptoms: ["absent-or-explained"], polypSurgery: ["fit-undecided"],
+    }, { unknown: { discharge: ["polypRiskFactors"], surveillance: ["polypRiskFactors"] }, applies: ["ultrasound"] })],
+  ["lung-panel", "Metastatic non-squamous NSCLC, EGFR, ALK and PD-L1 pending",
+    single(lung, lungFirst, { unknown: {
+      "opt-mnsclc-osimertinib": ["driverAlteration"], [flaura2]: ["driverAlteration"], [mariposa]: ["driverAlteration"],
+      "opt-mnsclc-alectinib": ["driverAlteration"], "opt-mnsclc-lorlatinib": ["driverAlteration"],
+      "opt-mnsclc-pembrolizumab": ["driverAlteration", "pdl1TumourCells"],
+    }, excludes: [kn407] })],
+  ["colon-mmr", "Resected T1–3 N1 colon cancer, repair status pending",
+    single("colon-adjuvant-decision", { cancer: "colorectal", primarySite: ["colon"], phase: ["adjuvant-after-primary-surgery"],
+      clinicalStage: ["III"], stageIIIRiskGroup: ["t1-3-n1"] },
+    { unknown: { "opt-colon-atomic": ["mismatchRepair"], "opt-colon-capox-3m": ["mismatchRepair"] }, excludes: ["opt-colon-doublet-6m", "opt-colon-dynamic"] })],
+  ["ihc-zero-unsplit", "IHC 0 without a membrane staining qualifier",
+    single(mHr, { ...laterHr, her2LowStatus: ["her2-zero", "her2-ultralow"] },
+      { unknown: { "mhrpos-tdxd-ultralow": ["her2LowStatus"] }, excludes: ["mhrpos-tdxd-low"] })],
+];
+
+const boundaries: Case[] = [
+  ["sentinel-only", "Stage III before definitive surgery, only a microscopic sentinel finding",
+    single(mel, { ...resectedMel, phase: ["neoadjuvant"], melanomaNodalPresentation: ["sentinel-node-only"] },
+      { excludes: ["opt-mel-neoadjuvant-ipi-nivo", "opt-mel-perioperative-pembrolizumab"] })],
+  ["low-volume-relapse", "Metachronous low-volume hormone-sensitive metastases",
+    single(mProstate, { ...sensitive, metastaticVolume: ["low"], mhspcPresentation: ["metachronous"] },
+      { excludes: [abi, "mprost-adt-docetaxel"], applies: ["mprost-adt-enzalutamide"] })],
+  ["late-arpi", "Progression after more than a year on ARPI despite prior docetaxel",
+    single(mProstate, { ...resistant, arpiProgression: ["after-12-months"] }, { excludes: [card], applies: ["mprost-arpi-switch"] })],
+  ["card-docetaxel", "Early ARPI progression with a taxane history but no documented docetaxel",
+    prerequisite(mProstate, { ...resistant, arpiProgression: ["within-12-months"] }, card, "docetaxel")],
+  ["her2-zero", "Confirmed HER2-zero excludes both low and ultralow branches",
+    single(mHr, { ...laterHr, her2LowStatus: ["her2-zero"] }, { excludes: ["mhrpos-tdxd-low", "mhrpos-tdxd-ultralow", "mhrpos-tdxd-after-chemo"] })],
+  ["akt-without-pik3ca", "AKT1 or PTEN alteration without a PIK3CA mutation after ribociclib",
+    { ...single(mHr, { ...laterHr, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] }, { select: [capivasertib], excludes: [alpelisib] }),
+      prior: ["ribociclib", "letrozole"] }],
+  ["lung-backbone", "Histology determines the chemotherapy backbone without EGFR or ALK",
+    single(lung, { ...noDriver, nsclcHistology: ["squamous"] }, { applies: [kn407], excludes: [kn189] }),
+    single(lung, noDriver, { applies: [kn189], excludes: [kn407] })],
+  ["neratinib-history", "Extended phase recorded but no prerequisite drug in the plan history",
+    prerequisite(her2, extended, neratinib, "trastuzumab")],
+  ["dreamseq-c", "DREAMseq arm C without the preceding immunotherapy doublet",
+    prerequisite(advancedMel, laterMel, secondTargeted, "ipilimumab", "nivolumab")],
+  ["dreamseq-d", "DREAMseq arm D after dabrafenib alone",
+    { ...prerequisite(advancedMel, laterMel, secondIo, "trametinib"), prior: ["dabrafenib"] }],
+  ["two-adcs", "Both residual HER2 conjugates selected together", conflict(her2, nodePositive, tdxd, tdm1)],
+  ["two-cdk", "Two adjuvant CDK4/6 inhibitors selected together", conflict(hr, highRisk, abema, ribo)],
+  ["two-io", "Two alternative nivolumab doublets selected together", conflict(advancedMel, firstMel, io, relatlimab)],
+  ["two-egfr", "Both EGFR intensification regimens selected together", conflict(lung, egfr, flaura2, mariposa)],
+  ["ef14-clock", "Fit at diagnosis before chemoradiation", single(gbm, initial, { applies: ["standard"], excludes: ["fields"] })],
+  ["rectal-restaging", "Near-complete response vs complete response after neoadjuvant treatment", {
+    model: "rectal-neoadjuvant-decision",
+    visits: (["near-complete", "complete"] as const).map(response => ({
+      patient: { cancer: "colorectal", primarySite: ["rectum"], clinicalStage: ["III"], phase: ["post-neoadjuvant"], rectalResponse: [response] },
+      ...(response === "complete" ? { applies: ["rectal-surveillance"] } : { excludes: ["rectal-surveillance"] }),
+    })),
+  }],
+  ["axillary-omission", "Two sentinel macrometastases after conservation without planned whole-breast RT and systemic therapy",
+    single("breast-surgery-decision", { cancer: "breast-cancer", breastProcedure: ["conservation"], phase: ["adjuvant-after-primary-surgery"],
+      axillaryFinding: ["sentinel-1-2-macro"], wholeBreastRtWithSystemic: ["not-planned"] },
+    { excludes: ["no-further-axilla"], applies: ["clearance", "axillary-rt"] })],
+  ["recurrent-face", "High-risk recurrent facial BCC despite declining standard excision",
+    single("bcc-treatment-decision", { cancer: "basal-cell-carcinoma", bccSite: ["face"], bccPresentation: ["recurrent"],
+      bccRisk: ["high"], bccExcision: ["unsuitable-or-declined"], bccSubtype: ["superficial"] },
+    { applies: ["bcc-mohs"], excludes: ["bcc-imiquimod", "bcc-fluorouracil", "bcc-excision"] })],
+  ["prima-surgery", "HRD-positive stage III after complete upfront resection",
+    single(ovarian, { ...responder, clinicalStage: ["III"], hrdStatus: ["hrd-positive"], ovarianSurgery: ["upfront-complete"], tumourBrca: ["mutated"] },
+      { applies: ["ovarian-olaparib"], excludes: ["ovarian-niraparib"] })],
+];
+
+const comparisons: Case[] = [
+  ["cdk-indirect", "monarchE and NATALEE in high-risk node-positive disease",
+    single(hr, highRisk, { pair: [abema, ribo], uncertainty: [abema, "hrpos-no-cdk46-head-to-head"] })],
+  ["egfr-indirect", "FLAURA2 and MARIPOSA share an osimertinib control",
+    single(lung, egfr, { pair: [flaura2, mariposa], uncertainty: [mariposa, "mnsclc-no-egfr-head-to-head"] })],
+  ["alk-indirect", "ALEX and CROWN share a crizotinib control",
+    single(lung, { ...lungFirst, driverAlteration: ["alk-rearranged"] },
+      { pair: ["opt-mnsclc-alectinib", "opt-mnsclc-lorlatinib"], uncertainty: ["opt-mnsclc-lorlatinib", "mnsclc-no-alk-head-to-head"] })],
+  ["active-cns", "Progressing brain lesions after T-DM1, no immediate local retreatment needed",
+    single(mHer2, active, { pair: ["mher2-tdxd-active", "mher2-tucatinib-progressing"], uncertainty: ["mher2-tdxd-active", "mher2-no-active-head-to-head"],
+      scope: [["mher2-db12-active", "mher2-no-indirect-ranking", "residual", true]] })],
+  ["mel-doublets", "CheckMate 067 and RELATIVITY-047 doublets",
+    single(advancedMel, firstMel, { pair: [io, relatlimab], uncertainty: [io, "mel-no-rct-relatlimab-vs-ipi-nivo"] })],
+  ["parp-indirect", "SOLO1 and PRIMA in a BRCA-mutated HRD-positive responder",
+    single(ovarian, { ...responder, tumourBrca: ["mutated"], hrdStatus: ["hrd-positive"] },
+      { pair: ["ovarian-olaparib", "ovarian-niraparib"], uncertainty: ["ovarian-niraparib", "ovarian-no-head-to-head"] })],
+  ["gbrca-residual", "Residual gBRCA TNBC after immunotherapy, CREATE-X vs OlympiA",
+    single(tn, { ...residualTn, germlineBrca: ["pathogenic-variant"] }, { pair: [cape, "opt-tnbc-adjuvant-olaparib"] })],
+  ["triplets", "ARASENS and PEACE-1 in de novo high-volume disease",
+    single(mProstate, sensitive, { pair: [daro, abi] })],
+  ["db05-direct", "DESTINY-Breast05 in ypN-positive disease", single(her2, nodePositive, { pair: [tdxd, tdm1, "her2-tdxd-idfs-vs-tdm1"] })],
+  ["cm067-direct", "CheckMate 067 randomized arms, descriptive comparison with nivolumab alone",
+    single(advancedMel, { ...firstMel, brafV600: ["wild-type"] }, { pair: [io, "opt-mel-first-nivolumab", "mel-nivo-ipi-vs-nivo"] })],
+  ["flaura2-direct", "FLAURA2 against osimertinib alone", single(lung, egfr, { pair: [flaura2, "opt-mnsclc-osimertinib", "mnsclc-flaura2-os"] })],
+  ["ascent04-direct", "ASCENT-04 changes the partner of pembrolizumab at high CPS",
+    single(mTn, cpsHigh, { pair: ["mtnbc-pembro-chemo", "mtnbc-pembro-sg", "mtnbc-ascent-04-pfs"] })],
+  ["bcc-direct", "Superficial low-risk BCC after declining excision, two topical arms",
+    single("bcc-treatment-decision", { cancer: "basal-cell-carcinoma", bccRisk: ["low"], bccSubtype: ["superficial"], bccExcision: ["unsuitable-or-declined"] },
+      { pair: ["bcc-imiquimod", "bcc-fluorouracil", "bcc-imi-fu"] })],
+];
+
+const dreamseq: Episode = {
+  model: advancedMel, visits: [choice(firstMel, io), choice(laterMel, secondTargeted)],
+  warnings: [[io, "open-defeater", "dreamseq-excluded-adjuvant-pd1"], [secondTargeted, "open-defeater", "dreamseq-excluded-adjuvant-pd1"]],
+};
+const endocrineCourse = (middle: string): Episode => ({
+  model: mHr, visits: [
+    choice(firstHr, "mhrpos-first-ribociclib"),
+    { ...choice(dual, middle), applies: [alpelisib, capivasertib, elacestrant], open: [[alpelisib, "mhrpos-solar-transport"]] },
+    { ...choice(low, "mhrpos-tdxd-low"), excludes: ["mhrpos-tdxd-ultralow"], scope: [["mhrpos-tdxd-low-before-chemo", "mhrpos-db06-entry", "residual", true]] },
+  ],
+  warnings: [["mhrpos-tdxd-low", "uncertainty", "mhrpos-no-adc-order"]],
+});
+
+const sequencing: Case[] = [
+  ["extended-adc", "T-DM1 followed by extended neratinib carries a class warning and an evidence gap", {
+    model: her2, visits: [choice(nodePositive, tdm1), choice(extended, neratinib)],
+    warnings: [[neratinib, "requires-prior-class", "trastuzumab-emtansine"], [neratinib, "uncertainty", "her2-no-rct-neratinib-after-adc"]],
+  }],
+  ["tn-combination", "Concurrent pembrolizumab and capecitabine after neoadjuvant immunotherapy", {
+    model: tn, visits: [choice(residualTn, pembro, cape)],
+    warnings: [[cape, "untested-combination", "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
+      [cape, "combination-safety-evidence", "capecitabine-plus-pembrolizumab-toxicity"]],
+  }],
+  ["dreamseq-order", "Immunotherapy first and BRAF/MEK inhibition at progression", dreamseq],
+  ["endocrine-order", "Ribociclib and letrozole, then capivasertib, then HER2-low ADC before chemotherapy", endocrineCourse(capivasertib)],
+  ["covariates", "Residual TNBC with RCB-II, LVI and treatment delay, audit proposed risk multipliers",
+    single(tn, { ...residualTn, residualLvi: ["present"] }, { applies: [cape], overlaps: true })],
+  ["incidental-t1b", "Clear-margin T1b, contested surveillance and completion surgery",
+    single(incidental, { ...indexSurgery, gallbladderT: ["t1b"] }, {
+      applies: ["t1b-resection", "t1b-surveillance"], excludes: ["completion"], uncertainty: ["t1b-resection", "igbc-t1b-trial"],
+      open: [["t1b-surveillance", "igbc-no-equivalence"], ["t1b-resection", "igbc-mortality-choice"]],
+      scope: [["igbc-sequence", "igbc-opt-in-scope", "residual", false]],
+    })],
+  ["incidental-t2", "T2 after cholecystectomy, selection bias and unanswered OPT-IN question",
+    single(incidental, { ...indexSurgery, gallbladderT: ["t2"] }, {
+      applies: ["completion"], excludes: ["t1b-surveillance", "t1b-resection"], uncertainty: ["completion", "igbc-opt-in"],
+      open: [["completion", "igbc-registry-selection"]], scope: [["igbc-sequence", "igbc-opt-in-scope", "residual", true]],
+    })],
+  ["borderline-pancreas", "Borderline resectable and fit, preoperative trial routing",
+    single(pancreas, { ...operable, resectability: ["borderline"] }, { applies: ["panc-borderline-first"], excludes: ["panc-surgery-first", "panc-perioperative"],
+      open: [["panc-borderline-first", "panc-borderline-routing"]] })],
+  ["resectable-pancreas", "Resectable, distinguish moving cycles earlier from postoperative evidence",
+    single(pancreas, { ...operable, resectability: ["resectable"] }, { applies: ["panc-perioperative", "panc-surgery-first"], excludes: ["panc-borderline-first"],
+      uncertainty: ["panc-perioperative", "panc-await-sequence"], scope: [["panc-adjuvant-os", "panc-perioperative-extrapolation", "residual", false]] }),
+    single(pancreas, { ...operable, phase: ["adjuvant-after-primary-surgery"] }, { applies: ["panc-postop-modified", "panc-postop-gemcap"],
+      open: [["panc-postop-gemcap", "panc-cycle-length"]] })],
+  ["protect-low", "CPG 1 with curative options, ProtecT monitoring and mortality limitations",
+    single(prostate, { ...local, prostateCpg: ["1"] }, { applies: ["opt-prostate-surveillance"], excludes: ["opt-prostate-ebrt-high"],
+      open: [["opt-prostate-surveillance", "prostate-cpg1-unsuitable"]],
+      scope: [["prostate-protect-deaths", "prostate-no-equivalence", "residual", true],
+        ["prostate-protect-spread", "prostate-monitoring-protocol", "residual", true],
+        ["prostate-docetaxel", "prostate-docetaxel-routing", "open", false]] })],
+  ["protect-high", "CPG 4 or 5, pooled ProtecT and limits of CPG alone for docetaxel",
+    single(prostate, { ...local, prostateCpg: ["4", "5"] }, { applies: ["opt-prostate-ebrt-extended"], excludes: ["opt-prostate-surveillance"],
+      open: [["opt-prostate-ebrt-extended", "prostate-high-risk-measured"]], scope: [["prostate-docetaxel", "prostate-docetaxel-routing", "open", true]] })],
+];
+
+// A visit is a fresh assessment. Only drugs selected at earlier visits (and
+// explicit prior history) cross model boundaries. A plan passing does not
+// establish efficacy after a prior adjuvant exposure.
+const journeys: Case[] = [
+  ["tn-progression", "Residual TNBC, checkpoint-ineligible recurrence despite high CPS, then HER2-low progression",
+    single(tn, residualTn, { select: [pembro] }), {
+      model: mTn, visits: [
+        { ...choice({ ...cpsHigh, checkpointEligibility: ["ineligible"] }, "mtnbc-first-sg"), excludes: ["mtnbc-pembro-chemo", "mtnbc-pembro-sg"] },
+        { ...choice({ ...firstTn, phase: ["metastatic-later-line"], checkpointEligibility: ["ineligible"], her2Expression: ["low"] }, "mtnbc-sg-to-tdxd"),
+          excludes: ["mtnbc-first-sg"] },
+      ], warnings: [["mtnbc-sg-to-tdxd", "open-defeater", "mtnbc-sequence-selection"]],
+    }],
+  ["hr-progression", "High-risk HR-positive disease, metastatic CDK4/6 therapy, ESR1 and PIK3CA mutations, then HER2-low progression",
+    single(hr, highRisk, { applies: [abema, ribo], select: ["opt-hrpos-endocrine-alone"] }), endocrineCourse(elacestrant)],
+  ["her2-progression", "Dual neoadjuvant blockade and adjuvant T-DM1, then metastatic THP and active CNS progression",
+    single(her2, nodePositive, { select: [tdm1] }), {
+      model: mHer2, visits: [
+        choice({ ...active, phase: ["metastatic-first-line"], cnsMetastasisStatus: ["none"] }, "mher2-thp"),
+        { ...choice(active, "mher2-tucatinib-progressing"), excludes: ["mher2-tucatinib-stable", "mher2-tdxd-after-docetaxel"] },
+      ], warnings: [["mher2-tucatinib-progressing", "uncertainty", "mher2-no-active-head-to-head"]],
+    }],
+  ["egfr-relapse", "Resected EGFR-positive stage II, adjuvant chemotherapy alone, first metastatic assessment",
+    single("nsclc-resected-adjuvant-decision", { cancer: "nsclc", driverAlteration: ["egfr-sensitizing"], phase: ["adjuvant-after-primary-surgery"],
+      lungStage: ["II"], stagingEdition: ["ajcc-7"], adjuvantChemotherapy: ["not-given"] },
+    { applies: ["opt-nsclc-osimertinib"], excludes: ["opt-nsclc-alectinib"], select: ["opt-nsclc-cisplatin"],
+      uncertainty: ["opt-nsclc-osimertinib", "nsclc-no-rct-osimertinib-instead-of-chemotherapy"] }),
+    single(lung, egfr, { select: [flaura2], applies: [mariposa], excludes: [kn189, "opt-mnsclc-alectinib"] })],
+  ["prostate-relapse", "Localised CPG 4, metachronous high-volume mHSPC, then early ARPI failure in mCRPC",
+    single(prostate, { ...local, prostateCpg: ["4"] }, { select: ["opt-prostate-surgery"], excludes: ["opt-prostate-surveillance"] }), {
+      model: mProstate, visits: [
+        { ...choice({ ...sensitive, mhspcPresentation: ["metachronous"] }, daro), excludes: [abi, card] },
+        { ...choice({ ...resistant, arpiProgression: ["within-12-months"], psmaPet: ["negative"] }, card),
+          excludes: [daro, "mprost-lu-psma-after-taxane"] },
+      ],
+    }],
+  ["mel-relapse", "Resected stage III with adjuvant PD-1 exposure, then metastatic V600E and the DREAMseq exclusion",
+    single(mel, { ...resectedMel, brafV600: ["mutant"] }, { select: ["opt-mel-adjuvant-nivolumab"], applies: [adjuvantTargeted] }), dreamseq],
+];
+
+export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
+export type Category = keyof typeof vignetteCategories;
+type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };
+export type VignetteResult = { category: Category; id: string; question: string; models: string[]; checks: Check[]; passed: boolean };
+
+
+type Graph = ReturnType<typeof argumentGraph>;
+
+// Exact false positives observed at 636285bc3. They still fail the benchmark.
+// A fix removes the diagnostic automatically. New mismatches fail Vitest too.
+const sensitiveOnly = ["mprost-adt-alone", "mprost-adt-docetaxel", "mprost-adt-abiraterone", "mprost-adt-enzalutamide", "mprost-adt-apalutamide", daro, abi];
+const before = "mprost-lu-psma-before-taxane", after = "mprost-lu-psma-after-taxane";
+const resistantOnly = ["mprost-arpi-switch", card, "mprost-olaparib", after, before];
+const untestedRepair = "mprost-olaparib undetermined hrrAlteration";
+const untestedPet = after + " undetermined psmaPet";
+const excluded = (...ids: string[]) => ids.map(id => id + " ineligible");
+const liteGaps: Record<string, string[]> = {
+  "combi-ad-braf/1": [adjuvantTargeted + " undetermined brafV600"],
+  "sentinel-only/1": excluded("opt-mel-neoadjuvant-ipi-nivo", "opt-mel-perioperative-pembrolizumab"),
+  "cm067-direct/1": excluded("opt-mel-first-braf-mek"),
+  "vision-pet/1": [...excluded(...sensitiveOnly, before), card + " undetermined arpiProgression", untestedRepair, untestedPet],
+  "low-volume-relapse/1": excluded(...resistantOnly, "mprost-adt-docetaxel", abi),
+  "late-arpi/1": [...excluded(...sensitiveOnly, card, before), untestedRepair, untestedPet],
+  "card-docetaxel/1": [...excluded(...sensitiveOnly, before), untestedRepair, untestedPet],
+  "triplets/1": excluded(...resistantOnly),
+  "prostate-relapse/1": excluded(...resistantOnly, abi),
+  "prostate-relapse/2": [...excluded(...sensitiveOnly, before, after), untestedRepair],
+};
+
+
+type CheckFn = (label: string, expected: string | boolean, actual: string | boolean, gap?: string) => void;
+
+function checkPair(g: Graph, model: DecisionModel, patient: Situation, [a, b, direct]: NonNullable<Visit["pair"]>, check: CheckFn) {
+  const { pairs, options } = compareOptions(g, model, patient);
+  const pair = pairs.find(p => (p.a === a && p.b === b) || (p.a === b && p.b === a));
+  if (!pair) throw new Error(`Missing pair ${a} / ${b}`);
+  const label = `${a} vs ${b}`;
+  if (direct) {
+    check(label, "head-to-head", pair.relation);
+    check(`${label} cites ${direct}`, true, pair.claims.includes(direct));
+    for (const id of pair.claims) {
+      const c = g.claims.get(id);
+      check(`${id} has randomized support`, true, c?.kind === "effect" && c.evidence.some(l =>
+        l.direction === "supports" && (l.inference === "randomized-comparison" || l.inference === "randomized-subgroup")
+        && !!l.result && g.results.has(l.result)));
+    }
+  } else {
+    const actual = [pair.relation, ...pair.claims].join(" ");
+    const crossTrial = (a === flaura2 && b === mariposa && actual === "head-to-head mnsclc-egfr-comparison")
+      || (a === "opt-mnsclc-alectinib" && b === "opt-mnsclc-lorlatinib" && actual === "head-to-head mnsclc-alk-comparison");
+    check(label, "incomparable", actual, crossTrial ? "Cross-trial evidence treated as direct" : undefined);
+    for (const [x, y] of [[a, b], [b, a]]) {
+      check(`${x} dominated by ${y}`, false, options.find(o => o.id === x)!.dominatedBy.includes(y));
+    }
+  }
+}
+
+function checkOverlaps(g: Graph, check: CheckFn) {
+  const rcb = "rcb-separates-outcome-without-io", lvi = "residual-lvi-prognosis", delay = "delay-to-adjuvant-chemotherapy";
+  const { overlaps } = covariateOverlaps(g, [rcb, lvi, delay]);
+  for (const [factor, adjusted, concept] of [[rcb, lvi, "rcb"], [lvi, delay, "lvi"]]) {
+    check(`${factor} double-counted in ${adjusted}`, true, overlaps.some(o => o.kind === "double-count"
+      && o.claims[0] === factor && o.claims[1] === adjusted && o.concepts.includes(concept)));
+  }
+  const joint = covariateOverlaps(g, ["rcb-still-prognostic-after-io"]);
+  check("I-SPY2 adjusted coefficients", "2", String(joint.profiles[0].adjustedFor.length));
+  check("I-SPY2 overlaps within one model", "0", String(joint.overlaps.length));
+}
+
+function checkVisit(g: Graph, model: DecisionModel, visit: Visit, key: string, check: CheckFn) {
+  const patient = SituationSchema.parse(visit.patient);
+  const evaluated = evaluateDecision(g, model, patient);
+  function option(id: string) {
+    const o = evaluated.find(item => item.id === id);
+    if (!o) throw new Error(`Missing ${model.id} option ${id}`);
+    return o;
+  }
+  const answer = (o: { eligibility: string; missingDimensions: string[] }) => [o.eligibility, ...o.missingDimensions].join(" ");
+  // Include every option, even the ones the board did not choose. Compare
+  // missing dimensions in schema order as well as the three-valued verdict.
+  for (const o of model.options) {
+    const full = option(o.id);
+    const lite = evaluateEligibilityLite(optionSituations(o), patient, g.cancerParents);
+    const omitted = answer(lite) === "applies" && liteGaps[key]?.includes(o.id + " " + answer(full));
+    check(`lite ${o.id}`, answer(full), answer(lite), omitted ? "Lite ignores prostate or melanoma dimensions" : undefined);
+  }
+  const applies = new Set([...(visit.applies ?? []), ...(visit.select ?? [])]);
+  if (visit.pair) applies.add(visit.pair[0]).add(visit.pair[1]);
+  for (const id of applies) {
+    if (!visit.unknown?.[id]) check(id, "applies", answer(option(id)));
+  }
+  for (const id of visit.excludes ?? []) check(id, "ineligible", answer(option(id)));
+  for (const [id, missing] of Object.entries(visit.unknown ?? {})) check(id, ["undetermined", ...missing].join(" "), answer(option(id)));
+  if (visit.pair) checkPair(g, model, patient, visit.pair, check);
+  if (visit.uncertainty) {
+    const [id, claim] = visit.uncertainty;
+    check(`${id} uncertainty ${claim}`, true, option(id).uncertainties.some(u => u.claim === claim && !!u.statement) && g.claims.get(claim)?.kind === "absence");
+  }
+  for (const [id, doubt] of visit.open ?? []) check(`${id} open ${doubt}`, true, option(id).openDefeaters.includes(doubt));
+  for (const [claim, doubt, status, inside] of visit.scope ?? []) {
+    const c = g.claims.get(claim);
+    if (!c) throw new Error(`Missing scope claim ${claim}`);
+    check(`${claim} / ${doubt}`, status, g.defeatersOn(claim).find(d => d.id === doubt)?.status ?? "missing");
+    check(`within ${claim}`, inside, within(patient, c.situation, g.cancerParents));
+  }
+  if (visit.overlaps) checkOverlaps(g, check);
+}
+
+function checkPlan(g: Graph, model: DecisionModel, episode: Episode, history: string[], check: CheckFn) {
+  const steps = episode.visits.flatMap(v => (v.select ?? []).map(id => ({ id, patient: v.patient })));
+  if (!steps.length) return;
+  const ids = steps.map(s => s.id);
+  const plan = validatePlan(g, model, steps.map(s => s.patient), ids, history);
+  const errors = episode.errors ?? [];
+  check(`valid plan ${ids.join(" → ")}`, !errors.length, plan.valid);
+  check("error count", String(errors.length), String(plan.issues.filter(i => i.severity === "error").length));
+  for (const severity of ["error", "warning"] as const) {
+    for (const [option, kind, detail] of (severity === "error" ? errors : episode.warnings ?? [])) {
+      check(`${severity} ${option} ${kind} ${detail}`, true, plan.issues.some(i =>
+        i.option === option && i.severity === severity && i.kind === kind && i.detail.includes(detail)));
+      if (kind === "untested-combination" || kind === "combination-safety-evidence") {
+        check(`${kind} linked to ${detail}`, true, plan.combinationWarnings.some(w =>
+          w.kind === kind && w.options.join() === ids.join() && w.claims.includes(detail)));
+      }
+    }
+  }
+  if (plan.valid) for (const id of ids) history.push(...interventionDrugs(model.options.find(o => o.id === id)!.intervention));
+}
+
+export function runVignetteEval(): VignetteResult[] {
+  const g = argumentGraph();
+  return (Object.keys(vignetteCategories) as Category[]).flatMap(category =>
+    vignetteCategories[category].map(([id, question, ...episodes]) => {
+      const checks: Check[] = [];
+      const history: string[] = [];
+      for (const episode of episodes) {
+        const model = decisionModels.find(m => m.id === episode.model);
+        if (!model) throw new Error(`Missing model ${episode.model}`);
+        const record = (prefix: string): CheckFn => (label, expected, actual, gap) => {
+          const passed = expected === actual;
+          checks.push({ label: prefix + label, expected: String(expected), actual: String(actual), passed, gap: passed ? undefined : gap });
+        };
+        episode.visits.forEach((visit, i) => checkVisit(g, model, visit, `${id}/${i + 1}`, record(`${model.id} #${i + 1} `)));
+        history.push(...episode.prior ?? []);
+        checkPlan(g, model, episode, history, record(model.id + " "));
+      }
+      return { category, id, question, models: episodes.map(e => e.model), checks, passed: checks.every(c => c.passed) };
+    }));
+}

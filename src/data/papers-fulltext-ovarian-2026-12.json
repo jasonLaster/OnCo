@@ -1,0 +1,3392 @@
+[
+ {
+  "id": "paper-oza-icon7-final-overall-survival-lancet-oncol-2015",
+  "kind": "paper",
+  "name": "Standard chemotherapy with or without bevacizumab for women with newly diagnosed ovarian cancer (ICON7): overall survival results of a phase 3 randomised trial",
+  "tldr": "Adding bevacizumab to first-line chemotherapy did not help women with ovarian cancer live longer overall. Those at highest risk (stage IV, inoperable, or more than 1 cm of disease left after surgery) did live longer with it.",
+  "summary": "Final overall survival analysis of ICON7, an open-label phase 3 trial randomising 1528 women with newly diagnosed ovarian, fallopian tube or primary peritoneal cancer to carboplatin and paclitaxel with or without bevacizumab 7.5 mg/kg for about a year. Median follow-up was 48.9 months. Overall survival did not differ (HR 0.99; restricted mean 45.5 versus 44.6 months). In 502 high-risk patients restricted mean survival was 39.3 versus 34.5 months and median 39.7 versus 30.2 months (HR 0.78). Hazards were non-proportional. No benefit was seen in clear cell, low-grade serous or low-stage high-grade subgroups, and global quality of life was slightly worse with bevacizumab in non-high-risk patients.",
+  "asOf": "2026-12-10",
+  "journal": "The Lancet Oncology",
+  "year": 2015,
+  "doi": "10.1016/S1470-2045(15)00086-8",
+  "pmid": "26115797",
+  "authors": "Oza AM, Cook AD, Pfisterer J, et al.",
+  "pubmedIndex": {
+   "pmid": "26115797",
+   "doi": "10.1016/S1470-2045(15)00086-8",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [],
+   "pmcid": "PMC4648090"
+  },
+  "links": [
+   {
+    "label": "The Lancet. Oncology 2015",
+    "url": "https://doi.org/10.1016/S1470-2045(15)00086-8"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26115797/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4648090/"
+   }
+  ],
+  "whatItMeans": "Bevacizumab in first-line treatment is best reserved for people with higher-burden disease. For early-stage or optimally debulked disease this trial found no survival gain.",
+  "findings": [
+   "All patients: restricted mean overall survival 45.5 versus 44.6 months; hazard ratio 0.99 (95% CI 0.85 to 1.14).",
+   "High risk: median overall survival 39.7 versus 30.2 months; restricted mean difference 4.8 months (95% CI 1.5 to 8.1).",
+   "Not high risk: restricted mean overall survival 48.4 with bevacizumab versus 49.7 months without.",
+   "Grade 3 or worse thromboembolic events 7% versus 3%; gastrointestinal perforation 1% versus under 1%."
+  ],
+  "caveats": [
+   "Open-label with investigator-assessed progression.",
+   "Non-proportional hazards make hazard ratios hard to interpret.",
+   "The text gives 54% deaths for the high-risk bevacizumab group; Table 1 gives 64%.",
+   "Histological subgroups were small and low-grade serous tumours had no central pathology review.",
+   "The dose (7.5 mg/kg) is half that used in GOG-218."
+  ],
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 1528,
+  "analysisTiming": {
+   "dataCutoff": "2013-03-31",
+   "medianFollowUpMonths": 48.9,
+   "spread": {
+    "type": "iqr",
+    "lower": 26.6,
+    "upper": 56.2
+   }
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomised and analysed by intention to treat",
+    "n": 1528,
+    "unit": "patients"
+   },
+   {
+    "stage": "High risk of progression",
+    "n": 502,
+    "unit": "patients"
+   }
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "Main bevacizumab-associated events repeated from the primary report"
+  },
+  "fundedBy": {
+   "sources": [
+    "Roche",
+    "National Institute for Health Research",
+    "UK Medical Research Council"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "gog-0218-icon7"
+  ],
+  "cancers": [
+   "ovarian",
+   "clear-cell-ovarian-cancer",
+   "low-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "bevacizumab",
+   "carboplatin",
+   "paclitaxel"
+  ],
+  "targets": [
+   "vegf"
+  ],
+  "journals": [
+   "lancet-oncology"
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "GCIG group",
+     "FIGO stage and residual disease",
+     "Interval between surgery and chemotherapy"
+    ],
+    "sites": 263
+   },
+   "arms": [
+    {
+     "name": "Chemotherapy plus bevacizumab",
+     "role": "experimental",
+     "n": 764,
+     "regimen": [
+      {
+       "agent": "carboplatin",
+       "drugId": "carboplatin",
+       "dose": "AUC 5 or 6",
+       "schedule": "Six 3-weekly cycles",
+       "route": "intravenous"
+      },
+      {
+       "agent": "paclitaxel",
+       "drugId": "paclitaxel",
+       "dose": "175 mg/m2",
+       "schedule": "Six 3-weekly cycles",
+       "route": "intravenous"
+      },
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "7.5 mg/kg",
+       "schedule": "Every 3 weeks, with chemotherapy then for 12 further cycles",
+       "route": "intravenous",
+       "duration": "About 1 year or until progression"
+      }
+     ]
+    },
+    {
+     "name": "Standard chemotherapy",
+     "role": "active-comparator",
+     "n": 764,
+     "regimen": [
+      {
+       "agent": "carboplatin",
+       "drugId": "carboplatin",
+       "dose": "AUC 5 or 6",
+       "schedule": "Six 3-weekly cycles",
+       "route": "intravenous"
+      },
+      {
+       "agent": "paclitaxel",
+       "drugId": "paclitaxel",
+       "dose": "175 mg/m2",
+       "schedule": "Six 3-weekly cycles",
+       "route": "intravenous"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 to 2",
+    "stage": "FIGO 1988 IIb to IV, or high-risk (grade 3 or clear cell) I to IIa",
+    "diseaseDefinition": "Newly diagnosed epithelial ovarian, fallopian tube or primary peritoneal cancer after debulking surgery or biopsy",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Any previous systemic therapy",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "paper-ledermann-icon6-cediranib-overall-survival-esmo-open-2021",
+  "kind": "paper",
+  "name": "Cediranib in addition to chemotherapy for women with relapsed platinum-sensitive ovarian cancer (ICON6): overall survival results of a phase III randomised trial",
+  "tldr": "With about seven years of follow-up, adding the tablet cediranib to chemotherapy and continuing it afterwards for relapsed ovarian cancer did not clearly lengthen life, although it delayed the next treatment.",
+  "summary": "Final overall survival of ICON6, a placebo-controlled phase 3 trial in platinum-sensitive first relapse (62 centres in the UK, Canada, Australia, New Zealand and Spain). Of 456 women on the 20 mg dose or placebo, the primary comparison (118 placebo, 164 concurrent and maintenance cediranib) had about 90% deaths. Median survival was 27.3 versus 19.9 months, HR 0.86 (95% CI 0.67 to 1.11; log-rank P=.24), with non-proportional hazards; restricted mean survival over 6 years differed by 4.8 months (95% CI -0.09 to 9.74). Drug supply limits cut the trial from 2000 planned patients and moved the primary endpoint to progression-free survival.",
+  "asOf": "2026-12-10",
+  "journal": "ESMO Open",
+  "year": 2021,
+  "doi": "10.1016/j.esmoop.2020.100043",
+  "pmid": "33610123",
+  "authors": "Ledermann JA, Embleton-Thirsk AC, Perren TJ, et al.",
+  "pubmedIndex": {
+   "pmid": "33610123",
+   "doi": "10.1016/j.esmoop.2020.100043",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT00532194"
+   ],
+   "pmcid": "PMC7903311"
+  },
+  "links": [
+   {
+    "label": "ESMO open 2021",
+    "url": "https://doi.org/10.1016/j.esmoop.2020.100043"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33610123/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903311/"
+   }
+  ],
+  "whatItMeans": "The progression-free gain reported earlier did not become a proven survival gain in a trial that ended much smaller than planned. It predates routine BRCA testing and PARP inhibitor use.",
+  "findings": [
+   "Median overall survival 27.3 versus 19.9 months; hazard ratio 0.86 (95% CI 0.67 to 1.11).",
+   "Restricted mean survival over 6 years 34.3 versus 29.5 months (difference 4.8, 95% CI -0.09 to 9.74).",
+   "Time to first subsequent treatment hazard ratio 0.64 (95% CI 0.49 to 0.85), exploratory.",
+   "After a year on drug, grade 3 diarrhoea 24% versus 5%."
+  ],
+  "caveats": [
+   "Underpowered after drug supply was restricted; primary endpoint changed from overall to progression-free survival.",
+   "Non-proportional hazards.",
+   "About 90% of patients had further treatment.",
+   "Run before BRCA testing and PARP inhibitors were routine; partly funded by AstraZeneca."
+  ],
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 456,
+  "analysisTiming": {
+   "dataCutoff": "2018-10-01",
+   "medianFollowUpMonths": 83.7,
+   "method": "reverse-kaplan-meier"
+  },
+  "analysisStatus": {
+   "amendedAfterEnrolment": true,
+   "note": "Primary endpoint changed from overall to progression-free survival and sample size reduced because of cediranib supply"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomised to 20 mg cediranib or placebo",
+    "n": 456,
+    "unit": "patients"
+   }
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "Late toxicity in patients on drug beyond 12 months; no new toxicity since the 2016 report"
+  },
+  "fundedBy": {
+   "sources": [
+    "Medical Research Council (UK)",
+    "Cancer Research UK",
+    "Canadian Cancer Society Research Institute",
+    "Cancer Australia",
+    "National Gynaecological Cancer Centre",
+    "AstraZeneca"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct00532194"
+  ],
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer"
+  ],
+  "drugs": [
+   "cediranib",
+   "carboplatin",
+   "paclitaxel",
+   "gemcitabine"
+  ],
+  "targets": [
+   "vegf"
+  ],
+  "journals": [
+   "esmo-open"
+  ]
+ },
+ {
+  "id": "paper-hamanishi-ninja-nivolumab-platinum-resistant-ovarian-jco-2021",
+  "kind": "paper",
+  "name": "Nivolumab Versus Gemcitabine or Pegylated Liposomal Doxorubicin for Patients With Platinum-Resistant Ovarian Cancer: Open-Label, Randomized Trial in Japan (NINJA)",
+  "tldr": "In Japanese women whose ovarian cancer had become resistant to platinum, the immunotherapy nivolumab did not help them live longer than chemotherapy, and the cancer grew sooner. It caused fewer serious side effects.",
+  "summary": "NINJA, an open-label phase 3 trial (amended from phase 2) at 35 centres in Japan, randomised 316 patients with platinum-resistant epithelial ovarian, fallopian tube or peritoneal cancer, with at most one regimen since resistance and no earlier gemcitabine, pegylated liposomal doxorubicin or immune checkpoint drug, to nivolumab 240 mg every 2 weeks or gemcitabine or liposomal doxorubicin. Overall survival did not differ (10.1 versus 12.1 months; HR 1.0). Progression-free survival was shorter with nivolumab (2.0 versus 3.8 months; HR 1.5) and response 7.6% versus 13.2%. Responses, though few, lasted longer with nivolumab. Treatment-related grade 3 or 4 events were 10.9% versus 65.2%.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2021,
+  "doi": "10.1200/JCO.21.00334",
+  "pmid": "34473544",
+  "authors": "Hamanishi J, Takeshima N, Katsumata N, et al.",
+  "pubmedIndex": {
+   "pmid": "34473544",
+   "doi": "10.1200/JCO.21.00334",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [],
+   "pmcid": "PMC8601279"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2021",
+    "url": "https://doi.org/10.1200/JCO.21.00334"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34473544/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601279/"
+   }
+  ],
+  "whatItMeans": "Single-agent PD-1 blockade did not beat chemotherapy in this setting, including in PD-L1 positive tumours. The longer duration of the few responses is not enough to identify who gains.",
+  "findings": [
+   "Median overall survival 10.1 versus 12.1 months; hazard ratio 1.0 (95% CI 0.8 to 1.3).",
+   "Median progression-free survival 2.0 versus 3.8 months; hazard ratio 1.5.",
+   "Response 7.6% versus 13.2%; treatment-related grade 3 or 4 events 10.9% versus 65.2%."
+  ],
+  "caveats": [
+   "Open-label; enrolled only in Japan.",
+   "Not powered for subgroups; the clear cell and one-regimen hazard ratios cross 1.",
+   "Patients previously given gemcitabine or liposomal doxorubicin were excluded."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 316,
+  "analysisTiming": {
+   "dataCutoff": "2019-10-18"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 363,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised (intention to treat)",
+    "n": 316,
+    "unit": "patients"
+   },
+   {
+    "stage": "Response-evaluable",
+    "n": 233,
+    "unit": "patients"
+   },
+   {
+    "stage": "Safety analysis set",
+    "n": 311,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PD-L1 tumour proportion score",
+    "method": "PD-L1 expression analysis of tumour tissue",
+    "positivity": "Tumour proportion score of 1% or more",
+    "cutoffBasis": "not-stated"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "Clear cell versus other histology",
+     "Number of chemotherapy regimens after platinum resistance"
+    ],
+    "sites": 35,
+    "country": "Japan"
+   },
+   "arms": [
+    {
+     "name": "Nivolumab",
+     "role": "experimental",
+     "n": 157,
+     "regimen": [
+      {
+       "agent": "nivolumab",
+       "drugId": "nivolumab",
+       "dose": "240 mg",
+       "schedule": "Every 2 weeks",
+       "route": "intravenous"
+      }
+     ]
+    },
+    {
+     "name": "Gemcitabine or pegylated liposomal doxorubicin",
+     "role": "active-comparator",
+     "n": 159,
+     "regimen": [
+      {
+       "agent": "gemcitabine",
+       "drugId": "gemcitabine",
+       "dose": "1,000 mg/m2",
+       "schedule": "Days 1, 8 and 15 of 28",
+       "route": "intravenous"
+      },
+      {
+       "agent": "pegylated liposomal doxorubicin",
+       "dose": "50 mg/m2",
+       "schedule": "Every 4 weeks",
+       "route": "intravenous"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "target": 316,
+    "powerPercent": 90,
+    "alpha": 0.05,
+    "sidedness": "two-sided"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 20
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Platinum-resistant epithelial ovarian, fallopian tube or peritoneal cancer (progression during or within 6 months of platinum); tissue for PD-L1",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Chemotherapy after platinum resistance",
+      "requirement": "excluded",
+      "qualification": "More than one regimen"
+     },
+     {
+      "treatment": "Anti-PD-1, anti-PD-L1, anti-PD-L2 or other T-cell regulating drugs",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Gemcitabine or pegylated liposomal doxorubicin",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Platinum-based treatment",
+      "requirement": "required",
+      "qualification": "Progression or recurrence during or within 6 months"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-resistant-ovarian-cancer"
+  ],
+  "drugs": [
+   "nivolumab",
+   "gemcitabine"
+  ],
+  "targets": [
+   "pd1"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-monk-athena-mono-rucaparib-first-line-maintenance-jco-2022",
+  "kind": "paper",
+  "name": "A Randomized, Phase III Trial to Evaluate Rucaparib Monotherapy as Maintenance Treatment in Patients With Newly Diagnosed Ovarian Cancer (ATHENA-MONO/GOG-3020/ENGOT-ov45)",
+  "tldr": "After a response to first-line platinum chemotherapy, rucaparib lengthened the time before ovarian cancer grew from a median of 9.2 to 20.2 months, including in tumours without BRCA mutation or other signs of DNA repair deficiency.",
+  "summary": "ATHENA-MONO is the rucaparib versus placebo comparison of the four-arm, double-blind phase 3 ATHENA trial (GOG-3020/ENGOT-ov45). 538 patients with stage III or IV high-grade ovarian, fallopian tube or primary peritoneal cancer responding to four to eight cycles of first-line platinum doublet were randomised 4:1 to rucaparib 600 mg twice daily or placebo for up to 24 months; bevacizumab was allowed only during chemotherapy. Investigator-assessed progression-free survival improved in the HRD population (28.7 versus 11.3 months, HR 0.47) and in all patients (20.2 versus 9.2 months, HR 0.52). Exploratory subgroups printed in Figure 4 give HR 0.40 for BRCA-mutant, 0.58 for BRCA wild-type with high loss of heterozygosity and 0.65 for low. Overall survival was immature (24.7% of events). Grade 3 or higher events occurred in 60.5% versus 22.7%.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2022,
+  "doi": "10.1200/JCO.22.01003",
+  "pmid": "35658487",
+  "authors": "Monk BJ, Parkinson C, Lim MC, et al.",
+  "pubmedIndex": {
+   "pmid": "35658487",
+   "doi": "10.1200/JCO.22.01003",
+   "publicationTypes": [
+    "Randomized Controlled Trial",
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT03522246"
+   ],
+   "pmcid": "PMC9746782"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2022",
+    "url": "https://doi.org/10.1200/JCO.22.01003"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35658487/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9746782/"
+   }
+  ],
+  "whatItMeans": "Rucaparib maintenance delayed progression across molecular groups, with the largest effect where DNA repair was deficient. It does not show that patients live longer; survival data were immature. Anaemia, raised liver enzymes and dose reductions were common.",
+  "findings": [
+   "Median progression-free survival 20.2 versus 9.2 months in all randomised patients; hazard ratio 0.52 (95% CI 0.40 to 0.68).",
+   "In the HRD population 28.7 versus 11.3 months; hazard ratio 0.47 (95% CI 0.31 to 0.72).",
+   "In BRCA wild-type, low loss of heterozygosity tumours 12.1 versus 9.1 months (exploratory; hazard ratio 0.65).",
+   "Dose reductions in 49.4% versus 8.2% and discontinuation for adverse events in 11.8% versus 5.5%."
+  ],
+  "caveats": [
+   "Overall survival was immature at 24.7% of events.",
+   "The placebo group was small (111 patients) because of 4:1 randomisation, limiting subgroup reading.",
+   "Subgroup medians by BRCA and loss of heterozygosity status were exploratory and are printed only in figure panels.",
+   "Funded by Clovis Oncology."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 538,
+  "analysisTiming": {
+   "arms": [
+    {
+     "name": "Rucaparib",
+     "medianFollowUpMonths": 26.1,
+     "spread": {
+      "type": "confidence-interval",
+      "lower": 25.8,
+      "upper": 26.9
+     }
+    },
+    {
+     "name": "Placebo",
+     "medianFollowUpMonths": 26.2,
+     "spread": {
+      "type": "confidence-interval",
+      "lower": 24.0,
+      "upper": 27.7
+     }
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomly allocated to rucaparib or placebo",
+    "n": 538,
+    "unit": "patients"
+   },
+   {
+    "stage": "Received at least one dose of oral study drug",
+    "n": 535,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Tumour HRD status",
+    "method": "FoundationOne CDx next-generation sequencing: BRCA mutations and genomic loss of heterozygosity, central",
+    "specimen": "FFPE tumour tissue",
+    "positivity": "BRCA mutation, or BRCA wild-type with LOH of 16% or higher",
+    "cutoffBasis": "prespecified",
+    "reader": "central",
+    "biomarkerId": "hrd-positive"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "dataAvailability": "on-request",
+  "fundedBy": {
+   "sources": [
+    "Clovis Oncology"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "athena-mono"
+  ],
+  "cancers": [
+   "ovarian",
+   "high-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "rucaparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-cadoo-light-olaparib-hrd-cohorts-gynecol-oncol-2022",
+  "kind": "paper",
+  "name": "Olaparib treatment for platinum-sensitive relapsed ovarian cancer by BRCA mutation and homologous recombination deficiency status: Phase II LIGHT study primary analysis",
+  "tldr": "Olaparib shrank ovarian cancers that had returned after more than six months in about two thirds of women with a BRCA mutation, under a third of those with other signs of a DNA repair defect, and one in ten of those without.",
+  "summary": "LIGHT, a non-randomised, non-comparative phase 2 study in the USA and Canada, gave olaparib 300 mg twice daily to 271 patients with platinum-sensitive relapsed high-grade ovarian cancer and no earlier PARP inhibitor, grouped by Myriad testing. Response rates were 69.3% with a germline BRCA mutation, 64.0% somatic, 29.4% HRD-positive without BRCA mutation and 10.1% HRD-negative; median progression-free survival 11.0, 10.8, 7.2 and 5.4 months. Cohorts were not statistically compared. Grade 3 or higher adverse events occurred in 43.5%.",
+  "asOf": "2026-12-10",
+  "journal": "Gynecologic Oncology",
+  "year": 2022,
+  "doi": "10.1016/j.ygyno.2022.06.017",
+  "pmid": "35803835",
+  "authors": "Cadoo K, Simpkins F, Mathews C, et al.",
+  "pubmedIndex": {
+   "pmid": "35803835",
+   "doi": "10.1016/j.ygyno.2022.06.017",
+   "publicationTypes": [
+    "Clinical Trial, Phase II",
+    "Journal Article",
+    "Multicenter Study",
+    "Research Support, N.I.H., Extramural",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [],
+   "pmcid": "PMC9909678"
+  },
+  "links": [
+   {
+    "label": "Gynecologic oncology 2022",
+    "url": "https://doi.org/10.1016/j.ygyno.2022.06.017"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35803835/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9909678/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02983799",
+    "url": "https://clinicaltrials.gov/study/NCT02983799"
+   }
+  ],
+  "whatItMeans": "Testing for BRCA mutation (germline and tumour) and HRD changes how much olaparib can be expected to do. Some HRD-negative tumours still respond. Nothing here compares olaparib with chemotherapy, and most patients today may have had a PARP inhibitor earlier, which this study excluded.",
+  "findings": [
+   "Response 69.3% germline BRCA, 64.0% somatic BRCA, 29.4% HRD-positive BRCA wild type, 10.1% HRD-negative.",
+   "Median progression-free survival 11.0, 10.8, 7.2 and 5.4 months in the same cohorts.",
+   "Dose interruption 33.2%, reduction 24.4%, discontinuation 4.4% for adverse events."
+  ],
+  "caveats": [
+   "Non-randomised and non-comparative; cohorts were analysed separately with no statistical test.",
+   "Patients with earlier PARP inhibitor treatment were excluded.",
+   "Overall survival was not yet analysed.",
+   "Funded by AstraZeneca and Merck."
+  ],
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 271,
+  "analysisTiming": {
+   "dataCutoff": "2019-08-27"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 272,
+    "unit": "patients"
+   },
+   {
+    "stage": "Assigned to a biomarker cohort",
+    "n": 259,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Failed or missing Myriad result",
+      "n": 13
+     }
+    ]
+   },
+   {
+    "stage": "Efficacy analysis set",
+    "n": 270,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "BRCA mutation and HRD cohort",
+    "method": "Myriad BRACAnalysis CDx and myChoice HRD assays",
+    "positivity": "Germline or somatic BRCA mutation; HRD-positive is a genomic instability score of 42 or more",
+    "cutoffBasis": "prespecified",
+    "reader": "central"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Table 2 lists events in 15% or more of patients, floated outside the article body in the XML"
+  },
+  "fundedBy": {
+   "sources": [
+    "AstraZeneca",
+    "Merck Sharp & Dohme"
+   ],
+   "industry": true
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "masking": "open-label",
+    "assignmentNote": "Cohorts assigned by BRCA mutation and HRD status"
+   },
+   "arms": [
+    {
+     "name": "Olaparib",
+     "role": "single-arm",
+     "n": 271,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral tablets"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "diseaseDefinition": "Relapsed high-grade serous or endometrioid ovarian, primary peritoneal or fallopian tube cancer, measurable, with progression 6 months or more after the last platinum",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-based chemotherapy",
+      "requirement": "required",
+      "qualification": "One or more lines, with progression at least 6 months after the last"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer"
+  ],
+  "drugs": [
+   "olaparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "gynecologic-oncology"
+  ]
+ },
+ {
+  "id": "paper-disilvestro-solo1-seven-year-survival-jco-2023",
+  "kind": "paper",
+  "name": "Overall Survival With Maintenance Olaparib at a 7-Year Follow-Up in Patients With Newly Diagnosed Advanced Ovarian Cancer and a BRCA Mutation: The SOLO1/GOG 3004 Trial",
+  "tldr": "Seven years after women with newly diagnosed BRCA-mutated ovarian cancer started two years of olaparib or placebo, 67.0% of the olaparib group and 46.5% of the placebo group were alive. The difference did not reach the very strict threshold set for this early look at survival.",
+  "summary": "Seven-year descriptive overall survival analysis of SOLO1/GOG 3004, a randomised (2:1), double-blind phase 3 trial of maintenance olaparib 300 mg twice daily for up to 2 years against placebo in 391 women with stage III or IV high-grade serous or endometrioid ovarian, primary peritoneal or fallopian tube cancer, a germline or somatic BRCA1/2 mutation, and complete or partial response to first-line platinum chemotherapy without bevacizumab. At the March 2022 cutoff (38.1% maturity) median survival was not reached with olaparib and 75.2 months with placebo (HR 0.55, 95% CI 0.40 to 0.76, P=.0004 against a required P<.0001). Time to first and second subsequent therapy were longer with olaparib. 44.3% of the placebo group later received a PARP inhibitor, and survival was not adjusted for this.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2023,
+  "doi": "10.1200/JCO.22.01549",
+  "pmid": "36082969",
+  "authors": "DiSilvestro P, Banerjee S, Colombo N, et al.",
+  "pubmedIndex": {
+   "pmid": "36082969",
+   "doi": "10.1200/JCO.22.01549",
+   "publicationTypes": [
+    "Randomized Controlled Trial",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't",
+    "Research Support, N.I.H., Extramural"
+   ],
+   "registrations": [
+    "NCT01844986"
+   ],
+   "pmcid": "PMC9870219"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2023",
+    "url": "https://doi.org/10.1200/JCO.22.01549"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36082969/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/"
+   }
+  ],
+  "whatItMeans": "This is the longest follow-up reported for a PARP inhibitor given after first-line chemotherapy. It supports olaparib maintenance for women with a BRCA mutation, while the survival difference remains descriptive: the planned final analysis had not happened and many women in the placebo group received a PARP inhibitor later.",
+  "findings": [
+   "Median overall survival not reached with olaparib versus 75.2 months with placebo; hazard ratio 0.55 (95% CI 0.40 to 0.76), P=.0004 against a required P<.0001.",
+   "67.0% versus 46.5% alive at 7 years, and 45.3% versus 20.6% alive without a first subsequent treatment.",
+   "Myelodysplastic syndrome or acute myeloid leukaemia in four (1.5%) olaparib patients and one (0.8%) placebo patient."
+  ],
+  "caveats": [
+   "Descriptive analysis at 38.1% data maturity; the survival difference did not meet the prespecified significance threshold.",
+   "Survival was not adjusted for later PARP inhibitor use (44.3% of the placebo group).",
+   "Applies to BRCA-mutated disease responding to platinum chemotherapy given without bevacizumab."
+  ],
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 391,
+  "analysisTiming": {
+   "dataCutoff": "2022-03-07",
+   "arms": [
+    {
+     "name": "Olaparib",
+     "medianFollowUpMonths": 88.9,
+     "spread": {
+      "type": "iqr",
+      "lower": 85.7,
+      "upper": 93.6
+     }
+    },
+    {
+     "name": "Placebo",
+     "medianFollowUpMonths": 87.4,
+     "spread": {
+      "type": "iqr",
+      "lower": 84.3,
+      "upper": 91.7
+     }
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomly assigned",
+    "n": 391,
+    "unit": "patients"
+   },
+   {
+    "stage": "Received study treatment",
+    "n": 390,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Withdrew before receiving placebo",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "trials": [
+   "solo-1"
+  ],
+  "cancers": [
+   "ovarian"
+  ],
+  "drugs": [
+   "olaparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-barretina-ginesta-prima-quality-adjusted-survival-ther-adv-med-oncol-2022",
+  "kind": "paper",
+  "name": "Quality-adjusted time without symptoms of disease or toxicity and quality-adjusted progression-free survival with niraparib maintenance in first-line ovarian cancer in the PRIMA trial",
+  "tldr": "Counting quality of life as well as time, niraparib after first-line chemotherapy still came out ahead of placebo: patients spent about 3 to 6 more months without cancer progression or bothersome side effects over the period measured.",
+  "summary": "Post hoc quality-adjusted analysis of PRIMA (733 patients randomised 2:1 to niraparib or placebo) with data to May 2019. Restricted mean quality-adjusted progression-free survival (PFS multiplied by EQ-5D-5L utility) was 14.0 versus 9.9 months overall and 17.7 versus 11.2 months with homologous recombination deficiency. Q-TWiST gains were 3.5 months overall and 5.9 months in the HRD population at a 27.8-month horizon. Time with grade 2 or higher symptomatic adverse events was only 0.2 months longer with niraparib. In the HR-proficient subgroup, Q-TWiST and quality-adjusted PFS gains were not statistically significant. Overall survival was immature and is not part of the calculation.",
+  "asOf": "2026-12-10",
+  "journal": "Therapeutic Advances in Medical Oncology",
+  "year": 2022,
+  "doi": "10.1177/17588359221126149",
+  "pmid": "36172173",
+  "authors": "Barretina-Ginesta MP, Monk BJ, Han S, et al.",
+  "pubmedIndex": {
+   "pmid": "36172173",
+   "doi": "10.1177/17588359221126149",
+   "publicationTypes": [
+    "Journal Article"
+   ],
+   "registrations": [
+    "NCT02655016"
+   ],
+   "pmcid": "PMC9511290"
+  },
+  "links": [
+   {
+    "label": "Therapeutic advances in medical oncology 2022",
+    "url": "https://doi.org/10.1177/17588359221126149"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36172173/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9511290/"
+   }
+  ],
+  "whatItMeans": "The progression-free gain from niraparib is not simply traded for time with side effects, as measured by five symptoms. It is a modelled measure over a limited horizon, funded by the manufacturer, and says nothing about living longer.",
+  "findings": [
+   "Quality-adjusted progression-free survival 14.0 versus 9.9 months overall; 17.7 versus 11.2 months with HRD.",
+   "Q-TWiST gain 3.5 months overall (95% CI 1.7 to 5.6) and 5.9 months with HRD.",
+   "HR-proficient: quality-adjusted PFS 8.7 versus 7.5 months, not statistically significant."
+  ],
+  "caveats": [
+   "Post hoc analysis; subgroups are exploratory.",
+   "Only grade 2 or higher fatigue or asthenia, nausea, vomiting, abdominal pain and bloating counted as toxicity.",
+   "Overall survival was immature and excluded; EQ-5D-5L scores were missing for 7% of patients.",
+   "Editorial support funded by GSK."
+  ],
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 733,
+  "analysisTiming": {
+   "dataCutoff": "2019-05-17"
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "HRD status",
+    "method": "Myriad myChoice test",
+    "positivity": "Deleterious BRCA mutation, score of 42 or more, or both",
+    "cutoffBasis": "established",
+    "biomarkerId": "hrd-positive"
+   }
+  ],
+  "fundedBy": {
+   "sources": [
+    "GSK"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "prima"
+  ],
+  "cancers": [
+   "ovarian"
+  ],
+  "drugs": [
+   "niraparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ]
+ },
+ {
+  "id": "paper-you-gog0218-kelim-bevacizumab-validation-jco-2022",
+  "kind": "paper",
+  "name": "Identification of Patients With Ovarian Cancer Experiencing the Highest Benefit From Bevacizumab in the First-Line Setting on the Basis of Their Tumor-Intrinsic Chemosensitivity (KELIM): The GOG-0218 Validation Study",
+  "tldr": "How fast the CA-125 blood marker falls during the first three cycles of chemotherapy may show who gains from bevacizumab: those whose CA-125 fell slowly did better with it, those whose CA-125 fell fast did not clearly benefit.",
+  "summary": "Post hoc external validation in GOG-0218 of KELIM, a modelled CA-125 elimination rate, with the cutoff fixed from earlier work (1,657 patients assessable for survival; median follow-up about 100 months). Unfavourable KELIM: bevacizumab versus placebo hazard ratio 0.70 for progression-free and 0.87 for overall survival; in high-risk disease 0.64 and 0.79 (median overall survival 35.1 versus 29.1 months). Favourable KELIM: no clear benefit. KELIM was also strongly prognostic. Interaction was significant for progression-free survival but not for overall survival in the high-risk group (P=.1).",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2022,
+  "doi": "10.1200/JCO.22.01207",
+  "pmid": "36252167",
+  "authors": "You B, Purdy C, Copeland LJ, et al.",
+  "pubmedIndex": {
+   "pmid": "36252167",
+   "doi": "10.1200/JCO.22.01207",
+   "publicationTypes": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Research Support, N.I.H., Extramural",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT00262847"
+   ],
+   "pmcid": "PMC9746742"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2022",
+    "url": "https://doi.org/10.1200/JCO.22.01207"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36252167/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9746742/"
+   }
+  ],
+  "whatItMeans": "This supports using early CA-125 behaviour to help decide on bevacizumab in higher-risk disease, but it was not tested prospectively and was derived before PARP inhibitor maintenance.",
+  "findings": [
+   "High-risk with unfavourable KELIM: median overall survival 35.1 versus 29.1 months with bevacizumab; hazard ratio 0.79 (95% CI 0.65 to 0.97).",
+   "High-risk with favourable KELIM: hazard ratio 1.05 (95% CI 0.79 to 1.39).",
+   "KELIM was prognostic: favourable versus unfavourable overall survival hazard ratio 0.55.",
+   "58% of patients had an unfavourable score."
+  ],
+  "caveats": [
+   "Post hoc; the score was not used prospectively.",
+   "Compares only the maintenance bevacizumab arm with placebo.",
+   "Proportional hazards failed for several of the curves.",
+   "Predates PARP inhibitor maintenance."
+  ],
+  "paperType": "translational",
+  "studyRole": "biomarker-substudy",
+  "participants": 1657,
+  "analysisTiming": {
+   "medianFollowUpMonths": 100.0,
+   "spread": {
+    "type": "confidence-interval",
+    "lower": 97.5,
+    "upper": 103.1
+   },
+   "method": "reverse-kaplan-meier",
+   "population": "Overall survival analysis"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled in GOG-0218",
+    "n": 1873,
+    "unit": "patients"
+   },
+   {
+    "stage": "Assessable for KELIM",
+    "n": 1662,
+    "unit": "patients"
+   },
+   {
+    "stage": "Assessable for overall survival",
+    "n": 1657,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Standardised KELIM score",
+    "method": "Nonlinear mixed-effect model of CA-125 values over the first 100 days (online KELIM calculator); at least three values",
+    "specimen": "Serum CA-125, measured locally",
+    "timepoint": "First 100 days of treatment",
+    "positivity": "Standardised KELIM (estimate divided by 0.07 per day) of 1.0 or more is favourable",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed"
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1:1",
+    "masking": "double-blind"
+   },
+   "eligibility": {
+    "stage": "FIGO III or IV after optimal or suboptimal debulking",
+    "diseaseDefinition": "Incompletely resected advanced ovarian, fallopian tube or primary peritoneal cancer",
+    "selectionRisks": [
+     "Needs at least three CA-125 values in the first 100 days",
+     "Patients who progressed in the first 100 days were excluded (landmark analysis)"
+    ]
+   }
+  },
+  "trials": [
+   "gog-0218-icon7"
+  ],
+  "cancers": [
+   "ovarian"
+  ],
+  "drugs": [
+   "bevacizumab",
+   "carboplatin",
+   "paclitaxel"
+  ],
+  "targets": [
+   "vegf"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-mirvetuximab-soravtansine-ovarian-j-clin-oncol-2023",
+  "kind": "paper",
+  "name": "Efficacy and Safety of Mirvetuximab Soravtansine in Patients With Platinum-Resistant Ovarian Cancer With High Folate Receptor Alpha Expression: Results From the SORAYA Study",
+  "tldr": "In women with platinum-resistant ovarian cancer whose tumours carried a lot of folate receptor alpha, mirvetuximab soravtansine shrank about one tumour in three, even after bevacizumab and PARP inhibitors. There was no comparison group, and eye side effects need regular care.",
+  "summary": "SORAYA, a single-arm study the authors call phase II, gave mirvetuximab soravtansine 6 mg/kg (adjusted ideal body weight) every 3 weeks to 106 patients with platinum-resistant high-grade serous ovarian, fallopian tube or primary peritoneal cancer, FRα-high tumours (75% or more of cells at 2+ intensity, Ventana FOLR1), one to three prior lines and prior bevacizumab. Primary platinum-refractory disease was excluded. Confirmed response by investigator was 32.4% (95% CI 23.6 to 42.2) against a design benchmark of 12%; median duration 6.9 months, progression-free survival 4.3 months and overall survival 13.8 months with 46% of events. Blurred vision or keratopathy occurred in 52%, mostly low grade.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2023,
+  "doi": "10.1200/JCO.22.01900",
+  "pmid": "36716407",
+  "authors": "Matulonis UA, Lorusso D, Oaknin A, et al.",
+  "pubmedIndex": {
+   "pmid": "36716407",
+   "doi": "10.1200/JCO.22.01900",
+   "publicationTypes": [
+    "Clinical Trial, Phase II",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT04296890"
+   ],
+   "pmcid": "PMC10150846"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2023",
+    "url": "https://doi.org/10.1200/JCO.22.01900"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36716407/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/"
+   }
+  ],
+  "whatItMeans": "This study supports testing tumours for folate receptor alpha after platinum resistance. Without a control arm it shows activity, not that the drug is better than chemotherapy; the randomised MIRASOL trial asked that question. Eye examinations and lubricating and steroid drops were part of the treatment.",
+  "findings": [
+   "Confirmed response 32.4% (34 of 105), including 5 complete responses.",
+   "Response 38.0% after a prior PARP inhibitor and 27.5% without one.",
+   "Median duration of response 6.9 months; progression-free survival 4.3 months; overall survival 13.8 months (46% of events).",
+   "Blurred vision or keratopathy in 52%; 9% stopped treatment for related adverse events."
+  ],
+  "caveats": [
+   "Single arm; the 12% comparison is a design assumption from earlier trials.",
+   "Only FRα-high tumours (36% of those screened) and patients with prior bevacizumab were enrolled.",
+   "The authors call it phase II; ClinicalTrials.gov lists NCT04296890 as phase 3.",
+   "Table 5 and the text disagree slightly on grade 3 or higher and neuropathy rates.",
+   "Funded by ImmunoGen."
+  ],
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 106,
+  "changedPractice": true,
+  "analysisTiming": {
+   "dataCutoff": "2022-04-29",
+   "medianFollowUpMonths": 13.4
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 467,
+    "unit": "patients"
+   },
+   {
+    "stage": "Enrolled and treated",
+    "n": 106,
+    "unit": "patients"
+   },
+   {
+    "stage": "Efficacy evaluable by investigator",
+    "n": 105,
+    "unit": "patients"
+   },
+   {
+    "stage": "Efficacy evaluable by central review",
+    "n": 96,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Folate receptor alpha expression",
+    "method": "Ventana FOLR1 immunohistochemistry assay",
+    "specimen": "Archival tumour tissue, or new biopsy if none",
+    "positivity": "At least 75% of viable tumour cells with 2+ or stronger membrane staining",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "dataAvailability": "on-request",
+  "fundedBy": {
+   "sources": [
+    "ImmunoGen"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "soraya"
+  ],
+  "cancers": [
+   "ovarian",
+   "platinum-resistant-ovarian-cancer",
+   "high-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "mirvetuximab-soravtansine"
+  ],
+  "targets": [
+   "folr1"
+  ],
+  "technologies": [
+   "adc"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-li-prime-niraparib-individualised-dose-jama-oncol-2023",
+  "kind": "paper",
+  "name": "Treatment With Niraparib Maintenance Therapy in Patients With Newly Diagnosed Advanced Ovarian Cancer: A Phase 3 Randomized Clinical Trial",
+  "tldr": "In China, niraparib started at a dose chosen from body weight and platelet count roughly tripled the median time before newly treated ovarian cancer grew, from 8.3 to 24.8 months, with or without BRCA variants.",
+  "summary": "PRIME, a randomised (2:1), double-blind phase 3 trial at 29 hospitals in China: 384 patients with stage III or IV ovarian, fallopian tube or primary peritoneal cancer responding to first-line platinum chemotherapy, with any surgical outcome. Nearly all (97.7%) started at 200 mg daily under the individualised dosing rule, for up to 36 months. Central-review progression-free survival was 24.8 versus 8.3 months (HR 0.45). Benefit was seen with and without germline BRCA variants and in HR-proficient tumours on a laboratory-developed, unvalidated HRD assay. Overall survival was immature (16.9% dead; HR 0.63, 95% CI 0.38 to 1.03). Grade 3 or higher events: 54.5% versus 17.8%.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA Oncology",
+  "year": 2023,
+  "doi": "10.1001/jamaoncol.2023.2283",
+  "pmid": "37440217",
+  "authors": "Li N, Zhu J, Yin R, et al.",
+  "pubmedIndex": {
+   "pmid": "37440217",
+   "doi": "10.1001/jamaoncol.2023.2283",
+   "publicationTypes": [
+    "Randomized Controlled Trial",
+    "Multicenter Study",
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT03709316"
+   ],
+   "pmcid": "PMC10346505"
+  },
+  "links": [
+   {
+    "label": "JAMA oncology 2023",
+    "url": "https://doi.org/10.1001/jamaoncol.2023.2283"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37440217/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10346505/"
+   }
+  ],
+  "whatItMeans": "An individualised starting dose kept a large progression-free benefit with fewer severe blood count problems than historically seen with a fixed dose. Cross-trial comparisons with PRIMA are not like for like, and survival is not yet known.",
+  "findings": [
+   "Median progression-free survival 24.8 versus 8.3 months; hazard ratio 0.45 (95% CI 0.34 to 0.60).",
+   "HR-proficient tumours: 16.6 versus 5.5 months (post hoc, laboratory-developed assay).",
+   "Grade 3 or higher adverse events 54.5% versus 17.8%; discontinuation for adverse events 6.7% versus 5.4%."
+  ],
+  "caveats": [
+   "The HRD assay was laboratory-developed and unvalidated, and is not interchangeable with myChoice.",
+   "Overall survival was immature.",
+   "Quality of life was not assessed.",
+   "All patients were enrolled in China."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 384,
+  "analysisTiming": {
+   "dataCutoff": "2021-09-30",
+   "medianFollowUpMonths": 27.5
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomised and treated",
+    "n": 384,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "HRD status (PRIME)",
+    "method": "Germline BRCA testing assay and BGI Genomics HRD assay (loss of heterozygosity, telomeric allelic imbalance, large-scale state transitions)",
+    "positivity": "Germline BRCA variant and/or positive tumour HRD result",
+    "cutoffBasis": "not-stated",
+    "reader": "central"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Main grade 3 or higher terms in text; full tables are in the supplement"
+  },
+  "trials": [],
+  "cancers": [
+   "ovarian",
+   "high-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "niraparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "Germline BRCA variant status",
+     "Tumour HRD status",
+     "Neoadjuvant chemotherapy",
+     "Response to first-line platinum chemotherapy"
+    ],
+    "sites": 29,
+    "country": "China"
+   },
+   "arms": [
+    {
+     "name": "Niraparib",
+     "role": "experimental",
+     "n": 255,
+     "regimen": [
+      {
+       "agent": "niraparib",
+       "drugId": "niraparib",
+       "dose": "200 mg once daily if body weight under 77 kg and/or platelets under 150 x 10^3/μL, otherwise 300 mg",
+       "route": "oral",
+       "duration": "Up to 36 months"
+      }
+     ]
+    },
+    {
+     "name": "Placebo",
+     "role": "placebo-comparator",
+     "n": 129
+    }
+   ],
+   "sampleSize": {
+    "target": 381,
+    "powerPercent": 90,
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "assumption": "Hazard ratio 0.65, median progression-free survival 10.8 versus 7.0 months"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "stage": "FIGO III or IV",
+    "diseaseDefinition": "High-grade (dominantly) serous or endometrioid ovarian, fallopian tube or primary peritoneal cancer, any cytoreductive outcome",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "First-line platinum-based chemotherapy, 6 to 9 cycles",
+      "requirement": "required",
+      "qualification": "Complete or partial response"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Bevacizumab as maintenance, received or planned",
+      "requirement": "excluded",
+      "qualification": "Bevacizumab with first-line chemotherapy was allowed if maintenance could not be given and the last dose was 28 days or more before consent"
+     }
+    ],
+    "exclusion": [
+     "Mucinous or clear cell histology without a germline BRCA mutation, carcinosarcoma, or undifferentiated cancer"
+    ]
+   }
+  }
+ },
+ {
+  "id": "paper-grisham-milo-molecular-results-binimetinib-lgsoc-clin-cancer-res-2023",
+  "kind": "paper",
+  "name": "Molecular Results and Potential Biomarkers Identified from the Phase 3 MILO/ENGOT-ov11 Study of Binimetinib versus Physician Choice of Chemotherapy in Recurrent Low-Grade Serous Ovarian Cancer",
+  "tldr": "In low-grade serous ovarian cancer, tumours with changes in the MAPK pathway, mostly KRAS, responded more often, especially to the tablet binimetinib. The study cannot show that testing should decide who gets the drug.",
+  "summary": "Post hoc tumour sequencing (FoundationOne, 315 genes) from MILO/ENGOT-ov11, a phase 3 trial of binimetinib versus chemotherapy in recurrent low-grade serous cancer that stopped for futility. With binimetinib, response was 44% with a KRAS mutation and 19% without (odds ratio 3.4), and MAPK pathway alteration went with longer progression-free survival (HR 0.50). Chemotherapy showed weaker trends in the same direction. No treatment-by-alteration interaction was significant.",
+  "asOf": "2026-12-10",
+  "journal": "Clinical Cancer Research",
+  "year": 2023,
+  "doi": "10.1158/1078-0432.CCR-23-0621",
+  "pmid": "37581616",
+  "authors": "Grisham RN, Vergote I, Banerjee S, et al.",
+  "pubmedIndex": {
+   "pmid": "37581616",
+   "doi": "10.1158/1078-0432.CCR-23-0621",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't",
+    "Research Support, N.I.H., Extramural"
+   ],
+   "registrations": [
+    "NCT01849874"
+   ],
+   "pmcid": "PMC10570675"
+  },
+  "links": [
+   {
+    "label": "Clinical cancer research 2023",
+    "url": "https://doi.org/10.1158/1078-0432.CCR-23-0621"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37581616/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10570675/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT01849874",
+    "url": "https://clinicaltrials.gov/study/NCT01849874"
+   }
+  ],
+  "whatItMeans": "Tumour sequencing is informative in low-grade serous cancer, as a marker of likely better course and response. The data do not establish that only people with alterations benefit from a MEK inhibitor.",
+  "findings": [
+   "KRAS mutated in 33% of sequenced tumours.",
+   "Binimetinib response 44% (20/45) with KRAS mutation, 19% (17/90) without; odds ratio 3.4 (95% CI 1.57 to 7.67).",
+   "MAPK alteration with binimetinib: progression-free survival hazard ratio 0.50 (95% CI 0.31 to 0.79).",
+   "No significant treatment-by-alteration interaction."
+  ],
+  "caveats": [
+   "Post hoc analysis of a subset with usable tissue, with multiple testing; no gene met the false discovery threshold.",
+   "The chemotherapy group was small.",
+   "The parent trial missed its primary endpoint.",
+   "Supported by Pfizer."
+  ],
+  "paperType": "translational",
+  "studyRole": "biomarker-substudy",
+  "participants": 215,
+  "analysisTiming": {
+   "dataCutoff": "2021-08"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled in MILO",
+    "n": 341,
+    "unit": "patients"
+   },
+   {
+    "stage": "Binimetinib with sequencing and progression data",
+    "n": 144,
+    "unit": "patients"
+   },
+   {
+    "stage": "Chemotherapy with sequencing and progression data",
+    "n": 71,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "KRAS mutation",
+    "method": "FoundationOne next-generation sequencing of 315 genes",
+    "specimen": "Archival or fresh FFPE tumour",
+    "positivity": "KRAS mutation",
+    "cutoffBasis": "not-stated",
+    "reader": "central"
+   },
+   {
+    "name": "MAPK pathway alteration",
+    "method": "FoundationOne next-generation sequencing",
+    "positivity": "KRAS, NRAS, BRAF V600E, RAF1 or NF1 alteration",
+    "cutoffBasis": "data-derived"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed"
+  },
+  "dataAvailability": "on-request",
+  "fundedBy": {
+   "sources": [
+    "Pfizer"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": false,
+    "note": "Funding sources had no role in design, analysis, writing or submission"
+   }
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "open-label"
+   },
+   "arms": [
+    {
+     "name": "Binimetinib",
+     "role": "experimental",
+     "regimen": [
+      {
+       "agent": "binimetinib",
+       "drugId": "binimetinib",
+       "dose": "45 mg twice daily",
+       "route": "oral"
+      }
+     ]
+    },
+    {
+     "name": "Physician's choice chemotherapy",
+     "role": "active-comparator",
+     "regimen": [
+      {
+       "agent": "pegylated liposomal doxorubicin, paclitaxel or topotecan",
+       "route": "intravenous"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Measurable recurrent or persistent low-grade serous carcinoma of the ovary or primary peritoneum",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-based chemotherapy",
+      "requirement": "required",
+      "qualification": "At least one, and no more than three chemotherapy regimens in total; no limit on hormonal therapy"
+     },
+     {
+      "treatment": "MEK or BRAF inhibitor",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "low-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "binimetinib"
+  ],
+  "targets": [
+   "kras",
+   "mek"
+  ],
+  "technologies": [
+   "cgp"
+  ],
+  "journals": [
+   "clinical-cancer-research"
+  ]
+ },
+ {
+  "id": "paper-kurtz-atalante-atezolizumab-platinum-sensitive-ovarian-jco-2023",
+  "kind": "paper",
+  "name": "Atezolizumab Combined With Bevacizumab and Platinum-Based Therapy for Platinum-Sensitive Ovarian Cancer: Placebo-Controlled Randomized Phase III ATALANTE/ENGOT-ov29 Trial",
+  "tldr": "Adding the immunotherapy atezolizumab to chemotherapy and bevacizumab did not clearly delay ovarian cancer that had come back more than six months after platinum, even in tumours positive for PD-L1.",
+  "summary": "ATALANTE/ENGOT-ov29, a double-blind phase 3 trial at 74 sites in Europe and Israel, randomised 614 patients (2:1) at first or second relapse with a platinum-free interval over 6 months to atezolizumab or placebo with an investigator-chosen platinum doublet plus bevacizumab, then bevacizumab maintenance. Progression-free survival did not meet either coprimary threshold of P<.025: HR 0.83 (13.5 versus 11.3 months) overall and 0.86 (15.2 versus 13.1) with PD-L1 positivity. Interim overall survival HR was 0.81, not formally tested. Autoimmune disorders were twice as frequent with atezolizumab.",
+  "asOf": "2026-12-10",
+  "journal": "Journal of Clinical Oncology",
+  "year": 2023,
+  "doi": "10.1200/JCO.23.00529",
+  "pmid": "37643382",
+  "authors": "Kurtz JE, Pujade-Lauraine E, Oaknin A, et al.",
+  "pubmedIndex": {
+   "pmid": "37643382",
+   "doi": "10.1200/JCO.23.00529",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT02891824"
+   ],
+   "pmcid": "PMC10602539"
+  },
+  "links": [
+   {
+    "label": "Journal of clinical oncology 2023",
+    "url": "https://doi.org/10.1200/JCO.23.00529"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37643382/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602539/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02891824",
+    "url": "https://clinicaltrials.gov/study/NCT02891824"
+   }
+  ],
+  "whatItMeans": "This trial gives no basis for adding atezolizumab at platinum-sensitive relapse, and PD-L1 at a 1% immune-cell cutoff did not pick out who benefits. The survival trend was immature and untested.",
+  "findings": [
+   "Progression-free survival hazard ratio 0.83 (95% CI 0.69 to 0.99; P=.041) against a required P<.025.",
+   "PD-L1-positive: hazard ratio 0.86 (95% CI 0.63 to 1.16).",
+   "Interim overall survival 35.5 versus 30.6 months; hazard ratio 0.81 (95% CI 0.65 to 1.01).",
+   "Autoimmune disorders 22% versus 11%."
+  ],
+  "caveats": [
+   "Neither coprimary endpoint was met, so later endpoints were not formally tested.",
+   "Overall survival was immature (333 of 491 planned events).",
+   "Mixed histology, including low-grade serous, endometrioid and clear cell.",
+   "PD-L1 positivity as a coprimary population was added by amendment during the trial.",
+   "Funded by F. Hoffmann-La Roche."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 614,
+  "analysisTiming": {
+   "dataCutoff": "2021-10-15",
+   "medianFollowUpMonths": 36.6,
+   "spread": {
+    "type": "confidence-interval",
+    "lower": 35.1,
+    "upper": 38.7
+   }
+  },
+  "analysisStatus": {
+   "prespecified": true,
+   "amendedAfterEnrolment": true,
+   "note": "PD-L1-positive progression-free survival was added as a coprimary endpoint during enrolment"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Enrolled",
+    "n": 614,
+    "unit": "patients"
+   },
+   {
+    "stage": "Safety population",
+    "n": 609,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PD-L1 on immune cells",
+    "method": "Ventana SP142 immunohistochemistry, central, on a new biopsy taken within 2 months",
+    "specimen": "De novo tumour biopsy",
+    "positivity": "PD-L1 on tumour-infiltrating immune cells covering 1% or more of tumour area",
+    "cutoffBasis": "prespecified",
+    "reader": "central"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "fundedBy": {
+   "sources": [
+    "F. Hoffmann-La Roche"
+   ],
+   "industry": true
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "Platinum-free interval",
+     "PD-L1 status",
+     "Chemotherapy backbone"
+    ],
+    "sites": 74
+   },
+   "arms": [
+    {
+     "name": "Atezolizumab plus chemotherapy and bevacizumab",
+     "role": "experimental",
+     "n": 410,
+     "regimen": [
+      {
+       "agent": "atezolizumab",
+       "drugId": "atezolizumab",
+       "dose": "1,200 mg",
+       "schedule": "Every 3 weeks during chemotherapy and with bevacizumab maintenance",
+       "route": "intravenous"
+      },
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "15 mg/kg every 3 weeks, or 10 mg/kg days 1 and 15 with liposomal doxorubicin"
+      },
+      {
+       "agent": "carboplatin doublet with gemcitabine, paclitaxel or pegylated liposomal doxorubicin",
+       "schedule": "Six cycles"
+      }
+     ]
+    },
+    {
+     "name": "Placebo plus chemotherapy and bevacizumab",
+     "role": "placebo-comparator",
+     "n": 204
+    }
+   ],
+   "sampleSize": {
+    "target": 600,
+    "powerPercent": 85,
+    "alpha": 0.025,
+    "sidedness": "two-sided",
+    "assumption": "Median progression-free survival 13 to 17.8 months, hazard ratio 0.73"
+   },
+   "eligibility": {
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Progressive non-mucinous epithelial ovarian, primary peritoneal or fallopian tube cancer at first or second relapse with platinum-free interval over 6 months",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-containing chemotherapy as the last chemotherapy",
+      "requirement": "required",
+      "qualification": "Relapse more than 6 months after platinum; first or second relapse"
+     },
+     {
+      "treatment": "Immune checkpoint inhibitor",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "New anticancer therapy in the 6 months between last platinum and entry",
+      "requirement": "excluded",
+      "qualification": "Maintenance therapy up to 21 days before entry was allowed"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer"
+  ],
+  "drugs": [
+   "atezolizumab",
+   "bevacizumab"
+  ],
+  "targets": [
+   "pdl1",
+   "vegf"
+  ],
+  "journals": [
+   "jco"
+  ]
+ },
+ {
+  "id": "paper-drew-mediola-olaparib-durvalumab-bevacizumab-ovarian-clin-cancer-res-2024",
+  "kind": "paper",
+  "name": "Olaparib plus Durvalumab, with or without Bevacizumab, as Treatment in PARP Inhibitor-Naïve Platinum-Sensitive Relapsed Ovarian Cancer: A Phase II Multi-Cohort Study",
+  "tldr": "In small single-group cohorts of women whose ovarian cancer returned more than six months after platinum, olaparib plus durvalumab worked well with an inherited BRCA mutation; without one, adding bevacizumab gave much higher response than the two-drug mix.",
+  "summary": "Second-stage ovarian cohorts of MEDIOLA, an open-label phase 2 basket trial: PARP inhibitor-naive patients with platinum-sensitive relapse received olaparib plus durvalumab with a germline BRCA mutation (51), the same without one (32), or with bevacizumab as well (31). Response was 92.2%, 34.4% and 87.1%, median progression-free survival 15.0, 5.5 and 14.7 months. Cohorts were filled in sequence and not randomised against each other. Genomic instability status was unknown in 50.0% and 41.9% of the cohorts without germline mutation.",
+  "asOf": "2026-12-10",
+  "journal": "Clinical Cancer Research",
+  "year": 2024,
+  "doi": "10.1158/1078-0432.CCR-23-2249",
+  "pmid": "37939124",
+  "authors": "Drew Y, Kim JW, Penson RT, et al.",
+  "pubmedIndex": {
+   "pmid": "37939124",
+   "doi": "10.1158/1078-0432.CCR-23-2249",
+   "publicationTypes": [
+    "Multicenter Study",
+    "Clinical Trial, Phase II",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT02734004"
+   ],
+   "pmcid": "PMC10767301"
+  },
+  "links": [
+   {
+    "label": "Clinical cancer research 2024",
+    "url": "https://doi.org/10.1158/1078-0432.CCR-23-2249"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37939124/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767301/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02734004",
+    "url": "https://clinicaltrials.gov/study/NCT02734004"
+   }
+  ],
+  "whatItMeans": "The numbers suggest a three-drug combination deserves a controlled trial in people without a germline BRCA mutation. They do not show what durvalumab adds, since there is no group without it.",
+  "findings": [
+   "Response 92.2% (germline BRCA, doublet), 34.4% (no germline BRCA, doublet), 87.1% (no germline BRCA, triplet).",
+   "Median progression-free survival 15.0, 5.5 and 14.7 months.",
+   "Treatment stopped for adverse events: 15.7%, 3.1% and 32.3%."
+  ],
+  "caveats": [
+   "Single-arm cohorts of 31 to 51 patients; doublet and triplet were enrolled one after the other, not randomised.",
+   "Responses in the primary figure did not require confirmation; confirmed rates are lower for the cohorts without germline BRCA mutation.",
+   "Genomic instability status was often unknown.",
+   "Funded by AstraZeneca."
+  ],
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 114,
+  "analysisTiming": {
+   "dataCutoff": "2021-09-17"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Germline BRCA mutation, doublet",
+    "n": 51,
+    "unit": "patients"
+   },
+   {
+    "stage": "No germline BRCA mutation, doublet",
+    "n": 32,
+    "unit": "patients"
+   },
+   {
+    "stage": "No germline BRCA mutation, triplet",
+    "n": 31,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Genomic instability status",
+    "method": "Foundation Medicine tumour analysis",
+    "positivity": "Genome-wide LOH of 14 or more, somatic BRCA mutation, or a deleterious mutation in a listed homologous recombination gene",
+    "cutoffBasis": "prespecified",
+    "reader": "central"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "fundedBy": {
+   "sources": [
+    "AstraZeneca"
+   ],
+   "industry": true
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "masking": "open-label",
+    "sites": 33,
+    "assignmentNote": "Cohorts by germline BRCA status; triplet cohort filled before the doublet"
+   },
+   "arms": [
+    {
+     "name": "Germline BRCA mutation: olaparib plus durvalumab",
+     "role": "single-arm",
+     "n": 51,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral"
+      },
+      {
+       "agent": "durvalumab",
+       "drugId": "durvalumab",
+       "dose": "1.5 g",
+       "schedule": "Every 4 weeks",
+       "route": "intravenous"
+      }
+     ]
+    },
+    {
+     "name": "No germline BRCA mutation: olaparib plus durvalumab",
+     "role": "single-arm",
+     "n": 32
+    },
+    {
+     "name": "No germline BRCA mutation: olaparib, durvalumab and bevacizumab",
+     "role": "single-arm",
+     "n": 31,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily"
+      },
+      {
+       "agent": "durvalumab",
+       "drugId": "durvalumab",
+       "dose": "1.5 g",
+       "schedule": "Every 4 weeks"
+      },
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "10 mg/kg",
+       "schedule": "Every 2 weeks",
+       "route": "intravenous"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Measurable relapsed high-grade serous ovarian, primary peritoneal or fallopian tube cancer, relapse 24 weeks or more after last platinum",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Chemotherapy including platinum",
+      "requirement": "required",
+      "qualification": "One or two prior lines"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Immune checkpoint or T-cell co-regulatory biologics",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer",
+   "high-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "olaparib",
+   "durvalumab",
+   "bevacizumab"
+  ],
+  "targets": [
+   "parp",
+   "pdl1",
+   "vegf",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "clinical-cancer-research"
+  ]
+ },
+ {
+  "id": "paper-gonzalez-martin-paola1-clinical-risk-ijgc-2023",
+  "kind": "paper",
+  "name": "Updated progression-free survival and final overall survival with maintenance olaparib plus bevacizumab according to clinical risk in patients with newly diagnosed advanced ovarian cancer in the phase III PAOLA-1/ENGOT-ov25 trial",
+  "tldr": "With five years of follow-up, adding olaparib to bevacizumab maintenance helped women whose ovarian tumour had a DNA repair defect (HRD-positive), whether their relapse risk looked higher or lower. Women whose tumour was HRD-negative did not benefit.",
+  "summary": "Post hoc analysis of PAOLA-1/ENGOT-ov25 (806 randomised; 595 higher and 211 lower clinical risk) at the March 2022 cutoff, median follow-up 61.7 months. In HRD-positive tumours, 5-year progression-free survival was 35% versus 15% in higher-risk and 72% versus 28% in lower-risk patients, and 5-year overall survival 55% versus 42% and 88% versus 61%. In HRD-negative tumours, hazard ratios for progression-free and overall survival were close to or above 1 in both risk groups. Later PARP inhibitor use was more frequent after placebo and survival was not adjusted for it.",
+  "asOf": "2026-12-10",
+  "journal": "International Journal of Gynecological Cancer",
+  "year": 2024,
+  "doi": "10.1136/ijgc-2023-004995",
+  "pmid": "38129136",
+  "authors": "Lorusso D, Mouret-Reynier MA, Harter P, et al.",
+  "pubmedIndex": {
+   "pmid": "38129136",
+   "doi": "10.1136/ijgc-2023-004995",
+   "publicationTypes": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT02477644"
+   ],
+   "pmcid": "PMC10982633"
+  },
+  "links": [
+   {
+    "label": "International journal of gynecological cancer 2024",
+    "url": "https://doi.org/10.1136/ijgc-2023-004995"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38129136/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/"
+   }
+  ],
+  "whatItMeans": "HRD testing, more than stage and surgery alone, identifies who gains from adding olaparib to bevacizumab. Lower-risk HRD-positive patients had the highest long-term progression-free rate, but this is a post hoc split with small groups.",
+  "findings": [
+   "HRD-positive, lower risk: 5-year progression-free survival 72% versus 28% and overall survival 88% versus 61%.",
+   "HRD-positive, higher risk: 5-year progression-free survival 35% versus 15% and overall survival 55% versus 42%.",
+   "HRD-negative: overall survival hazard ratio 1.15 (higher risk) and 1.14 (lower risk); no benefit."
+  ],
+  "caveats": [
+   "Post hoc subgroup analysis; clinical risk was not a stratification factor.",
+   "Overall survival was not adjusted for later PARP inhibitor use.",
+   "Several lower-risk groups are small, with unstable medians or crossing curves."
+  ],
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 806,
+  "analysisTiming": {
+   "dataCutoff": "2022-03-22",
+   "medianFollowUpMonths": 61.7,
+   "spread": {
+    "type": "iqr",
+    "lower": 57.6,
+    "upper": 66.8
+   }
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomised",
+    "n": 806,
+    "unit": "patients"
+   },
+   {
+    "stage": "Higher clinical risk",
+    "n": 595,
+    "unit": "patients"
+   },
+   {
+    "stage": "Lower clinical risk",
+    "n": 211,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "HRD status",
+    "method": "Tumour BRCA mutation and genomic instability score, MyChoice HRD Plus (Myriad Genetics), determined retrospectively",
+    "positivity": "Tumour BRCA mutation and/or genomic instability score of 42 or more",
+    "cutoffBasis": "prespecified",
+    "biomarkerId": "hrd-positive",
+    "reader": "central"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Only myelodysplastic syndrome, acute myeloid leukaemia and aplastic anaemia are tabulated here"
+  },
+  "trials": [
+   "paola-1"
+  ],
+  "cancers": [
+   "ovarian"
+  ],
+  "drugs": [
+   "olaparib",
+   "bevacizumab"
+  ],
+  "targets": [
+   "parp",
+   "brca",
+   "vegf"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ]
+ },
+ {
+  "id": "paper-nicum-octova-olaparib-cediranib-platinum-resistant-br-j-cancer-2024",
+  "kind": "paper",
+  "name": "Results of a randomised Phase II trial of olaparib, chemotherapy or olaparib and cediranib in patients with platinum-resistant ovarian cancer",
+  "tldr": "For ovarian cancer that came back within a year of platinum, mostly within six months, olaparib tablets did about as well as weekly paclitaxel, and adding cediranib delayed growth a little longer than olaparib alone.",
+  "summary": "OCTOVA, an open-label randomised phase 2 trial at UK centres: 139 patients relapsed within 12 months of platinum (90% within 6 months), 30% with known BRCA1/2 mutation, 22% previously given a PARP inhibitor, received weekly paclitaxel, olaparib 300 mg twice daily, or olaparib with cediranib 20 mg daily. Median progression-free survival was 3.9, 3.7 and 5.4 months. Olaparib plus cediranib versus olaparib met the prespecified one-sided P<0.2 (HR 0.73, 60% CI 0.59 to 0.89); paclitaxel versus olaparib did not differ (HR 0.89). The trial was not powered for survival.",
+  "asOf": "2026-12-10",
+  "journal": "British Journal of Cancer",
+  "year": 2024,
+  "doi": "10.1038/s41416-023-02567-6",
+  "pmid": "38245661",
+  "authors": "Nicum S, McGregor N, Austin R, et al.",
+  "pubmedIndex": {
+   "pmid": "38245661",
+   "doi": "10.1038/s41416-023-02567-6",
+   "publicationTypes": [
+    "Randomized Controlled Trial",
+    "Clinical Trial, Phase II",
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [],
+   "pmcid": "PMC10951211"
+  },
+  "links": [
+   {
+    "label": "British journal of cancer 2024",
+    "url": "https://doi.org/10.1038/s41416-023-02567-6"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38245661/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/"
+   }
+  ],
+  "whatItMeans": "This is a screening trial with a deliberately lenient threshold. It suggests an all-tablet combination is worth testing further, not that it is proven better than chemotherapy.",
+  "findings": [
+   "Median progression-free survival 3.9 months (paclitaxel), 3.7 (olaparib), 5.4 (olaparib plus cediranib).",
+   "Olaparib plus cediranib versus olaparib: hazard ratio 0.73 (60% CI 0.59 to 0.89; one-sided P=.1).",
+   "Partial response 34% with paclitaxel and 14% with olaparib plus cediranib."
+  ],
+  "caveats": [
+   "Phase 2 with a one-sided 20% significance level and 60% confidence intervals.",
+   "Open-label; entry was widened from platinum-resistant BRCA-mutated disease during recruitment.",
+   "Not powered for overall survival or subgroups.",
+   "The row labelled response rate in Table 2 includes stable disease."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 139,
+  "analysisStatus": {
+   "amendedAfterEnrolment": true,
+   "note": "Eligibility widened to BRCA wild-type or unknown and to relapse within 12 months, and BRCA status added as a stratification factor"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 258,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 139,
+    "unit": "patients"
+   },
+   {
+    "stage": "Progression or death",
+    "n": 106,
+    "unit": "patients"
+   }
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "Per-term rates appear only in Figure 3"
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "Prior PARP inhibitor",
+     "Prior anti-angiogenic therapy",
+     "BRCA1/2 mutation status"
+    ],
+    "sites": 15,
+    "country": "United Kingdom"
+   },
+   "arms": [
+    {
+     "name": "Weekly paclitaxel",
+     "role": "active-comparator",
+     "n": 46,
+     "regimen": [
+      {
+       "agent": "paclitaxel",
+       "drugId": "paclitaxel",
+       "dose": "80 mg/m2",
+       "schedule": "Days 1, 8 and 15 of 28",
+       "route": "intravenous"
+      }
+     ],
+     "crossover": {
+      "allowed": true,
+      "trigger": "RECIST progression, to olaparib"
+     }
+    },
+    {
+     "name": "Olaparib",
+     "role": "experimental",
+     "n": 46,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral"
+      }
+     ]
+    },
+    {
+     "name": "Olaparib plus cediranib",
+     "role": "experimental",
+     "n": 47,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral"
+      },
+      {
+       "agent": "cediranib",
+       "drugId": "cediranib",
+       "dose": "20 mg once daily",
+       "route": "oral"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "target": 138,
+    "powerPercent": 80,
+    "alpha": 0.2,
+    "sidedness": "one-sided",
+    "assumption": "Hazard ratio 0.64 for olaparib plus cediranib versus olaparib and 1.44 for paclitaxel versus olaparib"
+   },
+   "eligibility": {
+    "performanceStatus": "ECOG 0 to 2",
+    "diseaseDefinition": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum with measurable progression",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded",
+      "qualification": "Within the previous 6 months; earlier use was allowed"
+     },
+     {
+      "treatment": "Anti-angiogenic therapy",
+      "requirement": "excluded",
+      "qualification": "Within the previous 6 months, or 6 weeks for bevacizumab; earlier use was allowed"
+     },
+     {
+      "treatment": "Weekly paclitaxel for relapsed disease",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Platinum-based therapy",
+      "requirement": "required",
+      "qualification": "Relapse within 12 months"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-resistant-ovarian-cancer"
+  ],
+  "drugs": [
+   "olaparib",
+   "cediranib",
+   "paclitaxel"
+  ],
+  "targets": [
+   "parp",
+   "vegf",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "british-journal-of-cancer"
+  ]
+ },
+ {
+  "id": "paper-lahtinen-tumour-informed-ctdna-residual-disease-ovarian-lsa-2024",
+  "kind": "paper",
+  "name": "Sensitive circulating tumor DNA-based residual disease detection in epithelial ovarian cancer",
+  "tldr": "A blood test built from each woman's own tumour mutations picked up ovarian cancer DNA left after treatment, and women who still had it at the end of first treatment relapsed much sooner. This was a look back at stored samples, not a test of acting on the result.",
+  "summary": "Retrospective analysis of 63 patients with epithelial ovarian cancer (49 high-grade serous) from the CHEMOVA cohort with tumour tissue and serial plasma. Personalised panels tracked a median of 21 mutations. ctDNA was found before treatment in 51 of 55. Among high-grade serous patients, ctDNA in the last on-treatment sample went with shorter time to progression (median 1.02 versus 3.38 years, HR 5.63) and survival (2.31 years versus not reached, HR 8.22). All 18 samples taken soon after progression were positive; a positive sample came before progression in 12 of 22. Larger genome-informed panels reached lower detection limits.",
+  "asOf": "2026-12-10",
+  "journal": "Life Science Alliance",
+  "year": 2024,
+  "doi": "10.26508/lsa.202402658",
+  "pmid": "38580393",
+  "authors": "Kallio HM, Savolainen K, Virtanen T, et al.",
+  "pubmedIndex": {
+   "pmid": "38580393",
+   "doi": "10.26508/lsa.202402658",
+   "publicationTypes": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [],
+   "pmcid": "PMC10997860"
+  },
+  "links": [
+   {
+    "label": "Life science alliance 2024",
+    "url": "https://doi.org/10.26508/lsa.202402658"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38580393/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10997860/"
+   }
+  ],
+  "whatItMeans": "Residual ctDNA marks a high risk of relapse. It does not show that treating on a positive result helps, and detection before relapse was seen in only about half of those sampled in that window.",
+  "findings": [
+   "ctDNA detected before treatment in 51 of 55 (93%).",
+   "High-grade serous: last on-treatment ctDNA positive, time to progression 1.02 versus 3.38 years (hazard ratio 5.63).",
+   "Positive ctDNA preceded progression in 12 of 22 (55%), by a median of 179 days.",
+   "False-positive rate 1.26% on other patients' plasma."
+  ],
+  "caveats": [
+   "Retrospective, single cohort, with sampling times that varied between patients.",
+   "Hazard ratios are printed without confidence intervals.",
+   "Selected on availability of tissue and plasma (63 of 171).",
+   "The ultra-sensitive panels were tested in only five patients."
+  ],
+  "paperType": "translational",
+  "participants": 63,
+  "cohorts": [
+   {
+    "name": "CHEMOVA retrospective subset",
+    "role": "study-cohort",
+    "from": "CHEMOVA",
+    "n": 63,
+    "unit": "patients",
+    "dataType": "Tumour tissue and serial plasma"
+   }
+  ],
+  "sampleFlow": [
+   {
+    "stage": "CHEMOVA cohort",
+    "n": 171,
+    "unit": "patients"
+   },
+   {
+    "stage": "With tissue and plasma",
+    "n": 63,
+    "unit": "patients"
+   },
+   {
+    "stage": "Plasma samples analysed",
+    "n": 264,
+    "unit": "specimens"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Tumour-informed ctDNA",
+    "method": "Tumour sequencing of a 10 Mb panel, then hybrid-capture plasma assay for a median of 21 selected mutations with duplex-aware error correction",
+    "specimen": "Plasma cell-free DNA",
+    "timepoint": "Before and after surgery, during treatment and at progression",
+    "positivity": "Mutant fragments significantly above the background error rate",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed"
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "retrospective": true
+   },
+   "eligibility": {
+    "diseaseDefinition": "Epithelial ovarian cancer of any histology with tumour tissue and plasma available",
+    "selectionRisks": [
+     "Included only patients with both tumour tissue and plasma",
+     "Sampling times differ between patients"
+    ],
+    "cancerMix": [
+     {
+      "cancer": "High-grade serous",
+      "n": 49
+     },
+     {
+      "cancer": "Low-grade serous",
+      "n": 4
+     },
+     {
+      "cancer": "Low-grade endometrioid",
+      "n": 5
+     },
+     {
+      "cancer": "Mucinous",
+      "n": 3
+     },
+     {
+      "cancer": "Carcinosarcoma",
+      "n": 1
+     },
+     {
+      "cancer": "Mixed cell carcinoma",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "high-grade-serous-ovarian-cancer"
+  ],
+  "technologies": [
+   "liquid-biopsy",
+   "mrd-testing"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd"
+  ]
+ },
+ {
+  "id": "paper-wu-nora-niraparib-final-overall-survival-eclinicalmedicine-2024",
+  "kind": "paper",
+  "name": "Niraparib maintenance therapy using an individualised starting dose in patients with platinum-sensitive recurrent ovarian cancer (NORA): final overall survival analysis of a phase 3 randomised, placebo-controlled trial",
+  "tldr": "In women in China whose ovarian cancer had come back and responded again to platinum, niraparib maintenance clearly delayed the next treatment. Final survival was a little longer with niraparib, but the difference was too uncertain to call.",
+  "summary": "Final analysis of NORA, a randomised (2:1), double-blind phase 3 trial of niraparib versus placebo in 265 patients at 30 centres in China with platinum-sensitive recurrent ovarian cancer after at least two platinum lines; 94.0% used a starting dose set by body weight and platelet count. With median follow-up 57.9 months and 52.1% of patients dead, median overall survival was 51.5 versus 47.6 months (HR 0.86, 95% CI 0.60 to 1.23), with similar hazard ratios with and without a germline BRCA mutation. The study was not powered for survival and 46.6% of the placebo group later received a PARP inhibitor. Chemotherapy-free interval, time to next therapy and PFS2 favoured niraparib.",
+  "asOf": "2026-12-10",
+  "journal": "eClinicalMedicine",
+  "year": 2024,
+  "doi": "10.1016/j.eclinm.2024.102629",
+  "pmid": "38745967",
+  "authors": "Wu X, Zhu J, Yin R, et al.",
+  "pubmedIndex": {
+   "pmid": "38745967",
+   "doi": "10.1016/j.eclinm.2024.102629",
+   "publicationTypes": [
+    "Journal Article"
+   ],
+   "registrations": [
+    "NCT03705156"
+   ],
+   "pmcid": "PMC11090914"
+  },
+  "links": [
+   {
+    "label": "EClinicalMedicine 2024",
+    "url": "https://doi.org/10.1016/j.eclinm.2024.102629"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38745967/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090914/"
+   }
+  ],
+  "whatItMeans": "Niraparib delays further chemotherapy in this setting, including without a germline BRCA mutation, but this trial cannot show that it lengthens life. Tumour HRD status was not tested.",
+  "findings": [
+   "Median overall survival 51.5 versus 47.6 months; hazard ratio 0.86 (95% CI 0.60 to 1.23).",
+   "Chemotherapy-free interval 19.7 versus 10.1 months; time to first subsequent therapy 16.6 versus 7.7 months.",
+   "Myelodysplastic syndrome or acute myeloid leukaemia in 3 of 177 (1.7%) niraparib patients and none on placebo."
+  ],
+  "caveats": [
+   "Not powered for overall survival; nominal P values not reported.",
+   "46.6% of the placebo group and 26.0% of the niraparib group later received a PARP inhibitor.",
+   "Homologous recombination status was not assessed; all patients were enrolled in China.",
+   "Designed and funded by Zai Lab, which also oversaw data analysis."
+  ],
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 265,
+  "analysisTiming": {
+   "dataCutoff": "2023-08-14",
+   "medianFollowUpMonths": 57.9,
+   "spread": {
+    "type": "iqr",
+    "lower": 54.8,
+    "upper": 61.6
+   }
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 352,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised and treated",
+    "n": 265,
+    "unit": "patients"
+   }
+  ],
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "Long-term MDS/AML and second cancers in text; no new safety signals stated"
+  },
+  "fundedBy": {
+   "sources": [
+    "Zai Lab",
+    "National Major Scientific and Technological Special Project, China"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "data-collection",
+     "analysis"
+    ]
+   }
+  },
+  "dataAvailability": "on-request",
+  "trials": [],
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer"
+  ],
+  "drugs": [
+   "niraparib"
+  ],
+  "targets": [
+   "parp",
+   "brca"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "Germline BRCA mutation status",
+     "Time to recurrence after the penultimate platinum chemotherapy",
+     "Response to the most recent platinum chemotherapy"
+    ],
+    "sites": 30,
+    "country": "China"
+   },
+   "arms": [
+    {
+     "name": "Niraparib",
+     "role": "experimental",
+     "n": 177,
+     "regimen": [
+      {
+       "agent": "niraparib",
+       "drugId": "niraparib",
+       "dose": "300 mg once daily; after a December 2017 amendment 200 mg if body weight under 77 kg or platelets under 150,000 per μL",
+       "route": "oral"
+      }
+     ]
+    },
+    {
+     "name": "Placebo",
+     "role": "placebo-comparator",
+     "n": 88
+    }
+   ],
+   "sampleSize": {
+    "target": 240,
+    "powerPercent": 95,
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "assumption": "Median progression-free survival 9.3 versus 5.0 months, hazard ratio 0.54"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Recurrent, predominantly high-grade serous epithelial ovarian, fallopian tube or primary peritoneal cancer; any histology with germline BRCA mutation",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-based chemotherapy, at least two prior lines",
+      "requirement": "required",
+      "qualification": "Complete or partial response to the penultimate line with progression at least six months later, and response to at least four cycles of the most recent line"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "paper-liu-opal-a-niraparib-dostarlimab-bevacizumab-jco-po-2024",
+  "kind": "paper",
+  "name": "Niraparib, Dostarlimab, and Bevacizumab as Combination Therapy in Pretreated, Advanced Platinum-Resistant Ovarian Cancer: Findings From Cohort A of the OPAL Phase II Trial",
+  "tldr": "A three-drug mix of niraparib, dostarlimab and bevacizumab shrank only about one in six platinum-resistant ovarian cancers, short of the study's goal, and nearly half of patients stopped at least one drug because of side effects.",
+  "summary": "OPAL cohort A, a single-arm phase 2 substudy at 10 US sites: 41 patients with platinum-resistant recurrent ovarian cancer after one or two lines, naive to PARP inhibitors and anti-PD-1 or PD-L1 drugs, received niraparib, dostarlimab and bevacizumab. Confirmed response was 17.1% (80% CI 9.8 to 27.0), against a null of 25% or less; 73.2% had disease control. Median progression-free survival was 7.9 months and overall survival 22.1 months. Grade 3 or higher adverse events occurred in 92.7%, most often hypertension, anaemia and fatigue.",
+  "asOf": "2026-12-10",
+  "journal": "JCO Precision Oncology",
+  "year": 2024,
+  "doi": "10.1200/PO.23.00693",
+  "pmid": "38754056",
+  "authors": "Liu JF, Gaillard S, Wahner Hendrickson AE, et al.",
+  "pubmedIndex": {
+   "pmid": "38754056",
+   "doi": "10.1200/PO.23.00693",
+   "publicationTypes": [
+    "Journal Article",
+    "Clinical Trial, Phase II",
+    "Multicenter Study",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT03574779"
+   ],
+   "pmcid": "PMC11371093"
+  },
+  "links": [
+   {
+    "label": "JCO precision oncology 2024",
+    "url": "https://doi.org/10.1200/PO.23.00693"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38754056/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371093/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03574779",
+    "url": "https://clinicaltrials.gov/study/NCT03574779"
+   }
+  ],
+  "whatItMeans": "The trial did not meet its primary aim. Survival figures compared with historical controls cannot show the drugs caused them, and the toxicity makes the combination hard to keep going.",
+  "findings": [
+   "Confirmed response 17.1% (80% CI 9.8 to 27.0), null hypothesis 25% or less not rejected.",
+   "Median progression-free survival 7.9 months; overall survival 22.1 months.",
+   "Grade 3 or higher adverse events 92.7%; hypertension grade 3 or higher 26.8%.",
+   "Six of seven confirmed responders had not had bevacizumab before."
+  ],
+  "caveats": [
+   "Single arm of 41 patients with no comparator.",
+   "Only 9.8% had a tumour BRCA mutation and HRD status was unknown in 31.7%.",
+   "Response intervals are 80%, not 95%.",
+   "Funded by GSK."
+  ],
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 41,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 54,
+    "unit": "patients"
+   },
+   {
+    "stage": "Enrolled",
+    "n": 41,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "HRD status",
+    "method": "Myriad MyChoice HRD Plus on baseline tumour",
+    "positivity": "Tumour BRCA mutation or HRD score of 42 or more",
+    "cutoffBasis": "prespecified"
+   },
+   {
+    "name": "PD-L1 combined positive score",
+    "method": "DAKO 22C3 immunohistochemistry (NeoGenomics)",
+    "positivity": "Combined positive score of 1 or more",
+    "cutoffBasis": "not-stated"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "fundedBy": {
+   "sources": [
+    "GSK"
+   ],
+   "industry": true
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "single-arm",
+    "masking": "open-label",
+    "sites": 10,
+    "country": "United States"
+   },
+   "arms": [
+    {
+     "name": "Niraparib, dostarlimab and bevacizumab",
+     "role": "single-arm",
+     "n": 41,
+     "regimen": [
+      {
+       "agent": "niraparib",
+       "drugId": "niraparib",
+       "dose": "300 mg, or 200 mg if body weight under 77 kg or platelets under 150,000/µL, once daily",
+       "route": "oral"
+      },
+      {
+       "agent": "dostarlimab",
+       "drugId": "dostarlimab",
+       "dose": "500 mg every 3 weeks for four cycles, then 1,000 mg every 6 weeks",
+       "route": "intravenous"
+      },
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "15 mg/kg every 3 weeks",
+       "route": "intravenous",
+       "duration": "Up to 15 months"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "diseaseDefinition": "Recurrent high-grade epithelial ovarian, fallopian tube or primary peritoneal cancer or ovarian carcinosarcoma, progressing within 6 months of platinum, not platinum-refractory",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Previous lines of therapy",
+      "requirement": "required",
+      "qualification": "One or two; hormonal agents and single-agent bevacizumab not counted"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     },
+     {
+      "treatment": "Anti-PD-1 or anti-PD-L1 therapy",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-resistant-ovarian-cancer"
+  ],
+  "drugs": [
+   "niraparib",
+   "dostarlimab",
+   "bevacizumab"
+  ],
+  "targets": [
+   "parp",
+   "pd1",
+   "vegf"
+  ],
+  "technologies": [
+   "parp-inhibitor"
+  ],
+  "journals": [
+   "jco-precision-oncology"
+  ]
+ },
+ {
+  "id": "paper-gao-lmoca-hrd-pdl1-ctdna-olaparib-bmc-med-2024",
+  "kind": "paper",
+  "name": "Exploratory biomarker analysis in the phase III L-MOCA study of olaparib maintenance therapy in patients with platinum-sensitive relapsed ovarian cancer",
+  "tldr": "Among women in China and Malaysia taking olaparib after platinum for relapsed ovarian cancer, those with a DNA repair defect (HRD) went longer before progression. A blood test found inherited BRCA mutations reliably but missed most that were only in the tumour.",
+  "summary": "Preplanned exploratory biomarker analysis of L-MOCA, a single-arm phase 3 trial of olaparib maintenance (219 of 225 patients). Median progression-free survival was 17.9 months in HRD-positive and 9.2 in HRD-negative patients. PD-L1 on immune cells did not matter overall but went with shorter progression-free survival with germline BRCA mutation and longer without BRCA mutation (interaction P=.0003). Plasma ctDNA agreed with tissue for BRCA mutations in 94.8%, detecting all germline mutations but missing 12 of 14 somatic ones.",
+  "asOf": "2026-12-10",
+  "journal": "BMC Medicine",
+  "year": 2024,
+  "doi": "10.1186/s12916-024-03409-9",
+  "pmid": "38755585",
+  "authors": "Li H, Peng Z, Zhu J, et al.",
+  "pubmedIndex": {
+   "pmid": "38755585",
+   "doi": "10.1186/s12916-024-03409-9",
+   "publicationTypes": [
+    "Journal Article",
+    "Clinical Trial, Phase III",
+    "Multicenter Study",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "registrations": [
+    "NCT03534453"
+   ],
+   "pmcid": "PMC11100112"
+  },
+  "links": [
+   {
+    "label": "BMC medicine 2024",
+    "url": "https://doi.org/10.1186/s12916-024-03409-9"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38755585/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11100112/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03534453",
+    "url": "https://clinicaltrials.gov/study/NCT03534453"
+   }
+  ],
+  "whatItMeans": "HRD adds information in Asian patients with platinum-sensitive relapse. Tumour tissue testing is still needed: a negative blood test does not rule out a tumour BRCA mutation. The PD-L1 finding is unexplained and needs confirmation.",
+  "findings": [
+   "HRD-positive versus HRD-negative median progression-free survival 17.9 versus 9.2 months.",
+   "PD-L1 by germline BRCA status: interaction P=.0003.",
+   "ctDNA positive agreement with tissue for BRCA1/2 90.1%, negative 99.1%.",
+   "Plasma testing missed 12 of 14 somatic BRCA mutations."
+  ],
+  "caveats": [
+   "Single arm: biomarker differences may be prognosis rather than olaparib benefit.",
+   "HRD-negative PD-L1-positive group was five patients.",
+   "The authors' reading of PD-L1 is a hypothesis.",
+   "HRD assay was ACTHRD, not myChoice.",
+   "Funded by AstraZeneca."
+  ],
+  "paperType": "translational",
+  "studyRole": "biomarker-substudy",
+  "participants": 219,
+  "sampleFlow": [
+   {
+    "stage": "Enrolled in L-MOCA",
+    "n": 225,
+    "unit": "patients"
+   },
+   {
+    "stage": "Biomarker analysis",
+    "n": 219,
+    "unit": "patients"
+   },
+   {
+    "stage": "HRD evaluated",
+    "n": 190,
+    "unit": "patients"
+   },
+   {
+    "stage": "PD-L1 evaluated",
+    "n": 196,
+    "unit": "patients"
+   },
+   {
+    "stage": "Paired plasma and tumour",
+    "n": 213,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "HRD status (ACTHRD)",
+    "method": "ACTHRD enrichment sequencing: BRCA1/2 variants and genome-wide loss of heterozygosity",
+    "positivity": "HRD-positive per assay (BRCA mutation or genome-wide LOH)",
+    "cutoffBasis": "not-stated"
+   },
+   {
+    "name": "PD-L1 on immune cells",
+    "method": "Ventana SP263 immunohistochemistry, central",
+    "positivity": "Immune cell staining of 1% or more",
+    "cutoffBasis": "data-derived"
+   },
+   {
+    "name": "ctDNA BRCA and HRR mutation",
+    "method": "72-gene next-generation sequencing of plasma, with white blood cell DNA to separate germline from somatic",
+    "specimen": "Plasma",
+    "positivity": "Pathogenic or likely pathogenic mutation",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-reported"
+  },
+  "dataAvailability": "on-request",
+  "fundedBy": {
+   "sources": [
+    "AstraZeneca China"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "data-collection",
+     "analysis",
+     "publication-decision"
+    ]
+   }
+  },
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "single-arm",
+    "masking": "open-label",
+    "sites": 28
+   },
+   "arms": [
+    {
+     "name": "Olaparib maintenance",
+     "role": "single-arm",
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Platinum-sensitive relapsed ovarian cancer",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-based chemotherapy, at least two courses",
+      "requirement": "required",
+      "qualification": "Complete or partial radiological response"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "platinum-sensitive-ovarian-cancer"
+  ],
+  "drugs": [
+   "olaparib"
+  ],
+  "targets": [
+   "parp",
+   "brca",
+   "pdl1"
+  ],
+  "technologies": [
+   "parp-inhibitor",
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "hrd",
+   "ctdna"
+  ],
+  "journals": []
+ },
+ {
+  "id": "paper-tan-mocca-durvalumab-clear-cell-ovarian-clin-cancer-res-2025",
+  "kind": "paper",
+  "name": "Durvalumab versus Physician's Choice Chemotherapy in Recurrent Ovarian Clear Cell Adenocarcinoma (MOCCA/APGOT-OV2/GCGS-OV3): A Multicenter, Randomized, Phase 2 Trial",
+  "tldr": "In recurrent clear cell ovarian cancer, the immunotherapy durvalumab was not better than chemotherapy at delaying growth, shrinking tumours or extending life, although it had fewer side effects.",
+  "summary": "MOCCA (APGOT-OV2/GCGS-OV3), a randomised (2:1), open-label phase 2 trial in Singapore, South Korea and Australia: 47 patients with WT1-negative recurrent ovarian clear cell carcinoma after platinum, up to four prior lines and no prior immune checkpoint drug, received durvalumab 1,500 mg every 4 weeks or chemotherapy chosen by the investigator without bevacizumab or kinase inhibitors. Median progression-free survival was 7.6 versus 14.0 weeks (HR 1.6) and overall survival 37.9 versus 40.6 weeks (HR 1.5). Response was 9.7% versus 18.8%. All 35 tested tumours were mismatch repair proficient or microsatellite stable. PIK3CA mutation and ERBB2 amplification associations were exploratory.",
+  "asOf": "2026-12-10",
+  "journal": "Clinical Cancer Research",
+  "year": 2025,
+  "doi": "10.1158/1078-0432.CCR-25-0201",
+  "pmid": "40705396",
+  "authors": "Ngoi NYL, Choi CH, Zhu J, et al.",
+  "pubmedIndex": {
+   "pmid": "40705396",
+   "doi": "10.1158/1078-0432.CCR-25-0201",
+   "publicationTypes": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Clinical Trial, Phase II",
+    "Multicenter Study"
+   ],
+   "registrations": [],
+   "pmcid": "PMC12440240"
+  },
+  "links": [
+   {
+    "label": "Clinical cancer research 2025",
+    "url": "https://doi.org/10.1158/1078-0432.CCR-25-0201"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40705396/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03405454",
+    "url": "https://clinicaltrials.gov/study/NCT03405454"
+   }
+  ],
+  "whatItMeans": "PD-L1 blockade alone should not be expected to help most people with recurrent clear cell ovarian cancer. The trial is small and tested one-sided at 10%, and its biomarker leads need independent testing.",
+  "findings": [
+   "Median progression-free survival 7.6 weeks with durvalumab versus 14.0 weeks with chemotherapy (hazard ratio 1.6).",
+   "Median overall survival 37.9 versus 40.6 weeks.",
+   "Treatment-related grade 3 or 4 events 9.7% versus 31.3%.",
+   "ARID1A altered in 57.1% and PIK3CA in 45.7% of 35 sequenced tumours."
+  ],
+  "caveats": [
+   "Small phase 2 trial (47 patients) with a one-sided 10% significance level.",
+   "Open-label; crossover to durvalumab was allowed.",
+   "Biomarker associations are exploratory, with very wide intervals.",
+   "Clear cell histology only; patients from Asia and Australia."
+  ],
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 47,
+  "analysisTiming": {
+   "dataCutoff": "2022-08-23"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Assessed for eligibility",
+    "n": 57,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 48,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Withdrew before treatment from the chemotherapy arm",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "stage": "Intention-to-treat analysis",
+    "n": 47,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PD-L1 combined positive score",
+    "method": "Immunohistochemistry (Agilent antibody) on Ventana BenchMark XT, archival FFPE",
+    "positivity": "1% or more; 10% or more also reported",
+    "cutoffBasis": "not-stated"
+   },
+   {
+    "name": "Tumour genomic alterations",
+    "method": "FoundationOne CDx on archival FFPE",
+    "positivity": "Pathogenic mutation or amplification",
+    "cutoffBasis": "not-stated"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "ECOG performance status"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Durvalumab",
+     "role": "experimental",
+     "n": 31,
+     "regimen": [
+      {
+       "agent": "durvalumab",
+       "drugId": "durvalumab",
+       "dose": "1,500 mg",
+       "schedule": "Every 4 weeks",
+       "route": "intravenous",
+       "duration": "Up to 24 months"
+      }
+     ]
+    },
+    {
+     "name": "Physician's choice chemotherapy",
+     "role": "active-comparator",
+     "n": 16,
+     "crossover": {
+      "allowed": true,
+      "trigger": "Progression or intolerable toxicity, after a 4-week washout"
+     }
+    }
+   ],
+   "sampleSize": {
+    "target": 47,
+    "powerPercent": 80,
+    "alpha": 0.1,
+    "sidedness": "one-sided",
+    "assumption": "Median progression-free survival 10 versus 20 weeks, hazard ratio 0.50"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 to 2",
+    "diseaseDefinition": "WT1-negative ovarian clear cell carcinoma (70% or more clear cell if mixed), progressed or recurred after platinum, measurable",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Platinum-based chemotherapy",
+      "requirement": "required",
+      "qualification": "Progression or recurrence afterwards"
+     },
+     {
+      "treatment": "Systemic therapy",
+      "requirement": "excluded",
+      "qualification": "More than four prior lines"
+     },
+     {
+      "treatment": "Immune checkpoint blockade",
+      "requirement": "excluded"
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "clear-cell-ovarian-cancer"
+  ],
+  "drugs": [
+   "durvalumab"
+  ],
+  "targets": [
+   "pdl1"
+  ],
+  "journals": [
+   "clinical-cancer-research"
+  ]
+ },
+ {
+  "id": "paper-kang-personalised-ddpcr-ctdna-ovarian-monitoring-pract-lab-med-2025",
+  "kind": "paper",
+  "name": "Tumor-informed circulating tumor DNA detection for personalized monitoring of treatment response in epithelial ovarian cancer",
+  "tldr": "A small Korean study showed that a blood test made for each tumour's own mutation could often track ovarian cancer during treatment, including clear cell and mixed types without the usual TP53 change. It also missed some tumours.",
+  "summary": "Case series from Asan Medical Center: 13 patients with epithelial ovarian cancer (10 high-grade serous) had tumour panel sequencing, and mutation-specific droplet digital PCR assays were run on serial plasma from nine. Four of six targeted TP53 variants were detected before treatment, as were PIK3CA, PTEN, KRAS and RB1 variants. Levels generally followed CA-125; in one patient PTEN-mutant DNA rose at recurrence while CA-125 stayed normal. No sensitivity, specificity or lead time was calculated.",
+  "asOf": "2026-12-10",
+  "journal": "Practical Laboratory Medicine",
+  "year": 2025,
+  "doi": "10.1016/j.plabm.2025.e00500",
+  "pmid": "40994830",
+  "authors": "Kang SW, Kang OJ, Lee YJ, et al.",
+  "pubmedIndex": {
+   "pmid": "40994830",
+   "doi": "10.1016/j.plabm.2025.e00500",
+   "publicationTypes": [
+    "Journal Article"
+   ],
+   "registrations": [],
+   "pmcid": "PMC12454446"
+  },
+  "links": [
+   {
+    "label": "Practical laboratory medicine 2025",
+    "url": "https://doi.org/10.1016/j.plabm.2025.e00500"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40994830/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454446/"
+   }
+  ],
+  "whatItMeans": "This shows that tumour-specific assays can be built for ovarian cancers beyond TP53. It is too small to say how accurate they are or whether they should guide care.",
+  "findings": [
+   "TP53 variants detected before treatment in 4 of 6 targeted.",
+   "Variant-specific assays also detected PIK3CA, PTEN and RB1 changes.",
+   "In one patient plasma DNA rose at recurrence while CA-125 stayed in the normal range."
+  ],
+  "caveats": [
+   "Descriptive case series of 13 patients with no accuracy estimates.",
+   "The authors say it is not a longitudinal monitoring study.",
+   "The text on which primer sets worked is internally inconsistent."
+  ],
+  "paperType": "translational",
+  "participants": 13,
+  "sampleFlow": [
+   {
+    "stage": "Recruited with suspected ovarian cancer",
+    "n": 20,
+    "unit": "patients"
+   },
+   {
+    "stage": "Epithelial ovarian cancer with tumour sequencing",
+    "n": 13,
+    "unit": "patients"
+   },
+   {
+    "stage": "Plasma monitored",
+    "n": 9,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Personalised ddPCR for tumour hotspot mutations",
+    "method": "OncoPanel AMC v3 (383 genes) on tumour, then custom TaqMan droplet digital PCR on plasma",
+    "specimen": "Plasma cell-free DNA",
+    "positivity": "Fractional abundance above the median plus two standard deviations in mutation-negative plasma",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed"
+  },
+  "dataAvailability": "on-request",
+  "studyDesign": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "cohort",
+    "sites": 1,
+    "country": "Korea"
+   },
+   "eligibility": {
+    "diseaseDefinition": "Suspected ovarian cancer undergoing surgery; epithelial ovarian cancer cases analysed",
+    "cancerMix": [
+     {
+      "cancer": "High-grade serous",
+      "n": 10
+     },
+     {
+      "cancer": "Mixed subtype",
+      "n": 2
+     },
+     {
+      "cancer": "Clear cell",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "cancers": [
+   "ovarian",
+   "high-grade-serous-ovarian-cancer",
+   "clear-cell-ovarian-cancer"
+  ],
+  "technologies": [
+   "liquid-biopsy"
+  ],
+  "terms": [
+   "ctdna"
+  ]
+ },
+ {
+  "id": "paper-hollis-gog281-molecular-perk-trametinib-clin-cancer-res-2026",
+  "kind": "paper",
+  "name": "Molecular Profiling and Tumor Biomarker Analysis of GOG281/LOGS: A Positive Late-Phase Trial of Trametinib for Recurrent/Persistent Low-Grade Serous Ovarian Carcinoma",
+  "tldr": "In the trial that tested trametinib for low-grade serous ovarian cancer, tumours showing a lot of activated ERK protein had a much longer delay in progression on trametinib than on standard treatment. This needs confirming before it is used.",
+  "summary": "Exploratory molecular analysis of 170 diagnostic tumour samples from GOG281/LOGS (exome sequencing in 134, phospho-ERK immunohistochemistry in 148). With histoscore above the median of 140, median progression-free survival was 20.1 versus 5.6 months for trametinib versus standard care; at 140 or below 7.2 versus 7.3 (interaction P=.023). Response did not differ by phospho-ERK in an interaction test (P=.464). KRAS, BRAF or NRAS mutation (32.8%) went with response; widening the definition to other MAPK genes did not sharpen it.",
+  "asOf": "2026-12-10",
+  "journal": "Clinical Cancer Research",
+  "year": 2026,
+  "doi": "10.1158/1078-0432.CCR-25-3042",
+  "pmid": "41378992",
+  "authors": "Hollis RL, Miller A, Lankes HA, et al.",
+  "pubmedIndex": {
+   "pmid": "41378992",
+   "doi": "10.1158/1078-0432.CCR-25-3042",
+   "publicationTypes": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "registrations": [],
+   "pmcid": "PMC13056244"
+  },
+  "links": [
+   {
+    "label": "Clinical cancer research 2026",
+    "url": "https://doi.org/10.1158/1078-0432.CCR-25-3042"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41378992/"
+   },
+   {
+    "label": "Full text (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/"
+   }
+  ],
+  "whatItMeans": "Phospho-ERK staining is a candidate test for choosing who gets a MEK inhibitor, with a cutoff taken from the same patients and no validation yet. Mutation testing remains informative, and some wild-type tumours still respond.",
+  "findings": [
+   "High phospho-ERK: median progression-free survival 20.1 months with trametinib versus 5.6 with standard care.",
+   "Low phospho-ERK: 7.2 versus 7.3 months; interaction P=.023.",
+   "Trametinib response 50% with KRAS, BRAF or NRAS mutation and 8.3% without.",
+   "Chromosome 1p loss with 1q gain in 30% did not predict benefit."
+  ],
+  "caveats": [
+   "Exploratory, with the phospho-ERK cutoff set at the cohort median and no external validation.",
+   "Tissue was from diagnosis, which can precede relapse by years.",
+   "The Discussion prints an impossible interval (HR 0.33, 95% CI 0.33 to 0.57) for the high phospho-ERK comparison, so that ratio is not recorded.",
+   "Sequencing funded in part by Novartis, maker of trametinib."
+  ],
+  "paperType": "translational",
+  "studyRole": "biomarker-substudy",
+  "participants": 170,
+  "sampleFlow": [
+   {
+    "stage": "Enrolled with translational specimens",
+    "n": 189,
+    "unit": "patients"
+   },
+   {
+    "stage": "Molecular analysis",
+    "n": 170,
+    "unit": "patients"
+   },
+   {
+    "stage": "Whole exome sequencing",
+    "n": 134,
+    "unit": "patients"
+   },
+   {
+    "stage": "Phospho-ERK evaluable",
+    "n": 148,
+    "unit": "patients"
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Phospho-ERK histoscore",
+    "method": "Phospho-p44/42 ERK1/2 immunohistochemistry, whole-section histoscore 0 to 300",
+    "specimen": "Diagnostic FFPE tumour",
+    "positivity": "High is above the cohort median of 140",
+    "cutoffBasis": "cohort-percentile",
+    "reader": "central"
+   },
+   {
+    "name": "KRAS, BRAF or NRAS mutation",
+    "method": "Whole exome sequencing of macrodissected FFPE tumour",
+    "positivity": "Activating mutation",
+    "cutoffBasis": "prespecified"
+   },
+   {
+    "name": "MAPK pathway aberration (expanded)",
+    "method": "Exome sequencing and copy number",
+    "positivity": "KRAS, BRAF or NRAS mutation, KRAS amplification, or a mutation in a MAPK cascade gene",
+    "cutoffBasis": "not-stated"
+   },
+   {
+    "name": "Chromosome 1p loss with 1q gain",
+    "method": "Arm-level copy number from exome data",
+    "positivity": "1p loss with 1q gain",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "cohortOverlap": [
+   {
+    "paper": "GOG 281/LOGS primary trial report",
+    "paperId": "paper-gog-281-trametinib-lgsoc-gershenson-lancet-2022",
+    "note": "Same randomised patients"
+   }
+  ],
+  "safetyReporting": {
+   "status": "not-assessed"
+  },
+  "cancers": [
+   "ovarian",
+   "low-grade-serous-ovarian-cancer"
+  ],
+  "drugs": [
+   "trametinib"
+  ],
+  "targets": [
+   "mek",
+   "kras"
+  ],
+  "technologies": [
+   "cgp",
+   "histopathology-ihc"
+  ],
+  "journals": [
+   "clinical-cancer-research"
+  ]
+ }
+]

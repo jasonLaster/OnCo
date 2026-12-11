@@ -187,6 +187,7 @@ const KIND_FALLBACK: Record<string, string> = {
   pmid: "PubMed id.",
   authors: "Author list, abbreviated.",
   paperType: "Study design.",
+  priorTreatmentCriteria: "Required or excluded prior treatment, with any response, line or timing condition on the rule.",
   reportedResults: [
     "Results read from the article, each with its source. A subgroup can name its containing population (containedIn).",
     "Results include counts, survival estimates and bounds, score differences, assay readings, measurement summaries, measures of association, model performance, feature importance, differential expression, pathway enrichment and preclinical outcomes.",

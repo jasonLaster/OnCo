@@ -509,6 +509,12 @@ const StudyEligibilitySchema = z.strictObject({
   performanceStatus: z.string().min(1).optional(),
   inclusion: z.array(z.string().min(1)).min(1).optional(),
   exclusion: z.array(z.string().min(1)).min(1).optional(),
+  /** Exposure rules for a named treatment, including any response, line or timing condition on the rule. */
+  priorTreatmentCriteria: z.array(z.strictObject({
+    treatment: z.string().min(1),
+    requirement: z.enum(["required", "excluded"]),
+    qualification: z.string().min(1).optional(),
+  })).min(1).optional(),
   selectionRisks: z.array(z.string().min(1)).min(1).optional(),
   relevantSubgroupReported: z.boolean().optional(),
   cancerMix: z.array(z.strictObject({ cancer: z.string().min(1), cancerId: id.optional(), n: z.number().int().positive() })).min(1).optional(),

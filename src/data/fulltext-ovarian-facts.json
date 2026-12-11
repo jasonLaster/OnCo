@@ -1,0 +1,688 @@
+{
+ "paperSupplements": [
+  {
+   "id": "paper-gog-281-trametinib-lgsoc-gershenson-lancet-2022",
+   "pubmedIndex": {
+    "pmid": "35123694",
+    "doi": "10.1016/S0140-6736(21)02175-9",
+    "publicationTypes": [
+     "Clinical Trial, Phase II",
+     "Clinical Trial, Phase III",
+     "Journal Article",
+     "Multicenter Study",
+     "Randomized Controlled Trial"
+    ],
+    "registrations": [
+     "NCT02101788"
+    ],
+    "pmcid": "PMC8819271"
+   },
+   "studyRole": "primary-report",
+   "analysisTiming": {
+    "dataCutoff": "2019-07-16",
+    "arms": [
+     {
+      "name": "Trametinib",
+      "medianFollowUpMonths": 31.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 18.1,
+       "upper": 43.3
+      }
+     },
+     {
+      "name": "Standard of care (investigator's choice)",
+      "medianFollowUpMonths": 31.3,
+      "spread": {
+       "type": "iqr",
+       "lower": 15.7,
+       "upper": 41.9
+      }
+     }
+    ]
+   },
+   "sampleFlow": [
+    {
+     "stage": "Assessed for eligibility",
+     "n": 427,
+     "unit": "patients"
+    },
+    {
+     "stage": "Randomly assigned",
+     "n": 260,
+     "unit": "patients"
+    },
+    {
+     "stage": "Tumour sequence data obtained",
+     "n": 134,
+     "unit": "patients"
+    }
+   ],
+   "biomarkerDefinitions": [
+    {
+     "name": "KRAS, BRAF and NRAS mutation",
+     "method": "Whole exome sequencing of macrodissected FFPE tumour, three variant callers, ClinVar pathogenic flag",
+     "specimen": "Archival FFPE tumour",
+     "positivity": "Activating mutation in KRAS, BRAF or NRAS",
+     "cutoffBasis": "prespecified",
+     "reader": "central"
+    }
+   ],
+   "safetyReporting": {
+    "status": "tabulated"
+   },
+   "studyDesign": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label",
+     "stratifiedBy": [
+      "Geographical region",
+      "Number of previous regimens",
+      "Performance status",
+      "Planned standard-of-care regimen"
+     ]
+    },
+    "arms": [
+     {
+      "name": "Trametinib",
+      "role": "experimental",
+      "n": 130,
+      "regimen": [
+       {
+        "agent": "trametinib",
+        "drugId": "trametinib",
+        "dose": "2 mg once daily",
+        "route": "oral"
+       }
+      ]
+     },
+     {
+      "name": "Standard of care",
+      "role": "active-comparator",
+      "n": 130,
+      "crossover": {
+       "allowed": true,
+       "trigger": "Disease progression"
+      },
+      "regimen": [
+       {
+        "agent": "paclitaxel",
+        "drugId": "paclitaxel",
+        "dose": "80 mg/m2",
+        "schedule": "Days 1, 8 and 15 of 28"
+       },
+       {
+        "agent": "pegylated liposomal doxorubicin",
+        "dose": "40 to 50 mg/m2",
+        "schedule": "Every 28 days"
+       },
+       {
+        "agent": "topotecan",
+        "drugId": "topotecan",
+        "dose": "4 mg/m2",
+        "schedule": "Days 1, 8 and 15 of 28"
+       },
+       {
+        "agent": "letrozole",
+        "drugId": "letrozole",
+        "dose": "2.5 mg once daily"
+       },
+       {
+        "agent": "tamoxifen",
+        "drugId": "tamoxifen",
+        "dose": "20 mg twice daily"
+       }
+      ]
+     }
+    ],
+    "sampleSize": {
+     "target": 250,
+     "powerPercent": 80,
+     "alpha": 0.025,
+     "sidedness": "one-sided",
+     "assumption": "Median progression-free survival 8 to 12 months, hazard ratio 0.67"
+    },
+    "eligibility": {
+     "ageRange": {
+      "min": 18
+     },
+     "performanceStatus": "0 or 1",
+     "diseaseDefinition": "Recurrent low-grade serous carcinoma after ovarian or peritoneal low-grade serous carcinoma or serous borderline tumour, confirmed by pathology panel; RECIST measurable",
+     "priorTreatmentCriteria": [
+      {
+       "treatment": "Platinum-based chemotherapy, at least one regimen",
+       "requirement": "required",
+       "qualification": "Any number of previous regimens, including hormonal therapy, was allowed"
+      },
+      {
+       "treatment": "All five standard-of-care options",
+       "requirement": "excluded"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "paper-mirasol-nejm-2023",
+   "pubmedIndex": {
+    "pmid": "38055253",
+    "doi": "10.1056/NEJMoa2309169",
+    "publicationTypes": [
+     "Clinical Trial, Phase III",
+     "Comparative Study",
+     "Journal Article",
+     "Randomized Controlled Trial"
+    ],
+    "registrations": [
+     "NCT04209855"
+    ]
+   },
+   "studyRole": "primary-report",
+   "analysisTiming": {
+    "dataCutoff": "2023-03-06"
+   },
+   "sampleFlow": [
+    {
+     "stage": "Randomised (intention to treat)",
+     "n": 453,
+     "unit": "patients"
+    },
+    {
+     "stage": "Received treatment (safety population)",
+     "n": 425,
+     "unit": "patients"
+    }
+   ],
+   "biomarkerDefinitions": [
+    {
+     "name": "Folate receptor alpha expression",
+     "method": "VENTANA FOLR1 (FOLR1-2.1) RxDx immunohistochemistry on fresh biopsy or archival tissue, PS2+ scoring",
+     "positivity": "75% or more of viable tumour cells with 2+ or 3+ staining",
+     "cutoffBasis": "prespecified"
+    }
+   ],
+   "safetyReporting": {
+    "status": "tabulated"
+   },
+   "fundedBy": {
+    "sources": [
+     "ImmunoGen"
+    ],
+    "industry": true
+   },
+   "dataAvailability": "on-request",
+   "targets": [
+    "folr1"
+   ],
+   "technologies": [
+    "adc"
+   ]
+  },
+  {
+   "id": "paper-yen-ev-protein-mrna-ovarian-ebiomedicine-2025",
+   "pubmedIndex": {
+    "pmid": "40803203",
+    "doi": "10.1016/j.ebiom.2025.105884",
+    "publicationTypes": [
+     "Journal Article"
+    ],
+    "registrations": [],
+    "pmcid": "PMC12359246"
+   },
+   "sampleFlow": [
+    {
+     "stage": "Training cohort",
+     "n": 118,
+     "unit": "patients"
+    },
+    {
+     "stage": "Validation cohort",
+     "n": 118,
+     "unit": "patients"
+    }
+   ],
+   "cohorts": [
+    {
+     "name": "Training",
+     "role": "training",
+     "n": 118,
+     "unit": "patients",
+     "composition": "39 epithelial ovarian cancer, 4 borderline tumours, 30 benign masses, 45 healthy donors"
+    },
+    {
+     "name": "Validation",
+     "role": "validation",
+     "n": 118,
+     "unit": "patients",
+     "composition": "42 epithelial ovarian cancer, 31 benign masses, 45 healthy donors"
+    }
+   ],
+   "biomarkerDefinitions": [
+    {
+     "name": "Extracellular vesicle SPRI score",
+     "method": "Click-chemistry bead capture of plasma vesicles with FRα, mesothelin or TROP2 antibodies, then RT-qPCR of MPP1 and ACTB; logistic score",
+     "specimen": "Plasma",
+     "positivity": "Score above −0.61",
+     "cutoffBasis": "data-derived"
+    }
+   ],
+   "studyDesign": {
+    "allocation": {
+     "method": "non-randomized",
+     "designType": "case-control",
+     "retrospective": true
+    },
+    "eligibility": {
+     "ageRange": {
+      "min": 18
+     },
+     "diseaseDefinition": "Plasma from women with epithelial ovarian cancer, benign ovarian masses or no disease, collected 2006 to 2024",
+     "exclusion": [
+      "Other active malignancy within 5 years"
+     ],
+     "selectionRisks": [
+      "Case-control sampling with healthy donors, not a screening population",
+      "Patients were already diagnosed by existing methods"
+     ]
+    }
+   },
+   "safetyReporting": {
+    "status": "not-assessed"
+   },
+   "dataAvailability": "on-request",
+   "technologies": [
+    "liquid-biopsy"
+   ],
+   "targets": [
+    "folr1",
+    "mesothelin"
+   ]
+  }
+ ],
+ "trialFacts": {
+  "nct00532194": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:3:3",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "GCIG group",
+     "First-line paclitaxel",
+     "Relapse-free interval",
+     "Planned chemotherapy regimen",
+     "Previous bevacizumab"
+    ],
+    "sites": 62
+   },
+   "arms": [
+    {
+     "name": "Chemotherapy with placebo, then placebo",
+     "role": "placebo-comparator",
+     "n": 118
+    },
+    {
+     "name": "Chemotherapy with cediranib, then placebo",
+     "role": "experimental",
+     "n": 174,
+     "regimen": [
+      {
+       "agent": "cediranib",
+       "drugId": "cediranib",
+       "dose": "20 mg daily",
+       "route": "oral",
+       "duration": "During chemotherapy"
+      }
+     ]
+    },
+    {
+     "name": "Chemotherapy with cediranib, then cediranib",
+     "role": "experimental",
+     "n": 164,
+     "regimen": [
+      {
+       "agent": "cediranib",
+       "drugId": "cediranib",
+       "dose": "20 mg daily",
+       "route": "oral",
+       "duration": "During chemotherapy and maintenance to progression or unacceptable toxicity"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "target": 440,
+    "powerPercent": 80,
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "assumption": "Progression-free survival hazard ratio 0.65 after 176 events, arm A versus arm C"
+   },
+   "eligibility": {
+    "diseaseDefinition": "Recurrent ovarian, fallopian tube or primary peritoneal cancer needing further platinum 6 months or more after first-line chemotherapy",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "First-line chemotherapy",
+      "requirement": "required",
+      "qualification": "Relapse 6 months or more after completion"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "33610123"
+   ]
+  },
+  "athena-mono": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "4:1",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "HRD classification",
+     "Disease status after chemotherapy",
+     "Timing of surgery"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Rucaparib plus intravenous placebo",
+     "role": "experimental",
+     "n": 427,
+     "regimen": [
+      {
+       "agent": "rucaparib",
+       "drugId": "rucaparib",
+       "dose": "600 mg twice daily",
+       "route": "oral",
+       "duration": "Up to 24 months"
+      }
+     ]
+    },
+    {
+     "name": "Oral placebo plus intravenous placebo",
+     "role": "placebo-comparator",
+     "n": 111
+    }
+   ],
+   "sampleSize": {
+    "target": 500,
+    "powerPercent": 90,
+    "alpha": 0.025,
+    "sidedness": "two-sided",
+    "assumption": "Hazard ratio 0.45 in the HRD population and 0.60 in the intent-to-treat population",
+    "multiplicityControl": "Step-down from HRD population to ITT population"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "stage": "FIGO III or IV",
+    "performanceStatus": "ECOG 0 to 1",
+    "diseaseDefinition": "High-grade epithelial ovarian, fallopian tube or primary peritoneal cancer after cytoreductive surgery and first-line platinum chemotherapy",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "First-line platinum-doublet chemotherapy, four to eight cycles",
+      "requirement": "required",
+      "qualification": "Investigator-assessed response; at least four cycles of platinum and a taxane"
+     },
+     {
+      "treatment": "Any other treatment for ovarian cancer, including maintenance before study drug",
+      "requirement": "excluded",
+      "qualification": "Bevacizumab was allowed during the chemotherapy phase only"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "35658487"
+   ]
+  },
+  "solo-1": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "2:1",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "Clinical response (complete or partial) after platinum-based chemotherapy"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Olaparib",
+     "role": "experimental",
+     "n": 260,
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral tablets",
+       "duration": "Up to 2 years or progression; could continue if evidence of disease at 2 years"
+      }
+     ]
+    },
+    {
+     "name": "Placebo",
+     "role": "placebo-comparator",
+     "n": 131
+    }
+   ],
+   "eligibility": {
+    "stage": "FIGO III or IV",
+    "diseaseDefinition": "Newly diagnosed high-grade serous or endometrioid ovarian, primary peritoneal or fallopian tube cancer with a germline or somatic BRCA1/2 mutation",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "First-line platinum-based chemotherapy without bevacizumab",
+      "requirement": "required",
+      "qualification": "Clinical complete or partial response"
+     },
+     {
+      "treatment": "PARP inhibitor",
+      "requirement": "excluded"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "36082969"
+   ]
+  },
+  "soraya": {
+   "allocation": {
+    "method": "non-randomized",
+    "designType": "single-arm",
+    "masking": "open-label",
+    "sites": 39
+   },
+   "arms": [
+    {
+     "name": "Mirvetuximab soravtansine",
+     "role": "single-arm",
+     "n": 106,
+     "regimen": [
+      {
+       "agent": "mirvetuximab soravtansine",
+       "drugId": "mirvetuximab-soravtansine",
+       "dose": "6 mg/kg adjusted ideal body weight",
+       "route": "intravenous",
+       "schedule": "Once every 3 weeks"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "target": 110,
+    "powerPercent": 90,
+    "alpha": 0.025,
+    "sidedness": "one-sided",
+    "assumption": "Objective response 24% versus 12%"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Platinum-resistant high-grade serous ovarian, primary peritoneal or fallopian tube cancer with high folate receptor alpha expression",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Systemic anticancer therapy",
+      "requirement": "required",
+      "qualification": "One to three previous lines; maintenance counted with the preceding line; more than three excluded"
+     },
+     {
+      "treatment": "Bevacizumab",
+      "requirement": "required"
+     },
+     {
+      "treatment": "First-line platinum with progression within 3 months (primary platinum-refractory)",
+      "requirement": "excluded"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "36716407"
+   ]
+  },
+  "mirasol": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "open-label",
+    "stratifiedBy": [
+     "Number of previous lines of therapy",
+     "Chemotherapy agent"
+    ],
+    "sites": 253
+   },
+   "arms": [
+    {
+     "name": "Mirvetuximab soravtansine",
+     "role": "experimental",
+     "n": 227,
+     "regimen": [
+      {
+       "agent": "mirvetuximab soravtansine",
+       "drugId": "mirvetuximab-soravtansine",
+       "dose": "6 mg/kg adjusted ideal body weight",
+       "schedule": "Every 3 weeks",
+       "route": "intravenous"
+      }
+     ]
+    },
+    {
+     "name": "Investigator's choice chemotherapy",
+     "role": "active-comparator",
+     "n": 226,
+     "regimen": [
+      {
+       "agent": "paclitaxel",
+       "drugId": "paclitaxel",
+       "dose": "80 mg/m2",
+       "schedule": "Days 1, 8, 15 and 22 of 4 weeks"
+      },
+      {
+       "agent": "pegylated liposomal doxorubicin",
+       "dose": "40 mg/m2",
+       "schedule": "Every 4 weeks"
+      },
+      {
+       "agent": "topotecan",
+       "drugId": "topotecan",
+       "dose": "4 mg/m2 days 1, 8 and 15 of 4 weeks, or 1.25 mg/m2 days 1 to 5 of 3 weeks"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "target": 430,
+    "powerPercent": 90,
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "assumption": "Median progression-free survival 5.0 versus 3.5 months, hazard ratio 0.7",
+    "multiplicityControl": "Hierarchical testing of objective response, overall survival and patient-reported outcomes"
+   },
+   "eligibility": {
+    "ageRange": {
+     "min": 18
+    },
+    "performanceStatus": "ECOG 0 or 1",
+    "diseaseDefinition": "Platinum-resistant high-grade serous ovarian cancer with high folate receptor alpha expression",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "Systemic anticancer therapy",
+      "requirement": "required",
+      "qualification": "One to three previous lines"
+     },
+     {
+      "treatment": "Platinum-based chemotherapy",
+      "requirement": "required",
+      "qualification": "Progression 3 to 6 months after one line, or during or within 6 months after a second or third line"
+     },
+     {
+      "treatment": "Primary platinum-refractory disease",
+      "requirement": "excluded"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "38055253"
+   ]
+  },
+  "paola-1": {
+   "allocation": {
+    "method": "randomized",
+    "masking": "double-blind",
+    "stratifiedBy": [
+     "Outcome of first-line treatment",
+     "Tumour BRCA mutation status"
+    ]
+   },
+   "arms": [
+    {
+     "name": "Olaparib plus bevacizumab",
+     "role": "experimental",
+     "regimen": [
+      {
+       "agent": "olaparib",
+       "drugId": "olaparib",
+       "dose": "300 mg twice daily",
+       "route": "oral tablets",
+       "duration": "Up to 24 months"
+      },
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "15 mg/kg every 3 weeks",
+       "route": "intravenous",
+       "duration": "15 months in total"
+      }
+     ]
+    },
+    {
+     "name": "Placebo plus bevacizumab",
+     "role": "placebo-comparator",
+     "regimen": [
+      {
+       "agent": "bevacizumab",
+       "drugId": "bevacizumab",
+       "dose": "15 mg/kg every 3 weeks",
+       "route": "intravenous",
+       "duration": "15 months in total"
+      }
+     ]
+    }
+   ],
+   "eligibility": {
+    "stage": "FIGO III or IV",
+    "diseaseDefinition": "High-grade serous or endometrioid ovarian, primary peritoneal or fallopian tube cancer, or other non-mucinous epithelial ovarian cancer with a germline BRCA mutation",
+    "priorTreatmentCriteria": [
+     {
+      "treatment": "First-line platinum-based chemotherapy plus bevacizumab",
+      "requirement": "required",
+      "qualification": "No evidence of disease, or clinical complete or partial response, after surgery and treatment"
+     }
+    ]
+   },
+   "sourcePmids": [
+    "38129136"
+   ]
+  }
+ }
+}

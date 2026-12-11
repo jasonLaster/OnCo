@@ -493,10 +493,16 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     groups: groups(z.strictObject({
       group: label,
       /** Stated survival or event-free percentage, or "not-estimable" when a stratum is printed as NE. */
-      percent: z.union([percent, z.literal("not-estimable")]),
-      confidenceInterval: percentInterval.optional(),
+      percent: z.union([percent, z.literal("not-estimable")]).optional(),
+      /** The same estimate where the publication prints a proportion (0.54) instead. Never converted from one to the other. */
+      proportion: probability.optional(),
+      /** In the unit the estimate is printed in: percent bounds beside a percentage, proportions beside a proportion. */
+      confidenceInterval: z.union([percentInterval, probabilityInterval]).optional(),
       n: count.optional(),
-    }).refine(g => g.percent !== "not-estimable" || g.confidenceInterval === undefined, "A not-estimable rate has no confidence interval")),
+    })
+      .refine(g => (g.percent === undefined) !== (g.proportion === undefined), "Give the rate as a percent or as a proportion, as printed")
+      .refine(g => g.percent !== "not-estimable" || g.confidenceInterval === undefined, "A not-estimable rate has no confidence interval")
+      .refine(g => g.proportion === undefined || !g.confidenceInterval || (g.confidenceInterval.upper <= 1), "A proportion takes proportion bounds")),
     difference: difference.optional(),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
@@ -514,6 +520,9 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       median: z.union([z.number().nonnegative(), notReached]),
       confidenceInterval: interval(z.union([z.number(), notReached])).optional(),
       range: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() }).optional(),
+      /** The quartiles printed around the median. A spread of the observed times, not an interval around the estimate. */
+      interquartileRange: z.strictObject({ lower: z.number().nonnegative(), upper: z.number().nonnegative() })
+        .refine(r => r.lower <= r.upper, "Reversed interquartile range").optional(),
     })),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
@@ -532,12 +541,13 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => r.groups.every(g => g.mean <= r.restriction.value), "A restricted mean cannot exceed its horizon")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /**
-   * A hazard or odds ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is
+   * A hazard, odds or risk ratio. A ratio compares `group` with `referenceGroup`; a ratio for a continuous predictor is
    * per `perUnit` of it instead ("per 10 percentage points of stromal TILs", "per interquartile range").
    */
   z.strictObject({
     kind: z.literal("relative-effect"),
-    measure: z.enum(["hazard-ratio", "odds-ratio"]),
+    /** "risk-ratio" is a ratio of proportions (relative risk), which a publication may report beside or instead of odds. */
+    measure: z.enum(["hazard-ratio", "odds-ratio", "risk-ratio"]),
     ...clinical,
     group: label.optional(),
     /** "not-stated" when the publication gives a ratio without naming its comparator. */

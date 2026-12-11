@@ -94441,6 +94441,785 @@
     "location": "Results, adverse events narrative",
     "text": "In the placebo arm, seven patients reported grade 3 AEs: erectile dysfunction, fall, humerus fracture, hypertension (two patients), nocturia, and back pain."
    }
+  },
+  {
+   "kind": "observed-proportion",
+   "population": "SALV-ENZA participants assessed for the specified outcome in posted registry results",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Participants with local recurrence",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "assessment": "2 years after radiotherapy ended",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "numerator": 0,
+     "denominator": 43
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "numerator": 0,
+     "denominator": 43
+    }
+   ],
+   "source": {
+    "text": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Number of Participants With Local Recurrence",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "context": {
+    "text": "Local recurrence within the radiation field (confirmed pathologically) at 2-years",
+    "location": "ClinicalTrials.gov NCT02203695, definition of the posted outcome"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "population": "SALV-ENZA participants assessed for the specified outcome in posted registry results",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Participants with a metastasis event",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "assessment": "2 years after registration",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "numerator": 0,
+     "denominator": 43
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "numerator": 1,
+     "denominator": 43
+    }
+   ],
+   "source": {
+    "text": "Metastatic Free Survival Rate\n2 years from the time of registration\nGroup | Participants | participants\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 1",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Metastatic Free Survival Rate",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "context": {
+    "text": "Metastasis-free survival (MFS) rates at 2 years. Metastasis-free survival will be defined as the time from the date of registration to date of evidence of systemic disease on bone scan or cross sectional imaging or death, which occurs first. Number of participants with a metastasis event at 2 years is reported.",
+    "location": "ClinicalTrials.gov NCT02203695, definition of the posted outcome"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Sexual symptoms"
+   },
+   "timepoint": "Baseline",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 53.7,
+      "spread": {
+       "type": "sd",
+       "value": 44.56
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 41.67,
+      "spread": {
+       "type": "sd",
+       "value": 10.39
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline-Sexual Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 53.70 | 44.56\nSRT Plus Placebo | 11 | 41.67 | 10.39",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Sexual Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Sexual symptoms"
+   },
+   "timepoint": "End of treatment, 180 days",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 10,
+     "summary": {
+      "statistic": "mean",
+      "value": 59.72,
+      "spread": {
+       "type": "sd",
+       "value": 38.32
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 42.22,
+      "spread": {
+       "type": "sd",
+       "value": 11.52
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nEnd of Treatment (180 days) -Sexual Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 10 | 59.72 | 38.32\nSRT Plus Placebo | 9 | 42.22 | 11.52",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment (180 days) -Sexual Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Sexual symptoms"
+   },
+   "timepoint": "Six months after treatment",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 7,
+     "summary": {
+      "statistic": "mean",
+      "value": 35.19,
+      "spread": {
+       "type": "sd",
+       "value": 22.45
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 35.19,
+      "spread": {
+       "type": "sd",
+       "value": 3.21
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\n6 Months Post-treatment-Sexual Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 7 | 35.19 | 22.45\nSRT Plus Placebo | 4 | 35.19 | 3.21",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment-Sexual Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 treatment-related symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Treatment-related symptoms",
+    "higherIsBetter": false
+   },
+   "timepoint": "Baseline",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 9.09,
+      "spread": {
+       "type": "sd",
+       "value": 24.85
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 4.04,
+      "spread": {
+       "type": "sd",
+       "value": 3.59
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline-Treatment related Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 9.09 | 24.85\nSRT Plus Placebo | 11 | 4.04 | 3.59",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Treatment related Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 treatment-related symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Treatment-related symptoms",
+    "higherIsBetter": false
+   },
+   "timepoint": "End of treatment, 180 days",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 10,
+     "summary": {
+      "statistic": "mean",
+      "value": 14.44,
+      "spread": {
+       "type": "sd",
+       "value": 8.77
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 3.09,
+      "spread": {
+       "type": "sd",
+       "value": 2.92
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nEnd of treatment (180 days) -Treatment related Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 10 | 14.44 | 8.77\nSRT Plus Placebo | 9 | 3.09 | 2.92",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of treatment (180 days) -Treatment related Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-PR25 treatment-related symptoms score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "Treatment-related symptoms",
+    "higherIsBetter": false
+   },
+   "timepoint": "Six months after treatment",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 7,
+     "summary": {
+      "statistic": "mean",
+      "value": 11.11,
+      "spread": {
+       "type": "sd",
+       "value": 6.42
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.39,
+      "spread": {
+       "type": "sd",
+       "value": 2.78
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by European Organization for Research & Treatment of Cancer Quality of Life (Questionnaire (EORTC-QLQ-P25)\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\n6 Months Post-treatment-Treatment Related Symptoms\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 7 | 11.11 | 6.42\nSRT Plus Placebo | 4 | 1.39 | 2.78",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment-Treatment Related Symptoms",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "FACT-P total prostate cancer quality of life score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total prostate cancer quality of life",
+    "higherIsBetter": true
+   },
+   "timepoint": "Baseline",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 126.15,
+      "spread": {
+       "type": "sd",
+       "value": 13.06
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 129.0,
+      "spread": {
+       "type": "sd",
+       "value": 15.54
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the Functional Assessment of Cancer Therapy-Prostate (FACT-P).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 126.15 | 13.06\nSRT Plus Placebo | 11 | 129 | 15.54",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "FACT-P total prostate cancer quality of life score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total prostate cancer quality of life",
+    "higherIsBetter": true
+   },
+   "timepoint": "End of treatment, 180 days",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 10,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.4,
+      "spread": {
+       "type": "sd",
+       "value": 12.02
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 124.33,
+      "spread": {
+       "type": "sd",
+       "value": 21.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the Functional Assessment of Cancer Therapy-Prostate (FACT-P).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nEnd of Treament (180 Days)\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 10 | 123.40 | 12.02\nSRT Plus Placebo | 9 | 124.33 | 21.90",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treament (180 Days)",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "FACT-P total prostate cancer quality of life score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total prostate cancer quality of life",
+    "higherIsBetter": true
+   },
+   "timepoint": "Six months after treatment",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 7,
+     "summary": {
+      "statistic": "mean",
+      "value": 126.86,
+      "spread": {
+       "type": "sd",
+       "value": 13.69
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 137.25,
+      "spread": {
+       "type": "sd",
+       "value": 4.03
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the Functional Assessment of Cancer Therapy-Prostate (FACT-P).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\n6 months Post-Treament\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 7 | 126.86 | 13.69\nSRT Plus Placebo | 4 | 137.25 | 4.03",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 months Post-Treament",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-C30 physical functioning score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Physical functioning",
+    "higherIsBetter": true
+   },
+   "timepoint": "Baseline",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 92.22,
+      "spread": {
+       "type": "sd",
+       "value": 10.68
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 100.0,
+      "spread": {
+       "type": "sd",
+       "value": 0.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the European Organization for Research and Treatment of Cancer Quality of Life Questionnaire (EORTC QLQ-C30).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline-Physical Functioning\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 92.22 | 10.68\nSRT Plus Placebo | 11 | 100. | 0.00",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Physical Functioning",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-C30 physical functioning score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Physical functioning",
+    "higherIsBetter": true
+   },
+   "timepoint": "End of treatment, 180 days",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 10,
+     "summary": {
+      "statistic": "mean",
+      "value": 95.33,
+      "spread": {
+       "type": "sd",
+       "value": 8.92
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 97.04,
+      "spread": {
+       "type": "sd",
+       "value": 6.76
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the European Organization for Research and Treatment of Cancer Quality of Life Questionnaire (EORTC QLQ-C30).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nEnd of Treatment - (180 Days) Physical Functioning\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 10 | 95.33 | 8.92\nSRT Plus Placebo | 9 | 97.04 | 6.76",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment - (180 Days) Physical Functioning",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "EORTC QLQ-C30 physical functioning score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "Physical functioning",
+    "higherIsBetter": true
+   },
+   "timepoint": "Six months after treatment",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 7,
+     "summary": {
+      "statistic": "mean",
+      "value": 92.22,
+      "spread": {
+       "type": "sd",
+       "value": 10.68
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 100.0,
+      "spread": {
+       "type": "sd",
+       "value": 0.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by the European Organization for Research and Treatment of Cancer Quality of Life Questionnaire (EORTC QLQ-C30).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\n6 Months Post-treatment - Physical Functioning\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 7 | 92.22 | 10.68\nSRT Plus Placebo | 4 | 100. | 0.00",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment - Physical Functioning",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "SHIM erectile function score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "SHIM",
+    "domain": "Erectile function",
+    "higherIsBetter": true
+   },
+   "timepoint": "Baseline",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 7.36,
+      "spread": {
+       "type": "sd",
+       "value": 9.16
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 11,
+     "summary": {
+      "statistic": "mean",
+      "value": 12.27,
+      "spread": {
+       "type": "sd",
+       "value": 10.97
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by Sexual Health Inventory in Men (SHIM) Questionnaire.\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 7.36 | 9.16\nSRT Plus Placebo | 11 | 12.27 | 10.97",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "SHIM erectile function score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "SHIM",
+    "domain": "Erectile function",
+    "higherIsBetter": true
+   },
+   "timepoint": "End of treatment, 180 days",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 10,
+     "summary": {
+      "statistic": "mean",
+      "value": 4.8,
+      "spread": {
+       "type": "sd",
+       "value": 7.55
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 10.89,
+      "spread": {
+       "type": "sd",
+       "value": 9.48
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by Sexual Health Inventory in Men (SHIM) Questionnaire.\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nEnd of Treatment (180 days)\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 10 | 4.8 | 7.55\nSRT Plus Placebo | 9 | 10.89 | 9.48",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment (180 days)",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "SHIM erectile function score",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "SHIM",
+    "domain": "Erectile function",
+    "higherIsBetter": true
+   },
+   "timepoint": "Six months after treatment",
+   "measure": "Mean observed score",
+   "measureUnit": "score on a scale",
+   "groups": [
+    {
+     "group": "SRT Plus Enzalutamide",
+     "n": 7,
+     "summary": {
+      "statistic": "mean",
+      "value": 6.14,
+      "spread": {
+       "type": "sd",
+       "value": 9.46
+      }
+     }
+    },
+    {
+     "group": "SRT Plus Placebo",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 16.25,
+      "spread": {
+       "type": "sd",
+       "value": 10.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "text": "How Well Participants Tolerate Treatment Assessed by Sexual Health Inventory in Men (SHIM) Questionnaire.\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\n6 months Post-Treatment\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 7 | 6.14 | 9.46\nSRT Plus Placebo | 4 | 16.25 | 10.5",
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 months Post-Treatment",
+    "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   }
   }
  ],
  "41223345": [

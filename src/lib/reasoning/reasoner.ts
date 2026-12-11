@@ -1,7 +1,8 @@
 import type { PaperResult } from "@/lib/paper-result";
 import type { ArgumentGraph, Claim, Defeater, Doubt, EvidenceLine, ModelInput } from "./argument";
-import { evaluateDecision, type DecisionModel, type OptionEvaluation } from "./decision";
-import type { DimensionGap, Situation } from "./situation";
+import { evaluateDecision, type DecisionModel, type DecisionOption, type OptionEvaluation } from "./decision";
+import { interventionDrugs, interventionKey, type InterventionItem } from "./intervention";
+import { DIMENSION_NAMES, cancerRelation, dimensionRelation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
  * THE SEMI-FORMAL REASONER.
@@ -11,12 +12,17 @@ import type { DimensionGap, Situation } from "./situation";
  * is compared by the certainty of its arguments and the doubts left standing against it (eliminative argumentation),
  * and the value of resolving a doubt is the count of options, claims and model inputs it would move.
  *
- *   gradeClaim           GRADE-style certainty tier for one claim, with an itemized ledger of every downgrade.
- *   compareOptions       a decision model's options side by side for one patient: eligibility, certainty, doubts.
- *   validatePlan         a chosen set of options checked against eligibility, prerequisites and exclusions.
- *   covariateOverlaps    estimates that cannot be combined because one model already adjusts for the other's factor.
- *   whatIfResolved       open defeaters and ongoing trials ranked by what resolving each would move.
- *   auditTrialFreshness  corpus trial records that do not state the latest data cut the graph cites.
+ *   gradeClaim                GRADE-style certainty tier for one claim, with an itemized ledger of every downgrade.
+ *   compareOptions            a decision model's options side by side for one patient: eligibility, certainty, doubts,
+ *                             and which pairs a head-to-head claim compares at all.
+ *   validatePlan              a chosen sequence of options checked against eligibility, prerequisites, exclusions and
+ *                             what the graph says about combining them.
+ *   covariateOverlaps         estimates that cannot be combined because one model already adjusts for the other's factor.
+ *   whatIfResolved            open defeaters and ongoing trials ranked by what resolving each would move.
+ *   auditTrialFreshness       corpus trial records that print a superseded cut or do not list the latest cut's paper.
+ *   auditSupersession         every `supersedes` edge: cycles, branches, edges across cohorts, unnoted earlier cuts.
+ *   auditCrossTrialFreshness  claims spanning trials that cite one trial's earlier cut and not its latest.
+ *   citeClosure               uncited null strata of a trial a positive effect claim cites.
  *
  * The functions take the graph as their first argument; `ArgumentGraph` exposes each as a method.
  */
@@ -37,6 +43,12 @@ export type GradeEntry = {
   reason: string;
   /** Result ids, defeater ids or premise claim ids the entry rests on. */
   basis: string[];
+  /**
+   * What caused the entry, by key, so a reader can find it: the doubt keys of `ArgumentGraph.doubts` (including the
+   * computed gap doubts behind indirectness), stated defeater ids, `<claim>/<result>/disputes` for a disputing line,
+   * premise claim ids, or `<claim>/assumption`. Every entry that lowers the claim names at least one.
+   */
+  keys: string[];
   /** open: unanswered; residual: accepted and stated by the author. A stated limitation still lowers certainty. */
   status?: "open" | "residual";
 };
@@ -47,7 +59,7 @@ export type ClaimGrade = {
   /** Where grading started: randomized evidence and prognostic cohorts start high, other observational evidence low. */
   start: GradeTier;
   basis: "randomized" | "observational" | "prognostic-cohort" | "premises" | "quote" | "search" | "assumption";
-  /** The supporting lines of the best design: the body of evidence the domains are judged on. */
+  /** The supporting lines of the chosen body of evidence: the lines the domains were judged on. */
   primaryLines: string[];
   independentCohorts: number;
   ledger: GradeEntry[];
@@ -77,16 +89,26 @@ const DEFEATER_DOMAIN: Record<Defeater["kind"], GradeDomain> = { undermining: "r
 
 const gradeCache = new WeakMap<ArgumentGraph, Map<string, ClaimGrade>>();
 
+/** A route to a tier before the premise floor: a body of evidence at one design level, or the claim's premises. */
+type Candidate = { index: number; start: number; basis: ClaimGrade["basis"]; primary: string[]; ledger: GradeEntry[] };
+
 /**
  * A deterministic GRADE-style certainty tier for one claim, with the ledger that reached it.
  *
- * The body of evidence is the claim's supporting result lines of the best design. A domain lowers the claim one tier
- * when every one of those lines carries a concern in it (a single clean line answers the doubt, as in eliminative
- * argumentation); indirectness lowers it two when every line measured other people or other treatments. A stated
- * defeater that is open or accepted lowers its domain; a resolved one does not. No domain counts twice. A translation
- * claim is no more certain than its weakest premise, and one tier less for the assumption that carries it across.
- * Claims resting on no graded result (a quoted guideline, a search, an assumption) are `untested`: their standing is
- * the quote's, the search's or the modeller's, not a certainty of evidence.
+ * The supporting result lines are grouped by design: randomized lines (and, for a prognosis or a rate, the cohorts that
+ * measured it) start high, other lines low. Each group is graded on its own as a body of evidence, and the claim takes
+ * the most certain, as GRADE does when randomized and observational evidence both exist; a claim that rests on
+ * premises (a translation, an assumption, or a claim with no lines of its own) may also take its weakest premise,
+ * lowered for the assumption that carries it across. Choosing the best route is what makes the tier monotone: a new
+ * supporting line can add a route but never removes one, so it never lowers the claim.
+ *
+ * Within a body, a domain lowers the claim one tier when every line carries a concern in it (a single clean line
+ * answers the doubt, as in eliminative argumentation); indirectness lowers it two when every line measured other
+ * people or other treatments. Lines are taken once each, so citing a result twice changes nothing. A stated defeater
+ * that is open or accepted lowers its domain; a resolved one does not; no domain counts twice. Whatever the route, a
+ * claim is never more certain than its weakest graded premise. A claim that something does not exist, or that rests on
+ * no graded result (a quoted guideline, a search, an assumption alone), is `untested`: its standing is the search's,
+ * the quote's or the modeller's, not a certainty of evidence. Every entry that lowers a claim names its cause in `keys`.
  */
 export function gradeClaim(g: ArgumentGraph, claimId: string): ClaimGrade {
   let cache = gradeCache.get(g);
@@ -100,62 +122,76 @@ export function gradeClaim(g: ArgumentGraph, claimId: string): ClaimGrade {
   return grade;
 }
 
+function untested(claim: Claim, independentCohorts: number): ClaimGrade {
+  const basis: ClaimGrade["basis"] = claim.kind === "absence" || claim.searches.length ? "search"
+    : claim.evidence.some(l => l.quote) ? "quote" : claim.assumption ? "assumption" : "premises";
+  const why = basis === "search" ? `nothing measured: ${claim.searches.map(s => `${s.registry} found ${s.found}`).join("; ") || "a claim that something does not exist"}`
+    : basis === "quote" ? "rests on quoted guideline or label text; certainty of evidence is not graded"
+      : basis === "assumption" ? `held as a modelling assumption: ${claim.assumption}` : "rests on ungraded premises";
+  return { claim: claim.id, tier: "untested", start: "untested", basis, primaryLines: [], independentCohorts, ledger: [{ domain: "note", steps: 0, reason: why, basis: [], keys: [] }] };
+}
+
 function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
-  const ledger: GradeEntry[] = [];
   const standing = g.standing(claim.id);
+  // A claim that something does not exist measured nothing: never an efficacy tier, whatever it rests on.
+  if (claim.kind === "absence") return untested(claim, standing.independentCohorts);
   const resultLines = claim.evidence.filter(l => l.result && g.results.has(l.result));
   const supporting = resultLines.filter(l => l.direction === "supports");
   const premiseGrades = claim.premises.filter(p => g.claims.has(p)).map(p => gradeClaim(g, p));
   const gradedPremises = premiseGrades.filter(p => p.tier !== "untested");
 
-  if (supporting.length === 0) {
-    if (gradedPremises.length && (claim.kind === "translation" || claim.premises.length)) {
-      const weakest = gradedPremises.reduce((a, b) => (tierIndex(b.tier) > tierIndex(a.tier) ? b : a));
-      ledger.push({ domain: "premise", steps: 0, reason: `rests on premises; the weakest, ${weakest.claim}, is ${weakest.tier}`, basis: gradedPremises.map(p => p.claim) });
-      const taken = new Set<GradeDomain>();
-      if (claim.assumption || claim.kind === "translation") {
-        ledger.push({ domain: "indirectness", steps: 1, reason: claim.assumption ? `carried across settings by an assumption: ${claim.assumption}` : "borrowed from another setting", basis: [claim.id], status: "residual" });
-        taken.add("indirectness");
-      }
-      addDefeaterEntries(g, claim, ledger, taken);
-      const index = tierIndex(weakest.tier) + ledger.reduce((n, e) => n + e.steps, 0);
-      return { claim: claim.id, tier: tierAt(index), start: weakest.tier, basis: "premises", primaryLines: [], independentCohorts: standing.independentCohorts, ledger };
-    }
-    const basis: ClaimGrade["basis"] = claim.kind === "absence" || claim.searches.length ? "search"
-      : claim.evidence.some(l => l.quote) ? "quote" : claim.assumption ? "assumption" : "premises";
-    const why = basis === "search" ? `nothing measured: ${claim.searches.map(s => `${s.registry} found ${s.found}`).join("; ")}`
-      : basis === "quote" ? "rests on quoted guideline or label text; certainty of evidence is not graded"
-        : basis === "assumption" ? `held as a modelling assumption: ${claim.assumption}` : "rests on ungraded premises";
-    ledger.push({ domain: "note", steps: 0, reason: why, basis: [] });
-    return { claim: claim.id, tier: "untested", start: "untested", basis, primaryLines: [], independentCohorts: standing.independentCohorts, ledger };
+  const candidates: Candidate[] = [];
+  const starts = [...new Set(supporting.map(l => lineStart(claim, l)))].sort((a, b) => a - b);
+  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(claim, l) === s), resultLines, s, standing.independentCohorts));
+  if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined)) {
+    candidates.push(premiseRoute(g, claim, gradedPremises));
   }
+  if (!candidates.length) return untested(claim, standing.independentCohorts);
 
-  const start = Math.min(...supporting.map(l => lineStart(claim, l)));
-  const primary = supporting.filter(l => lineStart(claim, l) === start);
+  const best = candidates.reduce((a, b) => (b.index < a.index ? b : a));
+  const ledger = [...best.ledger];
+  for (const c of candidates) {
+    if (c === best) continue;
+    ledger.push({ domain: "note", steps: 0, keys: [], basis: c.primary, reason: `${c.basis === "premises" ? "the route through premises" : `the ${c.basis} lines`} reach ${tierAt(c.index)}; the claim takes the most certain route` });
+  }
+  let index = best.index;
+  if (gradedPremises.length) {
+    const weakestIndex = Math.max(...gradedPremises.map(p => tierIndex(p.tier)));
+    if (weakestIndex > index) {
+      const weakest = gradedPremises.filter(p => tierIndex(p.tier) === weakestIndex).map(p => p.claim);
+      ledger.push({ domain: "premise", steps: weakestIndex - index, basis: weakest, keys: weakest, reason: `no more certain than its weakest premise (${weakest.join(", ")}: ${tierAt(weakestIndex)})` });
+      index = weakestIndex;
+    }
+  }
+  return { claim: claim.id, tier: tierAt(index), start: tierAt(best.start), basis: best.basis, primaryLines: best.primary, independentCohorts: standing.independentCohorts, ledger };
+}
+
+/** One body of evidence: the supporting lines of one design level, each result once. */
+function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], resultLines: EvidenceLine[], start: number, independentCohorts: number): Candidate {
+  const seen = new Set<string>();
+  const primary = lines.filter(l => !seen.has(l.result!) && seen.add(l.result!));
   const primaryIds = primary.map(l => l.result!);
-  const basis: ClaimGrade["basis"] = primary.some(l => RANDOMIZED.has(l.inference)) ? "randomized"
-    : start === 0 ? "prognostic-cohort" : "observational";
-  ledger.push({
-    domain: "design", steps: 0, basis: primaryIds,
+  const basis: ClaimGrade["basis"] = primary.some(l => RANDOMIZED.has(l.inference)) ? "randomized" : start === 0 ? "prognostic-cohort" : "observational";
+  const ledger: GradeEntry[] = [{
+    domain: "design", steps: 0, basis: primaryIds, keys: [],
     reason: basis === "randomized" ? "randomized evidence starts high"
       : basis === "prognostic-cohort" ? `cohorts measuring a ${claim.kind} start high` : "observational evidence for an effect starts low",
-  });
-
+  }];
   const doubts = g.doubts(claim);
   const doubtsOn = (rid: string) => doubts.filter(d => d.on.result === rid);
-  const domainSteps = new Map<GradeDomain, number>();
+  const taken = new Set<GradeDomain>();
 
   // Each domain lowers the claim only when every primary line carries a concern in it.
   const judge = (domain: GradeDomain, pick: (d: Doubt) => boolean, label: string) => {
     const per = primary.map(l => doubtsOn(l.result!).filter(pick));
-    if (!per.every(x => x.length > 0)) return;
+    if (!per.length || !per.every(x => x.length > 0)) return;
     const all = per.flat();
     ledger.push({
-      domain, steps: 1, basis: [...new Set(all.map(d => d.on.result!))],
-      reason: `${label} on every primary line: ${[...new Set(all.map(d => d.statement))].slice(0, 3).join("; ")}`,
+      domain, steps: 1, basis: [...new Set(all.map(d => d.on.result!))], keys: [...new Set(all.map(d => d.key))],
+      reason: `${label} on every primary line: ${[...new Set(all.map(d => d.statement))].sort().slice(0, 3).join("; ")}`,
       status: all.some(d => d.status === "open") ? "open" : "residual",
     });
-    domainSteps.set(domain, 1);
+    taken.add(domain);
   };
   judge("risk-of-bias", d => RISK_OF_BIAS.has(doubtSuffix(d)), "limitations of the analysis");
   judge("imprecision", d => IMPRECISION.has(doubtSuffix(d)), "imprecision or immaturity");
@@ -164,52 +200,55 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
   const gapsPer = primary.map(l => g.lineGaps(claim, l));
   if (gapsPer.every(x => x.length > 0)) {
     const serious = gapsPer.every(x => x.some(gp => gp.population?.kind === "differs" || gp.key === "intervention" || gp.key === "comparator" || gp.key === "regimen"));
-    const keys = [...new Set(gapsPer.flat().map(gp => gp.key))];
+    const keys = [...new Set(gapsPer.flat().map(gp => gp.key))].sort();
     const noted = primary.every((l, i) => gapsPer[i].every(gp => l.applicability[gp.key] !== undefined));
     ledger.push({
       domain: "indirectness", steps: serious ? 2 : 1, basis: primaryIds,
+      keys: primary.flatMap((l, i) => gapsPer[i].map(gp => `${claim.id}/${l.result}/gap-${gp.key}`)),
       reason: `${serious ? "every primary line measured other people or treatments" : "every primary line departs from the claim"} (${keys.join(", ")})`,
       status: noted ? "residual" : "open",
     });
-    domainSteps.set("indirectness", serious ? 2 : 1);
+    taken.add("indirectness");
   }
 
   // Inconsistency: a disputing line at least as strong as the body of evidence.
   const disputing = resultLines.filter(l => l.direction === "disputes" && lineStart(claim, l) <= start);
   if (disputing.length) {
-    ledger.push({ domain: "inconsistency", steps: 1, basis: disputing.map(l => l.result!), reason: `${disputing.length} disputing line(s) of the same or stronger design`, status: "residual" });
-    domainSteps.set("inconsistency", 1);
+    ledger.push({ domain: "inconsistency", steps: 1, basis: disputing.map(l => l.result!), keys: disputing.map(l => `${claim.id}/${l.result}/disputes`), reason: `${disputing.length} disputing line(s) of the same or stronger design`, status: "residual" });
+    taken.add("inconsistency");
   }
 
-  addDefeaterEntries(g, claim, ledger, new Set(domainSteps.keys()));
-  if (standing.independentCohorts === 1) {
-    ledger.push({ domain: "note", steps: 0, basis: primaryIds, reason: "one independent cohort: consistency across studies cannot be judged" });
-  }
-  const weakPremise = premiseGrades.filter(p => p.tier !== "untested" && tierIndex(p.tier) > start);
-  for (const p of weakPremise) ledger.push({ domain: "note", steps: 0, basis: [p.claim], reason: `premise ${p.claim} is ${p.tier}; the claim's own evidence is graded on its own` });
+  addDefeaterEntries(g, claim, ledger, taken);
+  if (independentCohorts === 1) ledger.push({ domain: "note", steps: 0, basis: primaryIds, keys: [], reason: "one independent cohort: consistency across studies cannot be judged" });
+  return { index: start + ledger.reduce((n, e) => n + e.steps, 0), start, basis, primary: primaryIds, ledger };
+}
 
-  let index = start + ledger.reduce((n, e) => n + e.steps, 0);
-  if (claim.kind === "translation" && gradedPremises.length) {
-    const weakest = Math.max(...gradedPremises.map(p => tierIndex(p.tier)));
-    if (weakest > index) {
-      ledger.push({ domain: "premise", steps: weakest - index, basis: gradedPremises.map(p => p.claim), reason: "a translation is no more certain than its weakest premise" });
-      index = weakest;
-    }
+/** The route through premises: the weakest graded premise, lowered once for an assumption or a translation. */
+function premiseRoute(g: ArgumentGraph, claim: Claim, gradedPremises: ClaimGrade[]): Candidate {
+  const weakest = gradedPremises.reduce((a, b) => (tierIndex(b.tier) > tierIndex(a.tier) ? b : a));
+  const ledger: GradeEntry[] = [{ domain: "premise", steps: 0, keys: [], reason: `rests on premises; the weakest, ${weakest.claim}, is ${weakest.tier}`, basis: gradedPremises.map(p => p.claim) }];
+  const taken = new Set<GradeDomain>();
+  if (claim.assumption || claim.kind === "translation") {
+    ledger.push({ domain: "indirectness", steps: 1, reason: claim.assumption ? `carried across settings by an assumption: ${claim.assumption}` : "borrowed from another setting", basis: [claim.id], keys: [`${claim.id}/assumption`], status: "residual" });
+    taken.add("indirectness");
   }
-  return { claim: claim.id, tier: tierAt(index), start: tierAt(start), basis, primaryLines: primaryIds, independentCohorts: standing.independentCohorts, ledger };
+  addDefeaterEntries(g, claim, ledger, taken);
+  const start = tierIndex(weakest.tier);
+  return { index: start + ledger.reduce((n, e) => n + e.steps, 0), start, basis: "premises", primary: [], ledger };
 }
 
 /** Stated defeaters, open or accepted, lower the domain they bear on, once per domain. Resolved ones are recorded. */
 function addDefeaterEntries(g: ArgumentGraph, claim: Claim, ledger: GradeEntry[], taken: Set<GradeDomain>) {
-  for (const d of g.defeatersOn(claim.id)) {
+  const defeaters = [...g.defeatersOn(claim.id)].sort((a, b) => a.id.localeCompare(b.id));
+  for (const d of defeaters) {
     const domain = DEFEATER_DOMAIN[d.kind];
     if (d.status === "resolved") {
-      ledger.push({ domain: "note", steps: 0, basis: [d.id], reason: `defeater ${d.id} resolved: ${d.resolution?.statement ?? ""}`.trim() });
+      ledger.push({ domain: "note", steps: 0, basis: [d.id], keys: [d.id], reason: `defeater ${d.id} resolved: ${d.resolution?.statement ?? ""}`.trim() });
       continue;
     }
     const steps = taken.has(domain) ? 0 : 1;
     taken.add(domain);
-    ledger.push({ domain, steps, basis: [d.id], reason: `${d.kind} defeater ${d.id}: ${d.statement}${steps ? "" : " (domain already lowered)"}`, status: d.status });
+    ledger.push({ domain, steps, basis: [d.id], keys: [d.id], reason: `${d.kind} defeater ${d.id}: ${d.statement}${steps ? "" : " (domain already lowered)"}`, status: d.status });
   }
 }
 
@@ -223,6 +262,8 @@ export type OptionComparison = {
   id: string;
   label: string;
   applies: boolean;
+  eligibility: OptionEvaluation["eligibility"];
+  missingDimensions: Dimension[];
   eligibilityGaps: DimensionGap[];
   for: GradedArgument[];
   against: GradedArgument[];
@@ -234,25 +275,58 @@ export type OptionComparison = {
   openDefeaters: string[];
   uncertainties: OptionEvaluation["uncertainties"];
   /**
-   * ineligible: the patient is in no branch of `appliesTo`. contested: an argument against is at least as certain as
-   * the best argument for. supported: the best argument for is high or moderate and no stated defeater is open.
-   * uncertain: anything else.
+   * ineligible: something the patient's situation states rules out every branch of `appliesTo`. undetermined: what
+   * would decide eligibility is not yet known. contested: an argument against is at least as certain as the best
+   * argument for. supported: the best argument for is high or moderate and no stated defeater is open. uncertain:
+   * anything else.
    */
-  verdict: "ineligible" | "contested" | "supported" | "uncertain";
-  /** Eligible options whose case is stronger on every count: more certain for, no more certain against, no more open. */
+  verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
+  /**
+   * Eligible options compared head to head with this one (`OptionPair`) whose case is stronger on every count: more
+   * certain for, no more certain against, no more open. Options no claim compares are never ranked against each other.
+   */
   dominatedBy: string[];
 };
+
+/**
+ * Whether two options can be weighed against each other at all, for this patient. head-to-head: an effect claim either
+ * option cites compares one's interventions with the other's, in people the patient is not excluded from.
+ * incomparable: no such claim; any ordering of the two would be a cross-trial comparison, which is not evidence of a
+ * difference between treatments.
+ */
+export type OptionPair = { a: string; b: string; relation: "head-to-head" | "incomparable"; claims: string[] };
 
 const strongest = (args: GradedArgument[]): GradeTier =>
   args.reduce<GradeTier>((best, a) => (tierIndex(a.tier) < tierIndex(best) ? a.tier : best), "untested");
 
+const keySet = (xs: readonly InterventionItem[]) => [...new Set(xs.map(interventionKey))].sort().join("+");
+
+/** Whether nothing in the claim's situation contradicts the patient's: no dimension with no value in common, same cancer family. */
+function speaksFor(g: ArgumentGraph, situation: Situation, patient: Situation): boolean {
+  if (cancerRelation(situation.cancer, patient.cancer, g.cancerParents) === "differs") return false;
+  return DIMENSION_NAMES.every(d => !situation[d] || dimensionRelation(situation, patient, d) !== "differs");
+}
+
+/** The effect claims cited by either option that compare one option's interventions with the other's, for this patient. */
+function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation): string[] {
+  const ka = keySet(a.intervention), kb = keySet(b.intervention);
+  const cited = [...new Set([a, b].flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(x => x.claim)))];
+  return cited.filter(id => {
+    const c = g.claims.get(id);
+    if (!c || c.kind !== "effect" || !c.intervention.length || !speaksFor(g, c.situation, patient)) return false;
+    const ci = keySet(c.intervention), cc = keySet(c.comparator);
+    return (ka !== "" && ci === ka && cc === kb) || (kb !== "" && ci === kb && cc === ka);
+  });
+}
+
 /**
  * A decision model's options side by side for one patient, eliminatively: what stands against each option is listed,
  * not netted off. Dominance is in the certainty of the case for an option, never in the size of its benefit, which
- * this module does not estimate. `ranking` orders eligible options by verdict, then the certainty of the case for
- * them, then the doubts still open; ineligible options follow.
+ * this module does not estimate, and only between options a claim compares head to head. `ranking` orders eligible
+ * options by verdict, then the certainty of the case for them, then the doubts still open; undetermined and
+ * ineligible options follow.
  */
-export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation): { model: string; options: OptionComparison[]; ranking: string[] } {
+export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
   const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
     args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
   const options: OptionComparison[] = evaluateDecision(g, model, patient).map(o => {
@@ -260,75 +334,174 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
     const against = graded(o.argumentsAgainst);
     const strongestFor = strongest(forArgs);
     const strongestAgainst = strongest(against);
-    const verdict: OptionComparison["verdict"] = !o.applies ? "ineligible"
-      : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
-        : tierIndex(strongestFor) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
+    const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
+      : o.eligibility === "undetermined" ? "undetermined"
+        : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
+          : tierIndex(strongestFor) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
     return {
-      id: o.id, label: o.label, applies: o.applies, eligibilityGaps: o.eligibilityGaps,
+      id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
       for: forArgs, against, strongestFor, strongestAgainst,
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
       openDefeaters: o.openDefeaters, uncertainties: o.uncertainties, verdict, dominatedBy: [],
     };
   });
+  const pairs: OptionPair[] = [];
+  for (let i = 0; i < model.options.length; i++) {
+    for (let j = i + 1; j < model.options.length; j++) {
+      const claims = headToHead(g, model.options[i], model.options[j], patient);
+      pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims });
+    }
+  }
+  const comparable = (x: string, y: string) => pairs.some(p => p.relation === "head-to-head" && ((p.a === x && p.b === y) || (p.a === y && p.b === x)));
   const eligible = options.filter(o => o.applies);
   for (const b of eligible) {
-    b.dominatedBy = eligible.filter(a => a !== b
+    b.dominatedBy = eligible.filter(a => a !== b && comparable(a.id, b.id)
       && tierIndex(a.strongestFor) < tierIndex(b.strongestFor)
       && tierIndex(a.strongestAgainst) >= tierIndex(b.strongestAgainst)
       && a.openDefeaters.length <= b.openDefeaters.length
       && a.uncertainties.length <= b.uncertainties.length).map(a => a.id);
   }
-  const VERDICT_ORDER = { supported: 0, uncertain: 1, contested: 2, ineligible: 3 } as const;
+  const VERDICT_ORDER = { supported: 0, uncertain: 1, contested: 2, undetermined: 3, ineligible: 4 } as const;
   const ranking = [...options].sort((a, b) =>
     VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict]
     || tierIndex(a.strongestFor) - tierIndex(b.strongestFor)
     || a.openDefeaters.length - b.openDefeaters.length
     || a.uncertainties.length - b.uncertainties.length
     || a.id.localeCompare(b.id)).map(o => o.id);
-  return { model: model.id, options, ranking };
+  return { model: model.id, options, ranking, pairs };
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// PLANS
+// ---------------------------------------------------------------------------------------------------------------------
 
 export type PlanIssue = {
   option: string;
-  kind: "unknown-option" | "ineligible" | "requires-prior" | "conflict" | "open-defeater" | "uncertainty";
+  kind: "unknown-option" | "ineligible" | "eligibility-undetermined" | "requires-prior" | "requires-prior-class" | "conflict"
+    | "open-defeater" | "uncertainty" | "untested-combination" | "combination-safety-evidence";
   /** errors make the plan invalid; warnings are doubts the plan carries with it. */
   severity: "error" | "warning";
   detail: string;
 };
 
 /**
- * Check a plan: the options chosen, in the order given, for a patient who has already had `priorDrugs`. Every option
- * must apply to the patient, every drug an option requires must have been given before it (earlier in the plan or
- * already), and no two chosen options may exclude each other. Open defeaters and unanswered questions on a chosen
- * option are carried as warnings: they do not forbid the plan, they are what the plan is choosing to accept.
+ * What the graph says about giving two chosen options together or one after the other, when the model declares no
+ * conflict between them. untested-combination: an absence claim names an intervention of each (no trial has tested
+ * one with or after the other). combination-safety-evidence: a safety claim measured an intervention of each given
+ * together. Both are warnings: the open world does not forbid a plan; it says what the plan does not know.
  */
-export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation, selectedOptionIds: string[], priorDrugs: string[] = []): { valid: boolean; issues: PlanIssue[] } {
-  const evaluated = new Map(evaluateDecision(g, model, patient).map(o => [o.id, o]));
+export type CombinationWarning = { kind: "untested-combination" | "combination-safety-evidence"; options: [string, string]; claims: string[]; detail: string };
+
+/** Every corpus drug id the graph names, so a mention of one in prose can be told from a longer id that begins with it. */
+function drugUniverse(g: ArgumentGraph): Set<string> {
+  const out = new Set<string>();
+  for (const c of g.claims.values()) for (const d of interventionDrugs([...c.intervention, ...c.comparator])) out.add(d);
+  for (const b of g.bindings.values()) for (const d of interventionDrugs([...b.intervention, ...b.comparator])) out.add(d);
+  return out;
+}
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Whether an absence claim names a drug as given with or before what it says is untested: in its interventions, as a
+ * value of its situation (a dimension such as `adjuvantHer2Therapy` whose values are drug ids), or in its statement as
+ * a whole word. Not as its comparator: "no trial compared NALIRIFOX against FOLFIRINOX" is about choosing between
+ * them, not giving them together. A word-boundary match only, and not for a drug the claim already names inside a
+ * longer one: "gemcitabine" in "gemcitabine and nab-paclitaxel" is that combination, when the claim names it, and
+ * "trastuzumab" does not match inside "trastuzumab emtansine" when that is a drug of its own.
+ */
+function namesAsGiven(claim: Claim, drug: string, universe: Set<string>): boolean {
+  const own = interventionDrugs(claim.intervention), comparator = interventionDrugs(claim.comparator);
+  if (comparator.includes(drug) && !own.includes(drug)) return false;
+  if (own.includes(drug)) return true;
+  if (DIMENSION_NAMES.some(d => (claim.situation[d] as readonly string[] | undefined)?.includes(drug))) return true;
+  if ([...own, ...comparator].some(x => x.startsWith(`${drug}-`))) return false;
+  const longer = [...universe].filter(u => u.startsWith(`${drug}-`)).map(u => u.slice(drug.length + 1).split("-").map(escape).join("[\\s-]+"));
+  const tail = longer.length ? `(?![\\s-]+(?:${longer.join("|")})\\b)` : "";
+  return new RegExp(`\\b${drug.split("-").map(escape).join("[\\s-]+")}\\b${tail}`, "i").test(claim.statement);
+}
+
+/**
+ * A prerequisite drug satisfied by a drug that carries it: an antibody-drug conjugate or a combination named for the
+ * drug (`trastuzumab-emtansine` carries trastuzumab; `gemcitabine-nab-paclitaxel` carries gemcitabine). Satisfied this
+ * way, the prerequisite is met in substance but not as the trial defined it, and the plan says so.
+ */
+const carries = (given: string, required: string) => given.startsWith(`${required}-`);
+
+/**
+ * Check a plan: the options chosen, in the order given, for a patient who has already had `priorDrugs`.
+ *
+ * `patient` is one situation, or one per step: a plan that moves the person from after surgery to the extended
+ * adjuvant phase checks each option against where the person will be when it is given. Every option must apply to its
+ * step's situation (an undetermined one is a warning naming what is not yet known); every drug an option requires must
+ * have been given before it, earlier in the plan or already (a drug that carries it, such as T-DM1 for trastuzumab,
+ * satisfies it with a warning); and no two chosen options may exclude each other, whichever of them declares it. Open
+ * defeaters, unanswered questions on a chosen option, and what the graph says about combining two options that declare
+ * no conflict are carried as warnings: they do not forbid the plan, they are what the plan is choosing to accept.
+ */
+export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = []): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
+  const steps: readonly Situation[] = Array.isArray(patient) ? patient : [patient as Situation];
+  const stepPatient = (i: number) => steps[Math.min(i, steps.length - 1)];
+  const evaluated = new Map<Situation, Map<string, OptionEvaluation>>();
+  const evaluationAt = (i: number) => {
+    const p = stepPatient(i);
+    if (!evaluated.has(p)) evaluated.set(p, new Map(evaluateDecision(g, model, p).map(o => [o.id, o])));
+    return evaluated.get(p)!;
+  };
   const byId = new Map(model.options.map(o => [o.id, o]));
   const issues: PlanIssue[] = [];
   const given = new Set(priorDrugs);
+  const conflict = (a: string, b: string) => Boolean(byId.get(a)?.conflictsWith.includes(b) || byId.get(b)?.conflictsWith.includes(a));
   selectedOptionIds.forEach((id, i) => {
     const opt = byId.get(id);
-    const ev = evaluated.get(id);
+    const ev = evaluationAt(i).get(id);
     if (!opt || !ev) { issues.push({ option: id, kind: "unknown-option", severity: "error", detail: `${model.id} has no option ${id}` }); return; }
-    if (!ev.applies) {
+    if (ev.eligibility === "ineligible") {
       issues.push({ option: id, kind: "ineligible", severity: "error", detail: `patient is outside every branch of appliesTo: ${ev.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "no branch"}` });
+    } else if (ev.eligibility === "undetermined") {
+      issues.push({ option: id, kind: "eligibility-undetermined", severity: "warning", detail: `eligibility turns on ${ev.missingDimensions.join(", ")}, not yet known` });
     }
-    const missing = opt.requiresPrior.filter(d => !given.has(d));
-    if (missing.length) issues.push({ option: id, kind: "requires-prior", severity: "error", detail: `requires ${missing.join(", ")} before it, not given earlier in the plan or before it` });
-    for (const other of selectedOptionIds.slice(i + 1)) {
-      const o2 = byId.get(other);
-      if (opt.conflictsWith.includes(other) || o2?.conflictsWith.includes(id)) {
-        issues.push({ option: id, kind: "conflict", severity: "error", detail: `${id} and ${other} exclude each other` });
+    for (const req of opt.requiresPrior) {
+      if (given.has(req)) continue;
+      const via = [...given].filter(x => carries(x, req));
+      if (via.length) {
+        issues.push({ option: id, kind: "requires-prior-class", severity: "warning", detail: `requires ${req}; given ${via.join(", ")}, which carries ${req} but is not what the evidence for ${id} required` });
+      } else {
+        issues.push({ option: id, kind: "requires-prior", severity: "error", detail: `requires ${req} before it, not given earlier in the plan or before it` });
       }
+    }
+    for (const other of selectedOptionIds.slice(i + 1)) {
+      if (conflict(id, other)) issues.push({ option: id, kind: "conflict", severity: "error", detail: `${id} and ${other} exclude each other` });
     }
     for (const d of ev.openDefeaters) issues.push({ option: id, kind: "open-defeater", severity: "warning", detail: `open defeater ${d}` });
     for (const u of ev.uncertainties) {
       issues.push({ option: id, kind: "uncertainty", severity: "warning", detail: `${u.claim}${u.ongoingTrials.length ? ` (ongoing: ${u.ongoingTrials.join(", ")})` : ""}` });
     }
-    opt.intervention.forEach(d => given.add(d));
+    interventionDrugs(opt.intervention).forEach(d => given.add(d));
   });
-  return { valid: !issues.some(x => x.severity === "error"), issues };
+
+  const combinationWarnings: CombinationWarning[] = [];
+  const chosen = selectedOptionIds.filter((x, i) => byId.has(x) && selectedOptionIds.indexOf(x) === i);
+  if (chosen.length >= 2) {
+    const universe = drugUniverse(g);
+    const claims = [...g.claims.values()].filter(c => (c.kind === "absence" || c.kind === "safety") && cancerRelation(model.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs");
+    for (let i = 0; i < chosen.length; i++) {
+      for (let j = i + 1; j < chosen.length; j++) {
+        const [a, b] = [chosen[i], chosen[j]];
+        if (conflict(a, b)) continue;
+        const da = interventionDrugs(byId.get(a)!.intervention), db = interventionDrugs(byId.get(b)!.intervention);
+        const onlyA = da.filter(x => !db.includes(x)), onlyB = db.filter(x => !da.includes(x));
+        if (!onlyA.length || !onlyB.length) continue;
+        const both = (c: Claim) => onlyA.some(x => namesAsGiven(c, x, universe)) && onlyB.some(x => namesAsGiven(c, x, universe));
+        const absent = claims.filter(c => c.kind === "absence" && both(c)).map(c => c.id);
+        const safety = claims.filter(c => c.kind === "safety" && interventionDrugs(c.intervention).some(x => onlyA.includes(x)) && interventionDrugs(c.intervention).some(x => onlyB.includes(x))).map(c => c.id);
+        if (absent.length) combinationWarnings.push({ kind: "untested-combination", options: [a, b], claims: absent, detail: `${a} with or after ${b}: ${absent.join(", ")} records that no trial has tested it` });
+        if (safety.length) combinationWarnings.push({ kind: "combination-safety-evidence", options: [a, b], claims: safety, detail: `${a} with ${b}: harms measured together in ${safety.join(", ")}` });
+      }
+    }
+    for (const w of combinationWarnings) issues.push({ option: w.options[1], kind: w.kind, severity: "warning", detail: w.detail });
+  }
+  return { valid: !issues.some(x => x.severity === "error"), issues, combinationWarnings };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -361,15 +534,18 @@ export type CovariateProfile = {
   claim: string;
   /** What the claim's estimates are about: the exposure, group or per-unit predictor of its cited results. */
   factors: string[];
+  /** The same, per cited result, so a double count can be traced to the two results behind it. */
+  factorsBy: { result: string; concepts: string[] }[];
   /** Each cited result's model and the concepts it adjusts for (its own factor excluded). */
   adjustedFor: { result: string; concepts: string[] }[];
 };
 
 export type CovariateOverlap = {
+  /** The two claims; the same claim twice when both results are cited by one claim. */
   claims: [string, string];
   /**
-   * double-count: one claim's factor is already a covariate in a model behind the other, so multiplying their
-   * estimates counts that factor twice. shared-adjustment: both claims' models adjust for the same concepts, so
+   * double-count: one estimate's factor is already a covariate in a different model behind the other, so multiplying
+   * the two counts that factor twice. shared-adjustment: models behind both claims adjust for the same concepts, so
    * their estimates are conditional on the same things and are not independent pieces of information about them.
    */
   kind: "double-count" | "shared-adjustment";
@@ -378,13 +554,13 @@ export type CovariateOverlap = {
 };
 
 function covariateProfile(g: ArgumentGraph, claim: Claim): CovariateProfile {
-  const factors = new Set<string>();
+  const factorsBy: CovariateProfile["factorsBy"] = [];
   const adjustedFor: CovariateProfile["adjustedFor"] = [];
   for (const l of claim.evidence) {
     const r = l.result ? (g.results.get(l.result)?.result as Record<string, unknown> | undefined) : undefined;
     if (!r) continue;
     const own = [r.perUnit, r.group].filter((x): x is string => typeof x === "string").flatMap(covariateConcepts).filter(c => !c.startsWith("other:"));
-    own.forEach(c => factors.add(c));
+    if (own.length) factorsBy.push({ result: l.result!, concepts: [...new Set(own)] });
     const model = r.model as { covariates?: string[] } | undefined;
     const adjustment = (r.comparisonContext as { adjustment?: { covariates?: string[] } } | undefined)?.adjustment;
     const covariates = [...(model?.covariates ?? []), ...(adjustment?.covariates ?? [])];
@@ -392,13 +568,27 @@ function covariateProfile(g: ArgumentGraph, claim: Claim): CovariateProfile {
     const concepts = [...new Set(covariates.flatMap(covariateConcepts))].filter(c => !own.includes(c));
     adjustedFor.push({ result: l.result!, concepts });
   }
-  return { claim: claim.id, factors: [...factors], adjustedFor };
+  return { claim: claim.id, factors: [...new Set(factorsBy.flatMap(f => f.concepts))], factorsBy, adjustedFor };
+}
+
+/**
+ * Whether two results are estimates from one fitted model: the same publication and the same cohort. Two coefficients
+ * of one Cox model (I-SPY2's RCB index and its immunotherapy arm, each adjusted for the other) are a joint estimate,
+ * not one model's factor counted again by another.
+ */
+function sameModel(g: ArgumentGraph, a: string, b: string): boolean {
+  if (a === b) return true;
+  const ra = g.results.get(a), rb = g.results.get(b);
+  if (!ra || !rb || ra.pmid !== rb.pmid) return false;
+  return (ra.result as { cohort?: string }).cohort === (rb.result as { cohort?: string }).cohort;
 }
 
 /**
  * Which of a set of claims cannot be combined as they stand. A hazard ratio for lymphovascular invasion from a model
- * that adjusts for RCB class already holds RCB's information; multiplying it by an RCB estimate from another claim
- * counts RCB twice. Reports every pair with a double count, and every pair whose models share adjustment covariates.
+ * that adjusts for RCB class already holds RCB's information; multiplying it by an RCB estimate from another model
+ * counts RCB twice. Reports every pair of claims with a double count, every claim that cites two such results itself,
+ * and every pair whose different models share adjustment covariates. Two estimates from one model are never a double
+ * count of each other.
  */
 export function covariateOverlaps(g: ArgumentGraph, claimIds: string[]): { profiles: CovariateProfile[]; overlaps: CovariateOverlap[] } {
   const profiles = claimIds.map(id => {
@@ -407,21 +597,26 @@ export function covariateOverlaps(g: ArgumentGraph, claimIds: string[]): { profi
     return covariateProfile(g, c);
   });
   const overlaps: CovariateOverlap[] = [];
+  const doubleCounts = (x: CovariateProfile, y: CovariateProfile) => {
+    for (const adj of y.adjustedFor) {
+      const hit = [...new Set(x.factorsBy.filter(f => f.result !== adj.result && !sameModel(g, f.result, adj.result)).flatMap(f => f.concepts.filter(c => adj.concepts.includes(c))))];
+      if (hit.length) {
+        overlaps.push({ claims: [x.claim, y.claim], kind: "double-count", concepts: hit, detail: `${x.claim === y.claim ? "within " + x.claim + ", " : `${x.claim} is about `}${hit.join(", ")}, which ${adj.result} (cited by ${y.claim}) already adjusts for in another model` });
+      }
+    }
+  };
+  for (const p of profiles) doubleCounts(p, p);
   for (let i = 0; i < profiles.length; i++) {
     for (let j = i + 1; j < profiles.length; j++) {
       const [a, b] = [profiles[i], profiles[j]];
-      for (const [x, y] of [[a, b], [b, a]] as const) {
-        for (const adj of y.adjustedFor) {
-          const hit = x.factors.filter(f => adj.concepts.includes(f));
-          if (hit.length) {
-            overlaps.push({ claims: [x.claim, y.claim], kind: "double-count", concepts: hit, detail: `${x.claim} is about ${hit.join(", ")}, which ${adj.result} (cited by ${y.claim}) already adjusts for` });
-          }
-        }
+      doubleCounts(a, b);
+      doubleCounts(b, a);
+      const shared = new Set<string>();
+      for (const ra of a.adjustedFor) for (const rb of b.adjustedFor) {
+        if (sameModel(g, ra.result, rb.result)) continue;
+        ra.concepts.filter(c => rb.concepts.includes(c)).forEach(c => shared.add(c));
       }
-      const conceptsOf = (p: CovariateProfile) => new Set(p.adjustedFor.flatMap(r => r.concepts));
-      const ca = conceptsOf(a), cb = conceptsOf(b);
-      const shared = [...ca].filter(c => cb.has(c));
-      if (shared.length) overlaps.push({ claims: [a.claim, b.claim], kind: "shared-adjustment", concepts: shared, detail: `both claims' models adjust for ${shared.join(", ")}` });
+      if (shared.size) overlaps.push({ claims: [a.claim, b.claim], kind: "shared-adjustment", concepts: [...shared], detail: `both claims' models adjust for ${[...shared].join(", ")}` });
     }
   }
   return { profiles, overlaps };
@@ -507,8 +702,9 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
     || a.id.localeCompare(b.id));
 }
 
+
 // ---------------------------------------------------------------------------------------------------------------------
-// TRIAL FRESHNESS
+// FRESHNESS
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** The corpus as the freshness audit reads it: a record by id, and the paper records. */
@@ -522,15 +718,20 @@ export type TrialFreshness = {
   /** The latest cut the graph cites for this trial: a result that supersedes an earlier one and is not superseded. */
   latest: string;
   latestYear?: number;
+  /** The corpus paper record of the latest cut, when the corpus has one. */
+  latestPaper?: string;
   /** The earlier cuts the latest one replaces, nearest first. */
   earlier: string[];
-  /** stale: the record states an earlier cut's figures and not the latest. silent: it states neither. */
-  status: "stale" | "silent";
+  /**
+   * stale-figures: the record's `result` prints a figure only an earlier cut reported. missing-head-paper: the record's
+   * `keyPapers` does not list the paper of the latest cut (or the corpus has no record of that paper).
+   */
+  status: "stale-figures" | "missing-head-paper";
   detail: string;
 };
 
 /** The figures a reader would quote from a result: the estimate or each group's rate, median or mean, and a difference. */
-function headlineNumbers(r: PaperResult): number[] {
+export function headlineNumbers(r: PaperResult): number[] {
   const x = r as Record<string, unknown>;
   const out: number[] = [];
   if (typeof x.estimate === "number") out.push(x.estimate);
@@ -548,51 +749,213 @@ function numbersIn(text: string): Set<number> {
   return out;
 }
 
+const supersedesOf = (g: ArgumentGraph, rid: string) => (g.results.get(rid)?.result as { supersedes?: unknown } | undefined)?.supersedes as string | undefined;
+const cohortOf = (g: ArgumentGraph, rid: string) => (g.results.get(rid)?.result as { cohort?: unknown } | undefined)?.cohort as string | undefined;
+const trialsOf = (g: ArgumentGraph, rid: string): string[] => {
+  const c = cohortOf(g, rid);
+  return c ? [...new Set(g.cohortChain(c).map(x => g.cohorts.get(x)?.trial).filter((t): t is string => Boolean(t)))] : [];
+};
+/** The latest cut of a result's chain: follow `supersededBy` to its end, stopping on a cycle. */
+function headOf(g: ArgumentGraph, rid: string): string {
+  const seen = new Set([rid]);
+  let cur = rid;
+  for (let next = g.supersededBy(cur); next && !seen.has(next); next = g.supersededBy(cur)) { seen.add(next); cur = next; }
+  return cur;
+}
+
 /**
- * Corpus trial records whose `result`, `outcomes` or `summary` do not state the latest data cut the argument graph
- * cites for that trial. A cut is the latest when it supersedes an earlier result and nothing supersedes it. A record
- * that still prints an earlier cut's figures is stale; one that prints neither is silent about the cut. The check
- * reads figures, not words: a record that says "updated in 2025" without the 2025 numbers is still reported.
+ * Corpus trial records that trail the latest data cut the argument graph cites, read from their content.
+ *
+ * A record is reported when its `result` prints a figure that only an earlier cut reported (a figure the latest cut
+ * also reports is not evidence of staleness), or when its `keyPapers` does not list the paper of the latest cut. The
+ * year a record says it was reported is not read: a record can be old and current, or new and stale. A record that
+ * prints no figure at all is not reported for that alone; its papers say where the figures are.
  */
 export function auditTrialFreshness(g: ArgumentGraph, corpus: FreshnessCorpus): TrialFreshness[] {
-  const yearByPmid = new Map<string, number>();
-  for (const p of corpus.kind("paper") as { pmid?: string; pubmedIndex?: { pmid?: string }; year?: number }[]) {
+  const paperByPmid = new Map<string, { id: string; year?: number }>();
+  for (const p of corpus.kind("paper") as { id: string; pmid?: string; pubmedIndex?: { pmid?: string }; year?: number }[]) {
     const pmid = p.pmid ?? p.pubmedIndex?.pmid;
-    if (pmid && typeof p.year === "number") yearByPmid.set(pmid, p.year);
+    if (pmid) paperByPmid.set(pmid, { id: p.id, year: p.year });
   }
   const out: TrialFreshness[] = [];
   const seen = new Set<string>();
   for (const [rid, cited] of g.results) {
-    const r = cited.result as Record<string, unknown>;
-    if (typeof r.supersedes !== "string" || g.supersededBy(rid)) continue;
-    const cohort = typeof r.cohort === "string" ? r.cohort : undefined;
-    if (!cohort) continue;
-    const trials = [...new Set(g.cohortChain(cohort).map(c => g.cohorts.get(c)?.trial).filter((t): t is string => Boolean(t)))];
+    if (typeof supersedesOf(g, rid) !== "string" || g.supersededBy(rid)) continue;
+    const trials = trialsOf(g, rid);
+    if (!trials.length) continue;
     const earlier: string[] = [];
-    for (let e: string | undefined = r.supersedes; e && !earlier.includes(e); e = (g.results.get(e)?.result as Record<string, unknown> | undefined)?.supersedes as string | undefined) earlier.push(e);
-    const latestNumbers = headlineNumbers(cited.result);
-    if (!latestNumbers.length) continue;
+    for (let e = supersedesOf(g, rid); e && e !== rid && !earlier.includes(e); e = supersedesOf(g, e)) earlier.push(e);
+    const latestNumbers = new Set([...headlineNumbers(cited.result)]);
+    const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+    const only = (e: string) => {
+      const er = g.results.get(e)?.result;
+      return er ? headlineNumbers(er).filter(n => ![...latestNumbers].some(m => same(m, n))) : [];
+    };
+    const paper = paperByPmid.get(cited.pmid);
     for (const trial of trials) {
       if (seen.has(`${trial}/${rid}`)) continue;
       seen.add(`${trial}/${rid}`);
-      const record = corpus.get(trial) as { kind?: string; result?: string; summary?: string; outcomes?: unknown[] } | undefined;
+      const record = corpus.get(trial) as { kind?: string; result?: string; keyPapers?: string[] } | undefined;
       if (!record || record.kind !== "trial") continue;
-      const outcomes = JSON.stringify(record.outcomes ?? [], (k, v) => (k === "source" ? undefined : v));
-      const stated = numbersIn(`${record.result ?? ""} ${record.summary ?? ""} ${outcomes}`);
-      const has = (n: number) => [...stated].some(s => Math.abs(s - n) < 1e-9);
-      if (latestNumbers.some(has)) continue;
-      const earlierStated = earlier.filter(e => {
-        const er = g.results.get(e)?.result;
-        return er ? headlineNumbers(er).some(has) : false;
-      });
-      out.push({
-        trial, latest: rid, latestYear: yearByPmid.get(cited.pmid), earlier,
-        status: earlierStated.length ? "stale" : "silent",
-        detail: earlierStated.length
-          ? `states ${earlierStated.join(", ")} but not ${rid} (${latestNumbers.join(", ")})`
-          : `states no figure of ${rid} (${latestNumbers.join(", ")}) or of the cuts it replaces`,
-      });
+      const stated = numbersIn(record.result ?? "");
+      const staleCuts = earlier.map(e => ({ e, n: only(e).filter(n => [...stated].some(s => same(s, n))) })).filter(x => x.n.length);
+      const base = { trial, latest: rid, latestYear: paper?.year, latestPaper: paper?.id, earlier };
+      if (staleCuts.length) {
+        out.push({ ...base, status: "stale-figures", detail: `result prints ${staleCuts.map(x => `${x.n.join(", ")} from ${x.e}`).join("; ")}, not the latest cut ${rid}` });
+      }
+      if (!paper || !(record.keyPapers ?? []).includes(paper.id)) {
+        out.push({ ...base, status: "missing-head-paper", detail: paper ? `keyPapers does not list ${paper.id}, the paper of ${rid}` : `the corpus has no paper record for PMID ${cited.pmid}, the paper of ${rid}` });
+      }
     }
   }
-  return out.sort((a, b) => a.trial.localeCompare(b.trial) || a.latest.localeCompare(b.latest));
+  return out.sort((a, b) => a.trial.localeCompare(b.trial) || a.latest.localeCompare(b.latest) || a.status.localeCompare(b.status));
+}
+
+export type SupersessionAudit = {
+  /** `supersedes` edges among the graph's results. */
+  edges: number;
+  /** Results that supersede an earlier cut and are not superseded: the latest cut of each chain. */
+  heads: string[];
+  /** Chains that return to themselves. */
+  cycles: string[][];
+  /** Earlier cuts that more than one later result claims to replace. `supersededBy` would keep only one of them. */
+  branches: { earlier: string; later: string[] }[];
+  /** Edges between results whose cohorts are neither the same nor nested: a later cut of a different population. */
+  cohortMismatches: { earlier: string; later: string; detail: string }[];
+  /** Lines citing an earlier cut with no `superseded` note saying why the earlier cut is still cited. */
+  unnotedCitations: { claim: string; result: string; head: string }[];
+};
+
+/**
+ * Every `supersedes` edge in the graph, held to what a chain of data cuts must be: acyclic, unbranched (one later cut
+ * per earlier one), within one cohort (the same cohort or one nested in the other), and cited honestly (a line still
+ * citing an earlier cut says why, in a `superseded` note).
+ */
+export function auditSupersession(g: ArgumentGraph): SupersessionAudit {
+  const later = new Map<string, string[]>();
+  let edges = 0;
+  for (const rid of g.results.keys()) {
+    const e = supersedesOf(g, rid);
+    if (typeof e !== "string") continue;
+    edges++;
+    later.set(e, [...(later.get(e) ?? []), rid]);
+  }
+  const branches = [...later].filter(([, l]) => l.length > 1).map(([earlier, l]) => ({ earlier, later: [...l].sort() }));
+  const cycles: string[][] = [];
+  const cycleKeys = new Set<string>();
+  for (const start of g.results.keys()) {
+    const path = [start];
+    for (let next = supersedesOf(g, start); next; next = supersedesOf(g, path[path.length - 1])) {
+      const at = path.indexOf(next);
+      if (at >= 0) {
+        const cycle = path.slice(at);
+        const key = [...cycle].sort().join(",");
+        if (!cycleKeys.has(key)) { cycleKeys.add(key); cycles.push(cycle); }
+        break;
+      }
+      path.push(next);
+    }
+  }
+  const cohortMismatches: SupersessionAudit["cohortMismatches"] = [];
+  for (const [earlier, ls] of later) {
+    for (const l of ls) {
+      const ce = cohortOf(g, earlier), cl = cohortOf(g, l);
+      const nested = ce !== undefined && cl !== undefined && (ce === cl || g.cohortChain(ce).includes(cl) || g.cohortChain(cl).includes(ce));
+      if (!nested) cohortMismatches.push({ earlier, later: l, detail: `${earlier} counts ${ce ?? "an unrecorded cohort"}, ${l} counts ${cl ?? "an unrecorded cohort"}` });
+    }
+  }
+  const unnotedCitations: SupersessionAudit["unnotedCitations"] = [];
+  for (const c of g.claims.values()) {
+    for (const l of c.evidence) {
+      if (!l.result || !later.has(l.result) || l.applicability.superseded !== undefined) continue;
+      unnotedCitations.push({ claim: c.id, result: l.result, head: headOf(g, l.result) });
+    }
+  }
+  const heads = [...g.results.keys()].filter(r => typeof supersedesOf(g, r) === "string" && !later.has(r)).sort();
+  return { edges, heads, cycles, branches, cohortMismatches, unnotedCitations };
+}
+
+export type CrossTrialStaleness = { claim: string; result: string; head: string; trials: string[]; direction: EvidenceLine["direction"] };
+
+/**
+ * Claims that weigh several trials against each other and cite one of them at an earlier cut. A claim that sets
+ * OlympiA's 2021 overall survival beside monarchE's latest cut compares a trial at an early look with one at a mature
+ * one; the chain audit sees only that an earlier cut is cited, not that the comparison is uneven. Reported when the
+ * claim's results come from two or more trials, a cited result is superseded, and its latest cut is not cited.
+ */
+export function auditCrossTrialFreshness(g: ArgumentGraph): CrossTrialStaleness[] {
+  const out: CrossTrialStaleness[] = [];
+  for (const c of g.claims.values()) {
+    const lines = c.evidence.filter(l => l.result && g.results.has(l.result));
+    const trials = [...new Set(lines.flatMap(l => trialsOf(g, l.result!)))].sort();
+    if (trials.length < 2) continue;
+    const cited = new Set(lines.map(l => l.result!));
+    for (const l of lines) {
+      if (!g.supersededBy(l.result!)) continue;
+      const head = headOf(g, l.result!);
+      if (cited.has(head)) continue;
+      out.push({ claim: c.id, result: l.result!, head, trials, direction: l.direction });
+    }
+  }
+  return out;
+}
+
+export type ClosureGap = {
+  claim: string;
+  /** The positive line whose trial holds the stratum. */
+  cited: string;
+  /** The uncited stratum: same trial, endpoint, measure and arms; its interval includes no effect. */
+  stratum: string;
+  trials: string[];
+  interval: { lower: number; upper: number };
+};
+
+type Ratio = { kind?: string; measure?: string; groupBasis?: string; subgroup?: unknown; endpoint?: string; confidenceInterval?: { lower: number; upper: number } };
+
+/**
+ * The strata a positive effect claim leaves out. A claim that a drug lowered the hazard, citing a trial's whole
+ * population, is closed under its trial only if the trial's published strata whose intervals include no effect are
+ * cited too, for or against; otherwise the page shows the benefit and not where it was not seen. Reported for every
+ * effect claim with a supporting ratio whose interval lies below 1, and every result of the same trial (by the cohort
+ * registry), endpoint, measure and arms that is a subgroup, is the latest cut of its chain, has an interval crossing 1,
+ * is typed with a population lying within the positive line's, and is not cited by the claim.
+ */
+export function citeClosure(g: ArgumentGraph): ClosureGap[] {
+  const byTrial = new Map<string, string[]>();
+  for (const rid of g.results.keys()) for (const t of trialsOf(g, rid)) byTrial.set(t, [...(byTrial.get(t) ?? []), rid]);
+  const ratio = (rid: string) => g.results.get(rid)?.result as Ratio | undefined;
+  const endpointOf = (rid: string) => g.bindings.get(rid)?.endpoint ?? ratio(rid)?.endpoint?.toLowerCase().trim();
+  const arms = (rid: string) => {
+    const b = g.bindings.get(rid);
+    return b ? `${b.intervention.map(interventionKey).sort().join("+")}|${b.comparator.map(interventionKey).sort().join("+")}` : undefined;
+  };
+  const out: ClosureGap[] = [];
+  for (const c of g.claims.values()) {
+    if (c.kind !== "effect") continue;
+    const cited = new Set(c.evidence.flatMap(l => (l.result ? [l.result] : [])));
+    const seen = new Set<string>();
+    for (const l of c.evidence) {
+      if (l.direction !== "supports" || !l.result) continue;
+      const p = ratio(l.result);
+      if (p?.kind !== "relative-effect" || !p.confidenceInterval || p.confidenceInterval.upper >= 1) continue;
+      const trials = trialsOf(g, l.result);
+      for (const s of new Set(trials.flatMap(t => byTrial.get(t) ?? []))) {
+        if (cited.has(s) || seen.has(s) || g.supersededBy(s)) continue;
+        const r = ratio(s);
+        if (r?.kind !== "relative-effect" || r.measure !== p.measure || r.groupBasis !== "assigned-treatment" || !r.subgroup) continue;
+        const ci = r.confidenceInterval;
+        if (!ci || !(ci.lower < 1 && ci.upper > 1)) continue;
+        if (endpointOf(s) !== endpointOf(l.result)) continue;
+        const as = arms(s), ap = arms(l.result);
+        if (as !== undefined && ap !== undefined && as !== ap) continue;
+        // A stratum is a subgroup of the people the positive line counted: its population lies within that line's.
+        // A broader or sideways population (the trial's all-comers beside a PD-L1 50% line) is not one of its strata.
+        const pop = g.bindings.get(s)?.population, citedPop = g.bindings.get(l.result)?.population;
+        if (!pop || !citedPop || !within(pop, citedPop, g.cancerParents)) continue;
+        seen.add(s);
+        out.push({ claim: c.id, cited: l.result, stratum: s, trials: trials.filter(t => trialsOf(g, s).includes(t)), interval: { lower: ci.lower, upper: ci.upper } });
+      }
+    }
+  }
+  return out;
 }

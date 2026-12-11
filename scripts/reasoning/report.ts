@@ -7,7 +7,11 @@
  *   npx tsx scripts/reasoning/report.ts --stale         open defeaters, superseded cited cuts, and non-traceable inputs
  *   npx tsx scripts/reasoning/report.ts --decisions     structured decision models and their options' live standing
  *   npx tsx scripts/reasoning/report.ts --grade [prefix]  GRADE-style certainty tier per claim, with its downgrade ledger
- *   npx tsx scripts/reasoning/report.ts --freshness     corpus trial records that do not state the latest cut the graph cites
+ *   npx tsx scripts/reasoning/report.ts --freshness     corpus trial records that print a superseded cut or omit the latest cut's paper
+ *   npx tsx scripts/reasoning/report.ts --supersession  every supersedes chain: cycles, branches, cohort mismatches, unnoted citations
+ *   npx tsx scripts/reasoning/report.ts --cite-closure  uncited same-trial strata whose interval includes no effect, under a positive claim
+ *   npx tsx scripts/reasoning/report.ts --coverage      cells of a claim's people that no supporting line measured, read jointly
+ *   npx tsx scripts/reasoning/report.ts --stale-notes   applicability notes that name neither a live gap nor a live doubt
  *   npx tsx scripts/reasoning/report.ts --covariates <c1,c2,...>  claims whose estimates cannot be combined as they stand
  *   npx tsx scripts/reasoning/report.ts --json          the same as data, for a modeller's own tools
  */
@@ -68,8 +72,35 @@ if (args[0] === "--impact") {
   console.log(`\n${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(", ")}`);
 } else if (args[0] === "--freshness") {
   const rows = g.auditTrialFreshness(graph());
-  for (const r of rows) console.log(`${r.status.padEnd(7)} ${r.trial.padEnd(20)} ${r.latest}${r.latestYear ? ` (${r.latestYear})` : ""}: ${r.detail}`);
-  console.log(`\n${rows.length} trial record(s) behind the graph: ${rows.filter(r => r.status === "stale").length} stale, ${rows.filter(r => r.status === "silent").length} silent, across ${new Set(rows.map(r => r.trial)).size} trials`);
+  for (const r of rows) console.log(`${r.status.padEnd(18)} ${r.trial.padEnd(20)} ${r.latest}${r.latestPaper ? ` [${r.latestPaper}]` : ""}: ${r.detail}`);
+  const count = (s: string) => rows.filter(r => r.status === s).length;
+  console.log(`\n${rows.length} finding(s) across ${new Set(rows.map(r => r.trial)).size} trial records: ${count("stale-figures")} print a superseded figure, ${count("missing-head-paper")} omit the latest cut's paper`);
+} else if (args[0] === "--supersession") {
+  const a = g.auditSupersession();
+  console.log(`${a.edges} supersedes edge(s), ${a.heads.length} chain head(s)`);
+  for (const c of a.cycles) console.log(`  CYCLE    ${c.join(" -> ")}`);
+  for (const b of a.branches) console.log(`  BRANCH   ${b.earlier} <- ${b.later.join(", ")}`);
+  for (const m of a.cohortMismatches) console.log(`  COHORT   ${m.earlier} -> ${m.later}: ${m.detail}`);
+  for (const u of a.unnotedCitations) console.log(`  UNNOTED  ${u.claim} cites ${u.result} (latest ${u.head}) with no superseded note`);
+  for (const x of g.auditCrossTrialFreshness()) console.log(`  CROSS    ${x.claim} weighs ${x.result} (latest ${x.head}) across ${x.trials.join(", ")}`);
+} else if (args[0] === "--cite-closure") {
+  const rows = g.citeClosure();
+  for (const r of rows) console.log(`${r.claim}\n  cites ${r.cited}; uncited ${r.stratum} (${r.interval.lower}-${r.interval.upper})`);
+  console.log(`\n${rows.length} uncited stratum/strata under ${new Set(rows.map(r => r.claim)).size} positive claim(s)`);
+} else if (args[0] === "--coverage") {
+  let n = 0;
+  for (const c of g.claims.values()) {
+    const cells = g.coverageGaps(c);
+    if (!cells.length) continue;
+    n++;
+    console.log(`${c.id}: ${cells.length} unmeasured cell(s)`);
+    for (const cell of cells.slice(0, 8)) console.log(`  ${Object.entries(cell).map(([k, v]) => `${k}=${v}`).join(", ")}`);
+  }
+  console.log(`\n${n} claim(s) with people no supporting line measured`);
+} else if (args[0] === "--stale-notes") {
+  const rows = g.staleNotes();
+  for (const r of rows) console.log(`${r.claim.padEnd(58)} ${r.line} :: ${r.key}`);
+  console.log(`\n${rows.length} stale note(s) across ${new Set(rows.map(r => r.claim)).size} claim(s)`);
 } else if (args[0] === "--covariates") {
   const ids = (args[1] ?? "").split(",").filter(Boolean);
   if (ids.length < 2) { console.error("usage: --covariates <claim1,claim2,...>"); process.exit(1); }
@@ -86,7 +117,8 @@ if (args[0] === "--impact") {
     console.log(`\n## ${m.id}: ${m.title}\n  situation: ${describeSituation(m.situation)}`);
     for (const opt of evaluateDecision(g, m, m.situation)) {
       const f = opt.argumentsFor.length, a = opt.argumentsAgainst.length, u = opt.uncertainties.length;
-      console.log(`  - ${opt.label} (${opt.applies ? "applies broadly" : "subgroup-restricted"}): ${f} for, ${a} against, ${u} uncertainties${opt.openDefeaters.length ? `, open defeaters: ${opt.openDefeaters.join(", ")}` : ""}`);
+      const standing = opt.eligibility === "undetermined" ? `undetermined: needs ${opt.missingDimensions.join(", ")}` : opt.applies ? "applies broadly" : "subgroup-restricted";
+      console.log(`  - ${opt.label} (${standing}): ${f} for, ${a} against, ${u} uncertainties${opt.openDefeaters.length ? `, open defeaters: ${opt.openDefeaters.join(", ")}` : ""}`);
     }
   }
 } else if (args[0] === "--inputs" || args[0] === "--json") {

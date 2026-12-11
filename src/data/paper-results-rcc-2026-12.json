@@ -1,0 +1,1967 @@
+{
+ "34407342": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-dfs-hr-itt-2021",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.68,
+   "source": {
+    "section": "abstract",
+    "text": "At the prespecified interim analysis, the median time from randomization to the data-cutoff date was 24.1 months. Pembrolizumab therapy was associated with significantly longer disease-free survival than placebo (disease-free survival at 24 months, 77.3% vs. 68.1%; hazard ratio for recurrence or death, 0.68; 95% confidence interval [CI], 0.53 to 0.87; P = 0.002 [two-sided])."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.87
+   },
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.1,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "kn564-dfs-24m-itt-2021",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 77.3
+    },
+    {
+     "group": "Placebo",
+     "percent": 68.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the prespecified interim analysis, the median time from randomization to the data-cutoff date was 24.1 months. Pembrolizumab therapy was associated with significantly longer disease-free survival than placebo (disease-free survival at 24 months, 77.3% vs. 68.1%; hazard ratio for recurrence or death, 0.68; 95% confidence interval [CI], 0.53 to 0.87; P = 0.002 [two-sided])."
+   },
+   "analysis": "interim"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-os-hr-itt-2021",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.54,
+   "source": {
+    "section": "abstract",
+    "text": "The estimated percentage of patients who remained alive at 24 months was 96.6% in the pembrolizumab group and 93.5% in the placebo group (hazard ratio for death, 0.54; 95% CI, 0.30 to 0.96)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.96
+   },
+   "analysis": "interim"
+  }
+ ],
+ "38631003": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-os-hr-itt-2024",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.62,
+   "source": {
+    "section": "abstract",
+    "text": "As of September 15, 2023, the median follow-up was 57.2 months. The disease-free survival benefit was consistent with that in previous analyses (hazard ratio for recurrence or death, 0.72; 95% confidence interval [CI], 0.59 to 0.87). A significant improvement in overall survival was observed with pembrolizumab as compared with placebo (hazard ratio for death, 0.62; 95% CI, 0.44 to 0.87; P = 0.005)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.87
+   },
+   "analysis": "interim",
+   "supersedes": "kn564-os-hr-itt-2021",
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 57.2,
+    "unit": "months"
+   },
+   "context": {
+    "text": "Whether the results regarding overall survival from the third prespecified interim analysis of the trial would also favor pembrolizumab was uncertain.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-dfs-hr-itt-2024",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.72,
+   "source": {
+    "section": "abstract",
+    "text": "As of September 15, 2023, the median follow-up was 57.2 months. The disease-free survival benefit was consistent with that in previous analyses (hazard ratio for recurrence or death, 0.72; 95% confidence interval [CI], 0.59 to 0.87). A significant improvement in overall survival was observed with pembrolizumab as compared with placebo (hazard ratio for death, 0.62; 95% CI, 0.44 to 0.87; P = 0.005)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.87
+   },
+   "analysis": "interim",
+   "supersedes": "kn564-dfs-hr-itt-2021",
+   "followUp": {
+    "statistic": "median",
+    "value": 57.2,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "kn564-os-48m-itt-2024",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 91.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 86.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The estimated overall survival at 48 months was 91.2% in the pembrolizumab group, as compared with 86.0% in the placebo group; the benefit was consistent across key subgroups."
+   },
+   "analysis": "interim"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "kn564-serious-ae-2024",
+   "cohort": "kn564-safety",
+   "endpoint": "Serious adverse events of any cause",
+   "endpointType": "safety",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through the 57.2-month median follow-up",
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 20.7
+    },
+    {
+     "group": "Placebo",
+     "percent": 11.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab was associated with a higher incidence of serious adverse events of any cause (20.7%, vs. 11.5% with placebo) and of grade 3 or 4 adverse events related to pembrolizumab or placebo (18.6% vs. 1.2%)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "kn564-grade34-related-ae-2024",
+   "cohort": "kn564-safety",
+   "endpoint": "Grade 3 or 4 adverse events related to pembrolizumab or placebo",
+   "endpointType": "safety",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through the 57.2-month median follow-up",
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 18.6
+    },
+    {
+     "group": "Placebo",
+     "percent": 1.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab was associated with a higher incidence of serious adverse events of any cause (20.7%, vs. 11.5% with placebo) and of grade 3 or 4 adverse events related to pembrolizumab or placebo (18.6% vs. 1.2%)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "42648402": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-dfs-hr-itt-2026",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.71,
+   "source": {
+    "section": "abstract",
+    "text": "Median time from randomization to data cut-off (25 September 2024) was 70 months (range, 60-87). Pembrolizumab improved DFS versus placebo [hazard ratio (HR) 0.71, 95% confidence interval (CI) 0.59-0.86]; median DFS was not reached (NR) versus 68 months, and estimated 5-year DFS rates were 60.9% versus 52.2%, respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.86
+   },
+   "analysis": "interim",
+   "supersedes": "kn564-dfs-hr-itt-2024",
+   "followUp": {
+    "statistic": "median",
+    "value": 70,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 60,
+     "upper": 87
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "kn564-dfs-5y-itt-2026",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 60.9
+    },
+    {
+     "group": "Placebo",
+     "percent": 52.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median time from randomization to data cut-off (25 September 2024) was 70 months (range, 60-87). Pembrolizumab improved DFS versus placebo [hazard ratio (HR) 0.71, 95% confidence interval (CI) 0.59-0.86]; median DFS was not reached (NR) versus 68 months, and estimated 5-year DFS rates were 60.9% versus 52.2%, respectively."
+   },
+   "analysis": "interim",
+   "followUp": {
+    "statistic": "median",
+    "value": 70,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 60,
+     "upper": 87
+    }
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn564-os-hr-itt-2026",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.66,
+   "source": {
+    "section": "abstract",
+    "text": "OS was improved with pembrolizumab over placebo (HR 0.66, 95% CI 0.48-0.90); median OS was NR for both arms with an estimated 5-year OS rate of 87.7% and 82.3%, respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.9
+   },
+   "analysis": "interim",
+   "supersedes": "kn564-os-hr-itt-2024",
+   "context": {
+    "text": "We present results from the fourth prespecified interim analysis, with a minimum follow-up of 5 years.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "kn564-os-5y-itt-2026",
+   "cohort": "kn564-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with clear-cell renal-cell carcinoma at high risk for recurrence after nephrectomy, with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant pembrolizumab",
+     "percent": 87.7
+    },
+    {
+     "group": "Placebo",
+     "percent": 82.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "OS was improved with pembrolizumab over placebo (HR 0.66, 95% CI 0.48-0.90); median OS was NR for both arms with an estimated 5-year OS rate of 87.7% and 82.3%, respectively."
+   },
+   "analysis": "interim",
+   "context": {
+    "text": "We present results from the fourth prespecified interim analysis, with a minimum follow-up of 5 years.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "36099926": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "imm010-dfs-hr-itt-2022",
+   "cohort": "imm010-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with renal cell carcinoma with a clear cell or sarcomatoid component and increased risk of recurrence after nephrectomy with or without metastasectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant atezolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.93,
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (May 3, 2022), the median follow-up duration was 44·7 months (IQR 39·1-51·0). Median investigator-assessed disease-free survival was 57·2 months (95% CI 44·6 to not evaluable) with atezolizumab and 49·5 months (47·4 to not evaluable) with placebo (hazard ratio 0·93, 95% CI 0·75-1·15, p=0·50)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 1.15
+   },
+   "hypothesisTest": {
+    "pValue": 0.5,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.7,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 39.1,
+     "upper": 51.0
+    }
+   },
+   "context": {
+    "text": "After nephrectomy with or without metastasectomy, patients were randomly assigned (1:1) to receive atezolizumab (1200 mg) or placebo (both intravenous) once every 3 weeks for 16 cycles or 1 year.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "36774933": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm914a-dfs-hr-itt-2023",
+   "cohort": "cm914-part-a",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with localised clear cell renal cell carcinoma at high risk of relapse after radical or partial nephrectomy",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant nivolumab plus ipilimumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.92,
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 37·0 months (IQR 31·3-43·7), median disease-free survival was not reached in the nivolumab plus ipilimumab group and was 50·7 months (95% CI 48·1 to not estimable) in the placebo group (hazard ratio 0·92, 95% CI 0·71-1·19; p=0·53)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.19
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.53,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 37.0,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 31.3,
+     "upper": 43.7
+    }
+   },
+   "context": {
+    "text": "The primary endpoint was disease-free survival according to masked independent central review;",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "cm914a-grade3-5-ae-2023",
+   "cohort": "cm914-part-a",
+   "endpoint": "Grade 3 to 5 adverse events",
+   "endpointType": "safety",
+   "population": "Patients with localised clear cell renal cell carcinoma at high risk of relapse after radical or partial nephrectomy",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Adjuvant nivolumab plus ipilimumab",
+     "numerator": 155,
+     "denominator": 404
+    },
+    {
+     "group": "Placebo",
+     "numerator": 42,
+     "denominator": 407
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "155 (38%) of 404 patients who received nivolumab plus ipilimumab and 42 (10%) of 407 patients who received placebo had grade 3-5 adverse events."
+   }
+  }
+ ],
+ "39303200": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm914b-dfs-hr-itt-2025",
+   "cohort": "cm914-part-b",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival per blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Patients with localized renal cell carcinoma at high risk of postnephrectomy recurrence (part B, a population mutually exclusive with part A)",
+   "groupBasis": "assigned-treatment",
+   "group": "Adjuvant nivolumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.87,
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 27.0 months (range, 18.0-42.4), the primary end point of improved DFS per BICR with nivolumab versus placebo was not met (hazard ratio [HR], 0.87 [95% CI, 0.62 to 1.21]; P = .40); the median DFS was not reached in either arm, and 18-month DFS rates were 78.4% versus 75.4%."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 1.21
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.4,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 27.0,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 18.0,
+     "upper": 42.4
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm914b-dfs-18m-itt-2025",
+   "cohort": "cm914-part-b",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival per blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Patients with localized renal cell carcinoma at high risk of postnephrectomy recurrence (part B, a population mutually exclusive with part A)",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant nivolumab",
+     "percent": 78.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 75.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 27.0 months (range, 18.0-42.4), the primary end point of improved DFS per BICR with nivolumab versus placebo was not met (hazard ratio [HR], 0.87 [95% CI, 0.62 to 1.21]; P = .40); the median DFS was not reached in either arm, and 18-month DFS rates were 78.4% versus 75.4%."
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 27.0,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 18.0,
+     "upper": 42.4
+    }
+   }
+  }
+ ],
+ "29562145": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-ip-2018",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.63,
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "co-primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 25.2,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-os-18m-ip-2018",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 75,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70,
+      "upper": 78
+     }
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "co-primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 25.2,
+    "unit": "months"
+   }
+  }
+ ],
+ "39098455": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-itt-2024",
+   "cohort": "cm214-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.72,
+   "source": {
+    "section": "abstract",
+    "text": "With 8 years (99.1 months) of median follow-up, the hazard ratio [HR; 95% confidence interval (CI)] for OS with NIVO+IPI versus SUN was 0.72 (0.62-0.83) in ITT patients, 0.69 (0.59-0.81) in I/P patients, and 0.82 (0.60-1.13) in FAV patients."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.83
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 99.1,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-ip-2024",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.69,
+   "source": {
+    "section": "abstract",
+    "text": "With 8 years (99.1 months) of median follow-up, the hazard ratio [HR; 95% confidence interval (CI)] for OS with NIVO+IPI versus SUN was 0.72 (0.62-0.83) in ITT patients, 0.69 (0.59-0.81) in I/P patients, and 0.82 (0.60-1.13) in FAV patients."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.81
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "supersedes": "cm214-os-hr-ip-2018",
+   "followUp": {
+    "statistic": "median",
+    "value": 99.1,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-fav-2024",
+   "cohort": "cm214-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.82,
+   "source": {
+    "section": "abstract",
+    "text": "With 8 years (99.1 months) of median follow-up, the hazard ratio [HR; 95% confidence interval (CI)] for OS with NIVO+IPI versus SUN was 0.72 (0.62-0.83) in ITT patients, 0.69 (0.59-0.81) in I/P patients, and 0.82 (0.60-1.13) in FAV patients."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 1.13
+   },
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 99.1,
+    "unit": "months"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-pfs-90m-ip-2024",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival assessed by independent radiology review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 90,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 25.4
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 8.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "PFS probabilities at 90 months were 22.8% versus 10.8% (ITT), 25.4% versus 8.5% (I/P), and 12.7% versus 17.0% (FAV), respectively."
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "primary"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-pfs-90m-fav-2024",
+   "cohort": "cm214-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival assessed by independent radiology review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 90,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 12.7
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 17.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "PFS probabilities at 90 months were 22.8% versus 10.8% (ITT), 25.4% versus 8.5% (I/P), and 12.7% versus 17.0% (FAV), respectively."
+   },
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cm214-orr-fav-2024",
+   "cohort": "cm214-favorable",
+   "endpoint": "Objective response rate assessed by independent radiology review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At 8 years of median follow-up",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 29.6
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 51.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "ORR with NIVO+IPI versus SUN was 39.5% versus 33.0% (ITT), 42.4% versus 27.5% (I/P), and 29.6% versus 51.6% (FAV)."
+   }
+  }
+ ],
+ "41786248": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-itt-2026",
+   "cohort": "cm214-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.71,
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.82
+   },
+   "supersedes": "cm214-os-hr-itt-2024",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-ip-2026",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.69,
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.81
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "supersedes": "cm214-os-hr-ip-2024",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm214-os-hr-fav-2026",
+   "cohort": "cm214-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.8,
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 1.09
+   },
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "analysis": "exploratory",
+   "supersedes": "cm214-os-hr-fav-2024",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-os-108m-itt-2026",
+   "cohort": "cm214-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 108,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 31.4
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 19.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-os-108m-ip-2026",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 108,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 30.2
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 18.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-os-108m-fav-2026",
+   "cohort": "cm214-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 108,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 35.3
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 21.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years), the hazard ratio (95% confidence interval) for OS with NIVO + IPI versus SUN was 0.71 (0.62-0.82) in intention-to-treat patients, 0.69 (0.59-0.81) in intermediate/poor-risk patients, and 0.80 (0.59-1.09) in favorable-risk patients; 108-month OS probabilities were 31.4% versus 19.5%, 30.2% versus 18.7%, and 35.3% versus 21.8%, respectively."
+   },
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-pfs-96m-ip-2026",
+   "cohort": "cm214-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival assessed by independent radiology review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 96,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 25.4
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 8.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival probabilities at 96 months were 22.7% versus 9.0% (intention-to-treat), 25.4% versus 8.5% (intermediate/poor risk), and 12.5% versus 11.3% (favorable risk)."
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, a coprimary population stratified at randomization",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   },
+   "context": {
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years)",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm214-pfs-96m-fav-2026",
+   "cohort": "cm214-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival assessed by independent radiology review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 96,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 12.5
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 11.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival probabilities at 96 months were 22.7% versus 9.0% (intention-to-treat), 25.4% versus 8.5% (intermediate/poor risk), and 12.5% versus 11.3% (favorable risk)."
+   },
+   "subgroup": {
+    "definition": "IMDC favorable risk, reported as an exploratory population",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "years",
+    "spread": {
+     "type": "range",
+     "lower": 8.6,
+     "upper": 9.9
+    }
+   },
+   "context": {
+    "text": "With a median (range) follow-up of 9.3 years (8.6-9.9 years)",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cm214-grade34-trae-2026",
+   "cohort": "cm214-itt",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through 9.3 years of median follow-up",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 48.6
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 64.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Incidence of any-grade (grade 3-4) treatment-related adverse events (AEs) was 94.1% (48.6%) with NIVO + IPI versus 97.6% (64.1%) with SUN."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "30779529": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn426-os-hr-itt-2019",
+   "cohort": "kn426-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus axitinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.53,
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 12.8 months, the estimated percentage of patients who were alive at 12 months was 89.9% in the pembrolizumab-axitinib group and 78.3% in the sunitinib group (hazard ratio for death, 0.53; 95% confidence interval [CI], 0.38 to 0.74; P<0.0001)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.74
+   },
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.8,
+    "unit": "months"
+   },
+   "context": {
+    "text": "All reported results are from the protocol-specified first interim analysis.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "33284113": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn426-os-hr-itt-2020",
+   "cohort": "kn426-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus axitinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.68,
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 30·6 months (IQR 27·2-34·2), continued clinical benefit was observed with pembrolizumab plus axitinib over sunitinib in terms of overall survival (median not reached with pembrolizumab and axitinib vs 35·7 months [95% CI 33·3-not reached] with sunitinib); hazard ratio [HR] 0·68 [95% CI 0·55-0·85], p=0·0003)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.85
+   },
+   "supersedes": "kn426-os-hr-itt-2019",
+   "hypothesisTest": {
+    "pValue": 0.0003,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 30.6,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 27.2,
+     "upper": 34.2
+    }
+   },
+   "context": {
+    "text": "Since the primary endpoints were met at the first interim analysis, updated data are reported with nominal p values.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "37500340": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn426-os-hr-itt-2023",
+   "cohort": "kn426-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus axitinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.73,
+   "source": {
+    "section": "abstract",
+    "text": "The median study follow-up was 43 (range, 36-51) mo. Benefit with pembrolizumab plus axitinib versus sunitinib was maintained for OS (hazard ratio [HR], 0.73 [95% confidence interval {CI}, 0.60-0.88])"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 0.88
+   },
+   "supersedes": "kn426-os-hr-itt-2020",
+   "followUp": {
+    "statistic": "median",
+    "value": 43,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 36,
+     "upper": 51
+    }
+   },
+   "context": {
+    "text": "We report results of the final protocol-prespecified analysis of KEYNOTE-426.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "40750932": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "kn426-os-hr-itt-2025",
+   "cohort": "kn426-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus axitinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.84,
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab plus axitinib showed sustained benefits in OS (hazard ratio: 0.84; 95% confidence interval: 0.71-0.99), PFS (hazard ratio: 0.69; 95% confidence interval: 0.59-0.81) and ORR (60.6% versus 39.6%) compared to sunitinib."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 0.99
+   },
+   "supersedes": "kn426-os-hr-itt-2023",
+   "context": {
+    "text": "we performed efficacy and prespecified exploratory biomarker analyses from KEYNOTE-426 with ≥5 years of follow-up.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "33657295": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-itt-2021",
+   "cohort": "cm9er-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.6,
+   "source": {
+    "section": "abstract",
+    "text": "The probability of overall survival at 12 months was 85.7% (95% CI, 81.3 to 89.1) with nivolumab plus cabozantinib and 75.6% (95% CI, 70.5 to 80.0) with sunitinib (hazard ratio for death, 0.60; 98.89% CI, 0.40 to 0.89; P = 0.001)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 98.89,
+    "lower": 0.4,
+    "upper": 0.89
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 18.1,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At a median follow-up of 18.1 months for overall survival, the median progression-free survival was 16.6 months (95% confidence interval [CI], 12.5 to 24.9) with nivolumab plus cabozantinib and 8.3 months (95% CI, 7.0 to 9.7) with sunitinib (hazard ratio for disease progression or death, 0.51; 95% CI, 0.41 to 0.64; P<0.001).",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "35688173": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-itt-2022",
+   "cohort": "cm9er-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.7,
+   "source": {
+    "section": "abstract",
+    "text": "With an extended follow-up (data cutoff of June 24, 2021; median 32·9 months [IQR 30·4-35·9]), median overall survival was 37·7 months (95% CI 35·5-not estimable) in the nivolumab plus cabozantinib group and 34·3 months (29·0-not estimable) in the sunitinib group (hazard ratio [HR] 0·70 [95% CI 0·55-0·90], p=0·0043)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.9
+   },
+   "supersedes": "cm9er-os-hr-itt-2021",
+   "hypothesisTest": {
+    "pValue": 0.0043,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32.9,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 30.4,
+     "upper": 35.9
+    }
+   },
+   "context": {
+    "text": "Overall survival was a secondary endpoint (reported here as the preplanned final analysis according to the protocol).",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "38642472": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-itt-2024",
+   "cohort": "cm9er-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.7,
+   "source": {
+    "section": "abstract",
+    "text": "median OS favoured NIVO + CABO versus SUN (49.5 versus 35.5 months; HR 0.70; 95% CI 0.56-0.87)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.87
+   },
+   "supersedes": "cm9er-os-hr-itt-2022",
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-int-2024",
+   "cohort": "cm9er-imdc-intermediate",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, intermediate IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.75,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in OS was also seen across intermediate [HR 0.75 (0.56-1.00)], poor [HR 0.46 (0.30-0.72)] and combined intermediate/poor [HR 0.65 (0.51-0.83)] IMDC risk groups; no difference in OS outcomes was observed in the favourable-risk group [HR 1.07 (0.63-1.79); Figure 2].",
+    "location": "Results, overall survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.0
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-poor-2024",
+   "cohort": "cm9er-imdc-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.46,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in OS was also seen across intermediate [HR 0.75 (0.56-1.00)], poor [HR 0.46 (0.30-0.72)] and combined intermediate/poor [HR 0.65 (0.51-0.83)] IMDC risk groups; no difference in OS outcomes was observed in the favourable-risk group [HR 1.07 (0.63-1.79); Figure 2].",
+    "location": "Results, overall survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.72
+   },
+   "subgroup": {
+    "definition": "IMDC poor risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-ip-2024",
+   "cohort": "cm9er-imdc-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.65,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in OS was also seen across intermediate [HR 0.75 (0.56-1.00)], poor [HR 0.46 (0.30-0.72)] and combined intermediate/poor [HR 0.65 (0.51-0.83)] IMDC risk groups; no difference in OS outcomes was observed in the favourable-risk group [HR 1.07 (0.63-1.79); Figure 2].",
+    "location": "Results, overall survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.83
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-fav-2024",
+   "cohort": "cm9er-imdc-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 1.07,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in OS was also seen across intermediate [HR 0.75 (0.56-1.00)], poor [HR 0.46 (0.30-0.72)] and combined intermediate/poor [HR 0.65 (0.51-0.83)] IMDC risk groups; no difference in OS outcomes was observed in the favourable-risk group [HR 1.07 (0.63-1.79); Figure 2].",
+    "location": "Results, overall survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 1.79
+   },
+   "subgroup": {
+    "definition": "IMDC favourable risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-pfs-hr-ip-2024",
+   "cohort": "cm9er-imdc-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival per blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.56,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in PFS outcomes was also seen across intermediate [HR 0.63 (95% CI 0.49-0.80)], poor [HR 0.37 (95% CI 0.24-0.57)] and intermediate/poor [HR 0.56 (95% CI 0.46-0.69)] combined IMDC risk groups, with a trend towards favouring NIVO + CABO with the favourable-risk group [HR 0.72 (95% CI 0.49-1.05); Figure 1].",
+    "location": "Results, progression-free survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.69
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-pfs-hr-fav-2024",
+   "cohort": "cm9er-imdc-favorable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival per blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups, favorable IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.72,
+   "source": {
+    "section": "full-text",
+    "text": "An improvement in PFS outcomes was also seen across intermediate [HR 0.63 (95% CI 0.49-0.80)], poor [HR 0.37 (95% CI 0.24-0.57)] and intermediate/poor [HR 0.56 (95% CI 0.46-0.69)] combined IMDC risk groups, with a trend towards favouring NIVO + CABO with the favourable-risk group [HR 0.72 (95% CI 0.49-1.05); Figure 1].",
+    "location": "Results, progression-free survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 1.05
+   },
+   "subgroup": {
+    "definition": "IMDC favourable risk, an additional subgroup analysis",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 44.0,
+    "unit": "months"
+   },
+   "context": {
+    "text": "We report updated efficacy and safety after 44.0 months of median survival follow-up in intent-to-treat (ITT) patients and additional subgroup analyses, including outcomes by International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) prognostic risk score.",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "40998092": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cm9er-os-hr-itt-2026",
+   "cohort": "cm9er-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Nivolumab plus cabozantinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.79,
+   "source": {
+    "section": "abstract",
+    "text": "OS favored NIVO+CABO versus SUN (HR 0.79, 95% CI 0.65-0.96). Median OS was 46.5 versus 35.5 months, respectively; 60-month OS rates were 40.9% versus 35.4%."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.96
+   },
+   "supersedes": "cm9er-os-hr-itt-2024",
+   "followUp": {
+    "statistic": "median",
+    "value": 67.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 60.2,
+     "upper": 80.2
+    }
+   },
+   "context": {
+    "text": "Median (range) follow-up was 5.6 years [67.6 (60.2-80.2) months].",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "cm9er-os-60m-itt-2026",
+   "cohort": "cm9er-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus cabozantinib",
+     "percent": 40.9
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 35.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "OS favored NIVO+CABO versus SUN (HR 0.79, 95% CI 0.65-0.96). Median OS was 46.5 versus 35.5 months, respectively; 60-month OS rates were 40.9% versus 35.4%."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 67.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 60.2,
+     "upper": 80.2
+    }
+   },
+   "context": {
+    "text": "Median (range) follow-up was 5.6 years [67.6 (60.2-80.2) months].",
+    "location": "Abstract"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cm9er-grade34-trae-2026",
+   "cohort": "cm9er-itt",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Adults with previously untreated advanced clear-cell renal-cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Through 5.6 years of median follow-up",
+   "groups": [
+    {
+     "group": "Nivolumab plus cabozantinib",
+     "percent": 67.8
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 55.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In all treated patients (n = 320 each arm), any-grade (grade 3-4) treatment-related adverse events occurred in 97.5% (67.8%) versus 93.1% (55.0%) with NIVO+CABO versus SUN, respectively."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "33616314": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "clear-os-hr-itt-2021",
+   "cohort": "clear-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced renal cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Lenvatinib plus pembrolizumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.66,
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was longer with lenvatinib plus pembrolizumab than with sunitinib (hazard ratio for death, 0.66; 95% CI, 0.49 to 0.88; P = 0.005)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.88
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   }
+  }
+ ],
+ "38227898": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "clear-os-hr-itt-2024",
+   "cohort": "clear-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced renal cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "group": "Lenvatinib plus pembrolizumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.79,
+   "source": {
+    "section": "abstract",
+    "text": "At this data cutoff date (July 31, 2022), the OS hazard ratio (HR) was 0.79 (95% CI, 0.63 to 0.99). The median OS (95% CI) was 53.7 months (95% CI, 48.7 to not estimable [NE]) with lenvatinib plus pembrolizumab versus 54.3 months (95% CI, 40.9 to NE) with sunitinib; 36-month OS rates (95% CI) were 66.4% (95% CI, 61.1 to 71.2) and 60.2% (95% CI, 54.6 to 65.2), respectively."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.99
+   },
+   "supersedes": "clear-os-hr-itt-2021",
+   "maturity": {
+    "final": true
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "clear-os-36m-itt-2024",
+   "cohort": "clear-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced renal cell carcinoma, all IMDC risk groups",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Lenvatinib plus pembrolizumab",
+     "percent": 66.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 61.1,
+      "upper": 71.2
+     }
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 60.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54.6,
+      "upper": 65.2
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At this data cutoff date (July 31, 2022), the OS hazard ratio (HR) was 0.79 (95% CI, 0.63 to 0.99). The median OS (95% CI) was 53.7 months (95% CI, 48.7 to not estimable [NE]) with lenvatinib plus pembrolizumab versus 54.3 months (95% CI, 40.9 to NE) with sunitinib; 36-month OS rates (95% CI) were 66.4% (95% CI, 61.1 to 71.2) and 60.2% (95% CI, 54.6 to 65.2), respectively."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "clear-os-hr-ip-2024",
+   "cohort": "clear-imdc-intermediate-poor",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with previously untreated advanced renal cell carcinoma, all IMDC risk groups, intermediate or poor IMDC risk",
+   "groupBasis": "assigned-treatment",
+   "group": "Lenvatinib plus pembrolizumab",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.74,
+   "source": {
+    "section": "full-text",
+    "text": "Lenvatinib plus pembrolizumab improved OS compared with sunitinib in both the intermediate- plus poor-risk IMDC (HR, 0.74 [95% CI, 0.57 to 0.96]; Fig 2A) and MSKCC (HR, 0.77 [95% CI, 0.60 to 0.99]) subgroups. OS was similar in the favorable-risk group; however, there were a low number of events in this subgroup and these analyses were not powered to detect such differences (Fig 2A; Data Supplement, Figs S4A and S5).",
+    "location": "Results, overall survival"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.96
+   },
+   "subgroup": {
+    "definition": "IMDC intermediate or poor risk; IMDC risk was not a stratification factor and its data were derived programmatically",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomized patients"
+   },
+   "context": {
+    "text": "Analyses presented are descriptive and noninferential; P values are nominal.",
+    "location": "Methods, statistical analysis"
+   }
+  }
+ ]
+}

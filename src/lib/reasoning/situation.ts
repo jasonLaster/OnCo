@@ -181,6 +181,14 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  /*
+   * Added for renal cell carcinoma (src/data/reasoning/rcc-treatment). First-line trials report the same comparison
+   * separately by IMDC risk group, and the adjuvant trials differ in which histologies they admitted.
+   */
+  /** IMDC (Heng) prognostic group at the start of first-line systemic treatment: no, one or two, or three or more risk factors. */
+  imdcRisk: ["favorable", "intermediate", "poor"],
+  /** Histology of the tumour: clear-cell, or any other (papillary, chromophobe, unclassified), which the first-line and adjuvant trials largely excluded. */
+  rccHistology: ["clear-cell", "non-clear-cell"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

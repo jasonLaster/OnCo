@@ -103,6 +103,17 @@ export const capecitabineClaims: ClaimInput[] = [
     ],
   },
   {
+    id: "capecitabine-hand-foot-syndrome-create-x",
+    statement: "In CREATE-X, hand-foot syndrome, the most common adverse reaction to capecitabine, occurred in 73.4% of the patients in the capecitabine group; the abstract gives neither its grade nor its timing, the figure is for the whole trial and not for triple-negative disease alone, and CREATE-X predates neoadjuvant immunotherapy, so it says nothing of tolerance beside pembrolizumab.",
+    kind: "safety",
+    situation: RESIDUAL_WITHOUT_IO,
+    intervention: ["capecitabine"],
+    evidence: [
+      { result: "create-x-hand-foot-syndrome-capecitabine", direction: "supports", inference: "rate-description",
+        applicability: { receptorStatus: "CREATE-X randomized patients with HER2-negative disease, hormone receptor-positive included; the rate is for the capecitabine group and is not split by receptor status.", clinicalStage: STAGE_NOTE } },
+    ],
+  },
+  {
     id: "capecitabine-plus-pembrolizumab-toxicity",
     statement: "Adding capecitabine to adjuvant pembrolizumab was associated with about twice the rate of stopping for toxicity in Neo-Real (11.2% against 5.7%), and in a single-centre series capecitabine was stopped in 9.1% of patients given it alongside pembrolizumab and in none given it afterwards.",
     kind: "safety",

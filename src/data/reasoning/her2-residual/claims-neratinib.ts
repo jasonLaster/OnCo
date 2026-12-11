@@ -34,6 +34,23 @@ export const neratinibClaims: ClaimInput[] = [
     ],
   },
   {
+    id: "her2-neratinib-os-residual-and-whole-trial",
+    statement: "Neratinib's survival estimate in residual disease is a descriptive subset of 295 ExteNET patients (overall survival hazard ratio 0.47, 95% CI 0.23 to 0.92), while across the whole trial 8-year overall survival was 90.1% with neratinib and 90.2% with placebo (hazard ratio 0.95, 95% CI 0.75 to 1.21).",
+    kind: "effect",
+    situation: RESIDUAL_HER2_HR_POSITIVE_AFTER_TRASTUZUMAB,
+    outcome: { endpoint: "overall-survival" },
+    intervention: ["neratinib"],
+    evidence: [
+      { result: "extenet-os-hr-hrpos-1y-residual", direction: "supports", inference: "randomized-subgroup",
+        applicability: { neoadjuvantHer2Therapy: NEOADJUVANT_HER2, subgroup: SUBSET,
+          imprecise: "The interval runs from a large reduction to a small one in 295 patients." } },
+      { result: "extenet-os-hr-itt", direction: "disputes", inference: "randomized-comparison",
+        applicability: { hormoneReceptor: WHOLE_TRIAL_HR, pathologicResponse: WHOLE_TRIAL_RESPONSE, neoadjuvantHer2Therapy: NEOADJUVANT_HER2,
+          imprecise: "The interval spans 0.75 to 1.21: it shows no survival difference across the trial and does not exclude one." },
+        overlapNote: SAME_TRIAL },
+    ],
+  },
+  {
     id: "her2-neratinib-after-tdm1",
     statement: "After T-DM1, neratinib's benefit is borrowed from ExteNET, whose patients had trastuzumab after surgery, and in residual disease its invasive disease-free survival estimate (hazard ratio 0.60) does not exclude no effect.",
     kind: "translation",

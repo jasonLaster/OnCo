@@ -9,6 +9,7 @@ import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from
 import { breastSurgery } from "./breast-surgery";
 import { her2Residual } from "./her2-residual";
 import { nsclcResected } from "./nsclc-resected";
+import { metastaticHrpos } from "./metastatic-hrpos";
 import { hrPositiveCdk46 } from "./hr-positive-cdk46";
 import { metastaticTnbc } from "./metastatic-tnbc";
 import { tnbcResidual } from "./tnbc-residual";
@@ -26,7 +27,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
  * holds them to the rules.
  */
 const slices = [
-  tnbcResidual, metastaticTnbc, her2Residual, nsclcResected, hrPositiveCdk46,
+  tnbcResidual, metastaticTnbc, her2Residual, nsclcResected, hrPositiveCdk46, metastaticHrpos,
   { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
   rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance, incidentalGallbladder,
 ];

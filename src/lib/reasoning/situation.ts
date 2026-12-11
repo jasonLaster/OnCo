@@ -180,6 +180,12 @@ export const DIMENSIONS = {
   gallbladderOperation: ["after-cholecystectomy", "after-definitive-resection"],
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
+  // Metastatic HR-positive breast cancer. Leave untested or inconclusive results open.
+  esr1Mutation: ["mutated", "wild-type"],
+  /** PIK3CA takes precedence when alterations coexist. AKT1 or PTEN alone cannot select the SOLAR-1 cohort. */
+  pi3kAktPten: ["pik3ca-mutated", "akt1-or-pten-without-pik3ca", "unaltered"],
+  /** Within IHC 0, ultralow requires membrane staining. An unspecified IHC 0 cannot assign either category. */
+  her2LowStatus: ["her2-low", "her2-ultralow", "her2-zero"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
   // Metastatic TNBC. Combined positive score includes immune cells, unlike lung tumour-cell staining.
   pdl1Cps: ["below-10", "10-or-more"],

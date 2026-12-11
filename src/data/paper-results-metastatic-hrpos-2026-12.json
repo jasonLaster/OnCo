@@ -1,0 +1,644 @@
+{
+ "35263519": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-ml2-os",
+   "cohort": "mhrpos-ml2",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MONALEESA-2, postmenopausal women starting treatment for HR-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Ribociclib plus letrozole",
+   "referenceGroup": "Placebo plus letrozole",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.93
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 63.9 months (95% confidence interval [CI], 52.4 to 71.0) with ribociclib plus letrozole and 51.4 months (95% CI, 47.2 to 59.7) with placebo plus letrozole (hazard ratio for death, 0.76; 95% CI, 0.63 to 0.93; two-sided P = 0.008)."
+   }
+  }
+ ],
+ "30675515": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-m3-pfs",
+   "cohort": "mhrpos-m3",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MONARCH 3, postmenopausal women without previous systemic treatment for HR-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Placebo plus a nonsteroidal aromatase inhibitor",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.418,
+    "upper": 0.698
+   },
+   "analysis": "primary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The abemaciclib arm had a significantly longer median PFS than the placebo arm (28.18 versus 14.76 months; hazard ratio [95% confidence interval], 0.540 [0.418-0.698]; p = .000002)."
+   },
+   "context": {
+    "text": "MONARCH 3 is a randomized, phase III, double-blind study of abemaciclib/placebo (150 mg twice daily, continuous) plus nonsteroidal AI (1 mg anastrozole or 2.5 mg letrozole, daily)."
+   }
+  }
+ ],
+ "38729566": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-m3-os",
+   "cohort": "mhrpos-m3",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MONARCH 3, postmenopausal women without previous systemic treatment for HR-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Placebo plus a nonsteroidal aromatase inhibitor",
+   "estimate": 0.804,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.637,
+    "upper": 1.015
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 8.1 years, there were 198 OS events (60.4%) in the abemaciclib arm and 116 (70.3%) in the placebo arm (hazard ratio, 0.804; 95% confidence interval 0.637-1.015; P = 0.0664, non-significant). Median OS was 66.8 versus 53.7 months for abemaciclib versus placebo."
+   },
+   "context": {
+    "text": "MONARCH 3 is a randomized, double-blind, phase III study of abemaciclib plus NSAI (anastrozole or letrozole) versus placebo plus NSAI in postmenopausal women with HR+, HER2- ABC without prior systemic therapy in the advanced setting."
+   }
+  }
+ ],
+ "30632023": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-pal2-pfs",
+   "cohort": "mhrpos-pal2",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "PALOMA-2, postmenopausal women without previous systemic treatment for ER-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus letrozole",
+   "referenceGroup": "Placebo plus letrozole",
+   "estimate": 0.563,
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of approximately 38 months, median PFS was 27.6 months for palbociclib-letrozole (n = 444) and 14.5 months for placebo-letrozole (n = 222) (HR 0.563; 1-sided P < 0.0001)."
+   }
+  }
+ ],
+ "38252901": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-pal2-os",
+   "cohort": "mhrpos-pal2",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PALOMA-2, postmenopausal women without previous systemic treatment for ER-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus letrozole",
+   "referenceGroup": "Placebo plus letrozole",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.18
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The median OS was 53.9 months (95% CI, 49.8 to 60.8) with palbociclib plus letrozole versus 51.2 months (95% CI, 43.7 to 58.9) with placebo plus letrozole (hazard ratio [HR], 0.96 [95% CI, 0.78 to 1.18]; stratified one-sided P = .34). An imbalance in the number of patients with unknown survival outcome between the treatment arms (13.3% v 21.2%, respectively) limited interpretation of OS results."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-pal2-recovered-os",
+   "cohort": "mhrpos-pal2",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "PALOMA-2, postmenopausal women without previous systemic treatment for ER-positive, HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "group": "Palbociclib plus letrozole",
+   "referenceGroup": "Placebo plus letrozole",
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.12
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With recovered survival data, the median OS was 53.8 (95% CI, 49.8 to 59.2) versus 49.8 months (95% CI, 42.3 to 56.4), respectively (HR, 0.92 [95% CI, 0.76 to 1.12]; one-sided P = .21)."
+   }
+  }
+ ],
+ "35584336": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-emerald-pfs",
+   "cohort": "mhrpos-emerald-esr1",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "EMERALD, ER-positive, HER2-negative advanced disease with detectable ESR1 mutation after endocrine therapy and a CDK4/6 inhibitor",
+   "groupBasis": "assigned-treatment",
+   "group": "Elacestrant",
+   "referenceGroup": "Standard endocrine monotherapy",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 0.77
+   },
+   "subgroup": {
+    "definition": "Detectable ESR1 mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-emerald",
+    "prespecified": true
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "PFS was prolonged in all patients (hazard ratio = 0.70; 95% CI, 0.55 to 0.88; P = .002) and patients with ESR1 mutation (hazard ratio = 0.55; 95% CI, 0.39 to 0.77; P = .0005)."
+   }
+  }
+ ],
+ "37256976": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-capi-pfs",
+   "cohort": "mhrpos-capi-altered",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CAPItello-291, HR-positive, HER2-negative advanced disease with a PIK3CA, AKT1 or PTEN alteration after an aromatase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "group": "Capivasertib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.65
+   },
+   "subgroup": {
+    "definition": "PIK3CA, AKT1 or PTEN alteration",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-capi",
+    "prespecified": true
+   },
+   "analysis": "co-primary",
+   "context": {
+    "text": "Overall, 708 patients underwent randomization; 289 patients (40.8%) had AKT pathway alterations, and 489 (69.1%) had received a CDK4/6 inhibitor previously for advanced breast cancer."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the AKT pathway-altered population, the median progression-free survival was 7.3 months in the capivasertib-fulvestrant group, as compared with 3.1 months in the placebo-fulvestrant group (hazard ratio, 0.50; 95% CI, 0.38 to 0.65; P<0.001)."
+   }
+  }
+ ],
+ "31091374": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-solar-pfs",
+   "cohort": "mhrpos-solar-mut",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "SOLAR-1, HR-positive, HER2-negative advanced disease with a tumour PIK3CA mutation after endocrine therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Alpelisib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.85
+   },
+   "subgroup": {
+    "definition": "Tumour-tissue PIK3CA mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-solar",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "In the cohort of patients with PIK3CA-mutated cancer, progression-free survival at a median follow-up of 20 months was 11.0 months (95% confidence interval [CI], 7.5 to 14.5) in the alpelisib-fulvestrant group, as compared with 5.7 months (95% CI, 3.7 to 7.4) in the placebo-fulvestrant group (hazard ratio for progression or death, 0.65; 95% CI, 0.50 to 0.85; P<0.001); in the cohort without PIK3CA-mutated cancer, the hazard ratio was 0.85 (95% CI, 0.58 to 1.25; posterior probability of hazard ratio <1.00, 79.4%)."
+   }
+  }
+ ],
+ "33246021": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-solar-os",
+   "cohort": "mhrpos-solar-mut",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "SOLAR-1, HR-positive, HER2-negative advanced disease with a tumour PIK3CA mutation after endocrine therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Alpelisib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.15
+   },
+   "subgroup": {
+    "definition": "Tumour-tissue PIK3CA mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-solar",
+    "prespecified": true
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the PIK3CA-mutated cohort (n = 341), median OS [95% confidence interval (CI)] was 39.3 months (34.1-44.9) for alpelisib-fulvestrant and 31.4 months (26.8-41.3) for placebo-fulvestrant [hazard ratio (HR) = 0.86 (95% CI, 0.64-1.15; P = 0.15)]. OS results did not cross the prespecified efficacy boundary."
+   }
+  }
+ ],
+ "39693591": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-post-pfs-primary",
+   "cohort": "mhrpos-post",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "postMONARCH, progression on initial CDK4/6 inhibition plus an aromatase inhibitor for advanced disease or recurrence on or after adjuvant CDK4/6 inhibition plus endocrine therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.95
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "At the primary analysis (258 events), the hazard ratio (HR) was 0.73 (95% CI, 0.57 to 0.95; nominal P = .017), with median PFS 6.0 (95% CI, 5.6 to 8.6) versus 5.3 (95% CI, 3.7 to 5.6) months and 6-month PFS rates of 50% and 37% in the abemaciclib + fulvestrant and placebo + fulvestrant arms, respectively."
+   }
+  }
+ ],
+ "42926108": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-post-pfs",
+   "cohort": "mhrpos-post",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "postMONARCH, progression on initial CDK4/6 inhibition plus an aromatase inhibitor for advanced disease or recurrence on or after adjuvant CDK4/6 inhibition plus endocrine therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 0.99
+   },
+   "supersedes": "mhrpos-post-pfs-primary",
+   "source": {
+    "section": "abstract",
+    "text": "Updated PFS was consistent with the primary analysis (HR 0.78, 95% CI 0.62-0.99, nominal P = 0.039)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-post-os",
+   "cohort": "mhrpos-post",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "postMONARCH, progression on initial CDK4/6 inhibition plus an aromatase inhibitor for advanced disease or recurrence on or after adjuvant CDK4/6 inhibition plus endocrine therapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Abemaciclib plus fulvestrant",
+   "referenceGroup": "Placebo plus fulvestrant",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 1.06
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was 32.1 months with abemaciclib plus fulvestrant versus 24.6 months with placebo plus fulvestrant (HR 0.80, 95% CI 0.60-1.06, P = 0.11, boundary for significance not reached)."
+   }
+  }
+ ],
+ "35665782": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-db04-pfs",
+   "cohort": "mhrpos-db04-hr",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Breast04, hormone receptor-positive cohort with HER2-low metastatic breast cancer after chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.51,
+   "subgroup": {
+    "definition": "Hormone receptor-positive at randomisation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-db04",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the hormone receptor-positive cohort, the median progression-free survival was 10.1 months in the trastuzumab deruxtecan group and 5.4 months in the physician's choice group (hazard ratio for disease progression or death, 0.51; P<0.001), and overall survival was 23.9 months and 17.5 months, respectively (hazard ratio for death, 0.64; P = 0.003)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-db04-os-primary",
+   "cohort": "mhrpos-db04-hr",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Breast04, hormone receptor-positive cohort with HER2-low metastatic breast cancer after chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.64,
+   "subgroup": {
+    "definition": "Hormone receptor-positive at randomisation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-db04",
+    "prespecified": true
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the hormone receptor-positive cohort, the median progression-free survival was 10.1 months in the trastuzumab deruxtecan group and 5.4 months in the physician's choice group (hazard ratio for disease progression or death, 0.51; P<0.001), and overall survival was 23.9 months and 17.5 months, respectively (hazard ratio for death, 0.64; P = 0.003)."
+   }
+  }
+ ],
+ "41062831": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-db04-os",
+   "cohort": "mhrpos-db04-hr",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Breast04, hormone receptor-positive cohort with HER2-low metastatic breast cancer after chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.87
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive at randomisation",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-db04",
+    "prespecified": true
+   },
+   "supersedes": "mhrpos-db04-os-primary",
+   "source": {
+    "section": "abstract",
+    "text": "For the hormone receptor-positive cohort, median OS was 23.9 and 17.6 months for T-DXd and TPC, respectively (hazard ratio 0.69; 95% confidence interval 0.55-0.87)."
+   }
+  }
+ ],
+ "39282896": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-db06-low-pfs",
+   "cohort": "mhrpos-db06-low",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Breast06, HR-positive HER2-low disease after endocrine therapy without previous metastatic chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.75
+   },
+   "subgroup": {
+    "definition": "HER2-low",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-db06",
+    "prespecified": true
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Among the patients with HER2-low disease, the median progression-free survival was 13.2 months (95% confidence interval [CI], 11.4 to 15.2) in the trastuzumab deruxtecan group and 8.1 months (95% CI, 7.0 to 9.0) in the chemotherapy group (hazard ratio for disease progression or death, 0.62; 95% CI, 0.52 to 0.75; P<0.001); the results were consistent in the exploratory HER2-ultralow population."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-db06-ultralow-pfs",
+   "cohort": "mhrpos-db06-ultralow",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Breast06, HR-positive HER2-ultralow disease after endocrine therapy without previous metastatic chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 1.17
+   },
+   "subgroup": {
+    "definition": "IHC 0 with membrane staining",
+    "basis": "measured-characteristic",
+    "containedIn": "mhrpos-db06"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "ENHERTU US prescribing information, SPL version 28, DESTINY-Breast06 exploratory subgroup",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6&version=28",
+    "text": "In an exploratory analysis of the HER2-ultralow subgroup (n=153), median PFS was 15.1 months (95% CI: 10.0, 17.3) in patients randomized to ENHERTU and 8.3 months (95% CI: 5.8, 15.2) in patients randomized to chemotherapy with a hazard ratio of 0.76 (95% CI: 0.49, 1.17)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "mhrpos-db06-ild",
+   "cohort": "mhrpos-db06-safety",
+   "endpoint": "Adjudicated interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the primary progression-free survival report",
+   "population": "DESTINY-Breast06 safety population across HER2-low and ultralow disease",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 11.3
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 0.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adjudicated interstitial lung disease or pneumonitis occurred in 49 patients (11.3%; three events were grade 5 in severity) and in 1 patient (0.2%; grade 2), respectively."
+   }
+  }
+ ],
+ "36027558": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-tropics-pfs",
+   "cohort": "mhrpos-tropics",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "TROPiCS-02, endocrine-resistant HR-positive, HER2-negative locally recurrent inoperable or metastatic breast cancer after extensive chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Sacituzumab govitecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.83
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Primary end point was met with a 34% reduction in risk of progression or death (hazard ratio, 0.66 [95% CI, 0.53 to 0.83; P = .0003])."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "mhrpos-tropics-neutropenia",
+   "cohort": "mhrpos-tropics-safety",
+   "endpoint": "Grade 3 or worse treatment-related neutropenia",
+   "endpointType": "safety",
+   "assessment": "Safety analysis at the primary progression-free survival report",
+   "population": "TROPiCS-02 safety population after endocrine therapy and chemotherapy",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan",
+     "percent": 51
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 38
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Key grade ≥ 3 treatment-related adverse events (SG v chemotherapy) were neutropenia (51% v 38%) and diarrhea (9% v 1%)."
+   }
+  }
+ ],
+ "37633306": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mhrpos-tropics-os",
+   "cohort": "mhrpos-tropics",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "TROPiCS-02, endocrine-resistant HR-positive, HER2-negative locally recurrent inoperable or metastatic breast cancer after extensive chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "group": "Sacituzumab govitecan",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.96
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "text": "Patients had confirmed HR+ and HER2- locally recurrent inoperable or metastatic breast cancer and had received at least one previous endocrine therapy, a taxane, and a CDK4/6 inhibitor in any setting and two to four previous chemotherapy regimens for metastatic disease."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was significantly improved with sacituzumab govitecan versus chemotherapy (median 14·4 months [95% CI 13·0-15·7] vs 11·2 months [10·1-12·7]; hazard ratio [HR] 0·79, 95% CI 0·65-0·96; p=0·020); survival benefit was consistent across Trop-2 expression-level subgroups."
+   }
+  }
+ ]
+}

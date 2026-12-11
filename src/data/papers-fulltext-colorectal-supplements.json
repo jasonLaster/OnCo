@@ -306,5 +306,105 @@
   "caveats": [
    "The test missed its prespecified target for advanced precancerous lesions, a secondary end point. The target was a lower 95% bound for sensitivity above 11.5%. Sensitivity was 12.5% and its lower bound was 11.3%."
   ]
+ },
+ {
+  "id": "paper-foxtrot-preoperative-chemotherapy-colon-jco-2023",
+  "pmid": "36657089",
+  "studyRole": "primary-report",
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Table 1 tabulates intraoperative and 30-day complications as an image; chemotherapy toxicities are in the Data Supplement."
+  },
+  "findings": [
+   "Pulmonary embolism or deep vein thrombosis within 30 days of surgery was recorded in 17 of 682 patients after chemotherapy before surgery and 2 of 350 in the control group (Table 1)."
+  ],
+  "caveats": [
+   "The figures and text disagree on several values, including 117 against 118 events for the main outcome in the neoadjuvant group.",
+   "The group analysed as mismatch repair proficient includes tumours whose status was unknown."
+  ]
+ },
+ {
+  "id": "paper-sebag-montefiore-cr07-preoperative-radiotherapy-lancet-2009",
+  "pmid": "19269519",
+  "studyRole": "primary-report",
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Table 1 and the results text report operative mortality, anastomotic leak and perineal healing; late toxicity and quality of life are reported separately."
+  },
+  "findings": [
+   "A specimen with ten or more lymph nodes was found in 57% of patients after preoperative radiotherapy and 68% without it (Table 1, P below 0.0001)."
+  ],
+  "caveats": [
+   "The survival and recurrence percentages printed for the selective postoperative group are estimates from the hazard ratio applied to the other group, not values read from that group's own curve."
+  ]
+ },
+ {
+  "id": "paper-breakwater-nejm-2025",
+  "pmid": "40444708",
+  "studyRole": "primary-report",
+  "trials": [
+   "breakwater"
+  ],
+  "drugs": [
+   "cetuximab",
+   "folfox"
+  ],
+  "participants": 637,
+  "analysisTiming": {
+   "dataCutoff": "2025-01-06",
+   "population": "Overall survival",
+   "arms": [
+    {
+     "name": "Encorafenib plus cetuximab plus mFOLFOX6",
+     "medianFollowUpMonths": 21.8,
+     "spread": {
+      "type": "confidence-interval",
+      "lower": 20.4,
+      "upper": 23.4
+     }
+    },
+    {
+     "name": "Standard of care chemotherapy with or without bevacizumab",
+     "medianFollowUpMonths": 22.2,
+     "spread": {
+      "type": "confidence-interval",
+      "lower": 18.9,
+      "upper": 23.5
+     }
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 1047
+   },
+   {
+    "stage": "Randomised",
+    "n": 637
+   },
+   {
+    "stage": "Treated with the three-drug regimen",
+    "n": 232
+   },
+   {
+    "stage": "Treated with standard of care",
+    "n": 229
+   },
+   {
+    "stage": "Treated with encorafenib plus cetuximab",
+    "n": 153
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Tables 2 and 3 and Supplementary Tables S7 to S9."
+  },
+  "findings": [
+   "Encorafenib plus cetuximab without chemotherapy did not lengthen progression-free survival over standard care (hazard ratio 1.09, 95% CI 0.839 to 1.422), a descriptive comparison printed only in the figure."
+  ],
+  "caveats": [
+   "The overall survival analysis is interim, with 242 of 297 expected events at the January 2025 cutoff."
+  ]
  }
 ]

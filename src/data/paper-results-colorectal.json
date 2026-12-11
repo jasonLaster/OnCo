@@ -9702,6 +9702,2025 @@
     "definition": "Aged 60 to 64 years",
     "basis": "measured-characteristic"
    }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.77,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.67,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 67,
+     "events": 1188,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 71,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 46,
+     "events": 416,
+     "confidenceInterval": {
+      "lower": 42,
+      "upper": 51,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 67,
+     "events": 1188,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 71,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 67,
+     "events": 166,
+     "confidenceInterval": {
+      "lower": 57,
+      "upper": 78,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 38,
+     "events": 250,
+     "confidenceInterval": {
+      "lower": 34,
+      "upper": 43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "lower": 0.57,
+    "upper": 0.76,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.65,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 86,
+     "events": 732,
+     "confidenceInterval": {
+      "lower": 80,
+      "upper": 93,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 57,
+     "events": 244,
+     "confidenceInterval": {
+      "lower": 50,
+      "upper": 64,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 86,
+     "events": 732,
+     "confidenceInterval": {
+      "lower": 80,
+      "upper": 93,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 93,
+     "events": 101,
+     "confidenceInterval": {
+      "lower": 77,
+      "upper": 113,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 44,
+     "events": 143,
+     "confidenceInterval": {
+      "lower": 38,
+      "upper": 52,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 49,
+     "events": 456,
+     "confidenceInterval": {
+      "lower": 45,
+      "upper": 54,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 36,
+     "events": 172,
+     "confidenceInterval": {
+      "lower": 31,
+      "upper": 42,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 49,
+     "events": 456,
+     "confidenceInterval": {
+      "lower": 45,
+      "upper": 54,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 46,
+     "events": 65,
+     "confidenceInterval": {
+      "lower": 36,
+      "upper": 59,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 32,
+     "events": 107,
+     "confidenceInterval": {
+      "lower": 27,
+      "upper": 39,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.56,
+    "upper": 0.8,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.68,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 55,
+     "events": 501,
+     "confidenceInterval": {
+      "lower": 50,
+      "upper": 60,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 36,
+     "events": 168,
+     "confidenceInterval": {
+      "lower": 31,
+      "upper": 42,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 55,
+     "events": 501,
+     "confidenceInterval": {
+      "lower": 50,
+      "upper": 60,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 59,
+     "events": 74,
+     "confidenceInterval": {
+      "lower": 47,
+      "upper": 74,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 28,
+     "events": 94,
+     "confidenceInterval": {
+      "lower": 23,
+      "upper": 34,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.74,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 80,
+     "events": 687,
+     "confidenceInterval": {
+      "lower": 74,
+      "upper": 86,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 56,
+     "events": 248,
+     "confidenceInterval": {
+      "lower": 50,
+      "upper": 64,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointDefinition": "Colorectal cancer assigned as the underlying cause by an independent expert coder",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic"
+   },
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 80,
+     "events": 687,
+     "confidenceInterval": {
+      "lower": 74,
+      "upper": 86,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 75,
+     "events": 92,
+     "confidenceInterval": {
+      "lower": 61,
+      "upper": 92,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 49,
+     "events": 156,
+     "confidenceInterval": {
+      "lower": 42,
+      "upper": 57,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "Rates are per 100,000 person-years. CRC=colorectal cancer. *Adjusted for non-compliance with screening. † Assignment of colorectal cancer as underlying cause of death by independent expert coder. ‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.291
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.234
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.637
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality, independently verified",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.435
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "CRC mortality† All participants 1188 67 (63-71) 416 46 (42-51) 166 67 (57-78) 250 38 (34-43) 0.69 (0.62-0.77) <0.0001 0.57 (0.49-0.67) <0.0001 Men 732 86 (80-93) 244 57 (50-64) 101 93 (77-113) 143 44 (38-52) 0.66 (0.57-0.76) 0.53 (0.43-0.65) 0.291‡ 0.234‡ Women 456 49 (45-54) 172 36 (31-42) 65 46 (36-59) 107 32 (27-39) 0.74 (0.62-0.89) 0.64 (0.50-0.83) Age 55-59yrs 501 55 (50-60) 168 36 (31-42) 74 59 (47-74) 94 28 (23-34) 0.67 (0.56-0.80) 0.53 (0.41-0.68) 0.637‡ 0.435‡ Age 60-64yrs 687 80 (74-86) 248 56 (50-64) 92 75 (61-92) 156 49 (42-57) 0.71 (0.61-0.82) 0.60 (0.49-0.74)"
+   },
+   "context": {
+    "location": "Supplementary Table 2 footnote",
+    "text": "‡ P-value for test of heterogeneity of effect by gender or by age group."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 0.8,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "All-site colorectal cancer incidence Not participated 2,842 1,576,329 180 (174-187) 1,084 803,146 135 (127-143) 0.75 (0.70 – 0.80)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 180,
+     "events": 2842,
+     "personYears": 1576329,
+     "confidenceInterval": {
+      "lower": 174,
+      "upper": 187,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 135,
+     "events": 1084,
+     "personYears": 803146,
+     "confidenceInterval": {
+      "lower": 127,
+      "upper": 143,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "All-site colorectal cancer incidence Not participated 2,842 1,576,329 180 (174-187) 1,084 803,146 135 (127-143) 0.75 (0.70 – 0.80)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 0.88,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "All-site colorectal cancer incidence Not participated 2,842 1,576,329 180 (174-187) 1,084 803,146 135 (127-143) 0.75 (0.70 – 0.80) 0.798 Participated 411 189,766 217 (197-239) 146 92,720 157 (134-185) 0.73 (0.60 – 0.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 217,
+     "events": 411,
+     "personYears": 189766,
+     "confidenceInterval": {
+      "lower": 197,
+      "upper": 239,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 157,
+     "events": 146,
+     "personYears": 92720,
+     "confidenceInterval": {
+      "lower": 134,
+      "upper": 185,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "All-site colorectal cancer incidence Not participated 2,842 1,576,329 180 (174-187) 1,084 803,146 135 (127-143) 0.75 (0.70 – 0.80) 0.798 Participated 411 189,766 217 (197-239) 146 92,720 157 (134-185) 0.73 (0.60 – 0.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.798
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "All-site colorectal cancer incidence Not participated 2,842 1,576,329 180 (174-187) 1,084 803,146 135 (127-143) 0.75 (0.70 – 0.80) 0.798 Participated 411 189,766 217 (197-239) 146 92,720 157 (134-185) 0.73 (0.60 – 0.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.66,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 111,
+     "events": 1757,
+     "personYears": 1580613,
+     "confidenceInterval": {
+      "lower": 106,
+      "upper": 116,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 66,
+     "events": 534,
+     "personYears": 805569,
+     "confidenceInterval": {
+      "lower": 61,
+      "upper": 72,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 0.69,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66) 0.353 Participated 230 190,171 121 (106-138) 58 92,924 62 (48-81) 0.52 (0.39 – 0.69)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 121,
+     "events": 230,
+     "personYears": 190171,
+     "confidenceInterval": {
+      "lower": 106,
+      "upper": 138,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 62,
+     "events": 58,
+     "personYears": 92924,
+     "confidenceInterval": {
+      "lower": 48,
+      "upper": 81,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66) 0.353 Participated 230 190,171 121 (106-138) 58 92,924 62 (48-81) 0.52 (0.39 – 0.69)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.353
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66) 0.353 Participated 230 190,171 121 (106-138) 58 92,924 62 (48-81) 0.52 (0.39 – 0.69)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.86,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 68,
+     "events": 1078,
+     "personYears": 1585450,
+     "confidenceInterval": {
+      "lower": 64,
+      "upper": 72,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 65,
+     "events": 527,
+     "personYears": 806658,
+     "confidenceInterval": {
+      "lower": 60,
+      "upper": 71,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.27,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06) 0.847 Participated 177 190,457 93 (80-108) 85 92,900 91 (74-113) 0.98 (0.76 – 1.27)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 93,
+     "events": 177,
+     "personYears": 190457,
+     "confidenceInterval": {
+      "lower": 80,
+      "upper": 108,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 91,
+     "events": 85,
+     "personYears": 92900,
+     "confidenceInterval": {
+      "lower": 74,
+      "upper": 113,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06) 0.847 Participated 177 190,457 93 (80-108) 85 92,900 91 (74-113) 0.98 (0.76 – 1.27)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.847
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06) 0.847 Participated 177 190,457 93 (80-108) 85 92,900 91 (74-113) 0.98 (0.76 – 1.27)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.78,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Colorectal cancer mortality† Not participated 917 1,589,869 58 (54-62) 323 809,093 40 (36-45) 0.69 (0.61 – 0.78)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 58,
+     "events": 917,
+     "personYears": 1589869,
+     "confidenceInterval": {
+      "lower": 54,
+      "upper": 62,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 40,
+     "events": 323,
+     "personYears": 809093,
+     "confidenceInterval": {
+      "lower": 36,
+      "upper": 45,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Colorectal cancer mortality† Not participated 917 1,589,869 58 (54-62) 323 809,093 40 (36-45) 0.69 (0.61 – 0.78)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 1.19,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Colorectal cancer mortality† Not participated 917 1,589,869 58 (54-62) 323 809,093 40 (36-45) 0.69 (0.61 – 0.78) 0.589 Participated 79 190,869 41 (33-52) 30 93,105 32 (23-46) 0.78 (0.51 – 1.19)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 41,
+     "events": 79,
+     "personYears": 190869,
+     "confidenceInterval": {
+      "lower": 33,
+      "upper": 52,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 32,
+     "events": 30,
+     "personYears": 93105,
+     "confidenceInterval": {
+      "lower": 23,
+      "upper": 46,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Colorectal cancer mortality† Not participated 917 1,589,869 58 (54-62) 323 809,093 40 (36-45) 0.69 (0.61 – 0.78) 0.589 Participated 79 190,869 41 (33-52) 30 93,105 32 (23-46) 0.78 (0.51 – 1.19)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.589
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Colorectal cancer mortality† Not participated 917 1,589,869 58 (54-62) 323 809,093 40 (36-45) 0.69 (0.61 – 0.78) 0.589 Participated 79 190,869 41 (33-52) 30 93,105 32 (23-46) 0.78 (0.51 – 1.19)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.66,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 32,
+     "events": 511,
+     "personYears": 1589869,
+     "confidenceInterval": {
+      "lower": 29,
+      "upper": 35,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 18,
+     "events": 143,
+     "personYears": 809093,
+     "confidenceInterval": {
+      "lower": 15,
+      "upper": 21,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "lower": 0.16,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66) 0.378 Participated 33 190,869 17 (12-24) 6 93,105 6 (3-14) 0.37 (0.16 - 0.89)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 17,
+     "events": 33,
+     "personYears": 190869,
+     "confidenceInterval": {
+      "lower": 12,
+      "upper": 24,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 6,
+     "events": 6,
+     "personYears": 93105,
+     "confidenceInterval": {
+      "lower": 3,
+      "upper": 14,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66) 0.378 Participated 33 190,869 17 (12-24) 6 93,105 6 (3-14) 0.37 (0.16 - 0.89)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.378
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66) 0.378 Participated 33 190,869 17 (12-24) 6 93,105 6 (3-14) 0.37 (0.16 - 0.89)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "lower": 0.73,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colorectal cancer mortality† Not participated 364 1,589,869 23 (21-25) 164 809,093 20 (17-24) 0.88 (0.73 – 1.06)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time without participation in guaiac faecal occult blood screening",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 23,
+     "events": 364,
+     "personYears": 1589869,
+     "confidenceInterval": {
+      "lower": 21,
+      "upper": 25,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 20,
+     "events": 164,
+     "personYears": 809093,
+     "confidenceInterval": {
+      "lower": 17,
+      "upper": 24,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colorectal cancer mortality† Not participated 364 1,589,869 23 (21-25) 164 809,093 20 (17-24) 0.88 (0.73 – 1.06)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.1,
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 1.88,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colorectal cancer mortality† Not participated 364 1,589,869 23 (21-25) 164 809,093 20 (17-24) 0.88 (0.73 – 1.06) 0.437 Participated 39 190,869 20 (15-28) 21 93,105 23 (15-35) 1.10 (0.65 - 1.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "subgroup": {
+    "definition": "Follow-up time from the first returned guaiac faecal occult blood test kit",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 20,
+     "events": 39,
+     "personYears": 190869,
+     "confidenceInterval": {
+      "lower": 15,
+      "upper": 28,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 23,
+     "events": 21,
+     "personYears": 93105,
+     "confidenceInterval": {
+      "lower": 15,
+      "upper": 35,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colorectal cancer mortality† Not participated 364 1,589,869 23 (21-25) 164 809,093 20 (17-24) 0.88 (0.73 – 1.06) 0.437 Participated 39 190,869 20 (15-28) 21 93,105 23 (15-35) 1.10 (0.65 - 1.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "Rates are per 100,000 person-years. P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Participation in guaiac faecal occult blood screening, counted from the first returned kit",
+   "strata": [
+    "Not participated",
+    "Participated"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.437
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 3",
+    "text": "Proximal colorectal cancer mortality† Not participated 364 1,589,869 23 (21-25) 164 809,093 20 (17-24) 0.88 (0.73 – 1.06) 0.437 Participated 39 190,869 20 (15-28) 21 93,105 23 (15-35) 1.10 (0.65 - 1.88)"
+   },
+   "context": {
+    "location": "Supplementary Table 3 footnote",
+    "text": "P-values are for test for heterogeneity of effect by participation in the BCSP. *Of the control group, 78,699 (69.7%) did not participate and 34,237 (30.3%) did participate. Of the invited to screening group, 40,264 (70.5%) did not participate and 16,834 (29.5%) did participate. Participation was counted from the time a participant returned their first kit. People could contribute person-years to both not participated and participated follow-up time but after participation a person was considered to remain exposed."
+   }
   }
  ],
  "28873161": [

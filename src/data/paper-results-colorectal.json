@@ -48663,27 +48663,29 @@
    }
   },
   {
-   "kind": "continuous-summary",
-   "endpoint": "Restricted mean survival time to 9.72 years",
+   "kind": "restricted-mean-time",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Overall survival time restricted to the table cutoff. The table prints no time unit; years is inferred, being the only unit that fits the five-year survival reported for these patients.",
+   "endpointType": "clinical",
    "population": "Rectal cancer",
    "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
-   "measure": "Restricted mean survival time",
-   "measureUnit": "years",
+   "subgroup": {
+    "definition": "Rectal cancer",
+    "basis": "measured-characteristic"
+   },
+   "restriction": {
+    "value": 9.72,
+    "unit": "years"
+   },
    "groups": [
     {
      "group": "3 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.69
-     }
+     "mean": 8.69
     },
     {
      "group": "6 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.37
-     }
+     "mean": 8.37
     }
    ],
    "source": {
@@ -48693,27 +48695,29 @@
    }
   },
   {
-   "kind": "continuous-summary",
-   "endpoint": "Restricted mean survival time to 9.72 years",
+   "kind": "restricted-mean-time",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Overall survival time restricted to the table cutoff. The table prints no time unit; years is inferred, being the only unit that fits the five-year survival reported for these patients.",
+   "endpointType": "clinical",
    "population": "Rectal cancer treated with CAPOX",
    "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
-   "measure": "Restricted mean survival time",
-   "measureUnit": "years",
+   "subgroup": {
+    "definition": "Rectal cancer treated with CAPOX",
+    "basis": "received-treatment"
+   },
+   "restriction": {
+    "value": 9.72,
+    "unit": "years"
+   },
    "groups": [
     {
      "group": "3 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.78
-     }
+     "mean": 8.78
     },
     {
      "group": "6 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.36
-     }
+     "mean": 8.36
     }
    ],
    "source": {
@@ -48723,27 +48727,29 @@
    }
   },
   {
-   "kind": "continuous-summary",
-   "endpoint": "Restricted mean survival time to 9.72 years",
+   "kind": "restricted-mean-time",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Overall survival time restricted to the table cutoff. The table prints no time unit; years is inferred, being the only unit that fits the five-year survival reported for these patients.",
+   "endpointType": "clinical",
    "population": "Rectal cancer treated with FOLFOX",
    "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
-   "measure": "Restricted mean survival time",
-   "measureUnit": "years",
+   "subgroup": {
+    "definition": "Rectal cancer treated with FOLFOX",
+    "basis": "received-treatment"
+   },
+   "restriction": {
+    "value": 9.72,
+    "unit": "years"
+   },
    "groups": [
     {
      "group": "3 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.54
-     }
+     "mean": 8.54
     },
     {
      "group": "6 months of adjuvant chemotherapy",
-     "summary": {
-      "statistic": "mean",
-      "value": 8.44
-     }
+     "mean": 8.44
     }
    ],
    "source": {

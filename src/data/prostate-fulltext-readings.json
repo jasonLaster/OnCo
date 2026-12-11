@@ -1,0 +1,1022 @@
+{
+ "paper-ferraldeschi-pten-protein-loss-abiraterone-eur-urol-2015": {
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 144,
+  "tldr": "Staining tumour samples from 144 men showed that the 40% who had lost a particular protein lived about seven months less on abiraterone.",
+  "summary": "Retrospective study of PTEN protein by immunohistochemistry in men treated with abiraterone after docetaxel. PTEN loss went with shorter time on abiraterone and shorter survival; every patient had the same treatment, so it cannot show that PTEN predicts benefit from it.",
+  "findings": [
+   "PTEN loss was found in 57 of 144 men (40%) treated with abiraterone after docetaxel.",
+   "Median overall survival from the start of abiraterone was 14 months with PTEN loss and 21 months without (HR 1.75); adjusted HR 1.56 (95% CI 1.02 to 2.40).",
+   "Median time on abiraterone was 24 against 28 weeks.",
+   "PTEN status matched between hormone-sensitive and castration-resistant tissue in 32 of 37 evaluable pairs (86%).",
+   "PSA falls of 50% or more were seen in 32% with loss and 43% without, not significantly different."
+  ],
+  "whatItMeans": "PTEN loss marks men likely to do worse on abiraterone. It does not show that they should receive something else.",
+  "caveats": [
+   "Retrospective with every patient on the same drug, so it cannot show that PTEN predicts benefit from abiraterone.",
+   "The loss rule was devised by the authors.",
+   "Tissue was mostly archival and from the primary tumour."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "abiraterone"
+  ],
+  "technologies": [
+   "histopathology-ihc"
+  ],
+  "journals": [
+   "european-urology"
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "PTEN protein loss by immunohistochemistry",
+    "method": "Rabbit monoclonal anti-PTEN antibody 138G6, H-score 0 to 300; checked against PTEN FISH in 103 specimens",
+    "specimen": "Primary or metastatic tumour tissue",
+    "reader": "central",
+    "positivity": "Loss: H-score of 10 or less (absent or weak staining in no more than 10% of cancer cells)",
+    "cutoffBasis": "not-stated"
+   }
+  ],
+  "links": [
+   {
+    "label": "European Urology 2015",
+    "url": "https://doi.org/10.1016/j.eururo.2014.10.027"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25454616/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410287/"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-parker-lancet": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 2061,
+  "tldr": "In 2,061 men whose prostate cancer had already spread, adding radiotherapy to the prostate did not lengthen life overall, but it did for men with only limited spread.",
+  "summary": "STAMPEDE comparison of standard care with or without radiotherapy to the prostate in newly diagnosed metastatic prostate cancer, at 117 hospitals in the UK and Switzerland. Radiotherapy improved failure-free survival (hazard ratio 0.76) but not overall survival (0.92, 95% CI 0.80 to 1.06) in all patients. In the prespecified low metastatic burden group, overall survival improved (0.68, 95% CI 0.52 to 0.90; interaction p=0.0098); in the high burden group it did not (1.07).",
+  "findings": [
+   "Overall survival, all patients: HR 0.92 (95% CI 0.80 to 1.06); 3-year survival 65% with radiotherapy and 62% without.",
+   "Low metastatic burden: HR 0.68 (95% CI 0.52 to 0.90); 3-year survival 81% against 73%.",
+   "High metastatic burden: HR 1.07 (95% CI 0.90 to 1.28).",
+   "Failure-free survival: HR 0.76 (95% CI 0.68 to 0.84).",
+   "Grade 3 or 4 acute toxicity from the radiotherapy in 48 of 920 men (5%)."
+  ],
+  "whatItMeans": "Radiotherapy to the prostate is a reasonable addition for men newly diagnosed with low-volume metastatic disease, and not for those with high-volume disease.",
+  "caveats": [
+   "The survival benefit rests on a subgroup, although it was prespecified and the interaction was tested.",
+   "Metastatic burden was defined on conventional imaging; it does not transfer directly to PSMA PET.",
+   "Median follow-up 37 months.",
+   "Open label.",
+   "Only 18% received early docetaxel and few if any a newer hormone drug."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "trials": [
+   "stampede"
+  ],
+  "journals": [
+   "lancet"
+  ],
+  "analysisTiming": {
+   "medianFollowUpMonths": 37,
+   "spread": {
+    "type": "iqr",
+    "lower": 24,
+    "upper": 48
+   },
+   "method": "reverse-kaplan-meier"
+  },
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "links": [
+   {
+    "label": "The Lancet 2018",
+    "url": "https://doi.org/10.1016/S0140-6736(18)32486-3"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30355464/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6269599/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00268476",
+    "url": "https://clinicaltrials.gov/study/NCT00268476"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "open-label",
+    "designType": "adaptive-platform"
+   },
+   "arms": [
+    {
+     "name": "Standard of care (metastatic comparison H)",
+     "role": "active-comparator",
+     "n": 1029
+    },
+    {
+     "name": "Standard of care plus prostate radiotherapy",
+     "role": "experimental",
+     "n": 1032,
+     "regimen": [
+      {
+       "agent": "Radiotherapy to the prostate",
+       "dose": "36 Gy in six fractions over 6 weeks, or 55 Gy in 20 fractions over 4 weeks"
+      }
+     ]
+    }
+   ]
+  },
+  "asOf": "2026-12-10"
+ },
+ "paper-arches-j-clin-oncol-2019": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 1150,
+  "tldr": "In 1,150 men with hormone-sensitive prostate cancer that had spread, adding enzalutamide to hormone therapy cut the risk of the cancer progressing on scans by about 6 in 10, with similar rates of serious side effects.",
+  "summary": "Double-blind phase 3 trial (ARCHES) of enzalutamide 160 mg a day or placebo added to androgen deprivation therapy, stratified by disease volume and prior docetaxel. Radiographic progression-free survival improved (hazard ratio 0.39, 95% CI 0.30 to 0.50; median not reached against 19.0 months). Overall survival was immature (hazard ratio 0.81, 84 deaths). Quality of life stayed high in both arms.",
+  "findings": [
+   "Radiographic progression or death: HR 0.39 (95% CI 0.30 to 0.50); median not reached against 19.0 months.",
+   "New anticancer therapy: HR 0.28 (95% CI 0.20 to 0.40).",
+   "Interim overall survival: HR 0.81 (95% CI 0.53 to 1.25) with 84 deaths.",
+   "Grade 3 or higher adverse events: 24.3% against 25.6%.",
+   "Time to deterioration in urinary symptoms or quality of life did not differ."
+  ],
+  "whatItMeans": "Enzalutamide with hormone therapy delays progression across low and high volume disease. This first report could not show whether it lengthens life; later analyses of the trial address that.",
+  "caveats": [
+   "Median follow-up 14.4 months and survival immature.",
+   "Radiographic progression is not an established stand-in for survival in this setting, as the authors say.",
+   "The control arm had hormone therapy alone, which is no longer the usual standard.",
+   "Sponsored by the manufacturers, who ran the analyses."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "drugs": [
+   "enzalutamide"
+  ],
+  "trials": [
+   "arches"
+  ],
+  "journals": [
+   "jco"
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2018-10-14",
+   "medianFollowUpMonths": 14.4
+  },
+  "fundedBy": {
+   "sources": [
+    "Astellas and Pfizer (study sponsors)"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "analysis"
+    ]
+   }
+  },
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "endpoints": [
+   {
+    "name": "Radiographic progression-free survival",
+    "role": "primary",
+    "endpointType": "clinical",
+    "definition": "From randomisation to radiographic progression on independent central review, or death within 24 weeks of stopping study drug",
+    "definedBy": "prespecified",
+    "clockStart": "randomisation"
+   }
+  ],
+  "links": [
+   {
+    "label": "Journal of Clinical Oncology 2019",
+    "url": "https://doi.org/10.1200/JCO.19.00799"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31329516/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6839905/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02677896",
+    "url": "https://clinicaltrials.gov/study/NCT02677896"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-pace-b-lancet-oncol-2019": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 874,
+  "tldr": "In 874 men with low or intermediate-risk prostate cancer, five large doses of precisely aimed radiotherapy caused about as much short-term bowel and bladder trouble as the usual four to eight weeks of daily treatment.",
+  "summary": "Open-label, randomised non-inferiority trial at 37 centres in the UK, Ireland and Canada comparing conventionally fractionated or moderately hypofractionated radiotherapy (78 Gy in 39 fractions or 62 Gy in 20) with stereotactic body radiotherapy (36.25 Gy in five fractions), without androgen deprivation therapy. This report is the prespecified acute toxicity substudy, analysed per protocol (432 and 415 men); the primary cancer-control endpoint was not mature. Worst acute RTOG grade 2 or worse gastrointestinal toxicity was 12% with standard schedules and 10% with stereotactic treatment, and genitourinary toxicity 27% and 23%, neither difference significant. On the CTCAE scale, a secondary measure, grade 2 or worse gastrointestinal toxicity was higher with stereotactic treatment (16% against 8%) and the gap had gone by week 12. Patient-reported bowel, urinary and sexual scores were similar.",
+  "findings": [
+   "Worst acute RTOG grade 2 or worse gastrointestinal toxicity: 53 of 432 (12%) with standard radiotherapy and 43 of 415 (10%) with stereotactic radiotherapy (p=0.38).",
+   "Worst acute RTOG grade 2 or worse genitourinary toxicity: 118 of 432 (27%) and 96 of 415 (23%) (p=0.16).",
+   "CTCAE grade 2 or worse gastrointestinal toxicity, a secondary endpoint, was 36 of 430 and 65 of 415 (difference 7.3 percentage points, p=0.0011), above the p<0.001 line the authors set for secondary comparisons.",
+   "In a post-hoc, non-randomised comparison, genitourinary toxicity was lower with CyberKnife (21 of 170) than with other linear accelerators (75 of 245)."
+  ],
+  "whatItMeans": "Five-fraction radiotherapy did not bring more short-term harm on the primary measures. Whether it controls the cancer as well, and what it does to bowel, bladder and sexual function years later, needs the longer follow-up of the same trial.",
+  "caveats": [
+   "Acute toxicity only, up to 12 weeks after treatment; cancer control and late effects were not reported here.",
+   "Patients and doctors knew which treatment was given, which matters for symptom scores.",
+   "Two scoring scales gave different pictures of bowel toxicity.",
+   "Most patients were intermediate-risk and none had Gleason 4+3 disease, so the result does not cover higher-risk cancers."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-intermediate-risk",
+   "prostate-low-risk"
+  ],
+  "technologies": [
+   "sbrt",
+   "imrt-igrt"
+  ],
+  "trials": [
+   "pace-b"
+  ],
+  "journals": [
+   "lancet-oncology"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Accuray",
+    "National Institute of Health Research"
+   ],
+   "industry": true
+  },
+  "analysisTiming": {
+   "dataCutoff": "2019-05-28"
+  },
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "RTOG grades tabulated by arm; item-level CTCAE tables are in the appendix."
+  },
+  "endpoints": [
+   {
+    "name": "Freedom from biochemical or clinical failure",
+    "role": "not-assessed",
+    "endpointType": "clinical",
+    "population": "PACE-B",
+    "rationale": "Primary endpoint of the trial; not mature at this report."
+   },
+   {
+    "name": "Worst RTOG grade 2 or worse gastrointestinal and genitourinary toxicity",
+    "role": "co-primary",
+    "endpointType": "safety",
+    "definedBy": "prespecified",
+    "assessmentWindow": "After baseline up to 12 weeks after radiotherapy"
+   }
+  ],
+  "links": [
+   {
+    "label": "The Lancet Oncology 2019",
+    "url": "https://doi.org/10.1016/S1470-2045(19)30569-8"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31540791/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6838670/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT01584258",
+    "url": "https://clinicaltrials.gov/study/NCT01584258"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-phillips-jama-oncol": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 54,
+  "tldr": "In 54 men whose prostate cancer had come back in one to three spots, treating each spot with a few high doses of radiation meant far fewer had worsening disease at six months than those who were only watched.",
+  "summary": "ORIOLE, an open-label phase 2 randomised trial (2:1) of stereotactic ablative radiotherapy to all metastases seen on conventional imaging against observation in hormone-sensitive oligometastatic prostate cancer. Progression at 6 months was 19% with radiotherapy and 61% with observation. In a post-hoc analysis, men whose PSMA PET-avid lesions were all treated did better than those with some left untreated. Correlative work on circulating tumour DNA and blood T-cell receptors is hypothesis generating.",
+  "findings": [
+   "Progression at 6 months: 7 of 36 (19%) with radiotherapy and 11 of 18 (61%) with observation (P = .005).",
+   "Median progression-free survival: not reached against 5.8 months (HR 0.30, 95% CI 0.11 to 0.81).",
+   "No grade 3 or higher adverse events.",
+   "With no untreated PSMA-avid lesion, new metastases at 180 days: 3 of 19; with any untreated lesion, 10 of 16."
+  ],
+  "whatItMeans": "Radiating a few metastases can delay progression and the start of hormone therapy. It has not been shown here to extend life, and which men benefit is not settled.",
+  "caveats": [
+   "Small phase 2 trial with an unblinded composite endpoint that includes the decision to start hormone therapy.",
+   "15 of 18 observed men later had radiotherapy, so longer outcomes cannot be compared.",
+   "The PSMA PET and mutation analyses were not randomised comparisons.",
+   "The observation arm had higher Gleason grades."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mhspc",
+   "prostate-bcr"
+  ],
+  "technologies": [
+   "sbrt",
+   "psma-pet"
+  ],
+  "trials": [
+   "oriole"
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "analysisTiming": {
+   "medianFollowUpMonths": 18.8,
+   "spread": {
+    "type": "range",
+    "lower": 5.8,
+    "upper": 35.0
+   }
+  },
+  "safetyReporting": {
+   "status": "qualitative",
+   "note": "No grade 3 or higher adverse events."
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 80,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 54,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "JAMA Oncology 2020",
+    "url": "https://doi.org/10.1001/jamaoncol.2020.0147"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32215577/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7225913/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02680587",
+    "url": "https://clinicaltrials.gov/study/NCT02680587"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-kishan-jama-oncol": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 178,
+  "tldr": "In 156 men treated with five-session radiotherapy for localised prostate cancer, using an MRI scanner to guide the beam allowed tighter targeting and about halved moderate or worse urinary side effects in the first three months.",
+  "summary": "Single-centre, open-label phase 3 randomised trial (MIRAGE) of CT-guided stereotactic body radiotherapy with a 4 mm margin against MRI-guided treatment with a 2 mm margin, both 40 Gy in five fractions. It stopped early after a planned interim analysis, at 156 treated of 300 planned. Acute grade 2 or worse genitourinary toxicity was 43.4% with CT guidance and 24.4% with MRI guidance, and gastrointestinal toxicity 10.5% and 0%. Patient-reported urinary incontinence and bowel scores fell less with MRI guidance at 1 month, with most differences gone by 3 months. Late toxicity and cancer control were not reported.",
+  "findings": [
+   "Acute grade 2 or worse genitourinary toxicity: 19 of 78 (24.4%) with MRI guidance and 33 of 76 (43.4%) with CT guidance (P = .01).",
+   "Acute grade 2 or worse gastrointestinal toxicity: 0 of 78 and 8 of 76 (10.5%) (P = .003).",
+   "A clinically relevant rise in urinary symptom score (IPSS) at 1 month: 5 of 72 (6.8%) against 14 of 74 (19.4%).",
+   "A clinically relevant fall in the EPIC-26 bowel score at 1 month: 17 of 63 (25%) against 34 of 63 (50%)."
+  ],
+  "whatItMeans": "MRI guidance with narrower margins reduced short-term side effects from five-fraction radiotherapy. Whether late effects or cancer control differ is unknown, treatment sessions were much longer, and the two arms differed in margin as well as imaging.",
+  "caveats": [
+   "Single centre and unblinded; doctors scoring side effects knew the arm.",
+   "Stopped early after an interim analysis.",
+   "Margins differed between arms by design, so the result is for MRI guidance with a 2 mm margin.",
+   "Follow-up was 90 days.",
+   "Total urinary and IPSS quality-of-life scores did not differ."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-intermediate-risk",
+   "prostate-high-risk"
+  ],
+  "technologies": [
+   "mr-linac",
+   "sbrt"
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "links": [
+   {
+    "label": "JAMA Oncology 2023",
+    "url": "https://doi.org/10.1001/jamaoncol.2022.6558"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36633877/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857817/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04384770",
+    "url": "https://clinicaltrials.gov/study/NCT04384770"
+   }
+  ],
+  "trials": [
+   "nct04384770"
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-magnitude-j-clin-oncol-2023": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 670,
+  "tldr": "In men with castration-resistant prostate cancer whose tumours carried DNA-repair changes, adding niraparib to abiraterone delayed progression, clearly in those with BRCA changes and little or not at all in the others. Men without such changes did not benefit.",
+  "summary": "MAGNITUDE, a double-blind phase 3 trial of niraparib with abiraterone and prednisone against placebo with abiraterone and prednisone as first-line treatment of metastatic castration-resistant disease, with separate cohorts with and without homologous recombination repair alterations. Radiographic progression-free survival improved in the BRCA1/2 subgroup (hazard ratio 0.53) and the whole HRR-altered cohort (0.73), while in alterations other than BRCA1/2 it was 0.99. The cohort without alterations was closed for futility. Overall survival was immature.",
+  "findings": [
+   "BRCA1/2: median radiographic progression-free survival 16.6 against 10.9 months (HR 0.53).",
+   "All HRR-altered: 16.5 against 13.7 months (HR 0.73).",
+   "HRR alterations other than BRCA1/2: HR 0.99 (95% CI 0.68 to 1.44).",
+   "No alteration: futility declared (HR 1.09, 95% CI 0.75 to 1.57).",
+   "Grade 3 or higher adverse events: 67.0% against 46.4%."
+  ],
+  "whatItMeans": "The case for adding niraparib rests mainly on BRCA changes. Testing matters, and a positive HRR result for another gene should not be read as the same prediction.",
+  "caveats": [
+   "Time to chemotherapy and to symptoms did not cross the interim significance boundary.",
+   "Overall survival immature.",
+   "Visceral and bone metastases were more common in the niraparib arm.",
+   "Limited racial diversity.",
+   "Individual genes were too rare to test."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "niraparib",
+   "abiraterone"
+  ],
+  "trials": [
+   "magnitude"
+  ],
+  "journals": [
+   "jco"
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2021-10-08",
+   "medianFollowUpMonths": 18.6
+  },
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "Homologous recombination repair gene alteration",
+    "method": "FoundationOneCDx tissue, Resolution Bioscience plasma, AmoyDx or accredited local tests with central review",
+    "specimen": "Tumour tissue and plasma",
+    "timepoint": "Prescreening",
+    "positivity": "Pathogenic alteration in ATM, BRCA1, BRCA2, BRIP1, CDK12, CHEK2, FANCA, HDAC2 or PALB2",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "links": [
+   {
+    "label": "Journal of Clinical Oncology 2023",
+    "url": "https://doi.org/10.1200/JCO.22.01649"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36952634/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10431499/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03748641",
+    "url": "https://clinicaltrials.gov/study/NCT03748641"
+   }
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "double-blind"
+   },
+   "arms": [
+    {
+     "name": "Niraparib plus abiraterone and prednisone",
+     "role": "experimental",
+     "n": 212,
+     "regimen": [
+      {
+       "agent": "Niraparib",
+       "drugId": "niraparib",
+       "dose": "200 mg once daily"
+      },
+      {
+       "agent": "Abiraterone acetate",
+       "drugId": "abiraterone",
+       "dose": "1,000 mg once daily"
+      },
+      {
+       "agent": "Prednisone",
+       "dose": "5 mg twice daily"
+      }
+     ]
+    },
+    {
+     "name": "Placebo plus abiraterone and prednisone",
+     "role": "placebo-comparator",
+     "n": 211,
+     "regimen": [
+      {
+       "agent": "Placebo"
+      },
+      {
+       "agent": "Abiraterone acetate",
+       "drugId": "abiraterone"
+      },
+      {
+       "agent": "Prednisone"
+      }
+     ]
+    }
+   ],
+   "sampleSize": {
+    "powerPercent": 87,
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "assumption": "hazard ratio 0.65 for radiographic progression-free survival with about 220 events"
+   }
+  },
+  "asOf": "2026-12-10"
+ },
+ "paper-psmafore-lancet-2024": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 468,
+  "tldr": "In 468 men whose castration-resistant prostate cancer had grown on one hormone-pathway drug and who had not had chemotherapy, lutetium PSMA therapy held the cancer back longer than switching hormone drug, with fewer severe side effects. It did not lengthen life in this analysis.",
+  "summary": "PSMAfore, an open-label phase 3 trial at 74 sites comparing 177Lu-PSMA-617 (7.4 GBq every 6 weeks for six cycles) with a change to abiraterone or enzalutamide in PSMA-positive, taxane-naive disease. Radiographic progression-free survival improved (hazard ratio 0.41 at the primary analysis; 0.49 updated, median 11.60 against 5.59 months). Overall survival did not differ (0.98), with 57% of the comparison arm crossing over. Quality of life took longer to worsen and grade 3 or higher adverse events were fewer.",
+  "findings": [
+   "Radiographic progression-free survival: HR 0.41 (95% CI 0.29 to 0.56) at the primary analysis; updated median 11.60 against 5.59 months.",
+   "Overall survival: HR 0.98 (95% CI 0.75 to 1.28); 134 of 234 (57%) crossed over.",
+   "PSA fall of 50% or more: 51% against 17%.",
+   "Time to worsening in FACT-P: median 7.46 against 4.27 months (HR 0.61).",
+   "Grade 3 or higher adverse events: 36% against 48%."
+  ],
+  "whatItMeans": "Lutetium PSMA therapy is a way to delay chemotherapy with better disease control than switching hormone drugs. A survival advantage has not been shown, and the comparator is a weak option.",
+  "caveats": [
+   "Open label.",
+   "High crossover may hide or may not explain the lack of survival difference.",
+   "Switching hormone-pathway drug is known to have limited effect, and is not the strongest comparator.",
+   "Only men with PSMA-positive scans were eligible.",
+   "Sponsored by Novartis, which took part in design, analysis and writing."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "pluvicto",
+   "abiraterone",
+   "enzalutamide"
+  ],
+  "trials": [
+   "psmafore"
+  ],
+  "journals": [
+   "lancet"
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2024-02-27"
+  },
+  "fundedBy": {
+   "sources": [
+    "Novartis"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "data-collection",
+     "analysis",
+     "writing"
+    ]
+   }
+  },
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 585,
+    "unit": "patients"
+   },
+   {
+    "stage": "Met PSMA PET criteria",
+    "n": 505,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 468,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "The Lancet 2024",
+    "url": "https://doi.org/10.1016/S0140-6736(24)01653-2"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39293462/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04689828",
+    "url": "https://clinicaltrials.gov/study/NCT04689828"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-splash-front-oncol-2024": {
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 27,
+  "tldr": "In the first 27 men given a lutetium PSMA drug called PNT2002 in a larger trial, side effects were mostly mild, the radiation dose to the kidneys stayed under the usual limit on average, and the cancer was held for a median of about 11 months.",
+  "summary": "Single-arm lead-in cohort of the phase 3 SPLASH trial: four cycles of [177Lu]Lu-PNT2002 (6.8 GBq) in PSMA-positive metastatic castration-resistant disease after a hormone-pathway inhibitor, with dosimetry in all 27. Estimated mean cumulative dose was 19.9 Gy to the kidneys and 117 Gy to tumour lesions. Median radiographic progression-free survival was 11.5 months and overall survival 20.8 months. It has no control group; the randomised part of the trial is reported separately.",
+  "findings": [
+   "Radiographic progression-free survival: median 11.5 months (95% CI 9.2 to 19.1).",
+   "Overall survival: median 20.8 months.",
+   "PSA fall of 50% or more: 11 of 26; confirmed response: 5 of 10 with measurable disease.",
+   "Estimated cumulative kidney dose over 23 Gy in 6 of 27.",
+   "Grade 3 or higher adverse events in 7 of 27; no treatment-related deaths."
+  ],
+  "whatItMeans": "The dose and schedule looked tolerable enough to test against switching hormone drug. How it compares cannot be read from this cohort.",
+  "caveats": [
+   "27 men, no control group; historical comparisons in the paper are not a test.",
+   "Dose beyond cycle 1 is extrapolated and mostly from planar imaging.",
+   "The 23 Gy kidney limit comes from external beam radiation.",
+   "Follow-up for late kidney effects is short."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "technologies": [
+   "lu177-radioligand-therapy"
+  ],
+  "trials": [
+   "splash"
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 34,
+    "unit": "patients"
+   },
+   {
+    "stage": "Had PSMA PET",
+    "n": 32,
+    "unit": "patients"
+   },
+   {
+    "stage": "Enrolled",
+    "n": 27,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "Frontiers in Oncology 2024",
+    "url": "https://doi.org/10.3389/fonc.2024.1483953"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39839782/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11745944/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04647526",
+    "url": "https://clinicaltrials.gov/study/NCT04647526"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-nct04497844-nat-med-2025": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 696,
+  "tldr": "In 696 men whose spreading prostate cancer carried a DNA-repair gene change, adding niraparib to standard hormone treatment delayed progression, mostly in those with BRCA changes, at the cost of more anaemia and other serious side effects.",
+  "summary": "AMPLITUDE, a double-blind phase 3 trial of niraparib with abiraterone and prednisone against placebo with abiraterone and prednisone in metastatic castration-sensitive prostate cancer with homologous recombination repair alterations. Radiographic progression-free survival improved overall (hazard ratio 0.63) and in the BRCA subgroup (0.52); in a post-hoc look at men without BRCA1 or BRCA2 alterations it was 0.81 (95% CI 0.56 to 1.18). Overall survival was immature and not significant. Grade 3 or 4 adverse events were 75.2% against 58.9%.",
+  "findings": [
+   "Radiographic progression-free survival: HR 0.52 (BRCA), 0.57 (HRR effector) and 0.63 (all HRR-altered).",
+   "Without BRCA1 or BRCA2 alteration (post hoc): HR 0.81 (95% CI 0.56 to 1.18).",
+   "Time to symptomatic progression: HR 0.50.",
+   "Interim overall survival: HR 0.79 (95% CI 0.59 to 1.04), not significant.",
+   "Grade 3 or 4 adverse events: 75.2% against 58.9%; anaemia grade 3 or higher 29.1% against 4.6%.",
+   "Transfusion for anaemia: 25.1% against 3.7%."
+  ],
+  "whatItMeans": "Testing for DNA-repair changes can identify men who gain from adding niraparib early. The evidence is strongest for BRCA changes and weak for the other genes, and the added toxicity, especially anaemia, is considerable.",
+  "caveats": [
+   "Overall survival immature.",
+   "Individual non-BRCA genes were too few to judge.",
+   "The non-BRCA result was not planned in advance.",
+   "Little prior treatment with hormone-pathway drugs was allowed.",
+   "Sponsored and designed by the manufacturer."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "drugs": [
+   "niraparib",
+   "abiraterone"
+  ],
+  "trials": [
+   "nct04497844"
+  ],
+  "journals": [
+   "nature-medicine"
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2025-01-07",
+   "medianFollowUpMonths": 30.8
+  },
+  "fundedBy": {
+   "sources": [
+    "Johnson & Johnson"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design"
+    ]
+   }
+  },
+  "biomarkerDefinitions": [
+   {
+    "name": "Homologous recombination repair gene alteration",
+    "method": "FoundationOne CDx (tissue), FoundationOne Liquid CDx (plasma) or Invitae germline panel; approved local tests also allowed",
+    "specimen": "Tumour tissue, plasma or germline DNA",
+    "timepoint": "Screening",
+    "cutoffBasis": "prespecified",
+    "positivity": "At least one deleterious alteration in BRCA1, BRCA2, BRIP1, PALB2, RAD51B, RAD54L, CDK12, CHEK2 or FANCA"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "links": [
+   {
+    "label": "Nature Medicine 2025",
+    "url": "https://doi.org/10.1038/s41591-025-03961-8"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41057655/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705445/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04497844",
+    "url": "https://clinicaltrials.gov/study/NCT04497844"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-nct03851640-signal-transduct-target-ther-2026": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 417,
+  "tldr": "In 417 men in China whose castration-resistant prostate cancer had grown on abiraterone, most also after chemotherapy, the new drug deutenzalutamide delayed progression on scans by about two months compared with placebo. Survival was not significantly longer.",
+  "summary": "Double-blind, placebo-controlled phase 3 trial at 36 sites in China of deutenzalutamide, a deuterated form of enzalutamide. Radiographic progression-free survival improved (hazard ratio 0.58; median 5.55 against 3.71 months). Final overall survival did not differ (0.95); analyses adjusting for later treatment, not planned in the protocol, favoured the drug. Grade 3 or higher adverse events were 52.9% against 42.1%.",
+  "findings": [
+   "Radiographic progression-free survival: median 5.55 against 3.71 months (HR 0.58, 95% CI 0.44 to 0.77).",
+   "Progression-free at 12 months: 29% against 6%.",
+   "Overall survival: HR 0.95 (95% CI 0.76 to 1.20) after 317 deaths.",
+   "Post-hoc analyses adjusting for later treatment: HR 0.73 and 0.65.",
+   "Grade 3 or higher adverse events: 52.9% against 42.1%."
+  ],
+  "whatItMeans": "The drug has activity after abiraterone and chemotherapy, but the comparison was with placebo, so it does not show how it fares against the treatments used elsewhere.",
+  "caveats": [
+   "No active comparator.",
+   "The survival benefit appears only in unplanned adjusted analyses.",
+   "Chinese population; patients were not screened for androgen receptor mutations.",
+   "Prior treatment in the hormone-sensitive phase was not recorded.",
+   "Safety comparisons with enzalutamide are across trials."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "deutenzalutamide"
+  ],
+  "trials": [
+   "nct03851640"
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2023-02-28"
+  },
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 538,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 417,
+    "unit": "patients",
+    "excluded": [
+     {
+      "reason": "Withdrew",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "stage": "Efficacy analysis",
+    "n": 414,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "Signal Transduction and Targeted Therapy 2026",
+    "url": "https://doi.org/10.1038/s41392-026-02618-3"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41968137/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13071078/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03851640",
+    "url": "https://clinicaltrials.gov/study/NCT03851640"
+   }
+  ],
+  "asOf": "2026-12-10"
+ },
+ "paper-nct01436968-lancet-oncol-2026": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 745,
+  "tldr": "In 745 men having radiotherapy for intermediate or high-risk prostate cancer, adding injections of an engineered virus into the prostate meant fewer recurrences or deaths over about four years. Survival was no different so far.",
+  "summary": "Randomised, double-blind, placebo-controlled phase 3 trial at 51 US centres of aglatimagene besadenovec (an adenoviral vector carrying a herpes thymidine kinase gene) with valacyclovir, added to external beam radiotherapy with optional short-course androgen deprivation. Disease-free survival, which counted positive biopsies and deaths from any cause, was longer with aglatimagene (hazard ratio 0.70, 95% CI 0.52 to 0.94). Overall survival did not differ (hazard ratio 1.18). Serious adverse events were similar. The sponsor designed and conducted the trial.",
+  "findings": [
+   "Disease-free survival events: 113 of 496 (23%) with aglatimagene and 76 of 249 (31%) with placebo (stratified HR 0.70, p=0.016).",
+   "Prostate cancer-specific disease-free survival HR 0.62 (95% CI 0.44 to 0.87).",
+   "Negative biopsy at about two years, a post-hoc analysis: 80% against 63%.",
+   "Overall survival HR 1.18 (95% CI 0.64 to 2.15); two prostate cancer deaths in total.",
+   "Grade 3 or worse treatment-emergent adverse events: 8% against 7%."
+  ],
+  "whatItMeans": "The injections added a measurable reduction in recurrence events to radiotherapy. Whether this means fewer metastases or longer life needs much longer follow-up, and it is not yet approved.",
+  "caveats": [
+   "Positive biopsy is part of the primary endpoint, so a good share of the benefit can come from biopsy findings rather than symptoms or spread.",
+   "Median follow-up about 4 years, short for this disease.",
+   "Most patients with a single high-risk factor did not receive long-term hormone therapy.",
+   "Subgroups were small and the trial was not powered to test them.",
+   "Sponsor-designed and sponsor-conducted."
+  ],
+  "cancers": [
+   "prostate",
+   "prostate-intermediate-risk",
+   "prostate-high-risk"
+  ],
+  "drugs": [
+   "aglatimagene-besadenovec"
+  ],
+  "trials": [
+   "nct01436968"
+  ],
+  "journals": [
+   "lancet-oncology"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Candel Therapeutics",
+    "US National Institutes of Health"
+   ],
+   "industry": true,
+   "sponsorRole": {
+    "involved": true,
+    "roles": [
+     "design",
+     "data-collection",
+     "analysis",
+     "writing"
+    ]
+   }
+  },
+  "analysisTiming": {
+   "medianFollowUpMonths": 50.3,
+   "spread": {
+    "type": "iqr",
+    "lower": 35.2,
+    "upper": 63.3
+   },
+   "method": "reverse-kaplan-meier"
+  },
+  "endpoints": [
+   {
+    "name": "Disease-free survival",
+    "role": "primary",
+    "endpointType": "clinical",
+    "definition": "From randomisation to local (including positive biopsy) or regional failure, distant metastases, or death from any cause",
+    "definedBy": "prespecified",
+    "clockStart": "randomisation"
+   },
+   {
+    "name": "Freedom from biochemical failure",
+    "role": "not-assessed",
+    "endpointType": "surrogate",
+    "rationale": "Too few events"
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated"
+  },
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 774,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 745,
+    "unit": "patients"
+   },
+   {
+    "stage": "Safety population",
+    "n": 711,
+    "unit": "patients"
+   }
+  ],
+  "links": [
+   {
+    "label": "The Lancet Oncology 2026",
+    "url": "https://doi.org/10.1016/S1470-2045(26)00071-9"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42225101/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437160/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT01436968",
+    "url": "https://clinicaltrials.gov/study/NCT01436968"
+   }
+  ],
+  "asOf": "2026-12-10"
+ }
+}

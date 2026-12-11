@@ -1,0 +1,473 @@
+{
+ "arches": {
+  "sourcePmids": [
+   "31329516"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "disease volume",
+    "prior docetaxel"
+   ],
+   "sites": 202
+  },
+  "arms": [
+   {
+    "name": "Enzalutamide plus androgen deprivation therapy",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Enzalutamide",
+      "drugId": "enzalutamide",
+      "dose": "160 mg/day"
+     },
+     {
+      "agent": "Androgen deprivation therapy"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus androgen deprivation therapy",
+    "role": "placebo-comparator",
+    "regimen": [
+     {
+      "agent": "Placebo"
+     },
+     {
+      "agent": "Androgen deprivation therapy"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "powerPercent": 90,
+   "sidedness": "two-sided",
+   "assumption": "hazard ratio 0.67 for radiographic progression-free survival at 262 events"
+  }
+ },
+ "pace-b": {
+  "sourcePmids": [
+   "31540791"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "centre",
+    "risk group (low or intermediate)"
+   ],
+   "sites": 37
+  },
+  "arms": [
+   {
+    "name": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+    "role": "active-comparator",
+    "n": 441,
+    "regimen": [
+     {
+      "agent": "External beam radiotherapy",
+      "dose": "78 Gy in 39 fractions, or 62 Gy in 20 fractions after the March 2016 amendment"
+     }
+    ]
+   },
+   {
+    "name": "Five-fraction stereotactic body radiotherapy",
+    "role": "experimental",
+    "n": 433,
+    "regimen": [
+     {
+      "agent": "Stereotactic body radiotherapy",
+      "dose": "36.25 Gy in five fractions",
+      "duration": "1 to 2 weeks"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 858,
+   "assumption": "exclude a hazard ratio of 1.45 for biochemical or clinical failure"
+  }
+ },
+ "oriole": {
+  "sourcePmids": [
+   "32215577"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "initial treatment (surgery or radiotherapy)",
+    "prior androgen deprivation therapy",
+    "PSA doubling time"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Stereotactic ablative radiotherapy",
+    "role": "experimental",
+    "n": 36,
+    "regimen": [
+     {
+      "agent": "Stereotactic ablative radiotherapy",
+      "dose": "19.5 to 48.0 Gy in 3 to 5 fractions to each metastasis"
+     }
+    ]
+   },
+   {
+    "name": "Observation",
+    "role": "no-intervention",
+    "n": 18,
+    "kind": "observation"
+   }
+  ]
+ },
+ "nct02936258": {
+  "sourcePmids": [
+   "33538782"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "stratifiedBy": [
+    "risk of grade group 2 or higher cancer (5 to 25%, over 25%)",
+    "treatment centre"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Systematic 12-core TRUS biopsy",
+    "role": "active-comparator",
+    "n": 226,
+    "kind": "strategy"
+   },
+   {
+    "name": "MRI with targeted biopsy only if PI-RADS 3 or higher",
+    "role": "experimental",
+    "n": 227,
+    "kind": "strategy"
+   }
+  ],
+  "sampleSize": {
+   "target": 450,
+   "powerPercent": 90,
+   "sidedness": "one-sided",
+   "margin": 5,
+   "marginScale": "percentage-points"
+  }
+ },
+ "nct04384770": {
+  "sourcePmids": [
+   "36633877"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "baseline IPSS (15 or less, or over 15)",
+    "prostate volume (50 cc or less, or over 50 cc)"
+   ]
+  },
+  "arms": [
+   {
+    "name": "CT-guided stereotactic body radiotherapy (4 mm margin)",
+    "role": "active-comparator",
+    "n": 88,
+    "regimen": [
+     {
+      "agent": "CT-guided stereotactic body radiotherapy",
+      "dose": "40 Gy in 5 fractions",
+      "timing": "every other day"
+     }
+    ]
+   },
+   {
+    "name": "MRI-guided stereotactic body radiotherapy (2 mm margin)",
+    "role": "experimental",
+    "n": 90,
+    "regimen": [
+     {
+      "agent": "MRI-guided stereotactic body radiotherapy",
+      "dose": "40 Gy in 5 fractions",
+      "timing": "every other day"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 300,
+   "powerPercent": 83.7,
+   "alpha": 0.025,
+   "sidedness": "one-sided",
+   "assumption": "acute grade 2 or worse genitourinary toxicity from 29% to 15%"
+  }
+ },
+ "nct04457245": {
+  "sourcePmids": [
+   "38664019"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "PSMA PET/CT before radiotherapy",
+    "role": "experimental",
+    "n": 25,
+    "kind": "strategy"
+   },
+   {
+    "name": "No PSMA PET/CT (staging at physician discretion)",
+    "role": "active-comparator",
+    "n": 29,
+    "kind": "strategy"
+   }
+  ],
+  "sampleSize": {
+   "target": 312
+  }
+ },
+ "aranote": {
+  "sourcePmids": [
+   "39279580"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "visceral metastases",
+    "prior local therapy"
+   ],
+   "sites": 133
+  },
+  "arms": [
+   {
+    "name": "Darolutamide plus androgen deprivation therapy",
+    "role": "experimental",
+    "n": 446,
+    "regimen": [
+     {
+      "agent": "Darolutamide",
+      "drugId": "darolutamide",
+      "dose": "600 mg twice daily"
+     },
+     {
+      "agent": "Androgen deprivation therapy"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus androgen deprivation therapy",
+    "role": "placebo-comparator",
+    "n": 223,
+    "regimen": [
+     {
+      "agent": "Placebo"
+     },
+     {
+      "agent": "Androgen deprivation therapy"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 665,
+   "powerPercent": 90,
+   "alpha": 0.05,
+   "sidedness": "two-sided",
+   "assumption": "hazard ratio 0.625 for radiological progression-free survival with 214 events"
+  }
+ },
+ "psmafore": {
+  "sourcePmids": [
+   "39293462"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "177Lu-PSMA-617",
+    "role": "experimental",
+    "n": 234,
+    "regimen": [
+     {
+      "agent": "Lutetium-177 vipivotide tetraxetan",
+      "drugId": "pluvicto"
+     }
+    ]
+   },
+   {
+    "name": "Change of androgen receptor pathway inhibitor",
+    "role": "active-comparator",
+    "n": 234,
+    "crossover": {
+     "allowed": true,
+     "trigger": "centrally confirmed radiographic progression"
+    },
+    "regimen": [
+     {
+      "agent": "Abiraterone or enzalutamide"
+     }
+    ]
+   }
+  ]
+ },
+ "nct04497844": {
+  "sourcePmids": [
+   "41057655"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "HRR gene (BRCA2, CDK12, other)",
+    "previous docetaxel",
+    "metastasis volume"
+   ],
+   "sites": 204
+  },
+  "arms": [
+   {
+    "name": "Niraparib plus abiraterone and prednisone",
+    "role": "experimental",
+    "n": 348,
+    "regimen": [
+     {
+      "agent": "Niraparib",
+      "drugId": "niraparib",
+      "dose": "200 mg once daily"
+     },
+     {
+      "agent": "Abiraterone acetate",
+      "drugId": "abiraterone",
+      "dose": "1,000 mg once daily"
+     },
+     {
+      "agent": "Prednisone",
+      "dose": "5 mg once daily"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus abiraterone and prednisone",
+    "role": "placebo-comparator",
+    "n": 348,
+    "regimen": [
+     {
+      "agent": "Placebo"
+     },
+     {
+      "agent": "Abiraterone acetate",
+      "drugId": "abiraterone",
+      "dose": "1,000 mg once daily"
+     },
+     {
+      "agent": "Prednisone",
+      "dose": "5 mg once daily"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 692,
+   "powerPercent": 91,
+   "alpha": 0.02475,
+   "sidedness": "two-sided",
+   "assumption": "hazard ratio 0.64 for radiographic progression-free survival"
+  }
+ },
+ "nct03851640": {
+  "sourcePmids": [
+   "41968137"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "double-blind",
+   "sites": 36,
+   "country": "China"
+  },
+  "arms": [
+   {
+    "name": "Deutenzalutamide 80 mg daily",
+    "role": "experimental",
+    "n": 276,
+    "regimen": [
+     {
+      "agent": "Deutenzalutamide",
+      "drugId": "deutenzalutamide"
+     }
+    ]
+   },
+   {
+    "name": "Placebo",
+    "role": "placebo-comparator",
+    "n": 141
+   }
+  ]
+ },
+ "nct01436968": {
+  "sourcePmids": [
+   "42225101"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "NCCN risk category",
+    "androgen deprivation therapy use"
+   ],
+   "sites": 51
+  },
+  "arms": [
+   {
+    "name": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+    "role": "experimental",
+    "n": 496,
+    "regimen": [
+     {
+      "agent": "Aglatimagene besadenovec",
+      "drugId": "aglatimagene-besadenovec",
+      "route": "ultrasound-guided intraprostatic injection",
+      "schedule": "three courses around radiotherapy"
+     },
+     {
+      "agent": "Valacyclovir",
+      "dose": "2 g three times a day",
+      "duration": "14 days after each injection"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus valacyclovir with radiotherapy",
+    "role": "placebo-comparator",
+    "n": 249,
+    "regimen": [
+     {
+      "agent": "Placebo",
+      "route": "intraprostatic injection"
+     },
+     {
+      "agent": "Valacyclovir",
+      "dose": "2 g three times a day",
+      "duration": "14 days after each injection"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 711,
+   "powerPercent": 90,
+   "alpha": 0.05,
+   "sidedness": "two-sided",
+   "assumption": "hazard ratio 0.5 for disease-free survival with about 98 events"
+  }
+ }
+}

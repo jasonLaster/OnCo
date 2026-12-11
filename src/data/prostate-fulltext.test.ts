@@ -10,6 +10,7 @@ const pmids = () => [...prostateFulltextPapers.map(p => p.pmid!), ...Object.keys
 const followUpPmids = new Set([
   "29552975", "35671327", "41896701", "38440792", "39031642",
   "39413377", "39266383", "38261983", "38043558", "36353661",
+  "41198235", "39262180", "41349040", "40854410", "37866028",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -54,6 +55,40 @@ describe("prostate papers read in full", () => {
     const g = graph();
     expect((g.must("stampede") as { arms?: unknown[] }).arms).toBeUndefined();
     expect((byPmid("30355464") as { studyDesign?: { arms?: unknown[] } }).studyDesign?.arms?.length).toBe(2);
+  });
+
+  it("keeps paired management plans and model predictions distinct from observed clinical outcomes", () => {
+    const management = byPmid("41198235").reportedResults;
+    expect(management).toContainEqual(expect.objectContaining({
+      kind: "observed-proportion", endpoint: "Discordant planned management with additional PSMA PET/CT information",
+      groupBasis: "single-group", groups: [expect.objectContaining({ numerator: 66, denominator: 230 })],
+    }));
+    expect(management).toContainEqual(expect.objectContaining({
+      kind: "diagnostic-accuracy", referenceStandard: "Prostatectomy histopathology",
+      counts: { truePositive: 87, falseNegative: 10, falsePositive: 2, trueNegative: 2 },
+    }));
+    expect(byPmid("39262180").reportedResults).toContainEqual(expect.objectContaining({
+      kind: "model-estimated-proportion", assessment: "3 years after prostatectomy",
+      groups: [{ group: "SUVmax 4", estimatedPercent: 76 }, { group: "SUVmax 16", estimatedPercent: 61 }],
+    }));
+  });
+
+  it("keeps published arm and threshold discrepancies on the affected estimates", () => {
+    expect(byPmid("41349040").reportedResults).toContainEqual(expect.objectContaining({
+      endpoint: "Time to resumption of any hormonal therapy after suspension", kind: "landmark-rate",
+      subgroup: expect.objectContaining({ basis: "observed-outcome" }),
+      groups: [expect.objectContaining({ group: "Enzalutamide monotherapy", percent: 5.6 }), expect.objectContaining({ percent: 7.8 })],
+      sourceConflict: expect.objectContaining({ location: "Figure 2D, five-year labels and horizontal axis (transcribed)" }),
+    }));
+    expect(byPmid("40854410").reportedResults).toContainEqual(expect.objectContaining({
+      endpoint: "Overall survival from six-month PSA landmark", kind: "relative-effect",
+      groupBasis: "observed-outcome", nAnalysed: 678, estimate: 0.41,
+      sourceConflict: expect.objectContaining({ location: "Figure 1F caption" }),
+    }));
+    expect(byPmid("37866028").reportedResults).toContainEqual(expect.objectContaining({
+      endpoint: "First-line OS", kind: "relative-effect", group: "Plasma AR copy-number gain", estimate: 4.14,
+      hypothesisTest: { pValue: 0.003 }, sourceConflict: expect.objectContaining({ text: expect.stringContaining("P = 0.03") }),
+    }));
   });
 
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {

@@ -1304,5 +1304,297 @@
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9637537/fullTextXML"
    }
   ]
+ },
+ {
+  "id": "paper-depromp-psma-pet-management-jnm-2026",
+  "kind": "paper",
+  "name": "Impact of Initial Prostate-Specific Membrane Antigen PET/CT Staging and Prostate-Specific Membrane Antigen-Targeted Biopsy on Treatment Decisions in Prostate Cancer: Results from the Phase 2 DEPROMP Trial",
+  "asOf": "2026-12-11",
+  "pmid": "41198235",
+  "journal": "Journal of nuclear medicine : official publication, Society of Nuclear Medicine",
+  "year": 2026,
+  "doi": "10.2967/jnumed.125.271344",
+  "authors": "Krausewitz P, Essler M, Gaertner FC, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 230,
+  "cancers": [
+   "prostate"
+  ],
+  "technologies": [
+   "psma-pet",
+   "mp-mri"
+  ],
+  "tldr": "Adding PSMA PET/CT and targeted biopsy changed the masked assessors’ proposed management for 66 of 230 men.",
+  "summary": "In this two-site phase 2 trial, men undergoing initial prostate cancer workup received both imaging tests and triple biopsy. Randomly assigned assessor teams reviewed standard information with or without the added PET pathway and independently proposed management. For a patient to count as having a changed plan, both PET-informed assessors had to propose differently from the assessors who lacked PET information.",
+  "findings": [
+   "Planned management differed for 46 of 137 participants with diagnosed prostate cancer. Changes included radiotherapy fields in 38, nerve-sparing in 24 and lymph node dissection in 22.",
+   "Pathology-referenced results depend on the positivity threshold and on whether triple biopsy or prostatectomy was the reference. The supplement identifies the bounds as 95% confidence intervals."
+  ],
+  "methods": [
+   "Standard assessment used MRI, systematic 12-core biopsy and MRI-targeted cores. The added information used PSMA PET/CT and PET-targeted cores. The same patients contributed to both pathways.",
+   "Clinically significant prostate cancer was defined as Gleason score 7a or higher. Four urologists supplied independent plans in two teams per patient."
+  ],
+  "whatItMeans": "The study measures how extra imaging and biopsy information changed proposed plans in this workup. It leaves treatment delivered and longer-term patient outcomes unanswered.",
+  "links": [
+   {
+    "label": "Journal of Nuclear Medicine",
+    "url": "https://doi.org/10.2967/jnumed.125.271344"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41198235/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://jnm.snmjournals.org/content/jnumed/67/1/60.full.pdf"
+   },
+   {
+    "label": "Publisher supplemental data",
+    "url": "https://jnm.snmjournals.org/highwire/filestream/131862/field_highwire_adjunct_files/0/271344_Supplemental_Data.pdf"
+   },
+   {
+    "label": "German Clinical Trials Register DRKS00024134",
+    "url": "https://drks.de/search/en/trial/DRKS00024134"
+   }
+  ]
+ },
+ {
+  "id": "paper-roberts-psma-suvmax-prostatectomy-recurrence-bjui-2024",
+  "kind": "paper",
+  "name": "Prediction of biochemical recurrence after radical prostatectomy from primary tumour characteristics",
+  "asOf": "2026-12-11",
+  "pmid": "39262180",
+  "journal": "BJU international",
+  "year": 2024,
+  "doi": "10.1111/bju.16482",
+  "authors": "Roberts MJ, Papa N, Veerman H, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 1310,
+  "cancers": [
+   "prostate",
+   "prostate-bcr"
+  ],
+  "technologies": [
+   "psma-pet",
+   "mp-mri"
+  ],
+  "tldr": "In two surgical cohorts, intraprostatic PSMA uptake changed some modelled recurrence estimates. External predictive accuracy was similar with and without SUVmax.",
+  "summary": "Retrospective model development in Brisbane and external calibration in Amsterdam. Cox models combined clinical and MRI or surgical pathology data with intraprostatic PSMA PET SUVmax. Model probabilities describe illustrative patient profiles.",
+  "findings": [
+   "The AIC for the presurgical model was 2639 with SUVmax and 2650 without. The corresponding postsurgical values were 2527 and 2530.",
+   "At 36 months in Amsterdam, the reported Index of Prediction Accuracy was 27.9% for the full postsurgical model, 27.8% without SUVmax and 18.6% for the comparison CAPRA-S model."
+  ],
+  "methods": [
+   "The Cox models used prespecified pre- or postsurgical covariates. Log2 SUVmax was fitted with interactions with each other covariate except age.",
+   "The follow-up endpoint included a rising PSA above 0.2 ng/mL on two occasions, salvage or adjuvant treatment, or death from other causes. Follow-up without an event ended at the last recorded PSA."
+  ],
+  "whatItMeans": "Calibration differed between the cohorts and prognosis groups. These probabilities are model outputs, and the incremental external accuracy from adding SUVmax was small.",
+  "caveats": [
+   "The cohorts differed in treatment setting and margin positivity. Imaging tracers and acquisition methods varied."
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Intraprostatic SUVmax",
+    "technologyId": "psma-pet",
+    "method": "Highest maximum standardized uptake value among intraprostatic PSMA PET regions of interest",
+    "timepoint": "Presurgical staging"
+   }
+  ],
+  "links": [
+   {
+    "label": "BJU International",
+    "url": "https://doi.org/10.1111/bju.16482"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39262180/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11603102/fullTextXML"
+   }
+  ]
+ },
+ {
+  "id": "paper-embark-enzalutamide-monotherapy-secondary-jurol-2026",
+  "kind": "paper",
+  "name": "Enzalutamide Monotherapy for the Treatment of Prostate Cancer With High-Risk Biochemical Recurrence: EMBARK Secondary End Points",
+  "asOf": "2026-12-11",
+  "pmid": "41349040",
+  "journal": "The Journal of urology",
+  "year": 2026,
+  "doi": "10.1097/JU.0000000000004879",
+  "authors": "Shore ND, De Giorgi U, Tutrone RF, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 713,
+  "cancers": [
+   "prostate",
+   "prostate-bcr"
+  ],
+  "drugs": [
+   "enzalutamide",
+   "leuprolide"
+  ],
+  "trials": [
+   "embark"
+  ],
+  "tldr": "The EMBARK secondary analysis reports randomized monotherapy outcomes including distant metastasis, symptom progression and sexual activity.",
+  "summary": "This report compares the 355 patients randomized to open-label enzalutamide monotherapy and 358 randomized to leuprolide alone. The third arm of the trial was outside this comparison. Conventional imaging found no distant metastases at study entry. OS is reported at the interim cutoff.",
+  "findings": [
+   "At five years the estimated rate free of distant metastasis was 86.8% versus 81.5%. The endpoint differs from the earlier metastasis-free survival composite.",
+   "The analysis among patients who suspended treatment found shorter time to restarting hormonal therapy after enzalutamide. Eligibility for suspension depended on an on-treatment PSA value.",
+   "Confirmed sexual activity deterioration favored enzalutamide in the post hoc comparison. The first unconfirmed deterioration hazard ratio was 0.92 with a 95% CI of 0.76 to 1.11."
+  ],
+  "methods": [
+   "A PSA doubling time of nine months or less defined high-risk biochemical recurrence. Treatment could be suspended at week 37 for PSA below 0.2 ng/mL at week 36, then resumed at protocol-defined thresholds.",
+   "Time-to-event endpoints used Kaplan–Meier estimates and stratified Cox models. Non-key secondary outcomes had nominal P values. Sexual activity was measured with QLQ-PR25."
+  ],
+  "whatItMeans": "The treatment comparisons describe this trial’s biochemical recurrence population. Results after suspension describe a selected subset. The interim survival estimates have separate mature follow-up.",
+  "caveats": [
+   "Figure 2D reverses the color assignments of the text’s five-year resumption-free estimates. The numeric rows follow the Results. Figure 3’s highest PSA row has implausible printed counts in the accessible rendering and remains open."
+  ],
+  "links": [
+   {
+    "label": "The Journal of Urology",
+    "url": "https://doi.org/10.1097/JU.0000000000004879"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41349040/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12978717/fullTextXML"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02319837",
+    "url": "https://clinicaltrials.gov/study/NCT02319837"
+   }
+  ]
+ },
+ {
+  "id": "paper-chaarted-final-ten-year-psa-nadir-annoncol-2025",
+  "kind": "paper",
+  "name": "Ten-year survival rates by PSA nadir in patients with metastatic hormone-sensitive prostate cancer: long-term survival analysis from the ECOG-ACRIN 3805 (CHAARTED) trial",
+  "asOf": "2026-12-11",
+  "pmid": "40854410",
+  "journal": "Annals of oncology : official journal of the European Society for Medical Oncology",
+  "year": 2025,
+  "doi": "10.1016/j.annonc.2025.08.004",
+  "authors": "Tripathi A, Chen Y, Jarrard DF, et al.",
+  "paperType": "rct",
+  "studyRole": "updated-analysis",
+  "participants": 790,
+  "cancers": [
+   "prostate",
+   "prostate-mhspc"
+  ],
+  "drugs": [
+   "docetaxel"
+  ],
+  "technologies": [
+   "androgen-deprivation"
+  ],
+  "trials": [
+   "chaarted"
+  ],
+  "tldr": "CHAARTED’s mature follow-up reports ten-year survival after randomization and a separate analysis from the six-month PSA landmark.",
+  "summary": "Final overall survival sweep of randomized androgen deprivation with or without docetaxel. Baseline disease volume and prior local therapy defined prespecified treatment strata. A separate six-month landmark compares patients by achieved PSA.",
+  "findings": [
+   "Overall ten-year survival was 25.9% with docetaxel plus androgen deprivation and 22.5% with androgen deprivation alone. The synchronous high-volume subgroup had a hazard ratio of 0.65, with 95% CI 0.52 to 0.82.",
+   "A PSA below 0.2 ng/mL at six months was prognostic in the landmark analysis. The adjusted hazard ratio was 0.41 with 95% CI 0.32 to 0.53, based on 678 patients."
+  ],
+  "methods": [
+   "Ten-year randomized survival rates were Kaplan–Meier estimates. Treatment hazard ratios used Cox models stratified by baseline factors.",
+   "The landmark included patients alive beyond six months and measured survival from that time. The adjusted model incorporated treatment assignment, disease volume, performance status, Gleason score and prior local treatment."
+  ],
+  "whatItMeans": "The trial estimates a long-term randomized docetaxel effect. The six-month PSA association supports further study of response-guided treatment.",
+  "caveats": [
+   "Cause of death was missing for some patients. The Figure 1F caption prints 0.02 ng/mL, and one line in the abstract prints 0.2 ng/L. The Figure 1F plot, Methods, Results and Table 2 use 0.2 ng/mL."
+  ],
+  "links": [
+   {
+    "label": "Annals of Oncology",
+    "url": "https://doi.org/10.1016/j.annonc.2025.08.004"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40854410/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13397343/fullTextXML"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT00309985",
+    "url": "https://clinicaltrials.gov/study/NCT00309985"
+   }
+  ]
+ },
+ {
+  "id": "paper-conteduca-serial-plasma-ar-copy-number-esmoopen-2023",
+  "kind": "paper",
+  "name": "Longitudinal assessment of plasma androgen receptor copy number predicts overall survival in subsequent treatment lines in castration-resistant prostate cancer: analysis from a prospective trial",
+  "asOf": "2026-12-11",
+  "pmid": "37866028",
+  "journal": "ESMO open",
+  "year": 2023,
+  "doi": "10.1016/j.esmoop.2023.102036",
+  "authors": "Brighi N, Conteduca V, Gurioli G, et al.",
+  "paperType": "observational",
+  "studyRole": "biomarker-substudy",
+  "participants": 40,
+  "cancers": [
+   "prostate",
+   "prostate-mcrpc"
+  ],
+  "drugs": [
+   "docetaxel",
+   "cabazitaxel",
+   "abiraterone",
+   "enzalutamide"
+  ],
+  "tldr": "Plasma androgen receptor copy-number gain tracked with shorter survival across successive treatment lines in a small selected cohort.",
+  "summary": "Forty patients from the 104-patient prospective IRSTB030 cohort had three serial samples and received docetaxel, cabazitaxel and an androgen receptor signalling inhibitor in clinician-selected order.",
+  "findings": [
+   "AR copy-number gain was detected in 10, 15 and 20 of the 40 patients before the first, second and third lines. Nineteen changed status at least once.",
+   "Table 2 associates copy-number gain with adjusted overall survival hazards after each treatment line starts. The table and Results prose give different first-line P values."
+  ],
+  "methods": [
+   "Pretreatment plasma AR copy number was measured by duplex digital PCR. Gain was defined as the mean of the two assays exceeding 2.01.",
+   "The OS and PFS clocks reset at each treatment line. Tables separate line-specific marker associations from the choice of treatment."
+  ],
+  "whatItMeans": "The study supports a prognostic association in the sampled patients. Nonrandomized treatment selection and the serial-sample inclusion requirement limit treatment comparisons.",
+  "biomarkerDefinitions": [
+   {
+    "name": "Plasma androgen receptor copy-number gain",
+    "method": "QuantStudio3D duplex digital PCR using two AR assays with RNaseP and AGO1 references",
+    "specimen": "Pretreatment plasma",
+    "timepoint": "Immediately before each of three treatment lines",
+    "positivity": "Mean copy number greater than 2.01",
+    "cutoffBasis": "established"
+   }
+  ],
+  "links": [
+   {
+    "label": "ESMO Open",
+    "url": "https://doi.org/10.1016/j.esmoop.2023.102036"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37866028/"
+   },
+   {
+    "label": "Full article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10774884/fullTextXML"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03381326",
+    "url": "https://clinicaltrials.gov/study/NCT03381326"
+   }
+  ]
  }
 ]

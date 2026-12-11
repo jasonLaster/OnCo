@@ -120,10 +120,25 @@ describe("prostate papers read in full", () => {
     }));
     expect(byPmid("41160819").reportedResults).toContainEqual(expect.objectContaining({
       kind: "relative-effect", endpoint: "Prostate cancer mortality at 23 years", measure: "rate-ratio", estimate: 0.87,
+      context: expect.objectContaining({
+        text: "Poisson regression analysis was used to calculate the rate ratios (ratio of incidence per person-year) of prostate cancer diagnosis and death from prostate cancer in the study groups.",
+      }),
+    }));
+    expect(byPmid("41160819").reportedResults).toContainEqual(expect.objectContaining({
+      kind: "continuous-summary", endpoint: "Absolute reduction in prostate cancer mortality at 23 years",
+      difference: expect.objectContaining({ confidenceInterval: { levelPercent: 95, lower: 0.11, upper: 0.33 } }),
+      sourceConflict: expect.objectContaining({
+        location: "Results, Prostate Cancer Mortality, right column, p. 1673",
+        text: expect.stringContaining("0.10 to 0.34"),
+      }),
     }));
     expect(byPmid("41160819").reportedResults).toContainEqual(expect.objectContaining({
       kind: "landmark-rate", endpoint: "Prostate cancer mortality after the active screening phase",
-      landmark: { value: 12, unit: "years" }, sourceConflict: expect.objectContaining({ location: "Publisher correction, N Engl J Med 2026;394:1144" }),
+      landmark: { value: 12, unit: "years" },
+      sourceConflict: expect.objectContaining({
+        location: "NEJM correction, DOI 10.1056/NEJMx250018, p. 1144",
+        text: "the cumulative prostate cancer incidence among men without a diagnosis",
+      }),
     }));
   });
 

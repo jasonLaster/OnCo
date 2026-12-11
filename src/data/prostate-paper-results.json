@@ -60856,6 +60856,4338 @@
     "text": "Figure 4. Event-free rate (95% CI), 5- & 10yr",
     "location": "Figure 4, labelled event-free timepoints"
    }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 34,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 42
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 38,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 60
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 62,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 86
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | Low | 12yr | 34% (27%-42%)\n | Intermediate | 12yr | 38% (17%-60%)\n | High | 12yr | 62% (38%-86%)",
+    "location": "Supplementary Table E2, BF-Phoenix, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40,
+      "upper": 55
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 53,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30,
+      "upper": 75
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | Low | 12yr | 47% (40%-55%)\n | Intermediate | 12yr | 53% (30%-75%)\n | High | 12yr | 61% (38%-85%)",
+    "location": "Supplementary Table E2, BF-ASTRO, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 23,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 29
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 30,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 51
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29,
+      "upper": 80
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | Low | 12yr | 23% (16%-29%)\n | Intermediate | 12yr | 30% (9%-51%)\n | High | 12yr | 55% (29%-80%)",
+    "location": "Supplementary Table E2, Receipt of Salvage Therapy, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": 48
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 38,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 60
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 62,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 86
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | Low | 12yr | 41% (33%-48%)\n | Intermediate | 12yr | 38% (17%-60%)\n | High | 12yr | 62% (38%-86%)",
+    "location": "Supplementary Table E2, Disease Progression †, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 9
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 23
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 33
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | Low | 12yr | 6% (2%-9%)\n | Intermediate | 12yr | 10% (0%-23%)\n | High | 12yr | 16% (0%-33%)",
+    "location": "Supplementary Table E2, Distant Metastasis, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 57,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 49,
+      "upper": 64
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 54,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30,
+      "upper": 77
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | Low | 12yr | 57% (49%-64%)\n | Intermediate | 12yr | 54% (30%-77%)\n | High | 12yr | 40% (15%-65%)",
+    "location": "Supplementary Table E2, Metastasis-Free Survival ‡, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 6
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 14
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 40
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | Low | 12yr | 4% (1%-6%)\n | Intermediate | 12yr | 5% (0%-14%)\n | High | 12yr | 21% (2%-40%)",
+    "location": "Supplementary Table E2, Prostate Cancer-Specific Mortality, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "groups": [
+    {
+     "group": "Low genomic risk",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 53,
+      "upper": 68
+     }
+    },
+    {
+     "group": "Intermediate genomic risk",
+     "percent": 59,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 36,
+      "upper": 82
+     }
+    },
+    {
+     "group": "High genomic risk",
+     "percent": 45,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 70
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | Low | 12yr | 60% (53%-68%)\n | Intermediate | 12yr | 59% (36%-82%)\n | High | 12yr | 45% (21%-70%)",
+    "location": "Supplementary Table E2, Overall Survival ‡, commercial classifier risk groups",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Categorical GC analysis used the previously locked cut points for the commercial assay of 0.45 and 0.60 to define low, intermediate, and high GC risk groups.",
+    "location": "Methods, commercial Decipher cut points"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.09,
+    "upper": 1.36
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.22 (1.09 - 1.36) | <0.001* | 1.11 (1.00 - 1.23) | 0.04* | 1.19 (1.06 - 1.34) | 0.003* | 1.13 (1.01 - 1.25) | 0.03*",
+    "location": "Supplementary Table E4, BF-Phoenix, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.11,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 1.23
+   },
+   "hypothesisTest": {
+    "pValue": 0.04
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.22 (1.09 - 1.36) | <0.001* | 1.11 (1.00 - 1.23) | 0.04* | 1.19 (1.06 - 1.34) | 0.003* | 1.13 (1.01 - 1.25) | 0.03*",
+    "location": "Supplementary Table E4, BF-ASTRO, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.06,
+    "upper": 1.34
+   },
+   "hypothesisTest": {
+    "pValue": 0.003
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.22 (1.09 - 1.36) | <0.001* | 1.11 (1.00 - 1.23) | 0.04* | 1.19 (1.06 - 1.34) | 0.003* | 1.13 (1.01 - 1.25) | 0.03*",
+    "location": "Supplementary Table E4, Receipt of Salvage Therapy, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.13,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.01,
+    "upper": 1.25
+   },
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.22 (1.09 - 1.36) | <0.001* | 1.11 (1.00 - 1.23) | 0.04* | 1.19 (1.06 - 1.34) | 0.003* | 1.13 (1.01 - 1.25) | 0.03*",
+    "location": "Supplementary Table E4, DP†, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.09,
+    "upper": 1.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.33 (1.09 - 1.62) | 0.005* | 1.11 (1.01 - 1.21) | 0.03* | 1.39 (1.13 - 1.71) | 0.002* | 1.08 (0.98 - 1.19) | 0.12",
+    "location": "Supplementary Table E4, DM, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Clinical-covariate Cox model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality"
+    ],
+    "stratifiedBy": [
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.11,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.01,
+    "upper": 1.21
+   },
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.33 (1.09 - 1.62) | 0.005* | 1.11 (1.01 - 1.21) | 0.03* | 1.39 (1.13 - 1.71) | 0.002* | 1.08 (0.98 - 1.19) | 0.12",
+    "location": "Supplementary Table E4, MFS‡, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray",
+    "name": "Clinical-covariate Fine–Gray model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality",
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.39,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 1.71
+   },
+   "hypothesisTest": {
+    "pValue": 0.002
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.33 (1.09 - 1.62) | 0.005* | 1.11 (1.01 - 1.21) | 0.03* | 1.39 (1.13 - 1.71) | 0.002* | 1.08 (0.98 - 1.19) | 0.12",
+    "location": "Supplementary Table E4, PCSM, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "measured-characteristic",
+   "measure": "hazard-ratio",
+   "perUnit": "0.1-unit increase in Decipher score",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Clinical-covariate Cox model",
+    "covariates": [
+     "Age",
+     "Log2 baseline PSA",
+     "Gleason score 4+3 versus less than 4+3",
+     "Radiotherapy modality"
+    ],
+    "stratifiedBy": [
+     "Randomized radiation dose"
+    ]
+   },
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.98,
+    "upper": 1.19
+   },
+   "hypothesisTest": {
+    "pValue": 0.12
+   },
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Score | 1.33 (1.09 - 1.62) | 0.005* | 1.11 (1.01 - 1.21) | 0.03* | 1.39 (1.13 - 1.71) | 0.002* | 1.08 (0.98 - 1.19) | 0.12",
+    "location": "Supplementary Table E4, OS‡, GC score with clinical covariates",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "GC score (per 0.1-unit increase) had an sHR of 1.12 (95% CI, 1.0–1.26; P = .04) for the primary endpoint of the study, DP, as well as an sHR of 1.22 (95% CI, 1.1–1.37; P < .001) for BF Phoenix, HR of 1.12 (95% CI, 1.03–1.23; P = .009) for MFS, and sHR of 1.45 (95% CI, 1.2–1.76; P < .001) for PCSM. Similar results were seen when adjusting for standard clinical variables on MVA (Table E4).",
+    "location": "Results, GC scale and alternate clinical covariate model"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 13,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 20
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 23,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15,
+      "upper": 31
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 5yr | 13% (7%-20%) | 23% (15%-31%) | 12% (5%-18%) | 19% (10%-27%) | 20% (2%-38%) | 38% (17%-60%) | 7% | 18%",
+    "location": "Supplementary Table E7, BF-Phoenix, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 12,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 18
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 19,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10,
+      "upper": 27
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 5yr | 13% (7%-20%) | 23% (15%-31%) | 12% (5%-18%) | 19% (10%-27%) | 20% (2%-38%) | 38% (17%-60%) | 7% | 18%",
+    "location": "Supplementary Table E7, BF-Phoenix, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 38
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 38,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 60
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 5yr | 13% (7%-20%) | 23% (15%-31%) | 12% (5%-18%) | 19% (10%-27%) | 20% (2%-38%) | 38% (17%-60%) | 7% | 18%",
+    "location": "Supplementary Table E7, BF-Phoenix, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 28,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 37
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 45,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 36,
+      "upper": 55
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 5yr | 28% (20%-37%) | 45% (36%-55%) | 26% (16%-35%) | 41% (30%-52%) | 40% (18%-62%) | 63% (40%-85%) | 15% | 23%",
+    "location": "Supplementary Table E7, BF-ASTRO, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 26,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 35
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30,
+      "upper": 52
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 5yr | 28% (20%-37%) | 45% (36%-55%) | 26% (16%-35%) | 41% (30%-52%) | 40% (18%-62%) | 63% (40%-85%) | 15% | 23%",
+    "location": "Supplementary Table E7, BF-ASTRO, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 5yr | 28% (20%-37%) | 45% (36%-55%) | 26% (16%-35%) | 41% (30%-52%) | 40% (18%-62%) | 63% (40%-85%) | 15% | 23%",
+    "location": "Supplementary Table E7, BF-ASTRO, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 11,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 17
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11,
+      "upper": 25
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 5yr | 11% (5%-17%) | 18% (11%-25%) | 10% (4%-17%) | 15% (8%-23%) | 15% (0%-31%) | 29% (9%-48%) | 5% | 14%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 17
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": 23
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 5yr | 11% (5%-17%) | 18% (11%-25%) | 10% (4%-17%) | 15% (8%-23%) | 15% (0%-31%) | 29% (9%-48%) | 5% | 14%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 31
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 48
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 5yr | 11% (5%-17%) | 18% (11%-25%) | 10% (4%-17%) | 15% (8%-23%) | 15% (0%-31%) | 29% (9%-48%) | 5% | 14%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 23
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 38
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 5yr | 16% (9%-23%) | 29% (20%-38%) | 15% (7%-23%) | 26% (16%-35%) | 20% (2%-38%) | 43% (21%-65%) | 11% | 23%",
+    "location": "Supplementary Table E7, Disease Progression †, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 23
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 26,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 35
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 5yr | 16% (9%-23%) | 29% (20%-38%) | 15% (7%-23%) | 26% (16%-35%) | 20% (2%-38%) | 43% (21%-65%) | 11% | 23%",
+    "location": "Supplementary Table E7, Disease Progression †, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 38
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 43,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 5yr | 16% (9%-23%) | 29% (20%-38%) | 15% (7%-23%) | 26% (16%-35%) | 20% (2%-38%) | 43% (21%-65%) | 11% | 23%",
+    "location": "Supplementary Table E7, Disease Progression †, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 5yr | 0% (0%-0%) | 3% (0%-6%) | 0% (0%-0%) | 2% (0%-6%) | 0% (0%-0%) | 5% (0%-14%) | 2% | 5%",
+    "location": "Supplementary Table E7, Distant Metastasis, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 5yr | 0% (0%-0%) | 3% (0%-6%) | 0% (0%-0%) | 2% (0%-6%) | 0% (0%-0%) | 5% (0%-14%) | 2% | 5%",
+    "location": "Supplementary Table E7, Distant Metastasis, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 14
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 5yr | 0% (0%-0%) | 3% (0%-6%) | 0% (0%-0%) | 2% (0%-6%) | 0% (0%-0%) | 5% (0%-14%) | 2% | 5%",
+    "location": "Supplementary Table E7, Distant Metastasis, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 88,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 94
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80,
+      "upper": 93
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | 5yr | 88% (81%-94%) | 87% (80%-93%) | 86% (79%-93%) | 87% (80%-94%) | 95% (85%-100%) | 86% (70%-100%) | -1% | 9%",
+    "location": "Supplementary Table E7, Metastasis-Free Survival ‡, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 5yr | 3% (0%-6%) | 2% (0%-5%) | 4% (0%-7%) | 1% (0%-4%) | 0% (0%-0%) | 5% (0%-14%) | -3% | 5%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 7
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 5yr | 3% (0%-6%) | 2% (0%-5%) | 4% (0%-7%) | 1% (0%-4%) | 0% (0%-0%) | 5% (0%-14%) | -3% | 5%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 14
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 5yr | 3% (0%-6%) | 2% (0%-5%) | 4% (0%-7%) | 1% (0%-4%) | 0% (0%-0%) | 5% (0%-14%) | -3% | 5%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 88,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 94
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 88,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 94
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 5yr | 88% (81%-94%) | 88% (81%-94%) | 86% (79%-93%) | 88% (81%-95%) | 95% (85%-100%) | 86% (70%-100%) | -2% | 9%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 5yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 86,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 79,
+      "upper": 93
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 88,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 5yr | 88% (81%-94%) | 88% (81%-94%) | 86% (79%-93%) | 88% (81%-95%) | 95% (85%-100%) | 86% (70%-100%) | -2% | 9%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 5yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 95,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85,
+      "upper": 100
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 86,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70,
+      "upper": 100
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 5yr | 88% (81%-94%) | 88% (81%-94%) | 86% (79%-93%) | 88% (81%-95%) | 95% (85%-100%) | 86% (70%-100%) | -2% | 9%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 5yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 33
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 44,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 53
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 10yr | 25% (16%-33%) | 44% (34%-53%) | 21% (12%-30%) | 40% (29%-50%) | 40% (18%-62%) | 61% (37%-85%) | 19% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12,
+      "upper": 30
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29,
+      "upper": 50
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 10yr | 25% (16%-33%) | 44% (34%-53%) | 21% (12%-30%) | 40% (29%-50%) | 40% (18%-62%) | 61% (37%-85%) | 19% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 10yr | 25% (16%-33%) | 44% (34%-53%) | 21% (12%-30%) | 40% (29%-50%) | 40% (18%-62%) | 61% (37%-85%) | 19% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 42,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 52
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 10yr | 42% (32%-52%) | 55% (46%-65%) | 40% (30%-51%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 13% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30,
+      "upper": 51
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 53,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42,
+      "upper": 64
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 10yr | 42% (32%-52%) | 55% (46%-65%) | 40% (30%-51%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 13% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 73
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 10yr | 42% (32%-52%) | 55% (46%-65%) | 40% (30%-51%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 13% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10,
+      "upper": 24
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 30,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 39
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 10yr | 17% (10%-24%) | 30% (21%-39%) | 15% (8%-23%) | 25% (16%-34%) | 25% (5%-45%) | 51% (27%-75%) | 10% | 26%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": 23
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 34
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 10yr | 17% (10%-24%) | 30% (21%-39%) | 15% (8%-23%) | 25% (16%-34%) | 25% (5%-45%) | 51% (27%-75%) | 10% | 26%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 45
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 51,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 75
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 10yr | 17% (10%-24%) | 30% (21%-39%) | 15% (8%-23%) | 25% (16%-34%) | 25% (5%-45%) | 51% (27%-75%) | 10% | 26%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 37
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40,
+      "upper": 59
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 10yr | 29% (20%-37%) | 49% (40%-59%) | 26% (17%-35%) | 47% (36%-58%) | 40% (18%-62%) | 60% (37%-84%) | 21% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 26,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 35
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 36,
+      "upper": 58
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 10yr | 29% (20%-37%) | 49% (40%-59%) | 26% (17%-35%) | 47% (36%-58%) | 40% (18%-62%) | 60% (37%-84%) | 21% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 84
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 10yr | 29% (20%-37%) | 49% (40%-59%) | 26% (17%-35%) | 47% (36%-58%) | 40% (18%-62%) | 60% (37%-84%) | 21% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 3
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 15
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 10yr | 1% (0%-3%) | 10% (4%-15%) | 1% (0%-4%) | 6% (1%-11%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 4
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 11
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 10yr | 1% (0%-3%) | 10% (4%-15%) | 1% (0%-4%) | 6% (1%-11%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 26,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": 46
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 10yr | 1% (0%-3%) | 10% (4%-15%) | 1% (0%-4%) | 6% (1%-11%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 62,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 53,
+      "upper": 72
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 64,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 74
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | 10yr | 62% (53%-72%) | 64% (55%-74%) | 60% (49%-70%) | 67% (56%-77%) | 75% (55%-95%) | 54% (31%-77%) | -7% | 21%",
+    "location": "Supplementary Table E7, Metastasis-Free Survival ‡, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 10
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 10yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 9
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 10yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 24
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 32
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 10yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54,
+      "upper": 73
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 68,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59,
+      "upper": 77
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 10yr | 63% (54%-73%) | 68% (59%-77%) | 61% (50%-71%) | 69% (59%-79%) | 75% (55%-95%) | 65% (43%-87%) | -8% | 10%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 10yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50,
+      "upper": 71
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 69,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59,
+      "upper": 79
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 10yr | 63% (54%-73%) | 68% (59%-77%) | 61% (50%-71%) | 69% (59%-79%) | 75% (55%-95%) | 65% (43%-87%) | -8% | 10%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 10yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 75,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 95
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43,
+      "upper": 87
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 10yr | 63% (54%-73%) | 68% (59%-77%) | 61% (50%-71%) | 69% (59%-79%) | 75% (55%-95%) | 65% (43%-87%) | -8% | 10%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 10yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 27,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 36
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 48,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 58
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 12yr | 27% (18%-36%) | 48% (38%-58%) | 24% (15%-33%) | 45% (34%-56%) | 40% (18%-62%) | 61% (37%-85%) | 21% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 24,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15,
+      "upper": 33
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 45,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 56
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 12yr | 27% (18%-36%) | 48% (38%-58%) | 24% (15%-33%) | 45% (34%-56%) | 40% (18%-62%) | 61% (37%-85%) | 21% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-Phoenix | 12yr | 27% (18%-36%) | 48% (38%-58%) | 24% (15%-33%) | 45% (34%-56%) | 40% (18%-62%) | 61% (37%-85%) | 21% | 21%",
+    "location": "Supplementary Table E7, BF-Phoenix, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 43,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": 53
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 12yr | 43% (33%-53%) | 55% (46%-65%) | 41% (31%-52%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 12% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31,
+      "upper": 52
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 53,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42,
+      "upper": 64
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 12yr | 43% (33%-53%) | 55% (46%-65%) | 41% (31%-52%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 12% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 73
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 63,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40,
+      "upper": 85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "BF-ASTRO | 12yr | 43% (33%-53%) | 55% (46%-65%) | 41% (31%-52%) | 53% (42%-64%) | 50% (27%-73%) | 63% (40%-85%) | 12% | 13%",
+    "location": "Supplementary Table E7, BF-ASTRO, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 19,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12,
+      "upper": 27
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 33,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24,
+      "upper": 42
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 12yr | 19% (12%-27%) | 33% (24%-42%) | 18% (10%-26%) | 28% (18%-37%) | 25% (5%-45%) | 58% (34%-83%) | 10% | 33%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10,
+      "upper": 26
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 28,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 37
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 12yr | 19% (12%-27%) | 33% (24%-42%) | 18% (10%-26%) | 28% (18%-37%) | 25% (5%-45%) | 58% (34%-83%) | 10% | 33%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 45
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 58,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 83
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Receipt of Salvage Therapy | 12yr | 19% (12%-27%) | 33% (24%-42%) | 18% (10%-26%) | 28% (18%-37%) | 25% (5%-45%) | 58% (34%-83%) | 10% | 33%",
+    "location": "Supplementary Table E7, Receipt of Salvage Therapy, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 32,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23,
+      "upper": 41
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 54,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44,
+      "upper": 64
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 12yr | 32% (23%-41%) | 54% (44%-64%) | 30% (20%-40%) | 52% (41%-63%) | 40% (18%-62%) | 60% (37%-84%) | 22% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 30,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 40
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 52,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41,
+      "upper": 63
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 12yr | 32% (23%-41%) | 54% (44%-64%) | 30% (20%-40%) | 52% (41%-63%) | 40% (18%-62%) | 60% (37%-84%) | 22% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease progression",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Biochemical failure by Phoenix criteria, local failure, distant metastasis, prostate cancer death, or receipt of salvage therapy",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 84
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Disease Progression † | 12yr | 32% (23%-41%) | 54% (44%-64%) | 30% (20%-40%) | 52% (41%-63%) | 40% (18%-62%) | 60% (37%-84%) | 22% | 20%",
+    "location": "Supplementary Table E7, Disease Progression †, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 5
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 12,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 18
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 12yr | 2% (0%-5%) | 12% (5%-18%) | 3% (0%-6%) | 8% (2%-14%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 14
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 12yr | 2% (0%-5%) | 12% (5%-18%) | 3% (0%-6%) | 8% (2%-14%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Distant metastasis",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 26,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": 46
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Distant Metastasis | 12yr | 2% (0%-5%) | 12% (5%-18%) | 3% (0%-6%) | 8% (2%-14%) | 0% (0%-0%) | 26% (6%-46%) | 5% | 26%",
+    "location": "Supplementary Table E7, Distant Metastasis, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45,
+      "upper": 65
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | 12yr | 55% (45%-65%) | 55% (45%-65%) | 53% (42%-64%) | 60% (50%-71%) | 62% (38%-86%) | 30% (7%-53%) | -7% | 32%",
+    "location": "Supplementary Table E7, Metastasis-Free Survival ‡, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 53,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42,
+      "upper": 64
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50,
+      "upper": 71
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | 12yr | 55% (45%-65%) | 55% (45%-65%) | 53% (42%-64%) | 60% (50%-71%) | 62% (38%-86%) | 30% (7%-53%) | -7% | 32%",
+    "location": "Supplementary Table E7, Metastasis-Free Survival ‡, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Metastasis-free survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Time to distant metastasis or death from any cause",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 62,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 86
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 30,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 53
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Metastasis-Free Survival ‡ | 12yr | 55% (45%-65%) | 55% (45%-65%) | 53% (42%-64%) | 60% (50%-71%) | 62% (38%-86%) | 30% (7%-53%) | -7% | 32%",
+    "location": "Supplementary Table E7, Metastasis-Free Survival ‡, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 10
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 12yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 9
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 12yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 24
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 32
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Prostate Cancer-Specific Mortality | 12yr | 6% (1%-10%) | 5% (1%-9%) | 5% (0%-9%) | 2% (0%-6%) | 10% (0%-24%) | 16% (0%-32%) | -3% | 6%",
+    "location": "Supplementary Table E7, Prostate Cancer-Specific Mortality, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 57,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 47,
+      "upper": 67
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 51,
+      "upper": 70
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 12yr | 57% (47%-67%) | 61% (51%-70%) | 56% (45%-66%) | 65% (55%-75%) | 62% (38%-86%) | 41% (17%-65%) | -9% | 21%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 12yr, overall genomic analytic cohort",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Low genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 56,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45,
+      "upper": 66
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 75
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 12yr | 57% (47%-67%) | 61% (51%-70%) | 56% (45%-66%) | 65% (55%-75%) | 62% (38%-86%) | 41% (17%-65%) | -9% | 21%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 12yr, Low genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Intermediate or high genomic risk",
+    "basis": "measured-characteristic"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Dose-escalated radiotherapy (79.2 Gy)",
+     "percent": 62,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38,
+      "upper": 86
+     }
+    },
+    {
+     "group": "Standard-dose radiotherapy (70.2 Gy)",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Overall Survival ‡ | 12yr | 57% (47%-67%) | 61% (51%-70%) | 56% (45%-66%) | 65% (55%-75%) | 62% (38%-86%) | 41% (17%-65%) | -9% | 21%",
+    "location": "Supplementary Table E7, Overall Survival ‡, 12yr, Intermediate or high genomic risk",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "Endpoints | Time | DE-RT Arm | Standard-RT Arm | DE-RT Arm x GC Low | Standard-RT Arm x GC Low | DE-RT Arm x GC Int-High | Standard-RT Arm x GC Int-High | Difference in Arms within GC Low | Difference in Arms within GC Int-High",
+    "location": "Supplementary Table E7, radiotherapy assignments and measured strata"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "unadjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.96
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.97 (0.33-2.91) | 0.96 | 0.92 (0.34-2.53) | 0.87 | 0.65 (0.19-2.23) | 0.50 | 0.95 (0.33-2.78)",
+    "location": "Supplementary Table E8, BF-Phoenix, unadjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "unadjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.87
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.97 (0.33-2.91) | 0.96 | 0.92 (0.34-2.53) | 0.87 | 0.65 (0.19-2.23) | 0.50 | 0.95 (0.33-2.78)",
+    "location": "Supplementary Table E8, BF-ASTRO, unadjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "unadjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.5
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.97 (0.33-2.91) | 0.96 | 0.92 (0.34-2.53) | 0.87 | 0.65 (0.19-2.23) | 0.50 | 0.95 (0.33-2.78)",
+    "location": "Supplementary Table E8, Receipt of Salvage Therapy, unadjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Biochemical failure by Phoenix criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "adjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ],
+    "covariates": [
+     "Trial clinical risk stratum",
+     "Radiotherapy modality"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.93
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.95 (0.33-2.79) | 0.93 | 0.85 (0.31-2.31) | 0.75 | 0.56 (0.16-1.91) | 0.35 | 0.85 (0.30-2.41)",
+    "location": "Supplementary Table E8, BF-Phoenix, adjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Biochemical failure by ASTRO criteria",
+   "endpointType": "surrogate",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "adjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ],
+    "covariates": [
+     "Trial clinical risk stratum",
+     "Radiotherapy modality"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.75
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.95 (0.33-2.79) | 0.93 | 0.85 (0.31-2.31) | 0.75 | 0.56 (0.16-1.91) | 0.35 | 0.85 (0.30-2.41)",
+    "location": "Supplementary Table E8, BF-ASTRO, adjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Receipt of salvage therapy",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "adjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ],
+    "covariates": [
+     "Trial clinical risk stratum",
+     "Radiotherapy modality"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.35
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | 0.95 (0.33-2.79) | 0.93 | 0.85 (0.31-2.31) | 0.75 | 0.56 (0.16-1.91) | 0.35 | 0.85 (0.30-2.41)",
+    "location": "Supplementary Table E8, Receipt of Salvage Therapy, adjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "unadjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.34
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | - | - | 0.38 (0.15 - 0.95) | 0.04* | 0.31 (0.03-3.07) | 0.34 | 0.48 (0.19 - 1.24)",
+    "location": "Supplementary Table E8, PCSM, unadjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Prostate cancer mortality",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "endpointDefinition": "Prostate cancer death, with deaths from other causes as competing events",
+   "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
+   "biomarker": "Decipher 22-gene genomic classifier",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Dose-escalated versus standard-dose radiotherapy",
+   "modifier": "Decipher 22-gene genomic classifier",
+   "strata": [
+    "Low genomic risk",
+    "Intermediate or high genomic risk"
+   ],
+   "adjustment": "adjusted",
+   "multiplicity": {
+    "adjusted": false
+   },
+   "model": {
+    "type": "fine-gray",
+    "interactionTerms": [
+     "Genomic risk by randomized radiation dose"
+    ],
+    "covariates": [
+     "Trial clinical risk stratum",
+     "Radiotherapy modality"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.39
+   },
+   "source": {
+    "section": "full-text",
+    "text": "GC Intermediate-High x DE-RT vs GC Low x Standard-RT | - | - | 0.36 (0.14 - 0.92) | 0.03* | 0.34 (0.03-3.95) | 0.39 | 0.47 (0.18 - 1.22)",
+    "location": "Supplementary Table E8, PCSM, adjusted interaction term",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0360301623003711-mmc2.docx"
+   },
+   "context": {
+    "text": "The interaction effect of randomization arm and GC risk group was assessed, with and without adjusting for the trial stratification clinical variables. Similarly, subgroup analyses of randomization arm and GC risk (with GC intermediate and high groups combined due to the similarity in outcomes and sample size constraints) were performed to estimate survival rates at 10 years. Due to the exploratory nature, no multiple testing adjustment was used.",
+    "location": "Methods, exploratory dose-by-genomic-risk interaction"
+   }
   }
  ],
  "40214032": [

@@ -10,6 +10,8 @@ import { answerQuestion, type AskResult } from "@/lib/ask-pipeline";
 import { INTENT_LABEL } from "@/lib/ask-intent";
 import { loadEntityRecord } from "@/lib/entity-client";
 import { answerText } from "@/lib/ask";
+import { loadReasoningAskIndex } from "@/lib/ask-reasoning";
+import { AskReasoningCard } from "./AskReasoningCard";
 import { KIND_META, type Kind } from "@/lib/kinds";
 import { KIND_COLOR } from "@/lib/text";
 import { useT } from "@/lib/i18n/ui";
@@ -43,7 +45,7 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
     if (!value) { setState({ status: "idle" }); return; }
     setState({ status: "working", step: "Loading indexes" });
     try {
-      const [{ ms }, semantic, index] = await Promise.all([loadSearch(), loadSemantic(), loadAskIndex()]);
+      const [{ ms }, semantic, index, reasoning] = await Promise.all([loadSearch(), loadSemantic(), loadAskIndex(), loadReasoningAskIndex()]);
       if (latest.current !== key) return;
       if (!index) { setState({ status: "error", message: "Ask is unavailable. Try asking again, or search for the same words." }); return; }
       const result = await answerQuestion(value, {
@@ -51,6 +53,7 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
         lexical: (text, k) => askLexical(ms, text, k),
         concept: (text, k) => (semantic ? semanticSearch(semantic, text, k).map((h) => h.id) : []),
         load: loadEntityRecord,
+        reasoning: reasoning ?? undefined,
         region: regionRef.current ?? undefined,
         pin,
         onStep: (step) => { if (latest.current === key) setState({ status: "working", step }); },
@@ -136,6 +139,8 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
               </ol>
             )}
 
+            {r.reasoning && <AskReasoningCard card={r.reasoning} />}
+
             {r.followUps.length > 0 && (
               <div className="mt-5">
                 <div className="kicker mb-2">Ask next</div>
@@ -178,7 +183,7 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
         </div>
         <div className="card p-3 text-xs text-muted space-y-2">
           <p><strong className="text-foreground/80">How it works.</strong> Your question is read for what it asks (what something means, how a cancer is treated, whether a product is approved, how it works, side effects, trials, results, a comparison, outlook, who or where, cost) and for the records it names, matched against every OnCo name and alias. Those records are fetched and a template for that kind of question fills the answer from their fields, plain English first, one citation per sentence. Approval answers start with your chosen region.</p>
-          <p><strong className="text-foreground/80">What it cannot do.</strong> It does not reason, weigh evidence or fill gaps. If OnCo has no record on the point, it says so and falls back to the closest sentences from word and concept search. The <Link href="/eval/" className="underline">open benchmark</Link> scores this method in public.</p>
+          <p><strong className="text-foreground/80">What it cannot do.</strong> The answer itself does not reason, weigh evidence or fill gaps. If OnCo has no record on the point, it says so and falls back to the closest sentences from word and concept search. Where the evidence on a drug, trial or comparison has been modelled, a separate card beneath the answer shows how certain it is and what is still open; it never changes a sentence of the answer. The <Link href="/eval/" className="underline">open benchmark</Link> scores this method in public.</p>
         </div>
       </aside>
     </div>

@@ -106765,5 +106765,2268 @@
    },
    "groupBasis": "assigned-treatment"
   }
+ ],
+ "34625408": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Recurrence",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals",
+   "groupBasis": "single-group",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 40,
+     "denominator": 160
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Recurrence was diagnosed in 25% (40/160) of patients. The median follow-up for nonrecurrence patients was 35 months (IQR, 13–36 months)."
+   },
+   "endpointType": "clinical",
+   "followUp": {
+    "statistic": "median",
+    "value": 35,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 13,
+     "upper": 36
+    }
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For Danish patients, CT imaging was standardly conducted at 12 and 36 months after surgery. For Spanish patients CT imaging was standardly conducted every 6 months after surgery. For a subset of patients (n = 77), some ctDNA measurements have previously been reported in the context of stage II–III colorectal cancer"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected before surgery",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals",
+   "groupBasis": "single-group",
+   "assessment": "Before surgery",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 139,
+     "denominator": 153
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Before surgery, ctDNA was detected in 139 of 153 (91%) of available plasma samples."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after surgery",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample",
+   "groupBasis": "single-group",
+   "assessment": "Within 8 weeks of surgery, before adjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "Postoperative sample",
+     "numerator": 20,
+     "denominator": 140
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Postoperative plasma samples collected before initiation of ACT were available for 140 patients. The median sampling time point was 2 weeks after surgery (IQR, 2–4 weeks). ctDNA was detected in 14% (20/140) of samples."
+   },
+   "endpointType": "biomarker",
+   "context": {
+    "location": "Table 1 footnote",
+    "text": "aPostoperative = Within 8 weeks of surgery, before start of adjuvant chemotherapy."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Recurrence by postoperative ctDNA status",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample",
+   "groupBasis": "measured-characteristic",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "numerator": 16,
+     "denominator": 20
+    },
+    {
+     "group": "ctDNA negative",
+     "numerator": 22,
+     "denominator": 120
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The recurrence rate was 80% for the ctDNA positive patients (16/20), in contrast to 18% (22/120) for the negative patients."
+   },
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "The recurrence rate of postoperative ctDNA-positive patients treated with ACT was 80% (16/20).",
+    "note": "The abstract calls the 16 of 20 patients treated with chemotherapy; the Results say 18 of the 20 received it. Table 1 also counts 21 positive (16 relapsed, 5 not) and 119 negative."
+   },
+   "context": {
+    "location": "Table 1, ctDNA row (nonrelapsed, relapsed, all patients)",
+    "text": "ctDNA | Negative | 97 (95.1) | 22 (57.9) | 119 (85.0) | — | — | — | — | — | — | — | — ⏎  | Positive | 5 (4.9) | 16 (42.1) | 21 (15.0) | 7.04 (3.68–13.48) | <0.001 | 30.97 (10.63–90.20) | <0.001 | 50.76 (15.43–167.03) | <0.001 | 94.25 (15.74–564.30) | <0.001"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Adjuvant chemotherapy given to patients with postoperative ctDNA",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample",
+   "groupBasis": "single-group",
+   "assessment": "After surgery",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "numerator": 18,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Adjuvant chemotherapy was given to 18 of 20 (90%) patients who were ctDNA positive postoperatively."
+   },
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Age 70 or older",
+   "referenceGroup": "Age under 70",
+   "estimate": 1.32,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Age | <70 | 73 (60.8) | 20 (50) | 93 (58.1) | — | — | — | — | — | — | — | — ⏎  | ≥70 | 47 (39.2) | 20 (50) | 67 (41.9) | 1.32 (0.70–2.50) | 0.390 | 5.00 (1.81–13.74) | 0.002 | 1.09 (0.39–3.05) | 0.875 | 4.61 (0.76–27.8) | 0.096"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 2.5,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.39
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Age 70 or older",
+   "referenceGroup": "Age under 70",
+   "estimate": 5,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Age | <70 | 73 (60.8) | 20 (50) | 93 (58.1) | — | — | — | — | — | — | — | — ⏎  | ≥70 | 47 (39.2) | 20 (50) | 67 (41.9) | 1.32 (0.70–2.50) | 0.390 | 5.00 (1.81–13.74) | 0.002 | 1.09 (0.39–3.05) | 0.875 | 4.61 (0.76–27.8) | 0.096"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 1.81,
+    "upper": 13.74,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.002
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Age 70 or older",
+   "referenceGroup": "Age under 70",
+   "estimate": 1.09,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Age | <70 | 73 (60.8) | 20 (50) | 93 (58.1) | — | — | — | — | — | — | — | — ⏎  | ≥70 | 47 (39.2) | 20 (50) | 67 (41.9) | 1.32 (0.70–2.50) | 0.390 | 5.00 (1.81–13.74) | 0.002 | 1.09 (0.39–3.05) | 0.875 | 4.61 (0.76–27.8) | 0.096"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 3.05,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.875
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Age 70 or older",
+   "referenceGroup": "Age under 70",
+   "estimate": 4.61,
+   "adjustment": "adjusted",
+   "nAnalysed": 76,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Age | <70 | 73 (60.8) | 20 (50) | 93 (58.1) | — | — | — | — | — | — | — | — ⏎  | ≥70 | 47 (39.2) | 20 (50) | 67 (41.9) | 1.32 (0.70–2.50) | 0.390 | 5.00 (1.81–13.74) | 0.002 | 1.09 (0.39–3.05) | 0.875 | 4.61 (0.76–27.8) | 0.096"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 27.8,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.096
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "estimate": 0.81,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Sex | Female | 46 (38.3) | 19 (47.5) | 65 (40.6) | — | — | — | — | — | — | — | — ⏎  | Male | 74 (61.7) | 21 (52.5) | 95 (59.4) | 0.81 (0.43–1.54) | 0.522 | — | — | 0.59 (0.23–1.49) | 0.267 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 1.54,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.522
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "estimate": 0.59,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Sex | Female | 46 (38.3) | 19 (47.5) | 65 (40.6) | — | — | — | — | — | — | — | — ⏎  | Male | 74 (61.7) | 21 (52.5) | 95 (59.4) | 0.81 (0.43–1.54) | 0.522 | — | — | 0.59 (0.23–1.49) | 0.267 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 1.49,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.267
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Mismatch repair proficient",
+   "referenceGroup": "Mismatch repair deficient",
+   "estimate": 1.72,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "MMR | Deficient | 17 (14.2) | 3 (7.5) | 20 (12.5) | — | — | — | — | — | — | — | — ⏎  | Proficient | 103 (85.8) | 37 (92.5) | 140 (87.5) | 1.72 (0.53–5.60) | 0.366 | 5.55 (1.41–21.75) | 0.019 | 2.20 (0.29–16.59) | 0.443 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 5.6,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.366
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Mismatch repair proficient",
+   "referenceGroup": "Mismatch repair deficient",
+   "estimate": 5.55,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "MMR | Deficient | 17 (14.2) | 3 (7.5) | 20 (12.5) | — | — | — | — | — | — | — | — ⏎  | Proficient | 103 (85.8) | 37 (92.5) | 140 (87.5) | 1.72 (0.53–5.60) | 0.366 | 5.55 (1.41–21.75) | 0.019 | 2.20 (0.29–16.59) | 0.443 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 1.41,
+    "upper": 21.75,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.019
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "In a multivariable cox regression with stepwise backward variable removal, age ≥70, T4, tumor differentiation, CEA, and postoperative ctDNA status remained predictors of RFS.",
+    "note": "The text's list of remaining predictors omits mismatch repair status, although Table 1 gives it a multivariable hazard ratio with P = 0.019."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Mismatch repair proficient",
+   "referenceGroup": "Mismatch repair deficient",
+   "estimate": 2.2,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "MMR | Deficient | 17 (14.2) | 3 (7.5) | 20 (12.5) | — | — | — | — | — | — | — | — ⏎  | Proficient | 103 (85.8) | 37 (92.5) | 140 (87.5) | 1.72 (0.53–5.60) | 0.366 | 5.55 (1.41–21.75) | 0.019 | 2.20 (0.29–16.59) | 0.443 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.29,
+    "upper": 16.59,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.443
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "R1 or R2 resection",
+   "referenceGroup": "R0 resection",
+   "estimate": 1.72,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Resection | R0 | 105 (89.0) | 31 (79.5) | 136 (86.6) | — | — | — | — | — | — | — | — ⏎  | R1-R2 | 13 (11.0) | 8 (20.5) | 21 (13.4) | 1.72 (0.75–3.91) | 0.198 | — | — | 0.96 (0.22–4.20) | 0.955 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.75,
+    "upper": 3.91,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.198
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "R1 or R2 resection",
+   "referenceGroup": "R0 resection",
+   "estimate": 0.96,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Resection | R0 | 105 (89.0) | 31 (79.5) | 136 (86.6) | — | — | — | — | — | — | — | — ⏎  | R1-R2 | 13 (11.0) | 8 (20.5) | 21 (13.4) | 1.72 (0.75–3.91) | 0.198 | — | — | 0.96 (0.22–4.20) | 0.955 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.22,
+    "upper": 4.2,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.955
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "pT3 to 4",
+   "referenceGroup": "pT1 to 2",
+   "estimate": 0.93,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "pT stage | pT1–2 | 10 (8.3) | 3 (7.5) | 13 (8.1) | — | — | — | — | — | — | — | — ⏎  | pT3–4 | 110 (91.7) | 37 (92.5) | 147 (91.9) | 0.93 (0.75–3.91) | 0.919 | 0.25 (0.05–1.24) | 0.089 | 0.53 (0.12–2.44) | 0.417 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.919
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "pT3 to 4",
+   "referenceGroup": "pT1 to 2",
+   "estimate": 0.25,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "pT stage | pT1–2 | 10 (8.3) | 3 (7.5) | 13 (8.1) | — | — | — | — | — | — | — | — ⏎  | pT3–4 | 110 (91.7) | 37 (92.5) | 147 (91.9) | 0.93 (0.75–3.91) | 0.919 | 0.25 (0.05–1.24) | 0.089 | 0.53 (0.12–2.44) | 0.417 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 0.05,
+    "upper": 1.24,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.089
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "In a multivariable cox regression with stepwise backward variable removal, age ≥70, T4, tumor differentiation, CEA, and postoperative ctDNA status remained predictors of RFS.",
+    "note": "The text names T4 as a remaining predictor; Table 1's row compares pT3 to 4 with pT1 to 2."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "pT3 to 4",
+   "referenceGroup": "pT1 to 2",
+   "estimate": 0.53,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "pT stage | pT1–2 | 10 (8.3) | 3 (7.5) | 13 (8.1) | — | — | — | — | — | — | — | — ⏎  | pT3–4 | 110 (91.7) | 37 (92.5) | 147 (91.9) | 0.93 (0.75–3.91) | 0.919 | 0.25 (0.05–1.24) | 0.089 | 0.53 (0.12–2.44) | 0.417 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.12,
+    "upper": 2.44,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.417
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "pN2",
+   "referenceGroup": "pN1",
+   "estimate": 1.52,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "pN stage | pN1 | 81 (67.5) | 21 (52.5) | 102 (63.8) | — | — | — | — | — | — | — | — ⏎  | pN2 | 39 (32.5) | 19 (47.5) | 58 (36.2) | 1.52 (0.80–2.88) | 0.199 | — | — | 2.20 (0.87–5.59) | 0.096 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.8,
+    "upper": 2.88,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.199
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "pN2",
+   "referenceGroup": "pN1",
+   "estimate": 2.2,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "pN stage | pN1 | 81 (67.5) | 21 (52.5) | 102 (63.8) | — | — | — | — | — | — | — | — ⏎  | pN2 | 39 (32.5) | 19 (47.5) | 58 (36.2) | 1.52 (0.80–2.88) | 0.199 | — | — | 2.20 (0.87–5.59) | 0.096 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.87,
+    "upper": 5.59,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.096
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Medullary or mucinous",
+   "referenceGroup": "Adenocarcinoma",
+   "estimate": 1.66,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Histology | Adenocarcinoma | 114 (95.0) | 35 (87.5) | 149 (93.1) | — | — | — | — | — | — | — | — ⏎  | Other (medullar or mucinous) | 6 (5.0) | 5 (12.5) | 11 (6.9) | 1.66 (0.59–4.68) | 0.338 | — | — | 2.25 (0.65–7.77) | 0.202 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 4.68,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.338
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Medullary or mucinous",
+   "referenceGroup": "Adenocarcinoma",
+   "estimate": 2.25,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Histology | Adenocarcinoma | 114 (95.0) | 35 (87.5) | 149 (93.1) | — | — | — | — | — | — | — | — ⏎  | Other (medullar or mucinous) | 6 (5.0) | 5 (12.5) | 11 (6.9) | 1.66 (0.59–4.68) | 0.338 | — | — | 2.25 (0.65–7.77) | 0.202 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 7.77,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.202
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Poorly differentiated",
+   "referenceGroup": "Well or moderately differentiated",
+   "estimate": 1.24,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Tumor differentiation | Well/moderate | 86 (81.1) | 26 (74.3) | 112 (79.4) | — | — | — | — | — | — | — | — ⏎  | Poor | 20 (18.9) | 9 (25.7) | 29 (20.6) | 1.24 (0.58–2.65) | 0.588 | 2.28 (0.94–5.55) | 0.069 | 2.08 (0.67–6.45) | 0.205 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 2.65,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.588
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Poorly differentiated",
+   "referenceGroup": "Well or moderately differentiated",
+   "estimate": 2.28,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Tumor differentiation | Well/moderate | 86 (81.1) | 26 (74.3) | 112 (79.4) | — | — | — | — | — | — | — | — ⏎  | Poor | 20 (18.9) | 9 (25.7) | 29 (20.6) | 1.24 (0.58–2.65) | 0.588 | 2.28 (0.94–5.55) | 0.069 | 2.08 (0.67–6.45) | 0.205 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 0.94,
+    "upper": 5.55,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.069
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Poorly differentiated",
+   "referenceGroup": "Well or moderately differentiated",
+   "estimate": 2.08,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Tumor differentiation | Well/moderate | 86 (81.1) | 26 (74.3) | 112 (79.4) | — | — | — | — | — | — | — | — ⏎  | Poor | 20 (18.9) | 9 (25.7) | 29 (20.6) | 1.24 (0.58–2.65) | 0.588 | 2.28 (0.94–5.55) | 0.069 | 2.08 (0.67–6.45) | 0.205 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 6.45,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.205
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "Venous invasion",
+   "referenceGroup": "No venous invasion",
+   "estimate": 1.82,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Venous invasion | No | 77 (64.7) | 19 (47.5) | 96 (60.4) | — | — | — | — | — | — | — | — ⏎  | Yes | 42 (35.3) | 21 (52.5) | 63 (39.6) | 1.82 (0.96–3.44) | 0.066 | — | — | 2.25 (0.89–5.70) | 0.088 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 3.44,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.066
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "Venous invasion",
+   "referenceGroup": "No venous invasion",
+   "estimate": 2.25,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Venous invasion | No | 77 (64.7) | 19 (47.5) | 96 (60.4) | — | — | — | — | — | — | — | — ⏎  | Yes | 42 (35.3) | 21 (52.5) | 63 (39.6) | 1.82 (0.96–3.44) | 0.066 | — | — | 2.25 (0.89–5.70) | 0.088 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.89,
+    "upper": 5.7,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.088
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 7.04,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "ctDNA | Negative | 97 (95.1) | 22 (57.9) | 119 (85.0) | — | — | — | — | — | — | — | — ⏎  | Positive | 5 (4.9) | 16 (42.1) | 21 (15.0) | 7.04 (3.68–13.48) | <0.001 | 30.97 (10.63–90.20) | <0.001 | 50.76 (15.43–167.03) | <0.001 | 94.25 (15.74–564.30) | <0.001"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 3.68,
+    "upper": 13.48,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "sourceConflict": {
+    "location": "Figure 2 (image, transcribed visually)",
+    "text": "FIG 2A | HR = 7 (95% CI, 4-14) | P < 0.0001 (log rank) | Recurrence rate: ctDNA positive n = 20, 80% | ctDNA negative n = 120, 18%",
+    "note": "The figure prints a hazard ratio of 7 with an interval of 4 to 14; the text and Table 1 print 3.7 to 13.5."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 30.97,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "ctDNA | Negative | 97 (95.1) | 22 (57.9) | 119 (85.0) | — | — | — | — | — | — | — | — ⏎  | Positive | 5 (4.9) | 16 (42.1) | 21 (15.0) | 7.04 (3.68–13.48) | <0.001 | 30.97 (10.63–90.20) | <0.001 | 50.76 (15.43–167.03) | <0.001 | 94.25 (15.74–564.30) | <0.001"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 10.63,
+    "upper": 90.2,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 50.76,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "ctDNA | Negative | 97 (95.1) | 22 (57.9) | 119 (85.0) | — | — | — | — | — | — | — | — ⏎  | Positive | 5 (4.9) | 16 (42.1) | 21 (15.0) | 7.04 (3.68–13.48) | <0.001 | 30.97 (10.63–90.20) | <0.001 | 50.76 (15.43–167.03) | <0.001 | 94.25 (15.74–564.30) | <0.001"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 15.43,
+    "upper": 167.03,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 94.25,
+   "adjustment": "adjusted",
+   "nAnalysed": 76,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "ctDNA | Negative | 97 (95.1) | 22 (57.9) | 119 (85.0) | — | — | — | — | — | — | — | — ⏎  | Positive | 5 (4.9) | 16 (42.1) | 21 (15.0) | 7.04 (3.68–13.48) | <0.001 | 30.97 (10.63–90.20) | <0.001 | 50.76 (15.43–167.03) | <0.001 | 94.25 (15.74–564.30) | <0.001"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 15.74,
+    "upper": 564.3,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "CEA raised",
+   "referenceGroup": "CEA not raised",
+   "estimate": 1.49,
+   "adjustment": "unadjusted",
+   "nAnalysed": 140,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "CEA | No | 85 (85.0) | 31 (81.6) | 116 (84.1) | — | — | — | - | — | — | — | — ⏎  | Yes | 15 (15.0) | 7 (18.4) | 22 (15.9) | 1.49 (0.65–3.39) | 0.342 | 3.43 (1.39–8.42) | 0.009 | 2.70 (0.95–7.69) | 0.063 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 3.39,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.342
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample (after surgery)",
+   "groupBasis": "measured-characteristic",
+   "group": "CEA raised",
+   "referenceGroup": "CEA not raised",
+   "estimate": 3.43,
+   "adjustment": "adjusted",
+   "nAnalysed": 120,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "CEA | No | 85 (85.0) | 31 (81.6) | 116 (84.1) | — | — | — | - | — | — | — | — ⏎  | Yes | 15 (15.0) | 7 (18.4) | 22 (15.9) | 1.49 (0.65–3.39) | 0.342 | 3.43 (1.39–8.42) | 0.009 | 2.70 (0.95–7.69) | 0.063 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 1.39,
+    "upper": 8.42,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.009
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a sample after chemotherapy (after chemotherapy)",
+   "groupBasis": "measured-characteristic",
+   "group": "CEA raised",
+   "referenceGroup": "CEA not raised",
+   "estimate": 2.7,
+   "adjustment": "unadjusted",
+   "nAnalysed": 93,
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "CEA | No | 85 (85.0) | 31 (81.6) | 116 (84.1) | — | — | — | - | — | — | — | — ⏎  | Yes | 15 (15.0) | 7 (18.4) | 22 (15.9) | 1.49 (0.65–3.39) | 0.342 | 3.43 (1.39–8.42) | 0.009 | 2.70 (0.95–7.69) | 0.063 | — | —"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Patient characteristics | Postoperativea | Post-ACTb ⏎  |  |  |  |  | Univariable (N = 140) | Multivariable (N = 120) | Univariable (N = 93) | Multivariable (N = 76)"
+   },
+   "confidenceInterval": {
+    "lower": 0.95,
+    "upper": 7.69,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.063
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "Age 70 or older",
+   "referenceGroup": "Age under 70",
+   "estimate": 1.43,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Age | <70 | — | — | — | — ⏎  | ≥70 | 1.43 (0.62–3.26) | 0.400 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 3.26,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.4
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "estimate": 0.52,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Sex | Female | — | — | — | — ⏎  | Male | 0.52 (0.23–1.16) | 0.111 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 1.16,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.111
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "R1 or R2 resection",
+   "referenceGroup": "R0 resection",
+   "estimate": 0.7,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Resection | R0 | — | — | — | — ⏎  | R1—R2 | 0.70 (0.16–2.97) | 0.625 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.16,
+    "upper": 2.97,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.625
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "pT3 to 4",
+   "referenceGroup": "pT1 to 2",
+   "estimate": 0.38,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "pT stage | pT1–2 | — | — | — | — ⏎  | pT3–4 | 0.38 (0.11–1.33) | 0.131 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.11,
+    "upper": 1.33,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.131
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "pN2",
+   "referenceGroup": "pN1",
+   "estimate": 1.69,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "pN stage | pN1 | — | — | — | — ⏎  | pN2 | 1.69 (0.76–3.77) | 0.201 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 3.77,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.201
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "Medullary or mucinous",
+   "referenceGroup": "Adenocarcinoma",
+   "estimate": 2,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Histology | Adenocarcinoma | — | — | — | — ⏎  | Other (medullar or mucinous) | 2.00 (0.60–6.72) | 0.261 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 6.72,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.261
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "Poorly differentiated",
+   "referenceGroup": "Well or moderately differentiated",
+   "estimate": 1.63,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Tumor differentiation | Well/moderate | — | — | — | — ⏎  | Poor | 1.63 (0.60–3.28) | 0.342 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.342
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "Venous invasion",
+   "referenceGroup": "No venous invasion",
+   "estimate": 1.47,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Venous invasion | No | — | — | — | — ⏎  | Yes | 1.47 (0.66–3.28) | 0.342 | — | —"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 0.66,
+    "upper": 3.28,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.342
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 50.8,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "ctDNA | Negative | — | — | — | — ⏎  | Positve | 50.80 (14.93–172.92) | <0.001 | 40.7 (11.6 -143) | <0.001"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 14.93,
+    "upper": 172.92,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA positive",
+   "referenceGroup": "ctDNA negative",
+   "estimate": 40.7,
+   "adjustment": "adjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "ctDNA | Negative | — | — | — | — ⏎  | Positve | 50.80 (14.93–172.92) | <0.001 | 40.7 (11.6 -143) | <0.001"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 11.6,
+    "upper": 143,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "CEA raised",
+   "referenceGroup": "CEA not raised",
+   "estimate": 8.19,
+   "adjustment": "unadjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "CEA | No | — | — | — | — ⏎  | Yes | 8.19 (3.24–20.69) | <0.001 | 0.82 (0.27–2.52) | 0.73"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "confidenceInterval": {
+    "lower": 3.24,
+    "upper": 20.69,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From date of surgery to first radiologic recurrence, local or distant",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with surveillance samples",
+   "groupBasis": "measured-characteristic",
+   "group": "CEA raised",
+   "referenceGroup": "CEA not raised",
+   "estimate": 0.82,
+   "adjustment": "adjusted",
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "CEA | No | — | — | — | — ⏎  | Yes | 8.19 (3.24–20.69) | <0.001 | 0.82 (0.27–2.52) | 0.73"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Longitudinala ⏎  |  | Univariable (N = 114) | Multivariable (N = 114)"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "stepwise"
+   },
+   "confidenceInterval": {
+    "lower": 0.27,
+    "upper": 2.52,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.73
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Total cell-free DNA after surgery",
+   "endpointType": "biomarker",
+   "population": "Patients who later recurred",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "ctDNA negative",
+    "ctDNA positive"
+   ],
+   "groupSizes": [
+    {
+     "group": "ctDNA negative",
+     "n": 22
+    },
+    {
+     "group": "ctDNA positive",
+     "n": 20
+    }
+   ],
+   "direction": "Higher in ctDNA-negative patients",
+   "analysis": "post-hoc",
+   "hypothesisTest": {
+    "pValue": 0.015
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Towards this, we noticed higher cfDNA levels in the 22 ctDNA-negative recurrence patients, than in the 20 ctDNA-positive patients (P = 0.015; Fig. 2B)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected in a later sample after a negative postoperative result",
+   "population": "Patients who recurred, were ctDNA negative after surgery and had later samples",
+   "groupBasis": "single-group",
+   "assessment": "More than 2 months after surgery",
+   "groups": [
+    {
+     "group": "Sampled again after 2 months",
+     "numerator": 12,
+     "denominator": 15
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 2C (image, transcribed visually)",
+    "text": "FIG 2C | ctDNA detected in subsequent samples 80% n = 12 | ctDNA never detected 20% n = 3"
+   },
+   "endpointType": "biomarker",
+   "analysis": "post-hoc",
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "C, Recurrence patients without detectable ctDNA immediately after surgery and with samples collected >2 months after surgery were included in this analysis (n = 15)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA cleared completely and permanently by adjuvant chemotherapy",
+   "population": "Treated patients positive after surgery, with samples during and after chemotherapy",
+   "groupBasis": "single-group",
+   "assessment": "End of chemotherapy and later follow-up",
+   "groups": [
+    {
+     "group": "ctDNA positive after surgery",
+     "numerator": 3,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Only 3 of 13 (23%; 95% CI, 8.2–50) patients presented a complete and permanent clearance of plasma ctDNA at the end of ACT and in further follow up."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Free of relapse after permanent clearance",
+   "population": "Patients who cleared ctDNA permanently",
+   "groupBasis": "single-group",
+   "assessment": "36 months of follow-up",
+   "groups": [
+    {
+     "group": "Cleared",
+     "numerator": 3,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "These three patients have not relapsed so far, at 36 months of follow-up."
+   },
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Relapse without permanent clearance",
+   "population": "Treated patients whose ctDNA cleared only briefly or not at all",
+   "groupBasis": "single-group",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Transient or no clearance",
+     "numerator": 10,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "However, 10 of 10 (100%) patients, who presented a transient clearance or did not at all clear their plasma ctDNA, relapsed (Fig. 3B)."
+   },
+   "endpointType": "clinical"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Recurrence by ctDNA status after chemotherapy",
+   "endpointType": "clinical",
+   "population": "Treated patients with a sample after chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "percent": 100,
+     "denominator": 10
+    },
+    {
+     "group": "ctDNA negative",
+     "percent": 10,
+     "denominator": 83
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3C (image, transcribed visually)",
+    "text": "FIG 3C | HR = 51 (95% CI, 15-167) | P < 0.0001 | Recurrence rate: ctDNA positive n = 10, 100% | ctDNA negative n = 83, 10%"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected during surveillance among patients who relapsed",
+   "population": "Patients with surveillance samples after definitive treatment",
+   "groupBasis": "single-group",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Serial surveillance samples",
+     "numerator": 21,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Of these, 24 relapsed, and 88% (21/24) of them tested ctDNA positive during surveillance. For comparison, of the 140 patients in the postoperative cohort 38 relapsed, and of these 42% (16/38) tested ctDNA positive in the postoperative sample."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after surgery among patients who relapsed",
+   "population": "Patients with a postoperative sample",
+   "groupBasis": "single-group",
+   "assessment": "Within 8 weeks of surgery, before adjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "One postoperative sample",
+     "numerator": 16,
+     "denominator": 38
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Of these, 24 relapsed, and 88% (21/24) of them tested ctDNA positive during surveillance. For comparison, of the 140 patients in the postoperative cohort 38 relapsed, and of these 42% (16/38) tested ctDNA positive in the postoperative sample."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Recurrence by ctDNA status during surveillance",
+   "population": "Patients with surveillance samples after definitive treatment",
+   "groupBasis": "measured-characteristic",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "ctDNA positive",
+     "numerator": 21,
+     "denominator": 22
+    },
+    {
+     "group": "ctDNA negative",
+     "numerator": 3,
+     "denominator": 92
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Overall, 22 patients tested ctDNA-positive during surveillance and their recurrence rate (96%; 21/22) was significantly higher than in patients who were ctDNA-negative throughout surveillance (3%; 3/92, P < 0.001, Fisher exact test)."
+   },
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Fisher's exact"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Positive surveillance samples in patients who did not recur",
+   "population": "Surveillance samples from patients without recurrence",
+   "groupBasis": "single-group",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Surveillance samples",
+     "numerator": 2,
+     "denominator": 602
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In total, only 2 of 602 surveillance samples (0.3%) from the 92 nonrecurrence patients, tested ctDNA positive."
+   },
+   "analysisUnit": "specimens",
+   "endpointType": "biomarker",
+   "sourceConflict": {
+    "location": "Results",
+    "text": "To this end, we examined 114 patients with surveillance samples collected after ending definitive treatment (surgery or surgery/ACT). Of these, 24 relapsed, and 88% (21/24) of them tested ctDNA positive during surveillance.",
+    "note": "The sentence counts 92 non-recurrence patients, the number who stayed ctDNA negative; 114 patients with 24 relapses leave 90 without recurrence."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "ctDNA lead time counting samples after definitive treatment",
+   "endpointType": "biomarker",
+   "population": "Patients with recurrence detected by ctDNA",
+   "groupBasis": "single-group",
+   "measure": "Lead time over radiologic recurrence",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "After definitive treatment",
+     "n": 21,
+     "summary": {
+      "statistic": "median",
+      "value": 6,
+      "spread": {
+       "type": "iqr",
+       "lower": 2,
+       "upper": 9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "ctDNA was detected before radiological recurrence for the majority of the 21 ctDNA-positive recurrence patients. During surveillance after end of definitive treatment, the median lead-time of ctDNA was 6 months (IQR: 2–9; P < 0.001, Wilcoxon signed rank test; Fig. 3D)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wilcoxon signed rank"
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "Serial ctDNA analysis every 3 months detected recurrence with a median lead-time of 9.8 months compared with standard-of-care computed tomography.",
+    "note": "The abstract prints 9.8 months; the Results give 6 months counting samples after definitive treatment and 10 months when samples during chemotherapy are included."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For Danish patients, CT imaging was standardly conducted at 12 and 36 months after surgery. For Spanish patients CT imaging was standardly conducted every 6 months after surgery. For a subset of patients (n = 77), some ctDNA measurements have previously been reported in the context of stage II–III colorectal cancer"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "ctDNA lead time including samples taken during chemotherapy",
+   "endpointType": "biomarker",
+   "population": "Patients with recurrence detected by ctDNA",
+   "groupBasis": "single-group",
+   "measure": "Lead time over radiologic recurrence",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Including samples during chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 10,
+      "spread": {
+       "type": "iqr",
+       "lower": 5,
+       "upper": 12
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Including these samples increased the median lead-time to 10 months (IQR: 5–12)."
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "Serial ctDNA analysis every 3 months detected recurrence with a median lead-time of 9.8 months compared with standard-of-care computed tomography.",
+    "note": "The abstract prints 9.8 months; the Results give 6 months counting samples after definitive treatment and 10 months when samples during chemotherapy are included."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For Danish patients, CT imaging was standardly conducted at 12 and 36 months after surgery. For Spanish patients CT imaging was standardly conducted every 6 months after surgery. For a subset of patients (n = 77), some ctDNA measurements have previously been reported in the context of stage II–III colorectal cancer"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA already detected before chemotherapy ended",
+   "population": "Patients with recurrence detected by ctDNA",
+   "groupBasis": "single-group",
+   "assessment": "Before the end of chemotherapy",
+   "groups": [
+    {
+     "group": "Recurrence patients",
+     "numerator": 9,
+     "denominator": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Notably, ctDNA was detected already prior to conclusion of ACT in 43% (9/21) of these patients (Fig. 3D)."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected before recurrence when sampled at the same time as CT",
+   "population": "Recurrence patients with ctDNA measured at the time of CT",
+   "groupBasis": "single-group",
+   "assessment": "At scheduled CT",
+   "groups": [
+    {
+     "group": "Concurrent ctDNA and CT",
+     "numerator": 6,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Interestingly, ctDNA was still detected before recurrence in 33% (6/18) of these patients, with a median lead-time of 10 months (IQR: 8–14 months)."
+   },
+   "endpointType": "biomarker",
+   "analysis": "post-hoc",
+   "context": {
+    "location": "Results",
+    "text": "To account for this, another lead-time analysis was conducted on 18 of 21 recurrence patients, where ctDNA was measured at the same time as CT imaging."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Recurrence detected by ctDNA before or at the same time as CT",
+   "population": "Patients with surveillance samples after definitive treatment who recurred",
+   "groupBasis": "single-group",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Recurrence patients",
+     "numerator": 19,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Fig. 3 legend",
+    "text": "Recurrence was detected by ctDNA before or at the same time as CT imaging in 19 of 24 (79%) recurrence patients."
+   },
+   "endpointType": "biomarker"
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "ctDNA growth pattern before clinical recurrence",
+   "endpointType": "biomarker",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "single-group",
+   "analysis": "exploratory",
+   "categories": [
+    "Fast",
+    "Slow"
+   ],
+   "groups": [
+    {
+     "group": "Recurrence patients",
+     "denominator": 17,
+     "counts": [
+      {
+       "category": "Fast",
+       "n": 8,
+       "percent": 47
+      },
+      {
+       "category": "Slow",
+       "n": 9,
+       "percent": 53
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The distribution of the slopes was bimodal (Supplementary Fig. S3) indicating presence of two distinct growth patterns: fast (47%, 8/17, mean slope = 2.43 ± 0.6 SD, 143% increase/month) or slow (53%, 9/17, mean slope = 1.25 ± 0.17 SD, 25% increase/month; P < 0.001, Wilcoxon rank sum test; Fig. 3E)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In this cohort, 17 relapsing patients had ≥2 consecutive ctDNA-positive samples (median: 3, range: 2–8) collected during follow up and before clinical recurrence."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Slope of the ctDNA rise",
+   "endpointType": "biomarker",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "measure": "Slope of log-linear regression",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wilcoxon rank sum"
+   },
+   "groups": [
+    {
+     "group": "Fast",
+     "n": 8,
+     "summary": {
+      "statistic": "mean",
+      "value": 2.43,
+      "spread": {
+       "type": "sd",
+       "value": 0.6
+      }
+     }
+    },
+    {
+     "group": "Slow",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.25,
+      "spread": {
+       "type": "sd",
+       "value": 0.17
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The distribution of the slopes was bimodal (Supplementary Fig. S3) indicating presence of two distinct growth patterns: fast (47%, 8/17, mean slope = 2.43 ± 0.6 SD, 143% increase/month) or slow (53%, 9/17, mean slope = 1.25 ± 0.17 SD, 25% increase/month; P < 0.001, Wilcoxon rank sum test; Fig. 3E)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Monthly rise in ctDNA",
+   "endpointType": "biomarker",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "measure": "Increase per month",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Fast",
+     "n": 8,
+     "summary": {
+      "statistic": "observed",
+      "value": 143
+     }
+    },
+    {
+     "group": "Slow",
+     "n": 9,
+     "summary": {
+      "statistic": "observed",
+      "value": 25
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The distribution of the slopes was bimodal (Supplementary Fig. S3) indicating presence of two distinct growth patterns: fast (47%, 8/17, mean slope = 2.43 ± 0.6 SD, 143% increase/month) or slow (53%, 9/17, mean slope = 1.25 ± 0.17 SD, 25% increase/month; P < 0.001, Wilcoxon rank sum test; Fig. 3E)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival by ctDNA growth rate",
+   "endpointType": "clinical",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "perUnit": "slope of the ctDNA rise",
+   "estimate": 3,
+   "confidenceInterval": {
+    "lower": 1.1,
+    "upper": 7,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.039
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Using this slope as a continuous variable in a Cox proportional hazard model revealed an association between ctDNA increase and poorer overall survival (OS; HR = 3; 95% CI, 1.1–7; P = 0.039)."
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "The ctDNA growth rate was prognostic of survival (HR = 2.7; 95% CI, 1.1-6.7; P = 0.039).",
+    "note": "The abstract prints 2.7 (1.1 to 6.7); the Results print 3 (1.1 to 7)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsing patients with fast growth against patients without recurrence",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "group": "Fast-growth recurrence",
+   "referenceGroup": "No recurrence",
+   "estimate": 42,
+   "confidenceInterval": {
+    "lower": 8,
+    "upper": 221,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Conversely, OS was significantly reduced for relapsing patients with fast growth (HR = 42; 95% CI, 8–221; P < 0.001; Supplementary Fig. S3)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsing patients with slow growth against patients without recurrence",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "groups": [
+    "Slow-growth recurrence",
+    "No recurrence"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.18
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "We compared the survival of the slow and fast groups to the survival of the 89 nonrecurrence patients from the longitudinal analysis. This revealed a similar OS for the nonrelapsing patients and the relapsing patients with slow growth (P = 0.18)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Fold change in ctDNA from first detection to radiologic recurrence",
+   "endpointType": "biomarker",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "observed-outcome",
+   "analysis": "exploratory",
+   "measure": "Fold change",
+   "groups": [
+    {
+     "group": "Fast",
+     "summary": {
+      "statistic": "median",
+      "value": 117,
+      "spread": {
+       "type": "range",
+       "lower": 2,
+       "upper": 609
+      }
+     }
+    },
+    {
+     "group": "Slow",
+     "summary": {
+      "statistic": "median",
+      "value": 9,
+      "spread": {
+       "type": "range",
+       "lower": 0.5,
+       "upper": 358
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The clinical relevance of the fast and slow growth is indicated by the ctDNA fold changes observed from first ctDNA detection to radiological recurrence (fast: median fold change 117; range, 2–609; slow: median fold change 9; range, 0.5–358)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Same growth class from the first two samples as from all samples",
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "groupBasis": "single-group",
+   "assessment": "First two consecutive positive samples",
+   "groups": [
+    {
+     "group": "First two samples",
+     "numerator": 15,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "A good agreement was observed, with 88% (15/17) of patients being classified to the same group as when using all available samples (P = 0.48, McNemar test; Cohen Kappa = 0.77, Supplementary Fig. S3)."
+   },
+   "endpointType": "biomarker",
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Growth class from the first two samples",
+    "Growth class from all samples"
+   ],
+   "population": "Recurrence patients with two or more consecutive positive samples",
+   "coefficient": "cohen-kappa",
+   "value": 0.77,
+   "n": 17,
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "A good agreement was observed, with 88% (15/17) of patients being classified to the same group as when using all available samples (P = 0.48, McNemar test; Cohen Kappa = 0.77, Supplementary Fig. S3)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after surgery by nodal stage",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 8 weeks of surgery, before adjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "pN1",
+     "numerator": 8,
+     "denominator": 92
+    },
+    {
+     "group": "pN2",
+     "numerator": 12,
+     "denominator": 48
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "pN | pN1 | 102 (63.7%) | 98 (63.6%) | 8 (53.3%) | 90 (64.7%) | 0.4069 | 92 (65.7%) | 84 (70%) | 8 (40%) | 0.0118 | 60 (64.5%) | 57 (68.7%) | 3 (30%) | 0.0308 | 77 (67.5%) | 66 (71.7%) | 11 (50%) | 0.0745\n | pN2 | 58 (36.2%) | 56 (36.4%) | 7 (46.7%) | 49 (35.3%) |  | 48 (34.3%) | 36 (30%) | 12 (60%) |  | 33 (35.5%) | 26 (31.3%) | 7 (70%) |  | 37 (32.5%) | 26 (28.3%) | 11 (50%) | "
+   },
+   "endpointType": "biomarker",
+   "analysis": "exploratory",
+   "hypothesisTest": {
+    "pValue": 0.0118
+   },
+   "context": {
+    "location": "Supplementary Table 2 header",
+    "text": "Supplementary Table 2 Patient characteristics and correlation to ctDNA status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  | PreOP (n=153) |  |  |  | PostOP (n=139) |  |  |  | PostACT (n=93) |  |  |  | Longitudinal (n=114) |  |  | "
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after surgery by venous invasion",
+   "population": "Stage III colorectal cancer treated with curative intent at Danish and Spanish hospitals, with a postoperative plasma sample",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 8 weeks of surgery, before adjuvant chemotherapy",
+   "groups": [
+    {
+     "group": "No venous invasion",
+     "numerator": 5,
+     "denominator": 83
+    },
+    {
+     "group": "Venous invasion",
+     "numerator": 15,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Venous invasion | No | 96 (60.4%) | 92 (60.1%) | 12 (80%) | 80 (58%) | 0.1632 | 83 (59.7%) | 78 (65.5%) | 5 (25%) | 0.001 | 57 (62%) | 53 (64.6%) | 4 (40%) | 0.1717 | 66 (58.4%) | 55 (60.4%) | 11 (50%) | 0.4708\n | Yes | 63 (39.6%) | 61 (39.9%) | 3 (20%) | 58 (42%) |  | 56 (40.3%) | 41 (34.5%) | 15 (75%) |  | 35 (38%) | 29 (35.4%) | 6 (60%) |  | 47 (41.6%) | 36 (39.6%) | 11 (50%) | "
+   },
+   "endpointType": "biomarker",
+   "analysis": "exploratory",
+   "hypothesisTest": {
+    "pValue": 0.001
+   },
+   "context": {
+    "location": "Supplementary Table 2 header",
+    "text": "Supplementary Table 2 Patient characteristics and correlation to ctDNA status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  | PreOP (n=153) |  |  |  | PostOP (n=139) |  |  |  | PostACT (n=93) |  |  |  | Longitudinal (n=114) |  |  | "
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after chemotherapy by nodal stage",
+   "population": "Patients with a sample after chemotherapy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "After chemotherapy",
+   "groups": [
+    {
+     "group": "pN1",
+     "numerator": 3,
+     "denominator": 60
+    },
+    {
+     "group": "pN2",
+     "numerator": 7,
+     "denominator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "pN | pN1 | 102 (63.7%) | 98 (63.6%) | 8 (53.3%) | 90 (64.7%) | 0.4069 | 92 (65.7%) | 84 (70%) | 8 (40%) | 0.0118 | 60 (64.5%) | 57 (68.7%) | 3 (30%) | 0.0308 | 77 (67.5%) | 66 (71.7%) | 11 (50%) | 0.0745\n | pN2 | 58 (36.2%) | 56 (36.4%) | 7 (46.7%) | 49 (35.3%) |  | 48 (34.3%) | 36 (30%) | 12 (60%) |  | 33 (35.5%) | 26 (31.3%) | 7 (70%) |  | 37 (32.5%) | 26 (28.3%) | 11 (50%) | "
+   },
+   "endpointType": "biomarker",
+   "analysis": "exploratory",
+   "hypothesisTest": {
+    "pValue": 0.0308
+   },
+   "context": {
+    "location": "Supplementary Table 2 header",
+    "text": "Supplementary Table 2 Patient characteristics and correlation to ctDNA status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  | PreOP (n=153) |  |  |  | PostOP (n=139) |  |  |  | PostACT (n=93) |  |  |  | Longitudinal (n=114) |  |  | "
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected after chemotherapy",
+   "population": "Patients with a sample after chemotherapy",
+   "groupBasis": "single-group",
+   "assessment": "After chemotherapy",
+   "groups": [
+    {
+     "group": "Sample after chemotherapy",
+     "numerator": 10,
+     "denominator": 93
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 2",
+    "text": "Total |  |  |  | 14 (9.2%) | 139 (90.8%) |  |  | 120 (85.7%) | 20 (14.3%) |  |  | 83 (89.2%) | 10 (10.8%) |  |  | 92 (80.7%) | 22 (19.3%) | "
+   },
+   "endpointType": "biomarker",
+   "context": {
+    "location": "Supplementary Table 2 header",
+    "text": "Supplementary Table 2 Patient characteristics and correlation to ctDNA status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  | PreOP (n=153) |  |  |  | PostOP (n=139) |  |  |  | PostACT (n=93) |  |  |  | Longitudinal (n=114) |  |  | "
+   }
+  }
  ]
 }

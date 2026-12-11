@@ -1,7 +1,9 @@
 import type { ClaimInput, Cohort, Defeater, ModelInputInput, ResultBindingInput } from "@/lib/reasoning/argument";
+import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { bindings } from "./bindings";
 import { claims } from "./claims";
 import { cohorts } from "./cohorts";
+import { decisions } from "./decision";
 import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
 
@@ -19,9 +21,11 @@ export const nsclcResected: {
   cohorts: Cohort[];
   consumers: { tool: string; card: string; claims: string[] }[];
   inputs: ModelInputInput[];
+  decisions: DecisionModelInput[];
 } = {
   claims,
   inputs,
+  decisions,
   defeaters,
   bindings,
   cohorts,
@@ -30,7 +34,7 @@ export const nsclcResected: {
     { tool: "lung-early-stage", card: "perioperative-treatment", claims: [
       "nsclc-ng122-neoadjuvant-immunotherapy", "nsclc-ng122-adjuvant-chemotherapy", "nsclc-ng122-trimodality-timing", "nsclc-ng122-adjuvant-osimertinib",
       "nsclc-ng122-adjuvant-alectinib", "nsclc-ng122-adjuvant-atezolizumab", "nsclc-perioperative-pembrolizumab-os", "nsclc-neoadjuvant-nivolumab-os",
-      "nsclc-perioperative-durvalumab-efs", "nsclc-cisplatin-adjuvant-os", "nsclc-osimertinib-os-egfr", "nsclc-osimertinib-dfs-after-chemotherapy",
+      "nsclc-perioperative-durvalumab-efs", "nsclc-perioperative-durvalumab-os", "nsclc-cisplatin-adjuvant-os", "nsclc-osimertinib-os-egfr", "nsclc-osimertinib-dfs-after-chemotherapy",
       "nsclc-alectinib-dfs-alk", "nsclc-no-rct-osimertinib-instead-of-chemotherapy", "nsclc-no-rct-adjuvant-checkpoint-in-egfr-alk",
     ] },
     { tool: "lung-early-stage", card: "chemoradiotherapy-if-declining-surgery", claims: ["nsclc-ng122-durvalumab-after-chemoradiotherapy"] },

@@ -74,6 +74,8 @@ export const bindings: B[] = [
   ...osimertinib(adauraChemo("not-given"), "disease-free-survival")(["adaura-dfs-hr-without-adjuvant-chemo"]),
   ...osimertinib(adauraAll, "overall-survival")(["adaura-deaths-itt-2020", "adaura-os-hr-itt-2023", "adaura-os-5y-itt-2023", "adaura-os-hr-itt-2026", "adaura-os-8y-itt-2026",
     "adaura-os-hr-ex19del-2026", "adaura-os-hr-l858r-2026"]),
+  // The safety update reports a single count across the trial without identifying an arm.
+  ...bind(adauraAll, "adverse-event", [], [], "none")(["adaura-new-serious-ae-2023"]),
   ...osimertinib(adauraII, "overall-survival")(["adaura-os-hr-stage-ii-iiia-2023", "adaura-os-5y-stage-ii-iiia-2023", "adaura-os-hr-stage-ii-iiia-2026", "adaura-os-8y-stage-ii-iiia-2026"]),
 
   ...bind(alinaII, "disease-free-survival", ["alectinib"], [], "active")(["alina-dfs-hr-stage-ii-iiia", "alina-dfs-2y-stage-ii-iiia"]),
@@ -97,6 +99,7 @@ export const bindings: B[] = [
   ...bind(anvil, "disease-free-survival", ["nivolumab"], [], "observation")(["anvil-dfs-hr-itt-2026"]),
   ...bind(anvil50, "disease-free-survival", ["nivolumab"], [], "observation")(["anvil-dfs-hr-pdl1-50-2026"]),
 
+  ...bind(cm816, "adverse-event", ["nivolumab"], [], "active")(["checkmate-816-grade-3-4-trae-2022"]),
   ...bind(cm816, "event-free-survival", ["nivolumab"], [], "active")(["checkmate-816-efs-hr-2022", "checkmate-816-efs-median-2022"]),
   ...bind(cm816, "pathologic-complete-response", ["nivolumab"], [], "active")(["checkmate-816-pcr-2022"]),
   ...bind(cm816, "overall-survival", ["nivolumab"], [], "active")(["checkmate-816-os-hr-interim-2022", "checkmate-816-os-hr-final-2025", "checkmate-816-os-5y-2025"]),
@@ -104,6 +107,8 @@ export const bindings: B[] = [
   ...bind(kn671, "event-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-671-efs-hr-itt-2023", "keynote-671-efs-hr-itt-2024", "keynote-671-efs-hr-itt-2026", "keynote-671-efs-5y-itt-2026"]),
   ...bind(kn671, "overall-survival", ["pembrolizumab"], [], "placebo")(["keynote-671-os-hr-itt-2024", "keynote-671-os-36m-itt-2024", "keynote-671-os-hr-itt-2026", "keynote-671-os-5y-itt-2026"]),
   ...bind(kn671, "adverse-event", ["pembrolizumab"], [], "placebo")(["keynote-671-grade-3-5-trae-2024"]),
+  // The EGFR/ALK exclusions apply to efficacy. The safety report does not specify a driver restriction.
+  ...bind({ ...NEO, lungStage: aegean.lungStage, stagingEdition: aegean.stagingEdition }, "adverse-event", ["durvalumab"], [], "placebo")(["aegean-max-grade-3-4-ae-2023"]),
   ...bind(aegean, "event-free-survival", ["durvalumab"], [], "placebo")(["aegean-efs-hr-mitt-2023", "aegean-efs-hr-mitt-2026"]),
   ...bind(aegean, "overall-survival", ["durvalumab"], [], "placebo")(["aegean-os-hr-mitt-2026"]),
 

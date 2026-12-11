@@ -61,7 +61,7 @@ export const inputs: ModelInputInput[] = [
   { id: "plan-neoadjuvant-nivolumab-os", use: PLAN, label: "Overall survival with neoadjuvant nivolumab: hazard ratio and 5-year rates",
     values: [0.72, 65.4, 55.0], basis: "claim", claim: "nsclc-neoadjuvant-nivolumab-os" },
   { id: "plan-perioperative-durvalumab-os", use: PLAN, label: "Overall survival hazard ratio, perioperative durvalumab, interim",
-    values: [0.89], basis: "claim", claim: "nsclc-perioperative-durvalumab-efs" },
+    values: [0.89], basis: "claim", claim: "nsclc-perioperative-durvalumab-os" },
   { id: "plan-cisplatin-os", use: PLAN, label: "Overall survival with cisplatin-based adjuvant chemotherapy: hazard ratio and 5-year absolute benefit (%)",
     values: [0.89, 5.4], basis: "claim", claim: "nsclc-cisplatin-adjuvant-os" },
   { id: "plan-cisplatin-absolute-benefit-by-stage", use: PLAN, label: "5-year absolute survival benefit from cisplatin-based chemotherapy by stage",

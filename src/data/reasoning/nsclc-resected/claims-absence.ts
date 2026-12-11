@@ -39,10 +39,11 @@ export const absenceClaims: ClaimInput[] = [
     searches: [
       { registry: "clinicaltrials.gov", query: `condition: non-small cell lung cancer; intervention: ${CHECKPOINTS}; terms: neoadjuvant AND adjuvant AND observation; randomized allocation`,
         url: ctgov("non-small cell lung cancer", CHECKPOINTS, "neoadjuvant AND adjuvant AND observation"), on: ON, found: 4,
+        ongoingTrials: ["NCT06284317", "NCT07748325"],
         reading: "ADOPT-lung (NCT06284317, recruiting, primary completion estimated October 2029) randomizes adjuvant durvalumab against observation after neoadjuvant chemotherapy with durvalumab and surgery. RICA (NCT07748325, phase 2, recruiting, estimated December 2027) randomizes adjuvant sintilimab against observation after neoadjuvant immunochemotherapy in high-risk disease. Neither has posted results. The other two are a neoadjuvant atezolizumab trial and a HER2 trial." },
       { registry: "clinicaltrials.gov", query: `condition: non-small cell lung cancer; intervention: ${CHECKPOINTS}; terms: neoadjuvant versus perioperative; randomized allocation`,
         url: ctgov("non-small cell lung cancer", CHECKPOINTS, "neoadjuvant versus perioperative"), on: ON, found: 5,
-        reading: "PROSPECT LUNG (NCT06632327, active, not recruiting, estimated April 2029) compares perioperative against adjuvant systemic therapy, not the adjuvant phase on its own. ECTOP-1030 (NCT07554846, found by the earlier search) randomizes perioperative, neoadjuvant-only and adjuvant-only toripalimab. None has reported." },
+        reading: "PROSPECT LUNG (NCT06632327, active, not recruiting, estimated April 2029) compares perioperative against adjuvant systemic therapy, not the adjuvant phase on its own. ECTOP-1030 (NCT07554846, found by the earlier search) randomizes perioperative, neoadjuvant-only and adjuvant-only toripalimab. Its perioperative arm also adds a cycle of postoperative chemotherapy, so the comparison with neoadjuvant treatment alone cannot isolate the antibody. None has reported." },
     ],
   },
   {

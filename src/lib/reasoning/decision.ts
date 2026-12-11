@@ -166,6 +166,16 @@ export function minimalMissingDimensions(appliesTo: Situation | readonly Situati
   return DIMENSION_NAMES.filter(d => kept.includes(d));
 }
 
+/**
+ * Eligibility with every dimension an undetermined branch leaves open named, before `minimalMissingDimensions` cuts
+ * the list. The compiled decision aids (decision-compiler.ts) use it, because their browser program unions the open
+ * branches the same way and must give the same cards; naming the minimal set there is a change to what a tool page
+ * shows, and waits for the owner.
+ */
+export function openEligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
+  return branchEligibility(patient, appliesTo, cancerParents);
+}
+
 function branchEligibility(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>, openSets?: Dimension[][]): { eligibility: Eligibility; missingDimensions: Dimension[] } {
   const missing = new Set<Dimension>();
   let undetermined = false;

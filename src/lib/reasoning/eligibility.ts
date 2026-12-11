@@ -212,13 +212,15 @@ export type MinimizeInput = {
 };
 
 /** Whether filling `dims` with single values always decides. False when the product of candidates exceeds the cap. */
-function decidesAlways(dims: readonly string[], input: MinimizeInput): boolean {
+function decidesAlways(dims: readonly string[], input: MinimizeInput, candidates: (d: string) => readonly string[]): boolean {
   const cap = input.cap ?? MINIMIZE_CAP;
-  const lists = dims.map(d => input.candidates(d));
+  const lists: (readonly string[])[] = [];
   let size = 1;
-  for (const l of lists) {
+  for (const d of dims) {
+    const l = candidates(d);
     size *= Math.max(1, l.length);
     if (size > cap) return false;
+    lists.push(l);
   }
   const fill: Record<string, string> = {};
   const walk = (i: number): boolean => {
@@ -236,11 +238,13 @@ function decidesAlways(dims: readonly string[], input: MinimizeInput): boolean {
 export function minimizeMissing(input: MinimizeInput): string[] {
   let kept = [...input.missing];
   if (kept.length < 2) return kept;
+  const memo = new Map<string, readonly string[]>();
+  const candidates = (d: string) => memo.get(d) ?? memo.set(d, input.candidates(d)).get(d)!;
   for (const d of input.missing) {
     if (kept.length < 2) break;
     if (input.necessaryByStructure?.(d)) continue;
     const rest = kept.filter(x => x !== d);
-    if (decidesAlways(rest, input)) kept = rest;
+    if (decidesAlways(rest, input, candidates)) kept = rest;
   }
   return kept;
 }

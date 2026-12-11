@@ -63,6 +63,21 @@ describe("publication results", () => {
     }).success).toBe(false);
   });
 
+  it("keeps the National Polyp Study's expected deaths distinct from a comparator arm", () => {
+    const ratios = paperResults["22356322"].filter(row => row.kind === "standardised-ratio");
+    expect(ratios.map(row => [row.measure, row.estimate, row.nEvents, row.expectedEvents, row.personYears])).toEqual([
+      ["mortality", 0.47, 12, 25.4, 37073],
+      ["mortality", 0.44, 4, 9.1, 22903],
+      ["mortality", 0.49, 8, 16.3, 14170],
+      ["mortality", 0.85, 1246, undefined, 37073],
+    ]);
+    const overall = ratios[0];
+    expect(overall.referencePopulation).toBe("SEER9 general population");
+    expect(PaperResultSchema.safeParse({ ...overall, referenceGroup: "Expected deaths" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...overall, expectedEvents: 0 }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...overall, nEvents: 12.5 }).success).toBe(false);
+  });
+
   it("keeps the two co-primary significance decisions distinct", () => {
     const decisions = paperResults["32966830"].map(r => {
       const test = r.kind === "observed-proportion" ? r.hypothesisTest : undefined;

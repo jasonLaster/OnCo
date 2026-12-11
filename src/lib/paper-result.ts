@@ -613,6 +613,19 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
     .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates"),
+  /** A cohort's observed deaths or diagnoses divided by the expected count from a standard population. */
+  z.strictObject({
+    kind: z.literal("standardised-ratio"),
+    ...clinical,
+    groupBasis: z.literal("single-group"),
+    measure: z.enum(["mortality", "incidence"]),
+    referencePopulation: label,
+    standardisationVariables: z.array(label).min(1).optional(),
+    expectedEvents: z.number().positive().optional(),
+    personYears: z.number().positive().optional(),
+    estimate: z.number().nonnegative(),
+    confidenceInterval: numericInterval.optional(),
+  }),
   /**
    * A comparison the publication reports only as a test: a log-rank p-value with no hazard ratio or median, a
    * Kruskal-Wallis test across subtypes, a Fisher's exact test between two markers. Records that the groups differed

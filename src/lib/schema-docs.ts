@@ -207,6 +207,7 @@ const KIND_FALLBACK: Record<string, string> = {
     "A landmark rate can say whether it is event-free or a cumulative incidence. Percent-agreement measures compare a test with another test, not with the truth.",
     "A landmark cumulative incidence can name the competingRisks the analysis accounted for.",
     "An incidence rate keeps the printed events per person-years, and a ratio of two such rates is a rate-ratio.",
+    "A standardised-ratio compares one cohort’s observed deaths or diagnoses with the expected count from a reference population. Keep the published estimate, expected events, person-years and standardisation variables when given.",
     "A landmark whose value is an age, not a time since entry, says timeScale attained-age.",
     "A continuous summary whose statistic is model-estimate was produced by a model, such as a standardised risk per 1,000 people or quality-adjusted life-years.",
     "A relative-effect can give a one-sided confidenceBound, as non-inferiority analyses print it.",

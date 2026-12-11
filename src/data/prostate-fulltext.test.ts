@@ -204,6 +204,21 @@ describe("prostate papers read in full", () => {
     })));
   });
 
+  it("keeps the PSMAfore interim estimates on their prespecified event definitions", () => {
+    const results = byPmid("40680993").reportedResults;
+    expect(results).toContainEqual(expect.objectContaining({
+      kind: "relative-effect", endpoint: "Soft tissue progression", estimate: 0.34,
+      endpointDefinition: expect.stringContaining("excludes death as an event"),
+      source: expect.objectContaining({ location: expect.stringContaining("Supplementary Figure S2") }),
+      sourceConflict: expect.objectContaining({ location: "ClinicalTrials.gov NCT04689828, registered TTSTP time frame" }),
+    }));
+    expect(results).toContainEqual(expect.objectContaining({
+      kind: "relative-effect", endpoint: "First subsequent chemotherapy or death", estimate: 1.07,
+      source: expect.objectContaining({ location: expect.stringContaining("Supplementary Figure S4") }),
+      context: expect.objectContaining({ location: "Public statistical analysis plan amendment 5.0, section 2.7.1, p. 41" }),
+    }));
+  });
+
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
     const bounds = byPmid("36633877").reportedResults?.filter(r => r.kind === "interaction-test");
     expect(bounds?.map(r => [r.modifier, r.hypothesisTest.relation, r.hypothesisTest.pValue])).toEqual([

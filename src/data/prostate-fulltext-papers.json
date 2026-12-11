@@ -1787,6 +1787,10 @@
    {
     "label": "Supplementary Methods and efficacy figures",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12399216/supplementaryFiles"
+   },
+   {
+    "label": "PSMAfore statistical analysis plan, endpoint and safety definitions",
+    "url": "https://cdn.clinicaltrials.gov/large-docs/28/NCT04689828/SAP_001.pdf#page=41"
    }
   ],
   "endpoints": [
@@ -1802,8 +1806,31 @@
     "name": "Exposure-adjusted incidence of treatment-emergent adverse events",
     "endpointType": "safety",
     "population": "Randomized participants who received at least one dose of the assigned treatment.",
-    "definition": "The paper reports event incidence per 100 patient-treatment years and uses treatment exposure as the denominator."
+    "definition": "Incidence per 100 patient-treatment years. Time at risk runs from treatment initiation to first occurrence of the event of interest or to the end of the treatment-emergent period for participants without that event."
+   },
+   {
+    "name": "Soft-tissue radiographic progression",
+    "role": "secondary",
+    "definedBy": "prespecified",
+    "population": "Radiographic analysis set",
+    "clockStart": "Randomization",
+    "definition": "Radiographic soft-tissue progression confirmed by blinded independent central review under PCWG3-modified RECIST 1.1.",
+    "stoppingRule": "The analysis plan excludes death as an event and censors bone-only progression leading to crossover at the last adequate tumor assessment before crossover."
+   },
+   {
+    "name": "Time to first subsequent chemotherapy or death",
+    "role": "secondary",
+    "definedBy": "prespecified",
+    "clockStart": "Randomization",
+    "components": [
+     "First subsequent chemotherapy",
+     "Death from any cause"
+    ],
+    "stoppingRule": "Crossover itself does not count as an event. If no event was documented, participants were censored at the last contact."
    }
+  ],
+  "caveats": [
+   "The Supplementary Figure S3 caption and statistical analysis plan describe progression after crossover. The printed horizontal axis says time from randomization. The time origin of the plotted median remains unresolved."
   ]
  },
  {

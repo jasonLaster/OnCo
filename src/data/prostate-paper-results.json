@@ -43161,7 +43161,7 @@
     "final": false,
     "note": "The plot contains the subset with soft tissue progression data, 104 and 102 participants."
    },
-   "endpointDefinition": "Time from randomization to the event, as shown in the plot",
+   "endpointDefinition": "Radiographic soft-tissue progression confirmed by blinded independent central review under PCWG3-modified RECIST 1.1. The analysis plan excludes death as an event and censors bone-only progression leading to crossover at the last adequate tumor assessment before crossover.",
    "endpoint": "Soft tissue progression",
    "unit": "months",
    "groups": [
@@ -43189,7 +43189,16 @@
     "location": "Supplementary Figure S2, printed labels (transcribed)",
     "text": "Supplementary Figure S2 | Time to soft tissue progression | Time from randomization (months)\n177Lu-PSMA-617 | 47/104 | 19.65 (14.49–NE)\nARPI change | 63/102 | 5.95 (3.98–8.54)\nHazard ratio (95% CI): 0.34 (0.23–0.51)"
    },
-   "estimator": "kaplan-meier"
+   "estimator": "kaplan-meier",
+   "context": {
+    "location": "Public statistical analysis plan amendment 5.0, section 2.7.1, p. 41",
+    "text": "Time to soft tissue progression (TTSTP) defined as time from randomization to radiographic soft tissue progression per PCWG3-modified RECIST v1.1 assessed by BICR. The same analyses conventions as depicted in Sections 2.5.3 and 2.5.4 will be used to derive TTSTP, except it will be based on RAS and deaths will not be counted as an event. If the progression leading to crossover was seen only in bone, then TTSTP will be censored at last adequate tumor assessment date before crossover."
+   },
+   "sourceConflict": {
+    "location": "ClinicalTrials.gov NCT04689828, registered TTSTP time frame",
+    "text": "From date of randomization until date of soft tissue radiographic progression or date of death from any cause, whichever comes first, assessed up to approx. 32 months",
+    "note": "The registry time frame mentions death. The statistical analysis plan specifies that deaths were not events in the soft-tissue analysis."
+   }
   },
   {
    "kind": "relative-effect",
@@ -43200,7 +43209,7 @@
     "final": false,
     "note": "The plot contains the subset with soft tissue progression data, 104 and 102 participants."
    },
-   "endpointDefinition": "Time from randomization to the event, as shown in the plot",
+   "endpointDefinition": "Radiographic soft-tissue progression confirmed by blinded independent central review under PCWG3-modified RECIST 1.1. The analysis plan excludes death as an event and censors bone-only progression leading to crossover at the last adequate tumor assessment before crossover.",
    "endpoint": "Soft tissue progression",
    "measure": "hazard-ratio",
    "group": "177Lu-PSMA-617",
@@ -43215,6 +43224,15 @@
     "section": "full-text",
     "location": "Supplementary Figure S2, printed labels (transcribed)",
     "text": "Supplementary Figure S2 | Time to soft tissue progression | Time from randomization (months)\n177Lu-PSMA-617 | 47/104 | 19.65 (14.49–NE)\nARPI change | 63/102 | 5.95 (3.98–8.54)\nHazard ratio (95% CI): 0.34 (0.23–0.51)"
+   },
+   "context": {
+    "location": "Public statistical analysis plan amendment 5.0, section 2.7.1, p. 41",
+    "text": "Time to soft tissue progression (TTSTP) defined as time from randomization to radiographic soft tissue progression per PCWG3-modified RECIST v1.1 assessed by BICR. The same analyses conventions as depicted in Sections 2.5.3 and 2.5.4 will be used to derive TTSTP, except it will be based on RAS and deaths will not be counted as an event. If the progression leading to crossover was seen only in bone, then TTSTP will be censored at last adequate tumor assessment date before crossover."
+   },
+   "sourceConflict": {
+    "location": "ClinicalTrials.gov NCT04689828, registered TTSTP time frame",
+    "text": "From date of randomization until date of soft tissue radiographic progression or date of death from any cause, whichever comes first, assessed up to approx. 32 months",
+    "note": "The registry time frame mentions death. The statistical analysis plan specifies that deaths were not events in the soft-tissue analysis."
    }
   },
   {
@@ -43226,8 +43244,8 @@
     "final": false,
     "note": "The comparison follows assigned groups and does not adjust for crossover."
    },
-   "endpointDefinition": "Time from randomization to the event, as shown in the plot",
-   "endpoint": "Initiation of chemotherapy",
+   "endpointDefinition": "Time from randomization to first subsequent chemotherapy or death, whichever occurred first. Crossover itself did not count as an event.",
+   "endpoint": "First subsequent chemotherapy or death",
    "unit": "months",
    "groups": [
     {
@@ -43254,7 +43272,11 @@
     "location": "Supplementary Figure S4, printed labels (transcribed)",
     "text": "Supplementary Figure S4 | Time to chemotherapy | Time from randomization (months)\n177Lu-PSMA-617 | 152/234 | 15.64 (13.57–17.28)\nARPI change | 148/234 | 15.90 (13.37–19.19)\nHazard ratio (95% CI): 1.07 (0.86–1.35)"
    },
-   "estimator": "kaplan-meier"
+   "estimator": "kaplan-meier",
+   "context": {
+    "location": "Public statistical analysis plan amendment 5.0, section 2.7.1, p. 41",
+    "text": "Time to chemotherapy (TTCT) defined as time from randomization to initiation of the first subsequent chemotherapy or death, whichever occurs first."
+   }
   },
   {
    "kind": "relative-effect",
@@ -43265,8 +43287,8 @@
     "final": false,
     "note": "The comparison follows assigned groups and does not adjust for crossover."
    },
-   "endpointDefinition": "Time from randomization to the event, as shown in the plot",
-   "endpoint": "Initiation of chemotherapy",
+   "endpointDefinition": "Time from randomization to first subsequent chemotherapy or death, whichever occurred first. Crossover itself did not count as an event.",
+   "endpoint": "First subsequent chemotherapy or death",
    "measure": "hazard-ratio",
    "group": "177Lu-PSMA-617",
    "referenceGroup": "ARPI change",
@@ -43280,6 +43302,10 @@
     "section": "full-text",
     "location": "Supplementary Figure S4, printed labels (transcribed)",
     "text": "Supplementary Figure S4 | Time to chemotherapy | Time from randomization (months)\n177Lu-PSMA-617 | 152/234 | 15.64 (13.57–17.28)\nARPI change | 148/234 | 15.90 (13.37–19.19)\nHazard ratio (95% CI): 1.07 (0.86–1.35)"
+   },
+   "context": {
+    "location": "Public statistical analysis plan amendment 5.0, section 2.7.1, p. 41",
+    "text": "Time to chemotherapy (TTCT) defined as time from randomization to initiation of the first subsequent chemotherapy or death, whichever occurs first."
    }
   }
  ],

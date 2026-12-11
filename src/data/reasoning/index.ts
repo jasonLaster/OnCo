@@ -7,13 +7,14 @@ import { her2Residual } from "./her2-residual";
 import { nsclcResected } from "./nsclc-resected";
 import { hrPositiveCdk46 } from "./hr-positive-cdk46";
 import { tnbcResidual } from "./tnbc-residual";
+import { colonAdjuvant } from "./colon-adjuvant";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
  * defeaters, typed result bindings, cohorts and the page cards that rest on its claims; src/lib/reasoning/gates.test.ts
  * holds them to the rules.
  */
-const slices = [tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46];
+const slices = [tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46, colonAdjuvant];
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {

@@ -95,6 +95,28 @@ export const DIMENSIONS = {
   ki67: ["below-20-percent", "20-percent-or-more"],
   /** Histologic grade of the primary tumour: monarchE's cohort 1 admits one to three nodes only with grade 3 (or a tumour of 5 cm or more). */
   histologicGrade: ["1", "2", "3"],
+  /*
+   * The dimensions below were added for colon cancer (src/data/reasoning/colon-adjuvant). `cancer` is a flat corpus id
+   * with no "contains" relation, so a trial of colon and rectal cancer together cannot show as broader than a claim
+   * about colon cancer through `cancer`; that slice sets `cancer: "colorectal"` throughout and narrows by `primarySite`.
+   * `clinicalStage` and `phase` carry over; the existing `ctdna` dimension carries the result after surgery.
+   */
+  /** Where the primary tumour was, for trials that enrolled colon and rectal cancer together (SCOT, QUASAR). */
+  primarySite: ["colon", "rectum"],
+  /**
+   * The pathologic risk group inside stage III colon cancer that the IDEA collaboration defined and NICE NG151 names:
+   * T1 to T3 with N1, against T4, N2 or both. The duration of oxaliplatin turns on it; stage alone cannot tell them apart.
+   */
+  stageIIIRiskGroup: ["t1-3-n1", "t4-or-n2"],
+  /**
+   * Stage II disease with or without a clinicopathologic high-risk feature (T4, obstruction or perforation, fewer than
+   * 12 nodes examined, lymphovascular or perineural invasion, poor differentiation), as each source defines it.
+   */
+  stageIIRisk: ["high-risk", "low-risk"],
+  /** Mismatch repair status of the tumour; deficient repair and high microsatellite instability are read as one, as each source defines it. */
+  mismatchRepair: ["deficient", "proficient"],
+  /** Age at entry, in the band the adjuvant oxaliplatin literature splits at. */
+  ageBand: ["under-70", "70-or-older"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

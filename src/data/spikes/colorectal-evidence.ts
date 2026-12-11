@@ -3,6 +3,7 @@ import type { Spike } from "./index";
 import { CRC } from "./colorectal-evidence-shared";
 import { colorectalBiologyPapers, colorectalEpidemiologyPapers, colorectalGuidelinePapers, colorectalScreeningPapers } from "./colorectal-evidence-papers-foundations";
 import { colorectalAdjuvantPapers, colorectalBiologicalPapers, colorectalCtdnaPapers, colorectalImmunotherapyPapers, colorectalPeritonealPapers, colorectalRectalPapers, colorectalTargetedPapers } from "./colorectal-evidence-papers-treatment";
+import { colonAdjuvantPilotPapers } from "./colon-adjuvant-papers";
 import { CRC_IDEAS, colorectalIdeas, colorectalRoadmap } from "./colorectal-evidence-roadmap";
 
 /**
@@ -27,7 +28,7 @@ import { CRC_IDEAS, colorectalIdeas, colorectalRoadmap } from "./colorectal-evid
 
 export const colorectalEvidencePapers: PaperInput[] = [
   ...colorectalGuidelinePapers, ...colorectalBiologyPapers, ...colorectalScreeningPapers, ...colorectalEpidemiologyPapers,
-  ...colorectalAdjuvantPapers, ...colorectalRectalPapers, ...colorectalBiologicalPapers, ...colorectalImmunotherapyPapers,
+  ...colorectalAdjuvantPapers, ...colonAdjuvantPilotPapers, ...colorectalRectalPapers, ...colorectalBiologicalPapers, ...colorectalImmunotherapyPapers,
   ...colorectalTargetedPapers, ...colorectalCtdnaPapers, ...colorectalPeritonealPapers,
 ];
 const ROADMAP: RoadmapInput["id"] = colorectalRoadmap.id;

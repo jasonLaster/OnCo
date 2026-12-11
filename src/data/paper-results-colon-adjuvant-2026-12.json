@@ -1,0 +1,2250 @@
+{
+ "29590544": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-mitt-2018",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "12,834 patients with stage III colon cancer randomized to 3 or 6 months of FOLFOX or CAPOX in six trials (modified intention-to-treat)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 1.15
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After 3263 events of disease recurrence or death had been reported in 12,834 patients, the noninferiority of 3 months of treatment versus 6 months was not confirmed in the overall study population (hazard ratio, 1.07; 95% confidence interval [CI], 1.00 to 1.15)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary end point of the six trials was disease-free survival, which was defined as the time from the date of randomization to the date of a first relapse, the diagnosis of a secondary colorectal cancer after the initial diagnosis, or death from any cause, whichever occurred first."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-mitt-2018",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "12,834 patients with stage III colon cancer randomized to 3 or 6 months of FOLFOX or CAPOX in six trials (modified intention-to-treat)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 74.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 73.5,
+      "upper": 75.7
+     }
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 75.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74.4,
+      "upper": 76.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The 3-year rate of disease-free survival was 74.6% (95% CI, 73.5 to 75.7) in the 3-month therapy group, as compared with 75.5% (95% CI, 74.4 to 76.7) in the 6-month therapy group.",
+    "location": "Figure 1 legend"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-capox-2018",
+   "cohort": "idea-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients in IDEA treated with CAPOX, a regimen chosen before randomization",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.06
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Noninferiority of the shorter regimen was seen for CAPOX (hazard ratio, 0.95; 95% CI, 0.85 to 1.06) but not for FOLFOX (hazard ratio, 1.16; 95% CI, 1.06 to 1.26)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-folfox-2018",
+   "cohort": "idea-folfox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients in IDEA treated with FOLFOX, a regimen chosen before randomization",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.16,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.06,
+    "upper": 1.26
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Noninferiority of the shorter regimen was seen for CAPOX (hazard ratio, 0.95; 95% CI, 0.85 to 1.06) but not for FOLFOX (hazard ratio, 1.16; 95% CI, 1.06 to 1.26)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-capox-2018",
+   "cohort": "idea-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients in IDEA treated with CAPOX, a regimen chosen before randomization",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 75.9
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 74.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The 3-year rates of disease-free survival were 75.9% and 74.8% for 3 months and 6 months of therapy with CAPOX, respectively.",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-folfox-2018",
+   "cohort": "idea-folfox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients in IDEA treated with FOLFOX, a regimen chosen before randomization",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "difference": {
+    "percentagePoints": 2.4
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 73.6
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 76.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "with a difference in 3-year disease-free survival rate of 2.4 percentage points for all stages combined (73.6% vs. 76.0%).",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-low-risk-2018",
+   "cohort": "idea-low-risk",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T1, T2 or T3 and N1 cancers, FOLFOX and CAPOX combined",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T1, T2 or T3 and N1 (low risk)",
+    "basis": "measured-characteristic",
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.12
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In an exploratory analysis of the combined regimens, among the patients with T1, T2, or T3 and N1 cancers, 3 months of therapy was noninferior to 6 months, with a 3-year rate of disease-free survival of 83.1% and 83.3%, respectively (hazard ratio, 1.01; 95% CI, 0.90 to 1.12)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-low-risk-2018",
+   "cohort": "idea-low-risk",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T1, T2 or T3 and N1 cancers, FOLFOX and CAPOX combined",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T1, T2 or T3 and N1 (low risk)",
+    "basis": "measured-characteristic",
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 83.1
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 83.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In an exploratory analysis of the combined regimens, among the patients with T1, T2, or T3 and N1 cancers, 3 months of therapy was noninferior to 6 months, with a 3-year rate of disease-free survival of 83.1% and 83.3%, respectively (hazard ratio, 1.01; 95% CI, 0.90 to 1.12)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-high-risk-2018",
+   "cohort": "idea-high-risk",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T4, N2 or both, FOLFOX and CAPOX combined",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T4, N2 or both (high risk)",
+    "basis": "measured-characteristic",
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal",
+    "testType": "superiority"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.03,
+    "upper": 1.23
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with cancers that were classified as T4, N2, or both, the disease-free survival rate for a 6-month duration of therapy was superior to that for a 3-month duration (64.4% vs. 62.7%) for the combined treatments (hazard ratio, 1.12; 95% CI, 1.03 to 1.23; P=0.01 for superiority)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-high-risk-2018",
+   "cohort": "idea-high-risk",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T4, N2 or both, FOLFOX and CAPOX combined",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T4, N2 or both (high risk)",
+    "basis": "measured-characteristic",
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "difference": {
+    "percentagePoints": 1.7
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 62.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.8,
+      "upper": 64.6
+     }
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 64.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62.6,
+      "upper": 66.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "even though the absolute difference in the 3-year rate of disease-free survival was 1.7 percentage points between 3 months (62.7%; 95% CI, 60.8 to 64.6) and 6 months (64.4%; 95% CI, 62.6 to 66.4)",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-low-risk-capox-2018",
+   "cohort": "idea-low-risk-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T1, T2 or T3 and N1 cancers treated with CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T1 to T3 and N1, treated with CAPOX",
+    "basis": "received-treatment",
+    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.01
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Among the patients with low-risk tumors, 3 months of therapy with CAPOX was noninferior to 6 months, with a 3-year rate of disease-free survival of 85.0% versus 83.1% (hazard ratio, 0.85; 95% CI, 0.71 to 1.01).",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-low-risk-capox-2018",
+   "cohort": "idea-low-risk-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T1, T2 or T3 and N1 cancers treated with CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T1 to T3 and N1, treated with CAPOX",
+    "basis": "received-treatment",
+    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 85.0
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 83.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Among the patients with low-risk tumors, 3 months of therapy with CAPOX was noninferior to 6 months, with a 3-year rate of disease-free survival of 85.0% versus 83.1% (hazard ratio, 0.85; 95% CI, 0.71 to 1.01).",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-high-risk-capox-2018",
+   "cohort": "idea-high-risk-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T4, N2 or both treated with CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T4, N2 or both, treated with CAPOX",
+    "basis": "received-treatment",
+    "containedIn": "IDEA patients with T4, N2 or both"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.17
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Even among the patients with high-risk tumors, 3 months of therapy with CAPOX compared favorably with 6 months but missed the noninferiority margin, possibly owing to the number of patients in the group, with a 3-year rate of disease-free survival of 64.1% versus 64.0% (hazard ratio, 1.02; 95% CI, 0.89 to 1.17)",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-dfs-3y-high-risk-capox-2018",
+   "cohort": "idea-high-risk-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "IDEA patients with T4, N2 or both treated with CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "T4, N2 or both, treated with CAPOX",
+    "basis": "received-treatment",
+    "containedIn": "IDEA patients with T4, N2 or both"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 64.1
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 64.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Even among the patients with high-risk tumors, 3 months of therapy with CAPOX compared favorably with 6 months but missed the noninferiority margin, possibly owing to the number of patients in the group, with a 3-year rate of disease-free survival of 64.1% versus 64.0% (hazard ratio, 1.02; 95% CI, 0.89 to 1.17)",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "idea-neurotoxicity-grade2-folfox-2018",
+   "cohort": "idea-folfox",
+   "endpoint": "Neurotoxicity of grade 2 or higher",
+   "endpointType": "safety",
+   "population": "Patients in IDEA treated with FOLFOX",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "subgroup": {
+    "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "assessment": "During active therapy and in the month after cessation of treatment",
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 16.6
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 47.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Neurotoxicity of grade 2 or higher during active therapy and in the month after cessation of treatment was substantially lower in the 3-month therapy group (16.6% with FOLFOX and 14.2% with CAPOX) than in the 6-month therapy group (47.7% with FOLFOX and 44.9% with CAPOX).",
+    "location": "Results"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "idea-neurotoxicity-grade2-capox-2018",
+   "cohort": "idea-capox",
+   "endpoint": "Neurotoxicity of grade 2 or higher",
+   "endpointType": "safety",
+   "population": "Patients in IDEA treated with CAPOX",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "subgroup": {
+    "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "containedIn": "IDEA stage III modified intention-to-treat population"
+   },
+   "assessment": "During active therapy and in the month after cessation of treatment",
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 14.2
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 44.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Neurotoxicity of grade 2 or higher during active therapy and in the month after cessation of treatment was substantially lower in the 3-month therapy group (16.6% with FOLFOX and 14.2% with CAPOX) than in the 6-month therapy group (47.7% with FOLFOX and 44.9% with CAPOX).",
+    "location": "Results"
+   }
+  }
+ ],
+ "33439695": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-hrs2-dfs-hr-mitt",
+   "cohort": "idea-high-risk-stage2",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "3,273 patients with high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "modified-intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.39,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "margin": 1.2,
+    "marginScale": "hazard-ratio"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.17,
+   "confidenceInterval": {
+    "levelPercent": 80,
+    "lower": 1.05,
+    "upper": 1.31
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Five-year DFS was 80.7% and 83.9% for 3-month and 6-month treatment, respectively (HR, 1.17; 80% CI, 1.05 to 1.31; P [for noninferiority] .39). This crossed the noninferiority limit of 1.2."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary end point was DFS defined as the time from the date of random assignment to the date of the first recurrence, diagnosis of a second colon cancer, or death from any cause, whichever occurred first."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "idea-hrs2-dfs-5y-mitt",
+   "cohort": "idea-high-risk-stage2",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "3,273 patients with high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 80.7
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 83.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five-year DFS was 80.7% and 83.9% for 3-month and 6-month treatment, respectively (HR, 1.17; 80% CI, 1.05 to 1.31; P [for noninferiority] .39). This crossed the noninferiority limit of 1.2."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-hrs2-dfs-hr-capox",
+   "cohort": "idea-high-risk-stage2-capox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "High-risk stage II patients in IDEA treated with CAPOX (62%)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with CAPOX, by clinician and/or patient choice",
+    "basis": "received-treatment",
+    "containedIn": "IDEA high-risk stage II population"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 80,
+    "lower": 0.88,
+    "upper": 1.17
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HR for CAPOX was 1.02 (80% CI, 0.88 to 1.17), and HR for FOLFOX was 1.41 (80% CI, 1.18 to 1.68)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "idea-hrs2-dfs-hr-folfox",
+   "cohort": "idea-high-risk-stage2-folfox",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "High-risk stage II patients in IDEA treated with FOLFOX (38%)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Treated with FOLFOX, by clinician and/or patient choice",
+    "basis": "received-treatment",
+    "containedIn": "IDEA high-risk stage II population"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.41,
+   "confidenceInterval": {
+    "levelPercent": 80,
+    "lower": 1.18,
+    "upper": 1.68
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HR for CAPOX was 1.02 (80% CI, 0.88 to 1.17), and HR for FOLFOX was 1.41 (80% CI, 1.18 to 1.68)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "idea-hrs2-neuropathy-grade2",
+   "cohort": "idea-high-risk-stage2",
+   "endpoint": "Peripheral neuropathy of grade 2 or higher",
+   "endpointType": "safety",
+   "population": "3,273 patients with high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "assessment": "Not stated in the sentence",
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 13
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Peripheral neuropathy ≥ grade II was 13% and 36% for those receiving 3-month and 6-month treatments, respectively.",
+    "location": "Results"
+   }
+  }
+ ],
+ "15175436": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-dfs-hr-itt-2004",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "group": "FL plus oxaliplatin",
+   "referenceGroup": "Fluorouracil and leucovorin (FL)",
+   "estimate": 0.77,
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 37.9 months, 237 patients in the group given FL plus oxaliplatin had had a cancer-related event, as compared with 293 patients in the FL group (21.1 percent vs. 26.1 percent; hazard ratio for recurrence, 0.77; P=0.002)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-dfs-3y-itt-2004",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "FL plus oxaliplatin",
+     "percent": 78.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.6,
+      "upper": 80.7
+     }
+    },
+    {
+     "group": "Fluorouracil and leucovorin (FL)",
+     "percent": 72.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.2,
+      "upper": 75.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The rate of disease-free survival at three years was 78.2 percent (95 percent confidence interval, 75.6 to 80.7) in the group given FL plus oxaliplatin and 72.9 percent (95 percent confidence interval, 70.2 to 75.7) in the FL group (P=0.002 by the stratified log-rank test)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "mosaic-grade3-neuropathy-on-treatment-2004",
+   "cohort": "mosaic-itt",
+   "endpoint": "Grade 3 sensory neuropathy",
+   "endpointType": "safety",
+   "population": "Patients given FL plus oxaliplatin in MOSAIC",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "FL plus oxaliplatin",
+     "percent": 12.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the group given FL plus oxaliplatin, the incidence of febrile neutropenia was 1.8 percent, the incidence of gastrointestinal adverse effects was low, and the incidence of grade 3 sensory neuropathy was 12.4 percent during treatment, decreasing to 1.1 percent at one year of follow-up."
+   }
+  }
+ ],
+ "19451431": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-dfs-hr-itt-2009",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "supersedes": "mosaic-dfs-hr-itt-2004",
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.68,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Five-year DFS rates were 73.3% and 67.4% in the FOLFOX4 and LV5FU2 groups, respectively (hazard ratio [HR] = 0.80; 95% CI, 0.68 to 0.93; P = .003)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-dfs-5y-itt-2009",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 73.3
+    },
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 67.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five-year DFS rates were 73.3% and 67.4% in the FOLFOX4 and LV5FU2 groups, respectively (hazard ratio [HR] = 0.80; 95% CI, 0.68 to 0.93; P = .003)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-itt-2009",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.0
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Six-year OS rates were 78.5% and 76.0% in the FOLFOX4 and LV5FU2 groups, respectively (HR = 0.84; 95% CI, 0.71 to 1.00; P = .046); corresponding 6-year OS rates for patients with stage III disease were 72.9% and 68.7%, respectively (HR = 0.80; 95% CI, 0.65 to 0.97; P = .023)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-os-6y-itt-2009",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 78.5
+    },
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 76.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Six-year OS rates were 78.5% and 76.0% in the FOLFOX4 and LV5FU2 groups, respectively (HR = 0.84; 95% CI, 0.71 to 1.00; P = .046); corresponding 6-year OS rates for patients with stage III disease were 72.9% and 68.7%, respectively (HR = 0.80; 95% CI, 0.65 to 0.97; P = .023)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-stage3-2009",
+   "cohort": "mosaic-stage3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage III colon cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Stage III disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.97
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Six-year OS rates were 78.5% and 76.0% in the FOLFOX4 and LV5FU2 groups, respectively (HR = 0.84; 95% CI, 0.71 to 1.00; P = .046); corresponding 6-year OS rates for patients with stage III disease were 72.9% and 68.7%, respectively (HR = 0.80; 95% CI, 0.65 to 0.97; P = .023)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-os-6y-stage3-2009",
+   "cohort": "mosaic-stage3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage III colon cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Stage III disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 72.9
+    },
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 68.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Six-year OS rates were 78.5% and 76.0% in the FOLFOX4 and LV5FU2 groups, respectively (HR = 0.84; 95% CI, 0.71 to 1.00; P = .046); corresponding 6-year OS rates for patients with stage III disease were 72.9% and 68.7%, respectively (HR = 0.80; 95% CI, 0.65 to 0.97; P = .023)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "mosaic-grade3-neuropathy-48m-2009",
+   "cohort": "mosaic-itt",
+   "endpoint": "Grade 3 peripheral sensory neuropathy",
+   "endpointType": "safety",
+   "population": "Patients in MOSAIC who received oxaliplatin",
+   "groupBasis": "repeated-measurement",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "assessment": "12 and 48 months after treatment",
+   "groups": [
+    {
+     "group": "12 months after treatment",
+     "percent": 1.3
+    },
+    {
+     "group": "48 months after treatment",
+     "percent": 0.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among patients receiving oxaliplatin, the frequency of grade 3 peripheral sensory neuropathy was 1.3% 12 months after treatment and 0.7% at 48 months."
+   }
+  }
+ ],
+ "26527776": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-itt-2015",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.043,
+    "relation": "equal"
+   },
+   "supersedes": "mosaic-os-hr-itt-2009",
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.85,
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-os-10y-itt-2015",
+   "cohort": "mosaic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 67.1
+    },
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 71.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-stage2-2015",
+   "cohort": "mosaic-stage2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage II colon cancer",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.98,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stage II disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 1.0,
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-os-10y-stage2-2015",
+   "cohort": "mosaic-stage2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage II colon cancer",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 79.5
+    },
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 78.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-stage3-2015",
+   "cohort": "mosaic-stage3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage III colon cancer",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.016,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stage III disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "supersedes": "mosaic-os-hr-stage3-2009",
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.8,
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "mosaic-os-10y-stage3-2015",
+   "cohort": "mosaic-stage3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage III colon cancer",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage III disease",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC intention-to-treat population"
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+     "percent": 59.0
+    },
+    {
+     "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+     "percent": 67.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 9.5 years, 10-year OS rates in the bolus/infusional fluorouracil plus leucovorin (LV5FU2) and LV5FU2 plus oxaliplatin (FOLFOX4) arms were 67.1% versus 71.7% (hazard ratio [HR], 0.85; P = .043) in the whole population, 79.5% versus 78.4% for stage II (HR, 1.00; P = .980), and 59.0% versus 67.1% for stage III (HR, 0.80; P = .016) disease."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-dfs-hr-dmmr-2015",
+   "cohort": "mosaic-dmmr",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage II or III mismatch repair-deficient tumours",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Mismatch repair-deficient tumour (95 of 1,008 tumours tested)",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC patients with tissue tested"
+   },
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 1.12
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HRs for DFS and OS benefit in the FOLFOX4 arm were 0.48 (95% CI, 0.20 to 1.12) and 0.41 (95% CI, 0.16 to 1.07), respectively, in patients with stage II to III dMMR and 0.50 (95% CI, 0.25 to 1.00) and 0.66 (95% CI, 0.31 to 1.42), respectively, in those with BRAF mutation."
+   },
+   "context": {
+    "text": "Ninety-five patients (9.4%) had MMR-deficient (dMMR) tumors, and 94 (10.4%) had BRAF mutation."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "mosaic-os-hr-dmmr-2015",
+   "cohort": "mosaic-dmmr",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MOSAIC patients with stage II or III mismatch repair-deficient tumours",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Mismatch repair-deficient tumour (95 of 1,008 tumours tested)",
+    "basis": "measured-characteristic",
+    "containedIn": "MOSAIC patients with tissue tested"
+   },
+   "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+   "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "abstract",
+    "text": "HRs for DFS and OS benefit in the FOLFOX4 arm were 0.48 (95% CI, 0.20 to 1.12) and 0.41 (95% CI, 0.16 to 1.07), respectively, in patients with stage II to III dMMR and 0.50 (95% CI, 0.25 to 1.00) and 0.66 (95% CI, 0.31 to 1.42), respectively, in those with BRAF mutation."
+   },
+   "context": {
+    "text": "Ninety-five patients (9.4%) had MMR-deficient (dMMR) tumors, and 94 (10.4%) had BRAF mutation."
+   }
+  }
+ ],
+ "23733765": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-oxaliplatin-dfs-hr-age70-2013",
+   "cohort": "accent-oxaliplatin-trials-age70",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients aged 70 or older with stage II or III colon cancer in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Age 70 years or older",
+    "basis": "measured-characteristic",
+    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil"
+   },
+   "adjustment": "adjusted",
+   "group": "Oxaliplatin-based chemotherapy",
+   "referenceGroup": "Intravenous fluorouracil",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.13
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In three studies comparing oxaliplatin-based chemotherapy with IV FU, statistically significant interactions were not observed between treatment arm and age (P interaction = .09 for DFS, .05 for OS, and .36 for TTR), although the stratified point estimates suggested limited benefit from the addition of oxaliplatin in elderly patients (DFS hazard ratio [HR], 0.94; 95% CI, 0.78 to 1.13; OS HR, 1.04; 95% CI, 0.85 to 1.27)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-oxaliplatin-os-hr-age70-2013",
+   "cohort": "accent-oxaliplatin-trials-age70",
+   "timeOrigin": "not-stated",
+   "context": {
+    "location": "Abstract, Patients and methods",
+    "text": "We analyzed 11,953 patients age < 70 and 2,575 age ≥ 70 years from seven adjuvant therapy trials comparing IV FU with oral fluoropyrimidines (capecitabine, uracil, or tegafur) or combinations of fluoropyrimidines with oxaliplatin or irinotecan in stage II/III colon cancer."
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients aged 70 or older with stage II or III colon cancer in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Age 70 years or older",
+    "basis": "measured-characteristic",
+    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil"
+   },
+   "adjustment": "adjusted",
+   "group": "Oxaliplatin-based chemotherapy",
+   "referenceGroup": "Intravenous fluorouracil",
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.27
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In three studies comparing oxaliplatin-based chemotherapy with IV FU, statistically significant interactions were not observed between treatment arm and age (P interaction = .09 for DFS, .05 for OS, and .36 for TTR), although the stratified point estimates suggested limited benefit from the addition of oxaliplatin in elderly patients (DFS hazard ratio [HR], 0.94; 95% CI, 0.78 to 1.13; OS HR, 1.04; 95% CI, 0.85 to 1.27)."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "id": "accent-oxaliplatin-age-interaction-os-2013",
+   "cohort": "accent-oxaliplatin-trials",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II or III colon cancer in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Oxaliplatin-based chemotherapy versus intravenous fluorouracil",
+   "modifier": "Age below 70 against 70 or older",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In three studies comparing oxaliplatin-based chemotherapy with IV FU, statistically significant interactions were not observed between treatment arm and age (P interaction = .09 for DFS, .05 for OS, and .36 for TTR), although the stratified point estimates suggested limited benefit from the addition of oxaliplatin in elderly patients (DFS hazard ratio [HR], 0.94; 95% CI, 0.78 to 1.13; OS HR, 1.04; 95% CI, 0.85 to 1.27)."
+   }
+  }
+ ],
+ "38547438": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-idea-ttr-hr-age70-2024",
+   "cohort": "accent-idea-oxaliplatin-stage3",
+   "timeOrigin": "randomization",
+   "endpoint": "Time to recurrence",
+   "endpointType": "clinical",
+   "population": "17,909 patients with stage III colon cancer given 3 or 6 months of FOLFOX or CAPOX in ACCENT and IDEA trials",
+   "groupBasis": "measured-characteristic",
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   },
+   "group": "Age 70 years or older",
+   "referenceGroup": "Age under 70 years",
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.98,
+    "upper": 1.12
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In multivariable analysis, TTR was not significantly different between patients ≥70 years and those <70 years in the overall population (HR, 1.05 [95% CI, 0.98 to 1.12]; P = .18)",
+    "location": "Results"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "TTR was defined as the time from random assignment to CC recurrence; deaths without recurrence were censored at the time of death."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-idea-ttr-hr-3m-vs-6m-age70-2024",
+   "cohort": "idea-age70",
+   "timeOrigin": "randomization",
+   "endpoint": "Time to recurrence",
+   "endpointType": "clinical",
+   "population": "Patients aged 70 or older in the six IDEA trials",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Age 70 years or older",
+    "basis": "measured-characteristic",
+    "containedIn": "IDEA stage III population"
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 1.36
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In multivariable analyses, we found that TTR was significantly shorter in patients treated for 3 months (3-year TTR rates, 76% v 77%; HR, 1.19 [95% CI, 1.04 to 1.36]; P = .012) with no statistically significant difference between the two durations observed according to risk groups.",
+    "location": "Results"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "TTR was defined as the time from random assignment to CC recurrence; deaths without recurrence were censored at the time of death."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "accent-idea-grade3-diarrhoea-capox-by-age-2024",
+   "cohort": "accent-idea-oxaliplatin-stage3",
+   "endpoint": "Diarrhoea of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Patients treated with CAPOX in the ACCENT and IDEA trials",
+   "groupBasis": "measured-characteristic",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "assessment": "Not stated in the sentence",
+   "groups": [
+    {
+     "group": "Age 70 years or older",
+     "percent": 14.2
+    },
+    {
+     "group": "Age under 70 years",
+     "percent": 11.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Rates of grade ≥3 adverse events were similar between those older and younger than 70 years, except for diarrhea and neutropenia that were more frequent in older patients treated with CAPOX (14.2% v 11.2%; P = .01 and 12.1% v 9.6%; P = .04, respectively)."
+   }
+  }
+ ],
+ "39231393": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-oxaliplatin-os-hr-stage2-2024",
+   "cohort": "accent-mosaic-c07-stage2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "1,595 patients with stage II colon cancer in MOSAIC and NSABP C-07",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.813,
+    "relation": "equal"
+   },
+   "group": "Fluoropyrimidine plus oxaliplatin",
+   "referenceGroup": "Fluoropyrimidine alone",
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 1.29
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There was a significant interaction in OS between stage and allocated chemotherapy with hazard ratios (HRs) of 1.03 for stage II (95% CI, 0.82 to 1.29; P = .813) and 0.82 for stage III (95% CI, 0.73 to 0.92; P = .001; Pint = .073)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-oxaliplatin-os-hr-stage3-2024",
+   "cohort": "accent-mosaic-c07-stage3",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "3,059 patients with stage III colon cancer in MOSAIC and NSABP C-07",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "group": "Fluoropyrimidine plus oxaliplatin",
+   "referenceGroup": "Fluoropyrimidine alone",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 0.92
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There was a significant interaction in OS between stage and allocated chemotherapy with hazard ratios (HRs) of 1.03 for stage II (95% CI, 0.82 to 1.29; P = .813) and 0.82 for stage III (95% CI, 0.73 to 0.92; P = .001; Pint = .073)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-oxaliplatin-os-hr-high-risk-stage2-2024",
+   "cohort": "accent-mosaic-c07-high-risk-stage2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with high-risk stage II colon cancer by the current clinicopathologic classification, MOSAIC and NSABP C-07",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "High risk by T stage, tumour perforation and number of lymph nodes examined",
+    "basis": "measured-characteristic",
+    "containedIn": "Stage II patients of MOSAIC and NSABP C-07"
+   },
+   "hypothesisTest": {
+    "pValue": 0.349,
+    "relation": "equal"
+   },
+   "group": "Fluoropyrimidine plus oxaliplatin",
+   "referenceGroup": "Fluoropyrimidine alone",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 1.18
+   },
+   "source": {
+    "section": "abstract",
+    "text": "According to the currently agreed clinicopathologic risk classification, no OS benefit of OX was observed, as HR was 0.86 (95% CI, 0.63 to 1.18; P = .349)."
+   }
+  }
+ ],
+ "20498393": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "sargent-dfs-hr-pmmr",
+   "cohort": "sargent-457-pmmr",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II or III mismatch repair-proficient colon cancer in randomized trials of fluorouracil-based therapy against surgery alone",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Mismatch repair proficient (387 of 457)",
+    "basis": "measured-characteristic",
+    "containedIn": "457 patients with MMR status"
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "group": "Fluorouracil-based adjuvant therapy",
+   "referenceGroup": "Surgery alone",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adjuvant therapy significantly improved DFS (hazard ratio [HR], 0.67; 95% CI, 0.48 to 0.93; P = .02) in patients with pMMR tumors. Patients with dMMR tumors receiving FU had no improvement in DFS (HR, 1.10; 95% CI, 0.42 to 2.91; P = .85) compared with those randomly assigned to surgery alone."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "sargent-dfs-hr-dmmr",
+   "cohort": "sargent-457-dmmr",
+   "timeOrigin": "not-stated",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II or III mismatch repair-deficient colon cancer in randomized trials of fluorouracil-based therapy against surgery alone",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Mismatch repair deficient (70 of 457)",
+    "basis": "measured-characteristic",
+    "containedIn": "457 patients with MMR status"
+   },
+   "hypothesisTest": {
+    "pValue": 0.85,
+    "relation": "equal"
+   },
+   "group": "Fluorouracil-based adjuvant therapy",
+   "referenceGroup": "Surgery alone",
+   "estimate": 1.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 2.91
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adjuvant therapy significantly improved DFS (hazard ratio [HR], 0.67; 95% CI, 0.48 to 0.93; P = .02) in patients with pMMR tumors. Patients with dMMR tumors receiving FU had no improvement in DFS (HR, 1.10; 95% CI, 0.42 to 2.91; P = .85) compared with those randomly assigned to surgery alone."
+   },
+   "context": {
+    "text": "Overall, 70 (15%) of 457 patients exhibited dMMR."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "sargent-os-hr-dmmr-stage2-pooled",
+   "cohort": "sargent-pooled-dmmr-stage2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II mismatch repair-deficient colon cancer in the pooled data set of 1,027 patients",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II and mismatch repair deficient",
+    "basis": "measured-characteristic",
+    "containedIn": "Pooled data set of 1,027 patients"
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "group": "Fluorouracil-based adjuvant therapy",
+   "referenceGroup": "Surgery alone",
+   "estimate": 2.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.02,
+    "upper": 8.54
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the pooled data set of 1,027 patients (n = 165 with dMMR), these findings were maintained; in patients with stage II disease and with dMMR tumors, treatment was associated with reduced overall survival (HR, 2.95; 95% CI, 1.02 to 8.54; P = .04)."
+   }
+  }
+ ],
+ "33356421": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-msi-os-ahr-oxaliplatin-stage3",
+   "cohort": "accent-msi-stage3-fp-vs-fpox",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "185 patients with stage III colon cancer with microsatellite instability in the two trials testing fluoropyrimidine with or without oxaliplatin",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Microsatellite instability",
+    "basis": "measured-characteristic",
+    "containedIn": "Patients of the two trials with MSI status"
+   },
+   "group": "Fluoropyrimidine plus oxaliplatin",
+   "referenceGroup": "Fluoropyrimidine alone",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Oxaliplatin significantly improved OS of MSI patients from the two RCTs testing FP with or without oxaliplatin (n = 185; adjusted hazard ratio [aHR] = 0.52, 95% CI, 0.28 to 0.93)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-msi-vs-mss-os-ahr-n1",
+   "cohort": "accent-fpox-n1",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage III N1 colon cancer treated with fluoropyrimidine plus oxaliplatin in ACCENT trials",
+   "groupBasis": "measured-characteristic",
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "N1",
+    "basis": "measured-characteristic",
+    "containedIn": "4,250 patients treated with FP plus oxaliplatin"
+   },
+   "group": "Microsatellite instability",
+   "referenceGroup": "Microsatellite stable",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among the 4,250 patients treated with FP plus oxaliplatin (461 MSI and 3789 MSS), MSI was associated with better OS in the N1 group compared with MSS (aHR = 0.66; 95% CI, 0.46 to 0.95) but similar survival in the N2 population (aHR = 1.13; 95% CI, 0.86 to 1.48; P interaction = .029)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "accent-msi-vs-mss-os-ahr-n2",
+   "cohort": "accent-fpox-n2",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage III N2 colon cancer treated with fluoropyrimidine plus oxaliplatin in ACCENT trials",
+   "groupBasis": "measured-characteristic",
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "N2",
+    "basis": "measured-characteristic",
+    "containedIn": "4,250 patients treated with FP plus oxaliplatin"
+   },
+   "group": "Microsatellite instability",
+   "referenceGroup": "Microsatellite stable",
+   "estimate": 1.13,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.48
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among the 4,250 patients treated with FP plus oxaliplatin (461 MSI and 3789 MSS), MSI was associated with better OS in the N1 group compared with MSS (aHR = 0.66; 95% CI, 0.46 to 0.95) but similar survival in the N2 population (aHR = 1.13; 95% CI, 0.86 to 1.48; P interaction = .029)."
+   }
+  }
+ ],
+ "41115959": [
+  {
+   "kind": "landmark-rate",
+   "id": "dynamic-iii-rfs-3y-by-ctdna",
+   "cohort": "dynamic-iii-evaluable",
+   "timeOrigin": "not-stated",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "968 evaluable patients with stage III colon cancer tested for ctDNA 5 to 6 weeks after surgery",
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA negative",
+     "percent": 87
+    },
+    {
+     "group": "ctDNA positive",
+     "percent": 49
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 47 months, ctDNA-negative patients experienced significantly fewer recurrences than ctDNA-positive patients (3-year RFS 87% versus 49%; P < 0.001)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "dynamic-iii-rfs-3y-ctdna-negative-deescalation",
+   "cohort": "dynamic-iii-ctdna-negative",
+   "timeOrigin": "not-stated",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "702 ctDNA-negative patients with stage III colon cancer randomized to ctDNA-guided de-escalation or standard management",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "subgroup": {
+    "definition": "ctDNA negative after surgery",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "DYNAMIC-III evaluable patients"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA-guided management (de-escalated)",
+     "percent": 85.3
+    },
+    {
+     "group": "Standard management",
+     "percent": 88.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In ctDNA-negative patients, de-escalation reduced oxaliplatin use (34.8% versus 88.6%) and hospitalizations (8.5% versus 13.2%) but yielded slightly lower RFS than standard management (85.3% versus 88.1%), not meeting the non-inferiority margin."
+   },
+   "context": {
+    "text": "Primary endpoints were 3-year recurrence-free survival (RFS) for ctDNA-negative patients and 2-year RFS for ctDNA-positive patients."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "dynamic-iii-oxaliplatin-use-ctdna-negative",
+   "cohort": "dynamic-iii-ctdna-negative",
+   "endpoint": "Oxaliplatin use",
+   "endpointType": "clinical",
+   "population": "702 ctDNA-negative patients with stage III colon cancer randomized to ctDNA-guided de-escalation or standard management",
+   "groupBasis": "assigned-strategy",
+   "subgroup": {
+    "definition": "ctDNA negative after surgery",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "DYNAMIC-III evaluable patients"
+   },
+   "assessment": "Adjuvant treatment given",
+   "groups": [
+    {
+     "group": "ctDNA-guided management (de-escalated)",
+     "percent": 34.8
+    },
+    {
+     "group": "Standard management",
+     "percent": 88.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In ctDNA-negative patients, de-escalation reduced oxaliplatin use (34.8% versus 88.6%) and hospitalizations (8.5% versus 13.2%) but yielded slightly lower RFS than standard management (85.3% versus 88.1%), not meeting the non-inferiority margin."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "dynamic-iii-hospitalization-ctdna-negative",
+   "cohort": "dynamic-iii-ctdna-negative",
+   "endpoint": "Treatment-related hospitalization",
+   "endpointType": "safety",
+   "population": "702 ctDNA-negative patients with stage III colon cancer randomized to ctDNA-guided de-escalation or standard management",
+   "groupBasis": "assigned-strategy",
+   "subgroup": {
+    "definition": "ctDNA negative after surgery",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "DYNAMIC-III evaluable patients"
+   },
+   "assessment": "During adjuvant treatment",
+   "groups": [
+    {
+     "group": "ctDNA-guided management (de-escalated)",
+     "percent": 8.5
+    },
+    {
+     "group": "Standard management",
+     "percent": 13.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In ctDNA-negative patients, de-escalation reduced oxaliplatin use (34.8% versus 88.6%) and hospitalizations (8.5% versus 13.2%) but yielded slightly lower RFS than standard management (85.3% versus 88.1%), not meeting the non-inferiority margin."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "dynamic-iii-rfs-2y-ctdna-positive-escalation",
+   "cohort": "dynamic-iii-ctdna-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "ctDNA-positive patients with stage III colon cancer randomized to escalated or standard therapy",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "subgroup": {
+    "definition": "ctDNA positive after surgery",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "DYNAMIC-III evaluable patients"
+   },
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "ctDNA-guided management (escalated)",
+     "percent": 51
+    },
+    {
+     "group": "Standard management",
+     "percent": 61
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Escalated therapy did not improve outcomes over standard management (2-year RFS 51% versus 61%)."
+   }
+  }
+ ],
+ "41880612": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "atomic-dfs-hr-itt",
+   "cohort": "atomic-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "712 patients with resected stage III mismatch repair-deficient colon cancer randomized to mFOLFOX6 with or without atezolizumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "group": "Atezolizumab plus mFOLFOX6",
+   "referenceGroup": "mFOLFOX6 alone",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.73
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 40.9 months, the 3-year disease-free survival was 86.3% (95% confidence interval [CI], 81.8 to 89.8) in the atezolizumab-mFOLFOX6 group, as compared with 76.2% (95% CI, 70.9 to 80.6) in the mFOLFOX6 group (hazard ratio for disease recurrence or death, 0.50; 95% CI, 0.35 to 0.73; P<0.001)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary endpoint was disease-free survival, defined as the time from randomization to disease recurrence or death from any cause."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "atomic-dfs-3y-itt",
+   "cohort": "atomic-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "712 patients with resected stage III mismatch repair-deficient colon cancer randomized to mFOLFOX6 with or without atezolizumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Atezolizumab plus mFOLFOX6",
+     "percent": 86.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81.8,
+      "upper": 89.8
+     }
+    },
+    {
+     "group": "mFOLFOX6 alone",
+     "percent": 76.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.9,
+      "upper": 80.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 40.9 months, the 3-year disease-free survival was 86.3% (95% confidence interval [CI], 81.8 to 89.8) in the atezolizumab-mFOLFOX6 group, as compared with 76.2% (95% CI, 70.9 to 80.6) in the mFOLFOX6 group (hazard ratio for disease recurrence or death, 0.50; 95% CI, 0.35 to 0.73; P<0.001)."
+   },
+   "sourceConflict": {
+    "text": "After a median follow-up of 40.9 months, the 3-year disease-free survival was 86.3% (95% CI, 81.8 to 89.9) in the atezolizumab plus mFOLFOX6 arm",
+    "location": "Author manuscript abstract, PMC13020640",
+    "note": "The deposited author manuscript's abstract prints 89.9 as the upper bound; its results section and the published abstract print 89.8."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "atomic-os-hr-itt",
+   "cohort": "atomic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "712 patients with resected stage III mismatch repair-deficient colon cancer randomized to mFOLFOX6 with or without atezolizumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": false,
+    "note": "The authors state that longer follow-up is required for mature estimates."
+   },
+   "group": "Atezolizumab plus mFOLFOX6",
+   "referenceGroup": "mFOLFOX6 alone",
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 1.47
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The 5-year overall survival rate was 89.7% (95% CI, 85.2 to 92.9) for atezolizumab plus mFOLFOX6 versus 87.9% (95% CI, 83.1 to 91.4) for mFOLFOX6 alone (stratified HR, 0.90; 95% CI, 0.55 to 1.47) (Supplementary Figure 3).",
+    "location": "Results (author manuscript, PMC13020640)"
+   },
+   "context": {
+    "location": "Results (author manuscript)",
+    "text": "As of the data cutoff date with a median follow-up for overall survival of 45.8 months (IQR 32.0 to 64.7), 31 events occurred in the atezolizumab plus mFOLFOX6 arm and 33 events occurred in the mFOLFOX6 arm."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "atomic-os-5y-itt",
+   "cohort": "atomic-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "712 patients with resected stage III mismatch repair-deficient colon cancer randomized to mFOLFOX6 with or without atezolizumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "maturity": {
+    "final": false,
+    "note": "The authors state that longer follow-up is required for mature estimates."
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Atezolizumab plus mFOLFOX6",
+     "percent": 89.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.2,
+      "upper": 92.9
+     }
+    },
+    {
+     "group": "mFOLFOX6 alone",
+     "percent": 87.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 83.1,
+      "upper": 91.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The 5-year overall survival rate was 89.7% (95% CI, 85.2 to 92.9) for atezolizumab plus mFOLFOX6 versus 87.9% (95% CI, 83.1 to 91.4) for mFOLFOX6 alone (stratified HR, 0.90; 95% CI, 0.55 to 1.47) (Supplementary Figure 3).",
+    "location": "Results (author manuscript, PMC13020640)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "atomic-grade3-4-adverse-events",
+   "cohort": "atomic-itt",
+   "endpoint": "Adverse events of grade 3 or 4",
+   "endpointType": "safety",
+   "population": "Patients in ATOMIC who received treatment",
+   "groupBasis": "assigned-treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Atezolizumab plus mFOLFOX6",
+     "percent": 84.1
+    },
+    {
+     "group": "mFOLFOX6 alone",
+     "percent": 71.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or 4 occurred in 84.1% of the patients who received atezolizumab plus mFOLFOX6 and in 71.9% of those who received mFOLFOX6 alone."
+   }
+  }
+ ],
+ "18083404": [
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "id": "quasar-death-rr-itt",
+   "cohort": "quasar-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "3,239 patients after apparently curative resection of colon or rectal cancer (2,963 stage II, 2,291 colon) randomized to fluorouracil and folinic acid or observation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "group": "Chemotherapy with fluorouracil and folinic acid",
+   "referenceGroup": "Observation",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 5.5 (range 0-10.6) years, there were 311 deaths in the chemotherapy group and 370 in the observation group; the relative risk of death from any cause with chemotherapy versus observation alone was 0.82 (95% CI 0.70-0.95; p=0.008)."
+   },
+   "context": {
+    "text": "After apparently curative resections of colon or rectal cancer, 3239 patients (2963 [91%] with stage II [node negative] disease, 2291 [71%] with colon cancer, median age 63 [IQR 56-68] years) enrolled between May, 1994, and December, 2003, from 150 centres in 19 countries were randomly assigned"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "id": "quasar-recurrence-rr-itt",
+   "cohort": "quasar-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Recurrence",
+   "endpointType": "clinical",
+   "population": "3,239 patients after apparently curative resection of colon or rectal cancer (2,963 stage II, 2,291 colon) randomized to fluorouracil and folinic acid or observation",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "group": "Chemotherapy with fluorouracil and folinic acid",
+   "referenceGroup": "Observation",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 0.91
+   },
+   "source": {
+    "section": "abstract",
+    "text": "There were 293 recurrences in the chemotherapy group and 359 in the observation group; the relative risk of recurrence with chemotherapy versus observation alone was 0.78 (0.67-0.91; p=0.001)."
+   },
+   "context": {
+    "text": "After apparently curative resections of colon or rectal cancer, 3239 patients (2963 [91%] with stage II [node negative] disease, 2291 [71%] with colon cancer, median age 63 [IQR 56-68] years) enrolled between May, 1994, and December, 2003, from 150 centres in 19 countries were randomly assigned"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "quasar-absolute-survival-gain-modelled",
+   "cohort": "quasar-itt",
+   "endpoint": "Absolute improvement in survival",
+   "endpointType": "clinical",
+   "population": "Patients with stage II colorectal cancer, by the authors' translation of the relative risk of death",
+   "groupBasis": "assigned-treatment",
+   "measure": "Absolute improvement in survival, assuming 5-year mortality without chemotherapy is 20%",
+   "measureUnit": "percentage points",
+   "difference": {
+    "value": 3.6,
+    "comparison": "Chemotherapy against observation",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.0,
+     "upper": 6.0
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Chemotherapy with fluorouracil and folinic acid could improve survival of patients with stage II colorectal cancer, although the absolute improvements are small: assuming 5-year mortality without chemotherapy is 20%, the relative risk of death seen here translates into an absolute improvement in survival of 3.6% (95% CI 1.0-6.0)."
+   }
+  }
+ ],
+ "29611518": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "scot-dfs-hr-itt-2018",
+   "cohort": "scot-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "6,065 patients with high-risk stage II or stage III colon or rectal cancer in SCOT's intention-to-treat analysis, randomized to 3 or 6 months of CAPOX or FOLFOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Time from randomisation (or trial registration for those randomised after 3 months of therapy) to relapse, a new colorectal cancer, or death from any cause",
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "margin": 1.13,
+    "marginScale": "hazard-ratio"
+   },
+   "group": "3 months of adjuvant chemotherapy",
+   "referenceGroup": "6 months of adjuvant chemotherapy",
+   "estimate": 1.006,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.909,
+    "upper": 1.114
+   },
+   "source": {
+    "section": "abstract",
+    "text": "3 year disease-free survival was 76·7% (95% CI 75·1-78·2) for the 3 month group and 77·1% (75·6-78·6) for the 6 month group, giving a hazard ratio of 1·006 (0·909-1·114, test for non-inferiority p=0·012), significantly below the non-inferiority margin."
+   },
+   "context": {
+    "location": "Abstract, Methods",
+    "text": "The primary study endpoint was disease-free survival and the non-inferiority margin was a hazard ratio of 1·13."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "scot-dfs-3y-itt-2018",
+   "cohort": "scot-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "6,065 patients with high-risk stage II or stage III colon or rectal cancer in SCOT's intention-to-treat analysis, randomized to 3 or 6 months of CAPOX or FOLFOX",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "percent": 76.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.1,
+      "upper": 78.2
+     }
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "percent": 77.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.6,
+      "upper": 78.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "3 year disease-free survival was 76·7% (95% CI 75·1-78·2) for the 3 month group and 77·1% (75·6-78·6) for the 6 month group, giving a hazard ratio of 1·006 (0·909-1·114, test for non-inferiority p=0·012), significantly below the non-inferiority margin."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "scot-neuropathy-grade2-2018",
+   "cohort": "scot-safety-subset",
+   "endpoint": "Peripheral neuropathy of grade 2 or worse",
+   "endpointType": "safety",
+   "population": "SCOT patients in the subset with safety data",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Not stated in the sentence",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "groups": [
+    {
+     "group": "3 months of adjuvant chemotherapy",
+     "numerator": 103,
+     "denominator": 420
+    },
+    {
+     "group": "6 months of adjuvant chemotherapy",
+     "numerator": 237,
+     "denominator": 409
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Peripheral neuropathy of grade 2 or worse was more common in the 6 month group (237 [58%] of 409 patients for the subset with safety data) than in the 3 month group (103 [25%] of 420) and was long-lasting and associated with worse quality of life."
+   }
+  }
+ ]
+}

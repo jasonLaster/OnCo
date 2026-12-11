@@ -43457,6 +43457,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-mitt-2020",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-mitt-2018",
    "endpoint": "Disease-free survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
    "groupBasis": "assigned-treatment",
@@ -43494,6 +43498,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-mitt-2020",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
    "groupBasis": "assigned-treatment",
@@ -43529,6 +43536,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-capox-2020",
+   "cohort": "idea-capox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-capox-2018",
    "endpoint": "Disease-free survival",
    "population": "Patients treated with CAPOX (5,064)",
    "groupBasis": "assigned-treatment",
@@ -43570,6 +43581,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-capox-2020",
+   "cohort": "idea-capox",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "Patients treated with CAPOX (5,064)",
    "groupBasis": "assigned-treatment",
@@ -43613,6 +43627,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-folfox-2020",
+   "cohort": "idea-folfox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-folfox-2018",
    "endpoint": "Disease-free survival",
    "population": "Patients treated with FOLFOX (7,771)",
    "groupBasis": "assigned-treatment",
@@ -43654,6 +43672,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-folfox-2020",
+   "cohort": "idea-folfox",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "Patients treated with FOLFOX (7,771)",
    "groupBasis": "assigned-treatment",
@@ -43697,6 +43718,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-low-risk-2020",
+   "cohort": "idea-low-risk",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-low-risk-2018",
    "endpoint": "Disease-free survival",
    "population": "Low-risk stage III disease: T1 to T3 and N1 (7,507)",
    "groupBasis": "assigned-treatment",
@@ -43738,6 +43763,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-low-risk-2020",
+   "cohort": "idea-low-risk",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "Low-risk stage III disease: T1 to T3 and N1 (7,507)",
    "groupBasis": "assigned-treatment",
@@ -43781,6 +43809,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-high-risk-2020",
+   "cohort": "idea-high-risk",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-high-risk-2018",
    "endpoint": "Disease-free survival",
    "population": "High-risk stage III disease: T4, N2 or both (5,273)",
    "groupBasis": "assigned-treatment",
@@ -43822,6 +43854,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-high-risk-2020",
+   "cohort": "idea-high-risk",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "High-risk stage III disease: T4, N2 or both (5,273)",
    "groupBasis": "assigned-treatment",
@@ -43970,6 +44005,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-os-5y-mitt-2020",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
    "groupBasis": "assigned-treatment",
@@ -44138,6 +44176,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-dfs-by-risk-group-2020",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "not-stated",
    "endpoint": "Disease-free survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
    "groupBasis": "measured-characteristic",
@@ -44208,6 +44249,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-os-5y-by-risk-group-2020",
+   "cohort": "idea-stage3-mitt",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
    "groupBasis": "measured-characteristic",
@@ -44353,6 +44397,8 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "idea-neurotoxicity-grade2-2020",
+   "cohort": "idea-neurotoxicity-data",
    "endpoint": "Neurotoxicity of grade 2 or higher",
    "endpointType": "safety",
    "assessment": "During treatment and the month after",
@@ -44379,6 +44425,9 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "idea-neurotoxicity-grade2-folfox-2020",
+   "cohort": "idea-folfox",
+   "supersedes": "idea-neurotoxicity-grade2-folfox-2018",
    "endpoint": "Neurotoxicity of grade 2 or higher",
    "endpointType": "safety",
    "assessment": "During treatment and the month after",
@@ -44409,6 +44458,9 @@
   },
   {
    "kind": "observed-proportion",
+   "id": "idea-neurotoxicity-grade2-capox-2020",
+   "cohort": "idea-capox",
+   "supersedes": "idea-neurotoxicity-grade2-capox-2018",
    "endpoint": "Neurotoxicity of grade 2 or higher",
    "endpointType": "safety",
    "assessment": "During treatment and the month after",
@@ -44858,6 +44910,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-os-5y-low-risk-2020",
+   "cohort": "idea-low-risk",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "Low-risk stage III disease: T1 to T3 and N1 (7,507)",
    "subgroup": {
@@ -45026,6 +45081,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-os-5y-high-risk-2020",
+   "cohort": "idea-high-risk",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "High-risk stage III disease: T4, N2 or both (5,273)",
    "subgroup": {
@@ -45306,6 +45364,10 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-dfs-3y-low-risk-capox-2020",
+   "cohort": "idea-low-risk-capox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-3y-low-risk-capox-2018",
    "endpoint": "Disease-free survival",
    "population": "Low-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -45436,6 +45498,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-low-risk-capox-2020",
+   "cohort": "idea-low-risk-capox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-low-risk-capox-2018",
    "endpoint": "Disease-free survival",
    "population": "Low-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -45505,6 +45571,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-low-risk-capox-2020",
+   "cohort": "idea-low-risk-capox",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "Low-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -45754,6 +45823,10 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "idea-dfs-3y-high-risk-capox-2020",
+   "cohort": "idea-high-risk-capox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-3y-high-risk-capox-2018",
    "endpoint": "Disease-free survival",
    "population": "High-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -45884,6 +45957,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-dfs-hr-high-risk-capox-2020",
+   "cohort": "idea-high-risk-capox",
+   "timeOrigin": "not-stated",
+   "supersedes": "idea-dfs-hr-high-risk-capox-2018",
    "endpoint": "Disease-free survival",
    "population": "High-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -45953,6 +46030,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "idea-os-hr-high-risk-capox-2020",
+   "cohort": "idea-high-risk-capox",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "High-risk stage III disease treated with CAPOX",
    "subgroup": {
@@ -74588,6 +74668,9 @@
   },
   {
    "kind": "relative-effect",
+   "id": "galaxy-dfs-hr-ctdna-stage1-3-colon-2024",
+   "cohort": "galaxy-stage1-3-colon",
+   "timeOrigin": "not-stated",
    "endpoint": "Disease-free survival",
    "population": "Stage I to III colon cancer",
    "groupBasis": "measured-characteristic",
@@ -78985,6 +79068,9 @@
  "40055522": [
   {
    "kind": "landmark-rate",
+   "id": "dynamic-rfs-5y-itt-2025",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "not-stated",
    "landmark": {
     "value": 5,
     "unit": "years"
@@ -79035,6 +79121,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "dynamic-os-5y-itt-2025",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "not-stated",
    "landmark": {
     "value": 5,
     "unit": "years"
@@ -79123,6 +79212,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "dynamic-os-hr-itt-2025",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "not-stated",
    "group": "ctDNA-guided management",
    "referenceGroup": "not-stated",
    "estimate": 1.05,
@@ -79156,6 +79248,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "dynamic-rfs-hr-itt-2025",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "not-stated",
+   "supersedes": "dynamic-rfs-hr-itt-2022",
    "group": "ctDNA-guided management",
    "referenceGroup": "not-stated",
    "estimate": 1.01,
@@ -79675,6 +79771,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "dynamic-rfs-5y-dmmr-2025",
+   "cohort": "dynamic-dmmr",
+   "timeOrigin": "not-stated",
    "landmark": {
     "value": 5,
     "unit": "years"
@@ -79950,6 +80049,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "dynamic-rfs-5y-ctdna-positive-treated-vs-negative-observed-2025",
+   "cohort": "dynamic-ctdna-guided-arm",
+   "timeOrigin": "not-stated",
    "landmark": {
     "value": 5,
     "unit": "years"
@@ -79983,6 +80085,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "dynamic-rfs-hr-ctdna-positive-treated-vs-negative-observed-2025",
+   "cohort": "dynamic-ctdna-guided-arm",
+   "timeOrigin": "not-stated",
    "group": "ctDNA-positive after surgery, treated",
    "referenceGroup": "ctDNA-negative after surgery, observed",
    "estimate": 2.31,
@@ -96044,6 +96149,9 @@
  "41512219": [
   {
    "kind": "landmark-rate",
+   "id": "scot-dfs-5y-itt-2026",
+   "cohort": "scot-itt",
+   "timeOrigin": "not-stated",
    "endpoint": "Disease-free survival",
    "landmark": {
     "value": 5,
@@ -96086,6 +96194,10 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "scot-dfs-hr-itt-2026",
+   "cohort": "scot-itt",
+   "timeOrigin": "not-stated",
+   "supersedes": "scot-dfs-hr-itt-2018",
    "endpoint": "Disease-free survival",
    "population": "6,088 patients with stage III or high-risk stage II colorectal cancer after resection",
    "groupBasis": "assigned-treatment",
@@ -96107,6 +96219,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "scot-os-5y-itt-2026",
+   "cohort": "scot-itt",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "landmark": {
     "value": 5,
@@ -96149,6 +96264,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "scot-os-hr-itt-2026",
+   "cohort": "scot-itt",
+   "timeOrigin": "not-stated",
    "endpoint": "Overall survival",
    "population": "6,088 patients with stage III or high-risk stage II colorectal cancer after resection",
    "groupBasis": "assigned-treatment",
@@ -122996,6 +123114,8 @@
  "35657320": [
   {
    "kind": "observed-proportion",
+   "id": "dynamic-chemotherapy-received-itt",
+   "cohort": "dynamic-itt",
    "endpoint": "Received adjuvant chemotherapy",
    "population": "Patients with stage II colon cancer in the intention-to-treat population",
    "groupBasis": "assigned-strategy",
@@ -123428,6 +123548,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "dynamic-rfs-2y-itt",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "randomization",
    "endpoint": "Recurrence-free survival",
    "endpointType": "clinical",
    "population": "Patients with stage II colon cancer in the intention-to-treat population",
@@ -123517,6 +123640,9 @@
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
+   "id": "dynamic-rfs-hr-itt-2022",
+   "cohort": "dynamic-itt",
+   "timeOrigin": "randomization",
    "endpoint": "Recurrence-free survival",
    "endpointType": "clinical",
    "population": "Patients with stage II colon cancer in the intention-to-treat population",
@@ -123616,6 +123742,9 @@
   },
   {
    "kind": "landmark-rate",
+   "id": "dynamic-rfs-3y-by-ctdna-guided-arm",
+   "cohort": "dynamic-ctdna-guided-arm",
+   "timeOrigin": "randomization",
    "endpoint": "Recurrence-free survival",
    "endpointType": "clinical",
    "population": "Patients managed by ctDNA result in the ctDNA-guided group",

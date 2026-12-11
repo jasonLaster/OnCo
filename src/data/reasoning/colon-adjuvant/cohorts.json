@@ -1,0 +1,235 @@
+[
+ {
+  "id": "idea-stage3-mitt",
+  "description": "IDEA stage III modified intention-to-treat population: stage III colon cancer randomized to 3 or 6 months of FOLFOX or CAPOX in six trials (12,834 patients in the 2018 report, 12,835 in the 2020 report). SCOT and TOSCA contributed patients, so this population shares people with scot-itt, which a single parent cannot record",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-capox",
+  "description": "IDEA stage III patients treated with CAPOX, a regimen chosen by patient and physician before randomization of duration",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-folfox",
+  "description": "IDEA stage III patients treated with FOLFOX, a regimen chosen by patient and physician before randomization of duration",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-low-risk",
+  "description": "IDEA stage III patients with T1, T2 or T3 and N1 cancers, FOLFOX and CAPOX combined",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-high-risk",
+  "description": "IDEA stage III patients with T4, N2 or both, FOLFOX and CAPOX combined",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-low-risk-capox",
+  "description": "IDEA stage III patients with T1, T2 or T3 and N1 cancers treated with CAPOX",
+  "containedIn": "idea-low-risk",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-high-risk-capox",
+  "description": "IDEA stage III patients with T4, N2 or both treated with CAPOX",
+  "containedIn": "idea-high-risk",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-neurotoxicity-data",
+  "description": "IDEA stage III patients with neurotoxicity data (4,696 given 3 months and 4,637 given 6 months in the 2020 report)",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-age70",
+  "description": "IDEA stage III patients aged 70 or older, as analysed in the ACCENT/IDEA pooled report of 2024",
+  "containedIn": "idea-stage3-mitt",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-high-risk-stage2",
+  "description": "IDEA high-risk stage II population: high-risk stage II colon or rectal cancer randomized to 3 or 6 months of FOLFOX or CAPOX in four IDEA trials; SCOT and TOSCA contributed patients, so it shares people with scot-itt",
+  "n": 3273,
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-high-risk-stage2-capox",
+  "description": "IDEA high-risk stage II patients treated with CAPOX (62%), a regimen chosen before randomization",
+  "containedIn": "idea-high-risk-stage2",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "idea-high-risk-stage2-folfox",
+  "description": "IDEA high-risk stage II patients treated with FOLFOX (38%), a regimen chosen before randomization",
+  "containedIn": "idea-high-risk-stage2",
+  "trial": "idea-collaboration"
+ },
+ {
+  "id": "scot-itt",
+  "description": "SCOT intention-to-treat population: high-risk stage II or stage III colon or rectal cancer randomized to 3 or 6 months of CAPOX or FOLFOX (6,065 in the 2018 report, 6,088 in the 2026 final report). Its stage III colon patients are also in IDEA",
+  "trial": "scot"
+ },
+ {
+  "id": "scot-safety-subset",
+  "description": "SCOT patients in the subset with safety data",
+  "containedIn": "scot-itt",
+  "trial": "scot"
+ },
+ {
+  "id": "mosaic-itt",
+  "description": "MOSAIC: stage II or III colon cancer after curative resection, randomized to six months of fluorouracil and leucovorin with or without oxaliplatin",
+  "n": 2246,
+  "trial": "mosaic"
+ },
+ {
+  "id": "mosaic-stage3",
+  "description": "MOSAIC patients with stage III colon cancer",
+  "containedIn": "mosaic-itt",
+  "trial": "mosaic"
+ },
+ {
+  "id": "mosaic-stage2",
+  "description": "MOSAIC patients with stage II colon cancer",
+  "containedIn": "mosaic-itt",
+  "trial": "mosaic"
+ },
+ {
+  "id": "mosaic-dmmr",
+  "description": "MOSAIC patients with stage II or III mismatch repair-deficient tumours, as analysed in the 2015 report",
+  "containedIn": "mosaic-itt",
+  "trial": "mosaic"
+ },
+ {
+  "id": "accent-oxaliplatin-trials",
+  "description": "ACCENT database, 2013 report: stage II or III colon cancer in three trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil. MOSAIC is among them, which a single parent cannot record"
+ },
+ {
+  "id": "accent-oxaliplatin-trials-age70",
+  "description": "Patients aged 70 or older in the three ACCENT trials of oxaliplatin against intravenous fluorouracil",
+  "containedIn": "accent-oxaliplatin-trials"
+ },
+ {
+  "id": "accent-idea-oxaliplatin-stage3",
+  "description": "ACCENT and IDEA pooled, 2024 report: stage III colon cancer given 3 or 6 months of FOLFOX or CAPOX. Includes the IDEA trials",
+  "n": 17909
+ },
+ {
+  "id": "accent-mosaic-c07",
+  "description": "ACCENT pooled analysis of MOSAIC and NSABP C-07, 2024 report: stage II and III colon cancer randomized to fluorouracil with or without oxaliplatin. Includes MOSAIC, which a single parent cannot record"
+ },
+ {
+  "id": "accent-mosaic-c07-stage2",
+  "description": "Stage II colon cancer in MOSAIC and NSABP C-07",
+  "n": 1595,
+  "containedIn": "accent-mosaic-c07"
+ },
+ {
+  "id": "accent-mosaic-c07-stage3",
+  "description": "Stage III colon cancer in MOSAIC and NSABP C-07",
+  "n": 3059,
+  "containedIn": "accent-mosaic-c07"
+ },
+ {
+  "id": "accent-mosaic-c07-high-risk-stage2",
+  "description": "High-risk stage II colon cancer by the current clinicopathologic classification, MOSAIC and NSABP C-07",
+  "containedIn": "accent-mosaic-c07-stage2"
+ },
+ {
+  "id": "sargent-457",
+  "description": "Sargent 2010: stage II or III colon cancer in randomized trials of fluorouracil-based therapy against surgery alone, with mismatch repair status known"
+ },
+ {
+  "id": "sargent-457-pmmr",
+  "description": "Mismatch repair-proficient patients in Sargent's trial set",
+  "containedIn": "sargent-457"
+ },
+ {
+  "id": "sargent-457-dmmr",
+  "description": "Mismatch repair-deficient patients in Sargent's trial set",
+  "containedIn": "sargent-457"
+ },
+ {
+  "id": "sargent-pooled-dmmr-stage2",
+  "description": "Stage II mismatch repair-deficient colon cancer in Sargent's pooled data set of 1,027 patients, which adds earlier trial data to the trial set"
+ },
+ {
+  "id": "accent-msi-stage3-fp-vs-fpox",
+  "description": "Stage III colon cancer with microsatellite instability in the two ACCENT trials testing fluoropyrimidine with or without oxaliplatin",
+  "n": 185
+ },
+ {
+  "id": "accent-fpox-stage3",
+  "description": "Stage III colon cancer treated with fluoropyrimidine plus oxaliplatin in ACCENT trials, with microsatellite status known"
+ },
+ {
+  "id": "accent-fpox-n1",
+  "description": "N1 patients in accent-fpox-stage3",
+  "containedIn": "accent-fpox-stage3"
+ },
+ {
+  "id": "accent-fpox-n2",
+  "description": "N2 patients in accent-fpox-stage3",
+  "containedIn": "accent-fpox-stage3"
+ },
+ {
+  "id": "dynamic-iii-evaluable",
+  "description": "DYNAMIC-III: stage III colon cancer tested for ctDNA 5 to 6 weeks after surgery and randomized to ctDNA-guided or standard management (evaluable patients)",
+  "n": 968,
+  "trial": "dynamic-iii"
+ },
+ {
+  "id": "dynamic-iii-ctdna-negative",
+  "description": "ctDNA-negative patients in DYNAMIC-III",
+  "n": 702,
+  "containedIn": "dynamic-iii-evaluable",
+  "trial": "dynamic-iii"
+ },
+ {
+  "id": "dynamic-iii-ctdna-positive",
+  "description": "ctDNA-positive patients in DYNAMIC-III",
+  "containedIn": "dynamic-iii-evaluable",
+  "trial": "dynamic-iii"
+ },
+ {
+  "id": "dynamic-itt",
+  "description": "DYNAMIC: resected stage II colon cancer randomized 2:1 to ctDNA-guided or standard management (441 in the 2025 intention-to-treat analysis; 455 randomized)",
+  "n": 441,
+  "trial": "dynamic"
+ },
+ {
+  "id": "dynamic-ctdna-guided-arm",
+  "description": "DYNAMIC patients in the ctDNA-guided arm with a ctDNA result",
+  "containedIn": "dynamic-itt",
+  "trial": "dynamic"
+ },
+ {
+  "id": "dynamic-dmmr",
+  "description": "DYNAMIC patients with mismatch repair-deficient tumours",
+  "n": 86,
+  "containedIn": "dynamic-itt",
+  "trial": "dynamic"
+ },
+ {
+  "id": "atomic-itt",
+  "description": "ATOMIC: resected stage III mismatch repair-deficient colon cancer randomized to mFOLFOX6 with or without atezolizumab",
+  "n": 712,
+  "trial": "atomic"
+ },
+ {
+  "id": "quasar-itt",
+  "description": "QUASAR: colon or rectal cancer after apparently curative resection, mostly stage II, randomized to fluorouracil and folinic acid or observation (2,963 stage II, 2,291 colon)",
+  "n": 3239,
+  "trial": "quasar"
+ },
+ {
+  "id": "galaxy-stage1-3-colon",
+  "description": "GALAXY (CIRCULATE-Japan): stage I to III colon cancer in the observational ctDNA cohort",
+  "trial": "circulate-japan"
+ }
+]

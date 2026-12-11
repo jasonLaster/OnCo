@@ -30,6 +30,10 @@ export const ENDPOINTS = [
   "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
   // Appended for the HER2-positive residual slice: KATHERINE reports the brain as the site of first recurrence.
   "cns-recurrence",
+  // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
+  // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
+  // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
+  "time-to-recurrence", "treatment-received",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

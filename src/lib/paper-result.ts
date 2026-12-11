@@ -225,7 +225,7 @@ const externalComparator = z.strictObject({
 }).refine(c => c.value === undefined || c.range === undefined, "Give the comparator as one value or a range");
 
 /** How long the patients or animals in this result were followed, as the publication states it. */
-const followUp = z.strictObject({
+export const FollowUpSchema = z.strictObject({
   statistic: z.enum(["median", "mean", "minimum", "maximum"]),
   value: z.number().nonnegative(),
   unit: z.enum(["days", "weeks", "months", "years"]),
@@ -363,7 +363,7 @@ const clinical = {
   nAnalysed: count.optional(),
   /** Number of outcome events standing behind the estimate, when stated. */
   nEvents: count.optional(),
-  followUp: followUp.optional(),
+  followUp: FollowUpSchema.optional(),
   maturity: maturity.optional(),
   multiplicity: multiplicity.optional(),
   /** The questionnaire, domain and meaningful-change threshold behind a patient-reported result. */

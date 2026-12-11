@@ -255,7 +255,7 @@ const KIND_FALLBACK: Record<string, string> = {
   safetyReporting: "Whether and how the article reports safety or adverse events (tabulated, qualitative, in-supplement, not-reported or not-assessed).",
   geneSignatures: "Named gene panels or expression signatures derived or defined in the article, with gene lists, target links, derivation and validation cohorts.",
   molecularClassifications: "Molecular subtypes, transcriptional programs, spatial clusters or cellular ecotypes defined by the article, with markers, mappings and clinical associations.",
-  analysisTiming: "Data cutoff, median follow-up, spread (IQR or range), estimation method and population for the analysis in this article.",
+  analysisTiming: "Data cutoff, median follow-up, spread (IQR or range), estimation method and population for the analysis in this article. Additional follow-up estimates preserve the statistic, original unit, population and source passage.",
   subjectArticles: "Publications naming this subject in their title or major MeSH headings, with the matched term.",
   pubmedIndex: "Publication types, ClinicalTrials.gov accessions and PubMed Central identifier indexed by PubMed.",
   findings: "Key results, one per item, with the numbers.",

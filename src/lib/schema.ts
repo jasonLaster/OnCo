@@ -1,4 +1,4 @@
-import { ANALYSIS_UNITS, ASSESSMENT_READERS, PaperResultSchema, SPATIAL_COMPARTMENTS } from "./paper-result";
+import { ANALYSIS_UNITS, ASSESSMENT_READERS, FollowUpSchema, PaperResultSchema, SPATIAL_COMPARTMENTS } from "./paper-result";
 import { z } from "zod";
 import { EVIDENCE_TIERS, KINDS, MACHINE_FAMILIES, PROTOCOL_ACTORS, PROTOCOL_DOMAINS, PROTOCOL_PLACES, STATUSES, TARGET_DISTRIBUTIONS, TARGET_ROLES, TARGET_SPECIFICITIES } from "./kinds";
 import { DATE_PRECISIONS, YEAR_EVENT_GROUPS } from "./year-groups";
@@ -645,6 +645,12 @@ export const IdeaSchema = Base.extend({
   horizonYears: z.number().int().min(0).max(30).optional(),
 });
 
+/** Other reported follow-up estimates for the same analysis, such as a minimum or a median among survivors. */
+const additionalPaperFollowUp = z.array(FollowUpSchema.extend({
+  population: z.string().min(1),
+  source: z.strictObject({ location: z.string().min(1), text: z.string().min(1).max(700) }),
+})).min(1).optional();
+
 /** A key paper: a landmark publication explained. One page each: what it found, what it means, and what to be careful about. */
 export const PaperSchema = Base.extend({
   kind: z.literal("paper"),
@@ -662,11 +668,13 @@ export const PaperSchema = Base.extend({
       spread: FollowUpSpreadSchema.optional(),
       method: FollowUpMethodSchema.optional(),
       population: z.string().min(1).optional(),
+      additionalFollowUp: additionalPaperFollowUp,
     }),
     z.object({
       dataCutoff: paperCutoff.optional(),
       method: FollowUpMethodSchema.optional(),
       population: z.string().min(1).optional(),
+      additionalFollowUp: additionalPaperFollowUp,
       arms: z.array(z.object({
         name: z.string(),
         medianFollowUpMonths: z.number().nonnegative(),
@@ -675,7 +683,7 @@ export const PaperSchema = Base.extend({
       })).min(2),
     }),
     /** A cutoff stated without a median follow-up. Last, and strict, so the arms variant is tried first. */
-    z.strictObject({ dataCutoff: paperCutoff }),
+    z.strictObject({ dataCutoff: paperCutoff, additionalFollowUp: additionalPaperFollowUp }),
   ]).optional(),
   /** Controlled publication types and registry accessions indexed by PubMed for this article. */
   pubmedIndex: z.object({

@@ -257,6 +257,10 @@ describe("publication results", () => {
       analysisTiming: {
         method: "reverse-kaplan-meier" as const,
         population: "Matched cohort",
+        additionalFollowUp: [{
+          statistic: "minimum" as const, value: 21, unit: "months" as const, population: "Matched cohort",
+          source: { location: "Results", text: "Minimum follow-up was 21 months." },
+        }],
         arms: [
           { name: "Control", medianFollowUpMonths: 74.2, spread: { type: "iqr" as const, lower: 22.9, upper: 76.1 } },
           { name: "Immunotherapy", medianFollowUpMonths: 29.2, spread: { type: "iqr" as const, lower: 24.9, upper: 33.4 } },

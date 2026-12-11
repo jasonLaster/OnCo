@@ -27,7 +27,7 @@ export const absenceClaims: ClaimInput[] = [
     searches: [
       { registry: "pubmed", query: TDXD_OS_PUBMED, url: pubmed(TDXD_OS_PUBMED), on: ON, found: 0,
         reading: "No randomized trial report of T-DXd in residual disease mentions overall survival in its title or abstract. The DESTINY-Breast05 report (PMID 41370739) lists overall survival among other end points and gives no estimate in its abstract." },
-      { registry: "clinicaltrials.gov", query: "condition: HER2-positive breast cancer; intervention: trastuzumab deruxtecan; terms: residual disease; randomized allocation", url: ctgov("HER2-positive breast cancer", "trastuzumab deruxtecan", "residual disease"), on: ON, found: 6,
+      { registry: "clinicaltrials.gov", query: "condition: HER2-positive breast cancer; intervention: trastuzumab deruxtecan; terms: residual disease; randomized allocation", url: ctgov("HER2-positive breast cancer", "trastuzumab deruxtecan", "residual disease"), on: ON, found: 6, ongoingTrials: ["NCT04622319"],
         reading: "DESTINY-Breast05 (NCT04622319) is the only randomized post-neoadjuvant trial of T-DXd and has posted no results; the other five randomize neoadjuvant treatment (DESTINY-Breast11, ARIADNE, ADAPTHER2-IV, EXTEND and I-SPY)." },
     ],
   },

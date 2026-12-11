@@ -21,9 +21,7 @@ export const inputs: ModelInputInput[] = [
   { id: "tnbc-card-capecitabine-os", use: card("capecitabine"), label: "Overall survival with and without capecitabine, CREATE-X triple-negative subgroup (shown as 79 rather than 70 of 100 at 5 years)",
     values: [78.8, 70.3, 0.52, 79, 70], basis: "claim", claim: "capecitabine-os-residual-tnbc-without-io",
     derivation: "79 and 70 round 78.8% and 70.3%; the card's 5 years is the defeater create-x-subgroup-rates-have-no-time-point." },
-  { id: "tnbc-card-capecitabine-hand-foot", use: card("capecitabine"), label: "Hand-foot syndrome with capecitabine, CREATE-X", values: [73.4], basis: "unsourced",
-    note: "Quoted on the card from CREATE-X; no safety claim for capecitabine alone has been written yet." },
+  { id: "tnbc-card-capecitabine-hand-foot", use: card("capecitabine"), label: "Hand-foot syndrome with capecitabine, CREATE-X", values: [73.4], basis: "claim", claim: "capecitabine-hand-foot-syndrome-create-x" },
   { id: "tnbc-card-kn522-os-5y", use: card("pembro-continues"), label: "5-year overall survival, KEYNOTE-522 pembrolizumab against placebo (whole trial)",
-    values: [86.6, 81.7], basis: "unsourced",
-    note: "Quoted on the card for the whole trial; the graph's pembrolizumab claims are by RCB class and no whole-trial claim carries it." },
+    values: [86.6, 81.7], basis: "claim", claim: "pembrolizumab-os-5y-whole-trial" },
 ];

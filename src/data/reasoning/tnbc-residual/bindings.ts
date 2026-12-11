@@ -157,7 +157,11 @@ export const bindings: B[] = [
   ...bind(residualTn, "recurrence-free-survival", [], [], "none")(["luen-rfs-hr-per-10pct-rd-tils-tnbc"]),
 
   ...bind(metastaticLater, "progression-free-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-pfs-hr-brain-metastasis-negative"]),
-  ...bind(metastaticLater, "overall-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-os-hr-brain-metastasis-negative"]),
+  ...bind(metastaticLater, "overall-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-os-hr-brain-metastasis-negative", "ascent-os-median-brain-metastasis-negative"]),
   ...bind(metastaticFirst, "progression-free-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-03-pfs-hr-itt"]),
   ...bind(metastaticFirst, "progression-free-survival", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-pfs-hr-itt"]),
+  ...bind(metastaticFirst, "adverse-event", ["sacituzumab-govitecan"], [], "active")(["ascent-03-grade3-ae-safety"]),
+  ...bind(metastaticFirst, "treatment-discontinuation", ["sacituzumab-govitecan"], [], "active")(["ascent-03-ae-discontinuation-safety"]),
+  ...bind(metastaticFirst, "adverse-event", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-grade3-ae-safety"]),
+  ...bind(metastaticFirst, "treatment-discontinuation", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-ae-discontinuation-safety"]),
 ];

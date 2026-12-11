@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { RESIDUAL_AFTER_IO } from "./situations";
+import { RESIDUAL_AFTER_IO, STAGE_II_III_TNBC } from "./situations";
 
 /**
  * What KEYNOTE-522 says about people left with residual disease. The trial randomized before neoadjuvant treatment, so
@@ -13,6 +13,18 @@ const NOT_PRESPECIFIED = "The RCB analysis is exploratory and not prespecified."
 const FROM_RANDOMIZATION = "Measured from randomization, before about 24 weeks of neoadjuvant treatment and surgery; a planner standing at surgery must discount the events already past.";
 
 export const pembrolizumabClaims: ClaimInput[] = [
+  {
+    id: "pembrolizumab-os-5y-whole-trial",
+    statement: "In KEYNOTE-522, estimated overall survival at 60 months was 86.6% (95% CI 84.0 to 88.8) with pembrolizumab plus chemotherapy and 81.7% (95% CI 77.5 to 85.2) with placebo plus chemotherapy (P = 0.002), counted across everyone randomized, complete response and residual disease together, so it does not show what pembrolizumab adds in residual disease alone.",
+    kind: "effect",
+    situation: STAGE_II_III_TNBC,
+    outcome: { endpoint: "overall-survival" },
+    intervention: ["pembrolizumab"],
+    evidence: [
+      { result: "keynote-522-os-60m-itt", direction: "supports", inference: "randomized-comparison",
+        applicability: { analysis: "Overall survival was a secondary end point, reported at the 2024 data cutoff; this result records the rates and the P value, not a hazard ratio." } },
+    ],
+  },
   {
     id: "pembrolizumab-efs-rcb2",
     statement: "Among KEYNOTE-522 patients left with RCB-II, 36-month event-free survival was 75.7% with pembrolizumab and 55.9% with placebo (hazard ratio 0.52, 95% CI 0.32 to 0.82), a comparison within a group formed after randomization.",
@@ -79,6 +91,24 @@ export const pembrolizumabClaims: ClaimInput[] = [
         applicability: { neoadjuvantImmunotherapy: "The result does not record prior immunotherapy.", clinicalStage: "Not restricted in the result.",
           phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to." },
         overlapNote: "Same trial; overall survival is a secondary endpoint, described by the authors as descriptive." },
+    ],
+  },
+  {
+    id: "avelumab-os-descriptive-residual-without-io",
+    statement: "Across A-BRAVE, overall survival was longer with adjuvant avelumab than with observation in an analysis the authors call descriptive (hazard ratio 0.66, 95% CI 0.45 to 0.97; 3-year overall survival 84.8% against 76.3%), not tested in the residual-disease stratum alone.",
+    kind: "effect",
+    situation: { ...RESIDUAL_AFTER_IO, neoadjuvantImmunotherapy: ["not-given"] },
+    outcome: { endpoint: "overall-survival" },
+    intervention: ["avelumab"],
+    evidence: [
+      { result: "a-brave-os-hr", direction: "supports", inference: "randomized-comparison",
+        applicability: { neoadjuvantImmunotherapy: "The result does not record prior immunotherapy.", clinicalStage: "Not restricted in the result.",
+          phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to.",
+          analysis: "Secondary and, in the authors' words, descriptive." } },
+      { result: "a-brave-os-3y", direction: "supports", inference: "rate-description",
+        applicability: { neoadjuvantImmunotherapy: "The result does not record prior immunotherapy.", clinicalStage: "Not restricted in the result.",
+          phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to." },
+        overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute difference." },
     ],
   },
   {

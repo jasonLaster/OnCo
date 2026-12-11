@@ -1,7 +1,7 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
-import { toolById } from "@/lib/decision-tools";
+import { COMPILED_DECISION_TOOLS, toolById } from "@/lib/decision-tools";
 import type { PaperResult } from "@/lib/paper-result";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
@@ -208,8 +208,9 @@ function build(): Index {
   const consumers = g.consumers;
   for (const m of decisionModels) {
     const cited = new Set(m.options.flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim).concat(o.uncertainties)));
+    const compiledTool = COMPILED_DECISION_TOOLS.find(t => t.compiled?.model === m.id);
     const toolId = consumers.find(u => u.claims.some(cl => cited.has(cl)))?.tool;
-    const tool = toolId ? toolById(toolId) : undefined;
+    const tool = compiledTool ?? (toolId ? toolById(toolId) : undefined);
     const ref: ModelRef = { id: m.id, title: m.title, cancer: m.situation.cancer, options: m.options.length, ...(tool ? { tool: { id: tool.id, href: `/tools/${tool.id}/`, name: tool.title } } : {}) };
     models.push(ref);
     for (const o of m.options) {

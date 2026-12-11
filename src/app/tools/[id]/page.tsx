@@ -91,8 +91,11 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
           <div className="card p-4 space-y-1.5">
             <h2 className="font-semibold inline-flex items-center gap-1.5"><ToolGlyph name="compass" className="h-4 w-4 text-accent" />Sources and related pages</h2>
             <ul className="text-muted list-disc ps-5 space-y-0.5">{tool.sources.map((s) => <li key={s.url}><a href={s.url} className="underline" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
-            <div className="flex flex-wrap gap-1.5 pt-1">{tool.links.map((l) => <Link key={l.href} href={l.href} className="chip border bg-card border-border hover:bg-foreground/5 text-xs">{l.label}</Link>)}</div>
-            <p className="text-muted pt-1">This is an educational aid to prepare for a conversation with your surgical team. It is not medical advice, and it cannot see your scans or your history. OnCo is orientation, not medical advice.</p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {tool.compiled && <Link href={`/reasoning/?decision=${tool.compiled.model}`} className="chip border bg-card border-border hover:bg-foreground/5 text-xs">Inspect full argument graph</Link>}
+              {tool.links.map((l) => <Link key={l.href} href={l.href} className="chip border bg-card border-border hover:bg-foreground/5 text-xs">{l.label}</Link>)}
+            </div>
+            <p className="text-muted pt-1">This is an educational aid to prepare for a conversation with your care team. It is not medical advice, and it cannot see your scans or your history. OnCo is orientation, not medical advice.</p>
           </div>
         </div>
       </Container>

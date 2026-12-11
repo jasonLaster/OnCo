@@ -143,6 +143,47 @@
   ]
  },
  {
+  "id": "paper-bullman-fusobacterium-persistence-antibiotic-response-colorectal-science-2017",
+  "kind": "paper",
+  "name": "Analysis of Fusobacterium persistence and antibiotic response in colorectal cancer",
+  "tldr": "A mouth bacterium called Fusobacterium found in some bowel tumours was also found, alive, in their spread to the liver. In mice carrying such a human tumour, an antibiotic that kills the bacterium slowed tumour growth. This is laboratory research, not a reason to take antibiotics.",
+  "summary": "Fusobacterium and its associated bacteria persisted from primary colorectal cancers to liver metastases and through patient-derived xenograft passages. Metronidazole reduced bacterial load, cell proliferation and growth of a Fusobacterium-positive xenograft; erythromycin, to which the strain was resistant, did not significantly change growth.",
+  "asOf": "2026-12-10",
+  "journal": "Science (New York, N.Y.)",
+  "year": 2017,
+  "doi": "10.1126/science.aal5240",
+  "pmid": "29170280",
+  "authors": "Bullman S, Pedamallu CS, Sicinska E, et al.",
+  "paperType": "basic",
+  "findings": [
+   "Fusobacterium-positive primaries: 20 of 44 liver metastases also positive; none of 57 from negative primaries.",
+   "Metronidazole slowed growth of a Fusobacterium-positive xenograft in mice (P = 0.0005).",
+   "No link between Fusobacterium and recurrence in 77 primary tumours."
+  ],
+  "whatItMeans": "It supports studying whether targeting tumour bacteria helps. No patient was treated with antibiotics in this study.",
+  "caveats": [
+   "Mouse xenografts under the skin, without a working immune system.",
+   "The growth experiment used one patient's tumour.",
+   "Effect sizes are shown only as curves."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "journals": [
+   "science"
+  ],
+  "links": [
+   {
+    "label": "Science (New York, N.Y.) 2017",
+    "url": "https://doi.org/10.1126/science.aal5240"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29170280/"
+   }
+  ]
+ },
+ {
   "id": "paper-wille-jorgensen-colofol-follow-up-frequency-colorectal-jama-2018",
   "kind": "paper",
   "name": "COLOFOL: more versus less frequent CT and CEA follow-up after surgery for stage II or III colorectal cancer",
@@ -586,6 +627,51 @@
    {
     "label": "PubMed",
     "url": "https://pubmed.ncbi.nlm.nih.gov/31621801/"
+   }
+  ]
+ },
+ {
+  "id": "paper-echle-deep-learning-msi-detection-colorectal-histology-gastroenterology-2020",
+  "kind": "paper",
+  "name": "Clinical-grade detection of microsatellite instability in colorectal tumors by deep learning",
+  "tldr": "Researchers trained a computer program to look at ordinary stained slides of bowel tumours and spot the ones with faulty DNA repair, which matters for choosing treatment and for finding inherited risk. It did well on slides from another region, less well on small biopsy samples.",
+  "summary": "A deep learning detector trained on 6406 tumours from four studies reached an AUROC of 0.92 in cross-validation and 0.95 in an external cohort of 771 resections (0.96 after colour normalisation). On endoscopic biopsies the resection-trained detector reached 0.78.",
+  "asOf": "2026-12-10",
+  "journal": "Gastroenterology",
+  "year": 2020,
+  "doi": "10.1053/j.gastro.2020.06.021",
+  "pmid": "32562722",
+  "authors": "Echle A, Grabsch HI, Quirke P, et al.",
+  "paperType": "computational",
+  "participants": 8836,
+  "findings": [
+   "External validation AUROC 0.95, 0.96 with colour normalisation.",
+   "A detector trained on resections reached 0.78 on biopsies; one trained on biopsies reached 0.89.",
+   "Performance was lower in rectal cancer (0.83) and stage IV disease (0.83)."
+  ],
+  "whatItMeans": "Software could screen slides to decide which tumours need laboratory testing. It would need regulatory approval and prospective checking first.",
+  "caveats": [
+   "Retrospective slides.",
+   "Thresholds were set after seeing the data; no prospective use.",
+   "Specificity is modest when sensitivity is set very high (58% at 99%)."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "terms": [
+   "msi"
+  ],
+  "journals": [
+   "gastroenterology"
+  ],
+  "links": [
+   {
+    "label": "Gastroenterology 2020",
+    "url": "https://doi.org/10.1053/j.gastro.2020.06.021"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32562722/"
    }
   ]
  },
@@ -1344,6 +1430,65 @@
   ]
  },
  {
+  "id": "paper-desai-divarasib-cetuximab-kras-g12c-colorectal-nat-med-2024",
+  "kind": "paper",
+  "name": "Divarasib plus cetuximab in KRAS G12C-positive colorectal cancer: a phase 1b trial",
+  "tldr": "In a small early trial, two drugs taken together (divarasib, which blocks the KRAS G12C change, and cetuximab, which blocks the EGFR signal) shrank tumours in most of 24 people with this kind of bowel cancer who had not had such a KRAS drug before. Everyone had side effects, mostly mild to moderate.",
+  "summary": "Arm C of a phase 1b study: 29 patients. Among 24 without a prior KRAS G12C inhibitor the confirmed response rate was 62.5% (95% CI 40.6 to 81.2), median progression-free survival 8.1 months and median response duration 6.9 months. No dose-limiting toxicities. Acquired resistance alterations were seen in 13 of 14 patients tested.",
+  "asOf": "2026-12-10",
+  "journal": "Nature medicine",
+  "year": 2024,
+  "doi": "10.1038/s41591-023-02696-8",
+  "pmid": "38052910",
+  "authors": "Desai J, Alonso G, Kim SH, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 29,
+  "findings": [
+   "Confirmed response in 62.5% of 24 patients new to KRAS G12C inhibitors.",
+   "Median progression-free survival 8.1 months.",
+   "Rash in 96.6% and diarrhoea in 82.8%; grade 3 related events in 11 of 29, grade 4 in 2."
+  ],
+  "whatItMeans": "The combination is promising for people whose tumour has KRAS G12C, but this is an early, single-arm study; it cannot show people live longer than on other treatment.",
+  "caveats": [
+   "29 patients, no comparison group.",
+   "Responses assessed by investigators, not centrally.",
+   "Overall survival is not reported.",
+   "Resistance analysis covers only 14 patients."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "divarasib",
+   "cetuximab"
+  ],
+  "targets": [
+   "kras",
+   "egfr"
+  ],
+  "terms": [
+   "ctdna"
+  ],
+  "journals": [
+   "nature-medicine"
+  ],
+  "links": [
+   {
+    "label": "Nature medicine 2024",
+    "url": "https://doi.org/10.1038/s41591-023-02696-8"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38052910/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04449874",
+    "url": "https://clinicaltrials.gov/study/NCT04449874"
+   }
+  ]
+ },
+ {
   "id": "paper-ladabaum-blood-based-crc-screening-cost-effectiveness-gastroenterology-2024",
   "kind": "paper",
   "name": "Comparative effectiveness and cost-effectiveness of colorectal cancer screening with blood-based biomarkers versus fecal tests or colonoscopy",
@@ -1847,6 +1992,48 @@
   ]
  },
  {
+  "id": "paper-accent-idea-definition-of-cure-colon-cancer-jama-oncol-2025",
+  "kind": "paper",
+  "name": "The definition of cure in colon cancer: a pooled analysis of 15 randomized clinical trials",
+  "tldr": "Pooling 35 213 people with stage II or III colon cancer who had surgery and chemotherapy, the chance of the cancer coming back was highest 6 to 12 months after entering a trial and became very small about 6 years after surgery. The authors suggest that being free of recurrence at 6 years is a practical meaning of cure.",
+  "summary": "An individual patient data analysis of the ACCENT and IDEA databases. The 6-month recurrence rate peaked at 6.4% and stayed under 0.5% from year 6.5 to 10. Among people recurrence-free at 6 years, 1.0% had recurred by year 7 and 7.7% by year 12, with death as a competing event. A rise after year 10 came from one trial.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2025,
+  "doi": "10.1001/jamaoncol.2025.3760",
+  "pmid": "41037274",
+  "authors": "Pastorino A, Liu H, Pederson L, et al.",
+  "paperType": "meta-analysis",
+  "participants": 35213,
+  "findings": [
+   "Recurrence peaked at 6.4% between months 6 and 12.",
+   "By 12 years, 7.7% of those recurrence-free at 6 years had recurred, with death as a competing event.",
+   "Counting deaths and second cancers as events makes recurrence look more common, especially in older people."
+  ],
+  "whatItMeans": "Six years without recurrence is reassuring, but it is not a guarantee, and the threshold for calling it cure is a convention.",
+  "caveats": [
+   "Trial participants with stage II or III disease who all had chemotherapy.",
+   "Follow-up beyond 10 years comes from a few trials; a late rise came from MOSAIC alone.",
+   "The paper states the threshold as 0.5% in most places and as 1% in its methods."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2025",
+    "url": "https://doi.org/10.1001/jamaoncol.2025.3760"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41037274/"
+   }
+  ]
+ },
+ {
   "id": "paper-tan-niche-pmmr-colon-nature-2025",
   "kind": "paper",
   "name": "Neoadjuvant immunotherapy in mismatch-repair-proficient colon cancers",
@@ -2321,6 +2508,53 @@
    {
     "label": "ClinicalTrials.gov NCT05920681",
     "url": "https://clinicaltrials.gov/study/NCT05920681"
+   }
+  ]
+ },
+ {
+  "id": "paper-udgata-organoid-level-response-colorectal-cancers-2026",
+  "kind": "paper",
+  "name": "Organoid-level assessments of human primary and metastatic colorectal cancer-derived organoids predict response to chemotherapy and chemoradiation",
+  "tldr": "Researchers grew tiny copies of patients' bowel tumours in the lab and treated them with the same drugs the patients had. When the copies responded, the patients usually had too. Many patients still responded even when their copies did not, so the test is not ready to choose treatment.",
+  "summary": "Patient-derived organoids from colorectal and rectal cancers were tracked individually by size and metabolic imaging. All 7 patients whose organoids were sensitive to FOLFOX or FOLFIRI responded, against 57% with intermediate and 33% with resistant organoids. Some response thresholds were chosen on these data.",
+  "asOf": "2026-12-10",
+  "journal": "Cancers",
+  "year": 2026,
+  "doi": "10.3390/cancers18101587",
+  "pmid": "42192947",
+  "authors": "Udgata S, Schmitz AE, Gillette AA, et al.",
+  "paperType": "translational",
+  "findings": [
+   "Organoids kept 76% of the driver mutations found in tumour tissue.",
+   "All 7 patients with sensitive organoids responded to FOLFOX or FOLFIRI.",
+   "A third of patients with resistant organoids still responded."
+  ],
+  "whatItMeans": "A promising laboratory test that needs larger, prospective checking before it can guide anyone's care.",
+  "caveats": [
+   "Small numbers from one centre.",
+   "Radiotherapy thresholds were chosen using the same data.",
+   "The authors say the current assay cannot yet predict response for an individual patient."
+  ],
+  "cancers": [
+   "colorectal",
+   "rectal-cancer"
+  ],
+  "drugs": [
+   "folfox",
+   "folfiri",
+   "fluorouracil"
+  ],
+  "terms": [
+   "organoid"
+  ],
+  "links": [
+   {
+    "label": "Cancers 2026",
+    "url": "https://doi.org/10.3390/cancers18101587"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42192947/"
    }
   ]
  },

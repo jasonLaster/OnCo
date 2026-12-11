@@ -1,7 +1,7 @@
 import type { PaperResult } from "@/lib/paper-result";
-import type { ArgumentGraph, Claim, Defeater, Doubt, EvidenceLine, ModelInput } from "./argument";
-import { evaluateDecision, type DecisionModel, type DecisionOption, type OptionEvaluation } from "./decision";
-import { interventionDrugs, interventionKey, type InterventionItem } from "./intervention";
+import { landmarkOf, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
+import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation } from "./decision";
+import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, dimensionRelation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
@@ -219,6 +219,15 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   }
 
   addDefeaterEntries(g, claim, ledger, taken);
+  // Randomized evidence that is only subgroups of trials is not high, however clean each subgroup is: no whole-trial
+  // randomized line stands behind it (ICEMAN, GRADE's subgroup credibility). A cap, not a further step: a claim already
+  // lowered for another reason is not lowered again for this.
+  if (basis === "randomized" && start === 0 && ledger.reduce((n, e) => n + e.steps, 0) === 0) {
+    const capKeys = doubts.filter(d => doubtSuffix(d) === "subgroup-only" && primaryIds.includes(d.on.result!)).map(d => d.key);
+    if (capKeys.length && primary.every(l => g.isSubgroupLine(l))) {
+      ledger.push({ domain: "risk-of-bias", steps: 1, basis: primaryIds, keys: capKeys, reason: "every randomized line is a subgroup of its trial: capped at moderate", status: "residual" });
+    }
+  }
   if (independentCohorts === 1) ledger.push({ domain: "note", steps: 0, basis: primaryIds, keys: [], reason: "one independent cohort: consistency across studies cannot be judged" });
   return { index: start + ledger.reduce((n, e) => n + e.steps, 0), start, basis, primary: primaryIds, ledger };
 }
@@ -378,7 +387,8 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
 export type PlanIssue = {
   option: string;
   kind: "unknown-option" | "ineligible" | "eligibility-undetermined" | "requires-prior" | "requires-prior-class" | "conflict"
-    | "open-defeater" | "uncertainty" | "untested-combination" | "combination-safety-evidence";
+    | "open-defeater" | "uncertainty" | "untested-combination" | "combination-safety-evidence"
+    | "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line" | "cross-resistance";
   /** errors make the plan invalid; warnings are doubts the plan carries with it. */
   severity: "error" | "warning";
   detail: string;
@@ -439,27 +449,32 @@ const carries = (given: string, required: string) => given.startsWith(`${require
  * defeaters, unanswered questions on a chosen option, and what the graph says about combining two options that declare
  * no conflict are carried as warnings: they do not forbid the plan, they are what the plan is choosing to accept.
  */
-export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = []): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
+export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = [], context: EvaluationContext = {}): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
   const steps: readonly Situation[] = Array.isArray(patient) ? patient : [patient as Situation];
   const stepPatient = (i: number) => steps[Math.min(i, steps.length - 1)];
-  const evaluated = new Map<Situation, Map<string, OptionEvaluation>>();
-  const evaluationAt = (i: number) => {
-    const p = stepPatient(i);
-    if (!evaluated.has(p)) evaluated.set(p, new Map(evaluateDecision(g, model, p).map(o => [o.id, o])));
-    return evaluated.get(p)!;
-  };
   const byId = new Map(model.options.map(o => [o.id, o]));
+  // Earlier steps of the plan are prior lines of the later ones, with an outcome nobody knows yet: they meet a rule
+  // that asks for any outcome, never one that asks for progression or completion.
+  const linesAt = (i: number): EvaluationContext["priorLines"] => {
+    const planned = selectedOptionIds.slice(0, i).flatMap(id => interventionDrugs(byId.get(id)?.intervention ?? []).map(drug => ({ drug, outcome: "ongoing" as const })));
+    return context.priorLines || planned.length ? [...(context.priorLines ?? []), ...planned] : undefined;
+  };
+  const evaluationAt = (i: number) => new Map(evaluateDecision(g, model, stepPatient(i), { ...context, priorLines: linesAt(i) }).map(o => [o.id, o]));
   const issues: PlanIssue[] = [];
-  const given = new Set(priorDrugs);
+  const given = new Set([...priorDrugs, ...(context.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]);
   const conflict = (a: string, b: string) => Boolean(byId.get(a)?.conflictsWith.includes(b) || byId.get(b)?.conflictsWith.includes(a));
   selectedOptionIds.forEach((id, i) => {
     const opt = byId.get(id);
     const ev = evaluationAt(i).get(id);
     if (!opt || !ev) { issues.push({ option: id, kind: "unknown-option", severity: "error", detail: `${model.id} has no option ${id}` }); return; }
-    if (ev.eligibility === "ineligible") {
+    if (ev.situationEligibility === "ineligible") {
       issues.push({ option: id, kind: "ineligible", severity: "error", detail: `patient is outside every branch of appliesTo: ${ev.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "no branch"}` });
-    } else if (ev.eligibility === "undetermined") {
+    } else if (ev.eligibility === "undetermined" && ev.situationEligibility === "undetermined") {
       issues.push({ option: id, kind: "eligibility-undetermined", severity: "warning", detail: `eligibility turns on ${ev.missingDimensions.join(", ")}, not yet known` });
+    }
+    for (const c of ev.criteria) {
+      if (c.eligibility === "applies") continue;
+      issues.push({ option: id, kind: c.kind, severity: c.eligibility === "ineligible" ? "error" : "warning", detail: c.detail });
     }
     for (const req of opt.requiresPrior) {
       if (given.has(req)) continue;
@@ -501,7 +516,81 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
     }
     for (const w of combinationWarnings) issues.push({ option: w.options[1], kind: w.kind, severity: "warning", detail: w.detail });
   }
+  issues.push(...crossResistance(g, model, selectedOptionIds, [...priorDrugs, ...(context.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]));
   return { valid: !issues.some(x => x.severity === "error"), issues, combinationWarnings };
+}
+
+/**
+ * Whether a claim of the graph measured one drug given after another: a claim with results that gives the later drug
+ * and names the earlier one in its situation, as treatment already had (a dimension such as `adjuvantHer2Therapy`).
+ */
+function measuredSequence(g: ArgumentGraph, earlier: string, later: string): string[] {
+  return [...g.claims.values()].filter(c => c.kind !== "absence" && c.evidence.some(l => l.result)
+    && interventionDrugs(c.intervention).includes(later)
+    && DIMENSION_NAMES.some(d => (c.situation[d] as readonly string[] | undefined)?.includes(earlier))).map(c => c.id);
+}
+
+/**
+ * Cross-resistance by payload: an option whose ADC carries the payload class of one given before it, earlier in the
+ * plan or already (T-DXd then sacituzumab govitecan, both topoisomerase I payloads), carries a warning on the later
+ * option, unless a claim of the graph measured that sequence. A different payload (T-DM1 then T-DXd) does not.
+ */
+function crossResistance(g: ArgumentGraph, model: DecisionModel, selected: string[], prior: string[]): PlanIssue[] {
+  const byId = new Map(model.options.map(o => [o.id, o]));
+  const out: PlanIssue[] = [];
+  const before: { source: string; key: string; item: InterventionItem }[] = prior.map(d => ({ source: "prior treatment", key: d, item: d }));
+  selected.forEach(id => {
+    const opt = byId.get(id);
+    if (!opt) return;
+    for (const item of opt.intervention) {
+      const cls = payloadClassOf(item);
+      if (!cls) continue;
+      const key = interventionKey(item);
+      for (const b of before) {
+        if (payloadClassOf(b.item) !== cls) continue;
+        const measured = measuredSequence(g, b.key, key);
+        if (measured.length) continue;
+        out.push({ option: id, kind: "cross-resistance", severity: "warning", detail: `${key} after ${b.key} (${b.source}): both carry a ${cls} payload, and no claim measured this sequence` });
+      }
+    }
+    for (const item of opt.intervention) before.push({ source: id, key: interventionKey(item), item });
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// CROSSOVER
+// ---------------------------------------------------------------------------------------------------------------------
+
+export type CrossoverRow = {
+  /** The result reporting subsequent therapy by arm. */
+  result: string;
+  trials: string[];
+  percents: number[];
+  imbalancePp: number;
+  /** Overall-survival claims citing a randomized result of the same provenance, and whether each states the doubt. */
+  claims: string[];
+  stated: string[];
+};
+
+/**
+ * Trials whose randomized arms received different treatment after the one compared (`ArgumentGraph.subsequentTherapy
+ * Imbalances`: 15 points or more), and every overall-survival claim resting on a randomized result of the same trial
+ * and root cohort. Those claims carry an advisory `crossover-imbalance` doubt: the overall-survival comparison is of
+ * strategies, not of the drug alone. It is stated when the line has a `crossover-imbalance` note or the claim has a
+ * defeater whose basis is the subsequent-therapy result.
+ */
+export function auditCrossover(g: ArgumentGraph): CrossoverRow[] {
+  return g.subsequentTherapyImbalances().map(x => {
+    const claims: string[] = [], stated: string[] = [];
+    for (const c of g.claims.values()) {
+      const ds = g.doubts(c).filter(d => d.key.endsWith("/crossover-imbalance") && d.statement.includes(x.result));
+      if (!ds.length) continue;
+      claims.push(c.id);
+      if (ds.every(d => d.status === "residual")) stated.push(c.id);
+    }
+    return { result: x.result, trials: trialsOf(g, x.result), percents: x.percents, imbalancePp: x.imbalancePp, claims, stated };
+  });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -727,6 +816,8 @@ export type TrialFreshness = {
    * `keyPapers` does not list the paper of the latest cut (or the corpus has no record of that paper).
    */
   status: "stale-figures" | "missing-head-paper";
+  /** On a stale-figures row: every stale figure came from a cut at another fixed landmark than the latest cut's. */
+  acrossLandmark?: boolean;
   detail: string;
 };
 
@@ -792,6 +883,11 @@ export function auditTrialFreshness(g: ArgumentGraph, corpus: FreshnessCorpus): 
       return er ? headlineNumbers(er).filter(n => ![...latestNumbers].some(m => same(m, n))) : [];
     };
     const paper = paperByPmid.get(cited.pmid);
+    // An earlier cut that read another landmark is another estimate, not an older one of this. Its figures are still
+    // reported (a 3-year figure the later paper re-estimated is stale), but the row says when every stale figure came
+    // from another landmark, so a reader can tell a re-estimate from a different question.
+    const headLandmark = landmarkOf(cited.result);
+    const otherLandmark = (e: string) => { const a = landmarkOf(g.results.get(e)?.result); return a !== undefined && headLandmark !== undefined && a !== headLandmark; };
     for (const trial of trials) {
       if (seen.has(`${trial}/${rid}`)) continue;
       seen.add(`${trial}/${rid}`);
@@ -801,7 +897,8 @@ export function auditTrialFreshness(g: ArgumentGraph, corpus: FreshnessCorpus): 
       const staleCuts = earlier.map(e => ({ e, n: only(e).filter(n => [...stated].some(s => same(s, n))) })).filter(x => x.n.length);
       const base = { trial, latest: rid, latestYear: paper?.year, latestPaper: paper?.id, earlier };
       if (staleCuts.length) {
-        out.push({ ...base, status: "stale-figures", detail: `result prints ${staleCuts.map(x => `${x.n.join(", ")} from ${x.e}`).join("; ")}, not the latest cut ${rid}` });
+        const acrossLandmark = staleCuts.every(x => otherLandmark(x.e));
+        out.push({ ...base, status: "stale-figures", acrossLandmark, detail: `result prints ${staleCuts.map(x => `${x.n.join(", ")} from ${x.e}`).join("; ")}, not the latest cut ${rid}${acrossLandmark ? ` (every one from another landmark than ${headLandmark})` : ""}` });
       }
       if (!paper || !(record.keyPapers ?? []).includes(paper.id)) {
         out.push({ ...base, status: "missing-head-paper", detail: paper ? `keyPapers does not list ${paper.id}, the paper of ${rid}` : `the corpus has no paper record for PMID ${cited.pmid}, the paper of ${rid}` });
@@ -824,6 +921,12 @@ export type SupersessionAudit = {
   cohortMismatches: { earlier: string; later: string; detail: string }[];
   /** Lines citing an earlier cut with no `superseded` note saying why the earlier cut is still cited. */
   unnotedCitations: { claim: string; result: string; head: string }[];
+  /**
+   * Edges whose two results read different fixed landmarks (a 3-year rate followed by a 5-year rate). The landmark is
+   * part of the estimand: the later cut adds an estimate and does not replace the earlier one's, so the earlier figure
+   * is not stale (`auditTrialFreshness`) and an input carried by it is not out of date (`inputStanding`).
+   */
+  landmarkMismatches: { earlier: string; later: string; earlierLandmark: string; laterLandmark: string }[];
 };
 
 /**
@@ -872,7 +975,13 @@ export function auditSupersession(g: ArgumentGraph): SupersessionAudit {
     }
   }
   const heads = [...g.results.keys()].filter(r => typeof supersedesOf(g, r) === "string" && !later.has(r)).sort();
-  return { edges, heads, cycles, branches, cohortMismatches, unnotedCitations };
+  const landmarkMismatches: SupersessionAudit["landmarkMismatches"] = [];
+  for (const [earlier, ls] of later) for (const l of ls) {
+    const a = landmarkOf(g.results.get(earlier)?.result), b = landmarkOf(g.results.get(l)?.result);
+    if (a !== undefined && b !== undefined && a !== b) landmarkMismatches.push({ earlier, later: l, earlierLandmark: a, laterLandmark: b });
+  }
+  landmarkMismatches.sort((x, y) => x.earlier.localeCompare(y.earlier));
+  return { edges, heads, cycles, branches, cohortMismatches, unnotedCitations, landmarkMismatches };
 }
 
 export type CrossTrialStaleness = { claim: string; result: string; head: string; trials: string[]; direction: EvidenceLine["direction"] };

@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
-import type { DecisionModel } from "./decision";
+import type { DecisionModel, EvaluationContext } from "./decision";
 import { InterventionSchema, interventionKey, type InterventionItem } from "./intervention";
 import * as reasoner from "./reasoner";
 import {
-  SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, situationBranches, situationGaps,
-  type CoverageCell, type Dimension, type DimensionGap, type Situation,
+  DIMENSION_NAMES, NUMERIC_DIMENSIONS, SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
+  type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation,
 } from "./situation";
 
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
@@ -81,6 +81,20 @@ export const ResultBindingSchema = z.strictObject({
    * drugs for 3 or 6 months, so intervention and comparator are the same list and only this says what was compared.
    */
   regimen: z.string().min(1).optional(),
+  /**
+   * The interval the source itself drew on a thresholded dimension, when its cut is not the band's: a polyp series
+   * reporting "below 7 mm" bound to the 5 mm-or-less band, or one cutting at 4.15 mm. `lineGaps` reports a cut gap
+   * whenever it is not exactly the bound band's interval (`NUMERIC_DIMENSIONS`), so the line must say how it applies.
+   * Bounds are inclusive unless said otherwise; an absent bound is the end of the scale.
+   */
+  sourceInterval: z.strictObject({
+    dimension: z.enum(DIMENSION_NAMES as [Dimension, ...Dimension[]]),
+    min: z.number().optional(), max: z.number().optional(),
+    minInclusive: z.boolean().optional(), maxInclusive: z.boolean().optional(),
+    unit: z.string().min(1).optional(),
+  }).optional(),
+  /** The assay that measured the dimension the result is split by (PD-L1 22C3 TPS, SP263 tumour cells, CPS). */
+  assay: z.string().min(1).optional(),
 });
 export type ResultBinding = z.infer<typeof ResultBindingSchema>;
 export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
@@ -116,7 +130,7 @@ export const INFERENCES = [
 const Quote = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
 
 /** A dimension of a population, or of what was compared or measured, on which an evidence line departs from its claim. */
-export const GAP_KEYS = ["cancer", "intervention", "comparator", "regimen", "endpoint", "timeOrigin"] as const;
+export const GAP_KEYS = ["cancer", "intervention", "comparator", "regimen", "endpoint", "timeOrigin", "assay"] as const;
 
 export const EvidenceLineSchema = z.strictObject({
   /** A result id, or a quoted guideline or label for a practice or regulatory claim. Exactly one. */
@@ -162,6 +176,8 @@ export const ClaimSchema = z.strictObject({
   comparator: InterventionSchema.default([]),
   /** The strategy or schedule the claim is about, when the drugs alone do not say it ("3-months-vs-6-months"). */
   regimen: z.string().min(1).optional(),
+  /** The assay the claim's biomarker band is read by; a line measured by another assay is an `assay` gap. */
+  assay: z.string().min(1).optional(),
   evidence: z.array(EvidenceLineSchema).default([]),
   /** Claims this one rests on. The graph of premises must be acyclic. */
   premises: z.array(id).default([]),
@@ -260,6 +276,19 @@ export function cancerParentsFrom(cancers: Iterable<{ id: string; parent?: strin
   return out;
 }
 
+/** Points between arms in the share given subsequent therapy at which an overall-survival comparison carries a doubt. */
+export const CROSSOVER_IMBALANCE_PP = 15;
+/** A result endpoint about treatment given after the randomized one: subsequent therapy, crossover, after recurrence. */
+const SUBSEQUENT_THERAPY = /\b(?:subsequent|cross-?over|crossed over|post-progression|after (?:recurrence|progression|relapse))\b/i;
+export type SubsequentImbalance = { result: string; percents: number[]; imbalancePp: number };
+const RANDOMIZED_INFERENCES = new Set<string>(["randomized-comparison", "randomized-subgroup"]);
+
+/** A result's landmark as one comparable string ("5 years"); undefined when it reads none. */
+export function landmarkOf(r: PaperResult | undefined): string | undefined {
+  const lm = (r as { landmark?: unknown } | undefined)?.landmark;
+  return lm && typeof lm === "object" && "value" in lm ? `${(lm as { value: number }).value} ${(lm as { unit?: string }).unit ?? ""}`.trim() : undefined;
+}
+
 type Clinical = Extract<PaperResult, { endpoint: string }>;
 const clinical = (r: PaperResult | undefined): Clinical | undefined => (r && "endpoint" in r ? r as Clinical : undefined);
 
@@ -324,20 +353,29 @@ export class ArgumentGraph {
     return false;
   }
 
-  /** True when two results belong to the same clinical provenance (shared cohort/overlap, same trial, or same PMID). */
+  /** The root cohorts a cohort lies inside: the members of its chain with no parent. */
+  rootCohorts(cohort: string): string[] {
+    return this.cohortChain(cohort).filter(c => !cohortParents(this.cohorts.get(c)).length);
+  }
+
+  /**
+   * True when two results belong to the same clinical provenance: a shared or overlapping cohort, the same PMID, or the
+   * same corpus trial reached through the same root cohort. A corpus trial page can hold two trials' populations
+   * (gog-0218-icon7 holds ICON7 and GOG-0218, each its own root cohort); results under different roots of one page are
+   * different people and different provenance unless a cohort declares the overlap.
+   */
   sameProvenance(a: string, b: string): boolean {
     if (a === b || this.shareCohort(a, b)) return true;
     const ca = this.results.get(a), cb = this.results.get(b);
     if (!ca || !cb) return false;
     if (ca.pmid === cb.pmid) return true;
-    const trialsOf = (r: PaperResult) => {
-      const coh = clinical(r)?.cohort;
-      if (!coh) return new Set<string>();
-      return new Set(this.cohortChain(coh).map(id => this.cohorts.get(id)?.trial).filter((t): t is string => Boolean(t)));
-    };
-    const ta = trialsOf(ca.result), tb = trialsOf(cb.result);
-    for (const t of ta) if (tb.has(t)) return true;
-    return false;
+    const ka = clinical(ca.result)?.cohort, kb = clinical(cb.result)?.cohort;
+    if (!ka || !kb) return false;
+    const trials = (coh: string) => new Set(this.cohortChain(coh).map(id => this.cohorts.get(id)?.trial).filter((t): t is string => Boolean(t)));
+    const ta = trials(ka), tb = trials(kb);
+    if (![...ta].some(t => tb.has(t))) return false;
+    const ra = new Set(this.rootCohorts(ka));
+    return this.rootCohorts(kb).some(r => ra.has(r));
   }
 
   /** Use the corpus cancer hierarchy when comparing cancers. Returns the graph. */
@@ -377,6 +415,9 @@ export class ArgumentGraph {
       const cmpDiff = cc.filter(d => !bc.includes(d)).concat(bc.filter(d => !cc.includes(d)));
       if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(cc)}, result ${fmt(bc)}` });
     }
+    const cut = cutMisalignment(b);
+    if (cut) gaps.push({ key: cut.dimension, detail: cut.detail, population: { dimension: cut.dimension, kind: "partial", claim: (claim.situation[cut.dimension] as readonly string[] | undefined) ?? "any", result: cut.bands } });
+    if (claim.assay && b.assay && claim.assay !== b.assay) gaps.push({ key: "assay", detail: `claim read by ${claim.assay}, result by ${b.assay}` });
     if (claim.regimen && b.regimen !== claim.regimen) gaps.push({ key: "regimen", detail: `claim ${claim.regimen}, result ${b.regimen ?? "not recorded"}` });
     if (claim.outcome && b.endpoint !== claim.outcome.endpoint) gaps.push({ key: "endpoint", detail: `claim ${claim.outcome.endpoint}, result ${b.endpoint}` });
     if (claim.outcome?.timeOrigin && r.timeOrigin && r.timeOrigin !== claim.outcome.timeOrigin) {
@@ -447,6 +488,23 @@ export class ArgumentGraph {
       const later = this.supersededBy(line.result);
       if (later) add("superseded", "undermining", line, `a later data cut replaces this result (${later})`, note("superseded"));
     }
+    // Randomized evidence made only of subgroups: stated by the lines themselves (their inference or the result's
+    // subgroup), so residual; reported so GRADE can cap the claim and name each line (reasoner.gradeClaim).
+    const randomized = supporting.filter(l => RANDOMIZED_INFERENCES.has(l.inference) && this.results.has(l.result!));
+    if (randomized.length && randomized.every(l => this.isSubgroupLine(l))) {
+      for (const l of randomized.filter((x, i) => randomized.findIndex(y => y.result === x.result) === i)) {
+        add("subgroup-only", "undermining", l, "every randomized line for this claim is a subgroup: no whole-trial randomized line supports it", true, true);
+      }
+    }
+    // Overall survival in a trial whose arms received different subsequent treatment: the comparison is of strategies.
+    for (const l of claim.evidence) {
+      if (!l.result || !RANDOMIZED_INFERENCES.has(l.inference) || this.bindings.get(l.result)?.endpoint !== "overall-survival") continue;
+      const imbalances = this.crossoverFor(l.result);
+      if (!imbalances.length) continue;
+      const stated = l.applicability["crossover-imbalance"] !== undefined
+        || this.defeatersOn(claim.id).some(d => "result" in d.basis && imbalances.some(x => x.result === (d.basis as { result: string }).result));
+      add("crossover-imbalance", "undercutting", l, `subsequent therapy differed between arms: ${imbalances.map(x => `${x.result} (${x.percents.join("% vs ")}%, ${x.imbalancePp} points)`).join("; ")}`, stated, true);
+    }
     for (let i = 0; i < supporting.length; i++) {
       for (let j = i + 1; j < supporting.length; j++) {
         const [a, b] = [supporting[i], supporting[j]];
@@ -500,6 +558,49 @@ export class ArgumentGraph {
       }
     }
     return out;
+  }
+
+  /** A line whose result is a subgroup of its trial: typed as a randomized subgroup, or a result that names one. */
+  isSubgroupLine(l: EvidenceLine): boolean {
+    return l.inference === "randomized-subgroup" || Boolean(l.result && clinical(this.results.get(l.result)?.result)?.subgroup);
+  }
+
+  private subsequent?: SubsequentImbalance[];
+
+  /**
+   * Results reporting the share of each randomized arm given a subsequent treatment (after recurrence or progression,
+   * or by crossover), whose arms differ by `CROSSOVER_IMBALANCE_PP` points or more: PALLAS's 65.7% against 33.0% given
+   * a CDK4/6 inhibitor after recurrence.
+   */
+  subsequentTherapyImbalances(): SubsequentImbalance[] {
+    if (!this.subsequent) {
+      this.subsequent = [];
+      for (const [rid, c] of this.results) {
+        const r = c.result as { groupBasis?: string; endpoint?: unknown; groups?: { percent?: unknown }[] };
+        if (r.groupBasis !== "assigned-treatment" || typeof r.endpoint !== "string" || !SUBSEQUENT_THERAPY.test(r.endpoint)) continue;
+        const percents = (r.groups ?? []).map(x => x.percent).filter((x): x is number => typeof x === "number");
+        if (percents.length < 2) continue;
+        const imbalancePp = Math.round((Math.max(...percents) - Math.min(...percents)) * 10) / 10;
+        if (imbalancePp >= CROSSOVER_IMBALANCE_PP) this.subsequent.push({ result: rid, percents, imbalancePp });
+      }
+    }
+    return this.subsequent;
+  }
+
+  /** The subsequent-therapy imbalances of a result's own provenance (`sameProvenance`). */
+  crossoverFor(resultId: string): SubsequentImbalance[] {
+    return this.subsequentTherapyImbalances().filter(x => this.sameProvenance(resultId, x.result));
+  }
+
+  /**
+   * Whether a later cut replaces this result's estimate: it is superseded, and the later cut reads the same landmark
+   * (a 5-year rate does not replace a 3-year rate; both are estimates of their own).
+   */
+  supersededForEstimand(resultId: string): boolean {
+    const later = this.supersededBy(resultId);
+    if (!later) return false;
+    const a = landmarkOf(this.results.get(resultId)?.result), b = landmarkOf(this.results.get(later)?.result);
+    return a === undefined || b === undefined || a === b;
   }
 
   private laterCut?: Map<string, string>;
@@ -576,9 +677,9 @@ export class ArgumentGraph {
    * unsourced: as declared. missing-claim: the claim named does not exist.
    */
   inputStanding(input: ModelInput) {
-    if (input.basis !== "claim") return { verdict: input.basis, unsourcedValues: [] as number[], open: [] as string[] };
+    if (input.basis !== "claim") return { verdict: input.basis, unsourcedValues: [] as number[], open: [] as string[], warnings: [] as string[] };
     const claim = this.claims.get(input.claim!);
-    if (!claim) return { verdict: "missing-claim" as const, unsourcedValues: [] as number[], open: [] as string[] };
+    if (!claim) return { verdict: "missing-claim" as const, unsourcedValues: [] as number[], open: [] as string[], warnings: [] as string[] };
     const ok = allowedNumbers(this, claim);
     statementNumbers(claim.statement).forEach(n => ok.add(String(n)));
     const unsourcedValues = input.values.filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f)));
@@ -600,9 +701,18 @@ export class ArgumentGraph {
       const r = this.results.get(targetResult)?.result;
       if (r && resultEstimateNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${targetResult}: defeater ${d.id}`);
     }
+    // A value only an earlier data cut carries, when a later cut of the same estimate replaced it: the input still
+    // traces, to a figure the trial has since updated. Said, not counted against the verdict.
+    const warnings: string[] = [];
+    for (const v of input.values) {
+      const carriers = [...new Set(citedIds)].filter(rid => { const r = this.results.get(rid)?.result; return r !== undefined && resultEstimateNumbers(r).some(n => same(n, v)); });
+      if (carriers.length && carriers.every(rid => this.supersededForEstimand(rid))) {
+        warnings.push(`${v} is carried only by ${carriers.map(rid => `${rid} (superseded by ${this.supersededBy(rid)})`).join(", ")}`);
+      }
+    }
     const verdict = unsourcedValues.length && !input.derivation ? "unsourced-value" as const
       : open.length ? "contested" as const : "traceable" as const;
-    return { verdict, unsourcedValues, open };
+    return { verdict, unsourcedValues, open, warnings };
   }
 
   /** GRADE-style certainty tier for a claim, with its ledger of downgrades (src/lib/reasoning/reasoner.ts). */
@@ -619,8 +729,8 @@ export class ArgumentGraph {
    * A chosen sequence of options checked against eligibility, prerequisites, mutual exclusions and the graph's evidence
    * on combining them. `patient` is one situation, or one per step when the plan moves the person through phases.
    */
-  validatePlan(model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = []) {
-    return reasoner.validatePlan(this, model, patient, selectedOptionIds, priorDrugs);
+  validatePlan(model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = [], context: EvaluationContext = {}) {
+    return reasoner.validatePlan(this, model, patient, selectedOptionIds, priorDrugs, context);
   }
 
   /** Claims whose estimates cannot be combined because one model already adjusts for the other's factor. */
@@ -631,6 +741,11 @@ export class ArgumentGraph {
   /** Open defeaters and ongoing trials, ranked by the options, claims and inputs an answer would move. */
   whatIfResolved(model: DecisionModel, patient: Situation) {
     return reasoner.whatIfResolved(this, model, patient);
+  }
+
+  /** Trials whose arms received different subsequent therapy, and the overall-survival claims that carry it. */
+  auditCrossover() {
+    return reasoner.auditCrossover(this);
   }
 
   /** Corpus trial records that print a superseded cut's figures, or do not list the paper of the latest cut. */
@@ -711,6 +826,38 @@ export function resultEstimateNumbers(r: PaperResult): number[] {
     if (diff.confidenceBound && typeof diff.confidenceBound === "object") num((diff.confidenceBound as { value?: unknown }).value);
   }
   return out;
+}
+
+type Interval = { min?: number; max?: number; minInclusive?: boolean; maxInclusive?: boolean };
+const fmtInterval = (x: Interval, unit?: string) =>
+  `${x.minInclusive === false ? "(" : "["}${x.min ?? "-inf"}, ${x.max ?? "inf"}${x.max === undefined ? ")" : x.maxInclusive === false ? ")" : "]"}${unit ? ` ${unit}` : ""}`;
+
+/**
+ * Where a binding's `sourceInterval` departs from the interval of the bands its population is bound to on that
+ * dimension: a different cut (below 7 mm against 5 mm or less, whose upper cut is 6 mm open), the cut on the other
+ * side (6 mm or less), another unit, or bands that are not contiguous. Undefined when the binding states no interval or
+ * the interval is exactly the bands'.
+ */
+export function cutMisalignment(b: ResultBinding): { dimension: Dimension; bands: string[]; detail: string } | undefined {
+  const si = b.sourceInterval;
+  if (!si) return undefined;
+  const entry = (Object.entries(NUMERIC_DIMENSIONS) as [string, NumericDimension][]).find(([, x]) => x.dimension === si.dimension);
+  if (!entry) return { dimension: si.dimension, bands: [], detail: `cut: ${si.dimension} has no numeric definition to align the source interval ${fmtInterval(si, si.unit)} with` };
+  const [name, def] = entry;
+  const branches = situationBranches(b.population);
+  const values = branches.some(x => !x[si.dimension]) ? [...def.bands] : [...new Set(branches.flatMap(x => x[si.dimension] as readonly string[]))];
+  const all = numericBands(name);
+  const bands = all.filter(x => values.includes(x.value));
+  const contiguous = bands.length > 0 && bands.every((x, i) => i === 0 || all.indexOf(x) === all.indexOf(bands[i - 1]) + 1);
+  const first = bands[0], last = bands[bands.length - 1];
+  const expected: Interval = contiguous ? { min: first.min, minInclusive: first.minInclusive, max: last.max, maxInclusive: last.maxInclusive } : {};
+  const source: Interval = { min: si.min ?? def.min, minInclusive: si.min === undefined ? true : si.minInclusive ?? true, max: si.max, maxInclusive: si.max === undefined ? false : si.maxInclusive ?? true };
+  const aligned = contiguous && (!si.unit || si.unit === def.unit)
+    && source.min === expected.min && source.minInclusive === expected.minInclusive
+    && source.max === expected.max && (source.max === undefined || source.maxInclusive === expected.maxInclusive);
+  if (aligned) return undefined;
+  const why = !contiguous ? "bands that are not contiguous" : si.unit && si.unit !== def.unit ? `unit ${si.unit}, not ${def.unit}` : `the bound bands' interval ${fmtInterval(expected, def.unit)}`;
+  return { dimension: si.dimension, bands: bands.map(x => x.value), detail: `cut: source interval ${fmtInterval(source, si.unit ?? def.unit)} on ${si.dimension} is not ${why} (${values.join("|")})` };
 }
 
 const fmt = (v: readonly string[] | "any") => (v === "any" ? "any" : v.join("|") || "none");

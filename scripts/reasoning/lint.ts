@@ -30,7 +30,8 @@ for (const c of g.claims.values()) {
   for (const d of g.doubts(c)) {
     if (d.status !== "open" || d.key.split("/").at(-1)!.startsWith("gap-")) continue;
     const line = c.evidence.find(l => l.result === d.on.result);
-    out.push(`${line?.inference.startsWith("randomized") ? "MUST" : "may"} note ${d.key.split("/").slice(1).join("/")}: ${d.statement}`);
+    // An advisory doubt (an uncovered cell, a subsequent-therapy imbalance) is reported, not yet owed.
+    out.push(`${line?.inference.startsWith("randomized") && !d.advisory ? "MUST" : "may"} note ${d.key.split("/").slice(1).join("/")}: ${d.statement}`);
   }
   if (out.length) {
     owed += out.filter(x => !x.startsWith("may")).length;

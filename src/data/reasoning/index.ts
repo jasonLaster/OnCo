@@ -56,6 +56,16 @@ export const namedSlices = [
 
 const slices = namedSlices.map(([, slice]) => slice);
 
+const decisionsOf = (s: (typeof slices)[number]): DecisionModelInput[] =>
+  "decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [];
+
+/**
+ * Each slice by its folder name, with the decision models it holds, in registry order. The eval enumerates its
+ * per-slice probes from this and `decisionModels`, so a new slice is probed by being registered here.
+ */
+export const reasoningSlices: readonly { slice: string; decisionIds: readonly string[] }[] =
+  namedSlices.map(([slice, s]) => ({ slice, decisionIds: decisionsOf(s).map(d => d.id) }));
+
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {
   const out = new Map<string, CitedResult>();
@@ -79,9 +89,7 @@ export const argumentData = {
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };
 
-export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(
-  slices.flatMap(s => ("decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [])),
-);
+export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf));
 
 let cached: ArgumentGraph | undefined;
 /**

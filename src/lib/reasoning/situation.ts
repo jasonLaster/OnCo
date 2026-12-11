@@ -37,16 +37,12 @@ export const DIMENSIONS = {
    * positive) as each source defines it. A claim that rests on one definition says so in its statement.
    */
   intrinsicSubtype: ["basal", "non-basal"],
-  /** Lymphovascular invasion in the surgical specimen after neoadjuvant treatment. */
-  residualLvi: ["present", "absent"],
   /** Lymph nodes at surgery after neoadjuvant treatment. */
   residualNodes: ["ypn0", "ypn-positive"],
   /** Circulating tumour DNA after neoadjuvant treatment or surgery. */
   ctdna: ["detected", "not-detected"],
   /** Adjuvant pembrolizumab after surgery. */
   adjuvantImmunotherapy: ["given", "not-given"],
-  /** Adjuvant capecitabine after surgery. */
-  adjuvantCapecitabine: ["given", "not-given"],
   /** Disease, when a statement borrows from outside breast cancer. */
   disease: ["breast-cancer", "melanoma", "solid-tumours"],
   /**
@@ -262,6 +258,231 @@ export const situationBranches = (s: SituationOrUnion): Situation[] => (Array.is
 /** The cancer of every branch, deduplicated. A union usually stays inside one cancer. */
 export const situationCancers = (s: SituationOrUnion): string[] => [...new Set(situationBranches(s).map(b => b.cancer))];
 
+// ---------------------------------------------------------------------------------------------------------------------
+// What a dimension means beyond its values: where it may be used, whether its values cover everyone, why it is kept
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * cancers: the corpus cancers the dimension may describe, read through the cancer hierarchy (a situation may use the
+ *   dimension when its cancer or one of that cancer's ancestors is listed; never through a descendant). "all" for a
+ *   dimension that means the same in any cancer: the stage group, the phase of treatment, performance status.
+ * exhaustive: every person in scope has exactly one value, recorded or not, because the values are bands of a quantity
+ *   everyone has (an age, a size, a count). Restricting such a dimension to every value is the open dimension. A
+ *   dimension whose value a test or a team assigns (CPG, HRD, receptor status, an assay band) is not exhaustive: open
+ *   also holds people nobody classified, so listing every value stays narrower than open.
+ * reservedReason: why a dimension no situation uses is kept. `dimensionLiveness` reports a dead one without it.
+ */
+export type DimensionMeta = { cancers: readonly string[] | "all"; exhaustive?: true; reservedReason?: string };
+
+const BREAST = ["breast-cancer"] as const;
+const LUNG = ["lung-cancer"] as const;
+const COLORECTAL = ["colorectal"] as const;
+const BCC = ["basal-cell-carcinoma"] as const;
+const PROSTATE = ["prostate"] as const;
+const OVARIAN = ["ovarian"] as const;
+const GALLBLADDER = ["gallbladder"] as const;
+const GBM = ["brain-tumours"] as const;
+const MELANOMA = ["melanoma"] as const;
+/** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
+const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
+
+export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
+  receptorStatus: { cancers: BREAST },
+  clinicalStage: { cancers: "all" },
+  phase: { cancers: "all" },
+  pathologicResponse: { cancers: BREAST },
+  neoadjuvantImmunotherapy: { cancers: [...BREAST, ...LUNG] },
+  neoadjuvantPlatinum: { cancers: BREAST },
+  neoadjuvantAnthracyclineTaxane: { cancers: BREAST },
+  germlineBrca: { cancers: BRCA_HRD },
+  intrinsicSubtype: { cancers: BREAST },
+  residualNodes: { cancers: BREAST },
+  ctdna: { cancers: "all" },
+  adjuvantImmunotherapy: { cancers: "all" },
+  disease: { cancers: "all" },
+  hormoneReceptor: { cancers: BREAST },
+  neoadjuvantHer2Therapy: { cancers: BREAST },
+  adjuvantHer2Therapy: { cancers: BREAST },
+  driverAlteration: { cancers: LUNG },
+  pdl1TumourCells: { cancers: LUNG },
+  lungStage: { cancers: LUNG },
+  stagingEdition: { cancers: "all" },
+  adjuvantChemotherapy: { cancers: "all" },
+  axillaryNodes: { cancers: BREAST, exhaustive: true },
+  ki67: { cancers: BREAST },
+  histologicGrade: { cancers: BREAST },
+  primarySite: { cancers: COLORECTAL },
+  stageIIIRiskGroup: { cancers: COLORECTAL },
+  stageIIRisk: { cancers: COLORECTAL },
+  mismatchRepair: { cancers: "all" },
+  rectalRapidoRisk: { cancers: COLORECTAL },
+  rectalProdige23: { cancers: COLORECTAL },
+  rectalProspect: { cancers: COLORECTAL },
+  rectalResponse: { cancers: COLORECTAL },
+  rectalStageIIIPreop: { cancers: COLORECTAL },
+  ageBand: { cancers: "all", exhaustive: true },
+  breastProcedure: { cancers: BREAST },
+  conservationWithRt: { cancers: BREAST },
+  axillaryFinding: { cancers: BREAST },
+  breastRtOmission: { cancers: BREAST },
+  postMastectomyRisk: { cancers: BREAST },
+  wholeBreastRtWithSystemic: { cancers: BREAST },
+  bccRisk: { cancers: BCC },
+  bccSubtype: { cancers: BCC },
+  bccPresentation: { cancers: BCC },
+  bccSite: { cancers: BCC },
+  bccExcision: { cancers: BCC },
+  prostateCpg: { cancers: PROSTATE },
+  radicalTreatment: { cancers: PROSTATE },
+  resectability: { cancers: ["pancreatic", "biliary-tract-cancer"] },
+  performanceStatus: { cancers: "all" },
+  treatmentFitness: { cancers: "all" },
+  obstructiveJaundice: { cancers: ["pancreatic", "biliary-tract-cancer"] },
+  polypSizeBand: { cancers: GALLBLADDER, exhaustive: true },
+  polypRiskFactors: { cancers: GALLBLADDER },
+  polypGrowth: { cancers: GALLBLADDER },
+  polypSymptoms: { cancers: GALLBLADDER },
+  polypSurgery: { cancers: GALLBLADDER },
+  hrdStatus: { cancers: BRCA_HRD },
+  tumourBrca: { cancers: BRCA_HRD },
+  platinumResponse: { cancers: OVARIAN },
+  firstLineBevacizumab: { cancers: OVARIAN },
+  ovarianGrade: { cancers: OVARIAN },
+  ovarianSurgery: { cancers: OVARIAN },
+  gallbladderT: { cancers: GALLBLADDER },
+  cysticDuctMargin: { cancers: GALLBLADDER },
+  gallbladderOperation: { cancers: GALLBLADDER },
+  gallbladderInvasion: { cancers: GALLBLADDER },
+  gallbladderSpill: { cancers: GALLBLADDER },
+  esr1Mutation: { cancers: BREAST },
+  pi3kAktPten: { cancers: BREAST },
+  her2LowStatus: { cancers: BREAST },
+  pdl1Cps: { cancers: "all" },
+  checkpointEligibility: { cancers: "all" },
+  her2Expression: { cancers: BREAST },
+  nsclcHistology: { cancers: LUNG },
+  mgmtMethylation: { cancers: GBM },
+  gbmAgeGroup: { cancers: GBM, exhaustive: true },
+  gbmSetting: { cancers: GBM },
+  cnsMetastasisStatus: { cancers: "all" },
+  prostateDiseaseState: { cancers: PROSTATE },
+  metastaticVolume: { cancers: PROSTATE },
+  mhspcPresentation: { cancers: PROSTATE },
+  latitudeRisk: { cancers: PROSTATE },
+  priorArpi: { cancers: PROSTATE },
+  priorTaxane: { cancers: "all" },
+  arpiProgression: { cancers: PROSTATE },
+  psmaPet: { cancers: PROSTATE },
+  hrrAlteration: { cancers: BRCA_HRD },
+  brafV600: { cancers: ["melanoma", "colorectal", "lung-cancer", "thyroid"] },
+  melanomaNodalPresentation: { cancers: MELANOMA },
+  melanomaPrimary: { cancers: MELANOMA },
+};
+
+/** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */
+export function dimensionInScope(d: Dimension, cancer: string, cancerParents?: ReadonlyMap<string, string>): boolean {
+  const scope = DIMENSION_META[d].cancers;
+  if (scope === "all") return true;
+  return scope.includes(cancer) || cancerAncestors(cancer, cancerParents).some(a => scope.includes(a));
+}
+
+export type ScopeViolation = { dimension: Dimension; cancer: string };
+
+/**
+ * The dimensions a situation restricts outside their declared cancers: polyp size in prostate cancer, receptor status
+ * in colon cancer. Each branch of a union is checked against its own cancer. Empty when the situation is in scope.
+ */
+export function validateSituationScope(s: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): ScopeViolation[] {
+  return situationBranches(s).flatMap(b => DIMENSION_NAMES.filter(d => b[d] !== undefined && !dimensionInScope(d, b.cancer, cancerParents)).map(d => ({ dimension: d, cancer: b.cancer })));
+}
+
+/** How many of the given situations restrict each dimension; a dimension none restricts is dead. */
+export function dimensionLiveness(situations: Iterable<SituationOrUnion>): { live: Dimension[]; dead: Dimension[]; uses: Record<Dimension, number> } {
+  const uses = Object.fromEntries(DIMENSION_NAMES.map(d => [d, 0])) as Record<Dimension, number>;
+  for (const s of situations) for (const b of situationBranches(s)) for (const d of DIMENSION_NAMES) if (b[d] !== undefined) uses[d]++;
+  return { live: DIMENSION_NAMES.filter(d => uses[d] > 0), dead: DIMENSION_NAMES.filter(d => uses[d] === 0), uses };
+}
+
+/**
+ * A DECLARED IMPLICATION between two dimensions, within some cancers: everyone whose `if` dimension takes one of
+ * `if.values` takes one of `then.values` on the `then` dimension. Its contrapositive holds too, and is applied:
+ * someone outside `then.values` is outside `if.values`. Only definitions go here, never an association, however
+ * strong: an implication rewrites who a situation holds.
+ *
+ * Considered and not declared:
+ * - A BRCA-mutated tumour as HRD-positive. PAOLA-1 and PRIMA define HRD by MyChoice, which counts a tumour BRCA mutation
+ *   as positive, but the corpus records that PAOLA-1's BRCA group was found by other testing and does not nest exactly
+ *   inside its MyChoice group (cohort `paola-brca`, citing the paper's Table 1, footnote a). `tumourBrca` here does
+ *   not name the test, so the implication would be false for some of the people it describes.
+ * - A metastatic `phase` as stage IV. `clinicalStage` is the stage before any treatment; someone treated for metastatic
+ *   recurrence after stage II disease is in a metastatic phase and stage II.
+ */
+export type Implication = {
+  id: string;
+  cancers: readonly string[];
+  if: { dimension: Dimension; values: readonly string[] };
+  then: { dimension: Dimension; values: readonly string[] };
+  basis: string;
+};
+
+export const DIMENSION_IMPLICATIONS: readonly Implication[] = [
+  {
+    id: "pancreas-metastatic-scan-is-stage-iv", cancers: ["pancreatic"],
+    if: { dimension: "resectability", values: ["metastatic"] }, then: { dimension: "clinicalStage", values: ["IV"] },
+    basis: "AJCC 8th edition, exocrine pancreas: stage IV is any T, any N, M1, and distant metastasis on the staging scan is M1.",
+  },
+  {
+    id: "pancreas-stage-iv-is-metastatic-scan", cancers: ["pancreatic"],
+    if: { dimension: "clinicalStage", values: ["IV"] }, then: { dimension: "resectability", values: ["metastatic"] },
+    basis: "AJCC 8th edition, exocrine pancreas: only M1 disease is stage IV; T4 disease without distant metastasis is stage III, the locally advanced class.",
+  },
+];
+
+/** Each declared implication with its contrapositive, so that a restriction on either side narrows the other. */
+const IMPLICATION_STEPS: { cancers: readonly string[]; from: Dimension; within: readonly string[]; to: Dimension; values: readonly string[] }[] =
+  DIMENSION_IMPLICATIONS.flatMap(r => [
+    { cancers: r.cancers, from: r.if.dimension, within: r.if.values, to: r.then.dimension, values: r.then.values },
+    {
+      cancers: r.cancers, from: r.then.dimension, within: DIMENSIONS[r.then.dimension].filter(v => !r.then.values.includes(v)),
+      to: r.if.dimension, values: DIMENSIONS[r.if.dimension].filter(v => !r.if.values.includes(v)),
+    },
+  ]);
+
+const normalized = new WeakMap<Situation, { parents?: ReadonlyMap<string, string>; out: Situation }>();
+
+/**
+ * A situation with every declared implication applied until nothing changes, and every exhaustive dimension restricted
+ * to all its values left open. The people are the same; only the writing is. A dimension an implication would empty
+ * is left as written: the situation contradicts a definition, which `validateSituationScope`'s callers report, and
+ * emptying it would silently make it hold nobody.
+ */
+export function normalizeSituation(s: Situation, cancerParents?: ReadonlyMap<string, string>): Situation {
+  const hit = normalized.get(s);
+  if (hit && hit.parents === cancerParents) return hit.out;
+  const out: Record<string, unknown> = { ...s };
+  const cancers = [s.cancer, ...cancerAncestors(s.cancer, cancerParents)];
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const step of IMPLICATION_STEPS) {
+      if (!step.cancers.some(c => cancers.includes(c))) continue;
+      const from = out[step.from] as readonly string[] | undefined;
+      if (!from || !from.every(v => step.within.includes(v))) continue;
+      const cur = out[step.to] as readonly string[] | undefined;
+      const next = (cur ?? DIMENSIONS[step.to]).filter(v => step.values.includes(v));
+      if (!next.length || (cur && next.length === cur.length)) continue;
+      out[step.to] = next;
+      changed = true;
+    }
+  }
+  for (const d of DIMENSION_NAMES) {
+    const v = out[d] as readonly string[] | undefined;
+    if (v && DIMENSION_META[d].exhaustive && DIMENSIONS[d].every(x => v.includes(x))) delete out[d];
+  }
+  const result = out as Situation;
+  normalized.set(s, { parents: cancerParents, out: result });
+  return result;
+}
+
 /**
  * How one dimension of a result's population stands against the claim's situation:
  * - match: the result counted only people the claim speaks for, on this dimension.
@@ -297,15 +518,24 @@ export function cancerRelation(claim: string, result: string, cancerParents?: Re
   return "differs";
 }
 
-/** The values a union of situations takes on one dimension: the union of its branches' values, or open if any branch is. */
-function projectedValues(branches: Situation[], d: Dimension): readonly string[] | undefined {
-  const out = new Set<string>();
-  for (const b of branches) {
-    const v = valuesOf(b, d);
-    if (!v) return undefined;
-    v.forEach(x => out.add(x));
-  }
-  return [...out];
+/**
+ * The people a dimension admits. A restriction admits its values. Open admits every value and, unless the dimension
+ * is exhaustive, also the people nobody classified on it: open is then the top of the order, strictly above a
+ * restriction that lists every value. A claim about "CPG 1 to 5" speaks for people whose group was assigned; a
+ * population that never recorded the group is broader than that claim, not equal to it. An exhaustive dimension has
+ * no unclassified people (everyone has an age), so open and every value are the same people.
+ */
+const UNCLASSIFIED = "\u0000unclassified";
+const admitted = (s: Situation, d: Dimension): Set<string> =>
+  new Set(valuesOf(s, d) ?? (DIMENSION_META[d].exhaustive ? DIMENSIONS[d] : [...DIMENSIONS[d], UNCLASSIFIED]));
+
+/** How the set `other` stands against `reference`: exactly one of the five kinds. */
+function relateSets(reference: ReadonlySet<string>, other: ReadonlySet<string>): GapKind {
+  let inside = 0;
+  for (const v of other) if (reference.has(v)) inside++;
+  if (inside === 0) return "differs";
+  if (inside === other.size) return other.size === reference.size ? "match" : "narrower";
+  return inside === reference.size ? "broader" : "partial";
 }
 
 function cancerGap(claim: Situation, branches: Situation[], cancerParents?: ReadonlyMap<string, string>): DimensionGap | undefined {
@@ -326,28 +556,29 @@ function cancerGap(claim: Situation, branches: Situation[], cancerParents?: Read
  * A result population may be a union of situations (disjunctive eligibility); it is compared dimension by dimension
  * through its projection, the union of its branches' values, which is exact for one dimension at a time. Cancers are
  * compared through `cancerParents` (the corpus `parent` links) when given: a colorectal trial cited for a colon claim is
- * broader, not different.
+ * broader, not different. Both sides are read normalized (`normalizeSituation`): a result in metastatic-on-scan
+ * pancreatic cancer is a result in stage IV, and every value of an exhaustive dimension is the open dimension. A gap is
+ * reported only on a dimension the claim itself writes down.
  *
  * A `narrower` gap is not a way the result counted people the claim does not speak for; it marks a part of the claim's
  * people the result did not measure. Whether that matters depends on the claim's other lines: `ArgumentGraph.lineGaps`
  * reports it only when no other supporting line covers the rest.
  */
 export function situationGaps(claim: Situation, result: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): DimensionGap[] {
-  const branches = situationBranches(result);
+  const branches = situationBranches(result).map(b => normalizeSituation(b, cancerParents));
+  const norm = normalizeSituation(claim, cancerParents);
   const gaps: DimensionGap[] = [];
   const cg = cancerGap(claim, branches, cancerParents);
   if (cg) gaps.push(cg);
   for (const d of DIMENSION_NAMES) {
     const c = valuesOf(claim, d);
     if (!c) continue;
-    const r = projectedValues(branches, d);
-    if (!r) { gaps.push({ dimension: d, kind: "broader", claim: c, result: "any" }); continue; }
-    const inside = r.filter(v => c.includes(v));
-    if (inside.length === r.length) {
-      if (r.length < c.length) gaps.push({ dimension: d, kind: "narrower", claim: c, result: r });
-      continue;
-    }
-    gaps.push({ dimension: d, kind: inside.length === 0 ? "differs" : c.some(v => !r.includes(v)) ? "partial" : "broader", claim: c, result: r });
+    const r = new Set<string>();
+    for (const b of branches) admitted(b, d).forEach(v => r.add(v));
+    const kind = relateSets(admitted(norm, d), r);
+    if (kind === "match") continue;
+    const open = branches.some(b => !valuesOf(b, d));
+    gaps.push({ dimension: d, kind, claim: valuesOf(norm, d) ?? c, result: open ? "any" : [...r] });
   }
   return gaps;
 }
@@ -355,32 +586,21 @@ export function situationGaps(claim: Situation, result: SituationOrUnion, cancer
 /** True when every person in `inner` is also in `outer`: every gap is only `narrower`, inner being a subset. */
 export function within(inner: SituationOrUnion, outer: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): boolean {
   // Every branch of inner must lie inside some branch of outer. Sound, not complete: a branch of inner split across
-  // two branches of outer is reported as not within.
+  // two branches of outer is reported as not within. An outer branch is read with its implications written out, so
+  // that a restriction it only implies still binds.
   return situationBranches(inner).every(i => situationBranches(outer).some(o =>
-    situationGaps(o, i, cancerParents).every(g => g.kind === "narrower")));
+    situationGaps(normalizeSituation(o, cancerParents), i, cancerParents).every(g => g.kind === "narrower")));
 }
-
-/**
- * The people an open dimension admits: every value, and also people nobody classified on it. Open is therefore the top
- * of the order, strictly above a restriction that lists every value. A claim about "CPG 1 to 5" speaks for people
- * whose group was assigned; a population that never recorded the group is broader than that claim, not equal to it.
- */
-const UNCLASSIFIED = "\u0000unclassified";
-const admitted = (s: Situation, d: Dimension): Set<string> => new Set(valuesOf(s, d) ?? [...DIMENSIONS[d], UNCLASSIFIED]);
 
 /**
  * How `other` stands against `reference` on one dimension, as a set relation: exactly one of match, broader, narrower,
  * partial or differs. It is the relation `situationGaps(reference, other)` reports, extended to dimensions the
  * reference leaves open, and it is dual: `dimensionRelation(a, b, d)` is broader exactly when `dimensionRelation(b, a,
  * d)` is narrower. `within(inner, outer)` holds exactly when every dimension of inner is match or narrower against outer.
+ * Both situations are read normalized (`normalizeSituation`).
  */
-export function dimensionRelation(reference: Situation, other: Situation, d: Dimension): GapKind {
-  const r = admitted(reference, d), o = admitted(other, d);
-  let inside = 0;
-  for (const v of o) if (r.has(v)) inside++;
-  if (inside === 0) return "differs";
-  if (inside === o.size) return o.size === r.size ? "match" : "narrower";
-  return inside === r.size ? "broader" : "partial";
+export function dimensionRelation(reference: Situation, other: Situation, d: Dimension, cancerParents?: ReadonlyMap<string, string>): GapKind {
+  return relateSets(admitted(normalizeSituation(reference, cancerParents), d), admitted(normalizeSituation(other, cancerParents), d));
 }
 
 /** One cell of a claim's situation: a single value on each dimension a coverage check splits it by. */
@@ -430,4 +650,166 @@ export function describeSituation(s: SituationOrUnion): string {
     const parts = [b.cancer, ...DIMENSION_NAMES.flatMap(d => (valuesOf(b, d) ? [`${d}=${valuesOf(b, d)!.join("|")}`] : []))];
     return parts.join("; ");
   }).join("  OR  ");
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Thresholded dimensions: the quantity behind a band, and where its cuts fall
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** "[a,b)": the cut value opens the band above it ("50% or more"). "(a,b]": it closes the band below ("PSA 10 to 20"). */
+export type Closure = "[a,b)" | "(a,b]";
+
+/**
+ * The quantity a banded dimension is read from: its unit, the smallest value, the cuts between bands, and on which side
+ * of each cut the cut value itself falls (one closure for every cut, or one per cut). `dimension` names the dimension
+ * whose values are the bands, in order; a quantity with no dimension of its own (PSA) is a helper for composite rules.
+ */
+export type NumericDimension = { unit: string; min: number; cuts: readonly number[]; closure: Closure | readonly Closure[]; bands: readonly string[]; dimension?: Dimension; basis: string };
+
+export const NUMERIC_DIMENSIONS = {
+  polypSizeBand: {
+    dimension: "polypSizeBand", unit: "mm", min: 0, cuts: [6, 10], closure: "[a,b)", bands: DIMENSIONS.polypSizeBand,
+    basis: "The joint European guideline's whole-millimetre bands (5 mm or less, 6 to 9 mm, 10 mm or more): a measurement below 6 mm is in the first band and one of 10 mm in the last.",
+  },
+  pdl1TumourCells: {
+    dimension: "pdl1TumourCells", unit: "%", min: 0, cuts: [1, 50], closure: "[a,b)", bands: DIMENSIONS.pdl1TumourCells,
+    basis: "The lung trials' bands: below 1%, 1 to 49%, 50% or more of tumour cells. Assays differ; a binding names its own in `assay`.",
+  },
+  ageBand: { dimension: "ageBand", unit: "years", min: 0, cuts: [70], closure: "[a,b)", bands: DIMENSIONS.ageBand, basis: "Under 70, and 70 or older, as the adjuvant oxaliplatin literature splits age." },
+  ki67: { dimension: "ki67", unit: "%", min: 0, cuts: [20], closure: "[a,b)", bands: DIMENSIONS.ki67, basis: "monarchE's cut: Ki-67 below 20%, and 20% or more." },
+  psa: {
+    unit: "microgram/litre", min: 0, cuts: [10, 20, 40], closure: ["[a,b)", "(a,b]", "(a,b]"], bands: ["below-10", "10-to-20", "above-20-to-40", "above-40"],
+    basis: "NICE NG131 table 1 (PSA less than 10; 10 to 20; more than 20) and its docetaxel recommendation (PSA greater than 40), quoted in claims prostate-risk and prostate-docetaxel.",
+  },
+} as const satisfies Record<string, NumericDimension>;
+
+export type NumericBand = { value: string; min: number; max?: number; minInclusive: boolean; maxInclusive: boolean };
+
+const numericDefinition = (name: string): NumericDimension | undefined => (NUMERIC_DIMENSIONS as Record<string, NumericDimension>)[name];
+const closureAt = (def: NumericDimension, i: number): Closure => (typeof def.closure === "string" ? def.closure : def.closure[i]);
+
+/** The bands of a thresholded quantity with their bounds, in order. Empty for an unknown name. */
+export function numericBands(name: string): NumericBand[] {
+  const def = numericDefinition(name);
+  if (!def) return [];
+  return def.bands.map((value, i) => ({
+    value,
+    min: i === 0 ? def.min : def.cuts[i - 1],
+    minInclusive: i === 0 ? true : closureAt(def, i - 1) === "[a,b)",
+    ...(i < def.cuts.length ? { max: def.cuts[i] } : {}),
+    maxInclusive: i < def.cuts.length ? closureAt(def, i) === "(a,b]" : false,
+  }));
+}
+
+const inBand = (b: { min?: number; max?: number; minInclusive?: boolean; maxInclusive?: boolean }, v: number) =>
+  (b.min === undefined || (b.minInclusive === false ? v > b.min : v >= b.min)) && (b.max === undefined || (b.maxInclusive === false ? v < b.max : v <= b.max));
+
+/** The one band a value of a thresholded quantity falls in; undefined for a value below the scale or not a number. */
+export function classifyNumeric(name: string, value: number): string | undefined {
+  const def = numericDefinition(name);
+  if (!def || !Number.isFinite(value) || value < def.min) return undefined;
+  return numericBands(name).find(b => inBand(b, value))?.value;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Composite groups and the atomic criteria they are made of
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Measured atoms of a patient: a number (PSA), an ordinal grade (grade group), or a category (T stage). */
+export type AtomicValues = { readonly [quantity: string]: number | string | undefined };
+
+/** The atoms a composite can be decomposed into, with their scales. */
+export const ATOMIC_QUANTITIES = {
+  psa: { unit: "microgram/litre" },
+  gleasonGradeGroup: { values: [1, 2, 3, 4, 5] },
+  tStage: { values: ["T1", "T2", "T3", "T4"] },
+} as const;
+
+/** One atom's condition: one of `values`, or within `min`/`max` (inclusive unless said otherwise). */
+export type AtomicCriterion = { quantity: string; values?: readonly (string | number)[]; min?: number; max?: number; minInclusive?: boolean; maxInclusive?: boolean };
+export type Requirement = { criterion: AtomicCriterion } | { allOf: Requirement[] } | { anyOf: Requirement[] } | { atLeast: number; of: Requirement[] };
+
+export const AtomicCriterionSchema = z.strictObject({
+  quantity: z.string().min(1),
+  values: z.array(z.union([z.string(), z.number()])).min(1).optional(),
+  min: z.number().optional(), max: z.number().optional(), minInclusive: z.boolean().optional(), maxInclusive: z.boolean().optional(),
+});
+export const RequirementSchema: z.ZodType<Requirement> = z.lazy(() => z.union([
+  z.strictObject({ criterion: AtomicCriterionSchema }),
+  z.strictObject({ allOf: z.array(RequirementSchema).min(1) }),
+  z.strictObject({ anyOf: z.array(RequirementSchema).min(1) }),
+  z.strictObject({ atLeast: z.number().int().positive(), of: z.array(RequirementSchema).min(1) }),
+]));
+
+type Truth = boolean | undefined;
+
+/** Three-valued (Kleene) truth of a requirement: undefined when an atom it needs is not measured and would decide it. */
+function truthOf(req: Requirement, atoms: AtomicValues, missing: Set<string>): Truth {
+  if ("criterion" in req) {
+    const c = req.criterion, v = atoms[c.quantity];
+    if (v === undefined) { missing.add(c.quantity); return undefined; }
+    if (c.values && !c.values.includes(v)) return false;
+    if (c.min !== undefined || c.max !== undefined) return typeof v === "number" && inBand(c, v);
+    return true;
+  }
+  const parts = ("allOf" in req ? req.allOf : "anyOf" in req ? req.anyOf : req.of).map(r => truthOf(r, atoms, missing));
+  const yes = parts.filter(x => x === true).length, unknown = parts.filter(x => x === undefined).length;
+  const need = "allOf" in req ? parts.length : "anyOf" in req ? 1 : req.atLeast;
+  if (yes >= need) return true;
+  return yes + unknown >= need ? undefined : false;
+}
+
+/**
+ * Whether measured atoms meet a requirement: applies, ineligible, or undetermined, naming the atoms that would decide
+ * it. An any-of requirement already met by one atom applies whatever the others are.
+ */
+export function evaluateCompositeRequirement(req: Requirement, atoms: AtomicValues): { eligibility: "applies" | "ineligible" | "undetermined"; missing: string[] } {
+  const missing = new Set<string>();
+  const t = truthOf(req, atoms, missing);
+  return t === true ? { eligibility: "applies", missing: [] } : t === false ? { eligibility: "ineligible", missing: [] } : { eligibility: "undetermined", missing: [...missing].sort() };
+}
+
+/**
+ * A composite dimension as the rule that assigns it from atoms: its values tried highest first, each with the
+ * requirement that puts someone in it. `basis` is the claim that quotes the rule.
+ */
+export type CompositeRule = { dimension: Dimension; atoms: readonly string[]; basis: { claim: string; source: string }; order: readonly { value: string; requirement: Requirement }[] };
+
+const gg = (...values: number[]): Requirement => ({ criterion: { quantity: "gleasonGradeGroup", values } });
+const t = (...values: string[]): Requirement => ({ criterion: { quantity: "tStage", values } });
+const psaAbove20: Requirement = { criterion: { quantity: "psa", min: 20, minInclusive: false } };
+
+export const COMPOSITE_RULES: { readonly [name: string]: CompositeRule } = {
+  /**
+   * NICE NG131 table 1, as quoted in claim `prostate-risk`: CPG 1 is grade group 1, PSA below 10 and T1-T2; CPG 2 is
+   * grade group 2 or PSA 10 to 20, with T1-T2; CPG 3 is grade group 2 with PSA 10 to 20, or grade group 3, with T1-T2;
+   * CPG 4 is one of grade group 4, PSA above 20, T3; CPG 5 is two or more of those, or grade group 5, or T4. A person
+   * is in the highest group whose criteria they meet.
+   */
+  prostateCpg: {
+    dimension: "prostateCpg", atoms: ["psa", "gleasonGradeGroup", "tStage"],
+    basis: { claim: "prostate-risk", source: "NICE NG131 table 1" },
+    order: [
+      { value: "5", requirement: { anyOf: [{ atLeast: 2, of: [gg(4), psaAbove20, t("T3")] }, gg(5), t("T4")] } },
+      { value: "4", requirement: { anyOf: [gg(4), psaAbove20, t("T3")] } },
+      { value: "3", requirement: { allOf: [t("T1", "T2"), { anyOf: [{ allOf: [gg(2), { criterion: { quantity: "psa", min: 10, max: 20 } }] }, gg(3)] }] } },
+      { value: "2", requirement: { allOf: [t("T1", "T2"), { anyOf: [gg(2), { criterion: { quantity: "psa", min: 10, max: 20 } }] }] } },
+      { value: "1", requirement: { allOf: [gg(1), { criterion: { quantity: "psa", min: 0, max: 10, maxInclusive: false } }, t("T1", "T2")] } },
+    ],
+  },
+};
+
+/**
+ * The value of a composite dimension the atoms assign: the highest group whose requirement they meet. Undefined when a
+ * higher group is still undecided for want of an atom, or when no group's requirement is met.
+ */
+export function classifyComposite(name: string, atoms: AtomicValues): string | undefined {
+  const rule = COMPOSITE_RULES[name];
+  if (!rule) return undefined;
+  for (const { value, requirement } of rule.order) {
+    const r = evaluateCompositeRequirement(requirement, atoms).eligibility;
+    if (r === "applies") return value;
+    if (r === "undetermined") return undefined;
+  }
+  return undefined;
 }

@@ -1,5 +1,6 @@
 import { statementNumbers, type ArgumentGraph, type Claim, type Endpoint, type EvidenceLine } from "./argument";
 import { interventionKey } from "./intervention";
+import { cancerAncestors } from "./situation";
 
 /**
  * ARGUMENT PATTERNS AND TRIAL-LEVEL DEFAULTS (Strategy 11).
@@ -70,6 +71,17 @@ export function claimEndpoints(g: ArgumentGraph, c: Claim): Set<Endpoint> {
 
 const SAFETY_ENDPOINTS: Endpoint[] = ["adverse-event", "treatment-discontinuation"];
 
+/**
+ * Cancers whose drug groups owe no overall-survival slot, with the reason, read through the cancer hierarchy. Topical
+ * and photodynamic treatment of basal cell carcinoma is judged by clearance and recurrence: the British Association of
+ * Dermatologists says basal cell carcinomas can almost always be cured and very rarely spread (as the corpus quotes it
+ * in src/data/spikes/skin-living.ts), so no trial of a cream measures survival and none is missing. The safety slot is
+ * still owed.
+ */
+export const OS_SLOT_NOT_OWED: { readonly [cancer: string]: string } = {
+  "basal-cell-carcinoma": "local treatment of a cancer that very rarely spreads: trials measure clearance and recurrence, not survival",
+};
+
 export type PatternOptions = {
   /**
    * The text a decision-tool card prints (title, meaning, quotes, questions) by `tool#card`, when the caller has the
@@ -104,7 +116,8 @@ export function auditPatterns(g: ArgumentGraph, options: PatternOptions = {}): P
     if (effects.length === 0) continue;
     drugsAudited++;
 
-    const hasOsEffect = effects.some(c => speaksTo(c, ["overall-survival"]));
+    const exempt = [group.cancer, ...cancerAncestors(group.cancer, g.cancerParents)].some(c => OS_SLOT_NOT_OWED[c] !== undefined);
+    const hasOsEffect = exempt || effects.some(c => speaksTo(c, ["overall-survival"]));
     const hasOsAbsence = group.claims.some(
       c => c.kind === "absence" && /\b(overall survival|survival|os)\b/i.test(`${c.id} ${c.statement}`),
     );

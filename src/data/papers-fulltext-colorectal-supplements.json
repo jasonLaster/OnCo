@@ -29,6 +29,58 @@
   ]
  },
  {
+  "id": "paper-atkin-flexible-sigmoidoscopy-17-year-follow-up-lancet-2017",
+  "pmid": "28236467",
+  "studyRole": "updated-analysis",
+  "analysisTiming": {
+   "dataCutoff": "2014-12-31",
+   "additionalFollowUp": [
+    {
+     "statistic": "median",
+     "value": 17.1,
+     "unit": "years",
+     "spread": {
+      "type": "iqr",
+      "lower": 16.4,
+      "upper": 17.8
+     },
+     "population": "Analytical cohort",
+     "source": {
+      "location": "Results",
+      "text": "The median follow-up time from randomisation to death, emigration, loss to follow-up, or Dec 31, 2014, was 17·1 years (IQR 16·4–17·8; table 1)."
+     }
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Expressed interest in screening",
+    "n": 194726,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomized",
+    "n": 170432,
+    "unit": "patients"
+   },
+   {
+    "stage": "Analytical cohort",
+    "n": 170034,
+    "unit": "patients"
+   },
+   {
+    "stage": "Screened in the invited group",
+    "n": 40621,
+    "unit": "patients"
+   }
+  ],
+  "caveats": [
+   "The number needed to screen, 98 to prevent one diagnosis and 270 to prevent one death, divides attenders by events prevented among everyone invited.",
+   "The analysis of other bowel screening (faecal occult blood testing) was not prespecified.",
+   "No allowance was made for multiple comparisons across the sex and age subgroups."
+  ]
+ },
+ {
   "id": "paper-reinert-ctdna-ultradeep-sequencing-colorectal-jama-oncol-2019",
   "pmid": "31070691",
   "studyRole": "primary-report",

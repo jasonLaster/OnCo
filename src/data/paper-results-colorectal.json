@@ -580,6 +580,4111 @@
    }
   }
  ],
+ "28236467": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 0.8,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "All-site | 3253* | 184 (178–191) | 1230*† | 137 (130–145) | 0·74 (0·70–0·80) | <0·0001"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 184,
+     "events": 3253,
+     "confidenceInterval": {
+      "lower": 178,
+      "upper": 191,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 137,
+     "events": 1230,
+     "confidenceInterval": {
+      "lower": 130,
+      "upper": 145,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "All-site | 3253* | 184 (178–191) | 1230*† | 137 (130–145) | 0·74 (0·70–0·80) | <0·0001"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.71,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "All-site | 3253† | 184 (178–191) | 454† | 184 (168–201) | 776†‡ | 120 (112–128) | 0·65 (0·59–0·71)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   },
+   "sourceConflict": {
+    "text": "colorectal cancer incidence was reduced by 35% for all-site colorectal cancer (HR 0·65 [96% CI 0·59–0·71])",
+    "location": "Results text",
+    "note": "The text calls the interval 96%; Table 3 gives it as 95%."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 184,
+     "events": 3253,
+     "confidenceInterval": {
+      "lower": 178,
+      "upper": 191,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 184,
+     "events": 454,
+     "confidenceInterval": {
+      "lower": 168,
+      "upper": 201,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 120,
+     "events": 776,
+     "confidenceInterval": {
+      "lower": 112,
+      "upper": 128,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "All-site | 3253† | 184 (178–191) | 454† | 184 (168–201) | 776†‡ | 120 (112–128) | 0·65 (0·59–0·71)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.64,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Distal‡ | 1987§ | 112 (107–117) | 592†§ | 66 (61–71) | 0·59 (0·54–0·64) | <0·0001"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 112,
+     "events": 1987,
+     "confidenceInterval": {
+      "lower": 107,
+      "upper": 117,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 66,
+     "events": 592,
+     "confidenceInterval": {
+      "lower": 61,
+      "upper": 71,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Distal‡ | 1987§ | 112 (107–117) | 592†§ | 66 (61–71) | 0·59 (0·54–0·64) | <0·0001"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 0.5,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Distal§ | 1987¶ | 112 (107–117) | 267¶ | 108 (96–121) | 325‡¶ | 50 (45–56) | 0·44 (0·38–0·50)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 112,
+     "events": 1987,
+     "confidenceInterval": {
+      "lower": 107,
+      "upper": 117,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 108,
+     "events": 267,
+     "confidenceInterval": {
+      "lower": 96,
+      "upper": 121,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 50,
+     "events": 325,
+     "confidenceInterval": {
+      "lower": 45,
+      "upper": 56,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Distal§ | 1987¶ | 112 (107–117) | 267¶ | 108 (96–121) | 325‡¶ | 50 (45–56) | 0·44 (0·38–0·50)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.87,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.436
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Proximal | 1255§ | 71 (67–75) | 612†§ | 68 (63–74) | 0·96 (0·87–1·06) | 0·436"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 71,
+     "events": 1255,
+     "confidenceInterval": {
+      "lower": 67,
+      "upper": 75,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 68,
+     "events": 612,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 74,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Proximal | 1255§ | 71 (67–75) | 612†§ | 68 (63–74) | 0·96 (0·87–1·06) | 0·436"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "lower": 0.83,
+    "upper": 1.09,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Proximal | 1255¶ | 71 (67–75) | 182¶ | 73 (63–85) | 430‡¶ | 66 (60–73) | 0·95 (0·83–1·09)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 71,
+     "events": 1255,
+     "confidenceInterval": {
+      "lower": 67,
+      "upper": 75,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 73,
+     "events": 182,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 85,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 66,
+     "events": 430,
+     "confidenceInterval": {
+      "lower": 60,
+      "upper": 73,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Proximal | 1255¶ | 71 (67–75) | 182¶ | 73 (63–85) | 430‡¶ | 66 (60–73) | 0·95 (0·83–1·09)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Colorectal cancer¶ | 996‖ | 56 (53–60) | 353‖ | 39 (35–43) | 0·70 (0·62–0·79) | <0·0001"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 56,
+     "events": 996,
+     "confidenceInterval": {
+      "lower": 53,
+      "upper": 60,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 39,
+     "events": 353,
+     "confidenceInterval": {
+      "lower": 35,
+      "upper": 43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Colorectal cancer¶ | 996‖ | 56 (53–60) | 353‖ | 39 (35–43) | 0·70 (0·62–0·79) | <0·0001"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.7,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Colorectal cancer‖ | 996** | 56 (53–59) | 138** | 55 (47–65) | 215** | 33 (29–38) | 0·59 (0·49–0·70)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 56,
+     "events": 996,
+     "confidenceInterval": {
+      "lower": 53,
+      "upper": 59,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 55,
+     "events": 138,
+     "confidenceInterval": {
+      "lower": 47,
+      "upper": 65,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 33,
+     "events": 215,
+     "confidenceInterval": {
+      "lower": 29,
+      "upper": 38,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Colorectal cancer‖ | 996** | 56 (53–59) | 138** | 55 (47–65) | 215** | 33 (29–38) | 0·59 (0·49–0·70)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.65,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Distal colorectal cancer‡¶ | 544** | 31 (28–33) | 149** | 17 (14–19) | 0·54 (0·45–0·65) | <0·0001"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 31,
+     "events": 544,
+     "confidenceInterval": {
+      "lower": 28,
+      "upper": 33,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 17,
+     "events": 149,
+     "confidenceInterval": {
+      "lower": 14,
+      "upper": 19,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Distal colorectal cancer‡¶ | 544** | 31 (28–33) | 149** | 17 (14–19) | 0·54 (0·45–0·65) | <0·0001"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "lower": 0.26,
+    "upper": 0.46,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Distal colorectal cancer§‖ | 544†† | 31 (28–33) | 83†† | 33 (27–41) | 66†† | 10 (8–13) | 0·34 (0·26–0·46)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 31,
+     "events": 544,
+     "confidenceInterval": {
+      "lower": 28,
+      "upper": 33,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 33,
+     "events": 83,
+     "confidenceInterval": {
+      "lower": 27,
+      "upper": 41,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 10,
+     "events": 66,
+     "confidenceInterval": {
+      "lower": 8,
+      "upper": 13,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Distal colorectal cancer§‖ | 544†† | 31 (28–33) | 83†† | 33 (27–41) | 66†† | 10 (8–13) | 0·34 (0·26–0·46)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.91,
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.08,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.262
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Proximal colon cancer¶ | 403** | 23 (21–25) | 185** | 21 (18–24) | 0·91 (0·76–1·08) | 0·262"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 23,
+     "events": 403,
+     "confidenceInterval": {
+      "lower": 21,
+      "upper": 25,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 21,
+     "events": 185,
+     "confidenceInterval": {
+      "lower": 18,
+      "upper": 24,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Proximal colon cancer¶ | 403** | 23 (21–25) | 185** | 21 (18–24) | 0·91 (0·76–1·08) | 0·262"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 1.1,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Proximal colon cancer‖ | 403†† | 23 (21–25) | 50†† | 20 (15–26) | 135†† | 21 (17–24) | 0·88 (0·70–1·10)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 23,
+     "events": 403,
+     "confidenceInterval": {
+      "lower": 21,
+      "upper": 25,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 20,
+     "events": 50,
+     "confidenceInterval": {
+      "lower": 15,
+      "upper": 26,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 21,
+     "events": 135,
+     "confidenceInterval": {
+      "lower": 17,
+      "upper": 24,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Proximal colon cancer‖ | 403†† | 23 (21–25) | 50†† | 20 (15–26) | 135†† | 21 (17–24) | 0·88 (0·70–1·10)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.98,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.736
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Non-colorectal cancer causes¶ | 25 413 | 1427 (1410–1445) | 12 926 | 1433 (1408–1458) | 1·00 (0·98–1·03) | 0·736"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 1427,
+     "events": 25413,
+     "confidenceInterval": {
+      "lower": 1410,
+      "upper": 1445,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 1433,
+     "events": 12926,
+     "confidenceInterval": {
+      "lower": 1408,
+      "upper": 1458,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Non-colorectal cancer causes¶ | 25 413 | 1427 (1410–1445) | 12 926 | 1433 (1408–1458) | 1·00 (0·98–1·03) | 0·736"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 1.04,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Non-colorectal cancer causes‖ | 25 413 | 1427 (1410–1445) | 4716 | 1893 (1839–1948) | 8210 | 1257 (1231–1285) | 1·01 (0·97–1·04)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 1427,
+     "events": 25413,
+     "confidenceInterval": {
+      "lower": 1410,
+      "upper": 1445,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 1893,
+     "events": 4716,
+     "confidenceInterval": {
+      "lower": 1839,
+      "upper": 1948,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 1257,
+     "events": 8210,
+     "confidenceInterval": {
+      "lower": 1231,
+      "upper": 1285,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Non-colorectal cancer causes‖ | 25 413 | 1427 (1410–1445) | 4716 | 1893 (1839–1948) | 8210 | 1257 (1231–1285) | 1·01 (0·97–1·04)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 1.01,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.46
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "All cause | 26 409 | 1483 (1465–1501) | 13 279 | 1472 (1447–1497) | 0·99 (0·97–1·01) | 0·460"
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 1483,
+     "events": 26409,
+     "confidenceInterval": {
+      "lower": 1465,
+      "upper": 1501,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "rate": 1472,
+     "events": 13279,
+     "confidenceInterval": {
+      "lower": 1447,
+      "upper": 1497,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "All cause | 26 409 | 1483 (1465–1501) | 13 279 | 1472 (1447–1497) | 0·99 (0·97–1·01) | 0·460"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "All cause | 26 409 | 1483 (1465–1501) | 4854 | 1948 (1894–2004) | 8425 | 1290 (1263–1318) | 0·99 (0·96–1·02)"
+   },
+   "context": {
+    "location": "Table 3 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "rate": 1483,
+     "events": 26409,
+     "confidenceInterval": {
+      "lower": 1465,
+      "upper": 1501,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Invited but not screened",
+     "rate": 1948,
+     "events": 4854,
+     "confidenceInterval": {
+      "lower": 1894,
+      "upper": 2004,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Attended flexible sigmoidoscopy screening",
+     "rate": 1290,
+     "events": 8425,
+     "confidenceInterval": {
+      "lower": 1263,
+      "upper": 1318,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "All cause | 26 409 | 1483 (1465–1501) | 4854 | 1948 (1894–2004) | 8425 | 1290 (1263–1318) | 0·99 (0·96–1·02)"
+   },
+   "context": {
+    "location": "Table 2 and Table 3 footnotes",
+    "text": "Rates are per 100 000 person-years."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 0.77,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1981† | 236 (225–246) | 709†‡ | 166 (154–179) | 263† | 246 (218–277) | 446†‡ | 140 (127–153) | 0·70 (0·65–0·77) | 0·0467 | 0·60 (0·53–0·68) | 0·0480"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.68,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1981† | 236 (225–246) | 709†‡ | 166 (154–179) | 263† | 246 (218–277) | 446†‡ | 140 (127–153) | 0·70 (0·65–0·77) | 0·0467 | 0·60 (0·53–0·68) | 0·0480"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0467
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1981† | 236 (225–246) | 709†‡ | 166 (154–179) | 263† | 246 (218–277) | 446†‡ | 140 (127–153) | 0·70 (0·65–0·77) | 0·0467 | 0·60 (0·53–0·68) | 0·0480"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.048
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1981† | 236 (225–246) | 709†‡ | 166 (154–179) | 263† | 246 (218–277) | 446†‡ | 140 (127–153) | 0·70 (0·65–0·77) | 0·0467 | 0·60 (0·53–0·68) | 0·0480"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.73,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 1272† | 137 (130–145) | 521†‡ | 111 (102–121) | 191† | 136 (118–157) | 330†‡ | 100 (90–112) | 0·81 (0·73–0·89) |  | 0·73 (0·63–0·84) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 1272† | 137 (130–145) | 521†‡ | 111 (102–121) | 191† | 136 (118–157) | 330†‡ | 100 (90–112) | 0·81 (0·73–0·89) |  | 0·73 (0·63–0·84) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 1403† | 154 (146–162) | 521†‡ | 114 (104–124) | 189† | 151 (131–174) | 332†‡ | 100 (90–111) | 0·74 (0·67–0·82) | 0·840 | 0·64 (0·56–0·74) | 0·877"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.56,
+    "upper": 0.74,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 1403† | 154 (146–162) | 521†‡ | 114 (104–124) | 189† | 151 (131–174) | 332†‡ | 100 (90–111) | 0·74 (0·67–0·82) | 0·840 | 0·64 (0·56–0·74) | 0·877"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.84
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 1403† | 154 (146–162) | 521†‡ | 114 (104–124) | 189† | 151 (131–174) | 332†‡ | 100 (90–111) | 0·74 (0·67–0·82) | 0·840 | 0·64 (0·56–0·74) | 0·877"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.877
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 1403† | 154 (146–162) | 521†‡ | 114 (104–124) | 189† | 151 (131–174) | 332†‡ | 100 (90–111) | 0·74 (0·67–0·82) | 0·840 | 0·64 (0·56–0·74) | 0·877"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 1850† | 216 (207–226) | 709†‡ | 162 (150–174) | 265† | 217 (193–245) | 444†‡ | 141 (128–154) | 0·75 (0·69–0·82) |  | 0·65 (0·58–0·74) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer incidence",
+   "endpointDefinition": "Colorectal cancer at any site (ICD-10 C18 to C20); the earliest per patient",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 0.74,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 1850† | 216 (207–226) | 709†‡ | 162 (150–174) | 265† | 217 (193–245) | 444†‡ | 141 (128–154) | 0·75 (0·69–0·82) |  | 0·65 (0·58–0·74) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 0.65,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1307¶ | 155 (147–164) | 386‡¶ | 90 (82–100) | 170¶ | 158 (136–184) | 216‡¶ | 67 (59–77) | 0·58 (0·52–0·65) | 0·795 | 0·44 (0·37–0·51) | 0·981"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 0.51,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1307¶ | 155 (147–164) | 386‡¶ | 90 (82–100) | 170¶ | 158 (136–184) | 216‡¶ | 67 (59–77) | 0·58 (0·52–0·65) | 0·795 | 0·44 (0·37–0·51) | 0·981"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.795
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1307¶ | 155 (147–164) | 386‡¶ | 90 (82–100) | 170¶ | 158 (136–184) | 216‡¶ | 67 (59–77) | 0·58 (0·52–0·65) | 0·795 | 0·44 (0·37–0·51) | 0·981"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.981
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 1307¶ | 155 (147–164) | 386‡¶ | 90 (82–100) | 170¶ | 158 (136–184) | 216‡¶ | 67 (59–77) | 0·58 (0·52–0·65) | 0·795 | 0·44 (0·37–0·51) | 0·981"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 0.7,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 680¶ | 73 (68–79) | 206‡¶ | 44 (38–50) | 97¶ | 69 (57–84) | 109‡¶ | 33 (27–40) | 0·60 (0·51–0·70) |  | 0·44 (0·35–0·55) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "lower": 0.35,
+    "upper": 0.55,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 680¶ | 73 (68–79) | 206‡¶ | 44 (38–50) | 97¶ | 69 (57–84) | 109‡¶ | 33 (27–40) | 0·60 (0·51–0·70) |  | 0·44 (0·35–0·55) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.48,
+    "upper": 0.64,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 881¶ | 97 (90–103) | 247‡¶ | 54 (47–61) | 108¶ | 86 (71–104) | 139‡¶ | 42 (35–49) | 0·56 (0·48–0·64) | 0·344 | 0·41 (0·34–0·50) | 0·468"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 0.5,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 881¶ | 97 (90–103) | 247‡¶ | 54 (47–61) | 108¶ | 86 (71–104) | 139‡¶ | 42 (35–49) | 0·56 (0·48–0·64) | 0·344 | 0·41 (0·34–0·50) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.344
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 881¶ | 97 (90–103) | 247‡¶ | 54 (47–61) | 108¶ | 86 (71–104) | 139‡¶ | 42 (35–49) | 0·56 (0·48–0·64) | 0·344 | 0·41 (0·34–0·50) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.468
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 881¶ | 97 (90–103) | 247‡¶ | 54 (47–61) | 108¶ | 86 (71–104) | 139‡¶ | 42 (35–49) | 0·56 (0·48–0·64) | 0·344 | 0·41 (0·34–0·50) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.69,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 1106¶ | 129 (121–137) | 345‡¶ | 79 (71–87) | 159¶ | 130 (111–152) | 186‡¶ | 59 (51–68) | 0·61 (0·54–0·69) |  | 0·46 (0·38–0·55) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer incidence",
+   "endpointDefinition": "Cancer of the rectum and sigmoid colon",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 0.55,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 1106¶ | 129 (121–137) | 345‡¶ | 79 (71–87) | 159¶ | 130 (111–152) | 186‡¶ | 59 (51–68) | 0·61 (0·54–0·69) |  | 0·46 (0·38–0·55) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "lower": 0.78,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 681¶ | 80 (75–87) | 308‡¶ | 72 (64–80) | 90¶ | 83 (68–103) | 218‡¶ | 68 (59–78) | 0·89 (0·78–1·02) | 0·110 | 0·86 (0·71–1·03) | 0·113"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 681¶ | 80 (75–87) | 308‡¶ | 72 (64–80) | 90¶ | 83 (68–103) | 218‡¶ | 68 (59–78) | 0·89 (0·78–1·02) | 0·110 | 0·86 (0·71–1·03) | 0·113"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.11
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 681¶ | 80 (75–87) | 308‡¶ | 72 (64–80) | 90¶ | 83 (68–103) | 218‡¶ | 68 (59–78) | 0·89 (0·78–1·02) | 0·110 | 0·86 (0·71–1·03) | 0·113"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.113
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 681¶ | 80 (75–87) | 308‡¶ | 72 (64–80) | 90¶ | 83 (68–103) | 218‡¶ | 68 (59–78) | 0·89 (0·78–1·02) | 0·110 | 0·86 (0·71–1·03) | 0·113"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "lower": 0.91,
+    "upper": 1.2,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 574¶ | 62 (57–67) | 304‡¶ | 65 (58–72) | 92¶ | 65 (53–80) | 212‡¶ | 64 (56–74) | 1·05 (0·91–1·20) |  | 1·07 (0·87–1·31) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "lower": 0.87,
+    "upper": 1.31,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 574¶ | 62 (57–67) | 304‡¶ | 65 (58–72) | 92¶ | 65 (53–80) | 212‡¶ | 64 (56–74) | 1·05 (0·91–1·20) |  | 1·07 (0·87–1·31) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.85,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 515¶ | 56 (52–61) | 256‡¶ | 56 (49–63) | 77¶ | 61 (49–77) | 179‡¶ | 54 (46–62) | 0·99 (0·85–1·15) | 0·607 | 0·99 (0·80–1·22) | 0·619"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.8,
+    "upper": 1.22,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 515¶ | 56 (52–61) | 256‡¶ | 56 (49–63) | 77¶ | 61 (49–77) | 179‡¶ | 54 (46–62) | 0·99 (0·85–1·15) | 0·607 | 0·99 (0·80–1·22) | 0·619"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.607
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 515¶ | 56 (52–61) | 256‡¶ | 56 (49–63) | 77¶ | 61 (49–77) | 179‡¶ | 54 (46–62) | 0·99 (0·85–1·15) | 0·607 | 0·99 (0·80–1·22) | 0·619"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.619
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 515¶ | 56 (52–61) | 256‡¶ | 56 (49–63) | 77¶ | 61 (49–77) | 179‡¶ | 54 (46–62) | 0·99 (0·85–1·15) | 0·607 | 0·99 (0·80–1·22) | 0·619"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "lower": 0.83,
+    "upper": 1.07,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 740¶ | 86 (80–92) | 356‡¶ | 81 (73–90) | 105¶ | 86 (71–104) | 251‡¶ | 79 (70–90) | 0·94 (0·83–1·07) |  | 0·92 (0·77–1·09) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer incidence",
+   "endpointDefinition": "Cancer of the descending colon to the caecum",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "lower": 0.77,
+    "upper": 1.09,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 740¶ | 86 (80–92) | 356‡¶ | 81 (73–90) | 105¶ | 86 (71–104) | 251‡¶ | 79 (70–90) | 0·94 (0·83–1·07) |  | 0·92 (0·77–1·09) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.57,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 606** | 71 (66–77) | 206** | 48 (42–55) | 83** | 77 (62–95) | 123** | 38 (32–46) | 0·67 (0·57–0·79) | 0·417 | 0·55 (0·44–0·69) | 0·364"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.69,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 606** | 71 (66–77) | 206** | 48 (42–55) | 83** | 77 (62–95) | 123** | 38 (32–46) | 0·67 (0·57–0·79) | 0·417 | 0·55 (0·44–0·69) | 0·364"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.417
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 606** | 71 (66–77) | 206** | 48 (42–55) | 83** | 77 (62–95) | 123** | 38 (32–46) | 0·67 (0·57–0·79) | 0·417 | 0·55 (0·44–0·69) | 0·364"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.364
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 606** | 71 (66–77) | 206** | 48 (42–55) | 83** | 77 (62–95) | 123** | 38 (32–46) | 0·67 (0·57–0·79) | 0·417 | 0·55 (0·44–0·69) | 0·364"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.9,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 390** | 42 (38–46) | 147** | 31 (27–37) | 55** | 39 (30–51) | 92** | 28 (23–34) | 0·74 (0·61–0·90) |  | 0·65 (0·49–0·84) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 390** | 42 (38–46) | 147** | 31 (27–37) | 55** | 39 (30–51) | 92** | 28 (23–34) | 0·74 (0·61–0·90) |  | 0·65 (0·49–0·84) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 0.81,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 422** | 46 (42–51) | 141** | 31 (26–36) | 64** | 51 (40–65) | 77** | 23 (18–29) | 0·67 (0·55–0·81) | 0·519 | 0·52 (0·39–0·69) | 0·293"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 0.69,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 422** | 46 (42–51) | 141** | 31 (26–36) | 64** | 51 (40–65) | 77** | 23 (18–29) | 0·67 (0·55–0·81) | 0·519 | 0·52 (0·39–0·69) | 0·293"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.519
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 422** | 46 (42–51) | 141** | 31 (26–36) | 64** | 51 (40–65) | 77** | 23 (18–29) | 0·67 (0·55–0·81) | 0·519 | 0·52 (0·39–0·69) | 0·293"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.293
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 422** | 46 (42–51) | 141** | 31 (26–36) | 64** | 51 (40–65) | 77** | 23 (18–29) | 0·67 (0·55–0·81) | 0·519 | 0·52 (0·39–0·69) | 0·293"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 574** | 66 (61–72) | 212** | 48 (42–55) | 74** | 60 (48–75) | 138** | 43 (37–51) | 0·72 (0·62–0·84) |  | 0·63 (0·51–0·78) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Colorectal cancer mortality",
+   "endpointDefinition": "Colorectal cancer certified as the underlying cause by automatic coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 0.78,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 574** | 66 (61–72) | 212** | 48 (42–55) | 74** | 60 (48–75) | 138** | 43 (37–51) | 0·72 (0·62–0·84) |  | 0·63 (0·51–0·78) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.64,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 379†† | 45 (40–49) | 98†† | 23 (19–28) | 53†† | 49 (37–64) | 45†† | 14 (10–19) | 0·51 (0·41–0·64) | 0·368 | 0·32 (0·23–0·45) | 0·553"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 0.45,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 379†† | 45 (40–49) | 98†† | 23 (19–28) | 53†† | 49 (37–64) | 45†† | 14 (10–19) | 0·51 (0·41–0·64) | 0·368 | 0·32 (0·23–0·45) | 0·553"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.368
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 379†† | 45 (40–49) | 98†† | 23 (19–28) | 53†† | 49 (37–64) | 45†† | 14 (10–19) | 0·51 (0·41–0·64) | 0·368 | 0·32 (0·23–0·45) | 0·553"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.553
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 379†† | 45 (40–49) | 98†† | 23 (19–28) | 53†† | 49 (37–64) | 45†† | 14 (10–19) | 0·51 (0·41–0·64) | 0·368 | 0·32 (0·23–0·45) | 0·553"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 165†† | 18 (15–21) | 51†† | 11 (8–14) | 30†† | 21 (15–30) | 21†† | 6 (4–10) | 0·61 (0·45–0·83) |  | 0·39 (0·23–0·66) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.39,
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 0.66,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 165†† | 18 (15–21) | 51†† | 11 (8–14) | 30†† | 21 (15–30) | 21†† | 6 (4–10) | 0·61 (0·45–0·83) |  | 0·39 (0·23–0·66) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 0.67,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 242†† | 26 (23–30) | 62†† | 13 (10–17) | 40†† | 32 (23–43) | 22†† | 7 (4–10) | 0·51 (0·39–0·67) | 0·560 | 0·30 (0·17–0·44) | 0·210"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.3,
+   "confidenceInterval": {
+    "lower": 0.17,
+    "upper": 0.44,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 242†† | 26 (23–30) | 62†† | 13 (10–17) | 40†† | 32 (23–43) | 22†† | 7 (4–10) | 0·51 (0·39–0·67) | 0·560 | 0·30 (0·17–0·44) | 0·210"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.56
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 242†† | 26 (23–30) | 62†† | 13 (10–17) | 40†† | 32 (23–43) | 22†† | 7 (4–10) | 0·51 (0·39–0·67) | 0·560 | 0·30 (0·17–0·44) | 0·210"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.21
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 242†† | 26 (23–30) | 62†† | 13 (10–17) | 40†† | 32 (23–43) | 22†† | 7 (4–10) | 0·51 (0·39–0·67) | 0·560 | 0·30 (0·17–0·44) | 0·210"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.71,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 302†† | 35 (31–39) | 87†† | 20 (16–24) | 43†† | 35 (26–47) | 44†† | 14 (10–19) | 0·56 (0·44–0·71) |  | 0·40 (0·28–0·56) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Distal colorectal cancer mortality",
+   "endpointDefinition": "Death from rectal or sigmoid cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "lower": 0.28,
+    "upper": 0.56,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 302†† | 35 (31–39) | 87†† | 20 (16–24) | 43†† | 35 (26–47) | 44†† | 14 (10–19) | 0·56 (0·44–0·71) |  | 0·40 (0·28–0·56) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "lower": 0.75,
+    "upper": 1.21,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 201†† | 24 (21–27) | 97†† | 23 (18–28) | 27†† | 25 (17–36) | 70†† | 22 (17–27) | 0·95 (0·75–1·21) | 0·562 | 0·94 (0·67–1·30) | 0·572"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.3,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 201†† | 24 (21–27) | 97†† | 23 (18–28) | 27†† | 25 (17–36) | 70†† | 22 (17–27) | 0·95 (0·75–1·21) | 0·562 | 0·94 (0·67–1·30) | 0·572"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.562
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 201†† | 24 (21–27) | 97†† | 23 (18–28) | 27†† | 25 (17–36) | 70†† | 22 (17–27) | 0·95 (0·75–1·21) | 0·562 | 0·94 (0·67–1·30) | 0·572"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.572
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 201†† | 24 (21–27) | 97†† | 23 (18–28) | 27†† | 25 (17–36) | 70†† | 22 (17–27) | 0·95 (0·75–1·21) | 0·562 | 0·94 (0·67–1·30) | 0·572"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.1,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 202†† | 22 (19–25) | 88†† | 19 (15–23) | 23†† | 16 (11–25) | 65†† | 20 (15–25) | 0·86 (0·67–1·10) |  | 0·82 (0·59–1·13) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 1.13,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 202†† | 22 (19–25) | 88†† | 19 (15–23) | 23†† | 16 (11–25) | 65†† | 20 (15–25) | 0·86 (0·67–1·10) |  | 0·82 (0·59–1·13) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "lower": 0.66,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 158†† | 17 (15–20) | 69†† | 15 (12–19) | 22†† | 17 (11–27) | 47†† | 14 (11–19) | 0·87 (0·66–1·15) | 0·735 | 0·82 (0·55–1·21) | 0·686"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 1.21,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 158†† | 17 (15–20) | 69†† | 15 (12–19) | 22†† | 17 (11–27) | 47†† | 14 (11–19) | 0·87 (0·66–1·15) | 0·735 | 0·82 (0·55–1·21) | 0·686"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.735
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 158†† | 17 (15–20) | 69†† | 15 (12–19) | 22†† | 17 (11–27) | 47†† | 14 (11–19) | 0·87 (0·66–1·15) | 0·735 | 0·82 (0·55–1·21) | 0·686"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.686
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 158†† | 17 (15–20) | 69†† | 15 (12–19) | 22†† | 17 (11–27) | 47†† | 14 (11–19) | 0·87 (0·66–1·15) | 0·735 | 0·82 (0·55–1·21) | 0·686"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "lower": 0.74,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 245†† | 28 (25–32) | 116†† | 26 (22–32) | 28†† | 23 (16–33) | 88†† | 28 (22–34) | 0·93 (0·74–1·15) |  | 0·91 (0·68–1·20) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Proximal colon cancer mortality",
+   "endpointDefinition": "Death from proximal colon cancer",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.91,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 1.2,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 245†† | 28 (25–32) | 116†† | 26 (22–32) | 28†† | 23 (16–33) | 88†† | 28 (22–34) | 0·93 (0·74–1·15) |  | 0·91 (0·68–1·20) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "lower": 0.99,
+    "upper": 1.04,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 14 977 | 1763 (1735–1792) | 7712 | 1793 (1753–1833) | 2658 | 2457 (2365–2552) | 5054 | 1569 (1527–1613) | 1·02 (0·99–1·04) | 0·158 | 1·03 (0·98–1·07) | 0·168"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "lower": 0.98,
+    "upper": 1.07,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 14 977 | 1763 (1735–1792) | 7712 | 1793 (1753–1833) | 2658 | 2457 (2365–2552) | 5054 | 1569 (1527–1613) | 1·02 (0·99–1·04) | 0·158 | 1·03 (0·98–1·07) | 0·168"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.158
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 14 977 | 1763 (1735–1792) | 7712 | 1793 (1753–1833) | 2658 | 2457 (2365–2552) | 5054 | 1569 (1527–1613) | 1·02 (0·99–1·04) | 0·158 | 1·03 (0·98–1·07) | 0·168"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.168
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 14 977 | 1763 (1735–1792) | 7712 | 1793 (1753–1833) | 2658 | 2457 (2365–2552) | 5054 | 1569 (1527–1613) | 1·02 (0·99–1·04) | 0·158 | 1·03 (0·98–1·07) | 0·168"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.95,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 10 436 | 1121 (1099–1142) | 5214 | 1105 (1075–1135) | 2058 | 1460 (1398–1524) | 3156 | 954 (921–988) | 0·99 (0·95–1·02) |  | 0·98 (0·93–1·03) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.93,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 10 436 | 1121 (1099–1142) | 5214 | 1105 (1075–1135) | 2058 | 1460 (1398–1524) | 3156 | 954 (921–988) | 0·99 (0·95–1·02) |  | 0·98 (0·93–1·03) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "lower": 0.98,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 010 | 1092 (1071–1114) | 5099 | 1107 (1077–1138) | 1903 | 1511 (1444–1580) | 3196 | 955 (923–989) | 1·01 (0·98–1·05) | 0·329 | 1·02 (0·97–1·08) | 0·363"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 1.08,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 010 | 1092 (1071–1114) | 5099 | 1107 (1077–1138) | 1903 | 1511 (1444–1580) | 3196 | 955 (923–989) | 1·01 (0·98–1·05) | 0·329 | 1·02 (0·97–1·08) | 0·363"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.329
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 010 | 1092 (1071–1114) | 5099 | 1107 (1077–1138) | 1903 | 1511 (1444–1580) | 3196 | 955 (923–989) | 1·01 (0·98–1·05) | 0·329 | 1·02 (0·97–1·08) | 0·363"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.363
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 010 | 1092 (1071–1114) | 5099 | 1107 (1077–1138) | 1903 | 1511 (1444–1580) | 3196 | 955 (923–989) | 1·01 (0·98–1·05) | 0·329 | 1·02 (0·97–1·08) | 0·363"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 15 403 | 1783 (1755–1811) | 7827 | 1773 (1734–1812) | 2813 | 2283 (2200–2369) | 5014 | 1575 (1532–1619) | 0·99 (0·97–1·02) |  | 0·99 (0·95–1·03) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Non-colorectal-cancer mortality",
+   "endpointDefinition": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.95,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 15 403 | 1783 (1755–1811) | 7827 | 1773 (1734–1812) | 2813 | 2283 (2200–2369) | 5014 | 1575 (1532–1619) | 0·99 (0·97–1·02) |  | 0·99 (0·95–1·03) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.98,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 15 583 | 1835 (1806–1864) | 7918 | 1841 (1800–1881) | 2741 | 2534 (2440–2630) | 5177 | 1608 (1564–1652) | 1·00 (0·98–1·03) | 0·218 | 1·00 (0·96–1·05) | 0·216"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Men",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 15 583 | 1835 (1806–1864) | 7918 | 1841 (1800–1881) | 2741 | 2534 (2440–2630) | 5177 | 1608 (1564–1652) | 1·00 (0·98–1·03) | 0·218 | 1·00 (0·96–1·05) | 0·216"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.218
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 15 583 | 1835 (1806–1864) | 7918 | 1841 (1800–1881) | 2741 | 2534 (2440–2630) | 5177 | 1608 (1564–1652) | 1·00 (0·98–1·03) | 0·218 | 1·00 (0·96–1·05) | 0·216"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Sex",
+   "strata": [
+    "Men",
+    "Women"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.216
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Men | 15 583 | 1835 (1806–1864) | 7918 | 1841 (1800–1881) | 2741 | 2534 (2440–2630) | 5177 | 1608 (1564–1652) | 1·00 (0·98–1·03) | 0·218 | 1·00 (0·96–1·05) | 0·216"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.95,
+    "upper": 1.01,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 10 826 | 1163 (1141–1185) | 5361 | 1136 (1106–1167) | 2113 | 1499 (1436–1564) | 3248 | 982 (948–1016) | 0·98 (0·95–1·01) |  | 0·96 (0·91–1·02) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.91,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Women",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Women | 10 826 | 1163 (1141–1185) | 5361 | 1136 (1106–1167) | 2113 | 1499 (1436–1564) | 3248 | 982 (948–1016) | 0·98 (0·95–1·01) |  | 0·96 (0·91–1·02) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 432 | 1138 (1116–1160) | 5240 | 1138 (1107–1169) | 1967 | 1562 (1494–1632) | 3273 | 978 (945–1012) | 1·00 (0·97–1·03) | 0·423 | 1·00 (0·95–1·05) | 0·468"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.95,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 55 to 59 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 432 | 1138 (1116–1160) | 5240 | 1138 (1107–1169) | 1967 | 1562 (1494–1632) | 3273 | 978 (945–1012) | 1·00 (0·97–1·03) | 0·423 | 1·00 (0·95–1·05) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "contrast": "Invited to one flexible sigmoidoscopy versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.423
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 432 | 1138 (1116–1160) | 5240 | 1138 (1107–1169) | 1967 | 1562 (1494–1632) | 3273 | 978 (945–1012) | 1·00 (0·97–1·03) | 0·423 | 1·00 (0·95–1·05) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "contrast": "Attended flexible sigmoidoscopy screening versus No invitation (control)",
+   "modifier": "Age group",
+   "strata": [
+    "Aged 55 to 59 years",
+    "Aged 60 to 64 years"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.468
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 55–59 years | 10 432 | 1138 (1116–1160) | 5240 | 1138 (1107–1169) | 1967 | 1562 (1494–1632) | 3273 | 978 (945–1012) | 1·00 (0·97–1·03) | 0·423 | 1·00 (0·95–1·05) | 0·468"
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "p values are for test of interaction."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to one flexible sigmoidoscopy",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.01,
+    "levelPercent": 95
+   },
+   "adjustment": "unadjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 15 977 | 1849 (1821–1878) | 8039 | 1821 (1781–1861) | 2887 | 2343 (2259–2430) | 5152 | 1618 (1575–1663) | 0·98 (0·96–1·01) |  | 0·98 (0·94–1·02) | "
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "per-protocol",
+   "group": "Attended flexible sigmoidoscopy screening",
+   "referenceGroup": "No invitation (control)",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.94,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "subgroup": {
+    "definition": "Aged 60 to 64 years",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 5",
+    "text": " | Age 60–64 years | 15 977 | 1849 (1821–1878) | 8039 | 1821 (1781–1861) | 2887 | 2343 (2259–2430) | 5152 | 1618 (1575–1663) | 0·98 (0·96–1·01) |  | 0·98 (0·94–1·02) | "
+   },
+   "context": {
+    "location": "Table 5 footnote",
+    "text": "Adjusted for non-compliance with screening."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Colorectal cancer diagnosis",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "Over a median 17.1 years",
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "numerator": 3253,
+     "denominator": 112936
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "numerator": 1230,
+     "denominator": 57098
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": " | Diagnosis of colorectal cancer | 3253 | 28·8 | 1230 | 21·5 | 776 | 19·1 | 1645 | 415 | 98 (81–125)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Our cohort analysis included 170 034 people: 112 936 in the control group and 57 098 in the intervention group"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Colorectal cancer death, registry coding",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "Over a median 17.1 years",
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "numerator": 996,
+     "denominator": 112936
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "numerator": 353,
+     "denominator": 57098
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": " | Colorectal cancer death† | 996 | 8·8 | 353 | 6·2 | 215 | 5·3 | 504 | 151 | 270 (204–397)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Our cohort analysis included 170 034 people: 112 936 in the control group and 57 098 in the intervention group"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Colorectal cancer death, independently verified",
+   "endpointType": "clinical",
+   "population": "UK Flexible Sigmoidoscopy Screening Trial analytical cohort: adults aged 55 to 64 who had said they were interested in screening (n=170,034)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "Over a median 17.1 years",
+   "groups": [
+    {
+     "group": "No invitation (control)",
+     "numerator": 1188,
+     "denominator": 112936
+    },
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "numerator": 416,
+     "denominator": 57098
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": " | Colorectal cancer death (verified) ‡ | 1188 | 10·5 | 416 | 7·3 | 250 | 6·2 | 601 | 185 | 220 (171–307)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Our cohort analysis included 170 034 people: 112 936 in the control group and 57 098 in the intervention group"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Attendance at flexible sigmoidoscopy",
+   "endpointType": "clinical",
+   "population": "People invited to screening",
+   "groupBasis": "single-group",
+   "assessment": "Screening invitation",
+   "groups": [
+    {
+     "group": "Invited to one flexible sigmoidoscopy",
+     "numerator": 40621,
+     "denominator": 57098
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "112 936 in the control group and 57 098 in the intervention group, 40 621 (71%) of whom were screened and 16 477 (29%) were not screened"
+   }
+  }
+ ],
  "29800179": [
   {
    "kind": "landmark-rate",
@@ -48776,6 +52881,1012 @@
     "section": "full-text",
     "location": "Discussion",
     "text": "The apparent variation in efficacy of attenuated chemotherapy by regimen was not obviously due to imbalance in prognostic factors between groups."
+   }
+  }
+ ],
+ "41721101": [
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer diagnosis",
+   "endpointDefinition": "Any colorectal cancer",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Any colorectal cancerb | Primary colonoscopy | Any | 160 | 0.51 | 148,337 | 107.9 | (92.4–125.9) | 1.08 | (0.91–1.28) ⏎  | Yes | 51 | 0.16 |  |  |  |  |  ⏎  | No | 109 | 0.35 |  |  |  |  |  ⏎ Control | No | 889 | 0.48 | 889,774 | 99.9 | (93.6–106.7) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 107.9,
+     "events": 160,
+     "personYears": 148337,
+     "confidenceInterval": {
+      "lower": 92.4,
+      "upper": 125.9,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 99.9,
+     "events": 889,
+     "personYears": 889774,
+     "confidenceInterval": {
+      "lower": 93.6,
+      "upper": 106.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Colorectal cancer diagnosis",
+   "endpointDefinition": "Any colorectal cancer",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "lower": 0.91,
+    "upper": 1.28,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Any colorectal cancerb | Primary colonoscopy | Any | 160 | 0.51 | 148,337 | 107.9 | (92.4–125.9) | 1.08 | (0.91–1.28) ⏎  | Yes | 51 | 0.16 |  |  |  |  |  ⏎  | No | 109 | 0.35 |  |  |  |  |  ⏎ Control | No | 889 | 0.48 | 889,774 | 99.9 | (93.6–106.7) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Colorectal cancer diagnosis",
+   "endpointDefinition": "Any colorectal cancer",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 330 | 0.55 | 343,703 | 96.0 | (86.2–106.7) | 0.92 | (0.81–1.05) ⏎  | Yes | 124 | 0.21 |  |  |  |  |  ⏎  | No | 206 | 0.34 |  |  |  |  |  ⏎ FIT×2 control | No | 714 | 0.59 | 687,048 | 103.9 | (96.6–111.8) |  | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 96,
+     "events": 330,
+     "personYears": 343703,
+     "confidenceInterval": {
+      "lower": 86.2,
+      "upper": 106.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 103.9,
+     "events": 714,
+     "personYears": 687048,
+     "confidenceInterval": {
+      "lower": 96.6,
+      "upper": 111.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   },
+   "sourceConflict": {
+    "text": "103.9 (715 individuals/687,048 person-years) in the FIT×2 control arm",
+    "location": "Results, diagnostic yield",
+    "note": "The text counts 715 diagnoses in the FIT control arm; Table 2 counts 714."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Colorectal cancer diagnosis",
+   "endpointDefinition": "Any colorectal cancer",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "lower": 0.81,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 330 | 0.55 | 343,703 | 96.0 | (86.2–106.7) | 0.92 | (0.81–1.05) ⏎  | Yes | 124 | 0.21 |  |  |  |  |  ⏎  | No | 206 | 0.34 |  |  |  |  |  ⏎ FIT×2 control | No | 714 | 0.59 | 687,048 | 103.9 | (96.6–111.8) |  | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Stage I to II colorectal cancer diagnosis",
+   "endpointDefinition": "Stage I or II",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Stage I–IIc | Primary colonoscopy | Any | 87 | 0.28 | 148,337 | 58.7 | (47.5–72.4) | 1.38 | (1.09–1.74) ⏎  | Yes | 35 | 0.11 |  |  |  |  |  ⏎  | No | 52 | 0.17 |  |  |  |  |  ⏎ Control | No | 378 | 0.20 | 889,774 | 42.5 | (38.4–47.0) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 58.7,
+     "events": 87,
+     "personYears": 148337,
+     "confidenceInterval": {
+      "lower": 47.5,
+      "upper": 72.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 42.5,
+     "events": 378,
+     "personYears": 889774,
+     "confidenceInterval": {
+      "lower": 38.4,
+      "upper": 47,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Stage I to II colorectal cancer diagnosis",
+   "endpointDefinition": "Stage I or II",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 1.38,
+   "confidenceInterval": {
+    "lower": 1.09,
+    "upper": 1.74,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Stage I–IIc | Primary colonoscopy | Any | 87 | 0.28 | 148,337 | 58.7 | (47.5–72.4) | 1.38 | (1.09–1.74) ⏎  | Yes | 35 | 0.11 |  |  |  |  |  ⏎  | No | 52 | 0.17 |  |  |  |  |  ⏎ Control | No | 378 | 0.20 | 889,774 | 42.5 | (38.4–47.0) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Stage I to II colorectal cancer diagnosis",
+   "endpointDefinition": "Stage I or II",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 181 | 0.30 | 343,703 | 52.7 | (45.5–60.9) | 1.19 | (0.99–1.43) ⏎  | Yes | 89 | 0.15 |  |  |  |  |  ⏎  | No | 92 | 0.15 |  |  |  |  |  ⏎ FIT×2 control | No | 305 | 0.25 | 687,048 | 44.4 | (39.7–49.7) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 52.7,
+     "events": 181,
+     "personYears": 343703,
+     "confidenceInterval": {
+      "lower": 45.5,
+      "upper": 60.9,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 44.4,
+     "events": 305,
+     "personYears": 687048,
+     "confidenceInterval": {
+      "lower": 39.7,
+      "upper": 49.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Stage I to II colorectal cancer diagnosis",
+   "endpointDefinition": "Stage I or II",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.19,
+   "confidenceInterval": {
+    "lower": 0.99,
+    "upper": 1.43,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 181 | 0.30 | 343,703 | 52.7 | (45.5–60.9) | 1.19 | (0.99–1.43) ⏎  | Yes | 89 | 0.15 |  |  |  |  |  ⏎  | No | 92 | 0.15 |  |  |  |  |  ⏎ FIT×2 control | No | 305 | 0.25 | 687,048 | 44.4 | (39.7–49.7) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Stage III to IV colorectal cancer diagnosis",
+   "endpointDefinition": "Stage III or IV",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Stage III–IV | Primary colonoscopy | Any | 70 | 0.22 | 148,337 | 47.2 | (37.3–59.6) | 0.86 | (0.67–1.11) ⏎  | Yes | 14 | 0.04 |  |  |  |  |  ⏎  | No | 56 | 0.18 |  |  |  |  |  ⏎ Control | No | 488 | 0.26 | 889,774 | 54.8 | (50.12–59.9) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 47.2,
+     "events": 70,
+     "personYears": 148337,
+     "confidenceInterval": {
+      "lower": 37.3,
+      "upper": 59.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 54.8,
+     "events": 488,
+     "personYears": 889774,
+     "confidenceInterval": {
+      "lower": 50.12,
+      "upper": 59.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Stage III to IV colorectal cancer diagnosis",
+   "endpointDefinition": "Stage III or IV",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.11,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Stage III–IV | Primary colonoscopy | Any | 70 | 0.22 | 148,337 | 47.2 | (37.3–59.6) | 0.86 | (0.67–1.11) ⏎  | Yes | 14 | 0.04 |  |  |  |  |  ⏎  | No | 56 | 0.18 |  |  |  |  |  ⏎ Control | No | 488 | 0.26 | 889,774 | 54.8 | (50.12–59.9) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Stage III to IV colorectal cancer diagnosis",
+   "endpointDefinition": "Stage III or IV",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 139 | 0.23 | 343,703 | 40.4 | (34.2–47.8) | 0.71 | (0.58–0.86) ⏎  | Yes | 30 | 0.05 |  |  |  |  |  ⏎  | No | 109 | 0.18 |  |  |  |  |  ⏎ FIT×2 control | No | 393 | 0.33 | 687,048 | 57.2 | (51.8–63.1) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 40.4,
+     "events": 139,
+     "personYears": 343703,
+     "confidenceInterval": {
+      "lower": 34.2,
+      "upper": 47.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 57.2,
+     "events": 393,
+     "personYears": 687048,
+     "confidenceInterval": {
+      "lower": 51.8,
+      "upper": 63.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 2 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals diagnosed with CRC during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Stage III to IV colorectal cancer diagnosis",
+   "endpointDefinition": "Stage III or IV",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 0.86,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 139 | 0.23 | 343,703 | 40.4 | (34.2–47.8) | 0.71 | (0.58–0.86) ⏎  | Yes | 30 | 0.05 |  |  |  |  |  ⏎  | No | 109 | 0.18 |  |  |  |  |  ⏎ FIT×2 control | No | 393 | 0.33 | 687,048 | 57.2 | (51.8–63.1) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Screen-detected share of colorectal cancers",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "single-group",
+   "assessment": "Diagnostic phase",
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "numerator": 51,
+     "denominator": 160
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Any colorectal cancerb | Primary colonoscopy | Any | 160 | 0.51 | 148,337 | 107.9 | (92.4–125.9) | 1.08 | (0.91–1.28) ⏎  | Yes | 51 | 0.16 |  |  |  |  | "
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Screen-detected share of colorectal cancers",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "single-group",
+   "assessment": "Diagnostic phase",
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "numerator": 124,
+     "denominator": 330
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "FIT×2 | Any | 330 | 0.55 | 343,703 | 96.0 | (86.2–106.7) | 0.92 | (0.81–1.05) ⏎  | Yes | 124 | 0.21 |  |  |  |  | "
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Cardiovascular event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Cardiovascularevent | Primary colonoscopy | 2,111 | 6.8 | 143,037 | 1,475.8 | (1,414.2–1,540.2) | 1.00 | (0.96–1.05) ⏎ Control | 12,662 | 6.8 | 857,987 | 1,475.8 | (1,450.3–1,501.7) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 1475.8,
+     "events": 2111,
+     "personYears": 143037,
+     "confidenceInterval": {
+      "lower": 1414.2,
+      "upper": 1540.2,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 1475.8,
+     "events": 12662,
+     "personYears": 857987,
+     "confidenceInterval": {
+      "lower": 1450.3,
+      "upper": 1501.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Cardiovascular event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 1,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Cardiovascularevent | Primary colonoscopy | 2,111 | 6.8 | 143,037 | 1,475.8 | (1,414.2–1,540.2) | 1.00 | (0.96–1.05) ⏎ Control | 12,662 | 6.8 | 857,987 | 1,475.8 | (1,450.3–1,501.7) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Cardiovascular event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 4,901 | 8.1 | 330,162 | 1,484.4 | (1,443.4–1,526.6) | 1.01 | (0.98–1.05) ⏎ FIT×2 control | 9,688 | 8.0 | 660,123 | 1,467.6 | (1,438.7–1,497.1) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 1484.4,
+     "events": 4901,
+     "personYears": 330162,
+     "confidenceInterval": {
+      "lower": 1443.4,
+      "upper": 1526.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 1467.6,
+     "events": 9688,
+     "personYears": 660123,
+     "confidenceInterval": {
+      "lower": 1438.7,
+      "upper": 1497.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Cardiovascular event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "lower": 0.98,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 4,901 | 8.1 | 330,162 | 1,484.4 | (1,443.4–1,526.6) | 1.01 | (0.98–1.05) ⏎ FIT×2 control | 9,688 | 8.0 | 660,123 | 1,467.6 | (1,438.7–1,497.1) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Gastrointestinal event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Gastrointestinalevent | Primary colonoscopy | 442 | 1.4 | 147,671 | 299.3 | (272.7–328.6) | 0.99 | (0.89–1.09) ⏎ Control | 2,689 | 1.4 | 885,246 | 303.8 | (292.5–315.5) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 299.3,
+     "events": 442,
+     "personYears": 147671,
+     "confidenceInterval": {
+      "lower": 272.7,
+      "upper": 328.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 303.8,
+     "events": 2689,
+     "personYears": 885246,
+     "confidenceInterval": {
+      "lower": 292.5,
+      "upper": 315.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Gastrointestinal event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.89,
+    "upper": 1.09,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Gastrointestinalevent | Primary colonoscopy | 442 | 1.4 | 147,671 | 299.3 | (272.7–328.6) | 0.99 | (0.89–1.09) ⏎ Control | 2,689 | 1.4 | 885,246 | 303.8 | (292.5–315.5) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Gastrointestinal event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 1,193 | 2.0 | 341,297 | 349.5 | (330.3–370.0) | 1.12 | (1.04–1.20) ⏎ FIT×2 control | 2,134 | 1.8 | 683,074 | 312.4 | (299.4–326.0) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 349.5,
+     "events": 1193,
+     "personYears": 341297,
+     "confidenceInterval": {
+      "lower": 330.3,
+      "upper": 370,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 312.4,
+     "events": 2134,
+     "personYears": 683074,
+     "confidenceInterval": {
+      "lower": 299.4,
+      "upper": 326,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Gastrointestinal event",
+   "endpointDefinition": "Registered during the diagnostic phase",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "lower": 1.04,
+    "upper": 1.2,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 1,193 | 2.0 | 341,297 | 349.5 | (330.3–370.0) | 1.12 | (1.04–1.20) ⏎ FIT×2 control | 2,134 | 1.8 | 683,074 | 312.4 | (299.4–326.0) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Death from any cause | Primary colonoscopy | 825 | 2.7 | 148,748 | 554.6 | (518.0–593.8) | 0.96 | (0.89–1.03) ⏎ Control | 5,163 | 2.8 | 891,682 | 579.0 | (563.4–595.0) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "rate": 554.6,
+     "events": 825,
+     "personYears": 148748,
+     "confidenceInterval": {
+      "lower": 518,
+      "upper": 593.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (colonoscopy comparison)",
+     "rate": 579,
+     "events": 5163,
+     "personYears": 891682,
+     "confidenceInterval": {
+      "lower": 563.4,
+      "upper": 595,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to primary colonoscopy",
+   "referenceGroup": "Usual care (colonoscopy comparison)",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.89,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Death from any cause | Primary colonoscopy | 825 | 2.7 | 148,748 | 554.6 | (518.0–593.8) | 0.96 | (0.89–1.03) ⏎ Control | 5,163 | 2.8 | 891,682 | 579.0 | (563.4–595.0) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 1,989 | 3.3 | 344,671 | 577.1 | (552.3–603.0) | 0.96 | (0.91–1.01) ⏎ FIT×2 control | 4,145 | 3.4 | 688,729 | 601.8 | (583.8–620.4) | 1.00 | "
+   },
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 577.1,
+     "events": 1989,
+     "personYears": 344671,
+     "confidenceInterval": {
+      "lower": 552.3,
+      "upper": 603,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 601.8,
+     "events": 4145,
+     "personYears": 688729,
+     "confidenceInterval": {
+      "lower": 583.8,
+      "upper": 620.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "All-cause mortality",
+   "endpointDefinition": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.91,
+    "upper": 1.01,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "FIT×2 | 1,989 | 3.3 | 344,671 | 577.1 | (552.3–603.0) | 0.96 | (0.91–1.01) ⏎ FIT×2 control | 4,145 | 3.4 | 688,729 | 601.8 | (583.8–620.4) | 1.00 | "
+   },
+   "context": {
+    "location": "Table 2 footnote",
+    "text": "IRR (rate in intervention arm / rate in control arm)."
+   }
+  },
+  {
+   "kind": "incidence-rate",
+   "endpoint": "Venous thromboembolism",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "perPersonYears": 100000,
+   "groups": [
+    {
+     "group": "Invited to two rounds of FIT",
+     "rate": 60.1
+    },
+    {
+     "group": "Usual care (FIT comparison)",
+     "rate": 43.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, medium-term adverse events",
+    "text": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+   },
+   "context": {
+    "location": "Table 3 caption",
+    "text": "Incidence rate (per 100,000 person-years) of individuals who died or had a gastrointestinal or cardiovascular event during the diagnostic phase"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Venous thromboembolism",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.39,
+   "confidenceInterval": {
+    "lower": 1.16,
+    "upper": 1.66,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, medium-term adverse events",
+    "text": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Iatrogenic bleeding",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "lower": 1.05,
+    "upper": 1.32,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, medium-term adverse events",
+    "text": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Unspecified gastrointestinal bleeding",
+   "endpointType": "safety",
+   "population": "SCREESCO intention-to-screen population: 278,051 Swedish residents aged about 60 randomised 2014 to 2018, followed through the 2014 to 2020 diagnostic phase",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Invited to two rounds of FIT",
+   "referenceGroup": "Usual care (FIT comparison)",
+   "estimate": 1.14,
+   "confidenceInterval": {
+    "lower": 1.04,
+    "upper": 1.26,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, medium-term adverse events",
+    "text": "although the rate of venous thromboembolism was 60.1 in the FIT×2 arm compared to 43.3 in corresponding controls (IRR: 1.39, 95% CI: 1.16–1.66) (Table 3 and Supplementary Table 4). The rate of gastrointestinal events was somewhat higher in the FIT×2 arm compared to the control arm also at the end of follow-up, primarily iatrogenic bleeding (IRR: 1.18, 95% CI: 1.05–1.32) and unspecified gastrointestinal bleeding (IRR: 1.14, 95% CI: 1.04–1.26)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Participation in screening",
+   "endpointType": "clinical",
+   "population": "People invited to each screening strategy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Invitation",
+   "groups": [
+    {
+     "group": "Invited to primary colonoscopy",
+     "numerator": 10679,
+     "denominator": 30400
+    },
+    {
+     "group": "Invited to two rounds of FIT",
+     "numerator": 33383,
+     "denominator": 60137
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, patient disposition",
+    "text": "the 10,679 (35% of the 30,400 invited) participants in the primary colonoscopy arm was 349 days (interquartile range (IQR): 253–446 days), and the median time from randomization to first FIT in the 33,383 (55% of the 60,137 invited) participants in the FIT×2 arm"
    }
   }
  ]

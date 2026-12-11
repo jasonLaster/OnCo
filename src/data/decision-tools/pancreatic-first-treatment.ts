@@ -61,26 +61,25 @@ const LINKS = {
 };
 
 const cards: ToolCard[] = [
-  { id: "surgery-first", title: "Resectable and well enough: the operation comes first, chemotherapy before it only in a trial", tone: "surgery",
+  { id: "surgery-first", title: "Resectable and well enough: the operation comes first, chemotherapy before it only in a trial", tone: "surgery", action: "operate",
     quotes: [
       { text: "Only consider neoadjuvant therapy for people with resectable pancreatic cancer as part of a clinical trial.", source: NG85 },
-      { text: "Surgery is the best treatment for people with pancreatic cancer that has not spread outside the pancreas. It can help people live longer. Cancer that can be removed by surgery is called resectable or operable cancer.", source: PCUK_WHO },
       { text: `Resectable / borderline: ${QUOTED_PANCREATIC_ROWS["Resectable / borderline"]}`, source: ROW_NCCN },
     ],
     meaning: "When the scan shows no contact with the main arteries and no spread, and you are fit for a major operation, NICE's order is surgery first (usually a Whipple procedure for the head of the pancreas), then six months of chemotherapy. Chemotherapy before the operation is being tested in trials and the OnCo record notes it is used increasingly, so ask whether a trial is open to you and what your unit does; the question is unresolved, not settled.",
     questions: ["What on my scan makes this resectable rather than borderline?", "Which operation, how many does this unit do each year, and how soon?", "Is there a trial of chemotherapy before surgery open to me?"],
     links: [LINKS.resectable, LINKS.whipple, LINKS.preopanc, LINKS.decisions] },
 
-  { id: "resectable-jaundice-no-drain", title: "Jaundice with a resectable cancer: NICE says operate rather than drain first", tone: "surgery",
+  { id: "resectable-jaundice-no-drain", title: "Jaundice with a resectable cancer: NICE says operate rather than drain first", tone: "surgery", action: "operate",
     quotes: [
       { text: "Offer resectional surgery rather than preoperative biliary drainage to people who: have resectable pancreatic cancer and obstructive jaundice and are well enough for the procedure and are not enrolled in a clinical trial that requires preoperative biliary drainage.", source: NG85 },
       { text: "For people with obstructive jaundice and suspected pancreatic cancer, offer a pancreatic protocol CT scan before draining the bile duct.", source: NG85 },
     ],
-    meaning: "A stent placed before surgery adds a procedure and a route for infection, so when the operation can happen soon the guideline goes straight to it and the operation relieves the jaundice. The CT scan comes before any drainage so the surgeon sees the tumour undisturbed. If the operation cannot be soon, the next card applies.",
+    meaning: "NICE recommends going straight to surgery if you are well enough and no clinical trial requires drainage first. A pancreatic protocol CT comes before drainage.",
     questions: ["How soon can the operation happen, and will the jaundice be left until then?", "What would make you decide to place a stent first after all?"],
     links: [LINKS.stenting, LINKS.whipple] },
 
-  { id: "resectable-jaundice-stent", title: "Jaundice but not yet fit for the operation: a metal stent by endoscopy", tone: "watch",
+  { id: "resectable-jaundice-stent", title: "Jaundice but not yet fit for the operation: a metal stent by endoscopy", tone: "watch", action: "supportive",
     quotes: [
       { text: "If biliary drainage is needed in a person who has resectable pancreatic cancer and obstructive jaundice and is not yet fit enough for resectional surgery, offer endoscopically placed self‑expanding metal stents.", source: NG85 },
       { text: "For people with suspected pancreatic cancer who may need their stent removed later on, consider endoscopically placed self-expanding fully covered metal stents.", source: NG85 },
@@ -89,48 +88,48 @@ const cards: ToolCard[] = [
     questions: ["Plastic or metal, covered or not, and will it be removed at surgery?", "What are the signs of a blocked or infected stent and who do I ring?"],
     links: [LINKS.stenting, LINKS.prehab] },
 
-  { id: "borderline-chemo-first", title: "Borderline resectable: chemotherapy first, then restaging, ideally within a trial", tone: "discuss",
+  { id: "borderline-chemo-first", title: "Borderline resectable disease is a reason to ask about a clinical trial", tone: "discuss", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Only consider neoadjuvant therapy for people with borderline resectable pancreatic cancer as part of a clinical trial.", source: NG85 },
       { text: "You might have chemotherapy first to try to reduce the size of the cancer and make an operation more successful. This is called neo adjuvant chemotherapy.", source: CRUK_DECISIONS },
       { text: "Because the best treatment for borderline resectable pancreatic cancer is uncertain, your doctor might offer you treatment as part of a clinical trial.", source: CRUK_DECISIONS },
       { text: `Resectable / borderline: ${QUOTED_PANCREATIC_ROWS["Resectable / borderline"]}`, source: ROW_NCCN },
     ],
-    meaning: "Borderline means the tumour touches a main vein or artery, so an operation straight away would probably leave cancer behind. UK practice, and the OnCo record, is chemotherapy first (usually modified FOLFIRINOX for two to four months, sometimes with radiotherapy), a repeat scan and CA 19-9, then surgery for those whose disease has not spread; Pancreatic Cancer UK says the operation usually follows 6 to 8 weeks after chemotherapy ends. NICE places this within trials because the evidence was still forming when it wrote; ask which trial, if any, is open.",
+    meaning: "NICE says to consider treatment before surgery only in a clinical trial. Ask the specialist team about trial eligibility, fitness for combination chemotherapy and how they would reassess whether surgery is possible.",
     questions: ["Which vessel is involved and how far round it does the tumour reach?", "How many cycles before restaging, and what result would rule surgery in or out?", "Is a vein resection likely?"],
     links: [LINKS.borderline, LINKS.folfirinox, LINKS.preopanc, LINKS.resectability] },
 
-  { id: "jaundice-before-chemo-stent", title: "Jaundice when chemotherapy comes first: a stent so treatment can start", tone: "watch",
+  { id: "jaundice-before-chemo-stent", title: "Ask whether a stent would help relieve jaundice", tone: "discuss", action: "supportive",
     quotes: [
       { text: "You may have a stent put in to treat jaundice if you are going to have chemotherapy before surgery.", source: PCUK_STENT },
       { text: "Treating the jaundice may mean you can start or continue treatment for the cancer.", source: PCUK_STENT },
       { text: "For people with suspected pancreatic cancer who may need their stent removed later on, consider endoscopically placed self-expanding fully covered metal stents.", source: NG85 },
     ],
-    meaning: "Chemotherapy cannot be given safely while bilirubin is high, so the bile duct is drained first, usually with a metal stent placed by ERCP; a fully covered one can be taken out if you later go on to an operation. Expect the yellowing and itch to take two to three weeks to clear.",
+    meaning: "Ask the team whether draining the bile duct would help your symptoms. If chemotherapy is planned, treating jaundice may help it start. The decision about a stent does not establish fitness for chemotherapy.",
     questions: ["How long after the stent can chemotherapy start?", "Will the stent be removed if I have surgery later?"],
     links: [LINKS.stenting] },
 
-  { id: "not-fit-for-surgery", title: "Fitness decides whether an operation is offered at all", tone: "discuss",
+  { id: "not-fit-for-surgery", title: "Discuss fitness, symptom relief and the next assessment with the specialist team", tone: "refer", action: "refer",
     quotes: [
       { text: "You also need to be fit and well enough to have surgery and will have tests to check this. Some hospitals offer programmes to help people get fit enough. This is called prehabilitation. It focuses on diet and physical activity, and can help you recover more quickly after surgery.", source: PCUK_WHO },
       { text: "Health problems might mean you can’t have some treatments including surgery. Before you have surgery you have tests to check how fit you are including heart and lung tests.", source: CRUK_DECISIONS },
     ],
-    meaning: "A Whipple operation is among the biggest in cancer surgery, so heart and lung tests and an anaesthetic assessment come first. If you are not fit enough now, ask whether that can change with prehabilitation (exercise, nutrition, enzymes, stopping smoking) and time, and what the plan is meanwhile; if it cannot, the treatment follows the unresectable cards and the team should say so plainly.",
+    meaning: "Fitness for surgery and fitness for chemotherapy need separate assessments. If a combination would be too much, ask the specialist team about other options and support with pain, nutrition and symptoms now. Ask what would need to change before an operation could be considered.",
     questions: ["What exactly makes me not fit enough, and can it be improved?", "Is there a prehabilitation programme, and how long would it take?", "If surgery is never possible, what is the plan?"],
     links: [LINKS.prehab, LINKS.performance, LINKS.nutrition] },
 
-  { id: "after-surgery-chemo", title: "After the operation: six cycles of chemotherapy once you have recovered", tone: "info",
+  { id: "after-surgery-chemo", title: "After surgery, the number of cycles depends on the chemotherapy", tone: "info", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Start adjuvant therapy once the person has had time to recover from surgery and as soon as they are well enough to tolerate all 6 cycles.", source: NG85 },
       { text: "Offer adjuvant gemcitabine plus capecitabine to people who have had sufficient time to recover after pancreatic cancer resection.", source: NG85 },
       { text: "Consider adjuvant gemcitabine for people who are not well enough to tolerate combination chemotherapy.", source: NG85 },
       { text: `Resectable / borderline: ${QUOTED_PANCREATIC_ROWS["Resectable / borderline"]}`, source: ROW_NCCN },
     ],
-    meaning: "Chemotherapy after surgery is what turns the operation into a real chance of cure. NICE names gemcitabine with capecitabine; since PRODIGE 24 (2018) modified FOLFIRINOX is the OnCo record's standard for fit patients, with gemcitabine-based treatment for those who are not. Pancreatic Cancer UK and Cancer Research UK say it should start within 12 weeks of surgery, so eating, weight, enzymes and blood sugar are sorted out in those weeks.",
+    meaning: "Ask which regimen you could tolerate once you have recovered. NICE names gemcitabine with capecitabine and considers gemcitabine alone if a combination is too much. PRODIGE 24 planned 24 weeks after surgery, with 12 cycles of modified FOLFIRINOX or 6 cycles of gemcitabine. It did not test splitting that course before and after surgery.",
     questions: ["Which regimen after surgery, and when would it start?", "What would delay it, and how do we prevent that?"],
     links: [LINKS.prodige24, LINKS.folfirinox, LINKS.gemcitabine, LINKS.first60] },
 
-  { id: "bypass-if-unresectable-at-surgery", title: "If the surgeon finds the cancer cannot be removed: a bypass instead", tone: "info",
+  { id: "bypass-if-unresectable-at-surgery", title: "If the surgeon finds the cancer cannot be removed: a bypass instead", tone: "info", action: "context",
     quotes: [
       { text: "During attempted resection for pancreatic cancer, consider surgical biliary bypass if the cancer is found to be unresectable.", source: NG85 },
       { text: "During attempted resection for head of pancreas cancer, consider prophylactic gastrojejunostomy if the cancer is found to be unresectable.", source: NG85 },
@@ -139,7 +138,7 @@ const cards: ToolCard[] = [
     questions: ["How likely is it that the cancer turns out to be unresectable once you start?", "Would you do a bypass in that case, and what would recovery be?"],
     links: [LINKS.whipple, LINKS.stenting] },
 
-  { id: "locally-advanced-chemo", title: "Locally advanced: combination chemotherapy if you are well enough, gemcitabine alone if not", tone: "discuss",
+  { id: "locally-advanced-chemo", title: "Locally advanced: combination chemotherapy if you are well enough, gemcitabine alone if not", tone: "discuss", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Offer systemic combination chemotherapy to people with locally advanced pancreatic cancer who are well enough to tolerate it.", source: NG85 },
       { text: "Consider gemcitabine for people with locally advanced pancreatic cancer who are not well enough to tolerate combination chemotherapy.", source: NG85 },
@@ -150,7 +149,7 @@ const cards: ToolCard[] = [
     questions: ["Which combination, and for how many months before the first restaging?", "Would radiotherapy follow, and which kind is available here?", "Is conversion to surgery realistic for me?"],
     links: [LINKS.locallyAdvanced, LINKS.folfirinox, LINKS.gemNab, LINKS.decisions] },
 
-  { id: "la-not-fit", title: "Locally advanced and not well enough for combination chemotherapy", tone: "refer",
+  { id: "la-not-fit", title: "Locally advanced and not well enough for combination chemotherapy", tone: "refer", action: "refer",
     quotes: [
       { text: "Consider gemcitabine for people with locally advanced pancreatic cancer who are not well enough to tolerate combination chemotherapy.", source: NG85 },
       { text: "You will be referred to a special team of doctors and nurses called the palliative care team or symptom control team.", source: NHS_TREATMENT },
@@ -159,25 +158,25 @@ const cards: ToolCard[] = [
     questions: ["Would gemcitabine alone or radiotherapy alone suit me better?", "Can the palliative care team see me now?"],
     links: [LINKS.gemcitabine, LINKS.palliative, LINKS.nutrition] },
 
-  { id: "metastatic-fit", title: "Metastatic and well (performance status 0 to 1): FOLFIRINOX is NICE's first offer", tone: "discuss",
+  { id: "metastatic-fit", title: "Metastatic and well (performance status 0 to 1): FOLFIRINOX is NICE's first offer", tone: "discuss", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Offer FOLFIRINOX to people with metastatic pancreatic cancer and an Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 1.", source: NG85 },
       { text: `Metastatic, first line: ${QUOTED_PANCREATIC_ROWS["Metastatic, first line"]}`, source: ROW_NCCN },
     ],
-    meaning: "For people who are up and about and largely independent, the strongest combination is offered: FOLFIRINOX every two weeks, usually at modified doses in the UK. The OnCo record puts NALIRIFOX beside it for fit patients and gemcitabine with nab-paclitaxel as the alternative; NICE could not make a recommendation on NALIRIFOX (TA1052, terminated April 2025) because the company made no evidence submission, so ask what applies where you are treated. A germline BRCA result, an NRG1 fusion or mismatch repair deficiency each open a different drug on the record.",
+    meaning: "NICE offers FOLFIRINOX for people with performance status 0 to 1. The OnCo row lists other combinations, including gemcitabine with nab-paclitaxel. Ask which are suitable and available locally. The olaparib maintenance trial also required that the cancer had not progressed during platinum chemotherapy.",
     questions: ["Modified FOLFIRINOX or NALIRIFOX, and why for me?", "Have my germline and tumour tests been sent, and when are they back?", "Is a first-line trial open to me?"],
     links: [LINKS.metastatic, LINKS.folfirinox, LINKS.performance, LINKS.decisions] },
 
-  { id: "metastatic-less-fit", title: "Metastatic and not well enough for FOLFIRINOX: a gemcitabine combination", tone: "discuss",
+  { id: "metastatic-less-fit", title: "Metastatic and not well enough for FOLFIRINOX: a gemcitabine combination", tone: "discuss", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Consider gemcitabine combination therapy for people who are not well enough to tolerate FOLFIRINOX.", source: NG85 },
       { text: "Paclitaxel as albumin-bound nanoparticles (nab‑paclitaxel) with gemcitabine is recommended as an option for untreated metastatic adenocarcinoma of the pancreas in adults, only if: other combination chemotherapies are unsuitable and they would otherwise have gemcitabine monotherapy and the company provides nab‑paclitaxel with the discount agreed in the patient access scheme.", source: TA476 },
     ],
-    meaning: "Gemcitabine with nab-paclitaxel (weekly for three weeks in four) or gemcitabine with capecitabine are the usual combinations here. NICE funds nab-paclitaxel on the NHS only when other combinations are unsuitable and gemcitabine alone would otherwise be given, which describes many people at this fitness level; the trade is hair loss and nerve damage against a longer control of the cancer than gemcitabine alone.",
+    meaning: "Ask which gemcitabine combination you could tolerate. NICE limits nab-paclitaxel with gemcitabine to people for whom other combinations are unsuitable and who would otherwise receive gemcitabine alone.",
     questions: ["Gemcitabine with nab-paclitaxel or with capecitabine, and what decides it?", "What would make you reduce the dose or stop?"],
     links: [LINKS.gemNab, LINKS.metastatic, LINKS.performance] },
 
-  { id: "metastatic-not-fit", title: "Metastatic and not well enough for combination chemotherapy: gemcitabine alone, or symptom control", tone: "refer",
+  { id: "metastatic-not-fit", title: "Metastatic and not well enough for combination chemotherapy: gemcitabine alone, or symptom control", tone: "refer", action: "refer",
     quotes: [
       { text: "Offer gemcitabine to people who are not well enough to tolerate combination chemotherapy.", source: NG85 },
       { text: "For people who can’t have surgery or other treatments you will have treatment to help control symptoms.", source: CRUK_DECISIONS },
@@ -187,7 +186,7 @@ const cards: ToolCard[] = [
     questions: ["What would gemcitabine alone add for me, and what would it cost me in side effects?", "If I choose symptom control, who looks after me and how often?"],
     links: [LINKS.gemcitabine, LINKS.palliative, LINKS.pain] },
 
-  { id: "unresectable-jaundice-stent", title: "Jaundice when the cancer cannot be removed: a metal stent, not a bypass operation", tone: "watch",
+  { id: "unresectable-jaundice-stent", title: "Jaundice when the cancer cannot be removed: a metal stent, not a bypass operation", tone: "watch", action: "supportive",
     quotes: [
       { text: "Offer endoscopically placed self-expanding metal stents rather than surgical biliary bypass to people with unresectable pancreatic cancer.", source: NG85 },
       { text: "You should start feeling better quickly, normally within a couple of days of having the stent put in.", source: PCUK_STENT },
@@ -197,7 +196,7 @@ const cards: ToolCard[] = [
     questions: ["When can chemotherapy start after the stent?", "What are the signs of a blocked or infected stent, and who do I ring at night?"],
     links: [LINKS.stenting] },
 
-  { id: "second-line", title: "If the first chemotherapy stops working: what NICE says about the next", tone: "info",
+  { id: "second-line", title: "If the first chemotherapy stops working: what NICE says about the next", tone: "info", action: "systemic", intensity: "intensive",
     quotes: [
       { text: "Consider oxaliplatin-based chemotherapy as second-line treatment for people who have not had first-line oxaliplatin.", source: NG85 },
       { text: "Consider gemcitabine-based chemotherapy as second-line treatment for people whose cancer has progressed after first-line FOLFIRINOX.", source: NG85 },
@@ -207,7 +206,7 @@ const cards: ToolCard[] = [
     questions: ["What would the next treatment be if this one stops working?", "Is daraxonrasib, or a trial of a RAS inhibitor, available to me?"],
     links: [LINKS.metastatic, LINKS.decisions] },
 
-  { id: "supportive-throughout", title: "Whatever the class: enzymes, pain relief and psychological support are part of the treatment", tone: "info",
+  { id: "supportive-throughout", title: "Whatever the class: enzymes, pain relief and psychological support are part of the treatment", tone: "info", action: "supportive",
     quotes: [
       { text: "Offer enteric-coated pancreatin for people with unresectable pancreatic cancer.", source: NG85 },
       { text: "Consider enteric-coated pancreatin before and after pancreatic cancer resection.", source: NG85 },
@@ -218,7 +217,7 @@ const cards: ToolCard[] = [
     questions: ["Should I be taking pancreatic enzymes now, and how much?", "Can I see the dietitian and, if I have pain, the pain or palliative care team this week?"],
     links: [LINKS.nutrition, LINKS.pain, LINKS.palliative] },
 
-  { id: "team", title: "The decision is made with you by the specialist pancreatic cancer team", tone: "info",
+  { id: "team", title: "The decision is made with you by the specialist pancreatic cancer team", tone: "info", action: "context",
     quotes: [
       { text: "A specialist pancreatic cancer multidisciplinary team should make a shared decision with the person about the care that is needed.", source: NG85 },
       { text: "For people with newly diagnosed pancreatic cancer who have not had a pancreatic protocol CT scan, offer a pancreatic protocol CT scan that includes the chest, abdomen and pelvis.", source: NG85 },
@@ -245,8 +244,7 @@ function decide(a: Answers): string[] {
     if (canHaveCombination) out.push("after-surgery-chemo");
     out.push("bypass-if-unresectable-at-surgery");
   } else if (a.stage === "borderline") {
-    out.push("borderline-chemo-first");
-    if (!fit) out.push("not-fit-for-surgery");
+    out.push(fit ? "borderline-chemo-first" : "not-fit-for-surgery");
     if (jaundice) out.push("jaundice-before-chemo-stent");
     if (canHaveCombination) out.push("after-surgery-chemo");
     out.push("bypass-if-unresectable-at-surgery");
@@ -292,7 +290,7 @@ export const pancreaticFirstTreatmentTool: DecisionTool = {
   ],
   notes: [
     "The aid covers the order of treatment NICE NG85 and the OnCo record set out at diagnosis; it does not cover which chemotherapy regimen suits you, radiotherapy details, targeted drugs for rare tumour changes, or trials, which are on the decisions page.",
-    "NICE NG85 was written in 2018 and places chemotherapy before surgery for resectable and borderline disease within clinical trials; UK practice for borderline disease has moved to chemotherapy first, and the OnCo record reflects that. Where the two differ the cards show both.",
+    "NICE NG85 says to consider treatment before surgery for resectable or borderline resectable disease only in a clinical trial. The OnCo summary describes other practice. Ask which guidance your team follows and whether you are well enough for the proposed treatment.",
     "The resectability class is a judgement made by a specialist team on a pancreas-protocol CT; the NCCN definitions the OnCo subtype records paraphrase are not quoted here because the NCCN text is behind a login.",
     "Nothing you enter is stored or sent anywhere.",
   ],

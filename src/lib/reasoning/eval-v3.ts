@@ -703,15 +703,21 @@ export function runV3Probes(ctx: ProbeContext): void {
     const report = Td.diffAllDecisionTools(g);
     L.check(report.unadapted.length === 0 && report.tools.length === CLASSIC_DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${CLASSIC_DECISION_TOOLS.length} hand-written tools (${report.unadapted.length} unadapted)`);
     L.check(report.vectors >= 1000, `only ${report.vectors} answer vectors enumerated`);
-    // Machine-catches real routing bugs across tools (gallbladder-polyp, bcc, incidental-gallbladder, breast-surgery, pancreatic).
+    // The original witnesses are regressions now. Keep exercising the detector with a deliberately
+    // broken copy: a symptom-driven operation and an unconditional discharge must never coexist.
     const byTool = new Map(report.tools.map(t => [t.toolId, t]));
-    const hasKind = (toolId: string, kind: Td.MismatchKind) => Boolean(byTool.get(toolId)?.mismatches.some(m => m.kind === kind));
-    L.check(hasKind("gallbladder-polyp", "contradictory-cards"), "gallbladder-polyp contradictory growth+discharge cards missed");
-    L.check(hasKind("gallbladder-polyp", "shown-ineligible"), "gallbladder-polyp shown-ineligible missed");
-    L.check(hasKind("bcc-low-risk-treatment", "shown-ineligible"), "bcc high-risk cream routing missed");
-    L.check(hasKind("incidental-gallbladder-cancer", "shown-ineligible"), "incidental-gallbladder T1b routing missed");
-    L.check(hasKind("breast-surgery-choice", "omitted-eligible"), "breast-surgery RT-omission routing missed");
-    L.check(hasKind("pancreatic-first-treatment", "shown-ineligible"), "pancreatic borderline unfit routing missed");
+    for (const id of ["gallbladder-polyp", "bcc-low-risk-treatment", "incidental-gallbladder-cancer", "breast-surgery-choice", "pancreatic-first-treatment"]) {
+      const result = byTool.get(id);
+      L.check(!!result && !result.mismatches.some(m => m.kind === "shown-ineligible" || m.kind === "contradictory-cards"), `${id}: incompatible routing`);
+    }
+    L.check(byTool.get("breast-surgery-choice")?.byKind["omitted-eligible"] === 0, "breast surgery option omitted");
+    L.check(byTool.get("bcc-low-risk-treatment")?.byKind["omitted-eligible"] === 0, "high-risk BCC option omitted");
+    const polyp = CLASSIC_DECISION_TOOLS.find(t => t.id === "gallbladder-polyp")!;
+    const broken = Td.diffToolAgainst({
+      graph: g, models: decisionModels, adapter: Td.TOOL_ADAPTERS[polyp.id]!,
+      tool: { ...polyp, decide: a => a.symptoms === "yes" ? ["symptoms", "no-follow-up"] : polyp.decide(a) },
+    });
+    L.check(broken.byKind["contradictory-cards"] > 0 && broken.byKind["shown-ineligible"] > 0, "injected discharge beside surgery escaped detection");
     L.note(`${report.tools.length} tools, ${report.vectors} vectors, ${report.mismatches} distinct mismatches (${report.vectorsWithMismatch} vectors with mismatch)`);
   });
 }

@@ -132,6 +132,7 @@ const NG151_CARDS = [
   "colorectal-adjuvant-chemotherapy#duration-choice", "colorectal-adjuvant-chemotherapy#follow-up",
   "colorectal-adjuvant-chemotherapy#no-oxaliplatin", "colorectal-adjuvant-chemotherapy#off-label-note",
   "colorectal-adjuvant-chemotherapy#rectal-after-chemoradiotherapy", "colorectal-adjuvant-chemotherapy#rectal-lars",
+  "colorectal-adjuvant-chemotherapy#rectal-off-label",
   "colorectal-adjuvant-chemotherapy#rectal-stage3-capox", "colorectal-adjuvant-chemotherapy#stage1-colon",
   "colorectal-adjuvant-chemotherapy#stage1-rectal", "colorectal-adjuvant-chemotherapy#stage2-no-recommendation",
   "colorectal-adjuvant-chemotherapy#stoma-information", "colorectal-adjuvant-chemotherapy#team",

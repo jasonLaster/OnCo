@@ -71,7 +71,7 @@ const LINKS = {
 };
 
 const cards: ToolCard[] = [
-  { id: "no-further-surgery", title: "Tis or T1a with a clear cystic duct margin: the operation already done is the treatment", tone: "stop",
+  { id: "no-further-surgery", title: "Tis or T1a with a clear cystic duct margin: the operation already done is the treatment", tone: "discuss", action: "omit-treatment", subject: "completion-surgery",
     quotes: [
       { text: "Patients with cancers confined to the mucosa (T1a or less) had 5-year survival rates of up to 100 per cent after cholecystectomy alone.", source: SOREIDE },
       { text: `Incidental T1a cancer at cholecystectomy: ${QUOTED_ROWS["Incidental T1a cancer at cholecystectomy"]}`, source: ROW_ESMO },
@@ -80,53 +80,54 @@ const cards: ToolCard[] = [
     questions: ["Has the whole gallbladder been examined, including the cystic duct margin, and were Rokitansky-Aschoff sinuses involved?", "Will my case go to the specialist hepatobiliary multidisciplinary meeting even though no further surgery is planned?", "What follow-up, if any, is suggested?"],
     links: [LINKS.simple, LINKS.tis, LINKS.subtype] },
 
-  { id: "early-margin-involved", title: "Tis or T1a with cancer at the cystic duct margin: the resection was not complete", tone: "refer",
+  { id: "early-margin-involved", title: "Tis or T1a with cancer at the cystic duct margin: the resection was not complete", tone: "refer", action: "refer",
     quotes: [
       { text: "Re-resection should include complete portal lymphadenectomy and bile duct resection only when needed to achieve a negative margin (R0) resection.", source: AHPBA },
       { text: "within high incidence areas, the assessment of routine gallbladder specimens should include the microscopic evaluation of a minimum of three sections and the cystic duct margin; specimens with dysplasia or proven cancer should be extensively sampled.", source: AHPBA },
     ],
-    meaning: "The consensus principle is a negative margin. Cancer or high-grade dysplasia at the cystic duct margin means the first operation left disease behind, so a hepatobiliary centre needs to consider re-excising the bile duct margin even though the tumour is early. This is a referral, not a settled plan.",
+    meaning: "Cancer at the cut edge needs specialist review. Ask whether further surgery is needed to obtain a clear margin.",
     questions: ["Is the margin truly involved, or is it dysplasia running to the edge?", "Would a bile duct margin re-excision be enough, or is a larger operation being considered?"],
     links: [LINKS.margin, LINKS.tis, LINKS.radical] },
 
-  { id: "early-margin-unknown", title: "Tis or T1a, margin not reported: ask for the cystic duct margin", tone: "discuss",
+  { id: "early-margin-unknown", title: "Tis or T1a, margin not reported: ask for the cystic duct margin", tone: "discuss", action: "discuss",
     quotes: [{ text: "within high incidence areas, the assessment of routine gallbladder specimens should include the microscopic evaluation of a minimum of three sections and the cystic duct margin; specimens with dysplasia or proven cancer should be extensively sampled.", source: AHPBA }],
-    meaning: "For an early cancer the margin is the one item that decides whether anything more is needed. The consensus asks pathologists to examine it and to sample a cancer-bearing specimen extensively; ask for the report to state it.",
+    meaning: "Ask whether the pathologist has checked the cystic duct margin and sampled the specimen extensively enough to confirm how deep the cancer goes.",
     questions: ["Can the pathologist report the cystic duct margin and, if needed, examine more of the specimen?"],
     links: [LINKS.margin, LINKS.subtype] },
 
-  { id: "re-resection", title: "T1b, T2 or T3: re-resection at a hepatobiliary centre is recommended", tone: "surgery",
+  { id: "re-resection", title: "T2 or T3 disease needs specialist staging and a fitness assessment before a second operation", tone: "discuss", action: "operate", subject: "completion-surgery",
     quotes: [
       { text: "Patients with T1b, T2 or T3 disease that is incidentally identified in a cholecystectomy specimen should undergo re-resection unless this is contraindicated by advanced disease or poor performance status.", source: AHPBA },
       { text: "For cancers invading the muscle layer of the gallbladder wall (T1b or above), reresection is recommended. The type, extent and timing of reresection remain controversial.", source: SOREIDE },
       { text: `Incidental T1b, T2 or T3 cancer, no disseminated disease: ${QUOTED_ROWS["Incidental T1b, T2 or T3 cancer, no disseminated disease"]}`, source: ROW_NCCN },
       { text: "Primary resection of patients with early T-stage (T1b-2) disease should include en bloc resection of adjacent liver parenchyma.", source: AHPBA },
     ],
-    meaning: "Once the tumour has reached the muscle layer or beyond, the consensus, the UK review and the NCCN-cited row all point the same way: a second operation removing the liver bed next to the gallbladder (segments IVb and V) with the portal lymph nodes, at a specialist centre, unless scans show the disease has spread or you are not fit for it. For T2 tumours the side of the gallbladder matters: see the T2a versus T2b page.",
+    meaning: "The consensus recommends a second operation if the cancer has not spread and you are fit enough. Ask the specialist team how much of the liver next to the gallbladder would need to be removed along with the portal lymph nodes.",
     questions: ["Which hepatobiliary centre will see me, and when is the multidisciplinary meeting?", "How much liver would be removed, and how many nodes does the team aim to retrieve?", "For a T2 tumour: was it on the liver side or the free side?"],
     links: [LINKS.radical, LINKS.segments, LINKS.t2, LINKS.subtype, LINKS.ukCentres] },
 
-  { id: "t1b-debate", title: "T1b in particular: the benefit of the second operation is contested", tone: "discuss",
+  { id: "t1b-debate", title: "T1b in particular: the benefit of the second operation is contested", tone: "discuss", action: "discuss",
     quotes: [
+      { text: "Patients with T1b, T2 or T3 disease that is incidentally identified in a cholecystectomy specimen should undergo re-resection unless this is contraindicated by advanced disease or poor performance status.", source: AHPBA },
       { text: "Five-year disease-specific survival 93.7 percent after simple cholecystectomy vs 95.5 percent after extended cholecystectomy (p=0.496) in 237 T1b patients.", source: KIM },
       { text: "The type, extent and timing of reresection remain controversial.", source: SOREIDE },
     ],
-    meaning: "Guidelines recommend re-resection from T1b, but the largest international T1b series found no difference in disease-specific survival between the simple operation and the extended one. Worth raising: it is a genuine choice, and the cancer page records the analyses on both sides.",
+    meaning: "The consensus recommends a second operation if you are fit enough and staging shows no advanced disease. The international T1b study found no clear difference in deaths from gallbladder cancer between the operations. It cannot prove they work equally well. Ask how the team weighs the benefit and risks for you.",
     questions: ["Given the T1b evidence, what does the team see as the gain from a second operation in my case, and what are its risks?"],
     links: [LINKS.subtype, LINKS.decisions] },
 
-  { id: "margin-involved", title: "Cancer at the cystic duct margin: the bile duct is resected to reach a clear margin", tone: "surgery",
+  { id: "margin-involved", title: "Cancer at the cystic duct margin needs specialist review", tone: "discuss", action: "operate",
     quotes: [{ text: "Re-resection should include complete portal lymphadenectomy and bile duct resection only when needed to achieve a negative margin (R0) resection.", source: AHPBA }],
-    meaning: "The bile duct is taken only when it has to be, and a positive cystic duct margin is the usual reason. Expect the second operation to include the extrahepatic bile duct with a new join between liver and bowel.",
+    meaning: "The team considers removing part of the bile duct only if that is needed to achieve a clear margin. Ask what the operation would involve in your case.",
     questions: ["Will the bile duct be removed, and what does that add to recovery?"],
     links: [LINKS.margin, LINKS.radical] },
 
-  { id: "margin-clear", title: "Cystic duct margin clear: the bile duct is usually left alone", tone: "info",
+  { id: "margin-clear", title: "Cystic duct margin clear: the bile duct is usually left alone", tone: "info", action: "context",
     quotes: [{ text: "Re-resection should include complete portal lymphadenectomy and bile duct resection only when needed to achieve a negative margin (R0) resection.", source: AHPBA }],
-    meaning: "With a clear margin the consensus does not add a bile duct resection; the second operation is the liver bed and the portal nodes.",
+    meaning: "If you have another operation, the consensus advises removing the bile duct only if needed to obtain a clear margin.",
     links: [LINKS.margin] },
 
-  { id: "margin-unknown", title: "Margin not reported: it decides whether the bile duct is resected", tone: "discuss",
+  { id: "margin-unknown", title: "Margin not reported: it decides whether the bile duct is resected", tone: "discuss", action: "discuss",
     quotes: [
       { text: "Re-resection should include complete portal lymphadenectomy and bile duct resection only when needed to achieve a negative margin (R0) resection.", source: AHPBA },
       { text: "within high incidence areas, the assessment of routine gallbladder specimens should include the microscopic evaluation of a minimum of three sections and the cystic duct margin; specimens with dysplasia or proven cancer should be extensively sampled.", source: AHPBA },
@@ -135,18 +136,18 @@ const cards: ToolCard[] = [
     questions: ["Can the cystic duct margin be reported, or the specimen reviewed by the specialist centre's pathologist?"],
     links: [LINKS.margin] },
 
-  { id: "timing", title: "Timing: the four-to-eight-week window and what has been found since", tone: "info",
+  { id: "timing", title: "Timing: the four-to-eight-week window and what has been found since", tone: "info", action: "context",
     quotes: [
       { text: "Patients who underwent reoperation between 4 and 8 weeks had the longest median overall survival (group B: 40.4 months) compared with those who underwent early (group A: 17.4 months) or late (group C: 22.4 months) reoperation (log-rank P = .03).", source: ETHUN },
       { text: "The optimal time interval for re-resection for incidentally discovered gallbladder cancer appears to be between 4 and 8 weeks after the initial cholecystectomy.", source: ETHUN },
       { text: "No difference in overall survival by timing: hazard ratio 1.29 (95 percent CI 0.79 to 2.10).", source: SELVAKUMAR },
       { text: "Observation time may be used for new cross-sectional imaging with CT and MRI.", source: SOREIDE },
     ],
-    meaning: "The widely quoted window comes from 207 US patients; a 2026 pooling of 2,067 patients found timing made no measurable difference. Read together: there is time for scans and referral, and completing the operation matters more than the exact week.",
+    meaning: "If the team recommends a second operation, ask when it should take place. One study found longer survival among people who had surgery at four to eight weeks. Other research found no clear difference by timing. These comparisons cannot establish the best week for you.",
     questions: ["When is the second operation likely to be, and what scans happen before it?"],
     links: [LINKS.ethun, LINKS.soreide, LINKS.subtype] },
 
-  { id: "staging", title: "What the staging before a second operation should include", tone: "info",
+  { id: "staging", title: "What the staging before a second operation should include", tone: "info", action: "context",
     quotes: [
       { text: "The minimum staging evaluation of patients with suspected or proven gallbladder cancer includes contrasted cross-sectional imaging and diagnostic laparoscopy.", source: AHPBA },
       { text: "Gallbladder cancers are PET-avid, and PET may detect residual disease and thus prevent unnecessary surgery.", source: SOREIDE },
@@ -158,27 +159,27 @@ const cards: ToolCard[] = [
     questions: ["Will I have a PET-CT, and will the team look at the aortocaval nodes?", "Is a staging laparoscopy planned, and why or why not for my stage?"],
     links: [LINKS.ct, LINKS.pet, LINKS.lap] },
 
-  { id: "lvi-present", title: "Lymphovascular or perineural invasion present: a marker the team weighs", tone: "discuss",
+  { id: "lvi-present", title: "Lymphovascular or perineural invasion present: a marker the team weighs", tone: "discuss", action: "discuss",
     quotes: [
       { text: "On multivariable analysis, T3-T4 stage, nodal disease, and perineural invasion predicted poorer DFS, while T3-T4 stage and nodal disease predicted worse OS.", source: CAPBIL_HPB },
       { text: "Risk of peritoneal carcinomatosis increases with each T category.", source: SOREIDE },
     ],
-    meaning: "Invasion of small vessels or nerves is a sign of more aggressive biology. In the UK series it predicted earlier recurrence after surgery. It does not change the re-resection rule, which turns on the T category, but the team will weigh it when discussing staging and treatment after surgery.",
+    meaning: "Ask the team which finding the pathologist saw. The UK study linked invasion around nerves with earlier recurrence. That finding does not establish the same risk for invasion of vessels alone.",
     questions: ["Does perineural or lymphovascular invasion change what you advise for me, for surgery or for chemotherapy afterwards?"],
     links: [LINKS.lvi, LINKS.pni, LINKS.capbil] },
 
-  { id: "lvi-absent", title: "No lymphovascular or perineural invasion reported", tone: "info",
+  { id: "lvi-absent", title: "No lymphovascular or perineural invasion reported", tone: "info", action: "context",
     quotes: [{ text: "On multivariable analysis, T3-T4 stage, nodal disease, and perineural invasion predicted poorer DFS, while T3-T4 stage and nodal disease predicted worse OS.", source: CAPBIL_HPB }],
     meaning: "One fewer adverse feature. The recommendations above rest on the T category and the margin and do not change.",
     links: [LINKS.lvi, LINKS.pni] },
 
-  { id: "lvi-unknown", title: "Invasion not reported: it is on the standard pathology dataset", tone: "discuss",
+  { id: "lvi-unknown", title: "Invasion not reported: it is on the standard pathology dataset", tone: "discuss", action: "discuss",
     quotes: [{ text: "On multivariable analysis, T3-T4 stage, nodal disease, and perineural invasion predicted poorer DFS, while T3-T4 stage and nodal disease predicted worse OS.", source: CAPBIL_HPB }],
     meaning: "Ask whether the pathologist recorded lymphovascular and perineural invasion; the UK series found perineural invasion predicted earlier recurrence, and the specialist team will want it.",
     questions: ["Were lymphovascular and perineural invasion assessed?"],
     links: [LINKS.lvi, LINKS.pni] },
 
-  { id: "perforated", title: "The gallbladder was perforated or bile spilled: a higher risk of spread, port sites not routinely excised", tone: "discuss",
+  { id: "perforated", title: "The gallbladder was perforated or bile spilled: a higher risk of spread, port sites not routinely excised", tone: "discuss", action: "discuss",
     quotes: [
       { text: "Perforation at initial surgery had a higher risk of disease dissemination.", source: SOREIDE },
       { text: "The incidence of port-site metastases is about 10 per cent. Routine resection of port sites has no effect on survival.", source: SOREIDE },
@@ -187,7 +188,7 @@ const cards: ToolCard[] = [
     questions: ["Does the spillage change the staging scans or the timing?", "Will the port sites be examined or excised?"],
     links: [LINKS.portSite, LINKS.subtype] },
 
-  { id: "intact", title: "Removed intact: the lower-risk situation", tone: "info",
+  { id: "intact", title: "Removed intact: the lower-risk situation", tone: "info", action: "context",
     quotes: [
       { text: "Perforation at initial surgery had a higher risk of disease dissemination.", source: SOREIDE },
       { text: "The incidence of port-site metastases is about 10 per cent. Routine resection of port sites has no effect on survival.", source: SOREIDE },
@@ -195,13 +196,13 @@ const cards: ToolCard[] = [
     meaning: "An intact specimen, with or without a retrieval bag, avoids the added risk that perforation carries. Port-site metastases are still described and the sites are watched rather than routinely removed.",
     links: [LINKS.portSite] },
 
-  { id: "spill-unknown", title: "Not stated: the operation note should say", tone: "discuss",
+  { id: "spill-unknown", title: "Not stated: the operation note should say", tone: "discuss", action: "discuss",
     quotes: [{ text: "Perforation at initial surgery had a higher risk of disease dissemination.", source: SOREIDE }],
     meaning: "Whether the gallbladder was opened or spilled during the first operation is on the operation note; ask for it, because it changes how the team reads the staging scans.",
     questions: ["Does the operation note record perforation, bile spillage or a retrieval bag?"],
     links: [LINKS.portSite] },
 
-  { id: "adjuvant", title: "After the second operation: chemotherapy, and what the UK series found", tone: "info",
+  { id: "adjuvant", title: "After the second operation: chemotherapy, and what the UK series found", tone: "info", action: "context",
     quotes: [
       { text: `After resection (any stage from T1b, or node-positive): ${QUOTED_ROWS["After resection (any stage from T1b, or node-positive)"]}`, source: ROW_BILCAP },
       { text: "Following R0 resection of T2-4 disease in N1 gallbladder cancer, patients should be considered for adjuvant systemic chemotherapy and/or chemoradiotherapy.", source: AHPBA },
@@ -209,11 +210,11 @@ const cards: ToolCard[] = [
       { text: "Propensity score-matched analysis demonstrated no significant benefit in DFS or OS among patients who received adjuvant therapy compared with those who did not.", source: CAPBIL_HPB },
       { text: "Adjuvant chemotherapy is poorly documented and probably underused.", source: SOREIDE },
     ],
-    meaning: "Six months of capecitabine tablets is the standard offered after surgery in the UK, on the BILCAP trial. The two UK CAPBIL papers read differently: patients who completed chemotherapy did better in the incidental-cancer cohort, but a matched analysis of all operated patients showed no benefit. Ask how the team reads that for you.",
+    meaning: "After definitive surgery for T2 or T3 disease, ask whether you have recovered enough to consider capecitabine. The UK studies compared different groups. People able to complete treatment may already have been healthier, so the comparison cannot show how much treatment would help you.",
     questions: ["Will capecitabine be offered after the operation, and for how long?", "Is there a trial that I could join?"],
     links: [LINKS.bilcap, LINKS.capecitabine, LINKS.ukFunding] },
 
-  { id: "uk-pathway", title: "In the UK: the specialist HPB team, and what happened to patients like you", tone: "refer",
+  { id: "uk-pathway", title: "In the UK: the specialist HPB team, and what happened to patients like you", tone: "refer", action: "refer",
     quotes: [
       { text: "Of the 193 patients (67.7%) who underwent liver resection, most (97.9%) underwent segment 4B/5 resection. Patients with incidental GBC who underwent liver resection had significantly improved DFS (51 versus 15 months, P < 0.001) and OS (72 versus 26 months, P < 0.001) compared with those who did not.", source: CAPBIL_BJS },
       { text: "On multivariable analysis, nodal metastases were independently associated with poorer DFS (HR 2.04 (95% c.i. 1.30 to 3.20), P = 0.002), while advanced tumour (T3-T4) stage (HR 1.70 (95% c.i. 1.04 to 2.77), P = 0.034) and nodal metastases (HR 2.15 (95% c.i. 1.33 to 3.48), P = 0.002) predicted poorer OS.", source: CAPBIL_BJS },
@@ -229,14 +230,13 @@ function decide(a: Answers): string[] {
   if (early) {
     out.push(a.margin === "clear" ? "no-further-surgery" : a.margin === "involved" ? "early-margin-involved" : "early-margin-unknown");
   } else {
-    out.push("re-resection");
-    if (a.t === "t1b") out.push("t1b-debate");
+    out.push(a.t === "t1b" ? "t1b-debate" : "re-resection");
     out.push(a.margin === "involved" ? "margin-involved" : a.margin === "clear" ? "margin-clear" : "margin-unknown");
     out.push("timing", "staging");
   }
   out.push(a.lvi === "present" ? "lvi-present" : a.lvi === "absent" ? "lvi-absent" : "lvi-unknown");
   out.push(a.spill === "perforated" ? "perforated" : a.spill === "unknown" ? "spill-unknown" : "intact");
-  if (!early) out.push("adjuvant");
+  if (a.t === "t2" || a.t === "t3") out.push("adjuvant");
   out.push("uk-pathway");
   return out;
 }
@@ -255,11 +255,11 @@ export const incidentalGallbladderCancerTool: DecisionTool = {
   inputs: [
     { id: "t", label: "T category on the pathology report", hint: "How deep the tumour went: Tis lining only; T1a connective tissue under the lining; T1b muscle layer; T2 beyond the muscle but within the gallbladder; T3 through the outer wall or into the liver.", icon: "layers",
       options: [{ value: "tis", label: "Tis" }, { value: "t1a", label: "T1a" }, { value: "t1b", label: "T1b" }, { value: "t2", label: "T2" }, { value: "t3", label: "T3" }] },
-    { id: "margin", label: "Cystic duct margin", hint: "The cut end of the duct that joined the gallbladder to the main bile duct.", icon: "margin",
+    { id: "margin", unknownValue: "unknown", label: "Cystic duct margin", hint: "The cut end of the duct that joined the gallbladder to the main bile duct.", icon: "margin",
       options: [{ value: "clear", label: "Clear (negative)" }, { value: "involved", label: "Involved (positive)" }, { value: "unknown", label: "Not stated" }] },
-    { id: "lvi", label: "Lymphovascular or perineural invasion", icon: "vessel",
+    { id: "lvi", unknownValue: "unknown", label: "Lymphovascular or perineural invasion", icon: "vessel",
       options: [{ value: "absent", label: "Absent" }, { value: "present", label: "Present" }, { value: "unknown", label: "Not stated" }] },
-    { id: "spill", label: "At the operation, the gallbladder was", hint: "From the operation note.", icon: "bag",
+    { id: "spill", unknownValue: "unknown", label: "At the operation, the gallbladder was", hint: "From the operation note.", icon: "bag",
       options: [{ value: "intact", label: "Removed intact" }, { value: "bag", label: "Removed intact in a retrieval bag" }, { value: "perforated", label: "Perforated, or bile spilled" }, { value: "unknown", label: "Not stated" }] },
   ],
   cards,

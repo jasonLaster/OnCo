@@ -57,32 +57,32 @@ const cards: ToolCard[] = [
   {
     id: "risk-unknown",
     title: "First find out your Cambridge Prognostic Group: it is the number this whole decision runs on",
-    tone: "info",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Urological cancer MDTs should assign a risk category (see table 1) to all people with newly diagnosed localised or locally advanced prostate cancer.", source: NG131 },
       { text: "Gleason score 6 (grade group 1) and prostate-specific antigen (PSA) less than 10 microgram/litre and Stages T1-T2", source: NG131, grade: "Cambridge Prognostic Group 1" },
       { text: "Two or more of: Gleason score 8 (grade group 4), PSA more than 20 microgram/litre, Stage T3 or Gleason score 9 to 10 (grade group 5) or Stage T4", source: NG131, grade: "Cambridge Prognostic Group 5" },
     ],
-    meaning: "NICE writes a separate recommendation for each of the five Cambridge Prognostic Groups, so until you know which one you are in, nobody can tell you what is on offer. The group is worked out from three things you can ask for by name: your Gleason score or grade group, your PSA, and the T stage. If you were given a risk band rather than a number, CPG 1 is low risk, CPG 2 and 3 are intermediate, and CPG 4 and 5 are high. Ask for all three numbers in writing, and ask which CPG they add up to.",
+    meaning: "Ask your team to confirm your Cambridge Prognostic Group using your grade, PSA and T stage. An older risk band alone may put you in the wrong group.",
     questions: ["What is my Cambridge Prognostic Group, and which of the three numbers put me there?", "What is my Gleason score or grade group, my PSA, and my T stage?", "What percentage of my cancer is Gleason pattern 4, and does the report mention intraductal or cribriform carcinoma?", "Has my case been through the urology multidisciplinary team yet?"],
     links: [LINKS.grade, LINKS.psa, LINKS.mdt],
   },
   {
     id: "cpg1-active-surveillance",
-    title: "CPG 1: NICE offers active surveillance first, and treatment only if you would rather not wait",
-    tone: "watch",
+    title: "CPG 1 usually starts with active surveillance if it is suitable and acceptable to you",
+    tone: "watch", action: "surveil", intensity: "low",
     quotes: [
       { text: "For people with CPG 1 localised prostate cancer: offer active surveillance; consider radical prostatectomy or radical radiotherapy if active surveillance is not suitable or acceptable to the person.", source: NG131 },
       { text: "This is part of a 'curative' strategy and is aimed at people with localised prostate cancer for whom radical treatments are suitable, keeping them within a 'window of curability' whereby only those whose tumours are showing signs of progressing, or those with a preference for intervention are considered for radical treatment.", source: NG131, grade: "NICE's definition of active surveillance" },
     ],
-    meaning: "For the lowest-risk group, monitoring is the recommended treatment, not a way of putting treatment off. NICE's own definition is explicit that it is part of a curative strategy: you stay inside the window where cure is still possible, and you move to surgery or radiotherapy if the cancer shows signs of progressing or if you decide you would rather be treated. That decision stays yours the whole way through.",
+    meaning: "NICE offers active surveillance first. If it is unsuitable or you do not want it, discuss surgery or radiotherapy. Surveillance also keeps treatment aimed at cure available if the cancer progresses.",
     questions: ["If I choose active surveillance, what exactly would trigger a move to treatment?", "If I change my mind in a year with nothing having changed, can I still have surgery or radiotherapy?", "How many men in this clinic on surveillance end up having treatment, and after how long?"],
     links: [LINKS.surveillance, LINKS.psa, LINKS.protect],
   },
   {
     id: "cpg2-three-way-choice",
     title: "CPG 2: NICE offers a choice between all three, in those words",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "For people with CPG 2 localised prostate cancer, offer a choice between active surveillance, radical prostatectomy or radical radiotherapy if radical treatment is suitable.", source: NG131 },
       { text: "When discussing treatment options with people with CPG 1, 2 and 3 localised prostate cancer, use box 2 to discuss the benefits and harms with them and refer to the NICE guideline on shared decision making.", source: NG131 },
@@ -94,7 +94,7 @@ const cards: ToolCard[] = [
   {
     id: "cpg3-radical-first",
     title: "CPG 3: NICE offers surgery or radiotherapy, and keeps surveillance open if you choose not to be treated now",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "For people with CPG 3 localised prostate cancer: offer radical prostatectomy or radical radiotherapy and consider active surveillance (in line with recommendation 1.3.14) for people who choose not to have immediate radical treatment.", source: NG131 },
       { text: "If a person wishes to move from active surveillance to radical treatment at any stage in their care, make a shared decision to do so based on the person's preferences, comorbidities and life expectancy.", source: NG131 },
@@ -106,20 +106,20 @@ const cards: ToolCard[] = [
   {
     id: "cpg4-5-no-surveillance",
     title: "CPG 4 and 5: surveillance is not offered, and the aim is long-term control",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Do not offer active surveillance to people with CPG 4 and 5 localised and locally advanced prostate cancer.", source: NG131 },
       { text: "Offer radical prostatectomy or radical radiotherapy to people with CPG 4 and 5 localised and locally advanced prostate cancer when it is likely the person's cancer can be controlled in the long term.", source: NG131 },
       { text: "Do not offer brachytherapy alone to people with CPG 4 and 5 localised or locally advanced prostate cancer.", source: NG131 },
     ],
-    meaning: "For the two highest-risk groups NICE closes off monitoring in a single negative recommendation, and closes off brachytherapy on its own. What remains is surgery or radiotherapy, with the condition attached that long-term control has to look likely. Box 2 and its numbers were drawn from a trial of CPG 1 to 3 disease, so the trade-offs below are a guide to what treatment costs rather than a description of your risk.",
+    meaning: "For the two highest-risk groups NICE closes off monitoring in a single negative recommendation, and closes off brachytherapy on its own. What remains is surgery or radiotherapy, with the condition attached that long-term control has to look likely. The pooled trial numbers in NICE box 2 cannot tell you the balance of benefits and harms specifically for CPG 4 or 5.",
     questions: ["What is the aim here: cure, or long-term control?", "If I have radiotherapy, how long would the hormone therapy last and why that long?", "Would I be assessed by both a surgeon and an oncologist before this is decided?"],
     links: [LINKS.robotic, LINKS.hypo, LINKS.brachy, LINKS.mdt],
   },
   {
     id: "not-suitable-watchful-waiting",
     title: "If radical treatment is not on the table: watchful waiting is a different thing from active surveillance",
-    tone: "watch",
+    tone: "watch", action: "surveil",
     quotes: [
       { text: "This is part of a strategy for 'controlling' rather than 'curing' prostate cancer and is aimed at people with localised prostate cancer who do not ever wish to have curative treatment, or it is not suitable for them. Instead, it involves the deferred use of hormone therapy. Watchful waiting avoids the use of surgery or radiation, but implies that curative treatment will not be attempted.", source: NG131, grade: "NICE's definition of watchful waiting" },
       { text: "Follow up people with prostate cancer who have chosen a watchful waiting regimen with no curative intent in primary care only if protocols for this have been agreed between the local urological cancer MDT and the relevant primary care organisation(s). Measure their PSA at least once a year.", source: NG131 },
@@ -132,21 +132,21 @@ const cards: ToolCard[] = [
   {
     id: "protect-survival",
     title: "What the three options did to survival and to spread: NICE's own numbers",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "The evidence does not show a difference in the number of deaths from prostate cancer among people offered active surveillance, prostatectomy or radical radiotherapy. People who had not died of prostate cancer were: 98 out of 100 patients offered active surveillance, 99 out of 100 patients offered radical prostatectomy, 99 out of 100 patients offered radical radiotherapy.", source: NG131, grade: "NG131 box 2, at 10 years" },
       { text: "There is good evidence that both prostatectomy and radiotherapy reduce disease progression compared with active surveillance. Signs of disease progression were reported in: 21 out of 100 patients offered active surveillance, 8 out of 100 patients offered radical prostatectomy, 8 out of 100 patients offered radical radiotherapy.", source: NG131, grade: "NG131 box 2, at 10 years" },
       { text: "Death from prostate cancer occurred in 45 men (2.7%): 17 (3.1%) in the active-monitoring group, 12 (2.2%) in the prostatectomy group, and 16 (2.9%) in the radiotherapy group (P = 0.53 for the overall comparison).", source: PROTECT_15Y, grade: "ProtecT, 1,643 men, median 15 years" },
       { text: "Metastases developed in 51 men (9.4%) in the active-monitoring group, in 26 (4.7%) in the prostatectomy group, and in 27 (5.0%) in the radiotherapy group.", source: PROTECT_15Y, grade: "ProtecT, 1,643 men, median 15 years" },
     ],
-    meaning: "This is the finding the rest of the decision hangs on. Fifteen years after 1,643 UK men were randomly assigned to monitoring, surgery or radiotherapy, the number who had died of prostate cancer was about 3 in 100 in every group, and the difference between the groups was not statistically significant. What treatment did change was spread and progression: metastases were roughly twice as common in the monitoring group, and by 15 years about a quarter of that group had clinical progression against about a tenth of each treated group. NICE's box above counts the same thing at 10 years and gives 21, 8 and 8 out of 100. These are figures for a trial population, not a prediction about you.",
-    questions: ["How close is my cancer to the men in that trial: my PSA, grade and stage against theirs?", "If treatment does not change my chance of dying of this, what am I buying with it?", "What is my personal risk of the cancer spreading if I am monitored?"],
+    meaning: "This is the finding the rest of the decision hangs on. Fifteen years after 1,643 UK men were randomly assigned to monitoring, surgery or radiotherapy, the number who had died of prostate cancer was about 3 in 100 in every group, and the difference between the groups was not statistically significant. What treatment did change was spread and progression: metastases were roughly twice as common in the monitoring group, and by 15 years about a quarter of that group had clinical progression against about a tenth of each treated group. NICE's box above counts the same thing at 10 years and gives 21, 8 and 8 out of 100. The difference in deaths was too uncertain to establish equal survival. The trial used active monitoring, which differs from current MRI-based surveillance.",
+    questions: ["How close is my cancer to the men in that trial: my PSA, grade and stage against theirs?", "How certain are the survival estimates for my group?", "What is my personal risk of the cancer spreading if I am monitored?"],
     links: [LINKS.protect, LINKS.surveillance],
   },
   {
     id: "protect-urinary",
     title: "Continence: surgery is the option that leaks, and it does not fully recover",
-    tone: "discuss",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "At 6 months, moderate to severe urinary incontinence problems were reported in: 4 out of 100 patients offered active surveillance, 19 out of 100 patients offered radical prostatectomy, 6 out of 100 patients offered radical radiotherapy. At 6 years, moderate to severe urinary incontinence problems were reported in: 8 out of 100 patients offered active surveillance, 13 out of 100 patients offered radical prostatectomy, 5 out of 100 patients offered radical radiotherapy.", source: NG131, grade: "NG131 box 2" },
       { text: "The rate of use of absorbent pads increased from 1% at baseline to 46% at 6 months in the prostatectomy group, as compared with 4% at 6 months in the active-monitoring group and 5% at 6 months in the radiotherapy group. By year 6, 17% of men in the prostatectomy group were using pads, as compared with 8% in the active-monitoring group and 4% in the radiotherapy group.", source: PROTECT_PRO, grade: "ProtecT patient-reported outcomes" },
@@ -158,35 +158,35 @@ const cards: ToolCard[] = [
   },
   {
     id: "protect-sexual",
-    title: "Erections: surgery is worst, radiotherapy is worse than monitoring, and all three decline with time",
-    tone: "discuss",
+    title: "Erection problems changed with time in all three groups",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "At 6 months, moderate or severe problems with erectile dysfunction were reported in: 29 out of 100 patients offered active surveillance, 66 out of 100 patients offered radical prostatectomy, 48 out of 100 patients offered radical radiotherapy. At 6 years, moderate or severe problems with erectile dysfunction were reported in: 40 out of 100 patients offered active surveillance, 50 out of 100 patients offered radical prostatectomy, 36 out of 100 patients offered radical radiotherapy.", source: NG131, grade: "NG131 box 2" },
       { text: "At baseline, 67% of men reported erections firm enough for intercourse, but by 6 months this rate fell to 52% in the active-monitoring group, to 22% in the radiotherapy group, and to 12% in the prostatectomy group.", source: PROTECT_PRO, grade: "ProtecT patient-reported outcomes" },
       { text: "In the prostatectomy group, 18% reported erections sufficient for intercourse at 7 years, compared with 30% in the active monitoring and 27% in the radiotherapy groups; all converged to low levels of potency by year 12.", source: PROTECT_PRO12, grade: "ProtecT, years 7 to 12" },
       { text: "Before radical treatment, explain to people and, if they wish, their partner, that radical treatment for prostate cancer will result in an alteration of sexual experience, and may result in loss of sexual function.", source: NG131 },
     ],
-    meaning: "Two thirds of the men in this trial could get an erection firm enough for sex before anything was done. Six months later that was one in eight after surgery, one in five after radiotherapy and half in the monitoring group. Surgery is the hardest hit and recovers only partly; radiotherapy hits later and then holds steady; monitoring declines with age. By twelve years all three groups had converged at a low level, which is the part men are rarely told. Nothing here is a reason to avoid treatment, but it is the reason to ask about erectile dysfunction services before the operation rather than a year after it.",
+    meaning: "At six months, moderate or severe problems were most common after surgery and more common after radiotherapy than with monitoring. At six years, fewer reported these problems with radiotherapy than with monitoring. The trial also asked separately about erections firm enough for intercourse. Ask your team about support before treatment.",
     questions: ["Would this be nerve-sparing surgery, and how likely is that to be possible in my case?", "Can I be referred to the erectile dysfunction clinic before treatment rather than afterwards?", "What can I use, and from when: tablets, a vacuum pump, injections?"],
     links: [LINKS.robotic, LINKS.hypo, LINKS.protect],
   },
   {
     id: "protect-bowel",
-    title: "Bowels: the one place radiotherapy is worse, and it keeps getting slowly worse",
-    tone: "discuss",
+    title: "Bowel symptoms after radiotherapy in ProtecT",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "At 6 months, moderate to severe impact of bowel habits on quality of life was reported in: 3 out of 100 patients offered active surveillance, 3 out of 100 patients offered radical prostatectomy, 10 out of 100 patients offered radical radiotherapy.", source: NG131, grade: "NG131 box 2" },
       { text: "Fecal leakage affected 12% in the radiotherapy group compared with 6% in the other groups by year 12.", source: PROTECT_PRO12, grade: "ProtecT, years 7 to 12" },
       { text: "Explain to people that there is a small increase in the risk of colorectal cancer after radical external beam radiotherapy for prostate cancer.", source: NG131 },
     ],
-    meaning: "Radiotherapy passes through the front wall of the rectum, and the bowel is where its cost shows. The effect is worst in the first six months and settles, but faecal leakage climbs slowly afterwards: by year twelve it affected one man in eight in the radiotherapy group against one in sixteen in the others. NICE also asks that you are told, in plain terms, about the small increase in bowel cancer risk afterwards. Bleeding from the back passage after prostate radiotherapy is always worth reporting rather than assuming.",
+    meaning: "At six months bowel problems affected quality of life more often with radiotherapy. At twelve years more people in that group reported leakage. These are different measures, so they cannot show a steady worsening. Ask who to contact about bowel problems or bleeding.",
     questions: ["What would the bowel side effects be in the first weeks, and what is offered for them?", "Am I being offered a rectal spacer or any technique to keep the dose off the bowel?", "Who do I tell if I am bleeding from the back passage years later?"],
     links: [LINKS.hypo, LINKS.brachy, LINKS.sbrt],
   },
   {
     id: "radiotherapy-schedule",
     title: "If you choose radiotherapy: the schedule NICE names, and the brachytherapy boost",
-    tone: "info",
+    tone: "info", action: "context",
     quotes: [
       { text: "For people having radical external beam radiotherapy for localised prostate cancer: offer hypofractionated radiotherapy (60 Gy in 20 fractions) using image-guided intensity modulated radiation therapy (IMRT), unless contraindicated or offer conventional radiotherapy (74 Gy in 37 fractions) to people who cannot have hypofractionated radiotherapy.", source: NG131 },
       { text: "Consider brachytherapy in combination with external beam radiotherapy for people with CPG 2, 3, 4 and 5 localised or locally advanced prostate cancer.", source: NG131 },
@@ -198,7 +198,7 @@ const cards: ToolCard[] = [
   {
     id: "adt-with-radiotherapy",
     title: "Radiotherapy comes with hormone therapy, and the length is a decision of its own",
-    tone: "discuss",
+    tone: "discuss", action: "systemic",
     quotes: [
       { text: "Offer people with CPG 2, 3, 4 and 5 localised or locally advanced prostate cancer a combination of radical radiotherapy and androgen deprivation therapy, rather than radical radiotherapy or androgen deprivation therapy alone.", source: NG131 },
       { text: "Offer people with CPG 2, 3, 4 and 5 localised or locally advanced prostate cancer 6 months of androgen deprivation therapy before, during or after radical external beam radiotherapy.", source: NG131 },
@@ -211,34 +211,34 @@ const cards: ToolCard[] = [
   {
     id: "surveillance-protocol",
     title: "What active surveillance actually involves: the NICE protocol, test by test",
-    tone: "watch",
+    tone: "watch", action: "surveil", intensity: "low",
     quotes: [
       { text: "Offer multiparametric MRI to people having active surveillance who have not had an MRI previously. If the MRI results do not agree with the biopsy findings, offer a new MRI-influenced biopsy.", source: NG131 },
       { text: "Year 1 of active surveillance: every 3 to 4 months: measure prostate-specific antigen (PSA); throughout active surveillance: monitor PSA kinetics; at 12 months: digital rectal examination (DRE); at 12 to 18 months: multiparametric MRI.", source: NG131, grade: "NG131 table 2" },
       { text: "Year 2 and every year thereafter until active surveillance ends: every 6 months: measure PSA; throughout active surveillance: monitor PSA kinetics; every 12 months: DRE.", source: NG131, grade: "NG131 table 2" },
       { text: "Offer radical treatment to people with localised prostate cancer who had chosen an active surveillance regimen and who now have evidence of disease progression.", source: NG131 },
     ],
-    meaning: "Surveillance is a timetable, not a shrug. In the first year it is a PSA every three or four months, a rectal examination at twelve months and an MRI at twelve to eighteen months; after that it is a PSA every six months and an examination every year, with an MRI or a repeat biopsy whenever anything changes. Knowing the timetable is the difference between being monitored and being forgotten, so ask for it in writing and ask who books the appointments.",
+    meaning: "NICE gives a schedule to consider with your team. Ask when your PSA tests, examinations and MRI scans are due, who will arrange them and what changes would prompt reassessment or a further biopsy.",
     questions: ["Can I have the surveillance timetable in writing, with who books each test?", "What PSA rise or MRI change would make you recommend treatment?", "Who do I ring if an appointment does not arrive?"],
     links: [LINKS.surveillance, LINKS.psa, LINKS.mri],
   },
   {
     id: "docetaxel-high-risk",
-    title: "High-risk disease starting long-term hormone therapy: the docetaxel conversation",
-    tone: "discuss",
+    title: "Check the separate criteria for discussing docetaxel",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Discuss the option of docetaxel chemotherapy with people who have newly diagnosed non-metastatic prostate cancer who: are starting long-term androgen deprivation therapy and have no significant comorbidities and have high-risk disease, as shown by: T3/T4 staging or Gleason score 8 to 10 or PSA greater than 40 microgram/litre.", source: NG131 },
       { text: "In a large UK randomised trial, 80 out of 100 people with high-risk disease who did not receive docetaxel were still alive after 5 years compared with 84 out of 100 people who did. However, this difference could be because of chance.", source: NG131, grade: "NG131 box 3" },
       { text: "15 out of 100 people who took docetaxel developed febrile neutropenia (that is, they got a fever because the chemotherapy had reduced their white blood cells' ability to fight infection). 1 out of 100 people who took docetaxel died because of infections that, in the opinion of the investigators, they might not have developed if they had not received docetaxel.", source: NG131, grade: "NG131 box 3" },
     ],
-    meaning: "For high-risk disease that has not spread, six cycles of chemotherapy can be added to the hormone therapy. NICE is unusually candid about what is known: chemotherapy clearly delays progression by about a year, the survival difference of four in a hundred at five years might be chance, and fifteen in a hundred get a fever from a low white count, with one in a hundred dying of an infection they might not otherwise have had. That is a real decision with real numbers on both sides, and it belongs to you.",
+    meaning: "CPG 4 or 5 alone does not decide this. NICE advises a discussion for newly diagnosed disease without distant spread if you are starting long-term hormone therapy, have no significant other illnesses and have T3 or T4 disease, a Gleason score of 8 to 10 or PSA above 40. Ask about the uncertain survival benefit and the risk of serious infection.",
     questions: ["Do I meet NICE's criteria for the docetaxel discussion: T3 or T4, Gleason 8 to 10, or PSA above 40?", "What would six cycles mean for my work and my life over those four months?", "What is the plan if I get a fever, and what number do I ring?"],
     links: [LINKS.docetaxel, LINKS.mdt],
   },
   {
     id: "warned-before-treatment",
     title: "What NICE says you must be told before you consent, and who has to see you",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Tell people with prostate cancer and their partners or carers about the effects of prostate cancer and the treatment options on their: sexual function, physical appearance, continence, other aspects of masculinity. Support people and their partners or carers in making treatment decisions, taking into account the effects on quality of life as well as survival.", source: NG131 },
       { text: "People with prostate cancer who are candidates for radical treatment should have the opportunity to discuss the range of treatment modalities and their serious side effects in relation to their treatment options with a specialist surgical oncologist and a specialist clinical oncologist.", source: NG131 },
@@ -252,7 +252,7 @@ const cards: ToolCard[] = [
   {
     id: "hifu-cryotherapy",
     title: "HIFU and cryotherapy: NICE says not outside a trial, and why",
-    tone: "stop",
+    tone: "discuss", action: "omit-treatment", subject: "focal-therapy",
     quotes: [
       { text: "Do not offer high-intensity focused ultrasound and cryotherapy to people with localised prostate cancer, other than in the context of controlled clinical trials comparing their use with established interventions.", source: NG131 },
       { text: "Because there was a lack of evidence on quality-of-life benefits and long-term survival, these interventions are not recommended in this guideline.", source: NG131 },
@@ -265,7 +265,7 @@ const cards: ToolCard[] = [
   {
     id: "continence-services",
     title: "If continence is what worries you most: what exists, and when to ask",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Ensure that people with prostate cancer who have troublesome urinary symptoms after treatment have access to specialist continence services for assessment, diagnosis and conservative treatment. This could include coping strategies, pelvic floor muscle re-education, bladder retraining and pharmacotherapy.", source: NG131 },
       { text: "Refer people with prostate cancer who have intractable stress incontinence to a specialist surgeon for consideration of an artificial urinary sphincter.", source: NG131 },
@@ -279,7 +279,7 @@ const cards: ToolCard[] = [
   {
     id: "sexual-services",
     title: "If sexual function is what worries you most: what exists, and when to ask",
-    tone: "refer",
+    tone: "refer", action: "refer",
     quotes: [
       { text: "Offer people who have had radical treatment for prostate cancer access to specialist erectile dysfunction services.", source: NG131 },
       { text: "Offer people with prostate cancer who experience loss of erectile function phosphodiesterase type 5 (PDE5) inhibitors to improve their chance of spontaneous erections.", source: NG131 },
@@ -293,7 +293,7 @@ const cards: ToolCard[] = [
   {
     id: "progression-and-follow-up",
     title: "If stopping the cancer is what worries you most: what follow-up looks like and what a rising PSA means",
-    tone: "watch",
+    tone: "watch", action: "surveil",
     quotes: [
       { text: "Check PSA levels for all people with prostate cancer who are having radical treatment no earlier than 6 weeks after treatment, at least every 6 months for the first 2 years, and then at least once a year after that.", source: NG131 },
       { text: "Take into account that biochemical relapse (a rising PSA) alone should not mean an immediate change in treatment is needed.", source: NG131 },
@@ -307,7 +307,7 @@ const cards: ToolCard[] = [
   {
     id: "decision-aid-and-nomograms",
     title: "If you cannot decide: NICE says the clinic should be using a decision aid with you",
-    tone: "info",
+    tone: "discuss", action: "discuss",
     quotes: [
       { text: "Use an up-to-date decision aid in all urological cancer multidisciplinary teams (MDTs). Healthcare professionals trained in its use should offer it to people with localised prostate cancer when making treatment decisions.", source: NG131 },
       { text: "Use nomograms together with people with prostate cancer to help: with decision making, predict biopsy results, predict pathological stage, predict risk of treatment failure. Explain the reliability, validity and limitations of any predictions made using nomograms.", source: NG131 },
@@ -331,7 +331,9 @@ const decide = (a: Answers): string[] => {
   else if (risk === "cpg3") out.push("cpg3-radical-first");
   else out.push("cpg4-5-no-surveillance");
 
-  // NICE's box 2 covers CPG 1 to 3; it is not the right table for CPG 4 and 5, and the cards say so.
+  if (risk === "unknown" && radical === "not-suitable") out.push("risk-unknown");
+
+  // Box 2 is pooled context only when the group is unknown.
   const boxTwo = risk !== "cpg4-5" && radical !== "not-suitable";
   if (boxTwo) {
     out.push("protect-survival");
@@ -368,17 +370,17 @@ export const prostateLocalisedTool: DecisionTool = {
   sources: [NG131, PROTECT_15Y, PROTECT_PRO, PROTECT_PRO12],
   inputs: [
     {
-      id: "risk", label: "Cambridge Prognostic Group", hint: "NICE asks the urology multidisciplinary team to assign every newly diagnosed localised or locally advanced prostate cancer to one of five groups, from your Gleason score or grade group, your PSA and your T stage, and then writes a separate recommendation for each group. If you were given a risk band instead, the bridge is: CPG 1 is low risk, CPG 2 and 3 are intermediate risk, CPG 4 and 5 are high risk. If nobody has told you either, choose the last option.", icon: "layers",
+      id: "risk", unknownValue: "unknown", label: "Cambridge Prognostic Group", hint: "NICE asks the urology multidisciplinary team to assign every newly diagnosed localised or locally advanced prostate cancer to one of five groups, from your Gleason score or grade group, your PSA and your T stage, and then writes a separate recommendation for each group. If you only know an older risk band, choose the last option and ask your team to confirm the group.", icon: "layers",
       options: [
         { value: "cpg1", label: "CPG 1, low risk (Gleason 6 or grade group 1, PSA under 10, T1 to T2)" },
         { value: "cpg2", label: "CPG 2, intermediate risk (Gleason 3+4 or grade group 2, or PSA 10 to 20, T1 to T2)" },
         { value: "cpg3", label: "CPG 3, intermediate risk (Gleason 3+4 and PSA 10 to 20, or Gleason 4+3 or grade group 3, T1 to T2)" },
-        { value: "cpg4-5", label: "CPG 4 or 5, high risk (Gleason 8 or above, PSA over 20, or T3 to T4)" },
-        { value: "unknown", label: "I have not been told which group or band I am in" },
+        { value: "cpg4-5", riskFeature: true, label: "CPG 4 or 5, high risk (Gleason 8 or above, PSA over 20, or T3 to T4)" },
+        { value: "unknown", label: "I do not know my Cambridge Prognostic Group" },
       ],
     },
     {
-      id: "radical", label: "Treatment aimed at cure", hint: "NICE writes separate recommendations for people choosing not to have immediate radical treatment and for people for whom curative treatment is not suitable, so your position is part of the guideline rather than something applied on top of it.", icon: "question",
+      id: "radical", unknownValue: "considering", label: "Treatment aimed at cure", hint: "NICE writes separate recommendations for people choosing not to have immediate radical treatment and for people for whom curative treatment is not suitable, so your position is part of the guideline rather than something applied on top of it.", icon: "question",
       options: [
         { value: "considering", label: "Open to surgery or radiotherapy, or not yet decided" },
         { value: "prefer-avoid", label: "I would rather not have surgery or radiotherapy now" },
@@ -386,7 +388,7 @@ export const prostateLocalisedTool: DecisionTool = {
       ],
     },
     {
-      id: "priority", label: "What you are most worried about losing", hint: "This changes the order the trade-off cards are shown in and which support service the aid points you at. It does not change what NICE recommends.", icon: "pain",
+      id: "priority", unknownValue: "unsure", label: "What you are most worried about losing", hint: "This changes the order the trade-off cards are shown in and which support service the aid points you at. It does not change what NICE recommends.", icon: "pain",
       options: [
         { value: "continence", label: "Staying dry" },
         { value: "sexual", label: "Sex and erections" },
@@ -407,9 +409,9 @@ export const prostateLocalisedTool: DecisionTool = {
   notes: [
     "This aid covers prostate cancer that has not spread beyond the prostate or the tissue immediately around it. It does not cover cancer that has spread to lymph nodes, bone or elsewhere, treatment after a rising PSA, or the choice of hormone therapy, which are on the decisions page.",
     "No personal survival figure is given here, and NICE gives none. The numbers in box 2 describe what happened to 100 men offered each option in one UK randomised trial of 1,643 men with mostly CPG 1 to 3 disease. Your own risk depends on your grade, your PSA, your stage, your age and your other health.",
-    "Box 2 and the trial behind it were built on CPG 1 to 3 disease. Where CPG 4 or 5 is chosen the aid does not show those numbers, because they were not measured in men like that.",
+    "NICE uses box 2 for CPG 1 to 3 and cautions that few men had CPG 3. The figures are pooled across the trial. They do not estimate outcomes specifically for CPG 4 or 5.",
     "Where the guideline uses the words offer a choice between, decline, or choose not to have immediate radical treatment, the cards keep them. Your preference is written into these recommendations.",
-    "The aid asks for a Cambridge Prognostic Group because that is what NICE writes its recommendations in and what a man in England is told. If you were given a risk band instead, CPG 1 is low risk, CPG 2 and 3 are intermediate risk, and CPG 4 and 5 are high risk.",
+    "Ask your team to confirm the group before applying these figures. Some people previously described as intermediate risk fall into CPG 1.",
     "Nothing you enter is stored or sent anywhere.",
   ],
   links: [LINKS.decisions, LINKS.first60, LINKS.prep, LINKS.cancer, LINKS.protect],

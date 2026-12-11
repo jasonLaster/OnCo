@@ -14,18 +14,29 @@ export type ToolSource = { label: string; url: string };
 /** A verbatim statement, with where it was read and (for guidelines) the grade the authors attached to it. */
 export type ToolQuote = { text: string; source: ToolSource; grade?: string };
 
-export type ToolOption = { value: string; label: string; hint?: string };
+export type ToolOption = { riskFeature?: boolean; value: string; label: string; hint?: string };
 
 export type ToolIcon = "ruler" | "trend" | "shape" | "age" | "liver" | "globe" | "pain" | "layers" | "margin" | "vessel" | "bag" | "scalpel" | "watch" | "stop" | "talk" | "refer" | "info" | "scan" | "clock" | "flag" | "compass" | "polyp" | "question";
 
-export type ToolInput = { id: string; label: string; hint?: string; icon: ToolIcon; options: ToolOption[] };
+export type ToolInput = { unknownValue?: string; id: string; label: string; hint?: string; icon: ToolIcon; options: ToolOption[] };
 
 /** The colour and glyph of a card: what kind of statement it is. */
 export type ToolTone = "surgery" | "watch" | "stop" | "discuss" | "refer" | "info";
 
 export type ToolLink = { label: string; href: string };
 
+/** Clinical intent is separate from the visual tone. Compiled cards use model eligibility instead. */
+export type ToolAction = "discharge" | "omit-treatment" | "operate" | "surveil" | "systemic" | "radiotherapy" | "refer" | "discuss" | "context" | "topical" | "supportive";
+
 export type ToolCard = {
+  action?: ToolAction;
+  /** Additional graph claim quoted on this card outside the original consumer map. */
+  supportingClaim?: string;
+  /** Defaults to the decision itself. A separate subject, e.g. lymph nodes, can need a different action. */
+  subject?: string;
+  intensity?: "low" | "intensive";
+  /** Card ids whose use this discussion explicitly qualifies. */
+  qualifies?: string[];
   id: string;
   title: string;
   tone: ToolTone;

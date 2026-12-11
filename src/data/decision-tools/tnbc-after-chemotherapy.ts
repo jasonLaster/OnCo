@@ -59,7 +59,7 @@ const LINKS = {
 };
 
 const cards: ToolCard[] = [
-  { id: "pcr", title: "No invasive cancer left in the breast or nodes: the outlook is good", tone: "watch",
+  { id: "pcr", title: "No invasive cancer left in the breast or nodes: the outlook is good", tone: "watch", action: "context",
     quotes: [
       { text: "Estimates of 10-year relapse-free survival rates in the four RCB classes (pathologic complete response, RCB-I, RCB-II, and RCB-III) were 86%, 81%, 55%, and 23% for triple receptor-negative", source: SYMMANS },
       { text: "Whether the addition of pembrolizumab to neoadjuvant chemotherapy would significantly increase the percentage of patients with early triple-negative breast cancer who have a pathological complete response (defined as no invasive cancer in the breast and negative nodes) at definitive surgery is unclear.", source: KN522_PCR },
@@ -68,7 +68,7 @@ const cards: ToolCard[] = [
     questions: ["Was the response complete in both the breast and the lymph nodes?", "Do I still need radiotherapy, and to which areas?"],
     links: [LINKS.pcr, LINKS.rcb, LINKS.decisions] },
 
-  { id: "rcb-class", title: "Residual disease: the RCB class is the number that carries the outlook", tone: "info",
+  { id: "rcb-class", title: "Residual disease: the RCB class is the number that carries the outlook", tone: "info", action: "context",
     quotes: [
       { text: "Estimates of 10-year relapse-free survival rates in the four RCB classes (pathologic complete response, RCB-I, RCB-II, and RCB-III) were 86%, 81%, 55%, and 23% for triple receptor-negative", source: SYMMANS },
       { text: "RCB score was prognostic within each breast cancer subtype, with higher RCB score significantly associated with worse event-free survival.", source: YAU },
@@ -77,13 +77,13 @@ const cards: ToolCard[] = [
     questions: ["What was my RCB class and index, and how many nodes still contained cancer?"],
     links: [LINKS.rcb, LINKS.decisions] },
 
-  { id: "rcb-not-reported", title: "Residual disease but no RCB class reported: ask for it", tone: "discuss",
+  { id: "rcb-not-reported", title: "Residual disease but no RCB class reported: ask for it", tone: "discuss", action: "discuss",
     quotes: [{ text: "the association we observed between RCB and a patient's residual risk suggests that prospective evaluation of RCB could be considered to become part of standard pathology reporting after neoadjuvant therapy.", source: YAU }],
     meaning: "The pooled analysis asked pathologists to report the residual cancer burden after chemotherapy. If your report gives only a tumour size or a yp-stage, the class can usually be calculated from the measurements already recorded; ask the team to state it, because it is the clearest guide to the risk the treatments below are meant to lower.",
     questions: ["Can the pathologist report the residual cancer burden class from the specimen?"],
     links: [LINKS.rcb] },
 
-  { id: "olaparib", title: "Residual disease with a germline BRCA1 or BRCA2 variant: a year of olaparib is NICE-recommended", tone: "discuss",
+  { id: "olaparib", title: "Residual disease with a germline BRCA1 or BRCA2 variant: a year of olaparib is NICE-recommended", tone: "discuss", action: "systemic",
     quotes: [
       { text: "Olaparib (alone or with endocrine therapy) is recommended, within its marketing authorisation, as an option for the adjuvant treatment of HER2‑negative high-risk early breast cancer that has been treated with neoadjuvant or adjuvant chemotherapy in adults with germline BRCA1 or 2 mutations.", source: TA886 },
       { text: "Among patients with high-risk, HER2-negative early breast cancer and germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants, adjuvant olaparib after completion of local treatment and neoadjuvant or adjuvant chemotherapy was associated with significantly longer survival free of invasive or distant disease than was placebo.", source: OLYMPIA },
@@ -94,17 +94,17 @@ const cards: ToolCard[] = [
     questions: ["When would olaparib start relative to radiotherapy and pembrolizumab?", "Which blood tests will I have on olaparib, and what are the signs of anaemia to report?", "Would capecitabine ever be used as well or instead for me?"],
     links: [LINKS.olaparib, LINKS.olympia, LINKS.brca, LINKS.decisions] },
 
-  { id: "capecitabine", title: "Residual disease without a BRCA variant: capecitabine is the usual offer", tone: "discuss",
+  { id: "capecitabine", title: "Residual disease without a BRCA variant: capecitabine is the usual offer", tone: "discuss", action: "systemic",
     quotes: [
       { text: "Among patients with triple-negative disease, the rate of disease-free survival was 69.8% in the capecitabine group versus 56.1% in the control group (hazard ratio for recurrence, second cancer, or death, 0.58; 95% CI, 0.39 to 0.87), and the overall survival rate was 78.8% versus 70.3% (hazard ratio for death, 0.52; 95% CI, 0.30 to 0.90).", source: CREATE_X },
       { text: "The hand-foot syndrome, the most common adverse reaction to capecitabine, occurred in 73.4% of the patients in the capecitabine group.", source: CREATE_X },
       { text: `Stage II-III: ${QUOTED_TNBC_ROWS["Stage II-III"]}`, source: ROW_NCCN },
     ],
-    meaning: "CREATE-X gave capecitabine tablets for six to eight cycles after surgery to people with HER2-negative residual disease, and the gain was clearest in triple-negative disease: 79 rather than 70 of 100 alive at 5 years. It is the OnCo record's standard for residual disease without a BRCA variant. CREATE-X predates pembrolizumab, so how the two fit together is a matter of judgement; sore, red or peeling palms and soles are common and the dose is adjusted for them.",
+    meaning: "In the triple-negative subgroup of CREATE-X, the reported overall survival rates were about 79 in 100 with capecitabine and 70 in 100 without it. The quoted subgroup result gives no time point. The trial predates pembrolizumab. Ask how that affects the evidence for you and how to manage sore hands or feet.",
     questions: ["How many cycles, and does it run alongside pembrolizumab?", "What do I do at the first sign of sore hands or feet, or diarrhoea?", "Is there a trial for residual disease I could join instead?"],
     links: [LINKS.capecitabine, LINKS.handFoot, LINKS.decisions] },
 
-  { id: "get-tested", title: "BRCA status not yet known: the result decides between olaparib and capecitabine, and matters for your family", tone: "refer",
+  { id: "get-tested", title: "BRCA status not yet known: the result decides between olaparib and capecitabine, and matters for your family", tone: "refer", action: "refer",
     quotes: [
       { text: "Offer genetic testing for BRCA1 and BRCA2 mutations to women under 50 years with triple-negative breast cancer , including those with no family history of breast or ovarian cancer", source: NG101 },
       { text: "If you were diagnosed with triple negative breast cancer under the age of 60, you should be offered a referral to a specialist family history clinic or a regional genetics clinic to discuss genetic testing , regardless of your family history of breast cancer.", source: BCN_GENETIC },
@@ -114,7 +114,7 @@ const cards: ToolCard[] = [
     questions: ["Has the germline test been sent, and when is the result due?", "If it is late, what would you offer in the meantime?"],
     links: [LINKS.germline, LINKS.brca, LINKS.olaparib] },
 
-  { id: "pcr-brca", title: "Complete response in a BRCA carrier: olaparib was not studied here", tone: "discuss",
+  { id: "pcr-brca", title: "Complete response in a BRCA carrier: olaparib was not studied here", tone: "discuss", action: "discuss",
     quotes: [
       { text: "We conducted a phase 3, double-blind, randomized trial involving patients with human epidermal growth factor receptor 2 (HER2)-negative early breast cancer with BRCA1 or BRCA2 germline pathogenic or likely pathogenic variants and high-risk clinicopathological factors who had received local treatment and neoadjuvant or adjuvant chemotherapy.", source: OLYMPIA },
       { text: "Olaparib (alone or with endocrine therapy) is recommended, within its marketing authorisation, as an option for the adjuvant treatment of HER2‑negative high-risk early breast cancer that has been treated with neoadjuvant or adjuvant chemotherapy in adults with germline BRCA1 or 2 mutations.", source: TA886 },
@@ -123,7 +123,7 @@ const cards: ToolCard[] = [
     questions: ["Given my complete response, does the team consider me high risk in the sense NICE uses?", "When do we discuss risk-reducing options and testing for my relatives?"],
     links: [LINKS.brca, LINKS.germline, LINKS.mastectomy] },
 
-  { id: "brca-family", title: "A germline variant: what it means for relatives", tone: "refer",
+  { id: "brca-family", title: "A germline variant: what it means for relatives", tone: "refer", action: "refer",
     quotes: [
       { text: "If an altered gene is found (a positive result), this confirms your chances of developing breast cancer are higher than the general population. You may also have a higher chance of developing other types of cancer.", source: BCN_GENETIC },
       { text: "Your genetics team will know which altered gene runs in your family. They can then search for the alteration more easily in other family members, who can be tested to see if they also carry it (predictive genetic testing).", source: BCN_GENETIC },
@@ -132,7 +132,7 @@ const cards: ToolCard[] = [
     questions: ["Who in my family could be offered testing, and is there a letter I can give them?"],
     links: [LINKS.brca, LINKS.germline] },
 
-  { id: "pembro-continues", title: "Pembrolizumab continues after surgery whatever the pathology showed", tone: "info",
+  { id: "pembro-continues", title: "Pembrolizumab continues after surgery whatever the pathology showed", tone: "info", action: "systemic",
     quotes: [
       { text: "Pembrolizumab is recommended, within its marketing authorisation, as an option with chemotherapy for neoadjuvant treatment and then continued alone as adjuvant treatment after surgery for adults with triple-negative: early breast cancer at high risk of recurrence or locally advanced breast cancer.", source: TA851 },
       { text: "After definitive surgery, patients received adjuvant pembrolizumab (pembrolizumab-chemotherapy group) or placebo (placebo-chemotherapy group) every 3 weeks for up to nine cycles.", source: KN522_OS },
@@ -142,13 +142,13 @@ const cards: ToolCard[] = [
     questions: ["How many doses remain, and every 3 or 6 weeks?", "Is the OptimICE-pCR trial open to me?"],
     links: [LINKS.pembrolizumab, LINKS.kn522, LINKS.optimice, LINKS.irae] },
 
-  { id: "no-pembro", title: "Pembrolizumab was not given before surgery: NICE's recommendation starts it before surgery", tone: "discuss",
+  { id: "no-pembro", title: "Pembrolizumab was not given before surgery: NICE's recommendation starts it before surgery", tone: "discuss", action: "discuss",
     quotes: [{ text: "Pembrolizumab is recommended, within its marketing authorisation, as an option with chemotherapy for neoadjuvant treatment and then continued alone as adjuvant treatment after surgery for adults with triple-negative: early breast cancer at high risk of recurrence or locally advanced breast cancer.", source: TA851 }],
     meaning: "The NHS recommendation is for pembrolizumab started with chemotherapy before surgery and continued afterwards; the trial did not test starting it only after surgery. If you did not have it, there was usually a reason (a smaller tumour, surgery first, an autoimmune condition, or treatment before December 2022). Worth asking what the reason was and whether it changes anything now.",
     questions: ["Why was pembrolizumab not part of my treatment, and does that leave any option open now?"],
     links: [LINKS.pembrolizumab, LINKS.kn522] },
 
-  { id: "follow-up", title: "Whatever the result: a written care plan and annual mammograms", tone: "info",
+  { id: "follow-up", title: "Whatever the result: a written care plan and annual mammograms", tone: "info", action: "surveil",
     quotes: [
       { text: "Offer annual mammography for 5 years to all people who have had or are being treated for breast cancer, including DCIS.", source: NG101 },
       { text: "Ensure all people who have had treatment for breast cancer have an agreed, written care plan, recorded in their notes by a named healthcare professional (or professionals) from the multidisciplinary team. Give a copy to the person and to their GP.", source: NG101 },
@@ -186,9 +186,9 @@ export const tnbcAfterChemotherapyTool: DecisionTool = {
   sources: [TA886, TA851, NG101, SYMMANS, YAU, CREATE_X, OLYMPIA, OLYMPIA_OS, KN522_PCR, KN522_OS, BCN_GENETIC, ROW_NCCN],
   asOf,
   inputs: [
-    { id: "response", label: "What the pathology report at surgery showed", hint: "A pathological complete response means no invasive cancer in the breast and no cancer in the lymph nodes. Residual disease is graded by residual cancer burden (RCB) class I to III.", icon: "layers",
+    { id: "response", unknownValue: "unknown", label: "What the pathology report at surgery showed", hint: "A pathological complete response means no invasive cancer in the breast and no cancer in the lymph nodes. Residual disease is graded by residual cancer burden (RCB) class I to III.", icon: "layers",
       options: [{ value: "pcr", label: "Complete response (no invasive cancer left)" }, { value: "rcb1", label: "Residual disease, RCB class I" }, { value: "rcb23", label: "Residual disease, RCB class II or III" }, { value: "unknown", label: "Residual disease, RCB class not reported" }] },
-    { id: "brca", label: "Germline BRCA1 or BRCA2 result", hint: "The blood test for an inherited variant, not the tumour test.", icon: "question",
+    { id: "brca", unknownValue: "not-tested", label: "Germline BRCA1 or BRCA2 result", hint: "The blood test for an inherited variant, not the tumour test.", icon: "question",
       options: [{ value: "variant", label: "Pathogenic or likely pathogenic variant found" }, { value: "none", label: "No variant found" }, { value: "not-tested", label: "Not tested, or result awaited" }] },
     { id: "pembro", label: "Pembrolizumab given with the chemotherapy before surgery", icon: "clock",
       options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },

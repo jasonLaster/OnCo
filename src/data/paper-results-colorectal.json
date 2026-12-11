@@ -73567,8 +73567,8 @@
    },
    "endpointDefinition": "Advanced precancerous lesions",
    "context": {
-    "location": "Table 2 header",
-    "text": " | No./total | Sensitivity or specificity, % (95% CI)"
+    "location": "Results, secondary end point",
+    "text": "Of 2567 participants with advanced precancerous lesions, 321 tested positive, resulting in a sensitivity of 12.5% (95% CI, 11.3%-13.8%; P = .055) (Table 2), which did not meet the prespecified acceptance criterion (eTable 3 in Supplement 3)."
    }
   },
   {
@@ -74007,16 +74007,17 @@
    }
   },
   {
-   "kind": "reported-percentage",
-   "endpoint": "Colorectal cancer after a positive result",
+   "kind": "model-estimated-proportion",
+   "endpoint": "Probability of colorectal cancer after a positive result",
    "endpointType": "biomarker",
    "population": "27,010 evaluable average-risk adults aged 45 to 85 years in the clinical validation cohort",
-   "assessment": "Screening colonoscopy",
+   "assessment": "Estimated for a positive blood test result",
    "groupBasis": "single-group",
+   "method": "Positive likelihood ratio applied to the observed colorectal cancer prevalence",
    "groups": [
     {
      "group": "Evaluable cohort",
-     "percent": 2.33
+     "estimatedPercent": 2.33
     }
    ],
    "source": {

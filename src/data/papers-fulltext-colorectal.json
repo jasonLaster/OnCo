@@ -282,6 +282,80 @@
   ]
  },
  {
+  "id": "paper-dominguez-valentin-plsd-lynch-cancer-risks-genet-med-2020",
+  "kind": "paper",
+  "name": "Cancer risks by gene, age, and sex in carriers of pathogenic mismatch repair variants: Prospective Lynch Syndrome Database",
+  "tldr": "In people with Lynch syndrome who had regular checks, the chance of cancer differed a lot by which gene was affected. By age 75, about half of carriers of MLH1 or MSH2 variants had had bowel cancer, against about 1 in 5 with MSH6 and 1 in 10 with PMS2.",
+  "summary": "An international prospective registry of 6350 carriers of pathogenic variants in MLH1, MSH2, MSH6 or PMS2, followed for 51,646 person-years under surveillance. It reports cumulative cancer risk by attained age, gene and sex, and survival after cancers found during follow-up. Colorectal cancer continued to occur despite colonoscopy surveillance. The estimates for PMS2 rest on few older carriers.",
+  "asOf": "2026-12-10",
+  "journal": "Genetics in medicine : official journal of the American College of Medical Genetics",
+  "year": 2020,
+  "doi": "10.1038/s41436-019-0596-9",
+  "pmid": "31337882",
+  "authors": "Dominguez-Valentin M, Sampson JR, Seppälä TT, et al.",
+  "paperType": "observational",
+  "studyRole": "primary-report",
+  "participants": 6350,
+  "sampleFlow": [
+   {
+    "stage": "Newly recruited validation cohort",
+    "n": 3527,
+    "unit": "patients"
+   },
+   {
+    "stage": "Earlier cohort, updated",
+    "n": 2823,
+    "unit": "patients"
+   },
+   {
+    "stage": "Combined",
+    "n": 6350,
+    "unit": "patients"
+   }
+  ],
+  "findings": [
+   "Colorectal cancer by age 75: MLH1 48.3% in women and 57.1% in men; MSH2 46.6% and 51.4%; MSH6 20.3% and 18.2%; PMS2 10.4%.",
+   "Endometrial cancer by age 75: MLH1 37.0%, MSH2 48.9%, MSH6 41.1%, PMS2 12.8%.",
+   "10-year crude survival was 88% after colon cancer and 29% after pancreatic cancer."
+  ],
+  "whatItMeans": "Which gene is affected changes the risk substantially, so one rule for all of Lynch syndrome does not fit. These are risks in people already under surveillance; ask a genetics service what they mean for you.",
+  "caveats": [
+   "No control group, so the effect of surveillance cannot be judged.",
+   "Carriers were found through family and personal histories of cancer, which may raise the observed risks.",
+   "Confidence intervals are wide for MSH6 and PMS2 and at young ages.",
+   "A published correction adds funding details only."
+  ],
+  "cancers": [
+   "colorectal",
+   "endometrial",
+   "ovarian",
+   "prostate"
+  ],
+  "targets": [
+   "mmr",
+   "mlh1",
+   "msh2",
+   "msh6",
+   "pms2"
+  ],
+  "terms": [
+   "lynch-syndrome"
+  ],
+  "technologies": [
+   "germline-testing"
+  ],
+  "links": [
+   {
+    "label": "Genetics in medicine : official journal of the American College of Medical Genetics 2020",
+    "url": "https://doi.org/10.1038/s41436-019-0596-9"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31337882/"
+   }
+  ]
+ },
+ {
   "id": "paper-tie-ctdna-serial-analysis-stage-iii-colon-jama-oncol-2019",
   "kind": "paper",
   "name": "Serial circulating tumor DNA after surgery and after chemotherapy in stage III colon cancer",
@@ -1202,6 +1276,72 @@
   ]
  },
  {
+  "id": "paper-guller-sakk-41-13-aspirin-pik3ca-colon-clin-cancer-res-2025",
+  "kind": "paper",
+  "name": "Adjuvant aspirin in PIK3CA-mutated colon cancer: the SAKK 41/13 randomized placebo-controlled trial",
+  "tldr": "A small Swiss-led trial gave daily low-dose aspirin or a placebo after surgery to people whose colon cancer carried a PIK3CA mutation. Fewer on aspirin had the cancer return, but the trial closed early and the difference could have been chance.",
+  "summary": "SAKK 41/13 randomised 112 patients with resected stage II or III colon cancer and a PIK3CA exon 9 or 20 mutation 2:1 to aspirin 100 mg daily or placebo for 3 years. It closed early for financial reasons after 112 of a planned 185. Five-year disease-free survival was 86.5% with aspirin and 72.9% with placebo, and the hazard ratio 0.57 (90% CI 0.27 to 1.22) was not statistically significant.",
+  "asOf": "2026-12-10",
+  "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+  "year": 2025,
+  "doi": "10.1158/1078-0432.ccr-24-4048",
+  "pmid": "40067142",
+  "authors": "Güller U, Hayoz S, Horber D, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 112,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 1040,
+    "unit": "patients"
+   },
+   {
+    "stage": "PIK3CA mutated",
+    "n": 180,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised",
+    "n": 112,
+    "unit": "patients"
+   }
+  ],
+  "findings": [
+   "Disease-free survival hazard ratio 0.57 (90% CI 0.27 to 1.22; one-sided P = .11).",
+   "Five-year disease-free survival: 86.5% with aspirin and 72.9% with placebo.",
+   "Grade 3 treatment-emergent adverse events: 1 of 74 on aspirin and 3 of 38 on placebo."
+  ],
+  "whatItMeans": "It points the same way as larger work on aspirin in PIK3CA-mutated bowel cancer, but on its own it is too small to show that aspirin helps.",
+  "caveats": [
+   "Closed early: 112 patients randomised against a planned 185, and 19 events against a planned 43.",
+   "The intervals are 90% and the P values one-sided, as the protocol specified.",
+   "Colon cancer only; rectal cancer was excluded."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "aspirin"
+  ],
+  "terms": [
+   "neoadjuvant-adjuvant"
+  ],
+  "targets": [
+   "pik3ca"
+  ],
+  "links": [
+   {
+    "label": "Clinical cancer research : an official journal of the American Association for Cancer Research 2025",
+    "url": "https://doi.org/10.1158/1078-0432.ccr-24-4048"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40067142/"
+   }
+  ]
+ },
+ {
   "id": "paper-eng-fresco-2-fruquintinib-adverse-events-oncologist-2025",
   "kind": "paper",
   "name": "FRESCO-2 safety analysis of fruquintinib in refractory metastatic colorectal cancer",
@@ -1492,6 +1632,88 @@
    {
     "label": "PubMed",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41154373/"
+   }
+  ]
+ },
+ {
+  "id": "paper-zhang-calgb-80702-ctdna-celecoxib-jama-oncol-2026",
+  "kind": "paper",
+  "name": "Predictive role of circulating tumor DNA in stage III colon cancer treated with celecoxib: a post hoc analysis of a randomized clinical trial",
+  "tldr": "Among people treated for stage III colon cancer, finding tumour DNA in the blood after surgery marked a much higher chance of the cancer coming back. Those with it seemed to do better with the anti-inflammatory drug celecoxib, but the test of whether the drug truly works differently in the two groups was not significant.",
+  "summary": "A post hoc analysis of 940 of the 2526 patients in CALGB/SWOG 80702, which randomised stage III colon cancer patients to celecoxib or placebo with adjuvant chemotherapy. A tumour-informed ctDNA test after surgery was positive in 173 (18.4%) and strongly prognostic. Celecoxib was associated with better disease-free and overall survival in ctDNA-positive patients and not clearly in ctDNA-negative patients, but the interaction was not significant in the full cohort.",
+  "asOf": "2026-12-10",
+  "journal": "JAMA oncology",
+  "year": 2026,
+  "doi": "10.1001/jamaoncol.2025.5144",
+  "pmid": "41343176",
+  "authors": "Zhang GQ, Meyerhardt JA, Shi Q, et al.",
+  "paperType": "rct",
+  "studyRole": "secondary-analysis",
+  "participants": 940,
+  "sampleFlow": [
+   {
+    "stage": "Enrolled in the trial",
+    "n": 2526,
+    "unit": "patients"
+   },
+   {
+    "stage": "Valid ctDNA result",
+    "n": 940,
+    "unit": "patients"
+   },
+   {
+    "stage": "ctDNA positive",
+    "n": 173,
+    "unit": "patients"
+   },
+   {
+    "stage": "Optimal-quality plasma sample",
+    "n": 618,
+    "unit": "patients"
+   }
+  ],
+  "findings": [
+   "ctDNA positive after surgery: 3-year disease-free survival 33.7% against 86.5% when negative.",
+   "In ctDNA-positive patients, 3-year disease-free survival was 41.0% with celecoxib and 22.6% with placebo (hazard ratio 0.61).",
+   "Interaction between ctDNA status and celecoxib: P = .41 for disease-free survival and .33 for overall survival."
+  ],
+  "whatItMeans": "This is a reason to study celecoxib in people with tumour DNA left after surgery, not yet proof that the test should decide who takes it.",
+  "caveats": [
+   "Post hoc analysis of a subset of the trial; the trial's own comparison of celecoxib with placebo did not reach its significance threshold.",
+   "The interaction test was not significant in the full cohort; it was in a smaller group chosen by sample quality.",
+   "More ctDNA-positive than ctDNA-negative patients had been assigned to celecoxib.",
+   "The very low hazard ratio in tumours with high microsatellite instability rests on few patients."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "celecoxib",
+   "folfox"
+  ],
+  "terms": [
+   "ctdna",
+   "mrd",
+   "neoadjuvant-adjuvant"
+  ],
+  "targets": [
+   "pik3ca"
+  ],
+  "journals": [
+   "jama-oncology"
+  ],
+  "links": [
+   {
+    "label": "JAMA oncology 2026",
+    "url": "https://doi.org/10.1001/jamaoncol.2025.5144"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41343176/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT01150045",
+    "url": "https://clinicaltrials.gov/study/NCT01150045"
    }
   ]
  },

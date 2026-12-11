@@ -1192,6 +1192,1920 @@
    "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
    "groupBasis": "assigned-treatment",
    "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Deaths from any cause by data cutoff",
+   "assessment": "Deaths recorded in the intention-to-treat population at the analysis data cutoff",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "numerator": 264,
+     "denominator": 476,
+     "percent": 55.5
+    },
+    {
+     "group": "Placebo",
+     "numerator": 155,
+     "denominator": 237,
+     "percent": 65.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A1",
+    "text": "Category Durvalumab (n = 476), No. (%) Placebo (n = 237), No. (%)\nTotal deaths 264 (55.5) 155 (65.4)"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Attributed causes of death by data cutoff",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "categories": [
+    "Death related to disease under investigation only",
+    "Death related to disease under investigation and an adverse event with outcome of death",
+    "Adverse event with outcome of death only",
+    "Death unrelated to disease progression or to an adverse event starting on treatment or during safety follow-up",
+    "Unknown reason for death",
+    "Other deaths"
+   ],
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "denominator": 476,
+     "counts": [
+      {
+       "category": "Death related to disease under investigation only",
+       "n": 208,
+       "percent": 43.7
+      },
+      {
+       "category": "Death related to disease under investigation and an adverse event with outcome of death",
+       "n": 10,
+       "percent": 2.1
+      },
+      {
+       "category": "Adverse event with outcome of death only",
+       "n": 11,
+       "percent": 2.3
+      },
+      {
+       "category": "Death unrelated to disease progression or to an adverse event starting on treatment or during safety follow-up",
+       "n": 18,
+       "percent": 3.8
+      },
+      {
+       "category": "Unknown reason for death",
+       "n": 14,
+       "percent": 2.9
+      },
+      {
+       "category": "Other deaths",
+       "n": 3,
+       "percent": 0.6
+      }
+     ]
+    },
+    {
+     "group": "Placebo",
+     "denominator": 237,
+     "counts": [
+      {
+       "category": "Death related to disease under investigation only",
+       "n": 118,
+       "percent": 49.8
+      },
+      {
+       "category": "Death related to disease under investigation and an adverse event with outcome of death",
+       "n": 7,
+       "percent": 3.0
+      },
+      {
+       "category": "Adverse event with outcome of death only",
+       "n": 10,
+       "percent": 4.2
+      },
+      {
+       "category": "Death unrelated to disease progression or to an adverse event starting on treatment or during safety follow-up",
+       "n": 10,
+       "percent": 4.2
+      },
+      {
+       "category": "Unknown reason for death",
+       "n": 9,
+       "percent": 3.8
+      },
+      {
+       "category": "Other deaths",
+       "n": 1,
+       "percent": 0.4
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A1",
+    "text": "Category Durvalumab (n = 476), No. (%) Placebo (n = 237), No. (%)\nDeath related to disease under investigation only 208 (43.7) 118 (49.8)\nDeath related to disease under investigation and an AE with 10 (2.1) 7 (3.0)\noutcome of death\nAE with outcome of death only 11 (2.3) 10 (4.2)\nDeath not because of either disease progression or an AE with a start date 18 (3.8) 10 (4.2)\nwhile on treatment or within the safety follow-up period\nUnknown reason for death 14 (2.9) 9 (3.8)\nOther deaths 3 (0.6) 1 (0.4)"
+   },
+   "endpointDefinition": "Percentages use all randomized patients in each arm. Other deaths include deaths outside the preceding categories and fatal adverse events that began during retreatment, up to and including 90 days after its last dose.",
+   "context": {
+    "location": "Appendix Table A1, note d",
+    "text": "Includes patients who died and are not captured in the earlier categories and patients who died because of AEs with an onset date in the retreatment phase and ≤ 90 days following the last dose of study medication in the retreatment phase."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Deaths attributed to both disease and an adverse event by adverse-event onset",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "categories": [
+    "Onset before subsequent therapy, as defined in note b",
+    "Onset after starting subsequent therapy, as defined in note c"
+   ],
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "denominator": 476,
+     "counts": [
+      {
+       "category": "Onset before subsequent therapy, as defined in note b",
+       "n": 10,
+       "percent": 2.1
+      },
+      {
+       "category": "Onset after starting subsequent therapy, as defined in note c",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Placebo",
+     "denominator": 237,
+     "counts": [
+      {
+       "category": "Onset before subsequent therapy, as defined in note b",
+       "n": 6,
+       "percent": 2.5
+      },
+      {
+       "category": "Onset after starting subsequent therapy, as defined in note c",
+       "n": 1,
+       "percent": 0.4
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A1",
+    "text": "Category Durvalumab (n = 476), No. (%) Placebo (n = 237), No. (%)\nDeath related to disease under investigation and an AE with 10 (2.1) 7 (3.0)\noutcome of death\nAE onset before subsequent therapyb 10 (2.1) 6 (2.5)\nAE onset after start of subsequent therapyc 0 1 (0.4)"
+   },
+   "endpointDefinition": "Note b includes new or worsening events from the first dose through 90 days after the last dose, or through the start of first subsequent therapy, whichever comes first. Note c covers events after the corresponding cutoff. Percentages use all randomized patients in each arm.",
+   "context": {
+    "location": "Appendix Table A1, notes b and c",
+    "text": "Includes AEs with an onset date (or pretreatment AEs that increase in severity) on or after the date of the first dose and ≤ 90 days following the last dose of study medication, or AEs with a start date ≤ the date of initiation of the first subsequent therapy (whichever occurs first). Includes AEs with a start date > 90 days following the last dose of study medication and AEs with a start date > the date of initiation of the first subsequent therapy (whichever occurs first)."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Deaths attributed only to an adverse event by adverse-event onset",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "categories": [
+    "Onset before subsequent therapy, as defined in note b",
+    "Onset after starting subsequent therapy, as defined in note c"
+   ],
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "denominator": 476,
+     "counts": [
+      {
+       "category": "Onset before subsequent therapy, as defined in note b",
+       "n": 11,
+       "percent": 2.3
+      },
+      {
+       "category": "Onset after starting subsequent therapy, as defined in note c",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Placebo",
+     "denominator": 237,
+     "counts": [
+      {
+       "category": "Onset before subsequent therapy, as defined in note b",
+       "n": 9,
+       "percent": 3.8
+      },
+      {
+       "category": "Onset after starting subsequent therapy, as defined in note c",
+       "n": 1,
+       "percent": 0.4
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A1",
+    "text": "Category Durvalumab (n = 476), No. (%) Placebo (n = 237), No. (%)\nAE with outcome of death only 11 (2.3) 10 (4.2)\nAE onset before subsequent therapyb 11 (2.3) 9 (3.8)\nAE onset after start of subsequent therapy 0 1 (0.4)"
+   },
+   "endpointDefinition": "Note b includes new or worsening events from the first dose through 90 days after the last dose, or through the start of first subsequent therapy, whichever comes first. Note c covers events after the corresponding cutoff. Percentages use all randomized patients in each arm.",
+   "context": {
+    "location": "Appendix Table A1, notes b and c",
+    "text": "Includes AEs with an onset date (or pretreatment AEs that increase in severity) on or after the date of the first dose and ≤ 90 days following the last dose of study medication, or AEs with a start date ≤ the date of initiation of the first subsequent therapy (whichever occurs first). Includes AEs with a start date > 90 days following the last dose of study medication and AEs with a start date > the date of initiation of the first subsequent therapy (whichever occurs first)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.87
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTreatment arm Durvalumab 264/476 (55.5) Placebo 155/237 (65.4) 0.72 (0.59 to 0.87)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Age 65 years or older",
+   "referenceGroup": "Age below 65 years",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.39,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.15,
+    "upper": 1.69
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nAge, years ≥ 65 210/322 (65.2) < 65 209/391 (53.5) 1.39 (1.15 to 1.69)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Stage IIIB",
+   "referenceGroup": "Stage IIIA",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.16
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nDisease stageb IIIB 182/319 (57.1) IIIA 227/377 (60.2) 0.95 (0.78 to 1.16)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Complete or partial response to prior treatment",
+   "referenceGroup": "Stable disease after prior treatment",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 0.94
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nBest response to prior CR/PR 195/365 (53.4) SD 216/338 (63.9) 0.78 (0.64 to 0.94)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Squamous histology",
+   "referenceGroup": "Nonsquamous histology",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.07,
+    "upper": 1.58
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTumor histologic type Squamous 205/326 (62.9) Nonsquamous 214/387 (55.3) 1.30 (1.07 to 1.58)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "WHO performance status 1, including patients with missing status",
+   "referenceGroup": "WHO performance status 0",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.07,
+    "upper": 1.57
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nWHO PS 1d 233/365 (63.8) 0 186/348 (53.4) 1.30 (1.07 to 1.57)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nWHO PS 1 group includes three patients with missing PS data."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "received-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Prior cisplatin",
+   "referenceGroup": "Prior carboplatin",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.96
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPrior platinum CT agent Cisplatin 215/395 (54.4) Carboplatin 190/301 (63.1) 0.79 (0.65 to 0.96)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Asian",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 95/192 (49.5) White 310/494 (62.8) 0.63 (0.50 to 0.80)a"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Black or African American",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 1.44
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 95/192 (49.5) White 310/494 (62.8) 0.63 (0.50 to 0.80)a\nBlack or African American 7/14 (50.0) 0.68 (0.32 to 1.44)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Other or missing race as defined in the table",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 1.73
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 95/192 (49.5) White 310/494 (62.8) 0.63 (0.50 to 0.80)a\nOther 7/13 (53.8) 0.82 (0.39 to 1.73)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nCategory includes American Indian or Alaskan Native (n = 9), Native Hawaiian or Other Paciﬁc Islander (n = 2), Other (n = 1), and Missing (n = 1)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.48
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSex Male 304/500 (60.8) Female 115/213 (54.0) 1.20 (0.96 to 1.48)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Current or former smoker",
+   "referenceGroup": "Never smoker",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.52
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSmoking status Smoker 384/649 (59.2) Nonsmoker 35/64 (54.7) 1.08 (0.76 to 1.52)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "CRT to random assignment 14 days or more",
+   "referenceGroup": "CRT to random assignment below 14 days",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.33
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTime from CRT to random ≥ 14 312/531 (58.8) < 14 107/182 (58.8) 1.07 (0.86 to 1.33)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration positive",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 1.36
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 25/43 (58.1) Negative 275/482 (57.1) 0.90 (0.60 to 1.36)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration status unknown",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.17,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.94,
+    "upper": 1.45
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 25/43 (58.1) Negative 275/482 (57.1) 0.90 (0.60 to 1.36)\nUnknown 119/188 (63.3) 1.17 (0.94 to 1.45)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression 25% or more",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.04
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 78/159 (49.1) TC < 25% 175/292 (59.9) 0.80 (0.61 to 1.04)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression unknown",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.38
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 78/159 (49.1) TC < 25% 175/292 (59.9) 0.80 (0.61 to 1.04)\nUnknown 166/262 (63.4) 1.12 (0.90 to 1.38)"
+   },
+   "context": {
+    "location": "Appendix Table A3, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.7
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTreatment arm Durvalumab 268/476 (56.3) Placebo 175/237 (73.8) 0.58 (0.48 to 0.70)a"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Age 65 years or older",
+   "referenceGroup": "Age below 65 years",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.11,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.92,
+    "upper": 1.34
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nAge, years ≥ 65 203/322 (63.0) < 65 240/391 (61.4) 1.11 (0.92 to 1.34)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Stage IIIB",
+   "referenceGroup": "Stage IIIA",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.99,
+    "upper": 1.45
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nDisease stageb IIIB 207/319 (64.9) IIIA 227/377 (60.2) 1.20 (0.99 to 1.45)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Complete or partial response to prior treatment",
+   "referenceGroup": "Stable disease after prior treatment",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.03
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nBest response to prior CR/PR 220/365 (60.3) SD 217/338 (64.2) 0.85 (0.71 to 1.03)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Squamous histology",
+   "referenceGroup": "Nonsquamous histology",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.25,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 1.51
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTumor histologic type Squamous 212/326 (65.0) Nonsquamous 231/387 (59.7) 1.25 (1.04 to 1.51)a"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "WHO performance status 1, including patients with missing status",
+   "referenceGroup": "WHO performance status 0",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.16,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nWHO PS 1d 234/365 (64.1) 0 209/348 (60.1) 1.16 (0.96 to 1.40)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nWHO PS 1 group includes three patients with missing PS data."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "received-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Prior cisplatin",
+   "referenceGroup": "Prior carboplatin",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPrior platinum CT agent Cisplatin 240/395 (60.8) Carboplatin 190/301 (63.1) 0.92 (0.76 to 1.11)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Asian",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.96
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.78 (0.63 to 0.96)a"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Black or African American",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.91,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 1.77
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.78 (0.63 to 0.96)a\nBlack or African 9/14 (64.3) 0.91 (0.47 to 1.77)\nAmerican"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Other or missing race as defined in the table",
+   "referenceGroup": "White",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 2.02
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.78 (0.63 to 0.96)a\nOtherf 9/13 (69.2) 1.04 (0.54 to 2.02)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nCategory includes American Indian or Alaskan Native (n = 9), Native Hawaiian or Other Paciﬁc Islander (n = 2), Other (n = 1), and Missing (n = 1)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.29
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSex Male 314/500 (62.8) Female 129/213 (60.6) 1.05 (0.86 to 1.29)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Current or former smoker",
+   "referenceGroup": "Never smoker",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.24
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSmoking status Smoker 404/649 (62.2) Nonsmoker 39/64 (60.9) 0.89 (0.64 to 1.24)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "CRT to random assignment 14 days or more",
+   "referenceGroup": "CRT to random assignment below 14 days",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.13,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.91,
+    "upper": 1.4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTime from CRT to random ≥ 14 332/531 (62.5) < 14 111/182 (61.0) 1.13 (0.91 to 1.40)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration positive",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.77
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 32/43 (74.4) Negative 293/482 (60.8) 1.23 (0.85 to 1.77)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration status unknown",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.83,
+    "upper": 1.28
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 32/43 (74.4) Negative 293/482 (60.8) 1.23 (0.85 to 1.77)\nUnknown 118/188 (62.8) 1.03 (0.83 to 1.28)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression 25% or more",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 1.19
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 94/159 (59.1) TC < 25% 182/292 (62.3) 0.93 (0.72 to 1.19)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central",
+   "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression unknown",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.29
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A4",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 94/159 (59.1) TC < 25% 182/292 (62.3) 0.93 (0.72 to 1.19)\nUnknown 167/262 (63.7) 1.04 (0.84 to 1.29)"
+   },
+   "context": {
+    "location": "Appendix Table A4, notes",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted)."
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central",
+   "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.68
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTreatment arm Durvalumab 268/476 (56.3) Placebo 175/237 (73.8) 0.56 (0.46 to 0.68)a"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Age 65 years or older",
+   "referenceGroup": "Age below 65 years",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.25
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nAge, years ≥ 65 203/322 (63.0) < 65 240/391 (61.4) 1.03 (0.85 to 1.25)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Stage IIIB",
+   "referenceGroup": "Stage IIIA",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.07,
+    "upper": 1.58
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nDisease stageb IIIB 207/319 (64.9) IIIA 227/377 (60.2) 1.30 (1.07 to 1.58)a"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Complete or partial response to prior treatment",
+   "referenceGroup": "Stable disease after prior treatment",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.91,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.11
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nBest response to prior CR/PR 220/365 (60.3) SD 217/338 (64.2) 0.91 (0.74 to 1.11)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Squamous histology",
+   "referenceGroup": "Nonsquamous histology",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.1,
+    "upper": 1.65
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTumor histologic type Squamous 212/326 (65.0) Nonsquamous 231/387 (59.7) 1.35 (1.10 to 1.65)a"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "WHO performance status 1, including patients with missing status",
+   "referenceGroup": "WHO performance status 0",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.93,
+    "upper": 1.36
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nWHO PS 1d 234/365 (64.1) 0 209/348 (60.1) 1.12 (0.93 to 1.36)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nWHO PS 1 group includes three patients with missing PS data.\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "received-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Prior cisplatin",
+   "referenceGroup": "Prior carboplatin",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 1.14
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPrior platinum CT agent Cisplatin 240/395 (60.8) Carboplatin 190/301 (63.1) 0.94 (0.77 to 1.14)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Asian",
+   "referenceGroup": "White",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.73 (0.58 to 0.93)a"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Black or African American",
+   "referenceGroup": "White",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 2.1
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.73 (0.58 to 0.93)a\nBlack or African American 9/14 (64.3) 1.08 (0.55 to 2.10)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Other or missing race as defined in the table",
+   "referenceGroup": "White",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 1.93
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nRace Asian 113/192 (58.9) White 312/494 (63.2) 0.73 (0.58 to 0.93)a\nOther 9/13 (69.2) 0.95 (0.47 to 1.93)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nCategory includes American Indian or Alaskan Native (n = 9), Native Hawaiian or Other Paciﬁc Islander (n = 2), Other (n = 1), and Missing (n = 1).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Male",
+   "referenceGroup": "Female",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.15,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.92,
+    "upper": 1.45
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSex Male 314/500 (62.8) Female 129/213 (60.6) 1.15 (0.92 to 1.45)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "Current or former smoker",
+   "referenceGroup": "Never smoker",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nSmoking status Smoker 404/649 (62.2) Nonsmoker 39/64 (60.9) 0.74 (0.51 to 1.07)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "CRT to random assignment 14 days or more",
+   "referenceGroup": "CRT to random assignment below 14 days",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.4
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nTime from CRT to random ≥ 14 332/531 (62.5) < 14 111/182 (61.0) 1.12 (0.90 to 1.40)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration positive",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.89
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 32/43 (74.4) Negative 293/482 (60.8) 1.28 (0.86 to 1.89)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "EGFR or ALK aberration status unknown",
+   "referenceGroup": "EGFR or ALK aberration negative",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.17
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nEGFR or ALK aberration Positiveg 32/43 (74.4) Negative 293/482 (60.8) 1.28 (0.86 to 1.89)\nUnknown 118/188 (62.8) 0.90 (0.69 to 1.17)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression 25% or more",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.35
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 94/159 (59.1) TC < 25% 182/292 (62.3) 1.05 (0.81 to 1.35)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central",
+   "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "group": "PD-L1 tumour cell expression unknown",
+   "referenceGroup": "PD-L1 tumour cell expression below 25%",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "selection": "prespecified"
+   },
+   "estimate": 1.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.93,
+    "upper": 1.55
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A5",
+    "text": "Baseline Variable Group Patients (%) Group Patients (%) HR (95% CI)\nPD-L1 expression level TC ≥ 25% 94/159 (59.1) TC < 25% 182/292 (62.3) 1.05 (0.81 to 1.35)\nUnknown 167/262 (63.7) 1.20 (0.93 to 1.55)"
+   },
+   "context": {
+    "location": "Appendix Table A5, notes, and Appendix 1, analysis methods",
+    "text": "NOTE. Except where stated otherwise, missing values were categorized as unknown for modeling purposes (no patients were omitted).\nVariable selection was not performed, and all variables were retained in the final models as there was no strong a priori rationale to exclude any specific prespecified variable (apart from region)"
+   },
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "reader": "central",
+   "biomarker": "PD-L1 tumour cell expression"
   }
  ],
  "28642008": [
@@ -3488,6 +5402,846 @@
     "section": "full-text",
     "text": "One hundred and nine (32%) patients experienced an event of pleural effusion, 95 (28%) of which were drug-related",
     "location": "Results"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by age",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "<65 years",
+     "numerator": 29,
+     "denominator": 200,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.9,
+      "upper": 20.2
+     }
+    },
+    {
+     "group": "65 years or older",
+     "numerator": 17,
+     "denominator": 139,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.3,
+      "upper": 18.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Age",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nAge <65 years ≥65 years | 29/200 (15) 17/139 (12) | (9.9, 20.2) (7.3, 18.9) | 25/146 (17) 12/92 (13) | (11.4, 24.2) (6.9, 21.7)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by age",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "<65 years",
+     "numerator": 25,
+     "denominator": 146,
+     "percent": 17.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.4,
+      "upper": 24.2
+     }
+    },
+    {
+     "group": "65 years or older",
+     "numerator": 12,
+     "denominator": 92,
+     "percent": 13.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.9,
+      "upper": 21.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Age",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nAge <65 years ≥65 years | 29/200 (15) 17/139 (12) | (9.9, 20.2) (7.3, 18.9) | 25/146 (17) 12/92 (13) | (11.4, 24.2) (6.9, 21.7)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by sex",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Male",
+     "numerator": 23,
+     "denominator": 170,
+     "percent": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.8,
+      "upper": 19.6
+     }
+    },
+    {
+     "group": "Female",
+     "numerator": 23,
+     "denominator": 169,
+     "percent": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.8,
+      "upper": 19.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Sex",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nSex Male Female | 23/170 (14) 23/169 (14) | (8.8, 19.6) (8.8, 19.7) | 19/116 (16) 18/122 (15) | (10.2, 24.4) (9.0, 22.3)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by sex",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Male",
+     "numerator": 19,
+     "denominator": 116,
+     "percent": 16.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.2,
+      "upper": 24.4
+     }
+    },
+    {
+     "group": "Female",
+     "numerator": 18,
+     "denominator": 122,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.0,
+      "upper": 22.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Sex",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nSex Male Female | 23/170 (14) 23/169 (14) | (8.8, 19.6) (8.8, 19.7) | 19/116 (16) 18/122 (15) | (10.2, 24.4) (9.0, 22.3)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by baseline ECOG score",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "ECOG 0",
+     "numerator": 12,
+     "denominator": 73,
+     "percent": 16.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.8,
+      "upper": 27.0
+     }
+    },
+    {
+     "group": "ECOG 1",
+     "numerator": 33,
+     "denominator": 262,
+     "percent": 13.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.8,
+      "upper": 17.2
+     }
+    },
+    {
+     "group": "ECOG above 1",
+     "numerator": 1,
+     "denominator": 4,
+     "percent": 25.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.6,
+      "upper": 80.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Baseline ECOG score",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nBaseline ECOG score 0 1 >1 | 12/73 (16) 33/262 (13) 1/4 (25) | (8.8, 27.0) (8.8, 17.2) (0.6, 80.6) | 10/51 (20) 27/184 (15) 0/3 (0) | (9.8, 33.1) (9.9, 20.6) (0.0, 70.8)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by baseline ECOG score",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "ECOG 0",
+     "numerator": 10,
+     "denominator": 51,
+     "percent": 20.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.8,
+      "upper": 33.1
+     }
+    },
+    {
+     "group": "ECOG 1",
+     "numerator": 27,
+     "denominator": 184,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.9,
+      "upper": 20.6
+     }
+    },
+    {
+     "group": "ECOG above 1",
+     "numerator": 0,
+     "denominator": 3,
+     "percent": 0.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.0,
+      "upper": 70.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Baseline ECOG score",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nBaseline ECOG score 0 1 >1 | 12/73 (16) 33/262 (13) 1/4 (25) | (8.8, 27.0) (8.8, 17.2) (0.6, 80.6) | 10/51 (20) 27/184 (15) 0/3 (0) | (9.8, 33.1) (9.9, 20.6) (0.0, 70.8)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by line of therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Third line",
+     "numerator": 38,
+     "denominator": 261,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.5,
+      "upper": 19.4
+     }
+    },
+    {
+     "group": "Fourth line",
+     "numerator": 8,
+     "denominator": 52,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.9,
+      "upper": 28.1
+     }
+    },
+    {
+     "group": "Later than fourth line",
+     "numerator": 0,
+     "denominator": 26,
+     "percent": 0.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.0,
+      "upper": 13.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Line of therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nLine of therapy 3rd 4th >4th | 38/261 (15) 8/52 (15) 0/26 (0) | (10.5, 19.4) (6.9, 28.1) (0.0, 13.2) | 31/177 (18) 6/41 (15) 0/20 (0) | (12.2, 23.9) (5.6, 29.2) (0.0, 16.8)"
+   },
+   "sourceConflict": {
+    "location": "Table 2 and Supplementary Table S3",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)\n| All 3L n = 261 | DLL3-high n = 177 | DLL3-nonhigh n = 63\nObjective response rate, n (%) (95% CI) | 34 (13.0) (9.2, 17.7) | 28 (15.8) (10.8, 22.0) | 4 (6.3) (1.8, 15.5)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule. For third-line patients, Supplementary Table S3 gives 34 responses overall and 28 in the DLL3-high group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by line of therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Third line",
+     "numerator": 31,
+     "denominator": 177,
+     "percent": 18.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.2,
+      "upper": 23.9
+     }
+    },
+    {
+     "group": "Fourth line",
+     "numerator": 6,
+     "denominator": 41,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 29.2
+     }
+    },
+    {
+     "group": "Later than fourth line",
+     "numerator": 0,
+     "denominator": 20,
+     "percent": 0.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.0,
+      "upper": 16.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Line of therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nLine of therapy 3rd 4th >4th | 38/261 (15) 8/52 (15) 0/26 (0) | (10.5, 19.4) (6.9, 28.1) (0.0, 13.2) | 31/177 (18) 6/41 (15) 0/20 (0) | (12.2, 23.9) (5.6, 29.2) (0.0, 16.8)"
+   },
+   "sourceConflict": {
+    "location": "Table 2 and Supplementary Table S3",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)\n| All 3L n = 261 | DLL3-high n = 177 | DLL3-nonhigh n = 63\nObjective response rate, n (%) (95% CI) | 34 (13.0) (9.2, 17.7) | 28 (15.8) (10.8, 22.0) | 4 (6.3) (1.8, 15.5)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule. For third-line patients, Supplementary Table S3 gives 34 responses overall and 28 in the DLL3-high group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by prior topotecan",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Prior topotecan",
+     "numerator": 16,
+     "denominator": 134,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.0,
+      "upper": 18.7
+     }
+    },
+    {
+     "group": "No prior topotecan",
+     "numerator": 30,
+     "denominator": 205,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.1,
+      "upper": 20.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Prior topotecan",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nPrior topotecan Yes No | 16/134 (12) 30/205 (15) | (7.0, 18.7) 10.1, 20.2) | 12/99 (12) 25/139 (18) | (6.4, 20.3) (12.0, 25.4)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by prior topotecan",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Prior topotecan",
+     "numerator": 12,
+     "denominator": 99,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.4,
+      "upper": 20.3
+     }
+    },
+    {
+     "group": "No prior topotecan",
+     "numerator": 25,
+     "denominator": 139,
+     "percent": 18.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.0,
+      "upper": 25.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Prior topotecan",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nPrior topotecan Yes No | 16/134 (12) 30/205 (15) | (7.0, 18.7) 10.1, 20.2) | 12/99 (12) 25/139 (18) | (6.4, 20.3) (12.0, 25.4)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by prior immunotherapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Prior immunotherapy",
+     "numerator": 12,
+     "denominator": 60,
+     "percent": 20.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.8,
+      "upper": 32.3
+     }
+    },
+    {
+     "group": "No prior immunotherapy",
+     "numerator": 34,
+     "denominator": 279,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.6,
+      "upper": 16.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Prior immunotherapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nPrior immunotherapy Yes No | 12/60 (20) 34/279 (12) | (10.8, 32.3) (8.6, 16.6) | 10/41 (24) 27/197 (14) | (12.4, 40.3) (9.2, 19.3)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by prior immunotherapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "received-treatment",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Prior immunotherapy",
+     "numerator": 10,
+     "denominator": 41,
+     "percent": 24.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.4,
+      "upper": 40.3
+     }
+    },
+    {
+     "group": "No prior immunotherapy",
+     "numerator": 27,
+     "denominator": 197,
+     "percent": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.2,
+      "upper": 19.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Prior immunotherapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nPrior immunotherapy Yes No | 12/60 (20) 34/279 (12) | (10.8, 32.3) (8.6, 16.6) | 10/41 (24) 27/197 (14) | (12.4, 40.3) (9.2, 19.3)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by response to platinum therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "observed-outcome",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Platinum-sensitive",
+     "numerator": 33,
+     "denominator": 248,
+     "percent": 13.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.3,
+      "upper": 18.2
+     }
+    },
+    {
+     "group": "Platinum-resistant",
+     "numerator": 7,
+     "denominator": 58,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.0,
+      "upper": 23.3
+     }
+    },
+    {
+     "group": "Platinum-refractory",
+     "numerator": 5,
+     "denominator": 20,
+     "percent": 25.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.7,
+      "upper": 49.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Response to platinum therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nResponse to platinum therapy Sensitive1 Resistant2 Refractory3 | 33/248 (13) 7/58 (12) 5/20 (25 | (9.3, 18.2) (5.0, 23.3) (8.7, 49.1) | 27/180 (15) 6/38 (16) 4/14 (29) | (10.1, 21.1) (6.0, 31.3) (8.4, 58.1)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by response to platinum therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "observed-outcome",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Platinum-sensitive",
+     "numerator": 27,
+     "denominator": 180,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.1,
+      "upper": 21.1
+     }
+    },
+    {
+     "group": "Platinum-resistant",
+     "numerator": 6,
+     "denominator": 38,
+     "percent": 16.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.0,
+      "upper": 31.3
+     }
+    },
+    {
+     "group": "Platinum-refractory",
+     "numerator": 4,
+     "denominator": 14,
+     "percent": 29.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.4,
+      "upper": 58.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Response to platinum therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nResponse to platinum therapy Sensitive1 Resistant2 Refractory3 | 33/248 (13) 7/58 (12) 5/20 (25 | (9.3, 18.2) (5.0, 23.3) (8.7, 49.1) | 27/180 (15) 6/38 (16) 4/14 (29) | (10.1, 21.1) (6.0, 31.3) (8.4, 58.1)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by time to progression on 2L therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "observed-outcome",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "3 months or less",
+     "numerator": 11,
+     "denominator": 113,
+     "percent": 10.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.0,
+      "upper": 16.8
+     }
+    },
+    {
+     "group": "More than 3 months",
+     "numerator": 35,
+     "denominator": 226,
+     "percent": 15.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.0,
+      "upper": 20.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Time to progression on 2L therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nTime to progression on 2L therapy ≤3 months >3 months | 11/113 (10) 35/226 (15) | (5.0, 16.8) (11.0, 20.9) | 9/81 (11) 28/157 (18) | (5.2, 20.0) (12.2, 24.7)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by time to progression on 2L therapy",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "observed-outcome",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "3 months or less",
+     "numerator": 9,
+     "denominator": 81,
+     "percent": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.2,
+      "upper": 20.0
+     }
+    },
+    {
+     "group": "More than 3 months",
+     "numerator": 28,
+     "denominator": 157,
+     "percent": 18.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.2,
+      "upper": 24.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, Time to progression on 2L therapy",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nTime to progression on 2L therapy ≤3 months >3 months | 11/113 (10) 35/226 (15) | (5.0, 16.8) (11.0, 20.9) | 9/81 (11) 28/157 (18) | (5.2, 20.0) (12.2, 24.7)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by history of brain metastases",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "All patients with DLL3-expressing small-cell lung cancer after two or more regimens",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "History of brain metastases",
+     "numerator": 17,
+     "denominator": 134,
+     "percent": 13.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.6,
+      "upper": 19.5
+     }
+    },
+    {
+     "group": "No history of brain metastases",
+     "numerator": 29,
+     "denominator": 205,
+     "percent": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.7,
+      "upper": 19.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, History of brain metastases",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nHistory of brain metastases Yes No | 17/134 (13) 29/205 (14) | (7.6, 19.5) (9.7, 19.7) | 14/97 (14) 23/141 (16) | (8.1, 23.0) (10.6, 23.5)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate by history of brain metastases",
+   "endpointType": "surrogate",
+   "assessment": "Central radiographic assessment as reported in Supplementary Table S2",
+   "population": "DLL3-high (75% of tumour cells or more, rabbit antibody assay)",
+   "groupBasis": "measured-characteristic",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "History of brain metastases",
+     "numerator": 14,
+     "denominator": 97,
+     "percent": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.1,
+      "upper": 23.0
+     }
+    },
+    {
+     "group": "No history of brain metastases",
+     "numerator": 23,
+     "denominator": 141,
+     "percent": 16.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.6,
+      "upper": 23.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S2, History of brain metastases",
+    "text": "Supplementary Table S2: Objective response rate by Central Radiographic Assessment in key subgroups of interest.\n| All Patients N = 339 | DLL3-High N = 238\n| n/N (%) | 95% CI | n/N (%) | 95% CI\nHistory of brain metastases Yes No | 17/134 (13) 29/205 (14) | (7.6, 19.5) (9.7, 19.7) | 14/97 (14) 23/141 (16) | (8.1, 23.0) (10.6, 23.5)"
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "| All patients N = 339 | DLL3-high N = 238 | DLL3-positive N = 287\nObjective response rate, n (%) | 42 (12.4) | 34 (14.3) | 38 (13.2)",
+    "note": "The subgroup response counts in Table S2 differ from the confirmed response counts in the main efficacy table. Supplementary Table S2 does not specify a different response-confirmation rule."
    }
   }
  ],

@@ -1197,6 +1197,8 @@ export function numericText(text: string): string {
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
     .replace(/[·∙⋅]/g, ".")
     .replace(/[‒−–]/g, "-")
+    // A typeset mean (SD) table cell can contain a space inside its decimal point.
+    .replace(/(\|[ \t]*[+-]?\d+)\.[ \t]+(\d+)(?=[ \t]+\(\d+(?:\.\d+)?\)[ \t]*(?:\||$))/g, "$1.$2")
     .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2")
     .replace(/(\d),(\d{3})(?!\d)/g, "$1$2")
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)

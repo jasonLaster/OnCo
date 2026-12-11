@@ -65,4 +65,9 @@ describe("patient-reported, restricted-mean, one-sided and reader-range results"
     const r = PaperResultSchema.parse({ ...clinical, kind: "score-difference", instrument: "Q", group: "A", referenceGroup: "B", difference: -6.3, source: { ...source, text: "‒6.3 points" } });
     expect(unsourcedNumbers(r)).toEqual([]);
   });
+
+  it("normalizes a split decimal in a mean and SD table cell without joining prose", () => {
+    expect(numericText("Mental health score | 53. 4 (8.2) | 54.5 (6.3)")).toBe("Mental health score | 53.4 (8.2) | 54.5 (6.3)");
+    expect(numericText("The score was 53. 4 patients were excluded.")).toBe("The score was 53. 4 patients were excluded.");
+  });
 });

@@ -148,6 +148,14 @@ export const DIMENSIONS = {
   treatmentFitness: ["fit", "less-fit", "not-fit"],
   /** Obstructive jaundice affects drainage before surgery or chemotherapy. */
   obstructiveJaundice: ["yes", "no"],
+  /** Largest visible polyp, in the whole-millimetre bands of the joint European guideline. */
+  polypSizeBand: ["le5", "6to9", "ge10"],
+  /** Age over 60, PSC, Asian ethnicity or sessile morphology (including focal wall thickening over 4 mm). */
+  polypRiskFactors: ["none", "one-or-more", "uncertain"],
+  /** Reaching 10 mm takes precedence over growth by 2 mm during the two-year surveillance period. */
+  polypGrowth: ["first", "stable-before-two-years", "stable-at-two-years", "grew-2mm-in-two-years", "reached-10", "gone"],
+  polypSymptoms: ["unexplained-biliary", "absent-or-explained"],
+  polypSurgery: ["fit-and-accepts", "fit-undecided", "unsuitable-or-declined"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

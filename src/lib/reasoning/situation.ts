@@ -219,6 +219,16 @@ export const DIMENSIONS = {
   psmaPet: ["positive", "negative"],
   /** PROfound cohort A was BRCA1, BRCA2 or ATM. Cohort B had one of twelve other repair genes. */
   hrrAlteration: ["brca1-brca2-atm", "other-hrr", "none-detected"],
+  // Cutaneous melanoma (src/data/reasoning/melanoma-io). `clinicalStage` and `phase` carry over.
+  /** BRAF V600 mutation in the tumour, by the assay each trial required. Untested leaves the dimension open. */
+  brafV600: ["mutant", "wild-type"],
+  /**
+   * How stage III nodal disease was found: clinically detectable (palpable or on imaging, and biopsied), as NADINA and
+   * S1801 required, or only microscopically in a sentinel node. The adjuvant trials admitted both.
+   */
+  melanomaNodalPresentation: ["clinically-detected", "sentinel-node-only"],
+  /** Where the primary arose. Acral melanoma counts as cutaneous here. Trials that exclude only uveal disease admit mucosal. */
+  melanomaPrimary: ["cutaneous", "unknown-primary", "mucosal", "uveal"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

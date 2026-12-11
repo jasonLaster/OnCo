@@ -54,6 +54,8 @@ export const ENDPOINTS = [
   "disease-specific-survival", "port-site-metastasis",
   // Metastatic prostate cancer. Imaging-based progression includes death. A PSA fall is a surrogate.
   "radiographic-progression-free-survival", "psa-response",
+  // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
+  "major-pathologic-response",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

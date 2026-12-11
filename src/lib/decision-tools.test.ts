@@ -73,6 +73,9 @@ describe("decision tools: data", () => {
       expect(isHttps(t.guideline.url)).toBe(true);
       for (const s of t.sources) expect(isHttps(s.url), `${t.id}: ${s.label}`).toBe(true);
       for (const c of t.cards) {
+        // A compiled aid's gap card says only that its decision model holds no option for the answers, and quotes
+        // nothing because it asserts nothing clinical; src/lib/reasoning/decision-compiler.test.ts holds it to that.
+        if (c.id === t.compiled?.gapCard) { expect(c.quotes).toEqual([]); expect(c.meaning).toMatch(/gap in the model, not a statement that no treatment exists/); continue; }
         expect(c.quotes.length, `${t.id}/${c.id} has a quote`).toBeGreaterThan(0);
         for (const q of c.quotes) {
           expect(q.text.trim().length, `${t.id}/${c.id}`).toBeGreaterThan(20);

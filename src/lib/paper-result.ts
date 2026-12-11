@@ -16,6 +16,8 @@ const notEstimable = z.literal("not-estimable");
 const source = z.strictObject({
   section: z.enum(["abstract", "full-text"]),
   location: label.optional(),
+  /** Direct citation when a linked source document reports the result. */
+  url: z.httpUrl().optional(),
   /** Up to 700 characters of prose; a table row block may run to 4,000 when `location` names the table. */
   text: label.max(4000),
 }).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
@@ -440,7 +442,7 @@ const continuousValue = z.strictObject({
   .refine(v => v.value !== undefined || v.spread?.type === "range" || v.spread?.type === "iqr", "A summary without a value needs a printed range or interquartile range")
   .refine(v => v.relation === undefined || v.value !== undefined, "A bound qualifies a value");
 
-/** Results belong to a publication. Distinguish what was counted, estimated, stated or measured. */
+/** Distinguish what was counted, estimated, stated or measured, and cite the document that reports it. */
 export const PaperResultSchema = z.discriminatedUnion("kind", [
   /** Both numerator and denominator are stated. */
   z.strictObject({

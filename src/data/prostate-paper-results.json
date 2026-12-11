@@ -5688,6 +5688,61 @@
     "text": "No differences in Brief Pain Inventory (Short Form) scores were observed between arms or within either arm across time.",
     "location": "Results"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in Brief Pain Inventory score",
+   "endpointDefinition": "Change in overall score between baseline and six months, reported by trial assignment in the registry.",
+   "endpointType": "patient-reported",
+   "analysis": "secondary",
+   "population": "ORIOLE participants randomized to observation or stereotactic body radiotherapy in the posted registry analysis",
+   "groupBasis": "assigned-treatment",
+   "measure": "Median score change",
+   "measureUnit": "score on a scale",
+   "timepoint": "Baseline to six months",
+   "patientReported": {
+    "instrument": "Brief Pain Inventory (Short Form)",
+    "domain": "Pain intensity",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Observational (no SBRT)",
+     "n": 18,
+     "summary": {
+      "statistic": "median",
+      "value": 0.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 0.25
+      }
+     }
+    },
+    {
+     "group": "SBRT",
+     "n": 36,
+     "summary": {
+      "statistic": "median",
+      "value": 0.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 0.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "ClinicalTrials.gov NCT02680587, Outcome Measures, Change in Quality of Life as Assessed by Brief Pain Inventory",
+    "url": "https://clinicaltrials.gov/study/NCT02680587?tab=results",
+    "text": "Change in Quality of Life as Assessed by Brief Pain Inventory\nBaseline and 6 months\nGroup | Participants | MEDIAN | Inter-Quartile Range\nObservational (no SBRT) | 18 | 0 | 0 to 0.25\nSBRT | 36 | 0 | 0 to 0"
+   },
+   "context": {
+    "location": "ClinicalTrials.gov NCT02680587, description of the secondary outcome",
+    "text": "The change in score (between baseline and 6 months) will be evaluated."
+   }
   }
  ],
  "33538782": [

@@ -1,7 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import type { Entity } from "@/lib/schema";
-import cacheJson from "./trial-paper-authors.json";
 import generated from "./person-trial-links.generated.json";
 import {
   affiliationNames, fold, givenCompatible, hasTokenRun, institutionKeys, nameMatches, orcidOf, personNameTokens, personOrcid, personTrialAuthorship, trialReports,
@@ -201,7 +201,7 @@ describe("person to trial authorship: the generated file", () => {
   const of = <K extends Entity["kind"]>(k: K) => all.filter((e): e is Extract<Entity, { kind: K }> => e.kind === k);
   const people = of("person");
   const named = new Set(people.flatMap((p) => [p.institutionId, ...p.institutions].filter((x): x is string => !!x)));
-  const cache = cacheJson as unknown as TrialPaperAuthorCache;
+  const cache = JSON.parse(readFileSync(new URL("./trial-paper-authors.json", import.meta.url), "utf8")) as TrialPaperAuthorCache;
   const file = generated as unknown as PersonTrialAuthorship & { generatedAt: string };
   const compute = () => personTrialAuthorship({ people, trials: of("trial"), papers: of("paper"), institutions: all.filter((e) => named.has(e.id)), cache });
 

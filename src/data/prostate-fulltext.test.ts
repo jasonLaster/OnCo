@@ -129,6 +129,35 @@ describe("prostate papers read in full", () => {
     }));
   });
 
+  it("separates the STAMPEDE cause-specific and competing-risk results", () => {
+    const results = byPmid("35671327").reportedResults;
+    const causeSpecific = results?.find(
+      r => r.kind === "relative-effect" && r.endpoint === "Prostate cancer-specific survival" && !r.subgroup,
+    );
+    expect(causeSpecific).toMatchObject({ estimate: 0.92, model: { type: "cox" } });
+    const subdistribution = results?.filter(
+      r => r.kind === "relative-effect" && r.model?.type === "fine-gray",
+    );
+    expect(subdistribution).toMatchObject([
+      { estimate: 0.93, endpointDefinition: expect.stringContaining("non-prostate cancer death") },
+      { estimate: 0.66, subgroup: { definition: "Low metastatic burden" } },
+      { estimate: 1.11, subgroup: { definition: "High metastatic burden" } },
+    ]);
+    const interactions = results?.filter(r => r.kind === "interaction-test");
+    expect(interactions?.map(r => r.hypothesisTest.pValue)).toEqual([
+      0.00005, 0.0000977, 0.00035, 0.0000314, 2.53e-6, 0.088, 0.732,
+    ]);
+    expect(interactions?.[4].source.text).toContain("2.53 × 10−6");
+    expect(interactions?.slice(5)).toMatchObject([
+      { modifier: "Radiotherapy schedule nominated before randomization" },
+      {
+        modifier: "Radiotherapy schedule nominated before randomization",
+        groupBasis: "assigned-treatment",
+        subgroup: { definition: "Low metastatic burden" },
+      },
+    ]);
+  });
+
   it("retains the ProtecT biopsy-label and MOMENTUM completion-count discrepancies", () => {
     const protect = byPmid("41896701").reportedResults?.find(
       r => r.kind === "diagnostic-accuracy" && r.source.location === "Supplementary Table 4",

@@ -29523,6 +29523,338 @@
     "location": "Table 5",
     "text": "Cross-sectional: 104 weeks | n/a | n/a | 0.9% (−1.8% to 3.6%)"
    }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Overall survival",
+   "analysis": "primary",
+   "modifier": "Baseline metastatic burden",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Low metastatic burden",
+    "High metastatic burden"
+   ],
+   "hypothesisTest": {
+    "pValue": 5e-05,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "interaction test p < 0.001 [p = 0.00005]",
+    "location": "Results, OS by allocated treatment and metastatic burden"
+   },
+   "context": {
+    "text": "Metastatic burden at randomisation was evaluated retrospectively through central imaging review of whole body scintigraphy and computerized tomography (CT) or MRI staging scans.",
+    "location": "Methods, Procedures"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Prostate cancer-specific survival (cause-specific analysis)",
+   "analysis": "secondary",
+   "modifier": "Baseline metastatic burden",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Low metastatic burden",
+    "High metastatic burden"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox"
+   },
+   "hypothesisTest": {
+    "pValue": 9.77e-05,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Cause-specific treatment × metastatic burden interaction test p < 0.001 [p = 0.0000977]",
+    "location": "Table 2, footnote for prostate cancer-specific survival"
+   },
+   "context": {
+    "text": "Evidence for different treatment effect across subgroups was assessed using the likelihood ratio p-value for an interaction term added to the relevant adjusted Cox/FPM model, or Wald test p-value from Fine and Gray model.",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Prostate cancer-specific survival (subdistribution analysis)",
+   "endpointDefinition": "Death attributed to prostate cancer, with non-prostate cancer death as the competing event.",
+   "analysis": "secondary",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "measure": "hazard-ratio",
+   "estimate": 0.93,
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 1.05
+   },
+   "hypothesisTest": {
+    "pValue": 0.26,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "overall adjusted sub-HR = 0.93 (95% CI 0.82 to 1.05; p = 0.260)",
+    "location": "Table 2, footnote for prostate cancer-specific survival"
+   },
+   "context": {
+    "text": "Cox and Fine and Gray regression models [8] were used for cause-specific and competing risk analyses, respectively; competing risks were non-prostate cancer–related death for prostate cancer–specific survival",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Prostate cancer-specific survival (subdistribution analysis)",
+   "endpointDefinition": "Death attributed to prostate cancer, with non-prostate cancer death as the competing event.",
+   "analysis": "secondary",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "measure": "hazard-ratio",
+   "estimate": 0.66,
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.83
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "low-burden adjusted sub-HR = 0.66 (95% CI 0.52 to 0.83; p = 0.001)",
+    "location": "Table 2, footnote for prostate cancer-specific survival"
+   },
+   "context": {
+    "text": "Cox and Fine and Gray regression models [8] were used for cause-specific and competing risk analyses, respectively; competing risks were non-prostate cancer–related death for prostate cancer–specific survival",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Prostate cancer-specific survival (subdistribution analysis)",
+   "endpointDefinition": "Death attributed to prostate cancer, with non-prostate cancer death as the competing event.",
+   "analysis": "secondary",
+   "group": "Standard care plus prostate radiotherapy",
+   "referenceGroup": "Standard care",
+   "measure": "hazard-ratio",
+   "estimate": 1.11,
+   "subgroup": {
+    "definition": "High metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.95,
+    "upper": 1.29
+   },
+   "hypothesisTest": {
+    "pValue": 0.189,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "high-burden adjusted sub-HR = 1.11 (95% CI 0.95 to 1.29; p = 0.189)",
+    "location": "Table 2, footnote for prostate cancer-specific survival"
+   },
+   "context": {
+    "text": "Cox and Fine and Gray regression models [8] were used for cause-specific and competing risk analyses, respectively; competing risks were non-prostate cancer–related death for prostate cancer–specific survival",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Prostate cancer-specific survival (subdistribution analysis)",
+   "endpointDefinition": "Death attributed to prostate cancer, with non-prostate cancer death as the competing event.",
+   "analysis": "secondary",
+   "modifier": "Baseline metastatic burden",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Low metastatic burden",
+    "High metastatic burden"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "fine-gray"
+   },
+   "hypothesisTest": {
+    "pValue": 0.00035,
+    "test": "Wald",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "treatment × metastatic burden interaction test p < 0.001 [p = 0.000350]",
+    "location": "Table 2, footnote for prostate cancer-specific survival"
+   },
+   "context": {
+    "text": "Evidence for different treatment effect across subgroups was assessed using the likelihood ratio p-value for an interaction term added to the relevant adjusted Cox/FPM model, or Wald test p-value from Fine and Gray model.",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Symptomatic local event-free survival",
+   "analysis": "secondary",
+   "modifier": "Baseline metastatic burden",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Low metastatic burden",
+    "High metastatic burden"
+   ],
+   "hypothesisTest": {
+    "pValue": 3.14e-05,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "SLEFS: treatment × metastatic burden interaction test p < 0.001 [p = 0.0000314]",
+    "location": "Table 2, local-event footnote"
+   },
+   "context": {
+    "text": "Evidence for different treatment effect across subgroups was assessed using the likelihood ratio p-value for an interaction term added to the relevant adjusted Cox/FPM model, or Wald test p-value from Fine and Gray model.",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Local intervention-free survival",
+   "analysis": "secondary",
+   "modifier": "Baseline metastatic burden",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Low metastatic burden",
+    "High metastatic burden"
+   ],
+   "hypothesisTest": {
+    "pValue": 2.53e-06,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "LIFS interaction p < 0.001 [p = 2.53 × 10−6]",
+    "location": "Table 2, local-event footnote"
+   },
+   "context": {
+    "text": "Evidence for different treatment effect across subgroups was assessed using the likelihood ratio p-value for an interaction term added to the relevant adjusted Cox/FPM model, or Wald test p-value from Fine and Gray model.",
+    "location": "Statistical analysis"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Overall survival",
+   "analysis": "exploratory",
+   "modifier": "Radiotherapy schedule nominated before randomization",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Weekly radiotherapy",
+    "Daily radiotherapy"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.088,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "effect by RT schedule: interaction p = 0.088.",
+    "location": "Results, Exploration of OS by elected RT schedule"
+   },
+   "context": {
+    "text": "In 980 patients nominated prior to randomisation for weekly RT",
+    "location": "Results, Exploration of OS by elected RT schedule"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Overall survival",
+   "analysis": "exploratory",
+   "modifier": "Radiotherapy schedule nominated before randomization",
+   "contrast": "Standard care plus prostate radiotherapy versus standard care",
+   "strata": [
+    "Weekly radiotherapy",
+    "Daily radiotherapy"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.732,
+    "test": "likelihood ratio",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "Low metastatic burden",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "of interaction in the treatment effect by RT schedule: interaction p = 0.732.",
+    "location": "Results, Exploration of OS by elected RT schedule"
+   },
+   "context": {
+    "text": "In 980 patients nominated prior to randomisation for weekly RT",
+    "location": "Results, Exploration of OS by elected RT schedule"
+   }
   }
  ],
  "41896701": [

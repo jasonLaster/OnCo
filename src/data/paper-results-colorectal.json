@@ -35806,6 +35806,2392 @@
    }
   }
  ],
+ "35427471": [
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "unit": "months",
+   "analysis": "co-primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 44.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 39.7,
+     "upper": 49.8
+    }
+   },
+   "context": {
+    "location": "Results",
+    "text": "At the data cut-off date of February 19, 2021, the median time from randomization to data cut-off was 44.5 months (IQR, 39.7–49.8)."
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "lower": 49.2,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "median": 36.7,
+     "confidenceInterval": {
+      "lower": 27.6,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At final analysis, overall survival with pembrolizumab (median not reached [NR], 95% confidence interval [CI], 49.2 to NR) versus chemotherapy (median 36.7 months, 95% CI, 27.6 to NR) did not meet the one-sided α boundary of 0.0246 required for superiority (hazard ratio [HR] 0.74, 95% CI, 0.53–1.03; P = 0.0359) (Figure 2)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At final analysis, overall survival with pembrolizumab (median not reached [NR], 95% confidence interval [CI], 49.2 to NR) versus chemotherapy (median 36.7 months, 95% CI, 27.6 to NR) did not meet the one-sided α boundary of 0.0246 required for superiority (hazard ratio [HR] 0.74, 95% CI, 0.53–1.03; P = 0.0359) (Figure 2)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.0359,
+    "testType": "superiority",
+    "prespecifiedAlpha": 0.0246,
+    "sidedness": "one-sided"
+   },
+   "analysis": "co-primary"
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 61.4,
+     "confidenceInterval": {
+      "lower": 53.2,
+      "upper": 68.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "percent": 50.3,
+     "confidenceInterval": {
+      "lower": 42,
+      "upper": 58,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The estimated 36-month overall survival rates for pembrolizumab versus chemotherapy were 61.4% (95% CI, 53.2%–68.6%) versus 50.3% (95% CI, 42.0%–58.0%)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc"
+  },
+  {
+   "kind": "restricted-mean-time",
+   "endpoint": "Overall survival",
+   "restriction": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "mean": 26.6,
+     "confidenceInterval": {
+      "lower": 24.4,
+      "upper": 28.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "mean": 25,
+     "confidenceInterval": {
+      "lower": 22.8,
+      "upper": 27.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "difference": {
+    "value": 1.6,
+    "confidenceInterval": {
+     "lower": -1.4,
+     "upper": 4.6,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The estimated restricted mean survival time for overall survival after 36 months of follow-up, calculated because the proportional hazards assumption was violated, was 26.6 (95% CI 24.4–28.7) in the pembrolizumab group versus 25.0 (95% CI 22.8–27.1) in the chemotherapy group, for a difference of 1.6 (95% –1.4 to 4.6)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival adjusted for crossover",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 1.04,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Pre-specified sensitivity analyses to adjust for crossover effect by rank-preserving structure failure time model and inverse probability of censoring weighting showed HR for overall survival of 0.66 (95% CI 0.42–1.04) and 0.77 (95% CI 0.44–1.38), respectively."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "endpointDefinition": "Adjusted for crossover by a rank-preserving structural failure time model"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival adjusted for crossover",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 1.38,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Pre-specified sensitivity analyses to adjust for crossover effect by rank-preserving structure failure time model and inverse probability of censoring weighting showed HR for overall survival of 0.66 (95% CI 0.42–1.04) and 0.77 (95% CI 0.44–1.38), respectively."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "endpointDefinition": "Adjusted for crossover by inverse probability of censoring weighting",
+   "sourceConflict": {
+    "text": "Adjustment for the effect of crossover on overall survival was performed as a sensitivity analysis based on the rank preserving structural failure time model, and two-stage model",
+    "location": "Methods, statistical analyses",
+    "note": "Methods name a two-stage model; Results report inverse probability of censoring weighting."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "unit": "months",
+   "analysis": "co-primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 44.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 39.7,
+     "upper": 49.8
+    }
+   },
+   "context": {
+    "location": "Results",
+    "text": "At the data cut-off date of February 19, 2021, the median time from randomization to data cut-off was 44.5 months (IQR, 39.7–49.8)."
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 16.5,
+     "confidenceInterval": {
+      "lower": 5.4,
+      "upper": 38.1,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "median": 8.2,
+     "confidenceInterval": {
+      "lower": 6.1,
+      "upper": 10.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Similarly, at final analysis, progression-free survival was longer with pembrolizumab (median 16.5 months, 95% CI 5.4–38.1) versus chemotherapy (median 8.2 months, 95% CI 6.1–10.2); however, as superiority was met at the second interim analysis, it was not formally tested at final analysis (HR 0.59, 95% CI 0.45–0.79)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Similarly, at final analysis, progression-free survival was longer with pembrolizumab (median 16.5 months, 95% CI 5.4–38.1) versus chemotherapy (median 8.2 months, 95% CI 6.1–10.2); however, as superiority was met at the second interim analysis, it was not formally tested at final analysis (HR 0.59, 95% CI 0.45–0.79)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "endpointDefinition": "Randomization to progression or death, by blinded central review; not formally retested at final analysis"
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 42.3,
+     "confidenceInterval": {
+      "lower": 34,
+      "upper": 50.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "percent": 11.1,
+     "confidenceInterval": {
+      "lower": 6.1,
+      "upper": 17.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The estimated 36-month progression-free survival for pembrolizumab versus chemotherapy was 42.3% (95% CI 34.0–50.4) versus 11.1% (95% CI 6.1–17.9) (Table 2), respectively."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival on next-line therapy",
+   "endpointDefinition": "Randomization to progression on the next line of therapy or death",
+   "unit": "months",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 54,
+     "confidenceInterval": {
+      "lower": 44.4,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "median": 24.9,
+     "confidenceInterval": {
+      "lower": 16.6,
+      "upper": 32.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "An analysis of time from randomization to progression on next line therapy (progression-free survival 2) showed that progression-free survival 2 was longer with pembrolizumab (median 54.0 months, 95% CI 44.4 to NR) versus chemotherapy (median 24.9 months, 95% CI 16.6–32.6); HR 0.61, 95% CI 0.44–0.83; P = 0.0008."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival on next-line therapy",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "An analysis of time from randomization to progression on next line therapy (progression-free survival 2) showed that progression-free survival 2 was longer with pembrolizumab (median 54.0 months, 95% CI 44.4 to NR) versus chemotherapy (median 24.9 months, 95% CI 16.6–32.6); HR 0.61, 95% CI 0.44–0.83; P = 0.0008."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.0008
+   },
+   "analysis": "exploratory",
+   "endpointDefinition": "Randomization to progression on the next line of therapy or death"
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival on next-line therapy",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 60,
+     "confidenceInterval": {
+      "lower": 51.3,
+      "upper": 66.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "percent": 39,
+     "confidenceInterval": {
+      "lower": 30.6,
+      "upper": 46.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Estimated 36-month progression-free survival 2 was 60% (95% CI 51.3–66.8) versus 39% (95% CI 30.6–46.3), respectively (Figure 4A)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival by immune-related response criteria",
+   "unit": "months",
+   "analysis": "exploratory",
+   "population": "Patients assessed by irRECIST",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 21.9,
+     "confidenceInterval": {
+      "lower": 9.1,
+      "upper": 41.7,
+      "levelPercent": 95
+     },
+     "n": 84
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "median": 8.6,
+     "confidenceInterval": {
+      "lower": 6.3,
+      "upper": 10.6,
+      "levelPercent": 95
+     },
+     "n": 117
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Among 84 patients in the pembrolizumab group and 117 in the chemotherapy group, median progression-free survival by irRECIST criteria was 21.9 months (95% CI 9.1–41.7) with pembrolizumab and 8.6 months (95% CI 6.3–10.6) with chemotherapy."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "assessment": "At final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 69,
+     "denominator": 153,
+     "confidenceInterval": {
+      "lower": 37.1,
+      "upper": 53.3,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 51,
+     "denominator": 154,
+     "confidenceInterval": {
+      "lower": 25.8,
+      "upper": 41.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The proportion of patients with an objective response was 45.1% (69 of 153 [95% CI 37.1–53.3]) with pembrolizumab versus 33.1% (51 of 154 [95% CI 25.8–41.1]) with chemotherapy (Appendix, page 8)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "assessment": "At final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 20,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 6,
+     "denominator": 154
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At final analysis, 20 (13.1%) versus 6 (3.9%) complete responses (CRs) were observed with pembrolizumab versus chemotherapy compared with 17 (11.1%) versus 6 (3.9%) CRs observed at previous interim analysis."
+   },
+   "context": {
+    "location": "Results",
+    "text": "The proportion of patients with an objective response was 45.1% (69 of 153 [95% CI 37.1–53.3]) with pembrolizumab versus 33.1% (51 of 154 [95% CI 25.8–41.1]) with chemotherapy (Appendix, page 8)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Duration of response",
+   "unit": "months",
+   "analysis": "exploratory",
+   "population": "Patients with an objective response",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "median": 10.6,
+     "interquartileRange": {
+      "lower": 8.1,
+      "upper": 28.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The median duration of response was not reached (IQR, 36.1 to not reached) with pembrolizumab versus 10.6 months (IQR, 8.1–28.8) with chemotherapy (Figure 4B)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Response still ongoing",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "population": "Patients with an objective response",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 76,
+     "confidenceInterval": {
+      "lower": 62,
+      "upper": 85,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "percent": 24,
+     "confidenceInterval": {
+      "lower": 12,
+      "upper": 38,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "After 36 months, approximately 76% (95% CI 62%–85%) of patients in the pembrolizumab group versus 24% (95% CI 12%–38%) in the chemotherapy group had an ongoing response (Appendix, page 8)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Crossed over to pembrolizumab on study",
+   "population": "Patients assigned to chemotherapy",
+   "groupBasis": "single-group",
+   "assessment": "At data cut-off",
+   "groups": [
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 56,
+     "denominator": 154
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At data cut-off, 56 (36%) of 154 patients had crossed over on study to pembrolizumab from the chemotherapy group following progression, and an additional 37 (24%) had received anti-PD-1 or anti-PD-L1 therapies outside of the study for a proportion of 60% in the intention-to-treat population."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Anti-PD-1 or anti-PD-L1 therapy outside the study",
+   "population": "Patients assigned to chemotherapy",
+   "groupBasis": "single-group",
+   "assessment": "At data cut-off",
+   "groups": [
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 37,
+     "denominator": 154
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At data cut-off, 56 (36%) of 154 patients had crossed over on study to pembrolizumab from the chemotherapy group following progression, and an additional 37 (24%) had received anti-PD-1 or anti-PD-L1 therapies outside of the study for a proportion of 60% in the intention-to-treat population."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Subsequent anticancer therapy",
+   "assessment": "After study treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 52,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 121,
+     "denominator": 154
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the intention-to-treat population, 52 (34%) of 153 patients in the pembrolizumab group and 121 (79%) of 154 in the chemotherapy group received subsequent anticancer therapy, including 56 (36.4%) of 154 patients in the chemotherapy group who crossed over to receive pembrolizumab (Appendix, page 7)."
+   },
+   "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Duration of treatment exposure",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measure": "Months on treatment",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "summary": {
+      "statistic": "median",
+      "value": 11.1,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.8,
+       "upper": 23.8
+      }
+     }
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "summary": {
+      "statistic": "median",
+      "value": 5.7,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.7,
+       "upper": 11.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The median (IQR) duration of treatment exposure was 11.1 months (2.8–23.8) in the pembrolizumab group and 5.7 months (2.7–11.2) in the chemotherapy group."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Any adverse event",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 149,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 142,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "At final analysis, in the all patients as-treated population, adverse events due to any cause occurred in 149 (97%) of 153 patients in the pembrolizumab group and 142 (99%) of 143 patients in the chemotherapy group."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher adverse event",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 86,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 112,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Grade ≥3 events occurred in 86 (56%) of 153 versus 112 (78%) of 143 patients in the pembrolizumab and chemotherapy groups."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related adverse event",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 33,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 95,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Grade ≥3 treatment-related adverse events occurred in 33 (22%) of 153 patients in the pembrolizumab group and 95 (66%) of 143 patients in the chemotherapy group, including one death in the latter."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 25,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 41,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Serious adverse events attributed to study treatment occurred in 25 (16%) of 153 patients in the pembrolizumab group (most commonly colitis in 3 of 153 [2%] patients) and in 41 (29%) of 143 patients"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Discontinuation for a treatment-related adverse event",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 15,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 10,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Discontinuation of pembrolizumab due to a treatment-related adverse event occurred in 15 (10%) of 153 patients, due to increased alanine aminotransferase, autoimmune colitis, colitis, or hepatitis (2 of 153 [1%] patients each) or acute kidney injury, increased aspartate aminotransferase, autoimmune hepatitis, hypophysitis, immune-mediated hepatitis, pneumonitis, or psoriasis (1 of 153 [1%] patient each). Discontinuation of chemotherapy due to a treatment-related adverse event occurred in 10 (7%) of 143 patients"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Immune-mediated adverse event or infusion reaction",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 47,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 21,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Immune-mediated adverse events and infusion reactions occurred in 47 (31%) of 153 patients in the pembrolizumab group and 21 (15%) of 143 patients in the chemotherapy group."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher immune-mediated adverse event or infusion reaction",
+   "endpointType": "safety",
+   "population": "All treated patients (as treated)",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "assessment": "Through final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 14,
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "numerator": 3,
+     "denominator": 143
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Grade ≥3 immune-mediated events and infusion reactions occurred in 14 (9%) of 153 patients versus 3 (2%) of 143 patients, respectively."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "All treated patients (as treated)",
+   "analysisSet": "as-treated",
+   "groupBasis": "received-treatment",
+   "attribution": "treatment-related",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "denominator": 153
+    },
+    {
+     "group": "Chemotherapy with or without bevacizumab or cetuximab",
+     "denominator": 143
+    }
+   ],
+   "events": [
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 35,
+       "percent": 23
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 62,
+       "percent": 43
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 13,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 28,
+       "percent": 18
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 50,
+       "percent": 35
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 3,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 13,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 21,
+       "percent": 14
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 6,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 17,
+       "percent": 11
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "AST increased",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 14,
+       "percent": 9
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 6,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "AST increased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "AST increased",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Hypothroidism",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 16,
+       "percent": 10
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Hypothroidism",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Hypothroidism",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 19,
+       "percent": 12
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 76,
+       "percent": 53
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 3,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 12,
+       "percent": 8
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 46,
+       "percent": 32
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 3,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 11,
+       "percent": 7
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 20,
+       "percent": 14
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 5,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 7,
+       "percent": 5
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 12,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 2,
+       "percent": 1
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 7,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Stomatitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 8,
+       "percent": 5
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 37,
+       "percent": 26
+      }
+     ]
+    },
+    {
+     "term": "Stomatitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 6,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Stomatitis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Alopecia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 5,
+       "percent": 3
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 28,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "Alopecia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Alopecia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Vomiting",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 5,
+       "percent": 3
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 35,
+       "percent": 24
+      }
+     ]
+    },
+    {
+     "term": "Vomiting",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 5,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Vomiting",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Dizziness",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 4,
+       "percent": 3
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 15,
+       "percent": 10
+      }
+     ]
+    },
+    {
+     "term": "Dizziness",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Dizziness",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Mucosal inflammation",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 4,
+       "percent": 3
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 24,
+       "percent": 17
+      }
+     ]
+    },
+    {
+     "term": "Mucosal inflammation",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Mucosal inflammation",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Peripheral neuropathy",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 24,
+       "percent": 17
+      }
+     ]
+    },
+    {
+     "term": "Peripheral neuropathy",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Peripheral neuropathy",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 9,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 16,
+       "percent": 11
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 8,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "White blood cell count decreased",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 1,
+       "percent": 1
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 11,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "White blood cell count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 4,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "White blood cell count decreased",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 2,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Neutropeniad",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 8,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Neutropeniad",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 17,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Neutropeniad",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 5,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Peripheral sensory neuropathy",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 26,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "Peripheral sensory neuropathy",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 3,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Peripheral sensory neuropathy",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Epistaxis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 20,
+       "percent": 14
+      }
+     ]
+    },
+    {
+     "term": "Epistaxis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Epistaxis",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "PPE syndrome",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 23,
+       "percent": 16
+      }
+     ]
+    },
+    {
+     "term": "PPE syndrome",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 2,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "PPE syndrome",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy with or without bevacizumab or cetuximab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Treatment-related events ≥10%c | Grade 1–2 | Grade 3 | Grade 4 | Grade 5 | Grade 1–2 | Grade 3 | Grade 4 | Grade 5 ⏎ Diarrhea | 35 (23) | 3 (2) | 0 | 0 | 62 (43) | 13 (9) | 1 (1) | 0 ⏎ Fatigue | 28 (18) | 3 (2) | 0 | 0 | 50 (35) | 13 (9) | 0 | 0 ⏎ Pruritus | 21 (14) | 0 | 0 | 0 | 6 (4) | 1 (1) | 0 | 0 ⏎ Arthralgia | 17 (11) | 0 | 0 | 0 | 1 (1) | 0 | 0 | 0 ⏎ AST increased | 14 (9) | 2 (1) | 0 | 0 | 6 (4) | 1 (1) | 0 | 0 ⏎ Hypothroidism | 16 (10) | 0 | 0 | 0 | 0 | 0 | 0 | 0 ⏎ Nausea | 19 (12) | 0 | 0 | 0 | 76 (53) | 3 (2) | 0 | 0 ⏎ Decreased appetite | 12 (8) | 0 | 0 | 0 | 46 (32) | 3 (2) | 0 | 0 ⏎ Asthenia | 11 (7) | 0 | 0 | 0 | 20 (14) | 5 (3) | 0 | 0 ⏎ Anemia | 7 (5) | 2 (1) | 0 | 0 | 12 (8) | 7 (5) | 0 | 0 ⏎ Stomatitis | 8 (5) | 0 | 0 | 0 | 37 (26) | 6 (4) | 0 | 0 ⏎ Alopecia | 5 (3) | 0 | 0 | 0 | 28 (20) | 0 | 0 | 0 ⏎ Vomiting | 5 (3) | 0 | 0 | 0 | 35 (24) | 5 (3) | 0 | 0 ⏎ Dizziness | 4 (3) | 0 | 0 | 0 | 15 (10) | 0 | 0 | 0 ⏎ Mucosal inflammation | 4 (3) | 0 | 0 | 0 | 24 (17) | 1 (1) | 0 | 0 ⏎ Peripheral neuropathy | 1 (1) | 0 | 0 | 0 | 24 (17) | 1 (1) | 0 | 0 ⏎ Neutrophil count decreased | 1 (1) | 0 | 0 | 0 | 9 (6) | 16 (11) | 8 (6) | 0 ⏎ White blood cell count decreased | 1 (1) | 0 | 0 | 0 | 11 (8) | 4 (3) | 2 (1) | 0 ⏎ Neutropeniad | 0 | 0 | 0 | 0 | 8 (6) | 17 (12) | 5 (3) | 0 ⏎ Peripheral sensory neuropathy | 0 | 0 | 0 | 0 | 26 (20) | 3 (2) | 0 | 0 ⏎ Epistaxis | 0 | 0 | 0 | 0 | 20 (14) | 0 | 0 | 0 ⏎ PPE syndrome | 0 | 0 | 0 | 0 | 23 (16) | 2 (1) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Events, n (%) | PembrolizumabN =153 | ChemotherapyN = 143"
+   }
+  }
+ ],
+ "35660797": [
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Clinical complete response",
+   "endpointType": "surrogate",
+   "endpointDefinition": "No residual disease on digital and endoscopic rectal examination and on rectal MRI",
+   "population": "Patients with mismatch repair-deficient stage II or III rectal adenocarcinoma who had completed six months of dostarlimab",
+   "assessment": "After six months of dostarlimab",
+   "analysis": "primary",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "percent": 100,
+     "denominator": 12,
+     "confidenceInterval": {
+      "lower": 74,
+      "upper": 100,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, efficacy",
+    "text": "The percentage of patients with a clinical complete response was 100% (95% confidence interval [CI], 74 to 100) in 12 consecutive patients who have completed 6 months of therapy"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Received chemoradiotherapy or surgery",
+   "endpointType": "clinical",
+   "population": "Patients with mismatch repair-deficient stage II or III rectal adenocarcinoma who had completed six months of dostarlimab",
+   "assessment": "Follow-up of 6 to 25 months",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "numerator": 0,
+     "denominator": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Abstract, results",
+    "text": "All 12 patients (100%; 95% confidence interval, 74 to 100) had a clinical complete response, with no evidence of tumor on magnetic resonance imaging, 18F-fluorodeoxyglucose–positron-emission tomography, endoscopic evaluation, digital rectal examination, or biopsy. At the time of this report, no patients had received chemoradiotherapy or undergone surgery"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Adverse event of any grade",
+   "endpointType": "safety",
+   "population": "All 16 patients with mismatch repair-deficient locally advanced rectal adenocarcinoma enrolled and treated",
+   "assessment": "At data cutoff",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "numerator": 12,
+     "denominator": 16,
+     "confidenceInterval": {
+      "lower": 48,
+      "upper": 92,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "Adverse events of any grade occurred in 12 of the 16 patients (75%; 95% CI, 48 to 92). No adverse events of grade 3 or higher were reported."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "All 16 patients with mismatch repair-deficient locally advanced rectal adenocarcinoma enrolled and treated",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "denominator": 16
+    }
+   ],
+   "events": [
+    {
+     "term": "Rash or dermatitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+       "percent": 31
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+       "percent": 25
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+       "percent": 25
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+       "percent": 19
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, safety",
+    "text": "The most common adverse events of grade 1 or 2 included rash or dermatitis (in 31% of the patients), pruritus (in 25%), fatigue (in 25%), and nausea (in 19%). Thyroid-function abnormalities occurred in 1 patient (6%) (Table S3)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 16 patients have been enrolled and treated"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathogenic germline alteration associated with Lynch syndrome",
+   "endpointType": "biomarker",
+   "population": "Patients with germline analysis",
+   "assessment": "Baseline",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "numerator": 8,
+     "denominator": 14
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumor characteristics",
+    "text": "Germline analysis identified pathogenic genomic alterations in 57% of the patients (8 of 14 patients)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Tumor mutational burden",
+   "endpointType": "biomarker",
+   "population": "Tumors tested by next-generation sequencing",
+   "measure": "Tumor mutational burden",
+   "measureUnit": "mutations per megabase",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "n": 14,
+     "summary": {
+      "statistic": "mean",
+      "value": 60,
+      "spread": {
+       "type": "range",
+       "lower": 37.9,
+       "upper": 103
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumor characteristics",
+    "text": "Mutational analysis of the tumor specimens by next-generation sequencing confirmed microsatellite instability in all 14 patients for whom testing was performed and revealed a high tumor mutational burden, ranging from 37.9 to 103.0 mutations per megabase (mean, 60.0). The BRAF V600E mutation was absent in all 14 patients (Tables 2 and S2)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "BRAF V600E mutation",
+   "endpointType": "biomarker",
+   "population": "Tumors tested by next-generation sequencing",
+   "assessment": "Baseline",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "numerator": 0,
+     "denominator": 14
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumor characteristics",
+    "text": "The BRAF V600E mutation was absent in all 14 patients"
+   },
+   "context": {
+    "location": "Results",
+    "text": "next-generation sequencing confirmed microsatellite instability in all 14 patients"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Symptoms resolved within nine weeks",
+   "endpointType": "clinical",
+   "population": "All 16 patients with mismatch repair-deficient locally advanced rectal adenocarcinoma enrolled and treated",
+   "assessment": "Within nine weeks of starting treatment",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "percent": 81
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, efficacy",
+    "text": "Therapeutic responses were rapid, with resolution of symptoms within 9 weeks after initiation of dostarlimab in 81% of the patients."
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Endoscopic complete response",
+   "endpointType": "surrogate",
+   "population": "All 16 patients with mismatch repair-deficient locally advanced rectal adenocarcinoma enrolled and treated",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "events": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, efficacy",
+    "text": "At the time of the 3-month assessment, 5 patients had had an endoscopic complete response, but only 2 patients had had a radiographic complete response"
+   },
+   "endpointDefinition": "At the three-month assessment; the number assessed is not stated"
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Radiographic complete response",
+   "endpointType": "surrogate",
+   "population": "All 16 patients with mismatch repair-deficient locally advanced rectal adenocarcinoma enrolled and treated",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "events": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, efficacy",
+    "text": "At the time of the 3-month assessment, 5 patients had had an endoscopic complete response, but only 2 patients had had a radiographic complete response"
+   },
+   "endpointDefinition": "At the three-month assessment; the number assessed is not stated"
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Clinical complete response sustained for one year",
+   "endpointType": "surrogate",
+   "population": "Patients with mismatch repair-deficient stage II or III rectal adenocarcinoma who had completed six months of dostarlimab",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Dostarlimab for six months before planned chemoradiotherapy and surgery",
+     "events": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, efficacy",
+    "text": "To date, 4 patients have had 1 year of sustained clinical complete response after completion of dostarlimab alone (Table S2)."
+   }
+  }
+ ],
  "35915157": [
   {
    "kind": "observed-proportion",
@@ -51415,6 +53801,1868 @@
     "location": "Results",
     "text": "Elevated infiltration at diagnosis was linked to reduced baseline–relapse concordance, indicating more rapid tumor evolution, while lower infiltration and higher similarity suggested slower evolution."
    }
+  }
+ ],
+ "41115454": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response, pathological or clinical complete",
+   "endpointType": "surrogate",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "At resection",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 8,
+     "denominator": 31,
+     "confidenceInterval": {
+      "lower": 12,
+      "upper": 45,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "Response to treatment was observed in 8 of 31 patients (26%, 95% confidence interval (CI) 12–45%; Fig. 1a), which included one patient with a clinical complete response who did not undergo surgery."
+   },
+   "endpointDefinition": "Pathological response (50% or less residual viable tumour) or, in one patient without surgery, clinical complete response",
+   "analysisSet": "modified-intention-to-treat"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological response",
+   "endpointType": "surrogate",
+   "population": "30 of the efficacy-analysis patients who underwent surgery",
+   "assessment": "At resection",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 7,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "Among the 30 patients who underwent surgery, 7 patients (23%) had a pathological response, defined as 50% or less residual viable tumour (RVT). Six of these 7 patients (6 of 30; 20%) had a major pathological response (MPR; defined as 10% or less RVT), of which 3 (10%) were pathological complete responses (pCR), defined as no RVT in both the primary tumour and the lymph nodes"
+   },
+   "endpointDefinition": "50% or less residual viable tumour"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Major pathological response",
+   "endpointType": "surrogate",
+   "population": "30 of the efficacy-analysis patients who underwent surgery",
+   "assessment": "At resection",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 6,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "Among the 30 patients who underwent surgery, 7 patients (23%) had a pathological response, defined as 50% or less residual viable tumour (RVT). Six of these 7 patients (6 of 30; 20%) had a major pathological response (MPR; defined as 10% or less RVT), of which 3 (10%) were pathological complete responses (pCR), defined as no RVT in both the primary tumour and the lymph nodes"
+   },
+   "endpointDefinition": "10% or less residual viable tumour"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "population": "30 of the efficacy-analysis patients who underwent surgery",
+   "assessment": "At resection",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "Among the 30 patients who underwent surgery, 7 patients (23%) had a pathological response, defined as 50% or less residual viable tumour (RVT). Six of these 7 patients (6 of 30; 20%) had a major pathological response (MPR; defined as 10% or less RVT), of which 3 (10%) were pathological complete responses (pCR), defined as no RVT in both the primary tumour and the lymph nodes"
+   },
+   "endpointDefinition": "No residual viable tumour in the primary tumour and lymph nodes"
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Baseline clinical stage of responders",
+   "endpointType": "clinical",
+   "population": "The 8 responders",
+   "groupBasis": "single-group",
+   "categories": [
+    "Stage 1",
+    "Stage 2",
+    "Stage 3"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "denominator": 8,
+     "counts": [
+      {
+       "category": "Stage 1",
+       "n": 2,
+       "percent": 25
+      },
+      {
+       "category": "Stage 2",
+       "n": 2,
+       "percent": 25
+      },
+      {
+       "category": "Stage 3",
+       "n": 4,
+       "percent": 50
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "with 4 out of 8 (50%) responders having stage 3, 2 (25%) having stage 2 and 2 (25%) having stage 1 tumours"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response by celecoxib allocation",
+   "endpointType": "surrogate",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "At resection or clinical assessment",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "With celecoxib",
+     "numerator": 4,
+     "denominator": 15
+    },
+    {
+     "group": "Without celecoxib",
+     "numerator": 4,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, clinical outcomes",
+    "text": "Response rates were comparable in patients treated with or without celecoxib (4 of 15 (27%) and 4 of 16 (25%), respectively)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Both cycles of immunotherapy given",
+   "endpointType": "clinical",
+   "population": "All 33 treated patients with previously untreated mismatch repair-proficient stage I to III colon cancer",
+   "assessment": "Before surgery",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 32,
+     "denominator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, patients",
+    "text": "Both cycles of ICB were administered in 32 of 33 patients (97%)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Celecoxib stopped for toxicity",
+   "endpointType": "safety",
+   "population": "The 16 patients randomised to celecoxib",
+   "assessment": "Before surgery",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "With celecoxib",
+     "numerator": 3,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, patients",
+    "text": "Celecoxib was discontinued in 3 of 16 patients randomized to that arm (19%) after 15, 21 and 24 days due to toxicity that was deemed at least possibly related to this treatment, including dyspepsia, dyspnoea and rash."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Surgery performed",
+   "endpointType": "clinical",
+   "population": "All 33 treated patients with previously untreated mismatch repair-proficient stage I to III colon cancer",
+   "assessment": "After neoadjuvant treatment",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 32,
+     "denominator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, patients",
+    "text": "Surgery was performed in 32 of 33 patients (97%) with a median interval of 4.6 weeks (range 3.7–6.0 weeks) between the first cycle of immunotherapy and resection, all without delays and with tumour-free margins."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Time from first immunotherapy cycle to resection",
+   "endpointType": "clinical",
+   "population": "The 32 patients who underwent surgery",
+   "measure": "Interval to resection",
+   "measureUnit": "weeks",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "n": 32,
+     "summary": {
+      "statistic": "median",
+      "value": 4.6,
+      "spread": {
+       "type": "range",
+       "lower": 3.7,
+       "upper": 6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, patients",
+    "text": "Surgery was performed in 32 of 33 patients (97%) with a median interval of 4.6 weeks (range 3.7–6.0 weeks) between the first cycle of immunotherapy and resection, all without delays and with tumour-free margins."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA detected before treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 26,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, ctDNA",
+    "text": "Circulating tumour DNA (ctDNA) was detected in 26 of 31 patients (84%) at baseline, including 6 responders and 20 non-responders."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA cleared before surgery, responders",
+   "endpointType": "biomarker",
+   "population": "Responders with ctDNA detected at baseline",
+   "assessment": "Before surgery",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Responders",
+     "numerator": 5,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, ctDNA",
+    "text": "Analysis of ctDNA dynamics in patients who were ctDNA+ at baseline showed clearance of ctDNA before surgery either after the first (n = 3) or second (n = 2) cycle in 5 out of 6 responders."
+   },
+   "subgroup": {
+    "definition": "Pathological or clinical responders",
+    "basis": "observed-outcome"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "ctDNA still detected before surgery, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders with ctDNA detected at baseline",
+   "assessment": "Both time points before surgery",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Non-responders",
+     "numerator": 19,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, ctDNA",
+    "text": "By contrast, 19 of 20 (95%) non-responders remained ctDNA+ at both time points before surgery"
+   },
+   "subgroup": {
+    "definition": "Non-responders",
+    "basis": "observed-outcome"
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "ctDNA still detected three weeks after surgery",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "events": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, ctDNA",
+    "text": "Two patients, both non-responders, remained ctDNA+ at 3 weeks post-surgery."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Alive and disease-free at last follow-up",
+   "endpointType": "clinical",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Median follow-up 56 months",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 25,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "With a median follow-up of 56 months (range 8–80 months), 25 out of 31 patients in the efficacy analysis (81%) were alive and disease-free, whereas 6 patients (19%) experienced disease recurrence, of which 1 patient died due to disease progression."
+   },
+   "endpointDefinition": "As stated in the text, which describes one death; the overall survival figure steps down twice"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Disease recurrence",
+   "endpointType": "clinical",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Median follow-up 56 months",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 6,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "With a median follow-up of 56 months (range 8–80 months), 25 out of 31 patients in the efficacy analysis (81%) were alive and disease-free, whereas 6 patients (19%) experienced disease recurrence, of which 1 patient died due to disease progression."
+   }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Death from disease progression",
+   "endpointType": "clinical",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "With a median follow-up of 56 months (range 8–80 months), 25 out of 31 patients in the efficacy analysis (81%) were alive and disease-free, whereas 6 patients (19%) experienced disease recurrence, of which 1 patient died due to disease progression."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From enrolment to death from any cause",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "n": 31,
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "Median overall survival and disease-free survival (DFS) were not reached (Fig. 1c)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Out of the 31 patients included in the efficacy analyses"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From surgery to recurrence or disease-related death; those alive without progression or recurrence censored",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "n": 31,
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "Median overall survival and disease-free survival (DFS) were not reached (Fig. 1c)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Out of the 31 patients included in the efficacy analyses"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "ctDNA clearance before surgery by response",
+   "endpointType": "biomarker",
+   "population": "25 patients with ctDNA detected before treatment and a pre-surgical sample",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "test": "Fisher exact",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 1b, printed in the image",
+    "text": "Figure 1b, printed labels. Pathological response by ctDNA clearance. No clearance: non-responders 19. Clearance: non-responders 1, responders 5. P = 0.0001."
+   },
+   "context": {
+    "location": "Figure 1b legend",
+    "text": "Association between pathological response and clearance of ctDNA pre-surgery, either after one or two cycles of treatment (n = 25). One responder who was ctDNA+ after cycle 1 and for whom no pre-surgical data were available was excluded from this analysis. Significance was tested using a one-sided Fisher’s exact test."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From surgery to recurrence or disease-related death; those alive without progression or recurrence censored",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "percent": 93,
+     "confidenceInterval": {
+      "lower": 85,
+      "upper": 100,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival",
+    "text": "Among all patients in the efficacy analysis, the 3-year DFS was 93% (95% CI 85–100%)."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "All 33 treated patients with previously untreated mismatch repair-proficient stage I to III colon cancer",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "attribution": "treatment-related",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "denominator": 33
+    }
+   ],
+   "events": [
+    {
+     "term": "Any immune-related adverse event",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 22,
+       "percent": 67
+      }
+     ]
+    },
+    {
+     "term": "Any immune-related adverse event",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 4,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Infusion-related reaction",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 8,
+       "percent": 24
+      }
+     ]
+    },
+    {
+     "term": "Rash, pruritus and/or dry skin",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 6,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Rash, pruritus and/or dry skin",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 2,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Hypothyroidism",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 6,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 3,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Arthritis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 2,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Flu like symptoms",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 2,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Sarcoid like reaction",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 2,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Colitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Diarrhoea",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Elevated ALT and/or AST",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Hyperthyroidism",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Myalgia",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Myositis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Parotitis",
+     "adverseEventGrade": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 1, published as an image",
+    "text": "Extended Data Table 1. Immune related adverse events in all treated patients. Patients (n = 33). Event, number of patients with event (%) | Grade 1-2 | Grade 3\nAll adverse events that were deemed at least possibly related to nivolumab and/or ipilimumab are presented in this table. This is regardless of the possible relationship with celecoxib.\nAny grade | 22 (67%) | 4 (12%)\nInfusion-related reaction | 8 (24%) | -\nRash, pruritus and/or dry skin | 6 (18%) | 2 (6%)\nHypothyroidism | 6 (18%) | -\nFatigue | 3 (9%) | -\nArthritis | 2 (6%) | -\nFlu like symptoms | 2 (6%) | -\nSarcoid like reaction | 2 (6%) | -\nArthralgia | 1 (3%) | -\nColitis | - | 1 (3%)\nDiarrhoea | 1 (3%) | -\nElevated ALT and/or AST | 1 (3%) | -\nHyperthyroidism | 1 (3%) | -\nMyalgia | 1 (3%) | -\nMyositis | - | 1 (3%)\nParotitis | 1 (3%) | -"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Tumor mutational burden by response",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "measure": "Tumor mutational burden",
+   "groupBasis": "observed-outcome",
+   "groups": [
+    {
+     "group": "Responders",
+     "n": 8,
+     "summary": {
+      "statistic": "median",
+      "value": 3.3
+     }
+    },
+    {
+     "group": "Non-responders",
+     "n": 23,
+     "summary": {
+      "statistic": "median",
+      "value": 2.7
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "test": "Wilcoxon rank-sum",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "All patients had a low TMB (range 0.8–8.8 mutations per Mb), and TMB was not significantly higher in responders than in non-responders (median 3.3 versus 2.7 mutations per Mb, P = 0.13; Fig. 2b)."
+   },
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Comparison of TMB (b) and ASCAT genomic instability scores (c) between responders (n = 8) and non-responders (n = 23)."
+   },
+   "measureUnit": "mutations per megabase"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Genomic instability score by response",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "measure": "ASCAT genomic instability score",
+   "groupBasis": "observed-outcome",
+   "groups": [
+    {
+     "group": "Responders",
+     "n": 8,
+     "summary": {
+      "statistic": "median",
+      "value": 0.83
+     }
+    },
+    {
+     "group": "Non-responders",
+     "n": 23,
+     "summary": {
+      "statistic": "median",
+      "value": 0.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.028,
+    "test": "Wilcoxon rank-sum",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "Responders presented significantly higher chromosomal genomic instability scores than non-responders (median 0.83 versus 0.40; P = 0.028; Fig. 2c)"
+   },
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Comparison of TMB (b) and ASCAT genomic instability scores (c) between responders (n = 8) and non-responders (n = 23)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Whole-genome duplication by response",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "observed-outcome",
+   "groups": [
+    {
+     "group": "Responders",
+     "percent": 75
+    },
+    {
+     "group": "Non-responders",
+     "percent": 43
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "was furthermore associated with more frequent whole-genome duplication events (75% versus 43%; Fig. 2d and Extended Data Fig. 3a)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Chromosomally unstable tumour",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 23,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "23 of 31 (74%) tumours were labelled as CIN+"
+   },
+   "endpointDefinition": "Weighted genome instability index above 0.2",
+   "context": {
+    "location": "Results, genomics",
+    "text": "Using a weighted genome instability index cut-off of 0.2 as a surrogate metric for chromosomal instability (CIN+)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Chromosomally unstable tumour, responders",
+   "endpointType": "biomarker",
+   "population": "The 8 responders",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Responders",
+     "numerator": 7,
+     "denominator": 8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "with 7 out of 8 tumours classified as CIN+"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "APC mutation",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 29,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, published as an image",
+    "text": "NICHE (n = 31) column.\nAPCmt | 29 (94%)\nTP53mt | 20 (65%)\nKRASmt | 18 (58%)\nKRASG12mt | 14 (45%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "TP53 mutation",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 20,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, published as an image",
+    "text": "NICHE (n = 31) column.\nAPCmt | 29 (94%)\nTP53mt | 20 (65%)\nKRASmt | 18 (58%)\nKRASG12mt | 14 (45%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "KRAS mutation",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 18,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, published as an image",
+    "text": "NICHE (n = 31) column.\nAPCmt | 29 (94%)\nTP53mt | 20 (65%)\nKRASmt | 18 (58%)\nKRASG12mt | 14 (45%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "KRAS G12 mutation",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 14,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Extended Data Table 3, published as an image",
+    "text": "NICHE (n = 31) column.\nAPCmt | 29 (94%)\nTP53mt | 20 (65%)\nKRASmt | 18 (58%)\nKRASG12mt | 14 (45%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response by TP53 status",
+   "endpointType": "surrogate",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Response by baseline genotype",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "TP53 mutant",
+     "numerator": 7,
+     "denominator": 20
+    },
+    {
+     "group": "TP53 wild type",
+     "numerator": 1,
+     "denominator": 11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "TP53-mutant tumours had a numerically higher but not statistically significant response rate than TP53 wild-type (WT) tumours (7 of 20, 35% versus 1 of 11, 9%, respectively; P = 0.20; Extended Data Fig. 3c)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.2
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response by KRAS status",
+   "endpointType": "surrogate",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Response by baseline genotype",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "KRAS wild type",
+     "numerator": 5,
+     "denominator": 13
+    },
+    {
+     "group": "KRAS mutant",
+     "numerator": 3,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "a non-significant trend towards increased responses was observed in patients with KRAS WT tumours (5 of 13, 38%) compared with those with KRAS-mutant tumours (3 of 18, 17%; P = 0.23)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.23
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response by KRAS G12 status",
+   "endpointType": "surrogate",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Response by baseline genotype",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "KRAS G12 mutation",
+     "numerator": 1,
+     "denominator": 14
+    },
+    {
+     "group": "No KRAS G12 mutation",
+     "numerator": 7,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "a response was observed in 1 of 14 (7%) tumours with a KRASG12 mutation, whereas 7 of 17 (41%; P = 0.045) KRASG12 WT tumours responded (Fig. 2e)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.045
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response, TP53 mutant, no KRAS G12 mutation",
+   "endpointType": "surrogate",
+   "population": "TP53 mutant, no KRAS G12 mutation tumours",
+   "assessment": "At resection or clinical assessment",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 6,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%)."
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response, TP53 mutant, KRAS G12 mutation",
+   "endpointType": "surrogate",
+   "population": "TP53 mutant, KRAS G12 mutation tumours",
+   "assessment": "At resection or clinical assessment",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 1,
+     "denominator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%)."
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Response, TP53 wild type, KRAS G12 mutation",
+   "endpointType": "surrogate",
+   "population": "TP53 wild type, KRAS G12 mutation tumours",
+   "assessment": "At resection or clinical assessment",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Neoadjuvant nivolumab plus ipilimumab, with or without celecoxib",
+     "numerator": 0,
+     "denominator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, genomics",
+    "text": "possible enrichment for response in TP53-mutant; KRASG12 WT tumours (6 of 13; 46%; Fig. 2f) compared with limited responses in TP53-mutant;KRASG12-mutant tumours (1 of 7, 14%) and TP53 WT;KRASG12-mutant tumours (0 of 7, 0%)."
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline G2M checkpoint signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.004
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "signatures related to cell proliferation and cell cycle were enriched in responders, including hallmarks for G2M checkpoint (P = 0.004), E2F (P = 0.012) and MYC targets (P = 0.03), as well as a proliferation signature (P = 0.026; Fig. 3b)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline E2F targets signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.012
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "signatures related to cell proliferation and cell cycle were enriched in responders, including hallmarks for G2M checkpoint (P = 0.004), E2F (P = 0.012) and MYC targets (P = 0.03), as well as a proliferation signature (P = 0.026; Fig. 3b)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline MYC targets signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "signatures related to cell proliferation and cell cycle were enriched in responders, including hallmarks for G2M checkpoint (P = 0.004), E2F (P = 0.012) and MYC targets (P = 0.03), as well as a proliferation signature (P = 0.026; Fig. 3b)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline proliferation signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.026
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "signatures related to cell proliferation and cell cycle were enriched in responders, including hallmarks for G2M checkpoint (P = 0.004), E2F (P = 0.012) and MYC targets (P = 0.03), as well as a proliferation signature (P = 0.026; Fig. 3b)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline natural killer cell receptor ligand signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0002
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "the most pronounced association with response was a signature of natural killer cell receptor ligands (P = 2 × 10−4)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline TCF7 expression",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0074
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "was significantly higher in responders than in non-responders (P = 0.0074)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline DNA repair signature",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0087
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "an enrichment of the hallmark signature for DNA repair was observed in responders (P = 0.0087)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline Ki-67 positive cancer cells",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.004
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a significantly higher percentage of Ki-67+ cancer cells was observed in responders than in non-responders (P = 0.004; Extended Data Fig. 4d)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline Ki-67 positive CD8 T cell density",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.035
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "the density of Ki-67+CD8+ T cells was also significantly higher in responders than in non-responders (P = 0.035; Fig. 3d)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline CD8 and PD-1 positive T cell density",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.17
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "was numerically but not statistically significantly higher in this complete cohort and thus previous results could not be confirmed (P = 0.17; Fig. 3e)"
+   },
+   "analysis": "exploratory",
+   "direction": "numerically higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline CD103 positivity among CD8 T cells",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.07
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a higher percentage of CD103 positivity, a tissue-residency marker consistent with tumour-reactive populations in CD8+ T cells31, was associated with response, albeit not significant (P = 0.07; Fig. 3f)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline gamma delta T cells",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.94
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "γδ T cells were present at low frequencies and did not differ at baseline (P = 0.94; Extended Data Fig. 4l)."
+   },
+   "analysis": "exploratory",
+   "direction": "no difference"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Baseline innate lymphoid cell density",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.12
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "A trend towards higher density of ILC was observed in responders (P = 0.12)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "CXCL13 expression, paired samples",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.000051,
+    "test": "Wilcoxon signed-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "differentially upregulated genes of interest that are associated with anticancer immunity and cytotoxicity such as CXCL13 (P = 5.1 × 10−5), CD8 (P = 1.4 × 10−5) and IFNγ signatures (P = 9.2 × 10−6; Fig. 4a–c and Extended Data Fig. 5a,b)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher after treatment",
+   "context": {
+    "location": "Figure legend",
+    "text": "Distributions were compared with a two-sided Wilcoxon signed-rank test."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "CD8 T cell signature, paired samples",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.000014,
+    "test": "Wilcoxon signed-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "differentially upregulated genes of interest that are associated with anticancer immunity and cytotoxicity such as CXCL13 (P = 5.1 × 10−5), CD8 (P = 1.4 × 10−5) and IFNγ signatures (P = 9.2 × 10−6; Fig. 4a–c and Extended Data Fig. 5a,b)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher after treatment",
+   "context": {
+    "location": "Figure legend",
+    "text": "Distributions were compared with a two-sided Wilcoxon signed-rank test."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Interferon gamma signature, paired samples",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.0000092,
+    "test": "Wilcoxon signed-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "differentially upregulated genes of interest that are associated with anticancer immunity and cytotoxicity such as CXCL13 (P = 5.1 × 10−5), CD8 (P = 1.4 × 10−5) and IFNγ signatures (P = 9.2 × 10−6; Fig. 4a–c and Extended Data Fig. 5a,b)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher after treatment",
+   "context": {
+    "location": "Figure legend",
+    "text": "Distributions were compared with a two-sided Wilcoxon signed-rank test."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Fatty acid metabolism change, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.0067
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "mean scores for fatty acid metabolism and mTOR signalling increased in non-responders after treatment (P = 0.0067 and P = 0.048), indicative of metabolic reprogramming, whereas these signatures decreased in responders (P = 0.55 and P = 0.016; Fig. 4d)."
+   },
+   "analysis": "exploratory",
+   "direction": "increased after treatment"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "mTOR signalling change, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.048
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "mean scores for fatty acid metabolism and mTOR signalling increased in non-responders after treatment (P = 0.0067 and P = 0.048), indicative of metabolic reprogramming, whereas these signatures decreased in responders (P = 0.55 and P = 0.016; Fig. 4d)."
+   },
+   "analysis": "exploratory",
+   "direction": "increased after treatment"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Fatty acid metabolism change, responders",
+   "endpointType": "biomarker",
+   "population": "Responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.55
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "mean scores for fatty acid metabolism and mTOR signalling increased in non-responders after treatment (P = 0.0067 and P = 0.048), indicative of metabolic reprogramming, whereas these signatures decreased in responders (P = 0.55 and P = 0.016; Fig. 4d)."
+   },
+   "analysis": "exploratory",
+   "direction": "decreased after treatment"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "mTOR signalling change, responders",
+   "endpointType": "biomarker",
+   "population": "Responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.016
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "mean scores for fatty acid metabolism and mTOR signalling increased in non-responders after treatment (P = 0.0067 and P = 0.048), indicative of metabolic reprogramming, whereas these signatures decreased in responders (P = 0.55 and P = 0.016; Fig. 4d)."
+   },
+   "analysis": "exploratory",
+   "direction": "decreased after treatment"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Matrix remodelling change, responders",
+   "endpointType": "biomarker",
+   "population": "Responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.016
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a significant decrease in the matrix remodelling signature was detected in responders (P = 0.016), potentially reflecting tumour cell clearance, whereas this signal remained relatively stable in non-responders (P = 0.8)."
+   },
+   "analysis": "exploratory",
+   "direction": "decreased after treatment"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Matrix remodelling change, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders",
+   "groups": [
+    "Before treatment",
+    "After treatment"
+   ],
+   "groupBasis": "repeated-measurement",
+   "hypothesisTest": {
+    "pValue": 0.8
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a significant decrease in the matrix remodelling signature was detected in responders (P = 0.016), potentially reflecting tumour cell clearance, whereas this signal remained relatively stable in non-responders (P = 0.8)."
+   },
+   "analysis": "exploratory",
+   "direction": "relatively stable"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Matrix remodelling after treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Wilcoxon rank-sum"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "matrix remodelling (P = 0.001) and metabolic signatures such as oxidative phosphorylation (P = 0.0022) and glycolysis (P = 0.0054) were higher in non-responders (Fig. 4e), whereas TCF1 expression was higher in responders (P = 0.023)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in non-responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Oxidative phosphorylation after treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0022,
+    "test": "Wilcoxon rank-sum"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "matrix remodelling (P = 0.001) and metabolic signatures such as oxidative phosphorylation (P = 0.0022) and glycolysis (P = 0.0054) were higher in non-responders (Fig. 4e), whereas TCF1 expression was higher in responders (P = 0.023)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in non-responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Glycolysis after treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.0054,
+    "test": "Wilcoxon rank-sum"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "matrix remodelling (P = 0.001) and metabolic signatures such as oxidative phosphorylation (P = 0.0022) and glycolysis (P = 0.0054) were higher in non-responders (Fig. 4e), whereas TCF1 expression was higher in responders (P = 0.023)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in non-responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "TCF1 expression after treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.023,
+    "test": "Wilcoxon rank-sum"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "matrix remodelling (P = 0.001) and metabolic signatures such as oxidative phosphorylation (P = 0.0022) and glycolysis (P = 0.0054) were higher in non-responders (Fig. 4e), whereas TCF1 expression was higher in responders (P = 0.023)."
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Inflamed-fibrotic microenvironment before treatment",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "assessment": "Baseline tumour",
+   "groupBasis": "observed-outcome",
+   "groups": [
+    {
+     "group": "Non-responders",
+     "numerator": 14,
+     "denominator": 23
+    },
+    {
+     "group": "Responders",
+     "numerator": 2,
+     "denominator": 8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "Non-responding tumours were more often of the inflamed-fibrotic subtype (14 of 23, 61%) than responding tumours (2 of 8, 25%; Fig. 5c)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "CMS2 subtype, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Non-responders",
+     "numerator": 11,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "Non-responders were more often of the CMS2 (11 of 23, 48%) and CMS4 (6 of 23, 26%) subtypes (Extended Data Fig. 6a)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "CMS4 subtype, non-responders",
+   "endpointType": "biomarker",
+   "population": "Non-responders",
+   "assessment": "Baseline tumour",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Non-responders",
+     "numerator": 6,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "Non-responders were more often of the CMS2 (11 of 23, 48%) and CMS4 (6 of 23, 26%) subtypes (Extended Data Fig. 6a)"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "Fibroblast TGF beta response signature by subtype",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Inflamed-fibrotic",
+    "Non-inflamed fibrotic"
+   ],
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.00011
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "Inflamed-fibrotic tumours exhibited significantly higher expression of signatures related to fibroblast and T cell TGFβ signalling (P = 1.1 × 10−4 and P = 9.1 × 10−5; Fig. 5d,e)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in inflamed-fibrotic tumours"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "T cell TGF beta response signature by subtype",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Inflamed-fibrotic",
+    "Non-inflamed fibrotic"
+   ],
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.000091
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "Inflamed-fibrotic tumours exhibited significantly higher expression of signatures related to fibroblast and T cell TGFβ signalling (P = 1.1 × 10−4 and P = 9.1 × 10−5; Fig. 5d,e)"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in inflamed-fibrotic tumours"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "CD163 positive monocyte and macrophage density",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.063
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a trend for higher density of monocytes and macrophages positive for CD163 (P = 0.063) and HLA-DR (P = 0.064) was observed in responders"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
+  },
+  {
+   "kind": "comparison-test",
+   "endpoint": "HLA-DR positive monocyte and macrophage density",
+   "endpointType": "biomarker",
+   "population": "31 patients with mismatch repair-proficient colon cancer in the efficacy and translational analyses",
+   "groups": [
+    "Responders",
+    "Non-responders"
+   ],
+   "groupBasis": "observed-outcome",
+   "hypothesisTest": {
+    "pValue": 0.064
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tumour microenvironment",
+    "text": "a trend for higher density of monocytes and macrophages positive for CD163 (P = 0.063) and HLA-DR (P = 0.064) was observed in responders"
+   },
+   "analysis": "exploratory",
+   "direction": "higher in responders"
   }
  ],
  "41154373": [

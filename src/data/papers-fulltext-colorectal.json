@@ -1333,6 +1333,117 @@
   ]
  },
  {
+  "id": "paper-tan-niche-pmmr-colon-nature-2025",
+  "kind": "paper",
+  "name": "Neoadjuvant immunotherapy in mismatch-repair-proficient colon cancers",
+  "tldr": "Two doses of immunotherapy before surgery shrank about one in four of the common, mismatch repair proficient type of early colon cancer in a small study. It is early research, not standard treatment.",
+  "summary": "The mismatch repair proficient group of the NICHE study at the Netherlands Cancer Institute (NCT03026140). 33 people with stage I to III colon cancer had one dose of ipilimumab and two of nivolumab before surgery, randomised to add celecoxib or not. Of 31 assessed, 8 responded, including 3 pathological complete responses and one clinical complete response. After a median 56 months, 6 had a recurrence, all of them among non-responders. The rest of the report looks for features that separate responders from non-responders.",
+  "asOf": "2026-12-10",
+  "journal": "Nature",
+  "year": 2025,
+  "doi": "10.1038/s41586-025-09679-4",
+  "pmid": "41115454",
+  "authors": "Tan PB, Verschoor YL, van den Berg JG, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "participants": 33,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 37,
+    "unit": "patients"
+   },
+   {
+    "stage": "Randomised and started treatment",
+    "n": 33,
+    "unit": "patients"
+   },
+   {
+    "stage": "Efficacy and translational analyses",
+    "n": 31,
+    "unit": "patients"
+   },
+   {
+    "stage": "Underwent surgery in the efficacy analysis",
+    "n": 30,
+    "unit": "patients"
+   }
+  ],
+  "analysisTiming": {
+   "medianFollowUpMonths": 56,
+   "spread": {
+    "type": "range",
+    "lower": 8,
+    "upper": 80
+   },
+   "population": "Efficacy analysis"
+  },
+  "findings": [
+   "8 of 31 patients responded (26%, 95% CI 12 to 45), with 6 major and 3 complete pathological responses among 30 operated.",
+   "6 of 31 had a recurrence; all were non-responders with circulating tumour DNA still detectable before surgery.",
+   "3-year disease-free survival was 93% (95% CI 85 to 100), yet 6 of 31 (19%) had recurred by the end of follow-up, so the 3-year figure does not capture later recurrences.",
+   "Immune related adverse events of grade 3 affected 4 of 33 patients (12%).",
+   "Tumours that responded were proliferating faster and had more chromosomal instability; tumour mutational burden did not separate them."
+  ],
+  "whatItMeans": "Some proficient colon cancers do respond to immunotherapy before surgery, but most did not, and there is not yet a proven way to pick them beforehand.",
+  "caveats": [
+   "Only celecoxib was randomised; there was no comparison group for immunotherapy.",
+   "Small single-centre study; the biomarker comparisons are exploratory and based on 8 responders.",
+   "Surgery and standard adjuvant chemotherapy for node-positive disease still followed, so long-term outcomes do not show what immunotherapy alone does.",
+   "One patient's surgery was delayed by grade 3 myositis.",
+   "Data from the first 17 patients had been published before; they are included again here."
+  ],
+  "cancers": [
+   "colorectal"
+  ],
+  "drugs": [
+   "nivolumab",
+   "ipilimumab",
+   "celecoxib"
+  ],
+  "targets": [
+   "pd1",
+   "ctla4",
+   "kras",
+   "tp53"
+  ],
+  "terms": [
+   "neoadjuvant-adjuvant",
+   "pcr",
+   "ctdna",
+   "tmb",
+   "irae"
+  ],
+  "technologies": [
+   "checkpoint-inhibitor",
+   "rna-seq",
+   "single-cell-spatial"
+  ],
+  "journals": [
+   "nature"
+  ],
+  "institutions": [
+   "nki"
+  ],
+  "people": [
+   "myriam-chalabi"
+  ],
+  "links": [
+   {
+    "label": "Nature 2025",
+    "url": "https://doi.org/10.1038/s41586-025-09679-4"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41115454/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03026140",
+    "url": "https://clinicaltrials.gov/study/NCT03026140"
+   }
+  ]
+ },
+ {
   "id": "paper-signorelli-retrita-regorafenib-dose-escalation-cancers-2025",
   "kind": "paper",
   "name": "ReTrITA sub-analysis of regorafenib dose escalation in routine care in Italy",

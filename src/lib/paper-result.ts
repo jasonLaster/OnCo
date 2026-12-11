@@ -14,8 +14,15 @@ const notReached = z.literal("not-reached");
 const source = z.strictObject({
   section: z.enum(["abstract", "full-text"]),
   location: label.optional(),
-  text: label.max(700),
-});
+  /** Up to 700 characters of prose; a table row block may run to 4,000 when `location` names the table. */
+  text: label.max(4000),
+}).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
+
+/**
+ * A second verbatim span for the numbers that describe the analysis rather than the result: follow-up, doses, the
+ * model's candidate predictors, how many tests were run. Often in the methods, not beside the result.
+ */
+const context = z.strictObject({ location: label.optional(), text: label.max(700) });
 
 /**
  * Where the same publication prints a different value for this result: the abstract and a table, or the text and a
@@ -54,7 +61,7 @@ const analysisSet = z.enum(["intention-to-treat", "modified-intention-to-treat",
  * What one observation is. Results default to patients; preclinical and molecular papers count other things, and a
  * proportion of mice, peptides or one-megabase segments is not a proportion of patients.
  */
-export const ANALYSIS_UNITS = ["patients", "tumours", "lesions", "specimens", "animals", "cell-lines", "cells", "clones", "variants", "peptides", "genomic-segments", "features"] as const;
+export const ANALYSIS_UNITS = ["patients", "tumours", "lesions", "specimens", "animals", "cell-lines", "cells", "clones", "variants", "peptides", "donors", "cell-products", "genomic-segments", "features"] as const;
 const unit = z.enum(ANALYSIS_UNITS);
 
 const interval = <T extends z.ZodType>(bound: T) => z.strictObject({
@@ -109,6 +116,36 @@ const subgroup = z.strictObject({
 
 const timeUnit = z.enum(["days", "weeks", "months", "years"]);
 
+/** How long the patients or animals in this result were followed, as the publication states it. */
+const followUp = z.strictObject({
+  statistic: z.enum(["median", "mean", "minimum"]),
+  value: z.number().nonnegative(),
+  unit: z.enum(["days", "weeks", "months", "years"]),
+  spread: z.discriminatedUnion("type", [
+    z.strictObject({ type: z.enum(["iqr", "range", "confidence-interval"]), lower: z.number().nonnegative(), upper: z.number().nonnegative() }),
+    z.strictObject({ type: z.literal("sd"), value: z.number().nonnegative() }),
+  ]).optional(),
+  /** reverse-kaplan-meier counts censoring as the event; survivors-only follows only those still alive. */
+  method: z.enum(["reverse-kaplan-meier", "survivors-only", "all-patients", "not-stated"]).optional(),
+});
+
+/** How many comparisons this result was one of, and whether its p-value was adjusted for them. */
+const multiplicity = z.strictObject({
+  tests: z.number().int().positive().optional(),
+  adjusted: z.boolean(),
+  method: label.optional(),
+});
+
+/** What a laboratory group received: agent, dose, route and schedule as printed. */
+const intervention = z.strictObject({ group: label.optional(), agent: label, dose: label.optional(), route: label.optional(), schedule: label.optional() });
+
+/** For laboratory results: how many independent units stand behind each value. */
+const replicates = z.strictObject({
+  biological: z.number().int().positive().optional(),
+  technical: z.number().int().positive().optional(),
+  independentExperiments: z.number().int().positive().optional(),
+}).refine(r => Object.values(r).some(v => v !== undefined), "Name at least one kind of replicate");
+
 const clinical = {
   endpoint: label,
   /** The publication's own definition, when it states one: "ypT0/is ypN0", "RECIST 1.1", "from randomization to recurrence or death". */
@@ -120,7 +157,16 @@ const clinical = {
   analysis: analysis.optional(),
   analysisSet: analysisSet.optional(),
   hypothesisTest: hypothesisTest.optional(),
+  /** How many patients (or units) this result analysed, when it is not the whole population label. */
+  nAnalysed: count.optional(),
+  followUp: followUp.optional(),
+  multiplicity: multiplicity.optional(),
+  /** How missing outcomes were handled, as stated: "patients without surgery counted as non-responders". */
+  missingData: label.optional(),
+  intervention: z.array(intervention).min(1).optional(),
+  replicates: replicates.optional(),
   source,
+  context: context.optional(),
   sourceConflict: sourceConflict.optional(),
 };
 const proportion = {
@@ -136,6 +182,19 @@ const proportion = {
  */
 const groupCountMatchesBasis = (r: { groupBasis: string; groups: unknown[] }) => r.groupBasis !== "single-group" || r.groups.length === 1;
 const GROUP_COUNT_MESSAGE = "A single-group result has exactly one group";
+
+/**
+ * How a model or a threshold was built. `chosenOnEvaluationData` is true when the model, its predictors or its cutoff
+ * were picked using the same patients it is then scored on, which makes its accuracy look better than it will be.
+ */
+const development = z.strictObject({
+  selection: z.enum(["prespecified", "stepwise", "lasso", "elastic-net", "machine-learning", "other"]).optional(),
+  candidatePredictors: z.number().int().positive().optional(),
+  modelsCompared: z.number().int().positive().optional(),
+  predictors: z.array(label).min(1).optional(),
+  calibration: z.strictObject({ test: label, pValue: probability }).optional(),
+  chosenOnEvaluationData: z.boolean().optional(),
+});
 
 /** A summary of a continuous measure: the value with the spread the publication gives beside it. */
 const continuousValue = z.strictObject({
@@ -178,7 +237,9 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     kind: z.literal("model-estimated-proportion"),
     ...proportion,
     method: label,
-    groups: groups(z.strictObject({ group: label, estimatedPercent: percent })),
+    groups: groups(z.strictObject({ group: label, estimatedPercent: percent, credibleInterval: percentInterval.optional() })),
+    /** A posterior probability the publication states, such as the probability that the arm is superior in phase 3. */
+    posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
   /** Survival or event-free probability at a fixed time, usually a Kaplan-Meier estimate. */
   z.strictObject({
@@ -222,14 +283,19 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     /** The model and the covariates the publication lists for it. */
     model: z.strictObject({
       type: z.enum(["cox", "logistic", "fine-gray", "other"]),
+      selection: z.enum(["prespecified", "stepwise", "lasso", "other"]).optional(),
       covariates: z.array(label).min(1).optional(),
       stratifiedBy: z.array(label).min(1).optional(),
     }).optional(),
     /** Zero is a real estimate when a group had no events, as an odds ratio of 0.00 (0.00 to 1.04) shows. */
     estimate: z.number().nonnegative(),
     confidenceInterval: numericInterval.optional(),
+    /** A Bayesian analysis's credible interval, kept apart from a frequentist confidence interval. */
+    credibleInterval: numericInterval.optional(),
+    /** A posterior probability the publication states, such as the probability of a beneficial effect. */
+    posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   })
-    .refine(r => r.confidenceInterval || r.hypothesisTest, "A ratio needs a confidence interval or a hypothesis test")
+    .refine(r => r.confidenceInterval || r.credibleInterval || r.hypothesisTest, "A ratio needs a confidence or credible interval, or a hypothesis test")
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
     .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates"),
@@ -286,6 +352,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     confidenceInterval: interval(z.number().min(-1).max(1)).optional(),
     hypothesisTest: hypothesisTest.optional(),
     source,
+    context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }),
   /**
@@ -302,6 +369,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     threshold: label.optional(),
     /** How the threshold and the test were evaluated: on the data that chose them, cross-validated, on held-out data, or in a separate cohort. */
     validation: z.enum(["apparent", "cross-validated", "bootstrap", "held-out", "external"]).optional(),
+    development: development.optional(),
     counts: z.strictObject({ truePositive: count, falsePositive: count, falseNegative: count, trueNegative: count }).partial().optional(),
     measures: z.array(z.strictObject({
       measure: z.enum(["sensitivity", "specificity", "positive-predictive-value", "negative-predictive-value", "accuracy"]),
@@ -313,6 +381,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       confidenceInterval: z.union([percentInterval, probabilityInterval]).optional(),
     }).refine(m => (m.percent === undefined) !== (m.proportion === undefined), "Give the measure as a percent or as a proportion, as printed")).min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
     source,
+    context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }),
   z.strictObject({
@@ -330,11 +399,68 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     /** For time-dependent discrimination: the horizon at which it was measured. */
     horizon: z.strictObject({ value: z.number().positive(), unit: timeUnit }).optional(),
     validation: z.enum(["apparent", "cross-validated", "bootstrap", "held-out", "external"]).optional(),
+    development: development.optional(),
     n: count.optional(),
     hypothesisTest: hypothesisTest.optional(),
     source,
+    context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }).refine(r => (r.auroc === undefined) !== (r.aurocPercent === undefined), "Give the discrimination as a proportion or a percent, as printed"),
+  /**
+   * Adverse events by term and grade across groups, read from a safety table. Each count is per group with that
+   * group's denominator; a percentage is kept only where the table prints one.
+   */
+  z.strictObject({
+    kind: z.literal("adverse-event-table"),
+    population: label,
+    analysisSet: analysisSet.optional(),
+    groupBasis,
+    /** "CTCAE v5.0", "ASTCT consensus grading". */
+    gradingSystem: label.optional(),
+    groups: groups(z.strictObject({ group: label, denominator: z.number().int().positive().optional() })),
+    events: z.array(z.strictObject({
+      term: label,
+      adverseEventGrade: adverseEventGrade.optional(),
+      counts: z.array(z.strictObject({ group: label, n: count.optional(), percent: percent.optional() })
+        .refine(c => c.n !== undefined || c.percent !== undefined, "A cell needs a count or a percent")).min(1),
+    })).min(1),
+    source,
+    context: context.optional(),
+    sourceConflict: sourceConflict.optional(),
+  }).refine(r => r.events.every(e => e.counts.every(c => r.groups.some(g => g.group === c.group))), "Every count names one of the table's groups"),
+  /**
+   * How a group divides across ordered or unordered categories: best response (CR, PR, SD, PD), RCB class 0 to III,
+   * molecular subtype, dose-limiting toxicities by dose level.
+   */
+  z.strictObject({
+    kind: z.literal("categorical-distribution"),
+    ...clinical,
+    categories: z.array(label).min(2),
+    ordered: z.boolean().optional(),
+    groups: groups(z.strictObject({
+      group: label,
+      denominator: z.number().int().positive().optional(),
+      counts: z.array(z.strictObject({ category: label, n: count.optional(), percent: percent.optional() })
+        .refine(c => c.n !== undefined || c.percent !== undefined, "A category needs a count or a percent")).min(1),
+    })),
+  })
+    .refine(r => r.groups.every(g => g.counts.every(c => r.categories.includes(c.category))), "Every count names one of the categories")
+    .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
+  /** The concentration of an agent that gives a set effect in a laboratory system: IC50, EC50, GI50. */
+  z.strictObject({
+    kind: z.literal("dose-response"),
+    agent: label,
+    system: label,
+    analysisUnit: unit.optional(),
+    measure: z.enum(["ic50", "ec50", "gi50", "cc50", "kd"]),
+    value: z.number().positive(),
+    /** As printed: "nM", "µg/mL". */
+    unit: label,
+    confidenceInterval: numericInterval.optional(),
+    replicates: replicates.optional(),
+    source,
+    context: context.optional(),
+  }),
   z.strictObject({
     kind: z.literal("analytical-detection"),
     assay: label,
@@ -356,7 +482,7 @@ export function resultNumbers(value: unknown, out: number[] = []): number[] {
   if (typeof value === "number") out.push(value);
   else if (Array.isArray(value)) value.forEach(v => resultNumbers(v, out));
   else if (value && typeof value === "object") {
-    for (const [key, v] of Object.entries(value)) if (key !== "source" && key !== "sourceConflict" && key !== "levelPercent") resultNumbers(v, out);
+    for (const [key, v] of Object.entries(value)) if (key !== "source" && key !== "context" && key !== "sourceConflict" && key !== "levelPercent") resultNumbers(v, out);
   }
   return out;
 }
@@ -389,6 +515,7 @@ export function numericText(text: string): string {
 
 /** The numbers a result asserts that its source sentence does not contain. */
 export function unsourcedNumbers(result: PaperResult | PaperResultInput): number[] {
-  const text = numericText(result.source.text);
+  const ctx = "context" in result && result.context ? ` ${result.context.text}` : "";
+  const text = numericText(result.source.text + ctx);
   return resultNumbers(result).filter(n => ![String(n), n.toFixed(1), n.toFixed(2), n.toFixed(3)].some(form => text.includes(form)));
 }

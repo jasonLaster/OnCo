@@ -72,8 +72,19 @@ describe("publication results", () => {
 
   it("holds what full texts report beyond counts and ratios", () => {
     const kinds = new Set(all.map(({ r }) => r.kind));
-    for (const k of ["comparison-test", "interaction-test", "continuous-summary", "correlation", "diagnostic-accuracy"] as const) expect(kinds.has(k), k).toBe(true);
+    for (const k of ["comparison-test", "interaction-test", "continuous-summary", "correlation", "diagnostic-accuracy", "adverse-event-table", "categorical-distribution", "dose-response"] as const) expect(kinds.has(k), k).toBe(true);
     // A randomized contrast inside a measured stratum says that the stratum itself was not randomized.
     expect(all.some(({ r }) => "subgroup" in r && r.groupBasis === "assigned-treatment" && r.subgroup?.basis === "measured-characteristic")).toBe(true);
+  });
+
+  it("keeps a safety table's counts inside its own groups", () => {
+    const table = all.map(({ r }) => r).find((r): r is Extract<PaperResult, { kind: "adverse-event-table" }> => r.kind === "adverse-event-table")!;
+    const stray = { ...table, events: [{ term: "Fatigue", counts: [{ group: "An arm the table does not have", n: 1 }] }] };
+    expect(PaperResultSchema.safeParse(stray).success).toBe(false);
+  });
+
+  it("records how KEYNOTE-173 allocated patients, as its paper states it", () => {
+    const k173 = graph().get("nct02622074") as { allocation?: { method: string } } | undefined;
+    expect(k173?.allocation?.method).toBe("partly-randomized");
   });
 });

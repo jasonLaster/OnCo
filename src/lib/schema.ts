@@ -480,6 +480,42 @@ export const TrialSchema = Base.extend({
   })).default([]),
   /** Has an independent trial or real-world study confirmed the effect? */
   replication: z.string().optional(),
+  /** How patients were allocated, as the primary publication or registry states it. */
+  allocation: z.strictObject({
+    /** "partly-randomized" when patients were randomized only while more than one cohort was open, as in KEYNOTE-173. */
+    method: z.enum(["randomized", "non-randomized", "partly-randomized"]),
+    /** "1:1", "2:1", "1:1:1". */
+    ratio: z.string().regex(/^\d+(:\d+)+$/).optional(),
+    masking: z.enum(["open-label", "single-blind", "double-blind", "triple-blind"]).optional(),
+    stratifiedBy: z.array(z.string().min(1)).min(1).optional(),
+  }).optional(),
+  /**
+   * The arms as designed, each with what it gave. Doses, routes and schedules are kept as printed ("AUC 6 every 3
+   * weeks", "80 mg/m2 weekly"); `drugId` links the agent when the corpus holds it.
+   */
+  arms: z.array(z.strictObject({
+    name: z.string().min(1),
+    role: z.enum(["experimental", "active-comparator", "placebo-comparator", "no-intervention", "single-arm"]),
+    n: z.number().int().positive().optional(),
+    regimen: z.array(z.strictObject({
+      agent: z.string().min(1),
+      drugId: id.optional(),
+      dose: z.string().min(1).optional(),
+      route: z.string().min(1).optional(),
+      schedule: z.string().min(1).optional(),
+    })).min(1).optional(),
+  })).min(1).optional(),
+  /** The planned sample size and the assumptions behind it. */
+  sampleSize: z.strictObject({
+    target: z.number().int().positive().optional(),
+    powerPercent: z.number().positive().max(100).optional(),
+    alpha: z.number().positive().max(1).optional(),
+    sidedness: z.enum(["one-sided", "two-sided"]).optional(),
+    /** The effect the trial was sized to detect, as printed: "pCR from 40% to 55%", "HR 0.70". */
+    assumption: z.string().min(1).optional(),
+    /** Simon two-stage, 3+3 dose escalation, Bayesian adaptive randomisation. */
+    design: z.string().min(1).optional(),
+  }).optional(),
 });
 
 export const PairingSchema = Base.extend({

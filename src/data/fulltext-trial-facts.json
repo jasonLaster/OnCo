@@ -1,0 +1,1955 @@
+{
+ "bre12-158": {
+  "sourcePmids": [
+   "34910554"
+  ],
+  "allocation": {
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "Arm A: genomically directed therapy",
+    "role": "experimental",
+    "n": 71
+   },
+   {
+    "name": "Arm B: treatment of physician's choice",
+    "role": "active-comparator",
+    "n": 122
+   }
+  ],
+  "sampleSize": {
+   "target": 136,
+   "powerPercent": 80,
+   "alpha": 0.05,
+   "sidedness": "two-sided",
+   "assumption": "2-year DFS from 40% in arm B to 63.2% in arm A, hazard ratio 0.5"
+  }
+ },
+ "brightness": {
+  "sourcePmids": [
+   "33599688"
+  ],
+  "allocation": {
+   "ratio": "2:1:1",
+   "masking": "double-blind",
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "Paclitaxel, carboplatin and veliparib, then doxorubicin and cyclophosphamide",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin"
+     },
+     {
+      "agent": "Veliparib",
+      "drugId": "veliparib"
+     },
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "schedule": "4 cycles before surgery"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "schedule": "4 cycles before surgery"
+     }
+    ]
+   },
+   {
+    "name": "Paclitaxel and carboplatin with veliparib placebo, then doxorubicin and cyclophosphamide",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin"
+     },
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "schedule": "4 cycles before surgery"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "schedule": "4 cycles before surgery"
+     }
+    ]
+   },
+   {
+    "name": "Paclitaxel with carboplatin placebo and veliparib placebo, then doxorubicin and cyclophosphamide",
+    "role": "placebo-comparator",
+    "regimen": [
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel"
+     },
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "schedule": "4 cycles before surgery"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "schedule": "4 cycles before surgery"
+     }
+    ]
+   }
+  ]
+ },
+ "keynote-355": {
+  "sourcePmids": [
+   "39266535"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "chemotherapy received (taxane or gemcitabine-carboplatin)",
+    "tumor PD-L1 expression (CPS 1 or more versus less than 1)",
+    "prior treatment with the same class of chemotherapy in the neoadjuvant or adjuvant setting"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Pembrolizumab plus chemotherapy",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "IV",
+      "schedule": "every 3 weeks for up to 35 administrations"
+     },
+     {
+      "agent": "Nab-paclitaxel, paclitaxel, or gemcitabine with carboplatin",
+      "dose": "investigator's choice",
+      "route": "IV"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus chemotherapy",
+    "role": "placebo-comparator",
+    "regimen": [
+     {
+      "agent": "Placebo",
+      "route": "IV",
+      "schedule": "every 3 weeks"
+     },
+     {
+      "agent": "Nab-paclitaxel, paclitaxel, or gemcitabine with carboplatin",
+      "dose": "investigator's choice",
+      "route": "IV"
+     }
+    ]
+   }
+  ]
+ },
+ "keynote-522": {
+  "sourcePmids": [
+   "38369015",
+   "38913881"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "Nodal status (positive or negative)",
+    "Tumor size (T1-T2 or T3-T4)",
+    "Schedule of carboplatin administration (weekly or every 3 weeks)"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Pembrolizumab plus chemotherapy",
+    "role": "experimental",
+    "n": 784,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, neoadjuvant then 9 adjuvant cycles",
+      "dose": "200 mg"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 5 mg/mL/min every 3 weeks or 1.5 mg/mL/min weekly",
+      "route": "intravenous",
+      "schedule": "cycles 1 to 4"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "schedule": "weekly, cycles 1 to 4"
+     },
+     {
+      "agent": "Doxorubicin or epirubicin",
+      "drugId": "doxorubicin",
+      "dose": "60 mg/m2 or 90 mg/m2",
+      "schedule": "every 3 weeks, cycles 5 to 8"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "dose": "600 mg/m2",
+      "schedule": "every 3 weeks, cycles 5 to 8"
+     }
+    ]
+   },
+   {
+    "name": "Placebo plus chemotherapy",
+    "role": "placebo-comparator",
+    "n": 390,
+    "regimen": [
+     {
+      "agent": "Placebo",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, neoadjuvant then 9 adjuvant cycles"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 5 mg/mL/min every 3 weeks or 1.5 mg/mL/min weekly",
+      "route": "intravenous",
+      "schedule": "cycles 1 to 4"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "schedule": "weekly, cycles 1 to 4"
+     },
+     {
+      "agent": "Doxorubicin or epirubicin",
+      "drugId": "doxorubicin",
+      "dose": "60 mg/m2 or 90 mg/m2",
+      "schedule": "every 3 weeks, cycles 5 to 8"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "dose": "600 mg/m2",
+      "schedule": "every 3 weeks, cycles 5 to 8"
+     }
+    ]
+   }
+  ]
+ },
+ "nct00148694": {
+  "sourcePmids": [
+   "31796517"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Cisplatin",
+    "role": "single-arm",
+    "n": 29,
+    "regimen": [
+     {
+      "agent": "Cisplatin",
+      "drugId": "cisplatin",
+      "route": "IV",
+      "schedule": "every 21 days, four cycles"
+     }
+    ]
+   }
+  ]
+ },
+ "nct00195091": {
+  "sourcePmids": [
+   "34911956"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Tetrathiomolybdate",
+    "role": "single-arm",
+    "n": 75,
+    "regimen": [
+     {
+      "agent": "Tetrathiomolybdate",
+      "route": "oral"
+     }
+    ]
+   }
+  ]
+ },
+ "nct00580333": {
+  "sourcePmids": [
+   "31796517"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Cisplatin and bevacizumab",
+    "role": "single-arm",
+    "n": 51,
+    "regimen": [
+     {
+      "agent": "Cisplatin",
+      "drugId": "cisplatin",
+      "route": "IV",
+      "schedule": "every 3 weeks for 4 cycles"
+     },
+     {
+      "agent": "Bevacizumab",
+      "drugId": "bevacizumab",
+      "schedule": "every 3 weeks for 3 cycles"
+     }
+    ]
+   }
+  ]
+ },
+ "nct00813956": {
+  "sourcePmids": [
+   "31796517"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Carboplatin, gemcitabine and iniparib",
+    "role": "single-arm",
+    "n": 93,
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC of 2",
+      "schedule": "days 1 and 8 every 21 days for 4-6 cycles"
+     },
+     {
+      "agent": "Gemcitabine",
+      "drugId": "gemcitabine",
+      "dose": "1,000 mg/m2",
+      "schedule": "days 1 and 8"
+     },
+     {
+      "agent": "Iniparib",
+      "drugId": "iniparib",
+      "dose": "5.6 mg/kg",
+      "schedule": "days 1, 4, 8, and 11"
+     }
+    ]
+   }
+  ]
+ },
+ "nct00930930": {
+  "sourcePmids": [
+   "28270498"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "2:1",
+   "masking": "double-blind",
+   "stratifiedBy": [
+    "initial lymph node status (positive or negative)",
+    "grade (low/intermediate versus high)"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Cisplatin, paclitaxel and everolimus",
+    "role": "experimental",
+    "n": 96,
+    "regimen": [
+     {
+      "agent": "Cisplatin",
+      "drugId": "cisplatin",
+      "dose": "25 mg/m2",
+      "route": "IV",
+      "schedule": "weekly for 12 weeks"
+     },
+     {
+      "agent": "Everolimus",
+      "drugId": "everolimus",
+      "dose": "5 mg",
+      "route": "PO",
+      "schedule": "daily for 12 weeks"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "IV",
+      "schedule": "weekly for 11 weeks, starting 1 week after cisplatin initiation"
+     }
+    ]
+   },
+   {
+    "name": "Cisplatin, paclitaxel and placebo",
+    "role": "placebo-comparator",
+    "n": 49,
+    "regimen": [
+     {
+      "agent": "Cisplatin",
+      "drugId": "cisplatin",
+      "dose": "25 mg/m2",
+      "route": "IV",
+      "schedule": "weekly for 12 weeks"
+     },
+     {
+      "agent": "Placebo",
+      "route": "PO",
+      "schedule": "daily for 12 weeks"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "IV",
+      "schedule": "weekly for 11 weeks, starting 1 week after cisplatin initiation"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 145,
+   "powerPercent": 80,
+   "sidedness": "one-sided",
+   "assumption": "20% difference in pCR rate between arms"
+  }
+ },
+ "nct01167712": {
+  "sourcePmids": [
+   "26933849"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "performance-status score",
+    "stage of disease",
+    "residual disease or cytoreduction status",
+    "choice to receive bevacizumab",
+    "choice to receive neoadjuvant therapy"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Weekly paclitaxel plus carboplatin",
+    "role": "experimental",
+    "n": 346,
+    "regimen": [
+     {
+      "agent": "paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg per square meter",
+      "route": "intravenous over 1 hour",
+      "schedule": "days 1, 8, and 15 of a 21-day cycle, six cycles"
+     },
+     {
+      "agent": "carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "route": "intravenous",
+      "schedule": "day 1 of a 21-day cycle, six cycles"
+     }
+    ]
+   },
+   {
+    "name": "Paclitaxel every 3 weeks plus carboplatin",
+    "role": "active-comparator",
+    "n": 346,
+    "regimen": [
+     {
+      "agent": "paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "175 mg per square meter",
+      "route": "intravenous over 3 hours",
+      "schedule": "day 1 of a 21-day cycle, six cycles"
+     },
+     {
+      "agent": "carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "route": "intravenous",
+      "schedule": "day 1 of a 21-day cycle, six cycles"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "powerPercent": 90,
+   "sidedness": "one-sided",
+   "assumption": "Weekly paclitaxel truly associated with a 25% lower rate of progression or death; final analysis at 414 progression or death events; one-sided type I error 2.5%",
+   "design": "Event-driven randomized phase 3"
+  }
+ },
+ "nct01372579": {
+  "sourcePmids": [
+   "31796517"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Carboplatin and eribulin",
+    "role": "single-arm",
+    "n": 30,
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "route": "IV",
+      "schedule": "every 21 days for four cycles"
+     },
+     {
+      "agent": "Eribulin",
+      "drugId": "eribulin",
+      "schedule": "days 1 and 8 every 21 days for four cycles"
+     }
+    ]
+   }
+  ]
+ },
+ "nct01560663": {
+  "sourcePmids": [
+   "29378733"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Carboplatin plus docetaxel",
+    "role": "single-arm",
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "schedule": "every 3 weeks, six cycles"
+     },
+     {
+      "agent": "Docetaxel",
+      "drugId": "docetaxel",
+      "dose": "75 mg/m2",
+      "schedule": "every 3 weeks, six cycles"
+     }
+    ]
+   }
+  ]
+ },
+ "nct01815242": {
+  "sourcePmids": [
+   "29228315",
+   "31162838",
+   "36056374",
+   "40009381"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "center",
+    "nodal status"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Arm A: nab-paclitaxel plus gemcitabine",
+    "role": "experimental",
+    "n": 182,
+    "regimen": [
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "schedule": "days 1 and 8 every 3 weeks"
+     },
+     {
+      "agent": "Gemcitabine",
+      "drugId": "gemcitabine",
+      "dose": "1000 mg/m2",
+      "schedule": "days 1 and 8 every 3 weeks"
+     }
+    ]
+   },
+   {
+    "name": "Arm B: nab-paclitaxel plus carboplatin",
+    "role": "experimental",
+    "n": 154,
+    "regimen": [
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "schedule": "days 1 and 8 every 3 weeks"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 2",
+      "schedule": "days 1 and 8 every 3 weeks"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 336,
+   "alpha": 0.04,
+   "sidedness": "two-sided",
+   "assumption": "15% difference in pCR with carboplatin vs gemcitabine, assuming 60% responders and 25% pCR overall"
+  }
+ },
+ "nct02124902": {
+  "sourcePmids": [
+   "34173924"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Docetaxel and carboplatin",
+    "role": "single-arm",
+    "n": 132,
+    "regimen": [
+     {
+      "agent": "Docetaxel",
+      "drugId": "docetaxel",
+      "dose": "75 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 21 days for 6 cycles"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "route": "intravenous",
+      "schedule": "every 21 days for 6 cycles"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 100,
+   "powerPercent": 82.1,
+   "alpha": 0.05,
+   "sidedness": "one-sided",
+   "assumption": "pCR rate of 40% against the null rate of 28% with standard chemotherapy",
+   "design": "Single-arm; 1-sided binomial exact test; 36 or more pCRs concludes better efficacy than standard chemotherapy"
+  }
+ },
+ "nct02276443": {
+  "sourcePmids": [
+   "42129561"
+  ],
+  "arms": [
+   {
+    "name": "Neoadjuvant chemotherapy",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide"
+     },
+     {
+      "agent": "Paclitaxel-based therapy",
+      "drugId": "paclitaxel"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02316457": {
+  "sourcePmids": [
+   "41708868"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Individualized neoantigen RNA-LPX vaccine (neoantigen vaccine arm of the umbrella trial)",
+    "role": "single-arm",
+    "n": 14,
+    "regimen": [
+     {
+      "agent": "Individualized neoantigen mRNA-LPX vaccine encoding up to 20 mutations on 2 RNA-LPX molecules",
+      "dose": "14.4 µg RNA escalated to 50 µg in the first three patients, 50 µg thereafter",
+      "route": "Intravenous",
+      "schedule": "Eight doses (6× weekly, 2× biweekly, last dose at day 64)"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02489448": {
+  "sourcePmids": [
+   "34638323"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Nab-paclitaxel and durvalumab, then dose-dense anthracycline and cyclophosphamide",
+    "role": "single-arm",
+    "regimen": [
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "100 mg/m2",
+      "schedule": "weeks 1 to 12"
+     },
+     {
+      "agent": "Durvalumab",
+      "drugId": "durvalumab",
+      "dose": "3 mg/kg or 10 mg/kg",
+      "schedule": "every 2 weeks (phase I dose levels); 10 mg/kg in phase II"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02499367": {
+  "sourcePmids": [
+   "41708895"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Nivolumab after a 2-week induction",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "240 mg flat dose"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "design": "Simon's two-stage design"
+  }
+ },
+ "nct02547987": {
+  "sourcePmids": [
+   "34173924"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  }
+ },
+ "nct02622074": {
+  "sourcePmids": [
+   "32278621",
+   "40069763"
+  ],
+  "allocation": {
+   "method": "partly-randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Cohort A",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "dose": "60 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "dose": "600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   },
+   {
+    "name": "Cohort B",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "100 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin and cyclophosphamide",
+      "dose": "60 mg/m2 and 600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   },
+   {
+    "name": "Cohort C",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 5",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin and cyclophosphamide",
+      "dose": "60 mg/m2 and 600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   },
+   {
+    "name": "Cohort D",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin and cyclophosphamide",
+      "dose": "60 mg/m2 and 600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   },
+   {
+    "name": "Cohort E",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 5",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin and cyclophosphamide",
+      "dose": "60 mg/m2 and 600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   },
+   {
+    "name": "Cohort F",
+    "role": "experimental",
+    "n": 10,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 1 to 9"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 2",
+      "route": "intravenous",
+      "schedule": "weekly, cycles 2 to 5"
+     },
+     {
+      "agent": "Doxorubicin and cyclophosphamide",
+      "dose": "60 mg/m2 and 600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 3 weeks, cycles 6 to 9"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "design": "Cohorts of 10 patients; a regimen was deemed toxic if at least 3 of the first 6 or at least 4 of 10 patients had a dose-limiting toxicity"
+  }
+ },
+ "nct02624973": {
+  "sourcePmids": [
+   "33242536"
+  ],
+  "allocation": {
+   "method": "non-randomized",
+   "stratifiedBy": [
+    "ER expression",
+    "PGR expression",
+    "HER2 expression",
+    "TP53 mutation status"
+   ]
+  },
+  "arms": [
+   {
+    "name": "Triple-negative arms G and H: olaparib then chemotherapy",
+    "role": "experimental",
+    "n": 32,
+    "regimen": [
+     {
+      "agent": "Olaparib",
+      "drugId": "olaparib",
+      "dose": "300 mg",
+      "schedule": "BID for up to 10 weeks, before chemotherapy"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02706392": {
+  "sourcePmids": [
+   "39466024"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "ROR1 CAR-T cells",
+    "role": "single-arm",
+    "n": 21,
+    "regimen": [
+     {
+      "agent": "Autologous ROR1 CAR-T cells (R12 scFv, 4-1BB, CD3 zeta)",
+      "dose": "Four dose levels: 3.3 × 105, 1 × 106, 3.3 × 106 and 1 × 107 cells/kg",
+      "route": "intravenous",
+      "schedule": "single infusion, second infusion in four patients"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "design": "Continuous reassessment method, groups of two, maximum increase of one dose level between groups",
+   "assumption": "MTD defined as a true dose-limiting toxicity of 25%"
+  }
+ },
+ "nct02734290": {
+  "sourcePmids": [
+   "35086949"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Pembrolizumab with paclitaxel",
+    "role": "experimental",
+    "n": 15,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "day 1 of a 3-week cycle"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "intravenous",
+      "schedule": "weekly on days 1, 8, 15 of a 3-week cycle"
+     }
+    ]
+   },
+   {
+    "name": "Pembrolizumab with capecitabine",
+    "role": "experimental",
+    "n": 14,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "day 1 of a 3-week cycle"
+     },
+     {
+      "agent": "Capecitabine",
+      "drugId": "capecitabine",
+      "dose": "2000 mg two times per day",
+      "route": "oral",
+      "schedule": "days 1 to 7 of a 2-week cycle"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02752685": {
+  "sourcePmids": [
+   "32949350"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Nab-paclitaxel then nab-paclitaxel plus pembrolizumab",
+    "role": "single-arm",
+    "regimen": [
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "100 mg/m2",
+      "schedule": "days 1 and 8 of every 21-day cycle"
+     },
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "schedule": "day 1 of every 21-day cycle, omitted in cycle 1"
+     }
+    ]
+   }
+  ]
+ },
+ "nct02945579": {
+  "sourcePmids": [
+   "40152443"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Radiotherapy without breast surgery after biopsy pCR",
+    "role": "single-arm",
+    "regimen": [
+     {
+      "agent": "Whole-breast radiotherapy",
+      "dose": "40.05 Gy in 15 fractions",
+      "schedule": "Clinically node-negative patients"
+     },
+     {
+      "agent": "Tumor bed boost",
+      "dose": "14 Gy"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 50,
+   "assumption": "pCR rate of 60%",
+   "design": "Single-arm, feasibility phase then expansion phase, with Bayesian stopping rules"
+  }
+ },
+ "nct02978495": {
+  "sourcePmids": [
+   "37578666"
+  ],
+  "allocation": {
+   "ratio": "1:1",
+   "masking": "open-label",
+   "stratifiedBy": [
+    "Germline BRCA status",
+    "Age (under 50 vs 50 or older)",
+    "AJCC 8th edition clinical stage (II vs III)"
+   ],
+   "method": "randomized"
+  },
+  "arms": [
+   {
+    "name": "Control",
+    "role": "active-comparator",
+    "n": 73,
+    "regimen": [
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "dose": "60 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 21 days for four cycles"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "dose": "600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 21 days for four cycles"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 7 days for 12 cycles"
+     }
+    ]
+   },
+   {
+    "name": "Experimental",
+    "role": "experimental",
+    "n": 73,
+    "regimen": [
+     {
+      "agent": "Doxorubicin",
+      "drugId": "doxorubicin",
+      "dose": "60 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 21 days for four cycles"
+     },
+     {
+      "agent": "Cyclophosphamide",
+      "drugId": "cyclophosphamide",
+      "dose": "600 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 21 days for four cycles"
+     },
+     {
+      "agent": "Paclitaxel",
+      "drugId": "paclitaxel",
+      "dose": "80 mg/m2",
+      "route": "intravenous",
+      "schedule": "every 7 days for 12 cycles"
+     },
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 1.5",
+      "route": "intravenous",
+      "schedule": "every 7 days for 12 cycles"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "assumption": "pCR rate increase from 20% to 35% with carboplatin",
+   "design": "Open-label phase II randomized trial"
+  }
+ },
+ "nct03056339": {
+  "sourcePmids": [
+   "38238616"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Dose-escalation phase",
+    "role": "single-arm",
+    "n": 11,
+    "regimen": [
+     {
+      "agent": "CAR19/IL-15 cord blood NK cells",
+      "route": "intravenous"
+     }
+    ]
+   },
+   {
+    "name": "Expansion phase, flat dose",
+    "role": "single-arm",
+    "n": 15,
+    "regimen": [
+     {
+      "agent": "CAR19/IL-15 cord blood NK cells",
+      "dose": "8 × 10^8 cells",
+      "route": "intravenous"
+     }
+    ]
+   }
+  ]
+ },
+ "nct03060356": {
+  "sourcePmids": [
+   "37377890"
+  ],
+  "allocation": {
+   "method": "non-randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "RNA-electroporated cMET CAR T cells",
+    "role": "single-arm",
+    "n": 7,
+    "regimen": [
+     {
+      "agent": "Autologous T cells electroporated with mRNA encoding a cMET-directed CAR",
+      "dose": "1 × 10^8 T cells per dose",
+      "route": "intravenous",
+      "schedule": "up to six doses over 14 days, without lymphodepleting chemotherapy"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "design": "Pilot study; up to 6 evaluable subjects with melanoma and up to 4 with breast cancer; early pausing rule after every 3 subjects"
+  }
+ },
+ "nct03121352": {
+  "sourcePmids": [
+   "37882661"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Carboplatin, nab-paclitaxel and pembrolizumab",
+    "role": "single-arm",
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6, reduced to AUC 4.4 after the first two patients",
+      "schedule": "Day 1 of a 21-day cycle"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "100 mg/m2, reduced to 75 mg/m2 after the first two patients",
+      "route": "Intravenous",
+      "schedule": "Days 1, 8 and 15 of a 21-day cycle"
+     },
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "Intravenous",
+      "schedule": "Day 15 of each cycle"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 30,
+   "sidedness": "two-sided",
+   "assumption": "Expected ORR of 35% with precision of the two-sided 95% CI set to 0.17",
+   "design": "Single-arm phase II, response rate by binomial distribution"
+  }
+ },
+ "nct03289962": {
+  "sourcePmids": [
+   "39762422"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Phase 1a monotherapy 25 μg",
+    "role": "experimental",
+    "n": 12,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "25 μg",
+      "route": "intravenous",
+      "schedule": "eight doses over the first 9 weeks, then periodic booster doses until disease progression"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1a monotherapy 38 μg",
+    "role": "experimental",
+    "n": 5,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "38 μg",
+      "route": "intravenous"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1a monotherapy 50 μg",
+    "role": "experimental",
+    "n": 4,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "50 μg",
+      "route": "intravenous"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1a monotherapy 75 μg",
+    "role": "experimental",
+    "n": 8,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "75 μg",
+      "route": "intravenous"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1a monotherapy 100 μg",
+    "role": "experimental",
+    "n": 1,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "100 μg",
+      "route": "intravenous"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1b 15 μg plus atezolizumab",
+    "role": "experimental",
+    "n": 28,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "15 μg",
+      "route": "intravenous"
+     },
+     {
+      "agent": "Atezolizumab",
+      "drugId": "atezolizumab",
+      "dose": "1,200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks until disease progression"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1b 25 μg plus atezolizumab",
+    "role": "experimental",
+    "n": 135,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "25 μg",
+      "route": "intravenous"
+     },
+     {
+      "agent": "Atezolizumab",
+      "drugId": "atezolizumab",
+      "dose": "1,200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks until disease progression"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1b 38 μg plus atezolizumab",
+    "role": "experimental",
+    "n": 11,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "38 μg",
+      "route": "intravenous"
+     },
+     {
+      "agent": "Atezolizumab",
+      "drugId": "atezolizumab",
+      "dose": "1,200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks until disease progression"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1b 50 μg plus atezolizumab",
+    "role": "experimental",
+    "n": 9,
+    "regimen": [
+     {
+      "agent": "Autogene cevumeran",
+      "drugId": "autogene-cevumeran",
+      "dose": "50 μg",
+      "route": "intravenous"
+     },
+     {
+      "agent": "Atezolizumab",
+      "drugId": "atezolizumab",
+      "dose": "1,200 mg",
+      "route": "intravenous",
+      "schedule": "every 3 weeks until disease progression"
+     }
+    ]
+   }
+  ]
+ },
+ "nct03366844": {
+  "sourcePmids": [
+   "39298718"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Pembrolizumab then pembrolizumab plus preoperative radiation, before neoadjuvant chemotherapy",
+    "role": "single-arm",
+    "n": 66,
+    "regimen": [
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "route": "intravenous",
+      "schedule": "once every 3 weeks, two cycles"
+     },
+     {
+      "agent": "Radiation therapy",
+      "dose": "24 Gy in three daily fractions",
+      "schedule": "within the first 3 days of cycle 2"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 50,
+   "powerPercent": 80,
+   "alpha": 0.05,
+   "sidedness": "two-sided",
+   "assumption": "effect size 1.20 against a historical pCR rate of 33% with neoadjuvant chemotherapy in triple-negative disease",
+   "design": "Phase Ib with Bayesian sequential monitoring of delays to chemotherapy, then phase II"
+  }
+ },
+ "nct03639714": {
+  "sourcePmids": [
+   "35970920"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Dose level 1",
+    "role": "experimental",
+    "n": 3,
+    "regimen": [
+     {
+      "agent": "GRT-C901/GRT-R902",
+      "dose": "30 μg"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     }
+    ]
+   },
+   {
+    "name": "Dose level 2",
+    "role": "experimental",
+    "n": 2,
+    "regimen": [
+     {
+      "agent": "GRT-C901/GRT-R902",
+      "dose": "100 μg"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     }
+    ]
+   },
+   {
+    "name": "Dose level 3",
+    "role": "experimental",
+    "n": 3,
+    "regimen": [
+     {
+      "agent": "GRT-C901/GRT-R902",
+      "dose": "100 μg"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     },
+     {
+      "agent": "Ipilimumab",
+      "drugId": "ipilimumab",
+      "dose": "30 mg",
+      "route": "subcutaneous",
+      "schedule": "with each vaccination"
+     }
+    ]
+   },
+   {
+    "name": "Dose level 4",
+    "role": "experimental",
+    "n": 6,
+    "regimen": [
+     {
+      "agent": "GRT-C901/GRT-R902",
+      "dose": "300 μg"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     },
+     {
+      "agent": "Ipilimumab",
+      "drugId": "ipilimumab",
+      "dose": "30 mg",
+      "route": "subcutaneous",
+      "schedule": "with each vaccination"
+     }
+    ]
+   }
+  ]
+ },
+ "nct03953235": {
+  "sourcePmids": [
+   "38538867"
+  ],
+  "allocation": {
+   "method": "non-randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "DL 1",
+    "role": "experimental",
+    "n": 2,
+    "regimen": [
+     {
+      "agent": "ChAd68 and samRNA (GRT-C903/GRT-R904)",
+      "dose": "samRNA 30 μg",
+      "route": "intramuscular"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     }
+    ]
+   },
+   {
+    "name": "DL 2",
+    "role": "experimental",
+    "n": 4,
+    "regimen": [
+     {
+      "agent": "ChAd68 and samRNA (GRT-C903/GRT-R904)",
+      "dose": "samRNA 30 μg",
+      "route": "intramuscular"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     },
+     {
+      "agent": "Ipilimumab",
+      "drugId": "ipilimumab",
+      "dose": "30 mg",
+      "route": "subcutaneous"
+     }
+    ]
+   },
+   {
+    "name": "DL 3",
+    "role": "experimental",
+    "n": 6,
+    "regimen": [
+     {
+      "agent": "ChAd68 and samRNA (GRT-C903/GRT-R904)",
+      "dose": "samRNA 100 μg",
+      "route": "intramuscular"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     },
+     {
+      "agent": "Ipilimumab",
+      "drugId": "ipilimumab",
+      "dose": "30 mg",
+      "route": "subcutaneous"
+     }
+    ]
+   },
+   {
+    "name": "DL 4",
+    "role": "experimental",
+    "n": 7,
+    "regimen": [
+     {
+      "agent": "ChAd68 and samRNA (GRT-C903/GRT-R904)",
+      "dose": "samRNA 300 μg",
+      "route": "intramuscular"
+     },
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "dose": "480 mg",
+      "route": "intravenous",
+      "schedule": "every 4 weeks"
+     },
+     {
+      "agent": "Ipilimumab",
+      "drugId": "ipilimumab",
+      "dose": "30 mg",
+      "route": "subcutaneous"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "design": "Dose escalation by modified toxicity probability interval 2 (mTPI-2); phase 1 sample size ranged from 11 to 24 patients"
+  }
+ },
+ "nct04061863": {
+  "sourcePmids": [
+   "40833777"
+  ],
+  "arms": [
+   {
+    "name": "Nivolumab plus eribulin, triple-negative cohort",
+    "role": "single-arm",
+    "n": 45,
+    "regimen": [
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "schedule": "day 1 of each 21-day cycle until disease progression"
+     },
+     {
+      "agent": "Eribulin",
+      "drugId": "eribulin",
+      "schedule": "days 1 and 8 of each 21-day cycle until disease progression"
+     }
+    ]
+   },
+   {
+    "name": "Nivolumab plus eribulin, luminal cohort",
+    "role": "single-arm",
+    "n": 45,
+    "regimen": [
+     {
+      "agent": "Nivolumab",
+      "drugId": "nivolumab",
+      "schedule": "day 1 of each 21-day cycle until disease progression"
+     },
+     {
+      "agent": "Eribulin",
+      "drugId": "eribulin",
+      "schedule": "days 1 and 8 of each 21-day cycle until disease progression"
+     }
+    ]
+   }
+  ]
+ },
+ "nct04105582": {
+  "sourcePmids": [
+   "41889691"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "Autologous dendritic cells pulsed with a personalized neoantigen",
+    "role": "single-arm",
+    "n": 1,
+    "regimen": [
+     {
+      "agent": "Autologous dendritic cells pulsed with the class II neoantigen peptide",
+      "dose": "1.2x10^8 cells in total, neoantigen at 20 μg/mL during maturation",
+      "route": "intradermal, in the draining region of the tumor",
+      "schedule": "six doses after neoadjuvant chemotherapy"
+     }
+    ]
+   }
+  ]
+ },
+ "nct04591431": {
+  "sourcePmids": [
+   "40833744"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "ratio": "1:1",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Tailored therapy",
+    "role": "experimental",
+    "regimen": [
+     {
+      "agent": "Targeted therapy or immunotherapy matched to the molecular target chosen by the molecular tumor board"
+     }
+    ]
+   },
+   {
+    "name": "Standard of care",
+    "role": "active-comparator",
+    "regimen": [
+     {
+      "agent": "Standard-of-care therapy chosen by the treating clinician"
+     }
+    ]
+   }
+  ]
+ },
+ "nct05000372": {
+  "sourcePmids": [
+   "39389969"
+  ],
+  "allocation": {
+   "method": "non-randomized"
+  },
+  "arms": [
+   {
+    "name": "68Ga-grazytracer PET with immunotherapy",
+    "role": "single-arm",
+    "n": 24
+   }
+  ]
+ },
+ "neopact": {
+  "sourcePmids": [
+   "37991778"
+  ],
+  "allocation": {
+   "method": "non-randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Carboplatin, docetaxel and pembrolizumab",
+    "role": "single-arm",
+    "n": 115,
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC 6",
+      "schedule": "every 21 days for 6 cycles"
+     },
+     {
+      "agent": "Docetaxel",
+      "drugId": "docetaxel",
+      "dose": "75 mg/m2",
+      "schedule": "every 21 days for 6 cycles"
+     },
+     {
+      "agent": "Pembrolizumab",
+      "drugId": "pembrolizumab",
+      "dose": "200 mg",
+      "schedule": "every 21 days for 6 cycles"
+     }
+    ]
+   }
+  ],
+  "sampleSize": {
+   "target": 113,
+   "powerPercent": 90,
+   "alpha": 0.05,
+   "assumption": "15% improvement in pCR rate over an assumed 50% historical control rate with chemotherapy"
+  }
+ },
+ "neotrip": {
+  "sourcePmids": [
+   "39308141"
+  ],
+  "allocation": {
+   "method": "randomized",
+   "masking": "open-label"
+  },
+  "arms": [
+   {
+    "name": "Chemotherapy",
+    "role": "active-comparator",
+    "n": 142,
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC2",
+      "route": "intravenous",
+      "schedule": "Days 1 and 8 every three weeks for eight cycles"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "route": "intravenous",
+      "schedule": "Days 1 and 8 every three weeks for eight cycles"
+     }
+    ]
+   },
+   {
+    "name": "Chemotherapy plus atezolizumab",
+    "role": "experimental",
+    "n": 138,
+    "regimen": [
+     {
+      "agent": "Carboplatin",
+      "drugId": "carboplatin",
+      "dose": "AUC2",
+      "route": "intravenous",
+      "schedule": "Days 1 and 8 every three weeks for eight cycles"
+     },
+     {
+      "agent": "Nab-paclitaxel",
+      "drugId": "nab-paclitaxel",
+      "dose": "125 mg/m2",
+      "route": "intravenous",
+      "schedule": "Days 1 and 8 every three weeks for eight cycles"
+     },
+     {
+      "agent": "Atezolizumab",
+      "drugId": "atezolizumab",
+      "dose": "1,200 mg",
+      "route": "intravenous",
+      "schedule": "Day 1 every three weeks for eight cycles"
+     }
+    ]
+   }
+  ]
+ }
+}

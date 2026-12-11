@@ -92,15 +92,6 @@
     "timepoint": "Baseline"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute (K12 CA167540, U01 CA214125-03, K22CA188163)",
-    "NeoImmuneTech, Inc.",
-    "Cancer Prevention & Research Institute of Texas",
-    "National Human Genome Research Institute (R00HG007940)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -146,6 +137,19 @@
   "institutions": [
    "wustl-siteman",
    "baylor-duncan"
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute (K12 CA167540, U01 CA214125-03, K22CA188163)",
+    "NeoImmuneTech, Inc.",
+    "Cancer Prevention & Research Institute of Texas",
+    "National Human Genome Research Institute (R00HG007940)"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02124902",
+   "nct02547987"
   ]
  },
  {
@@ -344,7 +348,8 @@
   "caveats": [
    "Cell line and siRNA work shows association with sensitivity, and the authors note immunoproteasome level is not an exclusive determinant.",
    "Survival analyses are retrospective Kaplan-Meier comparisons on archival cohorts, and RNA from bulk tumor cannot separate tumor from stromal immunoproteasome.",
-   "Authors recommend additional cohort studies before beta-5i IHC is added to diagnostic assessment of tumor-infiltrating lymphocytes."
+   "Authors recommend additional cohort studies before beta-5i IHC is added to diagnostic assessment of tumor-infiltrating lymphocytes.",
+   "Cell viability after siRNA knockdown, and the survival associations by immunoproteasome ratio, beta-5i and TILs, are shown only in figures, so those results are not recorded here."
   ],
   "cohorts": [
    {
@@ -418,13 +423,6 @@
     "name": "ZR751"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Australian National Health and Medical Research Council (APP1113867)",
-    "Cancer Research UK and the British Columbia Cancer Agency Branch (METABRIC data)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -452,7 +450,14 @@
   ],
   "institutions": [
    "uq-frazer-institute"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Australian National Health and Medical Research Council (APP1113867)",
+    "Cancer Research UK and the British Columbia Cancer Agency Branch (METABRIC data)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-aguilar-mahecha-pre-post-neoadjuvant-mutational-spectrum-genes-2023",
@@ -482,7 +487,7 @@
   "caveats": [
    "Small, exploratory sample: only 26 of 56 patients had usable DNA and only 10 had matched pairs, with 4 patients for the metastasis comparison.",
    "Only single-nucleotide variants and small indels from the exome were studied, so copy number, epigenetic and expression changes that could drive resistance were not assessed.",
-   "Tumors were heterogeneous and few genes recurred, so gene lists for chemosensitivity and chemoresistance are hypothesis-generating."
+   "Tumors were heterogeneous and few genes recurred, so gene lists for chemosensitivity and chemoresistance are hypothesis-generating. Per-tumor variant fractions, gene lists and pathway enrichment scores are in figures and supplementary tables, so only the summary percentages in the text are recorded here."
   ],
   "sampleFlow": [
    {
@@ -615,12 +620,6 @@
     "unit": "patients"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "No external funding"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Cancers 2025",
@@ -656,7 +655,13 @@
   ],
   "journals": [
    "cancers-mdpi"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "No external funding"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-aparicio-hla-class-i-neoantigens-tnbc-front-immunol-2022",
@@ -730,15 +735,6 @@
     "name": "MC703 fibrosarcoma cells from HHD mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Gobierno de Navarra",
-    "Instituto de Salud Carlos III",
-    "Ministerio de Ciencia e Innovacion",
-    "Murchante contra el cancer"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -766,7 +762,16 @@
   ],
   "institutions": [
    "cun-navarra"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Gobierno de Navarra",
+    "Instituto de Salud Carlos III",
+    "Ministerio de Ciencia e Innovacion",
+    "Murchante contra el cancer"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-banerjee-til-gene-signature-nac-response-tnbc-iscience-2026",
@@ -1016,7 +1021,14 @@
   ],
   "journals": [
    "cancer-research"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "AACR/Genentech (R. Bassiouni)",
+    "National Cancer Institute (J.D. Carpten)"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-blenman-durvalumab-nab-paclitaxel-predictive-markers-basal-tnbc-clin-cancer-res-2022",
@@ -1081,15 +1093,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute (R01CA219647)",
-    "Susan G. Komen Foundation Leadership Award (SAC160076)",
-    "Breast Cancer Research Foundation (AWDR11559)",
-    "H.W. & J. Hector Foundation (M82)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "restricted",
   "links": [
    {
@@ -1126,7 +1129,16 @@
   ],
   "institutions": [
    "yale-cancer-center"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute (R01CA219647)",
+    "Susan G. Komen Foundation Leadership Award (SAC160076)",
+    "Breast Cancer Research Foundation (AWDR11559)",
+    "H.W. & J. Hector Foundation (M82)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-botticelli-rome-tissue-liquid-biopsy-concordance-clin-cancer-res-2025",
@@ -1208,18 +1220,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Roche",
-    "Takeda",
-    "Bristol Myers Squibb",
-    "Pfizer",
-    "Incyte",
-    "Eli Lilly",
-    "Foundation Medicine (assays)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -1239,6 +1239,21 @@
   ],
   "journals": [
    "clinical-cancer-research"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Roche",
+    "Takeda",
+    "Bristol Myers Squibb",
+    "Pfizer",
+    "Incyte",
+    "Eli Lilly",
+    "Foundation Medicine (assays)"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct04591431"
   ]
  },
  {
@@ -1289,13 +1304,6 @@
     "n": 560
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute",
-    "Genentech"
-   ],
-   "industry": true
-  },
   "links": [
    {
     "label": "The New England journal of medicine 2016",
@@ -1323,6 +1331,16 @@
   ],
   "journals": [
    "nejm"
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute",
+    "Genentech"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct01167712"
   ]
  },
  {
@@ -1485,16 +1503,6 @@
     "positivity": "ctDNA ratio (CDR) below 0.25"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cridlan Trust",
-    "Clovis Oncology",
-    "Cancer Research UK",
-    "Breast Cancer Now",
-    "NIHR Royal Marsden Biomedical Research Centre"
-   ],
-   "industry": true
-  },
   "links": [
    {
     "label": "Nature communications 2020",
@@ -1522,7 +1530,17 @@
   "institutions": [
    "icr-london",
    "royal-marsden"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cridlan Trust",
+    "Clovis Oncology",
+    "Cancer Research UK",
+    "Breast Cancer Now",
+    "NIHR Royal Marsden Biomedical Research Centre"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-chun-t-cell-subsets-clonal-repertoire-pembrolizumab-jitc-2022",
@@ -1549,7 +1567,7 @@
   "caveats": [
    "Small post hoc exploratory study; P values are not corrected for multiple comparisons.",
    "The comparator early-stage cohort included non-triple-negative subtypes and was not randomized, and paired tumor biopsies were available for only nine patients.",
-   "Chemotherapy was chosen by the treating physician, so the paclitaxel and capecitabine groups are not randomized comparisons."
+   "Chemotherapy was chosen by the treating physician, so the paclitaxel and capecitabine groups are not randomized comparisons. Changes in richness, clonality and T-cell subset counts over time are shown in figures, so only the fold changes and ratios printed in the text and tables are recorded here."
   ],
   "sampleFlow": [
    {
@@ -1613,6 +1631,9 @@
   ],
   "journals": [
    "jitc"
+  ],
+  "trials": [
+   "nct02734290"
   ]
  },
  {
@@ -1706,12 +1727,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "NIH grants CA-194600 and CA-200301"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -1736,7 +1751,13 @@
    "cd8",
    "cd4"
   ],
-  "journals": []
+  "journals": [],
+  "fundedBy": {
+   "sources": [
+    "NIH grants CA-194600 and CA-200301"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-dai-tumor-specific-mrna-expression-chemotherapy-response-tnbc-cell-rep-med-2026",
@@ -1765,7 +1786,8 @@
   "caveats": [
    "Retrospective analysis of public and institutional cohorts from different decades, sequencing platforms and chemotherapy regimens, so cutpoints were set separately in each cohort and cannot be applied across cohorts.",
    "TmS depends on tumor purity and ploidy estimates from matched DNA and RNA, and the METABRIC microarray data are not comparable with the RNA-seq cohorts.",
-   "Most patients predate current standard immunotherapy regimens, so the findings are about chemotherapy outcome, not response to pembrolizumab combinations."
+   "Most patients predate current standard immunotherapy regimens, so the findings are about chemotherapy outcome, not response to pembrolizumab combinations.",
+   "Chemotherapy regimens are recorded for only some cohorts, and several hazard ratios and log-rank p values are shown only in figures, so those are not recorded here."
   ],
   "sampleFlow": [
    {
@@ -1907,7 +1929,8 @@
   "caveats": [
    "Two patients, with different prior treatment (de novo versus previously treated) and different biopsy sites (breast versus pleural fluid), so the responder versus progressor comparison is confounded.",
    "The second biopsy time point yielded too few cells to analyze, so findings compare baseline with after combination treatment only.",
-   "No statistical tests are reported for the changes in cluster frequencies."
+   "No statistical tests are reported for the changes in cluster frequencies.",
+   "Cell counts per cluster and sample are partly in figures only, and most changes in cell shares have no statistical test."
   ],
   "sampleFlow": [
    {
@@ -1950,16 +1973,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "NIH CA219670, CA216188, CA205150 and CA195740",
-    "P30CA016087",
-    "Breast Cancer Research Foundation",
-    "NCI Breast SPORE P50-CA58223",
-    "RO1-CA148761"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -1992,6 +2005,19 @@
   "targets": [
    "cd14",
    "pd1"
+  ],
+  "fundedBy": {
+   "sources": [
+    "NIH CA219670, CA216188, CA205150 and CA195740",
+    "P30CA016087",
+    "Breast Cancer Research Foundation",
+    "NCI Breast SPORE P50-CA58223",
+    "RO1-CA148761"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct02752685"
   ]
  },
  {
@@ -2051,12 +2077,6 @@
     "timepoint": "Baseline"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc., Rahway, NJ, USA"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -2098,6 +2118,15 @@
   ],
   "companies": [
    "merck"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc., Rahway, NJ, USA"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02622074"
   ]
  },
  {
@@ -2147,12 +2176,6 @@
     "n": 847
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc."
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -2179,7 +2202,13 @@
   ],
   "journals": [
    "jnci"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc."
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-depadua-souza-nacatrine-neoadjuvant-carboplatin-bcrt-2023",
@@ -2232,12 +2261,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Department of Science and Technology (DECIT), Brazilian Ministry of Health"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -2268,6 +2291,15 @@
   ],
   "institutions": [
    "hospital-de-amor-barretos"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Department of Science and Technology (DECIT), Brazilian Ministry of Health"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct02978495"
   ]
  },
  {
@@ -2486,16 +2518,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Fondazione AIRC per la Ricerca sul Cancro",
-    "Breast Cancer Research Foundation",
-    "Fondazione Michelangelo",
-    "Hoffmann-La Roche (unrestricted grants and free study drugs for the parent trial)",
-    "Celgene, a Bristol Myers Squibb company (parent trial)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -2531,7 +2553,17 @@
   ],
   "journals": [
    "clinical-cancer-research"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Fondazione AIRC per la Ricerca sul Cancro",
+    "Breast Cancer Research Foundation",
+    "Fondazione Michelangelo",
+    "Hoffmann-La Roche (unrestricted grants and free study drugs for the parent trial)",
+    "Celgene, a Bristol Myers Squibb company (parent trial)"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-echavarria-lehmann-subtypes-carboplatin-docetaxel-ccr-2018",
@@ -2614,15 +2646,6 @@
     "timepoint": "Before treatment"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Instituto de Salud Carlos III (PI 12/02684)",
-    "FEDER",
-    "CiberOnc",
-    "NCI Breast SPORE program P50-CA58223"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Clinical cancer research : an official journal of the American Association for Cancer Research 2018",
@@ -2656,6 +2679,18 @@
   ],
   "journals": [
    "clinical-cancer-research"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Instituto de Salud Carlos III (PI 12/02684)",
+    "FEDER",
+    "CiberOnc",
+    "NCI Breast SPORE program P50-CA58223"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct01560663"
   ]
  },
  {
@@ -2743,13 +2778,6 @@
     "host": "NOD/SCID mice, fourth mammary fat pads pre-humanized with immortalized human stromal fibroblasts"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cazalot family gift",
-    "MD Anderson Cancer Center Breast Cancer Moon Shot Program"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -2783,7 +2811,17 @@
   "institutions": [
    "md-anderson"
   ],
-  "journals": []
+  "journals": [],
+  "fundedBy": {
+   "sources": [
+    "Cazalot family gift",
+    "MD Anderson Cancer Center Breast Cancer Moon Shot Program"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct02276443"
+  ]
  },
  {
   "id": "paper-eikesdal-olaparib-monotherapy-unselected-tnbc-petremac-ann-oncol-2021",
@@ -2854,16 +2892,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "K.G. Jebsen Foundation",
-    "Helse Vest",
-    "Norwegian Research Council",
-    "Norwegian Cancer Society",
-    "AstraZeneca (additional funding and study medication)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -2901,6 +2929,19 @@
   ],
   "journals": [
    "annals-of-oncology"
+  ],
+  "fundedBy": {
+   "sources": [
+    "K.G. Jebsen Foundation",
+    "Helse Vest",
+    "Norwegian Research Council",
+    "Norwegian Cancer Society",
+    "AstraZeneca (additional funding and study medication)"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02624973"
   ]
  },
  {
@@ -2946,12 +2987,6 @@
     "name": "Primary healthy kidney, lung, cervical and mammary epithelial cells for scFv binding"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cellectis"
-   ],
-   "industry": true
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -2976,7 +3011,13 @@
   ],
   "companies": [
    "cellectis"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cellectis"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-fasching-brca-bevacizumab-geparquinto-tnbc-jco-2018",
@@ -3045,14 +3086,6 @@
     "positivity": "Deleterious BRCA1 or BRCA2 mutation"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute SPORE in breast cancer to the Mayo Clinic (P50 CA116201)",
-    "National Institutes of Health (CA192393)",
-    "Breast Cancer Research Foundation"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology 2018",
@@ -3089,6 +3122,17 @@
   ],
   "institutions": [
    "uk-erlangen"
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute SPORE in breast cancer to the Mayo Clinic (P50 CA116201)",
+    "National Institutes of Health (CA192393)",
+    "Breast Cancer Research Foundation"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct00567554"
   ]
  },
  {
@@ -3143,12 +3187,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Institute of Allergy and Infectious Diseases, National Institutes of Health"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -3167,7 +3205,13 @@
   ],
   "institutions": [
    "fred-hutch"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Institute of Allergy and Infectious Diseases, National Institutes of Health"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-fontaine-weekly-carboplatin-bsmo-phase-2-tnbc-brest-2019",
@@ -3330,13 +3374,6 @@
     "positivity": "Ki-67 decrease above 30% or fewer than 500 invasive tumor cells"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Celgene",
-    "Teva"
-   ],
-   "industry": true
-  },
   "links": [
    {
     "label": "Journal of the National Cancer Institute 2018",
@@ -3365,6 +3402,16 @@
   ],
   "journals": [
    "jnci"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Celgene",
+    "Teva"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct01815242"
   ]
  },
  {
@@ -3434,14 +3481,6 @@
     "timepoint": "Pretherapeutic"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Celgene",
-    "Teva",
-    "Nanostring"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -3475,6 +3514,17 @@
   ],
   "journals": [
    "international-journal-of-cancer"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Celgene",
+    "Teva",
+    "Nanostring"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct01815242"
   ]
  },
  {
@@ -3534,13 +3584,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "German Ministry of Education and Research (e:Med, grants 01ZX1710A and 01ZX1608A)",
-    "Celgene and Teva (WSG-ADAPT-TN trial)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -3576,7 +3619,14 @@
   ],
   "journals": [
    "jitc"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "German Ministry of Education and Research (e:Med, grants 01ZX1710A and 01ZX1608A)",
+    "Celgene and Teva (WSG-ADAPT-TN trial)"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-greenwald-tonic-spatial-tme-ici-response-metastatic-tnbc-nat-cancer-2026",
@@ -3665,6 +3715,9 @@
   "institutions": [
    "nki",
    "stanford"
+  ],
+  "trials": [
+   "nct02499367"
   ]
  },
  {
@@ -3767,7 +3820,8 @@
   "caveats": [
    "Predictive performance comes from relatively small numbers of patients in one phase 2 trial of metastatic disease, not from early-stage patients treated with chemotherapy plus pembrolizumab.",
    "Multiplex immunofluorescence used digital analysis of defined regions that may not reflect tumor heterogeneity.",
-   "The phenotype-specific treatments proposed require functional and clinical validation."
+   "The phenotype-specific treatments proposed require functional and clinical validation.",
+   "Several key numbers, including per-cancer prognostic results and the longitudinal change in phenotype after induction chemotherapy, are shown only in figures and are not recorded."
   ],
   "cohorts": [
    {
@@ -3821,12 +3875,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Dutch Cancer Society (KWF)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -3861,7 +3909,13 @@
   "institutions": [
    "nki",
    "erasmus-mc"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Dutch Cancer Society (KWF)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-han-nkg2d-car-t-triple-negative-breast-cancer-j-hematol-oncol-2018",
@@ -3899,14 +3953,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Ovarian Cancer Research Foundation Alliance",
-    "China Scholarship Council",
-    "National Science Foundation for Young Scientists of China"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -3937,7 +3983,15 @@
   ],
   "institutions": [
    "penn-abramson"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Ovarian Cancer Research Foundation Alliance",
+    "China Scholarship Council",
+    "National Science Foundation for Young Scientists of China"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-helal-clinicopathological-predictors-pcr-chemoimmunotherapy-npj-2025",
@@ -4126,13 +4180,6 @@
     "timepoint": "Baseline, after pembrolizumab, and after pembrolizumab plus radiation"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Breast Cancer Research Foundation",
-    "Department of Defense Breast Cancer Program W81XWH-19-0599 and HT94252310961"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology 2024",
@@ -4169,6 +4216,16 @@
   ],
   "journals": [
    "jco"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Breast Cancer Research Foundation",
+    "Department of Defense Breast Cancer Program W81XWH-19-0599 and HT94252310961"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct03366844"
   ]
  },
  {
@@ -4216,13 +4273,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute (R21CA216697)",
-    "Falk Catalyst Award"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Scientific reports 2020",
@@ -4245,7 +4295,14 @@
   ],
   "institutions": [
    "osu-james"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute (R21CA216697)",
+    "Falk Catalyst Award"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-im-keynote-355-asia-subgroup-npj-breast-cancer-2024",
@@ -4431,17 +4488,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "AstraZeneca clinical trial support",
-    "Susan G. Komen Leadership Grant",
-    "Breast Cancer Research Foundation",
-    "Morgan Welch Inflammatory Breast Cancer Research Program",
-    "State of Texas Rare and Aggressive Breast Cancer Research Program",
-    "National Cancer Institute"
-   ],
-   "industry": true
-  },
   "dataAvailability": "restricted",
   "links": [
    {
@@ -4482,6 +4528,20 @@
   ],
   "terms": [
    "pcr"
+  ],
+  "fundedBy": {
+   "sources": [
+    "AstraZeneca clinical trial support",
+    "Susan G. Komen Leadership Grant",
+    "Breast Cancer Research Foundation",
+    "Morgan Welch Inflammatory Breast Cancer Research Program",
+    "State of Texas Rare and Aggressive Breast Cancer Research Program",
+    "National Cancer Institute"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02489448"
   ]
  },
  {
@@ -4543,15 +4603,6 @@
     "cutoffBasis": "prespecified"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Juno Therapeutics, a Bristol Myers Squibb company",
-    "NIH R01 CA114536",
-    "NIH P50 CA138293",
-    "American Cancer Society"
-   ],
-   "industry": true
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -4592,6 +4643,18 @@
   ],
   "journals": [
    "clinical-cancer-research"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Juno Therapeutics, a Bristol Myers Squibb company",
+    "NIH R01 CA114536",
+    "NIH P50 CA138293",
+    "American Cancer Society"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02706392"
   ]
  },
  {
@@ -4644,13 +4707,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National R&D Program for Cancer Control, Ministry of Health and Welfare, Republic of Korea",
-    "Bio and Medical Technology Development Program of the National Research Foundation, Republic of Korea"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -4679,6 +4735,16 @@
   "institutions": [
    "snu-bundang-hospital",
    "snuh"
+  ],
+  "fundedBy": {
+   "sources": [
+    "National R&D Program for Cancer Control, Ministry of Health and Welfare, Republic of Korea",
+    "Bio and Medical Technology Development Program of the National Research Foundation, Republic of Korea"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct04061863"
   ]
  },
  {
@@ -4796,6 +4862,9 @@
   ],
   "journals": [
    "clinical-cancer-research"
+  ],
+  "trials": [
+   "nct00930930"
   ]
  },
  {
@@ -4901,6 +4970,9 @@
   ],
   "institutions": [
    "essen-wtz"
+  ],
+  "trials": [
+   "nct01815242"
   ]
  },
  {
@@ -4986,14 +5058,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "So Brave",
-    "Australian National Breast Cancer Foundation (NBCF)",
-    "National Health and Medical Research Council (NHMRC)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -5035,6 +5099,17 @@
   ],
   "journals": [
    "molecular-cancer"
+  ],
+  "fundedBy": {
+   "sources": [
+    "So Brave",
+    "Australian National Breast Cancer Foundation (NBCF)",
+    "National Health and Medical Research Council (NHMRC)"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct01815242"
   ]
  },
  {
@@ -5093,14 +5168,6 @@
     "positivity": "No invasive or in situ disease detected"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "PH and Fay Etta Robinson Distinguished Professorship in Cancer Research",
-    "National Cancer Institute Cancer Center Support Grant CA016672",
-    "MD Anderson Clinical Research Funding Award Program"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "JAMA oncology 2025",
@@ -5132,6 +5199,17 @@
   ],
   "journals": [
    "jama-oncology"
+  ],
+  "fundedBy": {
+   "sources": [
+    "PH and Fay Etta Robinson Distinguished Professorship in Cancer Research",
+    "National Cancer Institute Cancer Center Support Grant CA016672",
+    "MD Anderson Clinical Research Funding Award Program"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct02945579"
   ]
  },
  {
@@ -5174,12 +5252,6 @@
     "host": "FVB/N background"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Division of Cancer Prevention, National Cancer Institute (PREVENT Program)"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Frontiers in immunology 2025",
@@ -5203,7 +5275,13 @@
   ],
   "institutions": [
    "houston-methodist-neal-cancer-center"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Division of Cancer Prevention, National Cancer Institute (PREVENT Program)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-liu-baseline-early-mri-model-pcr-chemoimmunotherapy-tnbc-ajr-2025",
@@ -5301,13 +5379,6 @@
     "timepoint": "Before treatment"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Natural Science Foundation of China",
-    "Guangdong Basic and Applied Basic Research Foundation"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "AJR. American journal of roentgenology 2025",
@@ -5335,7 +5406,14 @@
   ],
   "institutions": [
    "guangdong-provincial-peoples-hospital"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Natural Science Foundation of China",
+    "Guangdong Basic and Applied Basic Research Foundation"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-liu-egfr-car-nk-cells-tnbc-cell-prolif-2020",
@@ -5377,18 +5455,6 @@
     "host": "Female nude mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Key Research and Development Program of Jiangsu Province, China",
-    "Foundation for Young Scholars of Jiangsu Province, China",
-    "National Natural Science Foundation of China",
-    "Major Innovative Research Team of Suzhou, China",
-    "Jiangsu Province Postdoctoral Science Foundation",
-    "Chinese Academy of Sciences independent program",
-    "China Postdoctoral Science Foundation"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -5413,7 +5479,19 @@
   "terms": [
    "nk-cell",
    "lentiviral-vector"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Key Research and Development Program of Jiangsu Province, China",
+    "Foundation for Young Scholars of Jiangsu Province, China",
+    "National Natural Science Foundation of China",
+    "Major Innovative Research Team of Suzhou, China",
+    "Jiangsu Province Postdoctoral Science Foundation",
+    "Chinese Academy of Sciences independent program",
+    "China Postdoctoral Science Foundation"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-lopez-autogene-cevumeran-atezolizumab-solid-tumors-nat-med-2025",
@@ -5499,13 +5577,6 @@
     "cutoffBasis": "prespecified"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Genentech, Inc.",
-    "BioNTech SE"
-   ],
-   "industry": true
-  },
   "dataAvailability": "restricted",
   "links": [
    {
@@ -5538,6 +5609,16 @@
   ],
   "journals": [
    "nature-medicine"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Genentech, Inc.",
+    "BioNTech SE"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct03289962"
   ]
  },
  {
@@ -5607,7 +5688,7 @@
     "name": "Additional cord blood units from the cord bank",
     "role": "validation",
     "n": 12,
-    "unit": "specimens"
+    "unit": "donors"
    }
   ],
   "biomarkerDefinitions": [
@@ -5667,6 +5748,9 @@
   ],
   "journals": [
    "nature-medicine"
+  ],
+  "trials": [
+   "nct03056339"
   ]
  },
  {
@@ -5732,13 +5816,6 @@
     "positivity": "Binding IC50 below 500 nM across multiple algorithms, mutated transcript FPKM above 1, and NetMHCstab half-life above 1 hour"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Ministerio de Ciencias (MinCiencias Colombia)",
-    "Universidad Nacional de Colombia"
-   ],
-   "industry": false
-  },
   "dataAvailability": "restricted",
   "links": [
    {
@@ -5764,6 +5841,16 @@
    "tp53",
    "pik3ca",
    "nf1"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Ministerio de Ciencias (MinCiencias Colombia)",
+    "Universidad Nacional de Colombia"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct04105582"
   ]
  },
  {
@@ -6030,13 +6117,6 @@
     "unit": "patients"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cancer Research UK",
-    "KAEL-GemVax"
-   ],
-   "industry": true
-  },
   "links": [
    {
     "label": "The Lancet. Oncology 2014",
@@ -6061,7 +6141,14 @@
   ],
   "institutions": [
    "cruk"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cancer Research UK",
+    "KAEL-GemVax"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-morisaki-neoantigens-t-cell-responses-breast-cancer-sci-rep-2021",
@@ -6103,12 +6190,6 @@
     "name": "Primary tumour cells from pleural fluid of one patient with triple-negative breast cancer, with autologous lymphocytes and peptide-pulsed dendritic cells"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Grant-in-Aid for Scientific Research (KAKENHI)"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Scientific reports 2021",
@@ -6135,7 +6216,13 @@
   ],
   "targets": [
    "cd8"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Grant-in-Aid for Scientific Research (KAKENHI)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-mukund-spatial-landscapes-prognosis-tnbc-cell-rep-2026",
@@ -6207,14 +6294,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Wellcome Leap Delta Tissue Program",
-    "National Institutes of Health (OT2-OD030544, OT2-OD036435, R01-CA282657)",
-    "National Cancer Institute (P20 CA233374)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -6237,7 +6316,15 @@
    "city-of-hope",
    "ucsd-moores",
    "louisiana-cancer-research-center"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Wellcome Leap Delta Tissue Program",
+    "National Institutes of Health (OT2-OD030544, OT2-OD036435, R01-CA282657)",
+    "National Cancer Institute (P20 CA233374)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-mutai-germline-brca-platinum-neoadjuvant-tnbc-breast-cancer-res-treat-2024",
@@ -6297,12 +6384,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "No funds, grants or other support received; open access funding provided by Hebrew University of Jerusalem"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Breast cancer research and treatment 2024",
@@ -6330,7 +6411,13 @@
   ],
   "journals": [
    "breast-cancer-research-and-treatment"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "No funds, grants or other support received; open access funding provided by Hebrew University of Jerusalem"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-napier-granzyme-b-pet-paclitaxel-checkpoint-tnbc-mice-pharmaceutics-2022",
@@ -6473,12 +6560,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "None; the authors received no financial support"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -6504,7 +6585,13 @@
   ],
   "journals": [
    "bmc-cancer"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "None; the authors received no financial support"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-palmer-granite-chad68-samrna-neoantigen-vaccine-nat-med-2022",
@@ -6571,12 +6658,6 @@
     "positivity": "Decrease of more than 50% from baseline (below 50% of baseline)"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Gritstone bio"
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -6616,6 +6697,15 @@
   ],
   "institutions": [
    "columbia-hicc"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Gritstone bio"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct03639714"
   ]
  },
  {
@@ -6668,13 +6758,6 @@
     "name": "MDA-MB-231, MDA-MB-468, Hs578T, MDA-MB-436, BT-474, AU-565, HMLE and MCF7"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Institutes of Health",
-    "DOD Congressionally Directed Medical Research Programs"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -6704,7 +6787,14 @@
   "institutions": [
    "iowa-holden",
    "uf-health-cancer-center"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Institutes of Health",
+    "DOD Congressionally Directed Medical Research Programs"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-pantelidou-parp-inhibitor-sting-cd8-brca-tnbc-cancer-discovery-2019",
@@ -6753,18 +6843,6 @@
     "name": "MDA-MB-436 (parental, BRCA1-reconstituted and olaparib-resistant), MDA-MB-231 and HCC1937 human cells"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "NIH Breast Cancer SPORE P50 CA168504",
-    "NIH R01 CA090687 and R01 CA226776",
-    "Susan G. Komen Career Catalyst Award",
-    "Merck Investigator Studies Program",
-    "Breast Cancer Research Foundation",
-    "Ludwig Center at Harvard",
-    "European Research Council"
-   ],
-   "industry": true
-  },
   "links": [
    {
     "label": "Cancer discovery 2019",
@@ -6801,7 +6879,19 @@
    "dana-farber",
    "beth-israel-deaconess-medical-center",
    "nki"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "NIH Breast Cancer SPORE P50 CA168504",
+    "NIH R01 CA090687 and R01 CA226776",
+    "Susan G. Komen Career Catalyst Award",
+    "Merck Investigator Studies Program",
+    "Breast Cancer Research Foundation",
+    "Ludwig Center at Harvard",
+    "European Research Council"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-panthi-functional-tumor-volume-dce-mri-tnbc-cancers-2023",
@@ -6866,12 +6956,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "NIH/NCI (P30CA016672)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -6902,7 +6986,13 @@
   ],
   "institutions": [
    "md-anderson"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "NIH/NCI (P30CA016672)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-pavese-brca-status-neoadjuvant-chemotherapy-tnbc-cancers-2022",
@@ -6947,12 +7037,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "No external funding"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -6986,7 +7070,13 @@
   ],
   "institutions": [
    "gemelli"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "No external funding"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-pusztai-rcb-event-free-survival-pembrolizumab-keynote-522-ann-oncol-2024",
@@ -7020,7 +7110,8 @@
   "caveats": [
    "Exploratory, with no alpha assigned, small numbers in some categories (RCB-3 n = 66) and subgroups defined after randomisation.",
    "The design cannot separate the benefit of neoadjuvant from adjuvant pembrolizumab.",
-   "Local pathologist RCB assessment may vary between observers."
+   "Local pathologist RCB assessment may vary between observers.",
+   "Table 1 (first events by residual cancer burden and arm) and Figure 2 (residual cancer burden distribution by arm) are images in the source, so their numbers are not recorded."
   ],
   "sampleFlow": [
    {
@@ -7029,12 +7120,6 @@
     "unit": "patients"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc."
-   ],
-   "industry": true
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -7067,6 +7152,15 @@
   ],
   "institutions": [
    "yale-cancer-center"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc."
+   ],
+   "industry": true
+  },
+  "trials": [
+   "keynote-522"
   ]
  },
  {
@@ -7110,15 +7204,6 @@
     "name": "MDA-MB-468"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute (U54CA210184 and R01 CA257254)",
-    "Berman Fund",
-    "Pisani Family Fund",
-    "Lattner Foundation"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -7155,6 +7240,18 @@
   "institutions": [
    "mskcc",
    "weill-cornell-meyer-cancer-center"
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute (U54CA210184 and R01 CA257254)",
+    "Berman Fund",
+    "Pisani Family Fund",
+    "Lattner Foundation"
+   ],
+   "industry": false
+  },
+  "trials": [
+   "nct00195091"
   ]
  },
  {
@@ -7182,7 +7279,8 @@
   "caveats": [
    "Modest sample size, particularly in the subgroups with the lowest false-discovery rate, and no external validation yet for surgical omission.",
    "The pathologic definition of pCR did not account for residual ductal carcinoma in situ, and MRI scan parameters varied across scanner models.",
-   "The radiomic analysis used shape and first-order features only, with no batch-effect harmonisation."
+   "The radiomic analysis used shape and first-order features only, with no batch-effect harmonisation.",
+   "The study flowchart (Fig 1) is an image in the source, so the screened and excluded counts are not recorded."
   ],
   "cohorts": [
    {
@@ -7217,12 +7315,6 @@
     "cutoffBasis": "data-derived"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Agence Nationale de la Recherche (ANR-23-IAHU-0006), Women's Cancer Institute of Institut Curie core grant"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Radiology 2025",
@@ -7252,7 +7344,13 @@
    "institut-curie",
    "institut-godinot",
    "centre-oscar-lambret"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Agence Nationale de la Recherche (ANR-23-IAHU-0006), Women's Cancer Institute of Institut Curie core grant"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-rappaport-slate-shared-neoantigen-vaccine-nat-med-2024",
@@ -7390,6 +7488,9 @@
   ],
   "journals": [
    "nature-medicine"
+  ],
+  "trials": [
+   "nct03953235"
   ]
  },
  {
@@ -7459,15 +7560,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cologne Fortune Program, University of Cologne",
-    "Celgene",
-    "Teva",
-    "Nanostring"
-   ],
-   "industry": true
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -7506,6 +7598,18 @@
   ],
   "institutions": [
    "mhh-hannover"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cologne Fortune Program, University of Cologne",
+    "Celgene",
+    "Teva",
+    "Nanostring"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct01815242"
   ]
  },
  {
@@ -7563,16 +7667,6 @@
     "positivity": "At least one variant detectable at the time point; a variant is detectable if its variant allele fraction exceeds twice the SD of normal plasma controls with at least three positive droplets"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "CQDM (Quebec Consortium for Drug Discovery)",
-    "Canadian Cancer Society",
-    "Exactis Innovation",
-    "My Intelligent Machines",
-    "Jewish General Hospital Foundation"
-   ],
-   "industry": true
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -7605,7 +7699,17 @@
   ],
   "institutions": [
    "ottawa-hospital"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "CQDM (Quebec Consortium for Drug Discovery)",
+    "Canadian Cancer Society",
+    "Exactis Innovation",
+    "My Intelligent Machines",
+    "Jewish General Hospital Foundation"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-sahin-individualized-neoantigen-mrna-vaccine-tnbc-merit-nature-2026",
@@ -7667,12 +7771,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "BioNTech SE (sponsor and employer of the lead authors)"
-   ],
-   "industry": true
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -7699,6 +7797,15 @@
   ],
   "journals": [
    "nature"
+  ],
+  "fundedBy": {
+   "sources": [
+    "BioNTech SE (sponsor and employer of the lead authors)"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct02316457"
   ]
  },
  {
@@ -7850,7 +7957,8 @@
    "pd-l1-testing"
   ],
   "trials": [
-   "keynote-522"
+   "keynote-522",
+   "nct02622074"
   ],
   "journals": [
    "annals-of-oncology"
@@ -7933,14 +8041,6 @@
     "specimen": "Residual tumor from surgical specimen"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Vera Bradley Foundation for Breast Cancer Research",
-    "Walther Cancer Foundation",
-    "Indiana University Grand Challenge Precision Health Initiative"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology 2022",
@@ -7980,7 +8080,15 @@
   ],
   "journals": [
    "jco"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Vera Bradley Foundation for Breast Cancer Research",
+    "Walther Cancer Foundation",
+    "Indiana University Grand Challenge Precision Health Initiative"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-shah-rna-cmet-car-t-melanoma-breast-cancer-cancer-res-commun-2023",
@@ -8078,6 +8186,9 @@
   ],
   "institutions": [
    "penn-abramson"
+  ],
+  "trials": [
+   "nct03060356"
   ]
  },
  {
@@ -8286,16 +8397,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cancer Research UK",
-    "European Research Council (Horizon 2020)",
-    "AstraZeneca",
-    "Institute of Cancer Research, London",
-    "NIHR Cambridge Biomedical Research Centre"
-   ],
-   "industry": true
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -8334,7 +8435,17 @@
   ],
   "journals": [
    "cancer-research"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cancer Research UK",
+    "European Research Council (Horizon 2020)",
+    "AstraZeneca",
+    "Institute of Cancer Research, London",
+    "NIHR Cambridge Biomedical Research Centre"
+   ],
+   "industry": true
+  }
  },
  {
   "id": "paper-shen-ga68-grazytracer-pet-immunotherapy-response-nat-commun-2024",
@@ -8424,7 +8535,9 @@
     "url": "https://clinicaltrials.gov/study/NCT05000372"
    }
   ],
-  "trials": [],
+  "trials": [
+   "nct05000372"
+  ],
   "terms": [],
   "technologies": [
    "granzyme-b-pet",
@@ -8483,13 +8596,6 @@
     "host": "NOD-SCID mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Ministry of Economic Affairs, R.O.C.",
-    "Academia Sinica, Taiwan"
-   ],
-   "industry": false
-  },
   "dataAvailability": "in-supplement",
   "links": [
    {
@@ -8508,7 +8614,14 @@
    "mcl1"
   ],
   "terms": [],
-  "technologies": []
+  "technologies": [],
+  "fundedBy": {
+   "sources": [
+    "Ministry of Economic Affairs, R.O.C.",
+    "Academia Sinica, Taiwan"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-song-folate-receptor-alpha-car-t-tnbc-j-hematol-oncol-2016",
@@ -8546,14 +8659,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Basser Center for BRCA Research",
-    "Ovarian Cancer Research Foundation",
-    "Bethesda Foundation"
-   ],
-   "industry": false
-  },
   "dataAvailability": "restricted",
   "links": [
    {
@@ -8580,7 +8685,15 @@
   ],
   "institutions": [
    "penn-abramson"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Basser Center for BRCA Research",
+    "Ovarian Cancer Research Foundation",
+    "Bethesda Foundation"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-stover-cfdna-tumor-fraction-scna-mtnbc-jco-2018",
@@ -8780,14 +8893,6 @@
     "name": "WHIM12 with CRISPR knockout of B7-H3 or CSPG4"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "NCI P50-CA058233",
-    "UNC Lineberger Center for Triple Negative Breast Cancer",
-    "NCI Cancer Center Core Support Grant P30-CA016086-40"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -8821,7 +8926,15 @@
   ],
   "journals": [
    "jitc"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "NCI P50-CA058233",
+    "UNC Lineberger Center for Triple Negative Breast Cancer",
+    "NCI Cancer Center Core Support Grant P30-CA016086-40"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-subham-egfr806-car-t-brain-metastases-brctr-2023",
@@ -8850,7 +8963,8 @@
   "caveats": [
    "One cell line (MDA-MB-231) in immunodeficient mice, with intracranial injection of CAR T cells; no systemic delivery or toxicity testing.",
    "Cell lines express EGFR more uniformly than the patient metastases, which were heterogeneous, and the tissue microarray did not assess primary tumors.",
-   "Safety is argued from a separate trial of the same CAR in pediatric brain tumors, not shown in this study."
+   "Safety is argued from a separate trial of the same CAR in pediatric brain tumors, not shown in this study.",
+   "Tumour burden, in vitro killing and mouse group sizes are in figures or methods only, so the survival result has no printed effect size."
   ],
   "sampleFlow": [
    {
@@ -8882,12 +8996,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "University of Kansas Cancer Center"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -8914,7 +9022,13 @@
   ],
   "journals": [
    "breast-cancer-research-and-treatment"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "University of Kansas Cancer Center"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-sun-trop2-car-t-lung-toxicity-synnotch-jitc-2025",
@@ -8940,7 +9054,8 @@
   "caveats": [
    "Safety was assessed in very small groups (about two control and four treated humanized mice, and a murine CAR with murine signaling domains), so the lung toxicity finding is qualitative.",
    "The authors state no randomization or blinding was used and group allocation was known to handlers.",
-   "Xenografts in immunodeficient mice cannot show immune-mediated effects, and metastatic models relapsed in lung and peritoneum after about three weeks."
+   "Xenografts in immunodeficient mice cannot show immune-mediated effects, and metastatic models relapsed in lung and peritoneum after about three weeks.",
+   "Tumour control, survival and toxicity effect sizes are in figures only, so the efficacy and lung toxicity findings are qualitative."
   ],
   "sampleFlow": [
    {
@@ -9003,18 +9118,6 @@
     "host": "C57BL/6 background"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Natural Science Foundation of China",
-    "Wu Jieping Medical Foundation",
-    "Xi'an Jiaotong University Health Science Center Basic-clinical Fusion Innovation Program",
-    "Shaanxi Key Laboratory of Traditional Chinese Medicine",
-    "Xi'an Association for Science and Technology",
-    "Second Affiliated Hospital of Xi'an Jiaotong University",
-    "Shenzhen Fundamental Research Program"
-   ],
-   "industry": false
-  },
   "dataAvailability": "not-stated",
   "links": [
    {
@@ -9041,7 +9144,19 @@
   ],
   "journals": [
    "jitc"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Natural Science Foundation of China",
+    "Wu Jieping Medical Foundation",
+    "Xi'an Jiaotong University Health Science Center Basic-clinical Fusion Innovation Program",
+    "Shaanxi Key Laboratory of Traditional Chinese Medicine",
+    "Xi'an Association for Science and Technology",
+    "Second Affiliated Hospital of Xi'an Jiaotong University",
+    "Shenzhen Fundamental Research Program"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-telli-tils-hrd-brca-pooled-analysis-ccr-2020",
@@ -9139,6 +9254,12 @@
   ],
   "journals": [
    "clinical-cancer-research"
+  ],
+  "trials": [
+   "nct00148694",
+   "nct00580333",
+   "nct00813956",
+   "nct01372579"
   ]
  },
  {
@@ -9202,15 +9323,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Cancer Institute P01CA210961",
-    "Quantum Leap Healthcare Collaborative",
-    "William K Bowes Jr. Foundation",
-    "Safeway Foundation"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Annals of surgical oncology 2026",
@@ -9236,11 +9348,21 @@
    "axillary-surgery-de-escalation"
   ],
   "trials": [
-   "i-spy-2"
+   "i-spy-2",
+   "i-spy-2-2"
   ],
   "journals": [
    "annals-of-surgical-oncology"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Cancer Institute P01CA210961",
+    "Quantum Leap Healthcare Collaborative",
+    "William K Bowes Jr. Foundation",
+    "Safeway Foundation"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-urru-clinical-pathological-survival-tnbc-bmc-cancer-2018",
@@ -9307,12 +9429,6 @@
     "cutoffBasis": "established"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Regione Autonoma della Sardegna"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -9335,7 +9451,13 @@
    "lymphovascular-invasion",
    "lymph-node-status",
    "hazard-ratio"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Regione Autonoma della Sardegna"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-verma-ezh2-h3k27me3-krt14-peritoneal-metastasis-nat-commun-2022",
@@ -9362,7 +9484,7 @@
   "caveats": [
    "Experiments used immunodeficient nude mice and mostly one mouse cell line (4T-1), with small groups (n = 3 to 6 per group in most in vivo panels).",
    "The human tissue analysis covers 10 matched pairs from one centre and the EZH2-KRT14 correlation is weak (r = 0.1).",
-   "EPZ6438 efficacy was shown in a model engineered with the hyperactive Y641-F EZH2 mutation, which is rare in human breast cancer."
+   "EPZ6438 efficacy was shown in a model engineered with the hyperactive Y641-F EZH2 mutation, which is rare in human breast cancer. Tumor volumes, bioluminescence flux, metastatic burden and differential expression values are shown only in figures, so only p-values and sample sizes from legends are recorded here."
   ],
   "sampleFlow": [
    {
@@ -9546,6 +9668,9 @@
   "paperType": "nonrandomized-trial",
   "studyRole": "primary-report",
   "participants": 30,
+  "analysisTiming": {
+   "dataCutoff": "2022-12"
+  },
   "findings": [
    "Of 30 participants, 27 were evaluable for treatment response. Two patients (7%) had CR, 11 (41%) had PR, 8 (30%) had SD, and 6 (22%) had PD. Accordingly, the ORR was 48%.",
    "The median DOR among the 13 patients with a CR or PR was 6.4 months (95% CI, 4-8.5 months); the median PFS was 5.8 months (95% CI, 4.7-8.5) and median OS was 13.4 months (95% CI, 8.9-17.3).",
@@ -9600,12 +9725,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Merck Sharp & Dohme LLC"
-   ],
-   "industry": true
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -9639,6 +9758,15 @@
    "case-ccc",
    "cleveland-clinic",
    "uh-seidman-cancer-center"
+  ],
+  "fundedBy": {
+   "sources": [
+    "Merck Sharp & Dohme LLC"
+   ],
+   "industry": true
+  },
+  "trials": [
+   "nct03121352"
   ]
  },
  {
@@ -9681,14 +9809,6 @@
     "name": "MDA-MB-231, MDA-MB-468, HS578T, HCC1860, MCF7, T47D, BT474, SK-BR-3 and MCF10A cells"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Natural Science Foundation of China",
-    "Fujian Province Health Education Joint Research Project",
-    "XMU Training Program of Innovation and Entrepreneurship for Undergraduates"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Clinical & translational immunology 2020",
@@ -9716,7 +9836,15 @@
   "technologies": [
    "car-t"
   ],
-  "journals": []
+  "journals": [],
+  "fundedBy": {
+   "sources": [
+    "National Natural Science Foundation of China",
+    "Fujian Province Health Education Joint Research Project",
+    "XMU Training Program of Innovation and Entrepreneurship for Undergraduates"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-yam-immune-phenotype-neoadjuvant-response-tnbc-ccr-2021",
@@ -9830,6 +9958,9 @@
   ],
   "institutions": [
    "md-anderson"
+  ],
+  "trials": [
+   "nct02276443"
   ]
  },
  {
@@ -9932,7 +10063,8 @@
   ],
   "trials": [
    "brightness",
-   "i-spy-2"
+   "i-spy-2",
+   "nct02276443"
   ],
   "institutions": [
    "md-anderson"
@@ -10088,13 +10220,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Natural Science Foundation of Hubei Province (2023AFB165)",
-    "Renmin Hospital of Wuhan University Cross-Innovation Talent Project (JCRCWL-2022-003)"
-   ],
-   "industry": false
-  },
   "dataAvailability": "public-repository",
   "links": [
    {
@@ -10114,7 +10239,14 @@
    "tmb",
    "single-cell-rna-seq"
   ],
-  "journals": []
+  "journals": [],
+  "fundedBy": {
+   "sources": [
+    "Natural Science Foundation of Hubei Province (2023AFB165)",
+    "Renmin Hospital of Wuhan University Cross-Innovation Talent Project (JCRCWL-2022-003)"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-zhou-cd276-dual-payload-adc-tnbc-cancer-res-2024",
@@ -10286,14 +10418,6 @@
     "name": "Patient PBMC before and after microwave ablation, cultured with KN044 (CTLA-4 inhibitor) or camrelizumab (PD-1 inhibitor)"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "National Natural Science Foundation of China",
-    "Natural Science Foundation of Jiangsu Province",
-    "Priority Academic Program Development of Jiangsu higher Education Institutions"
-   ],
-   "industry": false
-  },
   "dataAvailability": "on-request",
   "links": [
    {
@@ -10323,7 +10447,15 @@
   "technologies": [
    "microwave-rf-ablation",
    "thermal-ablation"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "National Natural Science Foundation of China",
+    "Natural Science Foundation of Jiangsu Province",
+    "Priority Academic Program Development of Jiangsu higher Education Institutions"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-zhou-muc1-car-t-hcc70-xenograft-front-immunol-2019",
@@ -10351,7 +10483,8 @@
   "caveats": [
    "Immunodeficient NSG mice carrying one cell line (HCC70) with a human xenograft cannot show on-target off-tumor toxicity against normal tissue or cytokine release syndrome.",
    "Tumors treated with CAR T cells began to progress faster after about 60 days, and the pilot in vivo anti-PD1 combination did not improve efficacy (data not shown).",
-   "Small groups, and several supporting experiments are reported as data not shown."
+   "Small groups, and several supporting experiments are reported as data not shown.",
+   "Tumour volumes, lysis percentages and cytokine curves are in figures only, so the in vivo efficacy has no printed values."
   ],
   "experimentalModels": [
    {
@@ -10364,15 +10497,6 @@
     "host": "NSG mice"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "University of North Carolina at Charlotte Faculty Research Grant and Belk Endowment",
-    "NIH CA135650",
-    "Susan G. Komen KG101475",
-    "Department of Defense W81XWH-18-1-0711"
-   ],
-   "industry": false
-  },
   "dataAvailability": "not-stated",
   "links": [
    {
@@ -10395,7 +10519,16 @@
   ],
   "terms": [
    "cytokine"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "University of North Carolina at Charlotte Faculty Research Grant and Belk Endowment",
+    "NIH CA135650",
+    "Susan G. Komen KG101475",
+    "Department of Defense W81XWH-18-1-0711"
+   ],
+   "industry": false
+  }
  },
  {
   "id": "paper-zhu-spatial-omics-black-white-american-tnbc-nat-commun-2025",
@@ -10464,13 +10597,6 @@
     "cutoffBasis": "cohort-percentile"
    }
   ],
-  "fundedBy": {
-   "sources": [
-    "Cancer Prevention and Research Institute of Texas (CPRIT)",
-    "National Institutes of Health"
-   ],
-   "industry": false
-  },
   "links": [
    {
     "label": "Nature communications 2025",
@@ -10497,6 +10623,13 @@
   ],
   "institutions": [
    "roswell-park"
-  ]
+  ],
+  "fundedBy": {
+   "sources": [
+    "Cancer Prevention and Research Institute of Texas (CPRIT)",
+    "National Institutes of Health"
+   ],
+   "industry": false
+  }
  }
 ]

@@ -530,6 +530,978 @@
     "location": "Table 5 (ages 49-54 | 55-59 | 60-64 | 65-70; minimal important difference in parentheses)",
     "text": "Urinary summary (4.6) | 93.1 (9.9) | 94.0 (7.2) | 92.2 (9.5) | 92.0 (9.9) | 0.022"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline ICIQ-UI incontinence score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "ICIQ-UI",
+    "domain": "incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.3,
+      "spread": {
+       "type": "sd",
+       "value": 2.5
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "sd",
+       "value": 2.0
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.3,
+      "spread": {
+       "type": "sd",
+       "value": 2.4
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Incontinence mean score (sd) | 1.3 (2.5) | 1.2 (2.0) | 1.3 (2.4) | 1.3 (2.3)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC urinary summary score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "urinary summary",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.0,
+      "spread": {
+       "type": "sd",
+       "value": 9.6
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.2,
+      "spread": {
+       "type": "sd",
+       "value": 8.3
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 91.9,
+      "spread": {
+       "type": "sd",
+       "value": 9.4
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Urinary summary (sd) | 93.0 (9.6) | 93.2 (8.3) | 91.9 (9.4) | 92.7 (9.1)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC urinary function score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "urinary function",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 95.6,
+      "spread": {
+       "type": "sd",
+       "value": 8.0
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 94.7,
+      "spread": {
+       "type": "sd",
+       "value": 8.3
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 94.8,
+      "spread": {
+       "type": "sd",
+       "value": 8.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Function score (sd) | 95.6 (8.0) | 94.7 (8.3) | 94.8 (8.9) | 95.1 (8.4)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC urinary bother score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "urinary bother",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 91.2,
+      "spread": {
+       "type": "sd",
+       "value": 12.3
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.1,
+      "spread": {
+       "type": "sd",
+       "value": 10.3
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 89.9,
+      "spread": {
+       "type": "sd",
+       "value": 12.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Bother score (sd) | 91.2 (12.3) | 92.1 (10.3) | 89.9 (12.2) | 91.0 (11.7)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC urinary incontinence score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "urinary incontinence",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.5,
+      "spread": {
+       "type": "sd",
+       "value": 11.3
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.8,
+      "spread": {
+       "type": "sd",
+       "value": 11.0
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.8,
+      "spread": {
+       "type": "sd",
+       "value": 11.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Incontinence score (sd) | 93.5 (11.3) | 92.8 (11.0) | 92.8 (11.6) | 93.0 (11.3)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC urinary irritation or obstruction score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "urinary irritation or obstruction",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.2,
+      "spread": {
+       "type": "sd",
+       "value": 9.5
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.8,
+      "spread": {
+       "type": "sd",
+       "value": 7.9
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.0,
+      "spread": {
+       "type": "sd",
+       "value": 9.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Irritative/obstructive score (sd) | 93.2 (9.5) | 93.8 (7.9) | 92.0 (9.9) | 93.0 (9.2)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline ICSmaleSF incontinence score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "ICSmaleSF",
+    "domain": "incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.9,
+      "spread": {
+       "type": "sd",
+       "value": 2.1
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.8,
+      "spread": {
+       "type": "sd",
+       "value": 1.8
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.8,
+      "spread": {
+       "type": "sd",
+       "value": 1.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Incontinence score (sd) | 1.9 (2.1) | 1.8 (1.8) | 1.8 (1.8) | 1.8 (1.9)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline ICSmaleSF voiding score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "ICSmaleSF",
+    "domain": "voiding",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.4,
+      "spread": {
+       "type": "sd",
+       "value": 2.9
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.1,
+      "spread": {
+       "type": "sd",
+       "value": 2.9
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.3,
+      "spread": {
+       "type": "sd",
+       "value": 3.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Voiding score (sd) | 3.4 (2.9) | 3.1 (2.9) | 3.3 (3.1) | 3.3 (3.0)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC bowel summary score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "bowel summary",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.8,
+      "spread": {
+       "type": "sd",
+       "value": 9.1
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 94.8,
+      "spread": {
+       "type": "sd",
+       "value": 6.9
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 93.1,
+      "spread": {
+       "type": "sd",
+       "value": 8.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Summary score | 92.8 (9.1) | 94.8 (6.9) | 93.1 (8.9) | 93.6 (8.4)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC bowel function score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "bowel function",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 91.6,
+      "spread": {
+       "type": "sd",
+       "value": 9.0
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 92.9,
+      "spread": {
+       "type": "sd",
+       "value": 8.0
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 91.4,
+      "spread": {
+       "type": "sd",
+       "value": 9.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Function score | 91.6 (9.0) | 92.9 (8.0) | 91.4 (9.3) | 92.0 (8.8)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC bowel bother score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "bowel bother",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 94.0,
+      "spread": {
+       "type": "sd",
+       "value": 11.8
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 96.8,
+      "spread": {
+       "type": "sd",
+       "value": 7.1
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 94.7,
+      "spread": {
+       "type": "sd",
+       "value": 10.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Bother score | 94.0 (11.8) | 96.8 (7.1) | 94.7 (10.3) | 95.1 (10.0)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC sexual summary score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "sexual summary",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 60.3,
+      "spread": {
+       "type": "sd",
+       "value": 23.5
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 63.6,
+      "spread": {
+       "type": "sd",
+       "value": 23.1
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 61.4,
+      "spread": {
+       "type": "sd",
+       "value": 22.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Summary score | 60.3 (23.5) | 63.6 (23.1) | 61.4 (22.7) | 61.8 (23.1)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC sexual function score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "sexual function",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 53.5,
+      "spread": {
+       "type": "sd",
+       "value": 22.8
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 55.7,
+      "spread": {
+       "type": "sd",
+       "value": 23.0
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 54.4,
+      "spread": {
+       "type": "sd",
+       "value": 22.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Function score | 53.5 (22.8) | 55.7 (23.0) | 54.4 (22.9) | 54.5 (22.9)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EPIC sexual bother score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EPIC",
+    "domain": "sexual bother",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 76.0,
+      "spread": {
+       "type": "sd",
+       "value": 30.5
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 80.5,
+      "spread": {
+       "type": "sd",
+       "value": 29.2
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 77.6,
+      "spread": {
+       "type": "sd",
+       "value": 28.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Bother score | 76.0 (30.5) | 80.5 (29.2) | 77.6 (28.9) | 78.0 (29.5)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline SF-12 physical health score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "SF-12",
+    "domain": "physical health",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 50.4,
+      "spread": {
+       "type": "sd",
+       "value": 8.7
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 51.7,
+      "spread": {
+       "type": "sd",
+       "value": 7.0
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 51.4,
+      "spread": {
+       "type": "sd",
+       "value": 7.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Physical health score | 50.4 (8.7) | 51.7 (7.0) | 51.4 (7.9) | 51.2 (7.9)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline HADS anxiety score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "HADS",
+    "domain": "anxiety",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 5.1,
+      "spread": {
+       "type": "sd",
+       "value": 3.6
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.5,
+      "spread": {
+       "type": "sd",
+       "value": 3.2
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 5.0,
+      "spread": {
+       "type": "sd",
+       "value": 3.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Anxiety score | 5.1 (3.6) | 4.5 (3.2) | 5.0 (3.6) | 4.9 (3.5)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline HADS depression score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "HADS",
+    "domain": "depression",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.7,
+      "spread": {
+       "type": "sd",
+       "value": 2.7
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.3,
+      "spread": {
+       "type": "sd",
+       "value": 2.4
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.4,
+      "spread": {
+       "type": "sd",
+       "value": 2.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Depression score | 2.7 (2.7) | 2.3 (2.4) | 2.4 (2.5) | 2.5 (2.5)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline EQ-5D-3L health utility score",
+   "endpointType": "patient-reported",
+   "population": "Men with clinically localised prostate cancer randomised in ProtecT, completing measures at first biopsy, before treatment",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean score and standard deviation",
+   "timepoint": "First biopsy before treatment",
+   "patientReported": {
+    "instrument": "EQ-5D-3L",
+    "domain": "health utility",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Active monitoring",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.87,
+      "spread": {
+       "type": "sd",
+       "value": 0.19
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.9,
+      "spread": {
+       "type": "sd",
+       "value": 0.16
+      }
+     }
+    },
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.88,
+      "spread": {
+       "type": "sd",
+       "value": 0.17
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (active monitoring | radiotherapy | surgery | total)",
+    "text": "Health utility | 0.87 (0.19) | 0.90 (0.16) | 0.88 (0.17) | 0.89 (0.17)"
+   }
   }
  ],
  "30355464": [
@@ -1110,6 +2082,25 @@
    "source": {
     "section": "full-text",
     "text": "The proportion of patients in the safety population reporting at least one severe adverse event of CTCAE grade 3 or worse was similar in both study groups and was dominated by side-effects associated with long-term hormone therapy (398 [38%] of 1050 in the control group"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Overall survival",
+   "population": "Men with newly diagnosed metastatic prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "contrast": "Prostate radiotherapy versus standard of care",
+   "modifier": "PSA before androgen deprivation, analysed as continuous",
+   "hypothesisTest": {
+    "pValue": 0.029
+   },
+   "source": {
+    "section": "full-text",
+    "text": "PSA before androgen deprivation therapy (continuous), p=0·029; effect of adding radiotherapy is smaller with higher PSA.",
+    "location": "Figure 3 legend"
    }
   }
  ],
@@ -2151,6 +3142,760 @@
     "location": "Supplement: Supplementary Table 28, appendix page 46",
     "text": "Worst Minus Baseline 365 5 1 – 10 348 6 2 – 10 0.035"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS total score: Baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "total",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 373,
+     "summary": {
+      "statistic": "median",
+      "value": 6,
+      "spread": {
+       "type": "iqr",
+       "lower": 3,
+       "upper": 11
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 355,
+     "summary": {
+      "statistic": "median",
+      "value": 6,
+      "spread": {
+       "type": "iqr",
+       "lower": 3,
+       "upper": 12
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.7,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Baseline 373 6 3 – 11 355 6 3 – 12 0.70"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS total score: Worst up to week 12",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Worst up to week 12",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "total",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 420,
+     "summary": {
+      "statistic": "median",
+      "value": 13,
+      "spread": {
+       "type": "iqr",
+       "lower": 7,
+       "upper": 19
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 402,
+     "summary": {
+      "statistic": "median",
+      "value": 13,
+      "spread": {
+       "type": "iqr",
+       "lower": 8,
+       "upper": 19
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.076,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Worst 420 13 7 – 19 402 13 8 – 19 0.076"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS total score: 12 weeks after radiotherapy",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "12 weeks after radiotherapy",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "total",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 365,
+     "summary": {
+      "statistic": "median",
+      "value": 6,
+      "spread": {
+       "type": "iqr",
+       "lower": 3,
+       "upper": 10
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 358,
+     "summary": {
+      "statistic": "median",
+      "value": 6.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 3,
+       "upper": 11
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "12 weeks post RT 365 6 3 – 10 358 6.5 3 – 11 0.13"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS quality of life score: Baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "quality of life",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 394,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 1,
+       "upper": 3
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 379,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 1,
+       "upper": 3
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.74,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Baseline 394 2 1–3 379 2 1–3 0.74"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS quality of life score: Worst up to week 12",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Worst up to week 12",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "quality of life",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 423,
+     "summary": {
+      "statistic": "median",
+      "value": 3,
+      "spread": {
+       "type": "iqr",
+       "lower": 2,
+       "upper": 4
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 409,
+     "summary": {
+      "statistic": "median",
+      "value": 3,
+      "spread": {
+       "type": "iqr",
+       "lower": 2,
+       "upper": 4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.41,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Worst 423 3 2–4 409 3 2–4 0.41"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS quality of life score: Worst change from baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Worst change from baseline",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "quality of life",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 387,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 2
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 376,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 2
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.2,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Worst Minus Baseline 387 1 0–2 376 1 0–2 0.20"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IPSS quality of life score: 12 weeks after radiotherapy",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "12 weeks after radiotherapy",
+   "patientReported": {
+    "instrument": "IPSS",
+    "domain": "quality of life",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 364,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 1,
+       "upper": 2
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 368,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 1,
+       "upper": 2
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.044,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 28 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "12 week post RT 364 1 1–2 368 2 1–2 0.044"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IIEF-5 erectile function score: Baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "IIEF-5",
+    "domain": "erectile function",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 322,
+     "summary": {
+      "statistic": "median",
+      "value": 16,
+      "spread": {
+       "type": "iqr",
+       "lower": 7,
+       "upper": 21
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 309,
+     "summary": {
+      "statistic": "median",
+      "value": 14,
+      "spread": {
+       "type": "iqr",
+       "lower": 7,
+       "upper": 20
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 30 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Baseline 322 16 7 – 21 309 14 7 – 20 0.13"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "IIEF-5 erectile function score: 12 weeks after radiotherapy",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "12 weeks after radiotherapy",
+   "patientReported": {
+    "instrument": "IIEF-5",
+    "domain": "erectile function",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 280,
+     "summary": {
+      "statistic": "median",
+      "value": 12,
+      "spread": {
+       "type": "iqr",
+       "lower": 5,
+       "upper": 20
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 286,
+     "summary": {
+      "statistic": "median",
+      "value": 12.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 5,
+       "upper": 20
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 30 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Week 12 280 12 5 – 20 286 12.5 5 – 20 0.86"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Vaizey faecal incontinence score: Baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "Vaizey",
+    "domain": "faecal incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 373,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 358,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.99,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 31 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Baseline 373 1 0–4 358 1 0–4 0.99"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Vaizey faecal incontinence score: Worst up to week 12",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Worst up to week 12",
+   "patientReported": {
+    "instrument": "Vaizey",
+    "domain": "faecal incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 384,
+     "summary": {
+      "statistic": "median",
+      "value": 4,
+      "spread": {
+       "type": "iqr",
+       "lower": 1,
+       "upper": 6
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 381,
+     "summary": {
+      "statistic": "median",
+      "value": 4,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 6
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.82,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 31 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Worst 384 4 1–6 381 4 0–6 0.82"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Vaizey faecal incontinence score: Worst change from baseline",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "Worst change from baseline",
+   "patientReported": {
+    "instrument": "Vaizey",
+    "domain": "faecal incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 214,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 223,
+     "summary": {
+      "statistic": "median",
+      "value": 1,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.84,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 31 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Worst Change cf. Baseline 214 2 0–4 223 1 0–4 0.84"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Vaizey faecal incontinence score: 12 weeks after radiotherapy",
+   "endpointType": "patient-reported",
+   "population": "Men with low or intermediate-risk localised prostate cancer who received at least one fraction (per protocol)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "measure": "Median score and interquartile range",
+   "measureUnit": "points",
+   "timepoint": "12 weeks after radiotherapy",
+   "patientReported": {
+    "instrument": "Vaizey",
+    "domain": "faecal incontinence",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Conventionally fractionated or moderately hypofractionated radiotherapy",
+     "n": 349,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 352,
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.75,
+    "test": "Mann-Whitney"
+   },
+   "multiplicity": {
+    "adjusted": false,
+    "threshold": "Secondary comparisons used p < 0.001"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Supplementary Table 31 (conventional or moderately hypofractionated | stereotactic)",
+    "text": "Week 12 Post RT 349 2 0–4 352 2 0–4 0.75"
+   }
   }
  ],
  "32215577": [
@@ -2590,6 +4335,32 @@
     "section": "full-text",
     "text": "Greater peripheral baseline clonality was associated with composite end point progression at 180 days in participants receiving SABR (0.082085 vs 0.026051; P = .03)"
    }
+  },
+  {
+   "kind": "stated-comparison",
+   "endpoint": "Brief Pain Inventory scores during follow-up",
+   "endpointType": "patient-reported",
+   "population": "ORIOLE randomized patients assessed during follow-up",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Stereotactic ablative radiotherapy"
+    },
+    {
+     "group": "Observation"
+    }
+   ],
+   "patientReported": {
+    "instrument": "Brief Pain Inventory Short Form (BPI-SF)",
+    "higherIsBetter": false
+   },
+   "direction": "No differences reported between arms or within either arm across time",
+   "source": {
+    "section": "full-text",
+    "text": "No differences in Brief Pain Inventory (Short Form) scores were observed between arms or within either arm across time.",
+    "location": "Results"
+   }
   }
  ],
  "33538782": [
@@ -3002,6 +4773,52 @@
    "source": {
     "section": "full-text",
     "text": "The frequency of detecting cancers (ie, having a cancer with a PI-RADS score ≥3) using MRI was significantly different, ranging from 42% to 83% (P = .01)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Biopsy detected grade group 2 or higher, range across centres",
+   "population": "MRI pathway patients who underwent targeted biopsy, evaluated by centre",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Initial targeted biopsy",
+   "groups": [
+    {
+     "group": "Five centres",
+     "percentRange": {
+      "lower": 50,
+      "upper": 82
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "source": {
+    "section": "full-text",
+    "text": "as was the number of GG2 or greater cancer (from 50% to 82%; P = .02) among men who underwent a biopsy; however, the number of men with GG3 or greater cancers (from 42% to 76%; P = .14) detected was not different among patients who underwent a biopsy"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Biopsy detected grade group 3 or higher, range across centres",
+   "population": "MRI pathway patients who underwent targeted biopsy, evaluated by centre",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Initial targeted biopsy",
+   "groups": [
+    {
+     "group": "Five centres",
+     "percentRange": {
+      "lower": 42,
+      "upper": 76
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.14
+   },
+   "source": {
+    "section": "full-text",
+    "text": "as was the number of GG2 or greater cancer (from 50% to 82%; P = .02) among men who underwent a biopsy; however, the number of men with GG3 or greater cancers (from 42% to 76%; P = .14) detected was not different among patients who underwent a biopsy"
    }
   }
  ],
@@ -4299,6 +6116,100 @@
     "section": "full-text",
     "text": "Overall, during the 2-year analysis period, the proportion of expected questionnaires received was 67% in the docetaxel + SOC group and 75% in the AAP + SOC group."
    }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 global quality of life over 2 years by baseline metastasis",
+   "endpointType": "patient-reported",
+   "population": "STAMPEDE patients contemporaneously randomisable to docetaxel or abiraterone who returned at least one quality-of-life questionnaire (n=515)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Metastatic at baseline",
+    "basis": "measured-characteristic"
+   },
+   "instrument": "EORTC QLQ-C30 global quality of life",
+   "measureUnit": "points",
+   "timepoint": "Over 2 years",
+   "group": "Abiraterone and prednisolone plus standard of care",
+   "referenceGroup": "Docetaxel plus standard of care",
+   "difference": 4.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 8.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.036
+   },
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "global quality of life",
+    "higherIsBetter": true
+   },
+   "source": {
+    "section": "full-text",
+    "text": "AAP + SOC group (+4.5 points, 95% CI, 0.3 to 8.6; P = .036)",
+    "location": "Version of record, page 6, Nonmetastatic and metastatic disease"
+   }
+  },
+  {
+   "kind": "score-difference",
+   "endpoint": "QLQ-C30 global quality of life over 2 years by baseline metastasis",
+   "endpointType": "patient-reported",
+   "population": "STAMPEDE patients contemporaneously randomisable to docetaxel or abiraterone who returned at least one quality-of-life questionnaire (n=515)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Nonmetastatic at baseline",
+    "basis": "measured-characteristic"
+   },
+   "instrument": "EORTC QLQ-C30 global quality of life",
+   "measureUnit": "points",
+   "timepoint": "Over 2 years",
+   "group": "Abiraterone and prednisolone plus standard of care",
+   "referenceGroup": "Docetaxel plus standard of care",
+   "difference": 3.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -2.4,
+    "upper": 8.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.275
+   },
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "global quality of life",
+    "higherIsBetter": true
+   },
+   "source": {
+    "section": "full-text",
+    "text": "nonmetastatic disease (+3.0, 95% CI, −2.4 to 8.3; P = .275",
+    "location": "Version of record, page 6, Nonmetastatic and metastatic disease"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "QLQ-C30 global quality of life over 2 years",
+   "endpointType": "patient-reported",
+   "population": "STAMPEDE patients contemporaneously randomisable to docetaxel or abiraterone who returned at least one quality-of-life questionnaire (n=515)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "contrast": "Abiraterone plus standard care versus docetaxel plus standard care",
+   "modifier": "Baseline metastatic status",
+   "strata": [
+    "Metastatic",
+    "Nonmetastatic"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.701
+   },
+   "source": {
+    "section": "full-text",
+    "text": "An interaction test found no evidence that metastatic status had a differential effect on difference between QOL scores in patients treated with docetaxel + SOC versus AAP + SOC (interaction P = .701).",
+    "location": "Results, Nonmetastatic and metastatic disease"
+   }
   }
  ],
  "34928708": [
@@ -5212,6 +7123,29 @@
    "context": {
     "text": "256 patients in the olaparib group and 130 in the control group"
    }
+  },
+  {
+   "kind": "event-count",
+   "endpoint": "Patients with nausea in the first month",
+   "endpointType": "safety",
+   "population": "Olaparib-treated patients in the PROfound safety set",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Olaparib 300 mg twice daily",
+     "events": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Nausea in the olaparib group peaked in month 1 (72 patients) and resolved quickly with a substantial drop of 85% by month 2.",
+    "location": "Results, Adverse events"
+   },
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "with the exception of nausea, which peaked during the second month",
+    "note": "The detailed Results give a first-month count and identify that month as the peak; Discussion names month two."
+   }
   }
  ],
  "36633877": [
@@ -6110,6 +8044,52 @@
    "context": {
     "location": "Supplement: eTable 6",
     "text": "(n=27) (n=23)"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Acute toxicity (genitourinary and gastrointestinal results in the eTable; one unlabeled interaction bound)",
+   "endpointType": "safety",
+   "population": "Men with clinically localised prostate cancer who received SBRT as randomised and were analysable at 90 days (complete case)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "contrast": "MRI-guided versus CT-guided stereotactic body radiotherapy",
+   "modifier": "Baseline International Prostate Symptom Score",
+   "strata": [
+    "15 or less",
+    "Above 15"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "greater-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: eTable 5, interaction footnote",
+    "text": "p-interaction >0.1"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "endpoint": "Acute toxicity (genitourinary and gastrointestinal results in the eTable; one unlabeled interaction bound)",
+   "endpointType": "safety",
+   "population": "Men with clinically localised prostate cancer who received SBRT as randomised and were analysable at 90 days (complete case)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "contrast": "MRI-guided versus CT-guided stereotactic body radiotherapy",
+   "modifier": "Baseline prostate volume",
+   "strata": [
+    "50 cc or less",
+    "Above 50 cc"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "greater-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: eTable 6, interaction footnote",
+    "text": "p-interaction >0.1"
    }
   }
  ],
@@ -7023,12 +9003,7 @@
    "groups": [
     {
      "group": "177Lu-PSMA-617 plus standard of care",
-     "median": 14.3,
-     "confidenceInterval": {
-      "levelPercent": 95,
-      "lower": 9.0,
-      "upper": "not-reached"
-     }
+     "median": 14.3
     },
     {
      "group": "Standard of care alone",
@@ -7320,6 +9295,1592 @@
    "source": {
     "section": "full-text",
     "text": "Overall, 21/529 patients (4%) had 177Lu-PSMA-617 dose reductions owing to myelosuppression"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P trial outcome index",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 9 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "trial outcome index",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 9,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Trial outcome index",
+    "text": "Median time to worsening, months (95% CI) | 6·0 (5·0, 6·9) | 2·2 (1·8, 2·9) | 11·0 (7·5, 12·0) | 2·9 (1·8, 4·1)\nHR (95% CI; p value) | 0·56 (0·46, 0·68; < 0·001) | 0·48 (0·36, 0·63; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 6.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.0,
+      "upper": 6.9
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 2.9
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P trial outcome index",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 9 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "trial outcome index",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 9,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Trial outcome index",
+    "text": "Median time to worsening, months (95% CI) | 6·0 (5·0, 6·9) | 2·2 (1·8, 2·9) | 11·0 (7·5, 12·0) | 2·9 (1·8, 4·1)\nHR (95% CI; p value) | 0·56 (0·46, 0·68; < 0·001) | 0·48 (0·36, 0·63; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.68
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P trial outcome index, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 9 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "trial outcome index",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 9,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Trial outcome index",
+    "text": "Median time to worsening, months (95% CI) | 6·0 (5·0, 6·9) | 2·2 (1·8, 2·9) | 11·0 (7·5, 12·0) | 2·9 (1·8, 4·1)\nHR (95% CI; p value) | 0·56 (0·46, 0·68; < 0·001) | 0·48 (0·36, 0·63; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.5,
+      "upper": 12.0
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 4.1
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P trial outcome index, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 9 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "trial outcome index",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 9,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Trial outcome index",
+    "text": "Median time to worsening, months (95% CI) | 6·0 (5·0, 6·9) | 2·2 (1·8, 2·9) | 11·0 (7·5, 12·0) | 2·9 (1·8, 4·1)\nHR (95% CI; p value) | 0·56 (0·46, 0·68; < 0·001) | 0·48 (0·36, 0·63; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 0.63
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P prostate cancer subscale",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "prostate cancer subscale",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Prostate cancer subscale",
+    "text": "Median time to worsening, months (95% CI) | 3·9 (3·3, 4·6) | 1·8 (1·6, 2·3) | 4·8 (3·4, 6·4) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·62 (0·51, 0·76; < 0·001) | 0·59 (0·46, 0·76; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 3.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.3,
+      "upper": 4.6
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 1.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 2.3
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P prostate cancer subscale",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "prostate cancer subscale",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Prostate cancer subscale",
+    "text": "Median time to worsening, months (95% CI) | 3·9 (3·3, 4·6) | 1·8 (1·6, 2·3) | 4·8 (3·4, 6·4) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·62 (0·51, 0·76; < 0·001) | 0·59 (0·46, 0·76; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.76
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P prostate cancer subscale, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "prostate cancer subscale",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Prostate cancer subscale",
+    "text": "Median time to worsening, months (95% CI) | 3·9 (3·3, 4·6) | 1·8 (1·6, 2·3) | 4·8 (3·4, 6·4) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·62 (0·51, 0·76; < 0·001) | 0·59 (0·46, 0·76; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 4.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 6.4
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 1.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 2.9
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P prostate cancer subscale, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "prostate cancer subscale",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Prostate cancer subscale",
+    "text": "Median time to worsening, months (95% CI) | 3·9 (3·3, 4·6) | 1·8 (1·6, 2·3) | 4·8 (3·4, 6·4) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·62 (0·51, 0·76; < 0·001) | 0·59 (0·46, 0·76; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.76
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P physical well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "physical well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Physical well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·7 (3·9, 6·1) | 1·8 (1·6, 2·3) | 7·6 (4·8, 10·2) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·51 (0·42, 0·62; < 0·001) | 0·44 (0·34, 0·58; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 4.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": 6.1
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 1.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 2.3
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P physical well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "physical well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Physical well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·7 (3·9, 6·1) | 1·8 (1·6, 2·3) | 7·6 (4·8, 10·2) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·51 (0·42, 0·62; < 0·001) | 0·44 (0·34, 0·58; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P physical well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "physical well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Physical well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·7 (3·9, 6·1) | 1·8 (1·6, 2·3) | 7·6 (4·8, 10·2) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·51 (0·42, 0·62; < 0·001) | 0·44 (0·34, 0·58; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 7.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.8,
+      "upper": 10.2
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 1.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 2.9
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P physical well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "physical well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Physical well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·7 (3·9, 6·1) | 1·8 (1·6, 2·3) | 7·6 (4·8, 10·2) | 1·8 (1·6, 2·9)\nHR (95% CI; p value) | 0·51 (0·42, 0·62; < 0·001) | 0·44 (0·34, 0·58; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.58
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P social/family well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "social/family well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Social/family well-being",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·1, 6·9) | 2·9 (2·3, 3·5) | 14·3 (8·8, NE) | 7·4 (5·8, NE)\nHR (95% CI; p value) | 0·55 (0·45, 0·67; < 0·001) | 0·83 (0·58, 1·17; 0·29)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 5.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.1,
+      "upper": 6.9
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.3,
+      "upper": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P social/family well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "social/family well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Social/family well-being",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·1, 6·9) | 2·9 (2·3, 3·5) | 14·3 (8·8, NE) | 7·4 (5·8, NE)\nHR (95% CI; p value) | 0·55 (0·45, 0·67; < 0·001) | 0·83 (0·58, 1·17; 0·29)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.67
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P social/family well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "social/family well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Social/family well-being",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·1, 6·9) | 2·9 (2·3, 3·5) | 14·3 (8·8, NE) | 7·4 (5·8, NE)\nHR (95% CI; p value) | 0·55 (0·45, 0·67; < 0·001) | 0·83 (0·58, 1·17; 0·29)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 14.3
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 7.4
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P social/family well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "social/family well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Social/family well-being",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·1, 6·9) | 2·9 (2·3, 3·5) | 14·3 (8·8, NE) | 7·4 (5·8, NE)\nHR (95% CI; p value) | 0·55 (0·45, 0·67; < 0·001) | 0·83 (0·58, 1·17; 0·29)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 1.17
+   },
+   "hypothesisTest": {
+    "pValue": 0.29,
+    "relation": "equal",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P emotional well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "emotional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Emotional well-being",
+    "text": "Median time to worsening, months (95% CI) | 6·6 (5·7, 7·3) | 2·4 (1·9, 3·0) | 11·4 (8·9, 16·4) | 4·4 (2·4, 6·2)\nHR (95% CI; p value) | 0·52 (0·43, 0·63; < 0·001) | 0·47 (0·35, 0·64; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 6.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 7.3
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P emotional well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "emotional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Emotional well-being",
+    "text": "Median time to worsening, months (95% CI) | 6·6 (5·7, 7·3) | 2·4 (1·9, 3·0) | 11·4 (8·9, 16·4) | 4·4 (2·4, 6·2)\nHR (95% CI; p value) | 0·52 (0·43, 0·63; < 0·001) | 0·47 (0·35, 0·64; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.63
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P emotional well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "emotional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Emotional well-being",
+    "text": "Median time to worsening, months (95% CI) | 6·6 (5·7, 7·3) | 2·4 (1·9, 3·0) | 11·4 (8·9, 16·4) | 4·4 (2·4, 6·2)\nHR (95% CI; p value) | 0·52 (0·43, 0·63; < 0·001) | 0·47 (0·35, 0·64; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 11.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.9,
+      "upper": 16.4
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.4,
+      "upper": 6.2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P emotional well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "emotional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Emotional well-being",
+    "text": "Median time to worsening, months (95% CI) | 6·6 (5·7, 7·3) | 2·4 (1·9, 3·0) | 11·4 (8·9, 16·4) | 4·4 (2·4, 6·2)\nHR (95% CI; p value) | 0·52 (0·43, 0·63; < 0·001) | 0·47 (0·35, 0·64; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 0.64
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P functional well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "functional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Functional well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·6 (3·3, 5·2) | 2·0 (1·6, 2·6) | 6·4 (4·4, 8·5) | 2·1 (1·6, 3·0)\nHR (95% CI; p value) | 0·61 (0·51, 0·74; < 0·001) | 0·53 (0·41, 0·69; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 4.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.3,
+      "upper": 5.2
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 2.6
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P functional well-being",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "functional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Functional well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·6 (3·3, 5·2) | 2·0 (1·6, 2·6) | 6·4 (4·4, 8·5) | 2·1 (1·6, 3·0)\nHR (95% CI; p value) | 0·61 (0·51, 0·74; < 0·001) | 0·53 (0·41, 0·69; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.74
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, FACT-P functional well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "functional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Functional well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·6 (3·3, 5·2) | 2·0 (1·6, 2·6) | 6·4 (4·4, 8·5) | 2·1 (1·6, 3·0)\nHR (95% CI; p value) | 0·61 (0·51, 0·74; < 0·001) | 0·53 (0·41, 0·69; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 6.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.4,
+      "upper": 8.5
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, FACT-P functional well-being, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to decrease of at least 3 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "functional well-being",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 3,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Functional well-being",
+    "text": "Median time to worsening, months (95% CI) | 4·6 (3·3, 5·2) | 2·0 (1·6, 2·6) | 6·4 (4·4, 8·5) | 2·1 (1·6, 3·0)\nHR (95% CI; p value) | 0·61 (0·51, 0·74; < 0·001) | 0·53 (0·41, 0·69; < 0·001)"
+   },
+   "context": {
+    "text": "at least 9 points from baseline for trial-outcome index or at least 3 points from baseline for other subscales."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, BPI-SF pain interference",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain interference",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Pain interference",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·0, 6·8) | 2·9 (2·3, 3·5) | 9·5 (6·5, 14·4) | 4·4 (1·7, 6·4)\nHR (95% CI; p value) | 0·62 (0·51, 0·75; < 0·001) | 0·60 (0·45, 0·80; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 5.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.0,
+      "upper": 6.8
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.3,
+      "upper": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, BPI-SF pain interference",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain interference",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Pain interference",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·0, 6·8) | 2·9 (2·3, 3·5) | 9·5 (6·5, 14·4) | 4·4 (1·7, 6·4)\nHR (95% CI; p value) | 0·62 (0·51, 0·75; < 0·001) | 0·60 (0·45, 0·80; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.75
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, BPI-SF pain interference, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain interference",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Pain interference",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·0, 6·8) | 2·9 (2·3, 3·5) | 9·5 (6·5, 14·4) | 4·4 (1·7, 6·4)\nHR (95% CI; p value) | 0·62 (0·51, 0·75; < 0·001) | 0·60 (0·45, 0·80; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 9.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.5,
+      "upper": 14.4
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 6.4
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, BPI-SF pain interference, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain interference",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Pain interference",
+    "text": "Median time to worsening, months (95% CI) | 5·9 (5·0, 6·8) | 2·9 (2·3, 3·5) | 9·5 (6·5, 14·4) | 4·4 (1·7, 6·4)\nHR (95% CI; p value) | 0·62 (0·51, 0·75; < 0·001) | 0·60 (0·45, 0·80; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, BPI-SF worst pain intensity",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain intensity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Worst pain intensity",
+    "text": "Median time to worsening, months (95% CI) | 5·0 (4·2, 5·9) | 2·0 (1·7, 2·2) | 11·3 (7·2, 14·0) | 2·3 (1·7, 3·8)\nHR (95% CI; p value) | 0·51 (0·42, 0·63; < 0·001) | 0·49 (0·37, 0·65; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 5.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 5.9
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 2.2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, BPI-SF worst pain intensity",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain intensity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Worst pain intensity",
+    "text": "Median time to worsening, months (95% CI) | 5·0 (4·2, 5·9) | 2·0 (1·7, 2·2) | 11·3 (7·2, 14·0) | 2·3 (1·7, 3·8)\nHR (95% CI; p value) | 0·51 (0·42, 0·63; < 0·001) | 0·49 (0·37, 0·65; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.63
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, BPI-SF worst pain intensity, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain intensity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Worst pain intensity",
+    "text": "Median time to worsening, months (95% CI) | 5·0 (4·2, 5·9) | 2·0 (1·7, 2·2) | 11·3 (7·2, 14·0) | 2·3 (1·7, 3·8)\nHR (95% CI; p value) | 0·51 (0·42, 0·63; < 0·001) | 0·49 (0·37, 0·65; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 11.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.2,
+      "upper": 14.0
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 2.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 3.8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, BPI-SF worst pain intensity, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to increase from baseline of at least 30% or at least 2 points in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain intensity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Worst pain intensity",
+    "text": "Median time to worsening, months (95% CI) | 5·0 (4·2, 5·9) | 2·0 (1·7, 2·2) | 11·3 (7·2, 14·0) | 2·3 (1·7, 3·8)\nHR (95% CI; p value) | 0·51 (0·42, 0·63; < 0·001) | 0·49 (0·37, 0·65; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in BPI-SF scales and subscales was pre-defined as the time from randomisation to an increase of at least 30% or at least 2 points from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.65
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, EQ-5D-5L utility score",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to no change from baseline or any decrease in score, clinical progression excluding radiographic or PSA progression, or death",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "EQ-5D-5L",
+    "domain": "utility score",
+    "higherIsBetter": true
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Utility score",
+    "text": "Median time to worsening, months (95% CI) | 1·0 (0·7, 1·8) | 0·5 (0·4, 1·0) | 0·9 (0·7, 1·7) | 0·5 (0·4, 0·5)\nHR (95% CI; p value) | 0·65 (0·54, 0·78; < 0·001) | 0·49 (0·40, 0·62; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in EQ-5D-5L utility score was pre-defined as the time from randomisation to any decrease or no change from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 0.78
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to worsening, EQ-5D-5L utility score, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to no change from baseline or any decrease in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "EQ-5D-5L",
+    "domain": "utility score",
+    "higherIsBetter": true
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Utility score",
+    "text": "Median time to worsening, months (95% CI) | 1·0 (0·7, 1·8) | 0·5 (0·4, 1·0) | 0·9 (0·7, 1·7) | 0·5 (0·4, 0·5)\nHR (95% CI; p value) | 0·65 (0·54, 0·78; < 0·001) | 0·49 (0·40, 0·62; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in EQ-5D-5L utility score was pre-defined as the time from randomisation to any decrease or no change from baseline."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 plus standard of care",
+     "median": 0.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.7,
+      "upper": 1.7
+     }
+    },
+    {
+     "group": "Standard of care alone",
+     "median": 0.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.4,
+      "upper": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Time to worsening, EQ-5D-5L utility score, score worsening only",
+   "endpointType": "patient-reported",
+   "endpointDefinition": "From randomisation to no change from baseline or any decrease in score",
+   "analysis": "post-hoc",
+   "patientReported": {
+    "instrument": "EQ-5D-5L",
+    "domain": "utility score",
+    "higherIsBetter": true
+   },
+   "population": "VISION patients randomised on or after 5 March 2019: PSMA-positive metastatic castration-resistant prostate cancer after hormone-pathway drug and taxane (n=581)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "location": "Table 1 (prespecified: 177Lu-PSMA-617 | standard of care, then post hoc: 177Lu-PSMA-617 | standard of care): Utility score",
+    "text": "Median time to worsening, months (95% CI) | 1·0 (0·7, 1·8) | 0·5 (0·4, 1·0) | 0·9 (0·7, 1·7) | 0·5 (0·4, 0·5)\nHR (95% CI; p value) | 0·65 (0·54, 0·78; < 0·001) | 0·49 (0·40, 0·62; < 0·001)"
+   },
+   "context": {
+    "text": "Time to worsening in EQ-5D-5L utility score was pre-defined as the time from randomisation to any decrease or no change from baseline."
+   },
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 plus standard of care",
+   "referenceGroup": "Standard of care alone",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wald chi-square from stratified Cox model"
+   },
+   "multiplicity": {
+    "adjusted": false
    }
   }
  ],
@@ -7694,6 +11255,20 @@
     "section": "full-text",
     "location": "Table 2 (median and events: darolutamide, n = 446 | placebo, n = 223 | hazard ratio)",
     "text": "Time to pain progression | NR | 124 (27.8) | 29.9 | 79 (35.4) | 0.72 (0.54 to 0.96)"
+   },
+   "endpointDefinition": "Time from randomisation to first pain progression: a rise of at least two points from nadir in BPI-SF worst pain at two assessments at least four weeks apart, with a worst-pain score of at least five for participants already symptomatic at baseline, or opioid initiation for malignant disease for at least seven consecutive days",
+   "patientReported": {
+    "instrument": "Brief Pain Inventory Short Form (BPI-SF)",
+    "domain": "worst pain",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "context": {
+    "text": "an increase of two or more points in the WPS score from the nadir observed at two consecutive evaluations at least 4 weeks apart",
+    "location": "Journal Appendix 1, Definitions of Secondary Efficacy End Points, item 6"
    }
   },
   {
@@ -7719,6 +11294,20 @@
     "section": "full-text",
     "location": "Table 2 (median and events: darolutamide, n = 446 | placebo, n = 223 | hazard ratio)",
     "text": "Time to pain progression | NR | 124 (27.8) | 29.9 | 79 (35.4) | 0.72 (0.54 to 0.96)"
+   },
+   "endpointDefinition": "Time from randomisation to first pain progression: a rise of at least two points from nadir in BPI-SF worst pain at two assessments at least four weeks apart, with a worst-pain score of at least five for participants already symptomatic at baseline, or opioid initiation for malignant disease for at least seven consecutive days",
+   "patientReported": {
+    "instrument": "Brief Pain Inventory Short Form (BPI-SF)",
+    "domain": "worst pain",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "context": {
+    "text": "an increase of two or more points in the WPS score from the nadir observed at two consecutive evaluations at least 4 weeks apart",
+    "location": "Journal Appendix 1, Definitions of Secondary Efficacy End Points, item 6"
    }
   },
   {
@@ -7776,7 +11365,7 @@
    "kind": "adverse-event-table",
    "population": "Safety analysis set",
    "analysisSet": "safety",
-   "groupBasis": "assigned-treatment",
+   "groupBasis": "received-treatment",
    "gradingSystem": "NCI CTCAE v5.0, grade 3 or 4 unless stated",
    "groups": [
     {
@@ -7929,7 +11518,7 @@
    "endpoint": "Fatigue, any grade",
    "endpointType": "safety",
    "population": "Safety analysis set",
-   "groupBasis": "assigned-treatment",
+   "groupBasis": "received-treatment",
    "analysisSet": "safety",
    "assessment": "First dose to 30 days after last",
    "groups": [
@@ -7945,6 +11534,476 @@
    "source": {
     "section": "full-text",
     "text": "a lower rate of fatigue in the treatment group (5.6%) compared with the placebo group (8.1%)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiological progression-free survival",
+   "endpointDefinition": "From randomisation to radiological progression (RECIST 1.1 for soft tissue, PCWG3 for bone) on central review, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, full analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Darolutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "subgroup": {
+    "definition": "High volume by CHAARTED criteria",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.8
+   },
+   "source": {
+    "section": "full-text",
+    "text": "High volume | 113/315 | 30.2 | 75/157 | 19.2 | 0.60 (0.44 to 0.80)",
+    "location": "Figure 2B, disease-volume rows (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiological progression-free survival",
+   "endpointDefinition": "From randomisation to radiological progression (RECIST 1.1 for soft tissue, PCWG3 for bone) on central review, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, full analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "unit": "months",
+   "subgroup": {
+    "definition": "High volume by CHAARTED criteria",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Darolutamide plus androgen deprivation therapy",
+     "n": 315,
+     "median": 30.2
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "n": 157,
+     "median": 19.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "High volume | 113/315 | 30.2 | 75/157 | 19.2 | 0.60 (0.44 to 0.80)",
+    "location": "Figure 2B, disease-volume rows (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Radiological progression-free survival",
+   "endpointDefinition": "From randomisation to radiological progression (RECIST 1.1 for soft tissue, PCWG3 for bone) on central review, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, full analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Darolutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "subgroup": {
+    "definition": "Low volume by CHAARTED criteria",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "estimate": 0.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.6
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Low volume | 15/131 | NR | 19/66 | NR | 0.30 (0.15 to 0.60)",
+    "location": "Figure 2B, disease-volume rows (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Radiological progression-free survival",
+   "endpointDefinition": "From randomisation to radiological progression (RECIST 1.1 for soft tissue, PCWG3 for bone) on central review, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, full analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Low volume by CHAARTED criteria",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Darolutamide plus androgen deprivation therapy",
+     "n": 131,
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "n": 66,
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Low volume | 15/131 | NR | 19/66 | NR | 0.30 (0.15 to 0.60)",
+    "location": "Figure 2B, disease-volume rows (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "ARANOTE patients who received study drug, grouped by treatment received",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "gradingSystem": "Treatment-emergent adverse events of special interest, any grade",
+   "groups": [
+    {
+     "group": "Darolutamide plus androgen deprivation therapy",
+     "denominator": 445
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "denominator": 221
+    }
+   ],
+   "events": [
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 42,
+       "percent": 9.4,
+       "exposureRate": {
+        "value": 5.5,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 21,
+       "percent": 9.5,
+       "exposureRate": {
+        "value": 6.7,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Vasodilatation and flushing",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 41,
+       "percent": 9.2,
+       "exposureRate": {
+        "value": 5.6,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 16,
+       "percent": 7.2,
+       "exposureRate": {
+        "value": 5.0,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Diabetes mellitus and hyperglycemia",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 40,
+       "percent": 9.0,
+       "exposureRate": {
+        "value": 5.3,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 21,
+       "percent": 9.5,
+       "exposureRate": {
+        "value": 6.7,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Cardiac arrhythmias",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 39,
+       "percent": 8.8,
+       "exposureRate": {
+        "value": 5.1,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 15,
+       "percent": 6.8,
+       "exposureRate": {
+        "value": 4.7,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 25,
+       "percent": 5.6,
+       "exposureRate": {
+        "value": 3.2,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 18,
+       "percent": 8.1,
+       "exposureRate": {
+        "value": 5.7,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Rash",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 19,
+       "percent": 4.3,
+       "exposureRate": {
+        "value": 2.4,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 8,
+       "percent": 3.6,
+       "exposureRate": {
+        "value": 2.4,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Bone fracture",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 18,
+       "percent": 4.0,
+       "exposureRate": {
+        "value": 2.3,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 5,
+       "percent": 2.3,
+       "exposureRate": {
+        "value": 1.5,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Coronary artery disorders",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 16,
+       "percent": 3.6,
+       "exposureRate": {
+        "value": 2.0,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 3,
+       "percent": 1.4,
+       "exposureRate": {
+        "value": 0.9,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Decreased weight",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 14,
+       "percent": 3.1,
+       "exposureRate": {
+        "value": 1.8,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 6,
+       "percent": 2.7,
+       "exposureRate": {
+        "value": 1.8,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Mental-impairment disorder",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 7,
+       "percent": 1.6,
+       "exposureRate": {
+        "value": 0.9,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.5,
+       "exposureRate": {
+        "value": 0.3,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Falls, including accident",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 6,
+       "percent": 1.3,
+       "exposureRate": {
+        "value": 0.8,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.9,
+       "exposureRate": {
+        "value": 0.6,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Heart failure",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 4,
+       "percent": 0.9,
+       "exposureRate": {
+        "value": 0.5,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.9,
+       "exposureRate": {
+        "value": 0.6,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Depressed-mood disorder",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.4,
+       "exposureRate": {
+        "value": 0.2,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.9,
+       "exposureRate": {
+        "value": 0.6,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    },
+    {
+     "term": "Cerebral ischemia",
+     "counts": [
+      {
+       "group": "Darolutamide plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2,
+       "exposureRate": {
+        "value": 0.1,
+        "perPatientYears": 100
+       }
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 3,
+       "percent": 1.4,
+       "exposureRate": {
+        "value": 0.9,
+        "perPatientYears": 100
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4 (darolutamide + ADT | placebo + ADT)",
+    "text": "No. of Patients (%) | EAIRb/100 PY | No. of Patients (%) | EAIRb/100 PY\nHypertensionc | 42 (9.4) | 5.5 | 21 (9.5) | 6.7\nVasodilatation and flushing | 41 (9.2) | 5.6 | 16 (7.2) | 5.0\nDiabetes mellitus and hyperglycemia | 40 (9.0) | 5.3 | 21 (9.5) | 6.7\nCardiac arrhythmiasc | 39 (8.8) | 5.1 | 15 (6.8) | 4.7\nFatigue | 25 (5.6) | 3.2 | 18 (8.1) | 5.7\nRashd | 19 (4.3) | 2.4 | 8 (3.6) | 2.4\nBone fracturee | 18 (4.0) | 2.3 | 5 (2.3) | 1.5\nCoronary artery disordersc | 16 (3.6) | 2.0 | 3 (1.4) | 0.9\nDecreased weight | 14 (3.1) | 1.8 | 6 (2.7) | 1.8\nMental-impairment disorderc | 7 (1.6) | 0.9 | 1 (0.5) | 0.3\nFalls, including accident | 6 (1.3) | 0.8 | 2 (0.9) | 0.6\nHeart failurec | 4 (0.9) | 0.5 | 2 (0.9) | 0.6\nDepressed-mood disorderc | 2 (0.4) | 0.2 | 2 (0.9) | 0.6\nCerebral ischemia | 1 (0.2) | 0.1 | 3 (1.4) | 0.9"
+   },
+   "context": {
+    "text": "the safety analysis set included 666 patients (darolutamide, n = 445; placebo, n = 221; Fig 1)",
+    "location": "Results, Patients"
    }
   }
  ],
@@ -8411,6 +12470,618 @@
     "section": "full-text",
     "text": "The incidence of treatment-emergent adverse events (TEAEs) of grade 3 or higher was lower with 177Lu-PSMA-617 vs ARPI change (81/227 patients [36%] vs 112/232 [48%])"
    }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "PSMAfore randomized patients who received at least one dose of assigned treatment",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "gradingSystem": "Treatment-emergent adverse events",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617",
+     "denominator": 227
+    },
+    {
+     "group": "Change of androgen receptor pathway inhibitor",
+     "denominator": 232
+    }
+   ],
+   "events": [
+    {
+     "term": "Dry mouth",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 131,
+       "percent": 58.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3.0
+      }
+     ]
+    },
+    {
+     "term": "Dry mouth",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 2,
+       "percent": 1.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 74,
+       "percent": 33.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 67,
+       "percent": 29.0
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 2,
+       "percent": 1.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 8,
+       "percent": 3.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 72,
+       "percent": 32.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 27,
+       "percent": 12.0
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Anaemia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 61,
+       "percent": 27.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 44,
+       "percent": 19.0
+      }
+     ]
+    },
+    {
+     "term": "Anaemia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 14,
+       "percent": 6.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 16,
+       "percent": 7.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 53,
+       "percent": 23.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 59,
+       "percent": 25.0
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 4,
+       "percent": 2.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 50,
+       "percent": 22.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 33,
+       "percent": 14.0
+      }
+     ]
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 49,
+       "percent": 22.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 43,
+       "percent": 19.0
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 45,
+       "percent": 20.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 54,
+       "percent": 23.0
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Diarrhoea",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 38,
+       "percent": 17.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 21,
+       "percent": 9.0
+      }
+     ]
+    },
+    {
+     "term": "Diarrhoea",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "COVID-19",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 36,
+       "percent": 16.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 27,
+       "percent": 12.0
+      }
+     ]
+    },
+    {
+     "term": "COVID-19",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 31,
+       "percent": 14.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 46,
+       "percent": 20.0
+      }
+     ]
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 3,
+       "percent": 1.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 6,
+       "percent": 3.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Vomiting",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 26,
+       "percent": 11.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 11,
+       "percent": 5.0
+      }
+     ]
+    },
+    {
+     "term": "Vomiting",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Oedema peripheral",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 19,
+       "percent": 8.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 28,
+       "percent": 12.0
+      }
+     ]
+    },
+    {
+     "term": "Oedema peripheral",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Pain in extremity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 17,
+       "percent": 7.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 25,
+       "percent": 11.0
+      }
+     ]
+    },
+    {
+     "term": "Pain in extremity",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 1,
+       "percent": 0.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Weight loss",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 15,
+       "percent": 7.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 32,
+       "percent": 14.0
+      }
+     ]
+    },
+    {
+     "term": "Weight loss",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 1,
+       "percent": 0.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 3,
+       "percent": 1.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Leading to adjustment of dose",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 8,
+       "percent": 4.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 36,
+       "percent": 16.0
+      }
+     ]
+    },
+    {
+     "term": "Leading to adjustment of dose",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 3,
+       "percent": 1.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 7,
+       "percent": 3.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Leading to interruption of treatment",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 28,
+       "percent": 12.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 45,
+       "percent": 19.0
+      }
+     ]
+    },
+    {
+     "term": "Leading to interruption of treatment",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 13,
+       "percent": 6.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 20,
+       "percent": 9.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Leading to discontinuation of treatment",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 13,
+       "percent": 6.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 12,
+       "percent": 5.0
+      }
+     ]
+    },
+    {
+     "term": "Leading to discontinuation of treatment",
+     "counts": [
+      {
+       "group": "177Lu-PSMA-617",
+       "n": 8,
+       "percent": 4.0
+      },
+      {
+       "group": "Change of androgen receptor pathway inhibitor",
+       "n": 9,
+       "percent": 4.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (lutetium-177 PSMA-617, any grade and grade 3 or higher | ARPI change, any grade and grade 3 or higher)",
+    "text": "Occurring in >10% of patients Dry mouth | 131 (58)‡ | 2 (1) | 6 (3)‡ | 0\nAsthenia | 74 (33) | 2 (1) | 67 (29) | 8 (3)\nNausea | 72 (32) | 0 | 27 (12) | 1 (0)\nAnaemia | 61 (27) | 14 (6) | 44 (19) | 16 (7)\nFatigue | 53 (23) | 1 (0) | 59 (25) | 4 (2)\nConstipation | 50 (22) | 1 (0) | 33 (14) | 0\nDecreased appetite | 49 (22) | 0 | 43 (19) | 1 (0)\nArthralgia | 45 (20) | 0 | 54 (23) | 1 (0)\nDiarrhoea | 38 (17) | 0 | 21 (9) | 1 (0)\nCOVID-19 | 36 (16) | 1 (0) | 27 (12) | 1 (0)\nBack pain | 31 (14) | 3 (1) | 46 (20) | 6 (3)\nVomiting | 26 (11) | 0 | 11 (5) | 0\nOedema peripheral | 19 (8) | 0 | 28 (12) | 0\nPain in extremity | 17 (7) | 1 (0) | 25 (11) | 1 (0)\nWeight loss | 15 (7) | 1 (0) | 32 (14) | 3 (1)\nLeading to adjustment of dose | 8 (4) | 3 (1) | 36 (16) | 7 (3)\nLeading to interruption of treatment | 28 (12) | 13 (6) | 45 (19) | 20 (9)\nLeading to discontinuation of treatment | 13 (6) | 8 (4) | 12 (5) | 9 (4)"
+   },
+   "context": {
+    "text": "Patients with treatment-emergent adverse events – no. (%) | 177Lu-PSMA-617 (n=227) | ARPI change (n=232)",
+    "location": "Table 2 header"
+   }
   }
  ],
  "39606160": [
@@ -8600,7 +13271,7 @@
    "endpoint": "Prostate-only radiotherapy given",
    "endpointType": "clinical",
    "population": "Men with newly diagnosed metastatic prostate cancer with baseline PSMA PET/CT, single centre audit (n=62)",
-   "groupBasis": "received-treatment",
+   "groupBasis": "measured-characteristic",
    "assessment": "Initial treatment",
    "groups": [
     {
@@ -8621,6 +13292,35 @@
    },
    "context": {
     "text": "n/N (%) | 31/62 (50) | 31/62 (50) | 62 (100)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Visceral metastases detected, per patient",
+   "population": "Men with newly diagnosed metastatic prostate cancer with baseline PSMA PET/CT, single centre audit (n=62)",
+   "groupBasis": "repeated-measurement",
+   "endpointType": "biomarker",
+   "assessment": "Baseline staging",
+   "groups": [
+    {
+     "group": "PSMA PET/CT",
+     "numerator": 6,
+     "denominator": 62
+    },
+    {
+     "group": "Conventional imaging (CT component and bone scintigraphy)",
+     "numerator": 4,
+     "denominator": 62
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Visceral metastases were present in 6/62 (10%) patients on PSMA PET/CT, and 4/62 (67%) on conventional imaging"
+   },
+   "sourceConflict": {
+    "location": "Results, visceral metastases",
+    "text": "Visceral metastases were present in 6/62 (10%) patients on PSMA PET/CT, and 4/62 (67%) on conventional imaging",
+    "note": "The reported conventional imaging fraction is 4/62. Its adjacent 67% disagrees with that denominator and is omitted."
    }
   }
  ],
@@ -10596,6 +15296,195 @@
     "section": "full-text",
     "text": "Overall, 20 treatment-emergent AEs were reported in 14 of 173 (8.1%) patients (Table 2)."
    }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: N1 replacing N0",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 12,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: N0 replacing N1",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 7,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: Positive node outside the target volume recommendations",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 5,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: Negative node outside the target volume recommendations",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 5,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: M0 replacing M1a",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 1,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: M1a replacing M0",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 1,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: M1b replacing M0",
+   "endpointType": "clinical",
+   "population": "Patients with major plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Major changes",
+     "numerator": 2,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: Additional simultaneous integrated boosts",
+   "endpointType": "clinical",
+   "population": "Patients with minor plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Minor changes",
+     "numerator": 5,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Simulated radiotherapy planning: Different simultaneous integrated boosts",
+   "endpointType": "clinical",
+   "population": "Patients with minor plan changes",
+   "groupBasis": "single-group",
+   "assessment": "Paired plan comparison after PSMA imaging",
+   "endpointDefinition": "Simulated change relative to conventional imaging; a patient can contribute to more than one major change",
+   "groups": [
+    {
+     "group": "Minor changes",
+     "numerator": 1,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3 (counts of overlapping changes)",
+    "text": "Major changes(n = 23 patients) | N1 instead of N0 | n = 12*\nN0 instead of N1 | n = 7*\npositive node(s) outside RTOG target volume recommendations | n = 5*\nnegative node(s) outside RTOG target volume recommendations | n = 5*\nM0 instead of M1a | n = 1*\nM1a instead of M0 | n = 1*\nM1b instead of M0 | n = 2*\nMinor changes(n = 6 patients) | additional SIBs | n = 5\ndifferent SIBs | n = 1\nSIB simultaneous integrated boost (for positive nodes)*for some patients more than one change occurred"
+   }
   }
  ],
  "41968137": [
@@ -11655,6 +16544,36 @@
    }
   },
   {
+   "kind": "stated-comparison",
+   "endpoint": "Patient-reported quality of life across EPIC-26 domains",
+   "endpointType": "patient-reported",
+   "population": "CAN-2409 study participants reporting EPIC-26 during follow-up",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy"
+    },
+    {
+     "group": "Placebo plus valacyclovir with radiotherapy"
+    }
+   ],
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "EPIC-26"
+   },
+   "direction": "similar results over two years in the reported groups",
+   "numbersIn": "Appendix S11, Figures S8 and S9",
+   "source": {
+    "section": "full-text",
+    "text": "Patient-reported QOL results were similar between treatment groups over 2 years",
+    "location": "Results"
+   },
+   "context": {
+    "text": "Missing scores were not imputed using the MMRM approach",
+    "location": "Methods"
+   }
+  },
+  {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Prostate cancer-specific disease-free survival",
@@ -11710,6 +16629,151 @@
     "section": "full-text",
     "location": "Supplement: S6, post-hoc subgroups",
     "text": "Intermediate (overall) 32/240 HR = 0·69, 95% CI 0·34 – 1·39"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prostate cancer-specific disease-free survival",
+   "endpointType": "clinical",
+   "population": "Men with intermediate or high-risk localised prostate cancer electing radiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "No androgen deprivation therapy, favourable intermediate risk",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+   "referenceGroup": "Placebo plus valacyclovir with radiotherapy",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.27,
+    "upper": 0.9
+   },
+   "nEvents": 44,
+   "nAnalysed": 188,
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: S6, post-hoc subgroups",
+    "text": "44/188 HR = 0·49, 95% CI 0·27, 0·90"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prostate cancer-specific disease-free survival",
+   "endpointType": "clinical",
+   "population": "Men with intermediate or high-risk localised prostate cancer electing radiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "No androgen deprivation therapy, unfavourable intermediate risk",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+   "referenceGroup": "Placebo plus valacyclovir with radiotherapy",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 1.23
+   },
+   "nEvents": 42,
+   "nAnalysed": 161,
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: S6, post-hoc subgroups",
+    "text": "42/161 HR = 0·66, 95% CI 0·36, 1·23"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prostate cancer-specific disease-free survival",
+   "endpointType": "clinical",
+   "population": "Men with intermediate or high-risk localised prostate cancer electing radiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Androgen deprivation therapy, favourable intermediate risk",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+   "referenceGroup": "Placebo plus valacyclovir with radiotherapy",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.06,
+    "upper": 7.05
+   },
+   "nEvents": 3,
+   "nAnalysed": 31,
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: S6, post-hoc subgroups",
+    "text": "3/31 HR = 0·64, 95% CI 0·06, 7·05"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prostate cancer-specific disease-free survival",
+   "endpointType": "clinical",
+   "population": "Men with intermediate or high-risk localised prostate cancer electing radiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Androgen deprivation therapy, unfavourable intermediate risk",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+   "referenceGroup": "Placebo plus valacyclovir with radiotherapy",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 1.42
+   },
+   "nEvents": 29,
+   "nAnalysed": 209,
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: S6, post-hoc subgroups",
+    "text": "29/209 HR = 0·68, 95% CI 0·32, 1·42"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Prostate cancer-specific disease-free survival",
+   "endpointType": "clinical",
+   "population": "Men with intermediate or high-risk localised prostate cancer electing radiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Androgen deprivation therapy, high risk",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "group": "Aglatimagene besadenovec plus valacyclovir with radiotherapy",
+   "referenceGroup": "Placebo plus valacyclovir with radiotherapy",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 1.67
+   },
+   "nEvents": 21,
+   "nAnalysed": 94,
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: S6, post-hoc subgroups",
+    "text": "21/94 HR = 0·69, 95% CI 0·29 – 1·67"
    }
   }
  ]

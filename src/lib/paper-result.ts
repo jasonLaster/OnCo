@@ -99,8 +99,8 @@ const probabilityInterval = interval(probability).refine(ci => ci.lower >= 0 && 
 const hypothesisTest = z.strictObject({
   /** Omitted only when the publication gives a false discovery rate and no p-value. */
   pValue: probability.optional(),
-  /** "less-than" for a reported bound such as P < 0.001. */
-  relation: z.enum(["equal", "less-than"]).optional(),
+  /** Preserve the direction of a printed bound, such as P < 0.001 or P > 0.1. */
+  relation: z.enum(["equal", "less-than", "greater-than"]).optional(),
   /** The prespecified significance boundary, when the publication states one. */
   prespecifiedAlpha: probability.optional(),
   sidedness: z.enum(["one-sided", "two-sided"]).optional(),

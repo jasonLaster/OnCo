@@ -15,6 +15,7 @@ const followUpPmids = new Set([
   "38814624", "40680993", "42941658", "41160819", "40332939",
   "35422134", "42080884", "42890411", "37137444", "42315637",
   "40214032", "37404070", "42255253", "41037308", "39801657",
+  "42752988", "40334149", "41757352", "41851476", "39255537",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -158,6 +159,40 @@ describe("prostate papers read in full", () => {
         }),
         source: expect.objectContaining({ location: expect.stringContaining("S8"), url: expect.stringContaining("mmc1.docx") }),
         sourceConflict: expect.objectContaining({ text: expect.stringContaining("8.8") }),
+      }),
+    ]));
+  });
+
+  it("retains registry-randomized assessment and survival denominators", () => {
+    const results = byPmid("41757352").reportedResults;
+    expect(results).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        endpoint: "Worsening BOMC score from baseline", endpointType: "clinical",
+        groups: [
+          expect.objectContaining({ numerator: 8, denominator: 28 }),
+          expect.objectContaining({ numerator: 11, denominator: 28 }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: "relative-effect", endpoint: "Overall survival", group: "Enzalutamide",
+        referenceGroup: "Abiraterone", estimate: 1.27,
+        source: expect.objectContaining({ location: expect.stringContaining("Supplementary Table 2") }),
+      }),
+    ]));
+  });
+
+  it("keeps routine-care hazards and specimen observations scoped to their analyses", () => {
+    expect(byPmid("41851476").reportedResults).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "relative-effect", groupBasis: "received-treatment", estimate: 0.78,
+        model: expect.objectContaining({ name: expect.stringContaining("inverse probability") }),
+        confidenceInterval: { lower: 0.57, upper: 1.06, levelPercent: 95 },
+      }),
+    ]));
+    expect(byPmid("39255537").reportedResults).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "observed-proportion", endpoint: "Detected homozygous BRCA1/2 loss", analysisUnit: "specimens",
+        groups: [expect.objectContaining({ numerator: 48, denominator: 1388 })],
       }),
     ]));
   });

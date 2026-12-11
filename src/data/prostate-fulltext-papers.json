@@ -3133,5 +3133,786 @@
    "The study did not randomly assign treatments. The survey was voluntary and later respondents differed from the earlier survey population.",
    "The Results and Discussion use inconsistent treatment and noncompletion counts. The response numbers here follow the Results."
   ]
+ },
+ {
+  "id": "paper-ravens-radium-sabr-oligometastatic-jco-2025",
+  "kind": "paper",
+  "name": "Outcomes of Radium-223 and Stereotactic Ablative Radiotherapy Versus Stereotactic Ablative Radiotherapy for Oligometastatic Prostate Cancers: The RAVENS Phase II Randomized Trial.",
+  "asOf": "2026-12-11",
+  "pmid": "40334149",
+  "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
+  "year": 2025,
+  "doi": "10.1200/JCO-25-00131",
+  "authors": "Wang JH, Sherry AD, Bazyar S, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "Journal of Clinical Oncology",
+    "url": "https://doi.org/10.1200/JCO-25-00131"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40334149/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12169860/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT04037358",
+    "url": "https://clinicaltrials.gov/study/NCT04037358"
+   }
+  ],
+  "participants": 63,
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 64
+   },
+   {
+    "stage": "Analyzed after one pretreatment withdrawal",
+    "n": 63
+   },
+   {
+    "stage": "Tissue sequencing evaluable",
+    "n": 23
+   }
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2024-04-13",
+   "medianFollowUpMonths": 18.7,
+   "spread": {
+    "type": "range",
+    "lower": 6.1,
+    "upper": 53.1
+   }
+  },
+  "riskSets": [
+   {
+    "endpoint": "Composite progression-free survival",
+    "location": "Figure 2A",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Radium-223 plus stereotactic ablative radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 30
+       },
+       {
+        "time": 6,
+        "nAtRisk": 25
+       },
+       {
+        "time": 12,
+        "nAtRisk": 13
+       },
+       {
+        "time": 18,
+        "nAtRisk": 6
+       },
+       {
+        "time": 24,
+        "nAtRisk": 3
+       }
+      ]
+     },
+     {
+      "name": "Stereotactic ablative radiotherapy alone",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 33
+       },
+       {
+        "time": 6,
+        "nAtRisk": 32
+       },
+       {
+        "time": 12,
+        "nAtRisk": 15
+       },
+       {
+        "time": 18,
+        "nAtRisk": 10
+       },
+       {
+        "time": 24,
+        "nAtRisk": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Metastasis-free survival",
+    "location": "Figure 2B",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Radium-223 plus stereotactic ablative radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 30
+       },
+       {
+        "time": 6,
+        "nAtRisk": 25
+       },
+       {
+        "time": 12,
+        "nAtRisk": 11
+       },
+       {
+        "time": 18,
+        "nAtRisk": 2
+       },
+       {
+        "time": 24,
+        "nAtRisk": 0
+       }
+      ]
+     },
+     {
+      "name": "Stereotactic ablative radiotherapy alone",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 33
+       },
+       {
+        "time": 6,
+        "nAtRisk": 30
+       },
+       {
+        "time": 12,
+        "nAtRisk": 11
+       },
+       {
+        "time": 18,
+        "nAtRisk": 2
+       },
+       {
+        "time": 24,
+        "nAtRisk": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Bone progression-free survival",
+    "location": "Appendix Figure A1B",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Radium-223 plus stereotactic ablative radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 30
+       },
+       {
+        "time": 6,
+        "nAtRisk": 26
+       },
+       {
+        "time": 12,
+        "nAtRisk": 14
+       },
+       {
+        "time": 18,
+        "nAtRisk": 4
+       },
+       {
+        "time": 24,
+        "nAtRisk": 2
+       }
+      ]
+     },
+     {
+      "name": "Stereotactic ablative radiotherapy alone",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 33
+       },
+       {
+        "time": 6,
+        "nAtRisk": 31
+       },
+       {
+        "time": 12,
+        "nAtRisk": 14
+       },
+       {
+        "time": 18,
+        "nAtRisk": 2
+       },
+       {
+        "time": 24,
+        "nAtRisk": 2
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tldr": "Adding radium-223 to targeted radiotherapy did not prolong progression-free survival in this small randomized trial of oligometastatic hormone-sensitive prostate cancer.",
+  "whatItMeans": "This trial tested a bone-targeted drug on top of ablative radiotherapy in men with a small number of metastases. The addition did not show an advantage in the outcomes studied.",
+  "summary": "The phase 2 open-label study randomized men with metachronous disease and at least one bone metastasis to stereotactic ablative radiotherapy with or without radium-223. The primary result counted biochemical, imaging and symptom progression, initiation of androgen deprivation, or death. The report analyzed 63 men after one pretreatment withdrawal.",
+  "findings": [
+   "Median progression-free survival was 10.5 months with radium-223 plus radiotherapy and 11.8 months with radiotherapy alone. The adjusted hazard ratio was 1.42 (95% CI 0.79 to 2.56).",
+   "Grade 3 treatment-related events occurred in 5 of 30 men with the combination and 2 of 33 with radiotherapy alone."
+  ],
+  "caveats": [
+   "The trial was small and open label, and imaging during follow-up reflected local practice. The high-risk gene panel and the immune diversity comparisons were exploratory analyses of measured subgroups."
+  ]
+ },
+ {
+  "id": "paper-dear-ext-first-ari-nmcrpc-pcpd-2026",
+  "kind": "paper",
+  "name": "Real-world analysis of androgen receptor inhibitors in US patients with nonmetastatic castration-resistant prostate cancer: DEAR-EXT study.",
+  "asOf": "2026-12-11",
+  "pmid": "41851476",
+  "journal": "Prostate cancer and prostatic diseases",
+  "year": 2025,
+  "doi": "10.1038/s41391-026-01099-3",
+  "authors": "Shore ND, George DJ, Khan N, et al.",
+  "paperType": "real-world",
+  "studyRole": "updated-analysis",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "Prostate Cancer and Prostatic Diseases",
+    "url": "https://doi.org/10.1038/s41391-026-01099-3"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41851476/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+   },
+   {
+    "label": "Publisher supplement",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41391-026-01099-3/MediaObjects/41391_2026_1099_MOESM1_ESM.docx"
+   }
+  ],
+  "participants": 1375,
+  "sampleFlow": [
+   {
+    "stage": "Eligible and analyzed",
+    "n": 1375
+   },
+   {
+    "stage": "PSA response-evaluable",
+    "n": 951
+   }
+  ],
+  "analysisTiming": {
+   "arms": [
+    {
+     "name": "Darolutamide",
+     "medianFollowUpMonths": 26.2,
+     "spread": {
+      "type": "iqr",
+      "lower": 18.0,
+      "upper": 36.5
+     }
+    },
+    {
+     "name": "Enzalutamide",
+     "medianFollowUpMonths": 26.2,
+     "spread": {
+      "type": "iqr",
+      "lower": 15.1,
+      "upper": 38.6
+     }
+    },
+    {
+     "name": "Apalutamide",
+     "medianFollowUpMonths": 25.5,
+     "spread": {
+      "type": "iqr",
+      "lower": 16.9,
+      "upper": 38.6
+     }
+    }
+   ]
+  },
+  "tldr": "In a retrospective US cohort with nonmetastatic castration-resistant prostate cancer, men starting darolutamide had lower observed risks of treatment discontinuation and progression than men starting enzalutamide or apalutamide.",
+  "whatItMeans": "The study describes treatment outcomes in routine care. It cannot resolve whether differences in who received each drug explain some of the observed outcomes.",
+  "summary": "DEAR-EXT used charted care for men starting a first androgen receptor inhibitor. The study treated death as part of the main discontinuation endpoint as well as metastasis-free survival. It assessed Cox models adjusted for observed baseline factors and also used inverse-probability weighting.",
+  "findings": [
+   "The study included 565 darolutamide, 609 enzalutamide and 201 apalutamide recipients.",
+   "For progression to metastatic disease, adjusted hazard ratios for darolutamide were 0.63 (95% CI 0.50 to 0.80) versus enzalutamide and 0.72 (95% CI 0.53 to 0.98) versus apalutamide. In the inverse-weighted sensitivity analysis the latter interval included 1."
+  ],
+  "caveats": [
+   "This extended analysis overlaps the earlier DEAR cohort. Treatment was not randomized and the observed prognostic factors may not capture differences driving prescribing.",
+   "Competing-risk sensitivity findings were described qualitatively without printed hazard ratios. The 24-month overall survival confidence limits are rounded as shown in Table 2."
+  ]
+ },
+ {
+  "id": "paper-parp-inhibitors-routine-practice-brca-loss-esmoopen-2024",
+  "kind": "paper",
+  "name": "Durable benefit from poly(ADP-ribose) polymerase inhibitors in metastatic prostate cancer in routine practice: biomarker associations and implications for optimal clinical next-generation sequencing testing.",
+  "asOf": "2026-12-11",
+  "pmid": "39255537",
+  "journal": "ESMO open",
+  "year": 2024,
+  "doi": "10.1016/j.esmoop.2024.103684",
+  "authors": "Triner D, Graf RP, Madison RW, et al.",
+  "paperType": "real-world",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "ESMO Open",
+    "url": "https://doi.org/10.1016/j.esmoop.2024.103684"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39255537/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11415711/"
+   }
+  ],
+  "participants": 445,
+  "sampleFlow": [
+   {
+    "stage": "Identified with mCRPC and comprehensive profiling",
+    "n": 4559
+   },
+   {
+    "stage": "Received single-agent PARP inhibitor and met inclusion criteria",
+    "n": 445
+   },
+   {
+    "stage": "Tissue genomics subgroup",
+    "n": 214
+   },
+   {
+    "stage": "Liquid biopsy genomics subgroup",
+    "n": 231
+   },
+   {
+    "stage": "Evaluable PSA measurements",
+    "n": 198
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Tissue BRCA1/2 homozygous loss",
+    "method": "FoundationOne or FoundationOne CDx hybrid-capture sequencing",
+    "specimen": "Tumor tissue",
+    "positivity": "Homozygous loss of BRCA1 or BRCA2"
+   },
+   {
+    "name": "Plasma BRCA1/2 homozygous loss",
+    "method": "FoundationOne Liquid CDx sequencing",
+    "panelSize": 324,
+    "specimen": "Plasma cell-free DNA",
+    "positivity": "Homozygous loss of BRCA1 or BRCA2"
+   },
+   {
+    "name": "Genomic scarring classifier HRDsig",
+    "method": "Copy-number-based genomic scarring classifier",
+    "specimen": "Comprehensive profiling of tumor tissue",
+    "positivity": "Score at least 0.7",
+    "cutoffBasis": "prespecified"
+   }
+  ],
+  "riskSets": [
+   {
+    "endpoint": "Time to next treatment or death",
+    "location": "Figure 4A, tissue BRCA-positive subset",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Homozygous BRCA1/2 loss",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 25
+       },
+       {
+        "time": 6,
+        "nAtRisk": 22
+       },
+       {
+        "time": 12,
+        "nAtRisk": 10
+       },
+       {
+        "time": 18,
+        "nAtRisk": 8
+       },
+       {
+        "time": 24,
+        "nAtRisk": 6
+       },
+       {
+        "time": 30,
+        "nAtRisk": 4
+       },
+       {
+        "time": 36,
+        "nAtRisk": 3
+       }
+      ]
+     },
+     {
+      "name": "Other deleterious BRCA1/2 alteration",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 75
+       },
+       {
+        "time": 6,
+        "nAtRisk": 50
+       },
+       {
+        "time": 12,
+        "nAtRisk": 18
+       },
+       {
+        "time": 18,
+        "nAtRisk": 10
+       },
+       {
+        "time": 24,
+        "nAtRisk": 6
+       },
+       {
+        "time": 30,
+        "nAtRisk": 2
+       },
+       {
+        "time": 36,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Overall survival",
+    "location": "Figure 4B, tissue BRCA-positive delayed-entry subset",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Homozygous BRCA1/2 loss",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 25
+       },
+       {
+        "time": 6,
+        "nAtRisk": 24
+       },
+       {
+        "time": 12,
+        "nAtRisk": 14
+       },
+       {
+        "time": 18,
+        "nAtRisk": 9
+       },
+       {
+        "time": 24,
+        "nAtRisk": 6
+       },
+       {
+        "time": 30,
+        "nAtRisk": 5
+       },
+       {
+        "time": 36,
+        "nAtRisk": 4
+       }
+      ]
+     },
+     {
+      "name": "Other deleterious BRCA1/2 alteration",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 69
+       },
+       {
+        "time": 6,
+        "nAtRisk": 52
+       },
+       {
+        "time": 12,
+        "nAtRisk": 30
+       },
+       {
+        "time": 18,
+        "nAtRisk": 17
+       },
+       {
+        "time": 24,
+        "nAtRisk": 14
+       },
+       {
+        "time": 30,
+        "nAtRisk": 8
+       },
+       {
+        "time": 36,
+        "nAtRisk": 4
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tldr": "Men with homozygous BRCA1/2 loss detected in prostate tumor tissue tended to stay on a single-agent PARP treatment pathway longer in this routine-care cohort.",
+  "whatItMeans": "The study describes outcomes among men already selected for PARP inhibitor treatment. It also shows that the frequency of detecting a homozygous loss varies by specimen and circulating tumor DNA fraction.",
+  "summary": "This linked clinicogenomic cohort included 445 men with metastatic castration-resistant prostate cancer and a first single-agent PARP inhibitor treatment across different lines of care. The authors analyzed tissue and liquid testing cohorts separately. Overall survival used delayed entry at the date of the genomic report.",
+  "findings": [
+   "Among tissue BRCA-positive patients, the adjusted hazard ratio for next treatment or death was 0.40 (95% CI 0.21 to 0.76) for homozygous loss compared with other BRCA alterations.",
+   "Homozygous BRCA1/2 loss was detected in 84 of 2667 tissue specimens and 50 of 5064 liquid specimens in the broader assay analysis."
+  ],
+  "caveats": [
+   "Most patients received olaparib. This retrospective comparison cannot establish which marker predicts benefit relative to another treatment.",
+   "The specimen groups may differ in disease burden and when samples were taken. The detection frequencies do not estimate sensitivity against a common reference standard."
+  ]
+ },
+ {
+  "id": "paper-real-pro-older-patients-cognition-esmorw-2026",
+  "kind": "paper",
+  "name": "Registry-based randomised phase II study of Enzalutamide versus Abiraterone: assessing cognitive function in eLderly patients with metastatic castration-resistant Prostate cancer (REAL-Pro).",
+  "asOf": "2026-12-11",
+  "pmid": "41757352",
+  "journal": "ESMO real world data and digital oncology",
+  "year": 2026,
+  "doi": "10.1016/j.esmorw.2025.100677",
+  "authors": "Anton A, Steer C, Arasaratnam M, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "ESMO Real World Data and Digital Oncology",
+    "url": "https://doi.org/10.1016/j.esmorw.2025.100677"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41757352/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12934321/"
+   },
+   {
+    "label": "Publisher supplement",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2949820125005661-mmc1.docx"
+   }
+  ],
+  "participants": 76,
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 76
+   },
+   {
+    "stage": "Completed baseline and twelve-week assessment",
+    "n": 56
+   }
+  ],
+  "riskSets": [
+   {
+    "endpoint": "Time to treatment failure",
+    "location": "Figure 3, left panel",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Abiraterone",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 40
+       },
+       {
+        "time": 20,
+        "nAtRisk": 11
+       },
+       {
+        "time": 40,
+        "nAtRisk": 2
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     },
+     {
+      "name": "Enzalutamide",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 36
+       },
+       {
+        "time": 20,
+        "nAtRisk": 9
+       },
+       {
+        "time": 40,
+        "nAtRisk": 2
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Overall survival",
+    "location": "Figure 3, right panel",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "Abiraterone",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 40
+       },
+       {
+        "time": 20,
+        "nAtRisk": 14
+       },
+       {
+        "time": 40,
+        "nAtRisk": 2
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     },
+     {
+      "name": "Enzalutamide",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 36
+       },
+       {
+        "time": 20,
+        "nAtRisk": 14
+       },
+       {
+        "time": 40,
+        "nAtRisk": 3
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tldr": "A small registry-based randomized trial in men aged 75 and older found uncertain differences in cognition, depressive symptoms and falls risk between two prostate cancer treatments.",
+  "whatItMeans": "The study shows that structured phone assessment is possible in this population. Early closure and missing follow-up leave uncertainty about differences between the drugs.",
+  "summary": "The Australian REAL-Pro study randomized men with metastatic castration-resistant prostate cancer to abiraterone or enzalutamide. A study coordinator completed the Blessed Orientation-Memory-Concentration test, Geriatric Depression Scale and Falls Risk Questionnaire by phone at baseline and around 12 weeks.",
+  "findings": [
+   "Of 76 men randomized, 56 completed both assessments, 28 per group. Worsening cognition scores were reported in 8 of 28 abiraterone recipients and 11 of 28 enzalutamide recipients.",
+   "Estimated falls risk at week 12 was numerically higher with enzalutamide, but CIs for comparative effects remained wide."
+  ],
+  "caveats": [
+   "The trial stopped early after changes in usual care and slow accrual. Exploratory models differ from the study's planned primary comparison.",
+   "The registry collects adverse events leading to hospitalization, treatment cessation or dose modification. The published survival median table and Cox model display different p values."
+  ]
+ },
+ {
+  "id": "paper-depromp-biopsy-safety-patient-reports-wjurol-2026",
+  "kind": "paper",
+  "name": "Safety and patient-reported outcomes of multimodal PSMA PET/MRI-guided prostate biopsy: results from the prospective multicenter DEPROMP trial.",
+  "asOf": "2026-12-11",
+  "pmid": "42752988",
+  "journal": "World journal of urology",
+  "year": 2026,
+  "doi": "10.1007/s00345-026-06767-6",
+  "authors": "Schmidt CJ, Reichert T, Gaertner FC, et al.",
+  "paperType": "observational",
+  "studyRole": "secondary-analysis",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "World Journal of Urology",
+    "url": "https://doi.org/10.1007/s00345-026-06767-6"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42752988/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13586032/"
+   },
+   {
+    "label": "German Clinical Trials Register DRKS00024134",
+    "url": "https://drks.de/search/en/trial/DRKS00024134"
+   }
+  ],
+  "participants": 230,
+  "cohortOverlap": [
+   {
+    "paper": "DEPROMP staging and simulated management analysis",
+    "paperId": "paper-depromp-psma-pet-management-jnm-2026",
+    "note": "Both publications report the 230 men enrolled in DEPROMP. This paper reports prospective harms and a six-month interview."
+   }
+  ],
+  "sampleFlow": [
+   {
+    "stage": "Underwent multimodal transrectal biopsy",
+    "n": 230
+   },
+   {
+    "stage": "Completed the six-month telephone follow-up",
+    "n": 218
+   }
+  ],
+  "tldr": "DEPROMP recorded bleeding, urinary and other outcomes after combining three biopsy approaches in the same session. Most reported complications were low-grade.",
+  "whatItMeans": "These data describe the experience of men who had the combined procedure. The study cannot establish the added risk from one biopsy component or generalize directly to transperineal biopsy.",
+  "summary": "The secondary analysis used prospectively collected adverse events on biopsy-naive men with suspected prostate cancer. Each underwent systematic sampling, MRI-targeted biopsy and PSMA-targeted biopsy in one transrectal session. Complications were later classified with Clavien-Dindo. Men reported perceived quality-of-life changes by telephone around six months after biopsy.",
+  "findings": [
+   "At the intermediate assessment, 23.5% reported hematuria lasting more than two days. One patient was hospitalized for hematuria with urinary retention.",
+   "At six months, 218 of 230 completed the interview. Across all enrolled men, 85.7% said they would agree to repeat biopsy if indicated."
+  ],
+  "caveats": [
+   "Quality of life was assessed by a study-specific interview, without a baseline validated measure. Reported causes reflect patients' perceptions and may also reflect subsequent cancer care.",
+   "The investigators had no transperineal or single-technique control group."
+  ]
  }
 ]

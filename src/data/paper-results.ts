@@ -6,13 +6,14 @@ import ovarian from "./paper-results-ovarian-2026-12.json";
 import prostate from "./prostate-paper-results.json";
 import colorectal from "./paper-results-colorectal.json";
 import tnbcResidual from "./paper-results-tnbc-residual-2026-12.json";
+import nsclcResected from "./paper-results-nsclc-resected-2026-12.json";
 
 /**
  * PubMed-keyed results read from each article. Each result carries the verbatim sentence it came from,
  * and every number in it must appear in that sentence (src/lib/paper-result.test.ts).
  * A later batch of papers keeps its own file, keyed the same way; no PubMed id appears in two files.
  */
-const batches: Record<string, unknown>[] = [reviewed, lung, ovarian, prostate, colorectal, tnbcResidual];
+const batches: Record<string, unknown>[] = [reviewed, lung, ovarian, prostate, colorectal, tnbcResidual, nsclcResected];
 const byPmid: Record<string, unknown> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

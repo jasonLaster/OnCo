@@ -4,6 +4,7 @@ import { LUNG } from "./lung-evidence-shared";
 import { lungNeverSmokerPapers, lungScreeningPapers, lungSmokingPapers } from "./lung-evidence-papers-epidemiology";
 import { lungChemotherapyPapers, lungDriverPapers, lungEgfrPapers, lungResistancePapers } from "./lung-evidence-papers-treatment";
 import { lungImmunotherapyPapers, lungPerioperativePapers, lungSmallCellPapers, lungStageThreePapers } from "./lung-evidence-papers-immunotherapy";
+import { nsclcResectedAdjuvantPapers } from "./nsclc-resected-adjuvant-papers";
 import { LUNG_IDEAS, lungIdeas, lungRoadmap } from "./lung-evidence-roadmap";
 
 /**
@@ -36,6 +37,7 @@ export const lungEvidencePapers: PaperInput[] = [
   ...lungSmokingPapers, ...lungNeverSmokerPapers, ...lungScreeningPapers,
   ...lungChemotherapyPapers, ...lungEgfrPapers, ...lungDriverPapers, ...lungResistancePapers,
   ...lungImmunotherapyPapers, ...lungPerioperativePapers, ...lungStageThreePapers, ...lungSmallCellPapers,
+  ...nsclcResectedAdjuvantPapers,
 ];
 const ROADMAP: RoadmapInput["id"] = lungRoadmap.id;
 
@@ -56,9 +58,9 @@ const backlinkSupplements: Spike["supplements"] = [
   { id: "paper-topalian-anti-pd1-nejm-2012", cancers: [LUNG], related: [ROADMAP, "paper-herbst-impower110-atezolizumab-pd-l1-nejm-2020"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-keynote-024-nejm-2016", cancers: [LUNG], related: [ROADMAP, "paper-herbst-impower110-atezolizumab-pd-l1-nejm-2020"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-pacific-nejm-2017", cancers: [LUNG], related: [ROADMAP, "paper-spigel-pacific-five-year-survival-jco-2022", "paper-lu-laura-osimertinib-stage-iii-nejm-2024"] } satisfies { id: string } & Partial<PaperInput>,
-  { id: "paper-checkmate-816-nejm-2022", cancers: [LUNG], related: [ROADMAP, "paper-heymach-aegean-perioperative-durvalumab-nejm-2023"] } satisfies { id: string } & Partial<PaperInput>,
+  { id: "paper-checkmate-816-nejm-2022", pmid: "35403841", cancers: [LUNG], trials: ["checkmate-816"], related: [ROADMAP, "paper-heymach-aegean-perioperative-durvalumab-nejm-2023"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-keynote-671-n-engl-j-med-2023", cancers: [LUNG], related: [ROADMAP, "paper-heymach-aegean-perioperative-durvalumab-nejm-2023", "paper-felip-impower010-adjuvant-atezolizumab-lancet-2021"] } satisfies { id: string } & Partial<PaperInput>,
-  { id: "paper-adaura-nejm-2020", cancers: [LUNG], related: [ROADMAP, "paper-wu-alina-adjuvant-alectinib-nejm-2024", "paper-lace-adjuvant-cisplatin-pooled-analysis-jco-2008"] } satisfies { id: string } & Partial<PaperInput>,
+  { id: "paper-adaura-nejm-2020", pmid: "32955177", cancers: [LUNG], related: [ROADMAP, "paper-wu-alina-adjuvant-alectinib-nejm-2024", "paper-lace-adjuvant-cisplatin-pooled-analysis-jco-2008"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-flaura-nejm-2018", cancers: [LUNG], related: [ROADMAP, "paper-planchard-flaura2-osimertinib-chemotherapy-nejm-2023", "paper-mariposa-nejm-2024"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-osimertinib-nsclc-n-engl-j-med-2017", cancers: [LUNG], related: [ROADMAP, "paper-kobayashi-egfr-t790m-gefitinib-resistance-nejm-2005"] } satisfies { id: string } & Partial<PaperInput>,
   { id: "paper-egfr-nsclc-n-engl-j-med-2010", cancers: [LUNG], related: [ROADMAP, "paper-mok-ipass-gefitinib-pulmonary-adenocarcinoma-nejm-2009"] } satisfies { id: string } & Partial<PaperInput>,

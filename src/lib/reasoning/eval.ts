@@ -10,6 +10,7 @@ import * as P from "./patterns";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
 import { runV3Probes } from "./eval-v3";
+import { runV4TumorBoardProbes } from "./eval-v4-tumor-board";
 import type { ArgumentData, ArgumentGraph, Claim, CitedResult, Defeater, EvidenceLine, ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
 import type { Dimension, Situation } from "./situation";
@@ -32,7 +33,8 @@ import type { Dimension, Situation } from "./situation";
  * score: fix the engine, or report the corpus.
  */
 
-export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness";
+/** The six axes of v1 to v3, and Eval v4's axes as their probe files land: tumor-board (eval-v4-tumor-board.ts). */
+export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness" | "tumor-board";
 
 export type EvalCheck = {
   id: string;
@@ -996,9 +998,10 @@ export function runReasoningEval(): EvalReport {
   // =====================================================================================================================
 
   runV3Probes({ g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt });
+  runV4TumorBoardProbes({ g, decisionModels, probe, model, rng });
 
   // ---------------------------------------------------------------------------------------------------------------------
-  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness"];
+  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness", "tumor-board"];
   const axes: AxisScore[] = axisOrder.map(axis => {
     const sub = checks.filter(c => c.axis === axis);
     const passed = sub.filter(c => c.passed).length;

@@ -3,7 +3,7 @@ import type {
   ToolQuote, ToolSource,
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
-import { eligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
+import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { GRADE_TIERS, type GradeEntry, type GradeTier } from "./reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Dimension, type Situation } from "./situation";
 
@@ -21,7 +21,7 @@ import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Di
  *  2. `compileDecisionModelToTool` turns a `DecisionModel` into a whole interactive `DecisionTool`. The questions are
  *     the patient dimensions on which the model's options differ (`distinguishingDimensions`), worded by a config; each
  *     card is one option, quoting the verbatim source text of the results its arguments cite; and `decide` is three-
- *     valued eligibility (`eligibilityOf`, the rule `evaluateDecision` applies) plus the option's prerequisites, as
+ *     valued eligibility (`openEligibilityOf`: the rule `evaluateDecision` applies, naming every open test) plus the option's prerequisites, as
  *     `validatePlan` reads them. Nothing in a compiled card is written for it: its title is the option's label, its
  *     plain line joins the argument summaries the slice's author wrote, and its quotes are the publications' own words.
  *
@@ -335,7 +335,7 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     const undetermined: string[] = [];
     const status: Record<string, CardStatus> = {};
     for (const o of model.options) {
-      const e = eligibilityOf(patient, optionSituations(o), graph.cancerParents);
+      const e = openEligibilityOf(patient, optionSituations(o), graph.cancerParents);
       if (e.eligibility === "ineligible") continue;
       const depends = new Set(e.missingDimensions.map(labelOf));
       let eligibility = e.eligibility;

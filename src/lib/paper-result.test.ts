@@ -38,6 +38,31 @@ describe("publication results", () => {
     expect(PaperResultSchema.safeParse({ ...bare, hypothesisTest: { pValue: 0.01 } }).success).toBe(true);
   });
 
+  it("records DYNAMIC's distinct non-inferiority margins without inventing a p-value", () => {
+    const rows = paperResults["35657320"];
+    const survival = rows.filter(row => row.kind === "landmark-rate").find(row => row.analysis === "primary");
+    const recurrence = rows.filter(row => row.kind === "continuous-summary")
+      .find(row => row.endpoint === "Recurrence within 2 years, difference between groups");
+    expect(survival?.hypothesisTest).toEqual({
+      testType: "non-inferiority", margin: -8.5, marginScale: "percentage-points",
+    });
+    expect(recurrence?.hypothesisTest).toEqual({
+      testType: "non-inferiority", margin: 5, marginScale: "percentage-points",
+    });
+    expect(PaperResultSchema.safeParse({ ...survival, difference: undefined }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({
+      ...recurrence, difference: { ...recurrence?.difference, confidenceInterval: undefined },
+    }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({
+      ...recurrence, hypothesisTest: { ...recurrence?.hypothesisTest, marginScale: undefined },
+    }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({
+      ...pick("41062831", "relative-effect"),
+      confidenceInterval: undefined,
+      hypothesisTest: recurrence?.hypothesisTest,
+    }).success).toBe(false);
+  });
+
   it("keeps the two co-primary significance decisions distinct", () => {
     const decisions = paperResults["32966830"].map(r => {
       const test = r.kind === "observed-proportion" ? r.hypothesisTest : undefined;

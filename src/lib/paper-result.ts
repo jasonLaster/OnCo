@@ -44,7 +44,7 @@ const sourceConflict = z.strictObject({
 /**
  * How the compared groups were formed. This decides what a result can show:
  * - assigned-treatment: randomized or allocated therapy. Tests whether a treatment works.
- * - assigned-strategy: allocation to acting on a test, such as ctDNA-triggered therapy or subtype-matched therapy. Tests whether using the test helps.
+ * - assigned-strategy: allocation to a strategy, such as an invitation to screening or ctDNA-guided therapy. Tests the assigned strategy.
  * - received-treatment: therapy chosen in routine care, as in registries and real-world cohorts. Confounded by why each patient got it.
  * - measured-characteristic: a biomarker, subtype or immune response measured in the patients. Shows association, not benefit from treatment.
  * - observed-outcome: groups defined by an outcome seen later, such as pCR at surgery. Describes patients after the fact.
@@ -101,8 +101,8 @@ const numericInterval = interval(z.number()).refine(ci => ci.lower <= ci.upper, 
 const percentInterval = interval(percent).refine(ci => ci.lower >= 0 && ci.lower <= ci.upper, "Invalid percent interval");
 const probabilityInterval = interval(probability).refine(ci => ci.lower >= 0 && ci.lower <= ci.upper, "Invalid probability interval");
 
-const hypothesisTest = z.strictObject({
-  /** Omitted only when the publication gives a false discovery rate and no p-value. */
+const hypothesisTestFields = z.strictObject({
+  /** Omit when the publication reports a false discovery rate or evaluates non-inferiority using a confidence bound. */
   pValue: probability.optional(),
   /** Preserve the direction of a printed bound, such as P < 0.001 or P > 0.1. */
   relation: z.enum(["equal", "less-than", "greater-than"]).optional(),
@@ -119,7 +119,14 @@ const hypothesisTest = z.strictObject({
   margin: z.number().optional(),
   /** Scale of the non-inferiority or equivalence margin. */
   marginScale: z.enum(["percentage-points", "hazard-ratio", "odds-ratio", "risk-difference", "ratio", "difference"]).optional(),
-}).refine(t => t.pValue !== undefined || t.falseDiscoveryRate !== undefined, "A test needs a p-value or a false discovery rate");
+});
+const hasTestProbability = (test: z.infer<typeof hypothesisTestFields>) =>
+  test.pValue !== undefined || test.falseDiscoveryRate !== undefined;
+const hypothesisTest = hypothesisTestFields.refine(hasTestProbability, "A test needs a p-value or a false discovery rate");
+const intervalHypothesisTest = hypothesisTestFields.refine(
+  t => hasTestProbability(t) || (t.testType === "non-inferiority" && t.margin !== undefined && t.marginScale !== undefined),
+  "A test needs a p-value, a false discovery rate, or a scaled non-inferiority margin",
+);
 
 /** CTCAE grade range for adverse-event endpoints, e.g. grade 3 or higher is { minimum: 3 }. */
 const adverseEventGrade = z.strictObject({
@@ -489,6 +496,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("landmark-rate"),
     ...clinical,
+    hypothesisTest: intervalHypothesisTest.optional(),
     /** Fixed landmark time, or "time-not-stated" when the publication reports Kaplan-Meier survival "during follow-up" with no fixed time point. */
     landmark: z.union([
       z.strictObject({ value: z.number().positive(), unit: timeUnit }),
@@ -521,6 +529,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       .refine(g => g.proportion === undefined || !g.confidenceInterval || (g.confidenceInterval.upper <= 1), "A proportion takes proportion bounds")),
     difference: difference.optional(),
   })
+    .refine(r => !r.hypothesisTest || hasTestProbability(r.hypothesisTest) || r.difference?.confidenceInterval || r.difference?.confidenceBound,
+      "A non-inferiority margin without a p-value needs a confidence interval or bound on the difference")
     .refine(r => r.competingRisks === undefined || r.estimand === "cumulative-incidence", "Competing risks apply to a cumulative incidence")
     .refine(r => r.timeScale === undefined || (r.landmark !== "time-not-stated" && r.landmark.unit === "years"), "An attained age is a number of years")
     .refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
@@ -646,6 +656,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("continuous-summary"),
     ...clinical,
+    hypothesisTest: intervalHypothesisTest.optional(),
     measure: label,
     /** The measure's unit as printed: "percent", "mm3", "copies per mL", "points". */
     measureUnit: label.optional(),
@@ -672,6 +683,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     })
       .refine(d => d.value !== undefined || d.confidenceInterval, "A difference needs a value or an interval").optional(),
   })
+    .refine(r => !r.hypothesisTest || hasTestProbability(r.hypothesisTest) || r.difference?.confidenceInterval,
+      "A non-inferiority margin without a p-value needs a confidence interval on the difference")
     .refine(r => r.groups !== undefined || (r.groupBasis !== "single-group" && r.difference?.comparison !== undefined), "Provide group summaries or identify the groups contrasted in the stated difference")
     .refine(r => r.referenceGroup === undefined || r.groups?.some(g => g.group === r.referenceGroup), "Reference group must name one of the summary groups")
     .refine(r => r.groups?.every(g => !g.hypothesisTest || (r.referenceGroup !== undefined && g.group !== r.referenceGroup)) ?? true, "A per-group test needs a distinct reference group")

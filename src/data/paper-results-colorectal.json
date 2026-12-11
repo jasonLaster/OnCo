@@ -119074,7 +119074,7 @@
     "location": "Abstract",
     "text": "In the evaluation of 2-year recurrence-free survival, ctDNA-guided management was noninferior to standard management (93.5% and 92.4%, respectively; absolute difference, 1.1 percentage points; 95% CI, −4.1 to 6.2 [noninferiority margin, −8.5 percentage points])."
    },
-   "endpointDefinition": "Time from randomisation to confirmed recurrence or death from any cause; non-inferiority margin of -8.5 percentage points",
+   "endpointDefinition": "Time from randomisation to confirmed recurrence or death from any cause",
    "analysis": "primary",
    "analysisSet": "intention-to-treat",
    "difference": {
@@ -119093,6 +119093,11 @@
    "context": {
     "location": "Results",
     "text": "The median follow-up from randomization to database lock for analysis (October 15, 2021) was 37 months (37 months in the ctDNA-guided group and 38 months in the standard-management group)."
+   },
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": -8.5,
+    "marginScale": "percentage-points"
    }
   },
   {
@@ -119173,7 +119178,7 @@
    "analysisSet": "intention-to-treat",
    "measure": "Difference in the percentage of patients with recurrence within 2 years",
    "measureUnit": "percentage points",
-   "endpointDefinition": "Non-inferiority margin of 5 percentage points; the paper does not say which group is subtracted from which",
+   "endpointDefinition": "The report does not identify which group was subtracted in the absolute difference.",
    "context": {
     "location": "Statistical Analysis",
     "text": "The trial was powered to detect a noninferiority margin of 5 percentage points for the percentage of patients with recurrence within 2 years in a time-to-event analysis"
@@ -119191,6 +119196,11 @@
     "section": "full-text",
     "location": "Results",
     "text": "Noninferiority of ctDNA-guided management to standard management was confirmed in the intention-to-treat population for both 2-year recurrence-free survival (absolute difference, 1.1 percentage points; 95% CI, −4.1 to 6.2) and the percentage of patients with recurrence within 2 years in the time-to-event analysis (absolute difference, 0.7 percentage points; 95% CI, −4.3 to 5.7) (Figs. 2A, S2, S3, and S4)."
+   },
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": 5,
+    "marginScale": "percentage-points"
    }
   },
   {

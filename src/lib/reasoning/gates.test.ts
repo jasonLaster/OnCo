@@ -160,3 +160,23 @@ describe("graph rules", () => {
     expect(keys("adjuvant-avelumab-residual-without-io").some(k => k.endsWith("/post-randomization"))).toBe(false);
   });
 });
+
+describe("model inputs", () => {
+  it("gives every input a distinct id and points claim inputs at claims that exist", () => {
+    const ids = g.inputs.map(i => i.id);
+    expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
+    expect(g.inputs.filter(i => g.inputStanding(i).verdict === "missing-claim").map(i => i.id)).toEqual([]);
+  });
+
+  it("names a decision card only where the tool and card exist", () => {
+    const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
+    const tools = new Set(DECISION_TOOLS.map(t => t.id));
+    expect(g.inputs.filter(i => tools.has(i.use.split("#")[0]) && !cards.has(i.use)).map(i => i.id)).toEqual([]);
+  });
+
+  it("lets an open defeater on a result reach an input that uses its numbers", () => {
+    const s = g.inputStanding(g.inputs.find(i => i.id === "tnbc-card-capecitabine-os")!);
+    expect(s.verdict).toBe("contested");
+    expect(s.open.some(o => o.includes("create-x-subgroup-rates-have-no-time-point"))).toBe(true);
+  });
+});

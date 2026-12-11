@@ -62,6 +62,12 @@ Doubts on observational lines may stay open: that is what makes them observation
 - `npx tsx scripts/reasoning/report.ts`: every claim's standing (lines, independent cohorts, doubts by status).
   `--impact <result-id>`: the claims, defeaters and cards a change to that result moves.
 - `npx tsx scripts/reasoning/check-results.ts <file.json>`: validate extracted results before merging them.
+- `npx tsx scripts/reasoning/inputs.ts [use]`: the model-inputs scorecard. Each slice's `inputs.ts` lists the
+  numbers a decision card shows or a planning model needs, each resting on a claim, declared a judgment, or named as
+  unsourced. A claim input is `traceable` when the claim carries every value (or a `derivation` explains it) and
+  nothing beneath it is open, `contested` when a doubt or defeater is open (including one on any result that states
+  the value), and `unsourced-value` when the number on the card is not one the claim carries: usually a figure from a
+  different population or analysis than the claim's.
 
 ## Writing a claim
 

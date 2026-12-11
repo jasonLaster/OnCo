@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
 import {
-  ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ResultBindingSchema, type CitedResult,
+  ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { tnbcResidual } from "./tnbc-residual";
 
@@ -32,6 +32,7 @@ export const argumentData = {
   bindings: z.array(ResultBindingSchema).parse(slices.flatMap(s => s.bindings)),
   cohorts: z.array(CohortSchema).parse(slices.flatMap(s => s.cohorts)),
   consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
+  inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };
 
 let cached: ArgumentGraph | undefined;

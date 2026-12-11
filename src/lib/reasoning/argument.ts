@@ -145,12 +145,38 @@ export type Defeater = z.infer<typeof DefeaterSchema>;
 /** A page element that rests on claims: a decision-tool card, today. Lets a changed result name the cards it moves. */
 export const ConsumerSchema = z.strictObject({ tool: id, card: id, claims: z.array(id).min(1) });
 
+export const INPUT_BASES = ["claim", "judgment", "unsourced"] as const;
+
+/**
+ * A MODEL INPUT: one number a decision card shows or a planning model needs, and what it rests on. `claim`: a claim
+ * of the graph carries it, and each value must be one the claim may state, or the `derivation` says how it was
+ * reached (rounded, read off a curve, subtracted). `judgment`: a clinician's or modeller's choice, with its reason in
+ * `note`. `unsourced`: a number in use that nothing here supports, named so it can be found. The scorecard counts
+ * them; an input is only as strong as the claim under it.
+ */
+export const ModelInputSchema = z.strictObject({
+  id,
+  /** Where the number is used: a decision-tool card (`tool#card`) or a named planning model. */
+  use: z.string().min(1),
+  /** What the number is, in words a modeller would put on the input. */
+  label: z.string().min(1),
+  values: z.array(z.number()).default([]),
+  basis: z.enum(INPUT_BASES),
+  claim: id.optional(),
+  derivation: z.string().min(1).optional(),
+  note: z.string().min(1).optional(),
+}).refine(i => i.basis !== "claim" || i.claim !== undefined, "An input resting on a claim names the claim")
+  .refine(i => i.basis === "claim" || i.note !== undefined, "A judgment or an unsourced input says why in a note");
+export type ModelInput = z.infer<typeof ModelInputSchema>;
+export type ModelInputInput = z.input<typeof ModelInputSchema>;
+
 export type ArgumentData = {
   claims: Claim[];
   defeaters: Defeater[];
   bindings: ResultBinding[];
   cohorts: Cohort[];
   consumers: z.infer<typeof ConsumerSchema>[];
+  inputs?: ModelInput[];
 };
 
 export type CitedResult = { pmid: string; result: PaperResult };
@@ -175,8 +201,10 @@ export class ArgumentGraph {
   readonly cohorts = new Map<string, Cohort>();
   readonly defeaters: Defeater[];
   readonly consumers: ArgumentData["consumers"];
+  readonly inputs: ModelInput[];
 
   constructor(data: ArgumentData, readonly results: Map<string, CitedResult>) {
+    this.inputs = data.inputs ?? [];
     for (const c of data.claims) this.claims.set(c.id, c);
     for (const b of data.bindings) this.bindings.set(b.result, b);
     for (const c of data.cohorts) this.cohorts.set(c.id, c);
@@ -317,6 +345,36 @@ export class ArgumentGraph {
       inherited: count(inherited),
       assumption: claim.assumption !== undefined,
     };
+  }
+
+  /**
+   * How well a model input is carried. traceable: its claim exists, every value is one the claim may state (or is
+   * derived as stated), and nothing on the claim or its premises is open. contested: the same, but a doubt or a
+   * defeater is open. unsourced-value: a value the claim does not carry and no derivation explains. judgment and
+   * unsourced: as declared. missing-claim: the claim named does not exist.
+   */
+  inputStanding(input: ModelInput) {
+    if (input.basis !== "claim") return { verdict: input.basis, unsourcedValues: [] as number[], open: [] as string[] };
+    const claim = this.claims.get(input.claim!);
+    if (!claim) return { verdict: "missing-claim" as const, unsourcedValues: [] as number[], open: [] as string[] };
+    const ok = allowedNumbers(this, claim);
+    statementNumbers(claim.statement).forEach(n => ok.add(String(n)));
+    const unsourcedValues = input.values.filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f)));
+    const chain = [claim.id, ...this.premisesOf(claim.id)];
+    const open = chain.flatMap(c => [
+      ...this.doubts(this.claims.get(c)!).filter(d => d.status === "open").map(d => `${c}: ${d.statement}`),
+      ...this.defeatersOn(c).filter(d => d.status === "open").map(d => `${c}: defeater ${d.id}`),
+    ]);
+    // A defeater on a result that states one of the input's values reaches the input, cited by the claim or not.
+    const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+    for (const d of this.defeaters) {
+      if (d.status !== "open" || !("result" in d.target) || open.some(o => o.endsWith(`defeater ${d.id}`))) continue;
+      const r = this.results.get(d.target.result)?.result;
+      if (r && resultNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${d.target.result}: defeater ${d.id}`);
+    }
+    const verdict = unsourcedValues.length && !input.derivation ? "unsourced-value" as const
+      : open.length ? "contested" as const : "traceable" as const;
+    return { verdict, unsourcedValues, open };
   }
 
   /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards. */

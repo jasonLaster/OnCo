@@ -1,8 +1,9 @@
-import type { ClaimInput, Cohort, Defeater, ResultBindingInput } from "@/lib/reasoning/argument";
+import type { ClaimInput, Cohort, Defeater, ModelInputInput, ResultBindingInput } from "@/lib/reasoning/argument";
 import { bindings } from "./bindings";
 import { claims } from "./claims";
 import { cohorts } from "./cohorts";
 import { defeaters } from "./defeaters";
+import { inputs } from "./inputs";
 
 /**
  * PILOT SLICE: adjuvant treatment for triple-negative breast cancer with residual invasive disease after neoadjuvant
@@ -17,8 +18,10 @@ export const tnbcResidual: {
   bindings: ResultBindingInput[];
   cohorts: Cohort[];
   consumers: { tool: string; card: string; claims: string[] }[];
+  inputs: ModelInputInput[];
 } = {
   claims,
+  inputs,
   defeaters,
   bindings,
   cohorts,

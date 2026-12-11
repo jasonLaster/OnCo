@@ -16,6 +16,7 @@ const followUpPmids = new Set([
   "35422134", "42080884", "42890411", "37137444", "42315637",
   "40214032", "37404070", "42255253", "41037308", "39801657",
   "42752988", "40334149", "41757352", "41851476", "39255537",
+  "37399894", "41223345", "41311640", "41714267", "36367998",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -179,6 +180,21 @@ describe("prostate papers read in full", () => {
         source: expect.objectContaining({ location: expect.stringContaining("Supplementary Table 2") }),
       }),
     ]));
+  });
+
+  it("keeps the second MAGNITUDE analysis and nonestimable gene effects attributable", () => {
+    const first = byPmid("36952634");
+    const update = byPmid("37399894");
+    expect(update.trials).toContain("magnitude");
+    expect(update.cohortOverlap).toEqual([expect.objectContaining({ paperId: first.id, nPatients: 423 })]);
+    const chemo = update.reportedResults?.filter(r => "endpoint" in r && "subgroup" in r
+      && r.endpoint.toLowerCase().includes("time to initiation of cytotoxic chemotherapy")
+      && r.subgroup?.definition === "BRIP1 alteration");
+    expect(chemo).toEqual([expect.objectContaining({
+      kind: "observed-proportion",
+      groups: [expect.objectContaining({ numerator: 2, denominator: 4 }), expect.objectContaining({ numerator: 0, denominator: 4 })],
+      source: expect.objectContaining({ location: expect.stringContaining("Supplemental Table S5") }),
+    })]);
   });
 
   it("keeps routine-care hazards and specimen observations scoped to their analyses", () => {

@@ -316,13 +316,18 @@ function speaksFor(g: ArgumentGraph, situation: Situation, patient: Situation): 
   return DIMENSION_NAMES.every(d => !situation[d] || dimensionRelation(situation, patient, d) !== "differs");
 }
 
-/** The effect claims cited by either option that compare one option's interventions with the other's, for this patient. */
+/**
+ * The effect claims cited by either option that directly compare one option's interventions with the other's, for this
+ * patient. A claim resting only on `cross-trial` indirect lines (two separate trials sharing a common control, such as
+ * FLAURA2 and MARIPOSA against osimertinib, or ALEX and CROWN against crizotinib) is not head-to-head evidence.
+ */
 function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation): string[] {
   const ka = keySet(a.intervention), kb = keySet(b.intervention);
   const cited = [...new Set([a, b].flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(x => x.claim)))];
   return cited.filter(id => {
     const c = g.claims.get(id);
     if (!c || c.kind !== "effect" || !c.intervention.length || !speaksFor(g, c.situation, patient)) return false;
+    if (!c.evidence.some(l => l.direction === "supports" && l.result && l.inference !== "cross-trial")) return false;
     const ci = keySet(c.intervention), cc = keySet(c.comparator);
     return (ka !== "" && ci === ka && cc === kb) || (kb !== "" && ci === kb && cc === ka);
   });

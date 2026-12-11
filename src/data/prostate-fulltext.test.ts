@@ -243,16 +243,38 @@ describe("prostate papers read in full", () => {
 
     const rad51b = regulatoryResults?.filter(r => r.source.location?.includes("RAD51B"));
     expect(rad51b).toHaveLength(3);
+    const bothBoundsUnavailable = { lower: "not-estimable", upper: "not-estimable" };
     expect(rad51b).toContainEqual(expect.objectContaining({
       kind: "median-time-to-event",
       groups: [
-        expect.objectContaining({ n: 4, median: "not-estimable", confidenceInterval: expect.objectContaining({ upper: "not-estimable" }) }),
-        expect.objectContaining({ n: 5, median: "not-estimable", confidenceInterval: expect.objectContaining({ lower: "not-estimable" }) }),
+        expect.objectContaining({ n: 4, median: "not-estimable", confidenceInterval: expect.objectContaining(bothBoundsUnavailable) }),
+        expect.objectContaining({ n: 5, median: "not-estimable", confidenceInterval: expect.objectContaining(bothBoundsUnavailable) }),
       ],
     }));
     expect(rad51b?.every(r => r.kind === "median-time-to-event")).toBe(true);
     const result = regulatoryResults?.[0];
     expect(PaperResultSchema.safeParse({ ...result, source: { ...result?.source, url: "file:///tmp/report.pdf" } }).success).toBe(false);
+  });
+
+  it("accepts a nonestimable lower bound only on a median time-to-event interval", () => {
+    const results = byPmid("41057655").reportedResults;
+    const survival = results?.find(r =>
+      r.kind === "median-time-to-event" && r.endpoint === "Overall survival" && r.subgroup?.definition === "Single CDK12 alteration",
+    );
+    if (survival?.kind !== "median-time-to-event") throw new Error("Expected the EMA CDK12 survival comparison");
+
+    const [niraparib, placebo] = survival.groups;
+    expect(placebo.confidenceInterval).toEqual({ levelPercent: 95, lower: 25.63, upper: 43.73 });
+    const lowerUnavailable = { levelPercent: 95, lower: "not-estimable", upper: 43.73 };
+    expect(PaperResultSchema.safeParse({
+      ...survival, groups: [niraparib, { ...placebo, confidenceInterval: lowerUnavailable }],
+    }).success).toBe(true);
+
+    const hazardRatio = results?.find(r =>
+      r.kind === "relative-effect" && r.endpoint === "Overall survival" && r.subgroup?.definition === "Single CDK12 alteration",
+    );
+    expect(hazardRatio?.kind).toBe("relative-effect");
+    expect(PaperResultSchema.safeParse({ ...hazardRatio, confidenceInterval: lowerUnavailable }).success).toBe(false);
   });
 
   it("keeps two MIRAGE interaction bounds without turning them into exact p-values", () => {
@@ -282,8 +304,9 @@ describe("prostate papers read in full", () => {
       { endpoint: "Objective response", estimate: 2.13 },
       { endpoint: "Objective response", estimate: 1.86 },
     ]);
-    expect(risks("41057655")).toHaveLength(6);
-    expect(risks("41057655")).toContainEqual(expect.objectContaining({
+    const amplitudeJournalRatios = risks("41057655")?.filter(r => r.source.location?.startsWith("Extended Data Table 3"));
+    expect(amplitudeJournalRatios).toHaveLength(6);
+    expect(amplitudeJournalRatios).toContainEqual(expect.objectContaining({
       endpoint: "Objective response", estimate: 0.97,
       confidenceInterval: { levelPercent: 95, lower: 0.83, upper: 1.15 },
     }));

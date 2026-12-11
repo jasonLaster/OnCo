@@ -30308,24 +30308,23 @@
    "kind": "model-discrimination",
    "model": "Deep learning detector trained on the pooled international cohort (resections)",
    "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
-   "evaluationPopulation": "1557 endoscopic biopsy patients",
+   "evaluationPopulation": "Endoscopic biopsy external test set of 1531 patients",
    "evaluationUnit": "patient",
    "auroc": 0.78,
    "validation": "external",
    "source": {
     "section": "full-text",
-    "location": "Results, biopsies",
-    "text": "We acquired endoscopic biopsy samples from n=1557 patients in the YCR-BCIP-BIOPSY study and tested the resection-trained classifier (experiment #5 in Table S6). We found that AUROC was reduced to 0.78 [0.75, 0.81] (Suppl. Figure 12b) in this experiment."
+    "location": "Supplementary Table 5, experiment #5, p. 1416.e10",
+    "text": "#5 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-BIOPSY (test set n = 1531, 14% dMMR)\nAUROC: 0.78 (0.75–0.81)\nAUPRC: 0.37 (0.32–0.43)\nSensitivity: 99%, specificity: 19%\nSensitivity: 98%, specificity: 20%\nSensitivity: 95%, specificity: 25%"
    },
    "confidenceInterval": {
     "lower": 0.75,
     "upper": 0.81
    },
-   "n": 1557,
-   "sourceConflict": {
-    "location": "Methods, cohorts",
-    "text": "For an additional exploratory analysis, we also acquired a non-overlapping set of n=1531 patients from YCR-BCIP with endoscopic biopsy samples (YCR-BCIP-BIOPSY, Suppl. Figure 6).",
-    "note": "Methods and the cross-validation give 1531 biopsy patients; the external test gives 1557."
+   "n": 1531,
+   "context": {
+    "location": "Results, biopsies: patients whose samples were acquired",
+    "text": "We acquired endoscopic biopsy samples from n=1557 patients in the YCR-BCIP-BIOPSY study and tested the resection-trained classifier (experiment #5 in Table S6). We found that AUROC was reduced to 0.78 [0.75, 0.81] (Suppl. Figure 12b) in this experiment."
    }
   },
   {
@@ -30987,6 +30986,515 @@
     "section": "full-text",
     "location": "Results, colour normalisation",
     "text": "This slight increase in AUROC translated into a higher specificity at predefined sensitivity levels, reaching 58% specificity at 99% sensitivity (Table S5)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on the pooled international cohort",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "International cohort, 6406 patients, three-fold cross-validation",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.63,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.65
+   },
+   "validation": "cross-validated",
+   "n": 6406,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #2, p. 1416.e10",
+    "text": "#2 3-fold cross-validation on full international cohort (Total N = 6406, 12% MSI or\ndMMR)\nAUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.59–0.65)\nSensitivity: 99%, specificity: 38%\nSensitivity: 98%, specificity: 48%\nSensitivity: 95%, specificity: 67%"
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "International cohort, 6406 patients, three-fold cross-validation, colour-normalised",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.63,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.66
+   },
+   "validation": "cross-validated",
+   "n": 6406,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #2N, p. 1416.e10",
+    "text": "#2 3-fold cross-validation on full international cohort (Total N = 6406, 12% MSI or\ndMMR)\nAUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.59–0.65)\nSensitivity: 99%, specificity: 38%\nSensitivity: 98%, specificity: 48%\nSensitivity: 95%, specificity: 67%\n#2N 3-fold cross-validation on full international cohort (with color normalization) AUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.61–0.66)\nSensitivity: 99%, specificity: 57%\nSensitivity: 98%, specificity: 78%\nSensitivity: 95%, specificity: 83%"
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on 5500 international cohort patients",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "906 patients set aside from the international cohort",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.59,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.63
+   },
+   "validation": "held-out",
+   "n": 906,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #3, p. 1416.e10",
+    "text": "#3 Train on n = 5500 international patients\nTest on n = 906 international patients (Test set 12% MSI or dMMR, last part of\nlearning curve)\nAUROC: 0.92 (0.90–0.93)\nAUPRC: 0.59 (0.49–0.63)\nSensitivity: 99%, specificity: 49%\nSensitivity: 98%, specificity: 52%\nSensitivity: 95%, specificity: 68%"
+   },
+   "context": {
+    "location": "Results: no-skill baseline in this test set",
+    "text": "The top performance was achieved by training on 5500 patients and testing on the fixed test set of n=906 patients, with an AUROC of 0.92 [0.90, 0.93] (compared to a baseline of 0.5 by a random model, Figure 1c), an AUPRC of 0.59 [0.49, 0.63] (compared to a baseline of 0.12 in a random model, Suppl. Figure 7, experiment #3 in Table S5)"
+   },
+   "sourceConflict": {
+    "location": "Publisher version, Results, p. 1409",
+    "text": "an AUPRC of 0.59 (0.4–\n0.63)",
+    "note": "The publisher's Results print 0.4 as the lower bound. Supplementary Table 5 and the author manuscript print 0.49."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on the pooled international cohort",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "External population-based cohort of 771 surgical resections (Yorkshire)",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.79,
+   "confidenceInterval": {
+    "lower": 0.74,
+    "upper": 0.86
+   },
+   "validation": "external",
+   "n": 771,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%"
+   },
+   "context": {
+    "location": "Results: no-skill baseline in this cohort",
+    "text": "Because the target feature MSI and dMMR are unbalanced in real-world populations such as YCR-BCIP-RESECT, we also assessed the precision-recall-characteristics of this test, demonstrating a very high AUPRC of 0.79 [0.74, 0.86], compared to the baseline AUPRC of 0.14 of the null model in this cohort."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "External population-based cohort of 771 surgical resections (Yorkshire), colour-normalised",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.85,
+   "confidenceInterval": {
+    "lower": 0.829,
+    "upper": 0.9
+   },
+   "validation": "external",
+   "n": 771,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4N, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%\n#4N Train on the full international cohort (model ID: AWAMMGTGLNAF)\nExternal test on YCR-BCIP-RESECT (with color normalization)\nAUROC: 0.96 (0.93–0.98)\nAUPRC: 0.85 (0.829–0.90)\nSensitivity: 99%, specificity: 58%\nSensitivity: 98%, specificity: 79%\nSensitivity: 95%, specificity: 86%"
+   },
+   "context": {
+    "location": "Results: no-skill baseline in this cohort",
+    "text": "Because the target feature MSI and dMMR are unbalanced in real-world populations such as YCR-BCIP-RESECT, we also assessed the precision-recall-characteristics of this test, demonstrating a very high AUPRC of 0.79 [0.74, 0.86], compared to the baseline AUPRC of 0.14 of the null model in this cohort."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on the pooled international cohort (resections)",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "Endoscopic biopsy external test set of 1531 patients",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.37,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 0.43
+   },
+   "validation": "external",
+   "n": 1531,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #5, p. 1416.e10",
+    "text": "#5 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-BIOPSY (test set n = 1531, 14% dMMR)\nAUROC: 0.78 (0.75–0.81)\nAUPRC: 0.37 (0.32–0.43)\nSensitivity: 99%, specificity: 19%\nSensitivity: 98%, specificity: 20%\nSensitivity: 95%, specificity: 25%"
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Deep learning detector trained on biopsies",
+   "predictionTask": "Mismatch repair deficiency or microsatellite instability from a routine haematoxylin and eosin slide",
+   "evaluationPopulation": "1531 endoscopic biopsy patients, three-fold cross-validation",
+   "evaluationUnit": "patient",
+   "metric": "auprc",
+   "auprc": 0.58,
+   "confidenceInterval": {
+    "lower": 0.56,
+    "upper": 0.61
+   },
+   "validation": "cross-validated",
+   "n": 1531,
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #6, p. 1416.e10",
+    "text": "#6 3-fold cross-validation on YCR-BCIP-BIOPSY (Concatenate test partitions, total\nn = 1531, 14% dMMR)\nAUROC: 0.89 (0.88–0.91])\nAUPRC: 0.58 (0.56–0.61)\nSensitivity: 99%, specificity: 35%\nSensitivity: 98%, specificity: 38%\nSensitivity: 95%, specificity: 56%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "International cohort, cross-validation, at a threshold set for 98% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 48
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #2, p. 1416.e10",
+    "text": "#2 3-fold cross-validation on full international cohort (Total N = 6406, 12% MSI or\ndMMR)\nAUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.59–0.65)\nSensitivity: 99%, specificity: 38%\nSensitivity: 98%, specificity: 48%\nSensitivity: 95%, specificity: 67%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "International cohort, cross-validation, colour-normalised, at a threshold set for 98% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 78
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #2N, p. 1416.e10",
+    "text": "#2 3-fold cross-validation on full international cohort (Total N = 6406, 12% MSI or\ndMMR)\nAUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.59–0.65)\nSensitivity: 99%, specificity: 38%\nSensitivity: 98%, specificity: 48%\nSensitivity: 95%, specificity: 67%\n#2N 3-fold cross-validation on full international cohort (with color normalization) AUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.61–0.66)\nSensitivity: 99%, specificity: 57%\nSensitivity: 98%, specificity: 78%\nSensitivity: 95%, specificity: 83%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "International cohort, cross-validation, colour-normalised, at a threshold set for 95% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 83
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #2N, p. 1416.e10",
+    "text": "#2 3-fold cross-validation on full international cohort (Total N = 6406, 12% MSI or\ndMMR)\nAUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.59–0.65)\nSensitivity: 99%, specificity: 38%\nSensitivity: 98%, specificity: 48%\nSensitivity: 95%, specificity: 67%\n#2N 3-fold cross-validation on full international cohort (with color normalization) AUROC: 0.92 (0.91–0.93)\nAUPRC: 0.63 (0.61–0.66)\nSensitivity: 99%, specificity: 57%\nSensitivity: 98%, specificity: 78%\nSensitivity: 95%, specificity: 83%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on 5500 international cohort patients",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "906 patients set aside from the international cohort, at a threshold set for 99% sensitivity",
+   "validation": "held-out",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 99
+    },
+    {
+     "measure": "specificity",
+     "percent": 49
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #3, p. 1416.e10",
+    "text": "#3 Train on n = 5500 international patients\nTest on n = 906 international patients (Test set 12% MSI or dMMR, last part of\nlearning curve)\nAUROC: 0.92 (0.90–0.93)\nAUPRC: 0.59 (0.49–0.63)\nSensitivity: 99%, specificity: 49%\nSensitivity: 98%, specificity: 52%\nSensitivity: 95%, specificity: 68%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on 5500 international cohort patients",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "906 patients set aside from the international cohort, at a threshold set for 95% sensitivity",
+   "validation": "held-out",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 68
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #3, p. 1416.e10",
+    "text": "#3 Train on n = 5500 international patients\nTest on n = 906 international patients (Test set 12% MSI or dMMR, last part of\nlearning curve)\nAUROC: 0.92 (0.90–0.93)\nAUPRC: 0.59 (0.49–0.63)\nSensitivity: 99%, specificity: 49%\nSensitivity: 98%, specificity: 52%\nSensitivity: 95%, specificity: 68%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "External population-based cohort of 771 surgical resections (Yorkshire), at a threshold set for 99% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 99
+    },
+    {
+     "measure": "specificity",
+     "percent": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "External population-based cohort of 771 surgical resections (Yorkshire), at a threshold set for 98% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 66
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "External population-based cohort of 771 surgical resections (Yorkshire), at a threshold set for 95% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 74
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "External population-based cohort of 771 surgical resections (Yorkshire), colour-normalised, at a threshold set for 98% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 79
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4N, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%\n#4N Train on the full international cohort (model ID: AWAMMGTGLNAF)\nExternal test on YCR-BCIP-RESECT (with color normalization)\nAUROC: 0.96 (0.93–0.98)\nAUPRC: 0.85 (0.829–0.90)\nSensitivity: 99%, specificity: 58%\nSensitivity: 98%, specificity: 79%\nSensitivity: 95%, specificity: 86%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort, colour-normalised",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "External population-based cohort of 771 surgical resections (Yorkshire), colour-normalised, at a threshold set for 95% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #4N, p. 1416.e10",
+    "text": "#4 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-RESECT (test set n = 771, 14% dMMR)\nAUROC: 0.95 (0.92–0.96)\nAUPRC: 0.79 (0.74–0.86)\nSensitivity: 99%, specificity: 51%\nSensitivity: 98%, specificity: 66%\nSensitivity: 95%, specificity: 74%\n#4N Train on the full international cohort (model ID: AWAMMGTGLNAF)\nExternal test on YCR-BCIP-RESECT (with color normalization)\nAUROC: 0.96 (0.93–0.98)\nAUPRC: 0.85 (0.829–0.90)\nSensitivity: 99%, specificity: 58%\nSensitivity: 98%, specificity: 79%\nSensitivity: 95%, specificity: 86%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort (resections)",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "Endoscopic biopsy external test set of 1531 patients, at a threshold set for 99% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 99
+    },
+    {
+     "measure": "specificity",
+     "percent": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #5, p. 1416.e10",
+    "text": "#5 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-BIOPSY (test set n = 1531, 14% dMMR)\nAUROC: 0.78 (0.75–0.81)\nAUPRC: 0.37 (0.32–0.43)\nSensitivity: 99%, specificity: 19%\nSensitivity: 98%, specificity: 20%\nSensitivity: 95%, specificity: 25%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort (resections)",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "Endoscopic biopsy external test set of 1531 patients, at a threshold set for 98% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #5, p. 1416.e10",
+    "text": "#5 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-BIOPSY (test set n = 1531, 14% dMMR)\nAUROC: 0.78 (0.75–0.81)\nAUPRC: 0.37 (0.32–0.43)\nSensitivity: 99%, specificity: 19%\nSensitivity: 98%, specificity: 20%\nSensitivity: 95%, specificity: 25%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on the pooled international cohort (resections)",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "Endoscopic biopsy external test set of 1531 patients, at a threshold set for 95% sensitivity",
+   "validation": "external",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #5, p. 1416.e10",
+    "text": "#5 Train on the full international cohort (N = 6406, 12% MSI or dMMR, model ID:\nHLVDDREQHWQK)\nExternal test on YCR-BCIP-BIOPSY (test set n = 1531, 14% dMMR)\nAUROC: 0.78 (0.75–0.81)\nAUPRC: 0.37 (0.32–0.43)\nSensitivity: 99%, specificity: 19%\nSensitivity: 98%, specificity: 20%\nSensitivity: 95%, specificity: 25%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on biopsies",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "1531 endoscopic biopsy patients, three-fold cross-validation, at a threshold set for 99% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 99
+    },
+    {
+     "measure": "specificity",
+     "percent": 35
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #6, p. 1416.e10",
+    "text": "#6 3-fold cross-validation on YCR-BCIP-BIOPSY (Concatenate test partitions, total\nn = 1531, 14% dMMR)\nAUROC: 0.89 (0.88–0.91])\nAUPRC: 0.58 (0.56–0.61)\nSensitivity: 99%, specificity: 35%\nSensitivity: 98%, specificity: 38%\nSensitivity: 95%, specificity: 56%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on biopsies",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "1531 endoscopic biopsy patients, three-fold cross-validation, at a threshold set for 98% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 98
+    },
+    {
+     "measure": "specificity",
+     "percent": 38
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #6, p. 1416.e10",
+    "text": "#6 3-fold cross-validation on YCR-BCIP-BIOPSY (Concatenate test partitions, total\nn = 1531, 14% dMMR)\nAUROC: 0.89 (0.88–0.91])\nAUPRC: 0.58 (0.56–0.61)\nSensitivity: 99%, specificity: 35%\nSensitivity: 98%, specificity: 38%\nSensitivity: 95%, specificity: 56%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Deep learning detector trained on biopsies",
+   "referenceStandard": "Immunohistochemistry for mismatch repair proteins, or genetic microsatellite instability testing",
+   "population": "1531 endoscopic biopsy patients, three-fold cross-validation, at a threshold set for 95% sensitivity",
+   "validation": "cross-validated",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 95
+    },
+    {
+     "measure": "specificity",
+     "percent": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 5, experiment #6, p. 1416.e10",
+    "text": "#6 3-fold cross-validation on YCR-BCIP-BIOPSY (Concatenate test partitions, total\nn = 1531, 14% dMMR)\nAUROC: 0.89 (0.88–0.91])\nAUPRC: 0.58 (0.56–0.61)\nSensitivity: 99%, specificity: 35%\nSensitivity: 98%, specificity: 38%\nSensitivity: 95%, specificity: 56%"
    }
   }
  ],
@@ -73538,11 +74046,6 @@
     "section": "full-text",
     "location": "Results",
     "text": "The recurrence rate within the 6-month intervals of follow-up peaked during month 6 to month 12 at 6.4% (1993 of 31 373)"
-   },
-   "sourceConflict": {
-    "location": "Methods, study design",
-    "text": "The primary objective of this analysis was to determine the time after randomization at which the incidence rate of CC-related relapse dropped below a predefined threshold of 1%, interpreted as an operational definition of cure.",
-    "note": "The methods give a 1% threshold; the abstract and discussion give 0.5%."
    }
   },
   {

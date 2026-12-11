@@ -124,6 +124,18 @@ export const targetedClaims: ClaimInput[] = [
     ],
   },
   {
+    id: "nsclc-osimertinib-safety-update",
+    statement: "ADAURA reported a safety profile consistent with its primary analysis, with one new serious event since the previous cutoff, a case of coronavirus pneumonia judged unrelated to treatment.",
+    kind: "safety",
+    situation: EGFR_RESECTED,
+    outcome: { endpoint: "adverse-event" },
+    intervention: ["osimertinib"],
+    evidence: [
+      { result: "adaura-new-serious-ae-2023", direction: "supports", inference: "rate-description",
+        applicability: { intervention: "The abstract does not identify the treatment arm. This update gives neither the cumulative incidence nor a comparison of toxicity with placebo." } },
+    ],
+  },
+  {
     id: "nsclc-alectinib-dfs-alk",
     statement: "After resection of ALK-positive stage IB to IIIA disease, two years of alectinib lengthened disease-free survival against four cycles of platinum-based chemotherapy (hazard ratio 0.24, 95% CI 0.13 to 0.43; 93.6% against 63.7% disease-free at 2 years), with overall survival data immature.",
     kind: "effect",
@@ -136,6 +148,21 @@ export const targetedClaims: ClaimInput[] = [
         overlapNote: "The landmark rates behind the same hazard ratio." },
       { result: "alina-dfs-hr-stage-ii-iiia", direction: "supports", inference: "randomized-subgroup", applicability: {},
         overlapNote: "The first population in the hierarchical test, inside the intention-to-treat population: the same result for most of the same people." },
+    ],
+  },
+  {
+    id: "nsclc-alectinib-discontinuation",
+    statement: "In ALINA, 5% of patients receiving alectinib and 13% receiving chemotherapy stopped treatment because of adverse events.",
+    kind: "safety",
+    situation: ALK_RESECTED,
+    outcome: { endpoint: "treatment-discontinuation" },
+    intervention: ["alectinib"],
+    // The safety publication is cited in the ALINA search but has no paper record in the corpus.
+    evidence: [
+      { quote: { label: "ALINA safety and quality-of-life report (PMID 42636834), abstract", url: "https://europepmc.org/article/MED/42636834",
+          text: "There were fewer discontinuations due to adverse events with alectinib (seven [5%]) versus chemotherapy (15 [13%]).",
+          checkedOn: "2026-12-11" },
+        direction: "supports", inference: "rate-description" },
     ],
   },
 ];

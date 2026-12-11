@@ -725,6 +725,28 @@
     "section": "abstract",
     "text": "In the overall population (patients with stage IB to IIIA disease), the 5-year overall survival was 88% in the osimertinib group and 78% in the placebo group (overall hazard ratio for death, 0.49; 95.03% CI, 0.34 to 0.70; P<0.001)."
    }
+  },
+  {
+   "kind": "event-count",
+   "id": "adaura-new-serious-ae-2023",
+   "cohort": "adaura-itt",
+   "endpoint": "New serious adverse events reported after the previous data cutoff",
+   "endpointType": "safety",
+   "population": "ADAURA participants across both groups, treatment arm of the event unspecified",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "ADAURA, both arms combined",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "One new serious adverse event, pneumonia related to coronavirus disease 2019, was reported after the previously published data-cutoff date (the event was not considered by the investigator to be related to the trial regimen, and the patient fully recovered)."
+   },
+   "context": {
+    "text": "Adjuvant osimertinib had a safety profile consistent with that in the primary analysis."
+   }
   }
  ],
  "42732874": [
@@ -1948,6 +1970,38 @@
     "section": "abstract",
     "text": "At the first prespecified interim analysis, the hazard ratio for death was 0.57 (99.67% CI, 0.30 to 1.07) and did not meet the criterion for significance."
    }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "checkmate-816-grade-3-4-trae-2022",
+   "cohort": "checkmate-816-safety",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "CheckMate 816 treated patients with resectable stage IB to IIIA NSCLC",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "Neoadjuvant treatment safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus chemotherapy",
+     "percent": 33.5
+    },
+    {
+     "group": "Chemotherapy alone",
+     "percent": 36.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 treatment-related adverse events occurred in 33.5% of the patients in the nivolumab-plus-chemotherapy group and in 36.9% of those in the chemotherapy-alone group."
+   },
+   "context": {
+    "text": "Safety was assessed in all treated patients."
+   }
   }
  ],
  "40454642": [
@@ -2437,6 +2491,35 @@
    },
    "context": {
     "text": "Data from 62 patients with documented EGFR or ALK alterations were excluded from the efficacy analyses in the modified intention-to-treat population."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "aegean-max-grade-3-4-ae-2023",
+   "cohort": "aegean-safety",
+   "endpoint": "Adverse events of maximum grade 3 or 4",
+   "endpointType": "safety",
+   "population": "AEGEAN safety population with resectable stage II to IIIB (N2) NSCLC",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "Perioperative trial at the first interim efficacy report",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Durvalumab group",
+     "percent": 42.4
+    },
+    {
+     "group": "Placebo group",
+     "percent": 43.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of maximum grade 3 or 4 occurred in 42.4% of patients with durvalumab and in 43.2% with placebo."
    }
   }
  ],

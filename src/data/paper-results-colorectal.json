@@ -5719,6 +5719,849 @@
    }
   }
  ],
+ "28873161": [
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Completed the screening process",
+   "endpointType": "clinical",
+   "endpointDefinition": "Within 3 years: colonoscopy done, or a normal FIT repeated every year, or an abnormal FIT followed by timely colonoscopy, with treatment evaluation if cancer was found",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 671,
+     "denominator": 2400,
+     "confidenceInterval": {
+      "lower": 26.2,
+      "upper": 29.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 922,
+     "denominator": 2400,
+     "confidenceInterval": {
+      "lower": 36.5,
+      "upper": 40.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care",
+     "numerator": 128,
+     "denominator": 1199,
+     "confidenceInterval": {
+      "lower": 9.1,
+      "upper": 12.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Completed screening process, No. | 671 | 922 | 128 ⏎ Screening process completion rates | 28.0 (26.2–29.8) | 38.4 (36.5–40.4) | 10.7 (9.1–12.6)"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": " | FIT Outreach, % (95% CI) (n = 2400) | Colonoscopy Outreach, % (95% CI) (n = 2400) | Usual Care, % (95% CI) (n = 1199)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed the screening process",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 38.4
+    },
+    {
+     "group": "Usual care",
+     "percent": 10.7
+    }
+   ],
+   "difference": {
+    "percentagePoints": 27.7,
+    "confidenceInterval": {
+     "lower": 25.1,
+     "upper": 30.4,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "Screening process completion was achieved in 38.4% (95% CI, 36.5% to 40.4%) of participants in the colonoscopy outreach group, 28.0% (95% CI, 26.2% to 29.8%) in the FIT outreach group, and 10.7% (95% CI, 9.1% to 12.6%) in the usual care group (Table 2). Compared with the usual care group, screening process completion was 27.7% (95% CI, 25.1% to 30.4%) higher in the colonoscopy outreach group and 17.3% (95% CI, 14.8% to 19.8%) higher in the FIT outreach group and 10.4% (95% CI, 7.8% to 13.1%) higher for the colonoscopy outreach group compared with the FIT outreach group (P < .001 for all comparisons)."
+   },
+   "endpointDefinition": "Within 3 years: colonoscopy done, or a normal FIT repeated every year, or an abnormal FIT followed by timely colonoscopy, with treatment evaluation if cancer was found",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "The Pearson χ2 test was used to compare screening process completion"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed the screening process",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "percent": 28
+    },
+    {
+     "group": "Usual care",
+     "percent": 10.7
+    }
+   ],
+   "difference": {
+    "percentagePoints": 17.3,
+    "confidenceInterval": {
+     "lower": 14.8,
+     "upper": 19.8,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "Screening process completion was achieved in 38.4% (95% CI, 36.5% to 40.4%) of participants in the colonoscopy outreach group, 28.0% (95% CI, 26.2% to 29.8%) in the FIT outreach group, and 10.7% (95% CI, 9.1% to 12.6%) in the usual care group (Table 2). Compared with the usual care group, screening process completion was 27.7% (95% CI, 25.1% to 30.4%) higher in the colonoscopy outreach group and 17.3% (95% CI, 14.8% to 19.8%) higher in the FIT outreach group and 10.4% (95% CI, 7.8% to 13.1%) higher for the colonoscopy outreach group compared with the FIT outreach group (P < .001 for all comparisons)."
+   },
+   "endpointDefinition": "Within 3 years: colonoscopy done, or a normal FIT repeated every year, or an abnormal FIT followed by timely colonoscopy, with treatment evaluation if cancer was found",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "The Pearson χ2 test was used to compare screening process completion"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed the screening process",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 38.4
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 28
+    }
+   ],
+   "difference": {
+    "percentagePoints": 10.4,
+    "confidenceInterval": {
+     "lower": 7.8,
+     "upper": 13.1,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "Screening process completion was achieved in 38.4% (95% CI, 36.5% to 40.4%) of participants in the colonoscopy outreach group, 28.0% (95% CI, 26.2% to 29.8%) in the FIT outreach group, and 10.7% (95% CI, 9.1% to 12.6%) in the usual care group (Table 2). Compared with the usual care group, screening process completion was 27.7% (95% CI, 25.1% to 30.4%) higher in the colonoscopy outreach group and 17.3% (95% CI, 14.8% to 19.8%) higher in the FIT outreach group and 10.4% (95% CI, 7.8% to 13.1%) higher for the colonoscopy outreach group compared with the FIT outreach group (P < .001 for all comparisons)."
+   },
+   "endpointDefinition": "Within 3 years: colonoscopy done, or a normal FIT repeated every year, or an abnormal FIT followed by timely colonoscopy, with treatment evaluation if cancer was found",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "The Pearson χ2 test was used to compare screening process completion"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Any polyp",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 168,
+     "denominator": 2400
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 504,
+     "denominator": 2400
+    },
+    {
+     "group": "Usual care",
+     "numerator": 64,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Any polyp | 168 (7.0) | 504 (21.0) | 64 (5.3)"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Any adenoma",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 128,
+     "denominator": 2400
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 344,
+     "denominator": 2400
+    },
+    {
+     "group": "Usual care",
+     "numerator": 48,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Any adenoma | 128 (5.3) | 344 (14.3) | 48 (4.0)"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Advanced neoplasia",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 49,
+     "denominator": 2400
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 105,
+     "denominator": 2400
+    },
+    {
+     "group": "Usual care",
+     "numerator": 16,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Advanced neoplasiaa | 49 (2.0) | 105 (4.4) | 16 (1.3)"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Advanced adenoma",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 42,
+     "denominator": 2400
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 95,
+     "denominator": 2400
+    },
+    {
+     "group": "Usual care",
+     "numerator": 13,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Advanced adenomaa | 42 (1.7) | 95 (4.0) | 13 (1.1)"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Colorectal cancer",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 7,
+     "denominator": 2400
+    },
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 10,
+     "denominator": 2400
+    },
+    {
+     "group": "Usual care",
+     "numerator": 3,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "text": "Colorectal cancer | 7 (0.3) | 10 (0.4) | 3 (0.2)"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Adenoma detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 14.3
+    },
+    {
+     "group": "Usual care",
+     "percent": 4
+    }
+   ],
+   "difference": {
+    "percentagePoints": 10.3,
+    "confidenceInterval": {
+     "lower": 9.5,
+     "upper": 12.1,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Compared with the usual care group, detection rates were 10.3% (95%CI, 9.5% to 12.1%) higher for adenoma and 3.1%(95%CI, 2.0% to 4.1%) higher for advanced neoplasia in the colonoscopy outreach group(P < .001 for both) and 1.3%(95%CI, −0.1% to 2.8%) higher for adenoma and 0.7%(95%CI, −0.2% to 1.6%) higher for advanced neoplasia in the FIT outreach group (P = .08 and P = .13, respectively)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Adenomas were detected in 344 participants (14.3%)in the colonoscopy outreach group, 128 (5.3%) in the FIT outreach group, and 48 (4.0%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Adenoma detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "percent": 5.3
+    },
+    {
+     "group": "Usual care",
+     "percent": 4
+    }
+   ],
+   "difference": {
+    "percentagePoints": 1.3,
+    "confidenceInterval": {
+     "lower": -0.1,
+     "upper": 2.8,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Compared with the usual care group, detection rates were 10.3% (95%CI, 9.5% to 12.1%) higher for adenoma and 3.1%(95%CI, 2.0% to 4.1%) higher for advanced neoplasia in the colonoscopy outreach group(P < .001 for both) and 1.3%(95%CI, −0.1% to 2.8%) higher for adenoma and 0.7%(95%CI, −0.2% to 1.6%) higher for advanced neoplasia in the FIT outreach group (P = .08 and P = .13, respectively)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Adenomas were detected in 344 participants (14.3%)in the colonoscopy outreach group, 128 (5.3%) in the FIT outreach group, and 48 (4.0%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Advanced neoplasia detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 4.4
+    },
+    {
+     "group": "Usual care",
+     "percent": 1.3
+    }
+   ],
+   "difference": {
+    "percentagePoints": 3.1,
+    "confidenceInterval": {
+     "lower": 2,
+     "upper": 4.1,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Compared with the usual care group, detection rates were 10.3% (95%CI, 9.5% to 12.1%) higher for adenoma and 3.1%(95%CI, 2.0% to 4.1%) higher for advanced neoplasia in the colonoscopy outreach group(P < .001 for both) and 1.3%(95%CI, −0.1% to 2.8%) higher for adenoma and 0.7%(95%CI, −0.2% to 1.6%) higher for advanced neoplasia in the FIT outreach group (P = .08 and P = .13, respectively)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Advanced neoplasia was detected in 105 participants (4.4%)in the colonoscopy outreach group, 49 (2.0%)in the FIT outreach group, and 16 (1.3%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Advanced neoplasia detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "percent": 2
+    },
+    {
+     "group": "Usual care",
+     "percent": 1.3
+    }
+   ],
+   "difference": {
+    "percentagePoints": 0.7,
+    "confidenceInterval": {
+     "lower": -0.2,
+     "upper": 1.6,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Compared with the usual care group, detection rates were 10.3% (95%CI, 9.5% to 12.1%) higher for adenoma and 3.1%(95%CI, 2.0% to 4.1%) higher for advanced neoplasia in the colonoscopy outreach group(P < .001 for both) and 1.3%(95%CI, −0.1% to 2.8%) higher for adenoma and 0.7%(95%CI, −0.2% to 1.6%) higher for advanced neoplasia in the FIT outreach group (P = .08 and P = .13, respectively)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Advanced neoplasia was detected in 105 participants (4.4%)in the colonoscopy outreach group, 49 (2.0%)in the FIT outreach group, and 16 (1.3%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Adenoma detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 14.3
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 5.3
+    }
+   ],
+   "difference": {
+    "percentagePoints": 9,
+    "confidenceInterval": {
+     "lower": 7.3,
+     "upper": 10.7,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "The differences between outreach groups were 9.0%(95%CI, 7.3% to 10.7%) for adenoma and 2.4% (95% CI, 1.3% to 3.3%) for advanced neoplasia (P < .001 for both)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Adenomas were detected in 344 participants (14.3%)in the colonoscopy outreach group, 128 (5.3%) in the FIT outreach group, and 48 (4.0%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Advanced neoplasia detection",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 4.4
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 2
+    }
+   ],
+   "difference": {
+    "percentagePoints": 2.4,
+    "confidenceInterval": {
+     "lower": 1.3,
+     "upper": 3.3,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "The differences between outreach groups were 9.0%(95%CI, 7.3% to 10.7%) for adenoma and 2.4% (95% CI, 1.3% to 3.3%) for advanced neoplasia (P < .001 for both)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Advanced neoplasia was detected in 105 participants (4.4%)in the colonoscopy outreach group, 49 (2.0%)in the FIT outreach group, and 16 (1.3%) in the usual care group."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed the screening process, counting only screening reached through outreach",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 33.7
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 18.3
+    }
+   ],
+   "difference": {
+    "percentagePoints": 15.4,
+    "confidenceInterval": {
+     "lower": 12.8,
+     "upper": 18,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, post hoc",
+    "text": "In a post hoc analysis only including participants screened through outreach efforts, screening process completion was 15.4% (95% CI, 12.8% to 18.0%) higher for the colonoscopy outreach group than the FIT outreach group (33.7% for the colonoscopy outreach group vs 18.3% for the FIT outreach group, P < .001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Pearson chi-square"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Completed the screening process, allowing FIT every 2 years",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 41
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 41.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.68
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, post hoc",
+    "text": "In post hoc analyses with less-stringent definitions for screening process completion, the colonoscopy outreach group had 0.5% (95% CI, −2.2% to 3.4%) lower screening process completion than the FIT outreach group if requiring biennial FIT (41.0% for the colonoscopy outreach group vs 41.5% the FIT outreach group, P = .68)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Received any screening",
+   "endpointType": "clinical",
+   "population": "5999 safety-net primary care patients aged 50 to 64 years not up to date with colorectal cancer screening, randomised 2:2:1",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "percent": 51.7,
+     "confidenceInterval": {
+      "lower": 49.7,
+      "upper": 53.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "FIT outreach",
+     "percent": 65,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 66.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Usual care",
+     "percent": 39,
+     "confidenceInterval": {
+      "lower": 36.2,
+      "upper": 41.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, post hoc",
+    "text": "Any screening receipt over the study period was intermediate (51.7% [95% CI, 49.7% to 53.7%]) in the colonoscopy outreach group; highest (65.0% [95% CI, 63.0% to 66.8%]) in the FIT outreach group and lowest (39.0% [95% CI, 36.2% to 41.7%]) in the usual care group."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Did not start screening",
+   "endpointType": "clinical",
+   "population": "Participants assigned to colonoscopy outreach",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 1056,
+     "denominator": 2400
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "In the colonoscopy outreach group, nearly half of the participants (n = 1056; 44.0%) did not initiate screening"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Did not start screening",
+   "endpointType": "clinical",
+   "population": "Participants assigned to fit outreach",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 724,
+     "denominator": 2400
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "Among participants assigned to the FIT outreach group, 724 (30.2%) did not initiate screening."
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Did not start screening",
+   "endpointType": "clinical",
+   "population": "Participants assigned to usual care",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Usual care",
+     "numerator": 697,
+     "denominator": 1199
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "Among participants in the usual care group, 697 (58.1%) did not initiate screening"
+   },
+   "context": {
+    "location": "Table 3 header",
+    "text": " | FIT Outreach, No. of Participants (%)(n = 2400) | Colonoscopy Outreach, No. of Participants (%)(n = 2400) | Usual Care, No. of Participants (%)(n = 1199)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Abnormal FIT without timely follow-up colonoscopy",
+   "endpointType": "clinical",
+   "population": "Participants with an abnormal FIT result in the colonoscopy outreach group",
+   "assessment": "Colonoscopy within 6 months",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Colonoscopy outreach",
+     "numerator": 35,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "Among 54 participants with an abnormal FIT result, 35 (64.8%) did not have a timely follow-up colonoscopy (22 underwent colonoscopy after 6 months, 12 did not undergo colonoscopy, and 1 had an inadequate colonoscopy due to a lack of cecal intubation)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Abnormal FIT without timely follow-up colonoscopy",
+   "endpointType": "clinical",
+   "population": "Participants with an abnormal FIT result in the fit outreach group",
+   "assessment": "Colonoscopy within 6 months",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "FIT outreach",
+     "numerator": 108,
+     "denominator": 162
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "Among 162 participants with an abnormal FIT result, 108 (66.7%) did not have a timely follow-up colonoscopy (17 underwent colonoscopy after 6 months, 83 did not undergo colonoscopy, and 8 had inadequate colonoscopies due to a lack of cecal intubation or inadequate prep quality)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Abnormal FIT without timely follow-up colonoscopy",
+   "endpointType": "clinical",
+   "population": "Participants with an abnormal FIT result in the usual care group",
+   "assessment": "Colonoscopy within 6 months",
+   "groupBasis": "assigned-strategy",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Usual care",
+     "numerator": 24,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, process failures",
+    "text": "among the 30 participants with an abnormal FIT result, 24 (80%) did not have a timely follow-up colonoscopy (10 underwent colonoscopy after 6 months and 14 did not undergo colonoscopy)."
+   }
+  }
+ ],
  "29800179": [
   {
    "kind": "landmark-rate",
@@ -59769,6 +60612,2653 @@
    }
   }
  ],
+ "39361285": [
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "US Blue Cross Blue Shield beneficiaries aged 45 to 49 years eligible for screening in each 2-month period",
+   "groupBasis": "repeated-measurement",
+   "analysis": "primary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.58,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.58,
+      "spread": {
+       "type": "sd",
+       "value": 0.57
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The bimonthly mean (SD) uptake of CRC screening increased significantly from 0.58% (0.02%) in the prerecommendation period to 1.58% (0.57%) in the postrecommendation period (P < .001). Overall, this represented an absolute change of 1.00 percentage points (95% CI, 0.62-1.38 percentage points) (Figure 2) but no significant relative change (171.67%; 95% CI, −20.90% to 365.71%) (Figure 3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   },
+   "difference": {
+    "value": 1,
+    "confidenceInterval": {
+     "lower": 0.62,
+     "upper": 1.38,
+     "levelPercent": 95
+    }
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.51,
+      "spread": {
+       "type": "sd",
+       "value": 0.59
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Average | 3 213 935 (31 508) | 2 923 327 (105 716) | 0.50 (0.02) | 1.51 (0.59) | <.001 | <.001 | <.001"
+   },
+   "context": {
+    "location": "Results",
+    "text": "average-risk beneficiaries experienced a higher absolute change in screening (1.01 percentage points [95% CI, 0.62-1.40 percentage points] vs 0.21 percentage points [95% CI, 0.02-0.40 percentage points])"
+   },
+   "difference": {
+    "value": 1.01,
+    "confidenceInterval": {
+     "lower": 0.62,
+     "upper": 1.4,
+     "levelPercent": 95
+    }
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "High-risk beneficiaries aged 45 to 49 years",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.12,
+      "spread": {
+       "type": "sd",
+       "value": 0.11
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.33,
+      "spread": {
+       "type": "sd",
+       "value": 0.27
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "High | 171 191 (25 201) | 270 919 (14 948) | 2.12 (0.11) | 2.33 (0.27) | <.001 | Reference | Reference"
+   },
+   "context": {
+    "location": "Results",
+    "text": "average-risk beneficiaries experienced a higher absolute change in screening (1.01 percentage points [95% CI, 0.62-1.40 percentage points] vs 0.21 percentage points [95% CI, 0.02-0.40 percentage points])"
+   },
+   "difference": {
+    "value": 0.21,
+    "confidenceInterval": {
+     "lower": 0.02,
+     "upper": 0.4,
+     "levelPercent": 95
+    }
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: female",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.55,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.56,
+      "spread": {
+       "type": "sd",
+       "value": 0.63
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Female | 1 613 628 (17 128) | 1 463 131 (56 450) | 0.55 (0.02) | 1.56 (0.63) | <.001 | Reference | Reference"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Postrecommendation screening uptake did not differ significantly between females and males (1.56% vs 0.45%; P = .69).",
+    "note": "The text gives 0.45% as the male figure after the recommendation; the table gives 1.46% (0.45% is the earlier period)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: male",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.45,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.46,
+      "spread": {
+       "type": "sd",
+       "value": 0.56
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Male | 1 600 308 (15 252) | 1 460 196 (49 300) | 0.45 (0.02) | 1.46 (0.56) | <.001 | <.001 | .69"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Postrecommendation screening uptake did not differ significantly between females and males (1.56% vs 0.45%; P = .69).",
+    "note": "The text gives 0.45% as the male figure after the recommendation; the table gives 1.46% (0.45% is the earlier period)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: least deprived areas (quintile 1)",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.59,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.84,
+      "spread": {
+       "type": "sd",
+       "value": 0.73
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "1 | 888 305 (8248) | 803 051 (34 482) | 0.59 (0.02) | 1.84 (0.73) | <.001 | Reference | Reference"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Beneficiaries residing in areas in the first SDI quintile also experienced the largest absolute change in screening between the prerecommendation and postrecommendation periods (1.25 percentage points; 95% CI, 0.77-1.74 percentage points), although there was no relative change in screening (214.01%; 95% CI, −30.91% to 461.15%) (Figure 2 and Figure 3)."
+   },
+   "difference": {
+    "value": 1.25,
+    "confidenceInterval": {
+     "lower": 0.77,
+     "upper": 1.74,
+     "levelPercent": 95
+    }
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: deprivation quintile 2",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.55,
+      "spread": {
+       "type": "sd",
+       "value": 0.63
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "2 | 729 188 (7544) | 660 800 (24 283) | 0.50 (0.02) | 1.55 (0.63) | <.001 | <.001 | .36"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: deprivation quintile 3",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.45,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.39,
+      "spread": {
+       "type": "sd",
+       "value": 0.56
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "3 | 653 074 (6094) | 591 746 (21 013) | 0.45 (0.02) | 1.39 (0.56) | <.001 | <.001 | .14"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: deprivation quintile 4",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.45,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.28,
+      "spread": {
+       "type": "sd",
+       "value": 0.49
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "4 | 547 018 (5536) | 498 909 (16 113) | 0.45 (0.02) | 1.28 (0.49) | <.001 | <.001 | .06"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: most deprived areas (quintile 5)",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.44,
+      "spread": {
+       "type": "sd",
+       "value": 0.01
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.19,
+      "spread": {
+       "type": "sd",
+       "value": 0.42
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "5 | 348 038 (5135) | 327 849 (7991) | 0.44 (0.01) | 1.19 (0.42) | <.001 | <.001 | .02"
+   },
+   "context": {
+    "location": "Results",
+    "text": "In comparison, beneficiaries residing in areas in the fifth quintile of SDI experienced an absolute change in screening uptake of 0.75 percentage points (95% CI, 0.47-1.02 percentage points) but no relative change (167.73%; 95% CI, −16.30% to 352.62%) between the 2 periods."
+   },
+   "difference": {
+    "value": 0.75,
+    "confidenceInterval": {
+     "lower": 0.47,
+     "upper": 1.02,
+     "levelPercent": 95
+    }
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: metropolitan residents",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.53,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.59,
+      "spread": {
+       "type": "sd",
+       "value": 0.62
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Metropolitan | 2 633 104 (25 197) | 2 405 378 (89 340) | 0.53 (0.02) | 1.59 (0.62) | <.001 | Reference | Reference"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: nonmetropolitan residents",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.38,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.11,
+      "spread": {
+       "type": "sd",
+       "value": 0.48
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Nonmetropolitan | 564 877 (6214) | 503 313 (15 929) | 0.38 (0.02) | 1.11 (0.48) | <.001 | <.001 | .06"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: Hispanic",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.03
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.61
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Hispanic | 133 633 (1818) | 106 438 (5060) | 0.50 (0.03) | 1.50 (0.61) | <.001 | <.001 | .99"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "groupAscertainment": "not-stated"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: non-Hispanic Asian",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.52,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.54,
+      "spread": {
+       "type": "sd",
+       "value": 0.63
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Non-Hispanic Asian | 40 173 (357) | 32 375 (1474) | 0.52 (0.02) | 1.54 (0.63) | <.001 | <.001 | .90"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "groupAscertainment": "not-stated"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: non-Hispanic Black",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.51,
+      "spread": {
+       "type": "sd",
+       "value": 0.04
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.6
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Non-Hispanic Black | 88 409 (834) | 75 119 (1139) | 0.51 (0.04) | 1.50 (0.60) | <.001 | <.001 | .99"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "groupAscertainment": "not-stated"
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Colorectal cancer screening uptake per 2 months",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: non-Hispanic White",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Share of eligible beneficiaries screened in a 2-month period, mean of periods",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.02
+      }
+     }
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.5,
+      "spread": {
+       "type": "sd",
+       "value": 0.59
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table",
+    "text": "Non-Hispanic White | 864 698 (8827) | 721 076 (20 700) | 0.50 (0.02) | 1.50 (0.59) | <.001 | Reference | Reference"
+   },
+   "context": {
+    "location": "Table header",
+    "text": "Characteristic | Bimonthly frequency of beneficiaries enrolled, mean (SD), No. | Bimonthly uptake of CRC screening, mean (SD), % | P value ⏎ Preperiod | Postperiod | Preperiod | Postperiod | Preperiod vs postperiod | Subgroups in preperiod | Subgroups in postperiod"
+   },
+   "groupAscertainment": "not-stated"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Colonoscopy, share of screening tests",
+   "endpointType": "clinical",
+   "population": "Screening tests among beneficiaries aged 45 to 49 years",
+   "assessment": "Within the study period",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "percent": 41.3
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "percent": 52.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the prerecommendation period, colonoscopy accounted for 41.3% of all screening tests followed by FIT (32.2%) and fecal occult blood test (24.6%) (eFigure and eTable 3 in Supplement 1). Stool DNA tests, flexible sigmoidoscopy, double-contrast barium enemas, and computed tomography colonography comprised the remaining modalities. In the postrecommendation period, colonoscopy remained the most common screening modality (52.7%) followed by stool DNA test (25.0%) and FIT (16.2%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Faecal immunochemical test, share of screening tests",
+   "endpointType": "clinical",
+   "population": "Screening tests among beneficiaries aged 45 to 49 years",
+   "assessment": "Within the study period",
+   "groupBasis": "repeated-measurement",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Before the recommendation (May 2018 to December 2019)",
+     "percent": 32.2
+    },
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "percent": 16.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the prerecommendation period, colonoscopy accounted for 41.3% of all screening tests followed by FIT (32.2%) and fecal occult blood test (24.6%) (eFigure and eTable 3 in Supplement 1). Stool DNA tests, flexible sigmoidoscopy, double-contrast barium enemas, and computed tomography colonography comprised the remaining modalities. In the postrecommendation period, colonoscopy remained the most common screening modality (52.7%) followed by stool DNA test (25.0%) and FIT (16.2%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Stool DNA test, share of screening tests",
+   "endpointType": "clinical",
+   "population": "Screening tests among beneficiaries aged 45 to 49 years",
+   "assessment": "Within the study period",
+   "groupBasis": "single-group",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "After the recommendation (May 2021 to December 2022)",
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the postrecommendation period, colonoscopy remained the most common screening modality (52.7%) followed by stool DNA test (25.0%) and FIT (16.2%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Screened before reaching age 50",
+   "endpointType": "clinical",
+   "population": "Beneficiaries aged 45 to 49 years after the recommendation",
+   "assessment": "Within the study period",
+   "groupBasis": "single-group",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "All",
+     "percent": 13.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Overall, 13.9% of beneficiaries aged 45 to 49 years during the postrecommendation period received CRC screening before reaching the age of 50 years (eTable 4 in Supplement 1). A total of 11.5% and 37.1% of average- and high-risk beneficiaries aged 45 to 49 years during the postrecommendation period, respectively, received CRC screening."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Screened, by risk group",
+   "endpointType": "clinical",
+   "population": "Beneficiaries aged 45 to 49 years after the recommendation, by risk group",
+   "assessment": "Within the study period",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Average risk",
+     "percent": 11.5
+    },
+    {
+     "group": "High risk",
+     "percent": 37.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Overall, 13.9% of beneficiaries aged 45 to 49 years during the postrecommendation period received CRC screening before reaching the age of 50 years (eTable 4 in Supplement 1). A total of 11.5% and 37.1% of average- and high-risk beneficiaries aged 45 to 49 years during the postrecommendation period, respectively, received CRC screening."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "We categorized May 1, 2018, to December 31, 2019, the 20-month period preceding the USPSTF 2021 recommendation and the COVID-19 pandemic, as the prerecommendation period and the 20-month period from May 1, 2021, to December 31, 2022, following the USPSTF 2021 recommendation and the first 2 waves of the COVID-19 pandemic, as the postrecommendation period (Figure 1)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in screening uptake every 2 months after May 2021",
+   "endpointType": "clinical",
+   "population": "US Blue Cross Blue Shield beneficiaries aged 45 to 49 years eligible for screening in each 2-month period",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Slope of screening uptake from a segmented time-series model",
+   "measureUnit": "percentage points per 2 months",
+   "difference": {
+    "value": 0.19,
+    "comparison": "Each 2-month period against the one before, May 2021 to December 2022",
+    "confidenceInterval": {
+     "lower": 0.18,
+     "upper": 0.2,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, time series",
+    "text": "After the recommendation was issued in May 2021, uptake of CRC screening in the overall cohort increased 0.19 percentage points (95% CI, 0.18-0.20 percentage points) every 2 months (Figure 4)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "To calculate rate of uptake since the recommendation was issued, we fit segmented regression to the series of bimonthly screening uptake, with parameters for intercept, baseline trend, and changes in level and trend comparing the prerecommendation and postrecommendation periods."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in screening uptake every 2 months after May 2021",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: least deprived areas (quintile 1)",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Slope of screening uptake from a segmented time-series model",
+   "measureUnit": "percentage points per 2 months",
+   "difference": {
+    "value": 0.24,
+    "comparison": "Each 2-month period against the one before, May 2021 to December 2022",
+    "confidenceInterval": {
+     "lower": 0.23,
+     "upper": 0.25,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, time series",
+    "text": "Screening uptake increased 0.24 percentage points (95% CI, 0.23-0.25 percentage points) every 2 months among those residing in the first SDI quintile areas and 0.14 percentage points (95% CI, 0.12-0.15 percentage points) every 2 months among those residing in the fifth SDI quintile areas."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "To calculate rate of uptake since the recommendation was issued, we fit segmented regression to the series of bimonthly screening uptake, with parameters for intercept, baseline trend, and changes in level and trend comparing the prerecommendation and postrecommendation periods."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in screening uptake every 2 months after May 2021",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: most deprived areas (quintile 5)",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Slope of screening uptake from a segmented time-series model",
+   "measureUnit": "percentage points per 2 months",
+   "difference": {
+    "value": 0.14,
+    "comparison": "Each 2-month period against the one before, May 2021 to December 2022",
+    "confidenceInterval": {
+     "lower": 0.12,
+     "upper": 0.15,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, time series",
+    "text": "Screening uptake increased 0.24 percentage points (95% CI, 0.23-0.25 percentage points) every 2 months among those residing in the first SDI quintile areas and 0.14 percentage points (95% CI, 0.12-0.15 percentage points) every 2 months among those residing in the fifth SDI quintile areas."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "To calculate rate of uptake since the recommendation was issued, we fit segmented regression to the series of bimonthly screening uptake, with parameters for intercept, baseline trend, and changes in level and trend comparing the prerecommendation and postrecommendation periods."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in screening uptake every 2 months after May 2021",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: metropolitan residents",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Slope of screening uptake from a segmented time-series model",
+   "measureUnit": "percentage points per 2 months",
+   "difference": {
+    "value": 0.2,
+    "comparison": "Each 2-month period against the one before, May 2021 to December 2022",
+    "confidenceInterval": {
+     "lower": 0.19,
+     "upper": 0.21,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, time series",
+    "text": "Screening uptake among metropolitan area residents increased 0.20 percentage points (95% CI, 0.19-0.21 percentage points) every 2 months, whereas nonmetropolitan area residents experienced an increase of 0.16 percentage points (95% CI, 0.15-0.17 percentage points) in screening uptake every 2 months."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "To calculate rate of uptake since the recommendation was issued, we fit segmented regression to the series of bimonthly screening uptake, with parameters for intercept, baseline trend, and changes in level and trend comparing the prerecommendation and postrecommendation periods."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in screening uptake every 2 months after May 2021",
+   "endpointType": "clinical",
+   "population": "Average-risk beneficiaries aged 45 to 49 years: nonmetropolitan residents",
+   "groupBasis": "repeated-measurement",
+   "analysis": "secondary",
+   "measure": "Slope of screening uptake from a segmented time-series model",
+   "measureUnit": "percentage points per 2 months",
+   "difference": {
+    "value": 0.16,
+    "comparison": "Each 2-month period against the one before, May 2021 to December 2022",
+    "confidenceInterval": {
+     "lower": 0.15,
+     "upper": 0.17,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, time series",
+    "text": "Screening uptake among metropolitan area residents increased 0.20 percentage points (95% CI, 0.19-0.21 percentage points) every 2 months, whereas nonmetropolitan area residents experienced an increase of 0.16 percentage points (95% CI, 0.15-0.17 percentage points) in screening uptake every 2 months."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "To calculate rate of uptake since the recommendation was issued, we fit segmented regression to the series of bimonthly screening uptake, with parameters for intercept, baseline trend, and changes in level and trend comparing the prerecommendation and postrecommendation periods."
+   }
+  }
+ ],
+ "39847361": [
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 82.1,
+     "confidenceInterval": {
+      "lower": 78.4,
+      "upper": 85.8,
+      "levelPercent": 97.5
+     }
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 79.4,
+     "confidenceInterval": {
+      "lower": 75.6,
+      "upper": 83.4,
+      "levelPercent": 97.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "Overall 3-year disease-free survival was 80.7% (97.5% CI, 78.1%-83.5%), with 82.1% (97.5% CI, 78.4%-85.8%) in the transanal TME group and 79.4% (97.5% CI, 75.6%-83.4%) in the laparoscopic TME group (Figure 2) (eTable 2 in Supplement 3). The difference in 3-year disease-free survival between the 2 groups was 2.7% (97.5% CI, −3.0% to 8.1%), with an HR of 0.86 (97.5% CI, 0.63-1.18)."
+   },
+   "difference": {
+    "percentagePoints": 2.7,
+    "confidenceInterval": {
+     "lower": -3,
+     "upper": 8.1,
+     "levelPercent": 97.5
+    }
+   },
+   "endpointDefinition": "Time from intervention to disease or death from any cause, censored at last day alive without disease",
+   "context": {
+    "location": "Statistical analysis",
+    "text": "If the lower 1.25% tail of the CI of difference in 3-year disease-free survival between the 2 groups was larger than the noninferiority margin of −10% difference, then transanal TME would be demonstrated to be noninferior to laparoscopic TME."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 1.18,
+    "levelPercent": 97.5
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "Overall 3-year disease-free survival was 80.7% (97.5% CI, 78.1%-83.5%), with 82.1% (97.5% CI, 78.4%-85.8%) in the transanal TME group and 79.4% (97.5% CI, 75.6%-83.4%) in the laparoscopic TME group (Figure 2) (eTable 2 in Supplement 3). The difference in 3-year disease-free survival between the 2 groups was 2.7% (97.5% CI, −3.0% to 8.1%), with an HR of 0.86 (97.5% CI, 0.63-1.18)."
+   },
+   "endpointDefinition": "Time from intervention to disease or death from any cause, censored at last day alive without disease",
+   "context": {
+    "location": "Results",
+    "text": "The lower tail of a 2-tailed 97.5% CI for the group difference in 3-year disease-free survival was above the noninferiority margin of −10 percentage points"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 1.1,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary outcome",
+    "text": "A similar HR was observed after adjusting for age, sex, pathological stage, neoadjuvant treatment, tumor differentiation, lymphovascular invasion, and nerve invasion (HR, 0.83 [95% CI, 0.63-1.10]) (eTable 3 in Supplement 3)."
+   },
+   "adjustment": "adjusted"
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 3.6,
+     "confidenceInterval": {
+      "lower": 2,
+      "upper": 5.1,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 4.4,
+     "confidenceInterval": {
+      "lower": 2.6,
+      "upper": 6.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Three-year local recurrence for all patients was 4.0% (95% CI, 2.8%-5.2%), with the transanal TME group at 3.6% (95% CI, 2.0%-5.1%) and the laparoscopic TME group at 4.4% (95% CI, 2.6%-6.1%), demonstrating similar rates (HR, 0.81 [95% CI, 0.44-1.49]) (eFigure 1 in Supplement 3)."
+   },
+   "estimand": "cumulative-incidence"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 1.49,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "Three-year local recurrence for all patients was 4.0% (95% CI, 2.8%-5.2%), with the transanal TME group at 3.6% (95% CI, 2.0%-5.1%) and the laparoscopic TME group at 4.4% (95% CI, 2.6%-6.1%), demonstrating similar rates (HR, 0.81 [95% CI, 0.44-1.49]) (eFigure 1 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 92.6,
+     "confidenceInterval": {
+      "lower": 90.4,
+      "upper": 94.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 90.7,
+     "confidenceInterval": {
+      "lower": 88.3,
+      "upper": 93.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "At 3 years postprocedure, 90 patients had died (Table 2), yielding a 3-year overall survival of 92.6% (95% CI, 90.4%-94.8%) in the transanal TME group and 90.7% (95% CI, 88.3%-93.2%) in the laparoscopic TME group (HR, 0.78 [95% CI, 0.52-1.19]) (eFigure 2 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 1.19,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "At 3 years postprocedure, 90 patients had died (Table 2), yielding a 3-year overall survival of 92.6% (95% CI, 90.4%-94.8%) in the transanal TME group and 90.7% (95% CI, 88.3%-93.2%) in the laparoscopic TME group (HR, 0.78 [95% CI, 0.52-1.19]) (eFigure 2 in Supplement 3)."
+   },
+   "sourceConflict": {
+    "location": "Table 2",
+    "text": "40 | 50 | −1.8 (−5.3 to 1.6) | 0.79 (0.52 to 1.20) | .27",
+    "note": "Table 2 prints 0.79 (0.52 to 1.20) for death from a mixed-effects Cox model; the text prints 0.78 (0.52 to 1.19)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 1.17,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, secondary outcomes",
+    "text": "A similar HR was observed after adjusting for age, sex, neoadjuvant treatment, pathological stage, tumor differentiation, lymphovascular invasion, and nerve invasion (HR, 0.77 [95% CI, 0.50-1.17]) (eTable 3 in Supplement 3)."
+   },
+   "adjustment": "adjusted"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage I rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 2.73,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage I: HR, 1.29 [95% CI, 0.61-2.73]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage I",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage II rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 1.11,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage II: HR, 0.68 [95% CI, 0.41-1.11]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage II",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage III rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.4,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage III: HR, 0.97 [95% CI, 0.67-1.40]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage III",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage I rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.24,
+    "upper": 3.84,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage I: HR, 0.96 [95% CI, 0.24-3.84]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage I",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage II rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "lower": 0.17,
+    "upper": 1.45,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage II: HR, 0.49 [95% CI, 0.17-1.45]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage II",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Local recurrence",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage III rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.28,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 3.24,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage III: HR, 1.28 [95% CI, 0.50-3.24]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage III",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage I rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 3.4,
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 16.36,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage I: HR, 3.40 [95% CI, 0.71-16.36]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage I",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage II rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.36,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 2.97,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage II: HR, 1.36 [95% CI, 0.63-2.97]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage II",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with pathological stage III rectal cancer in the primary analysis set",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "lower": 0.29,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, by pathological stage",
+    "text": "stage III: HR, 0.51 [95% CI, 0.29-0.89]"
+   },
+   "subgroup": {
+    "definition": "Pathological stage III",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Male",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 81.4
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 76.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   },
+   "subgroup": {
+    "definition": "Sex: Male",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Male",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   },
+   "subgroup": {
+    "definition": "Sex: Male",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: BMI over 25",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 84.4
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 78.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "For patients with a BMI of greater than 25, the rates were 84.4% and 78.7% in the transanal TME and laparoscopic TME groups, respectively (HR, 0.74 [95% CI, 0.42-1.31])."
+   },
+   "subgroup": {
+    "definition": "Body mass index: BMI over 25",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: BMI over 25",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 1.31,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "For patients with a BMI of greater than 25, the rates were 84.4% and 78.7% in the transanal TME and laparoscopic TME groups, respectively (HR, 0.74 [95% CI, 0.42-1.31])."
+   },
+   "subgroup": {
+    "definition": "Body mass index: BMI over 25",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Received preoperative therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 76.2
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 77.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Among patients who received preoperative therapy, the rates were 76.2% in the transanal TME group and 77.6% in the laparoscopic TME group (HR, 1.08 [95% CI, 0.71-1.63])."
+   },
+   "subgroup": {
+    "definition": "Preoperative therapy: Received preoperative therapy",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Received preoperative therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.63,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Among patients who received preoperative therapy, the rates were 76.2% in the transanal TME group and 77.6% in the laparoscopic TME group (HR, 1.08 [95% CI, 0.71-1.63])."
+   },
+   "subgroup": {
+    "definition": "Preoperative therapy: Received preoperative therapy",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Tumour larger than 3 cm",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 78.7
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 76.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "For tumors larger than 3 cm, the rates were 78.7% for transanal TME and 76.4% for laparoscopic TME (HR, 0.89 [95% CI, 0.60-1.32])."
+   },
+   "subgroup": {
+    "definition": "Tumour size: Tumour larger than 3 cm",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "Three-year disease-free survival for male patients was 81.4% in the transanal TME group and 76.2% in the laparoscopic TME group (HR, 0.75 [95% CI, 0.54-1.05]) (eFigure 3 in Supplement 3)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Tumour larger than 3 cm",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 1.32,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year disease-free survival subgroups",
+    "text": "For tumors larger than 3 cm, the rates were 78.7% for transanal TME and 76.4% for laparoscopic TME (HR, 0.89 [95% CI, 0.60-1.32])."
+   },
+   "subgroup": {
+    "definition": "Tumour size: Tumour larger than 3 cm",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Male",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 93
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 89.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "In subgroup analysis (eFigure 4 in Supplement 3), 3-year overall survival for male patients was 93.0% in the transanal TME group compared with 89.3% in the laparoscopic TME group (HR, 0.64 [95% CI, 0.38-1.06])."
+   },
+   "subgroup": {
+    "definition": "Sex: Male",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year overall survival subgroups",
+    "text": "In subgroup analysis (eFigure 4 in Supplement 3), 3-year overall survival for male patients was 93.0% in the transanal TME group compared with 89.3% in the laparoscopic TME group (HR, 0.64 [95% CI, 0.38-1.06])."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Male",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 1.06,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "In subgroup analysis (eFigure 4 in Supplement 3), 3-year overall survival for male patients was 93.0% in the transanal TME group compared with 89.3% in the laparoscopic TME group (HR, 0.64 [95% CI, 0.38-1.06])."
+   },
+   "subgroup": {
+    "definition": "Sex: Male",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: BMI over 25",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 92.5
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 89.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "For patients with a BMI of greater than 25, the rates were 92.5% in the transanal TME group and 89.8% in the laparoscopic TME group (HR, 0.72 [95% CI, 0.49-1.64])."
+   },
+   "subgroup": {
+    "definition": "Body mass index: BMI over 25",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year overall survival subgroups",
+    "text": "In subgroup analysis (eFigure 4 in Supplement 3), 3-year overall survival for male patients was 93.0% in the transanal TME group compared with 89.3% in the laparoscopic TME group (HR, 0.64 [95% CI, 0.38-1.06])."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: BMI over 25",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 1.64,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "For patients with a BMI of greater than 25, the rates were 92.5% in the transanal TME group and 89.8% in the laparoscopic TME group (HR, 0.72 [95% CI, 0.49-1.64])."
+   },
+   "subgroup": {
+    "definition": "Body mass index: BMI over 25",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "location": "Results, three-year overall survival subgroups",
+    "text": "For patients with a BMI of greater than 25, the rates were 92.5% in the transanal TME group and 89.8% in the laparoscopic TME group (HR, 0.72 [95% CI, 0.49-1.64]).",
+    "note": "The printed estimate of 0.72 sits well away from the middle of the printed interval on a log scale, so one of the three numbers is probably misprinted."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Tumour larger than 3 cm",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "percent": 91.9
+    },
+    {
+     "group": "Laparoscopic TME",
+     "percent": 86.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "Among patients with tumors larger than 3 cm, the rates were 91.9% for transanal TME and 86.6% for laparoscopic TME (HR, 0.58 [95% CI, 0.32-1.05])."
+   },
+   "subgroup": {
+    "definition": "Tumour size: Tumour larger than 3 cm",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Results, three-year overall survival subgroups",
+    "text": "In subgroup analysis (eFigure 4 in Supplement 3), 3-year overall survival for male patients was 93.0% in the transanal TME group compared with 89.3% in the laparoscopic TME group (HR, 0.64 [95% CI, 0.38-1.06])."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Subgroup of the primary analysis set: Tumour larger than 3 cm",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 1.05,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, three-year overall survival subgroups",
+    "text": "Among patients with tumors larger than 3 cm, the rates were 91.9% for transanal TME and 86.6% for laparoscopic TME (HR, 0.58 [95% CI, 0.32-1.05])."
+   },
+   "subgroup": {
+    "definition": "Tumour size: Tumour larger than 3 cm",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 86,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 96,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Recurrenced | 86 | 96 | −1.8 (−6.4 to 2.8) | 0.88 (0.66 to 1.18) | .41"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "lower": 0.66,
+    "upper": 1.18,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Recurrenced | 86 | 96 | −1.8 (−6.4 to 2.8) | 0.88 (0.66 to 1.18) | .41"
+   },
+   "hypothesisTest": {
+    "pValue": 0.41
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence, local only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 14,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 18,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Locale | 14 | 18 | −0.7 (−2.9 to 1.5) | 0.77 (0.38 to 1.54) | .46"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence, local only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 1.54,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Locale | 14 | 18 | −0.7 (−2.9 to 1.5) | 0.77 (0.38 to 1.54) | .46"
+   },
+   "hypothesisTest": {
+    "pValue": 0.46
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence, liver only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 9,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 11,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Liver | 9 | 11 | −0.4 (−2.1 to 1.4) | 0.81 (0.34 to 1.95) | .64"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence, liver only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 1.95,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Liver | 9 | 11 | −0.4 (−2.1 to 1.4) | 0.81 (0.34 to 1.95) | .64"
+   },
+   "hypothesisTest": {
+    "pValue": 0.64
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence, lung only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 17,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 25,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Lung | 17 | 25 | −1.5 (−3.9 to 1.0) | 0.67 (0.36 to 1.24) | .20"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence, lung only",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.36,
+    "upper": 1.24,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Lung | 17 | 25 | −1.5 (−3.9 to 1.0) | 0.67 (0.36 to 1.24) | .20"
+   },
+   "hypothesisTest": {
+    "pValue": 0.2
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence at multiple sites",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 28,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 27,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Multiple sitesf | 28 | 27 | 0.2 (−2.6 to 3.0) | 1.02 (0.60 to 1.74) | .93"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence at multiple sites",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 1.74,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Multiple sitesf | 28 | 27 | 0.2 (−2.6 to 3.0) | 1.02 (0.60 to 1.74) | .93"
+   },
+   "hypothesisTest": {
+    "pValue": 0.93
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "First recurrence at other or uncertain sites",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 18,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 15,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Other or uncertain sitesg | 18 | 15 | 0.6 (−1.7 to 2.8) | 1.18 (0.60 to 2.35) | .63"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "First recurrence at other or uncertain sites",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 2.35,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Other or uncertain sitesg | 18 | 15 | 0.6 (−1.7 to 2.8) | 1.18 (0.60 to 2.35) | .63"
+   },
+   "hypothesisTest": {
+    "pValue": 0.63
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Death from rectal cancer",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 29,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 37,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Rectal cancer | 29 | 37 | −1.5 (−5.3 to 1.6) | 0.78 (0.48 to 1.26) | .31"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Death from rectal cancer",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "lower": 0.48,
+    "upper": 1.26,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Rectal cancer | 29 | 37 | −1.5 (−5.3 to 1.6) | 0.78 (0.48 to 1.26) | .31"
+   },
+   "hypothesisTest": {
+    "pValue": 0.31
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Within 3 years",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 11,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 13,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Other causei | 11 | 13 | −0.4 (−2.3 to 1.6) | 0.83 (0.37 to 1.86) | .66"
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Death from other causes",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "group": "Transanal TME",
+   "referenceGroup": "Laparoscopic TME",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 1.86,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2",
+    "text": "Other causei | 11 | 13 | −0.4 (−2.3 to 1.6) | 0.83 (0.37 to 1.86) | .66"
+   },
+   "hypothesisTest": {
+    "pValue": 0.66
+   },
+   "context": {
+    "location": "Table 2 header",
+    "text": "Event | No. of events | Difference (95% CI), %a | Hazard ratio (95% CI)b | P valuec ⏎ Transanal TME (n = 544) | Laparoscopic TME (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Pathologic complete response",
+   "endpointType": "surrogate",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 27,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 24,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Pathologic complete response | 27 (5.0) | 24 (4.4)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Complete macroscopic resection",
+   "endpointType": "surrogate",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 487,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 469,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Complete | 487 (89.5) | 469 (86.1)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Positive circumferential resection margin",
+   "endpointType": "surrogate",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 5,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 5,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Positive (≤1 mm) | 5 (0.9) | 5 (0.9)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Positive distal resection margin",
+   "endpointType": "surrogate",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "At surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 2,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 4,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Positive (≤1 mm) | 2 (0.4) | 4 (0.7)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Received preoperative therapy",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "Before surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 211,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 179,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Preoperative therapy | 211 (38.8) | 179 (32.8)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Received adjuvant chemotherapy",
+   "endpointType": "clinical",
+   "population": "1089 patients with clinical stage I to III mid-low rectal cancer in the primary analysis set (544 transanal, 545 laparoscopic TME)",
+   "assessment": "After surgery",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal TME",
+     "numerator": 297,
+     "denominator": 544
+    },
+    {
+     "group": "Laparoscopic TME",
+     "numerator": 301,
+     "denominator": 545
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 1",
+    "text": "Adjuvant chemotherapy | 297 (54.6) | 301 (55.2)"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "Characteristic | Transanal total mesorectal excision, No. (%) (n = 544) | Laparoscopic total mesorectal excision, No. (%) (n = 545)"
+   }
+  }
+ ],
  "40055522": [
   {
    "kind": "landmark-rate",
@@ -78029,6 +81519,1753 @@
     "section": "full-text",
     "location": "Results, patient disposition",
     "text": "the 10,679 (35% of the 30,400 invited) participants in the primary colonoscopy arm was 349 days (interquartile range (IQR): 253–446 days), and the median time from randomization to first FIT in the 33,383 (55% of the 60,137 invited) participants in the FIT×2 arm"
+   }
+  }
+ ],
+ "42141911": [
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Low anterior resection syndrome severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "LARS score",
+   "timepoint": "Before treatment",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 41,
+      "spread": {
+       "type": "range",
+       "lower": 31,
+       "upper": 42
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 36,
+      "spread": {
+       "type": "range",
+       "lower": 31,
+       "upper": 42
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The median LARS score before TAI treatment was 41 (range 31–42) in the intervention group and 36 (range 31–42) in the control group (P = 0.137)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.137,
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Low anterior resection syndrome severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "LARS score",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 4,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 39
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 36,
+      "spread": {
+       "type": "range",
+       "lower": 22,
+       "upper": 42
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At 3 months, the TAI group demonstrated a significant reduction in the LARS score (median 4 (range 0–39)) compared with the control group (36 (22–42)) (P < 0.001)"
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Low anterior resection syndrome severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "LARS score",
+   "timepoint": "6 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 3,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 39
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 36,
+      "spread": {
+       "type": "range",
+       "lower": 2,
+       "upper": 42
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "This improvement persisted at 6 months, where the TAI group maintained a median score of 3 (range 0–39), whereas the control group remained at 36 (2–42) (P < 0.001)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Low anterior resection syndrome severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "LARS score",
+   "timepoint": "12 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 3,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 39
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 36,
+      "spread": {
+       "type": "range",
+       "lower": 2,
+       "upper": 42
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "By 12 months, the trend continued, with the TAI group showing sustained benefits (median 3 (range 0–39)), whereas the control group experienced no meaningful change (36 (2–42)) (P < 0.001)"
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Faecal incontinence severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Wexner score",
+   "timepoint": "Before treatment",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 17,
+      "spread": {
+       "type": "range",
+       "lower": 3,
+       "upper": 20
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 14,
+      "spread": {
+       "type": "range",
+       "lower": 4,
+       "upper": 20
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "There was no statistical significance in the Wexner incontinence scores between the intervention group (median 17 (range 3–20)) and the control group (14 (4–20)) at the start of the trial (P = 0.114)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.114,
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Faecal incontinence severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Wexner score",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 0,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 15
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 14,
+      "spread": {
+       "type": "range",
+       "lower": 4,
+       "upper": 20
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Wexner incontinence scores were also lower in the TAI group after 3 months (median 0 (range 0–15)) compared with the control group (14 (4–20)) (P < 0.001)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Faecal incontinence severity",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Wexner score",
+   "timepoint": "12 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 0,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 15
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 13,
+      "spread": {
+       "type": "range",
+       "lower": 4,
+       "upper": 20
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At 12 months follow-up, the Wexner incontinence scores in the TAI group stayed the same (median 0 (range 0–15)) and decreased by one point in the control group (13 (4–20)) (P < 0.001)"
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Bowel function",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Memorial Sloan Kettering Cancer Center Bowel Function Index",
+   "timepoint": "Before treatment",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 38.21,
+      "spread": {
+       "type": "sd",
+       "value": 4.78
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "mean",
+      "value": 37.67,
+      "spread": {
+       "type": "sd",
+       "value": 6.23
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At the start of the trial, there was no statistically significant difference between MSKCC BFI scores in the interventional group (mean(standard deviation (s.d.)) 38.21(4.78)) and in the control group (37.67(6.23)) (P = 0.76)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.76,
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Bowel function",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Memorial Sloan Kettering Cancer Center Bowel Function Index",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 89,
+      "spread": {
+       "type": "range",
+       "lower": 37,
+       "upper": 90
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 39,
+      "spread": {
+       "type": "range",
+       "lower": 29,
+       "upper": 50
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At 3 months, the median MSKCC BFI score in the TAI group was 89 (range 37–90), substantially higher than the control group's median score of 39 (29–50) (P < 0.001)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Bowel function",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Memorial Sloan Kettering Cancer Center Bowel Function Index",
+   "timepoint": "12 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 89,
+      "spread": {
+       "type": "range",
+       "lower": 37,
+       "upper": 90
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 39,
+      "spread": {
+       "type": "range",
+       "lower": 28,
+       "upper": 61
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "At 12 months, the TAI group continued to have a median MSKCC BFI score of 89 (range 37–90), whereas the control group demonstrated no change, with a median score of 39 (28–61) (P < 0.001)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Symptom burden",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Measure Yourself Medical Outcome Profile, two symptoms added",
+   "timepoint": "Before treatment",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 11,
+      "spread": {
+       "type": "range",
+       "lower": 8,
+       "upper": 12
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 11,
+      "spread": {
+       "type": "range",
+       "lower": 7,
+       "upper": 12
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Before the TAI treatment, the MYMOP scores between the intervention group (median 11 (range 8–12)) and the control group (11 (7–12)) had no statistical significance (P = 0.1881)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.1881,
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Symptom burden",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "measure": "Measure Yourself Medical Outcome Profile, two symptoms added",
+   "timepoint": "3 months",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "median",
+      "value": 2,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 11
+      }
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "summary": {
+      "statistic": "median",
+      "value": 11,
+      "spread": {
+       "type": "range",
+       "lower": 7,
+       "upper": 12
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "After 3 months, the MYMOP scores were significantly lower in the intervention group compared with the control group, with a median score of 2 (range 0–11) in the TAI group versus a median score of 11 (7–12) in the control group (P < 0.001)."
+   },
+   "measureUnit": "points",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Still had major low anterior resection syndrome",
+   "endpointType": "patient-reported",
+   "population": "40 analysed patients with major low anterior resection syndrome at least 12 months after surgery (19 irrigation, 21 supportive care)",
+   "assessment": "12 months",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "numerator": 1,
+     "denominator": 19
+    },
+    {
+     "group": "Best supportive care",
+     "numerator": 20,
+     "denominator": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Discussion",
+    "text": "At 12 months, only 1 of 19 (5.26%) patients in the intervention group continued to experience ‘major LARS’ whereas 20 of 21 (95.24%) maintained ‘major LARS’ in the control group."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Complications of irrigation",
+   "endpointType": "safety",
+   "population": "19 patients assigned to transanal irrigation",
+   "assessment": "During the 12 months",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "numerator": 2,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Two intervention group patients (11%) experienced TAI-associated complications throughout the trial. One patient (5%) experienced tenesmus and another (5%) felt dizziness after TAI."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": " | Intervention (TAI) (n = 19) | Control (n = 21) | P*"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Moved to irrigating every second or third day or as needed",
+   "endpointType": "clinical",
+   "population": "Patients assigned to transanal irrigation",
+   "assessment": "During the 12 months",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "percent": 25,
+     "numerator": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml."
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml.",
+    "note": "The percentages imply 20 patients in the irrigation group; the analysis and Table 1 give 19, after one patient was excluded."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Tolerated 1 litre of fluid",
+   "endpointType": "clinical",
+   "population": "Patients assigned to transanal irrigation",
+   "assessment": "During the 12 months",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "percent": 50,
+     "numerator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml."
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml.",
+    "note": "The percentages imply 20 patients in the irrigation group; the analysis and Table 1 give 19, after one patient was excluded."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Had to decrease back to 500 ml",
+   "endpointType": "clinical",
+   "population": "Patients assigned to transanal irrigation",
+   "assessment": "During the 12 months",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "percent": 25,
+     "numerator": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml."
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Five patients (25%) from the experimental arm shifted to using enemas every second or every third day or as needed. Ten of the patients (50%) tolerated one 1 l of fluids in the enema, whereas five (25%) had to decrease back to 500 ml.",
+    "note": "The percentages imply 20 patients in the irrigation group; the analysis and Table 1 give 19, after one patient was excluded."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Improved bowel function",
+   "endpointType": "patient-reported",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Study-specific question, 1 (not at all) to 5 (definitely yes)",
+   "measureUnit": "points",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.47,
+      "spread": {
+       "type": "sd",
+       "value": 0.96
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Patients reported significant improvements in bowel function (mean(s.d.) 4.47(0.96)), QoL (4.42(1.02)), and satisfaction with the treatment (4.21(1.18))."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Answers were rated on a scale of 1 to 5, from ‘not at all’ to ‘definitely yes’."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Improved quality of life",
+   "endpointType": "patient-reported",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Study-specific question, 1 (not at all) to 5 (definitely yes)",
+   "measureUnit": "points",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.42,
+      "spread": {
+       "type": "sd",
+       "value": 1.02
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Patients reported significant improvements in bowel function (mean(s.d.) 4.47(0.96)), QoL (4.42(1.02)), and satisfaction with the treatment (4.21(1.18))."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Answers were rated on a scale of 1 to 5, from ‘not at all’ to ‘definitely yes’."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Satisfaction with treatment",
+   "endpointType": "patient-reported",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Study-specific question, 1 (not at all) to 5 (definitely yes)",
+   "measureUnit": "points",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.21,
+      "spread": {
+       "type": "sd",
+       "value": 1.18
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Patients reported significant improvements in bowel function (mean(s.d.) 4.47(0.96)), QoL (4.42(1.02)), and satisfaction with the treatment (4.21(1.18))."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Answers were rated on a scale of 1 to 5, from ‘not at all’ to ‘definitely yes’."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Change in social life",
+   "endpointType": "patient-reported",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Study-specific question, 1 (not at all) to 5 (definitely yes)",
+   "measureUnit": "points",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.68,
+      "spread": {
+       "type": "sd",
+       "value": 0.95
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The highest mean(s.d.) score (4.68(0.95)) reflects significant positive changes in social life."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Answers were rated on a scale of 1 to 5, from ‘not at all’ to ‘definitely yes’."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Would recommend the treatment",
+   "endpointType": "patient-reported",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Study-specific question, 1 (not at all) to 5 (definitely yes)",
+   "measureUnit": "points",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.05,
+      "spread": {
+       "type": "sd",
+       "value": 0.97
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Optimism about the treatment's long-term benefits (mean(s.d.) 4.26(0.99)) further emphasized its perceived value, with a majority also willing to recommend it to others (4.05(0.97))."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Answers were rated on a scale of 1 to 5, from ‘not at all’ to ‘definitely yes’."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Time taken per irrigation",
+   "population": "Patients assigned to transanal irrigation",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "measure": "Procedure time",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "Transanal irrigation",
+     "summary": {
+      "statistic": "mean",
+      "value": 34.5,
+      "spread": {
+       "type": "sd",
+       "value": 13
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "The TAI procedure time for the intervention group was mean(s.d.) 34.5(13.0) minutes."
+   }
+  }
+ ],
+ "42359543": [
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Rate of hospital contacts",
+   "endpointDefinition": "Contact moments with the hospital for follow-up care per month, 12 to 24 months after surgery",
+   "endpointType": "clinical",
+   "population": "354 patients analysed by assigned strategy (179 home-based, 175 standard)",
+   "groupBasis": "assigned-strategy",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "group": "Patient-led home-based follow-up",
+   "referenceGroup": "Standard hospital follow-up",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "lower": 0.86,
+    "upper": 1.37,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.48
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "Poisson generalised linear mixed model with a random intercept for hospital",
+    "covariates": [
+     "treatment group",
+     "recruitment interval (calendar quarter)"
+    ]
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary endpoint",
+    "text": "In the ITT analysis, the mean contact rate did not differ significantly between patients assigned to PHFU and patients assigned to standard follow-up (RR 1.09 (95% c.i. 0.86 to 1.37), P = 0.48)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "The primary outcome, defined as the mean contact rate (that is the mean number of contact moments per month), was analysed using generalised linear mixed models (GLMMs) with a Poisson distribution and log link. A random intercept for hospital accounted for within-hospital clustering, and fixed effects included treatment group and recruitment interval (calendar quarter) to adjust for temporal trends."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "endpoint": "Rate of hospital contacts",
+   "endpointDefinition": "Contact moments with the hospital for follow-up care per month, 12 to 24 months after surgery",
+   "endpointType": "clinical",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "primary",
+   "analysisSet": "as-treated",
+   "group": "Patient-led home-based follow-up",
+   "referenceGroup": "Standard hospital follow-up",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 0.75,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "Poisson generalised linear mixed model with a random intercept for hospital",
+    "covariates": [
+     "treatment group",
+     "recruitment interval (calendar quarter)"
+    ]
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, primary endpoint",
+    "text": "In the AT analysis, the mean contact rate differed between groups. Patients who received PHFU had a 38% lower follow-up contact rate compared with patients who received standard hospital-based follow-up (RR 0.62 (95% c.i. 0.51 to 0.75), P < 0.001)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "The primary outcome, defined as the mean contact rate (that is the mean number of contact moments per month), was analysed using generalised linear mixed models (GLMMs) with a Poisson distribution and log link. A random intercept for hospital accounted for within-hospital clustering, and fixed effects included treatment group and recruitment interval (calendar quarter) to adjust for temporal trends."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Disease recurrence",
+   "endpointType": "clinical",
+   "population": "354 patients disease-free 12 months after curative colorectal cancer surgery, six Dutch hospitals",
+   "assessment": "12 to 24 months after surgery",
+   "groupBasis": "single-group",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 13,
+     "denominator": 354
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "Throughout the study interval, 12–24 months after surgery, 13 patients (3.7%) experienced disease recurrence."
+   },
+   "context": {
+    "location": "Results",
+    "text": "yielding a final study population of 354 patients (included between July 2022 and May 2024)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Disease recurrence",
+   "endpointType": "clinical",
+   "population": "354 patients analysed by assigned strategy (179 home-based, 175 standard)",
+   "assessment": "12 to 24 months after surgery",
+   "groupBasis": "assigned-strategy",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "numerator": 7,
+     "denominator": 175
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "numerator": 6,
+     "denominator": 179
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the ITT analysis, seven recurrences occurred in the group that received standard follow-up (175 patients) and six recurrences occurred in the group that received PHFU (179 patients)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Disease recurrence",
+   "endpointType": "clinical",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "assessment": "12 to 24 months after surgery",
+   "groupBasis": "received-treatment",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "numerator": 12,
+     "denominator": 282
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "numerator": 1,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the AT analysis, 12 recurrences were observed in the group that received standard follow-up (282 patients) and one recurrence occurred in the group that received PHFU (72 patients)."
+   },
+   "analysisSet": "as-treated"
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Death",
+   "endpointType": "clinical",
+   "population": "354 patients disease-free 12 months after curative colorectal cancer surgery, six Dutch hospitals",
+   "assessment": "12 to 24 months after surgery",
+   "groupBasis": "single-group",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 2,
+     "denominator": 354
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In addition, two patients (0.6%) died, one of whom died as a consequence of recurrent disease."
+   },
+   "context": {
+    "location": "Results",
+    "text": "yielding a final study population of 354 patients (included between July 2022 and May 2024)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Received the other follow-up strategy than allocated",
+   "endpointType": "clinical",
+   "population": "354 patients disease-free 12 months after curative colorectal cancer surgery, six Dutch hospitals",
+   "assessment": "During follow-up",
+   "groupBasis": "assigned-strategy",
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "numerator": 10,
+     "denominator": 175
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "numerator": 117,
+     "denominator": 179
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "text": "In the ITT cohort, 175 patients received standard follow-up and 179 patients received PHFU; in the AT cohort, 282 patients received standard follow-up and 72 patients received PHFU. There was considerable crossover between allocated and received follow-up: 10 patients allocated to the control arm received PHFU, whereas 117 patients allocated to PHFU ultimately received standard follow-up."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Quality of life summary score",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 summary score, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 88.8,
+      "spread": {
+       "type": "sd",
+       "value": 9.6
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 90.2,
+      "spread": {
+       "type": "sd",
+       "value": 8.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Summary score | 88.8(9.6) | 89.0(9.9) | 88.9(9.7) | 90.2(8.3) | 90.0(8.1) | 90.7(8.0) | 0.468 | 0.820"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Quality of life summary score",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 summary score, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 88.9,
+      "spread": {
+       "type": "sd",
+       "value": 9.7
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 90.7,
+      "spread": {
+       "type": "sd",
+       "value": 8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Summary score | 88.8(9.6) | 89.0(9.9) | 88.9(9.7) | 90.2(8.3) | 90.0(8.1) | 90.7(8.0) | 0.468 | 0.820"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.468,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Fatigue",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 fatigue, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 19.2,
+      "spread": {
+       "type": "sd",
+       "value": 18.7
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 21.1,
+      "spread": {
+       "type": "sd",
+       "value": 18.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Fatigue | 19.2(18.7) | 18.2(19.0) | 19.2(18.9) | 21.1(18.9) | 16.8(16.1) | 15.8(17.1) | 0.711 | 0.262"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Fatigue",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 fatigue, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 19.2,
+      "spread": {
+       "type": "sd",
+       "value": 18.9
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 15.8,
+      "spread": {
+       "type": "sd",
+       "value": 17.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Fatigue | 19.2(18.7) | 18.2(19.0) | 19.2(18.9) | 21.1(18.9) | 16.8(16.1) | 15.8(17.1) | 0.711 | 0.262"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.711,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Appetite loss",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 appetite loss, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.5,
+      "spread": {
+       "type": "sd",
+       "value": 13.6
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.3,
+      "spread": {
+       "type": "sd",
+       "value": 6.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Appetite | 4.5(13.6) | 3.8(13.6) | 3.3(11.5) | 1.3(6.6) | 0.0(0.0) | 1.5(7.0) | 0.027 | 0.654"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Appetite loss",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 appetite loss, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.3,
+      "spread": {
+       "type": "sd",
+       "value": 11.5
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.5,
+      "spread": {
+       "type": "sd",
+       "value": 7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Appetite | 4.5(13.6) | 3.8(13.6) | 3.3(11.5) | 1.3(6.6) | 0.0(0.0) | 1.5(7.0) | 0.027 | 0.654"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.027,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Diarrhoea",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 diarrhoea, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 10.8,
+      "spread": {
+       "type": "sd",
+       "value": 18.4
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.7,
+      "spread": {
+       "type": "sd",
+       "value": 11.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Diarrhoea | 10.8(18.4) | 8.0(16.2) | 8.6(18.0) | 4.7(11.7) | 4.8(11.8) | 7.6(15.9) | 0.102 | 0.269"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Diarrhoea",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "EORTC QLQ-C30 diarrhoea, 0 to 100",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 8.6,
+      "spread": {
+       "type": "sd",
+       "value": 18
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 7.6,
+      "spread": {
+       "type": "sd",
+       "value": 15.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Diarrhoea | 10.8(18.4) | 8.0(16.2) | 8.6(18.0) | 4.7(11.7) | 4.8(11.8) | 7.6(15.9) | 0.102 | 0.269"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.102,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Fear of cancer recurrence",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "Cancer Worry Scale, 6 to 24",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 8.1,
+      "spread": {
+       "type": "sd",
+       "value": 4.2
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 8.2,
+      "spread": {
+       "type": "sd",
+       "value": 3.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Score | 8.1(4.2) | 7.9(3.5) | 7.5(4.0) | 8.2(3.9) | 8.3(3.2) | 8.2(3.0) | 0.577 | 0.958"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Fear of cancer recurrence",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "Cancer Worry Scale, 6 to 24",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 7.5,
+      "spread": {
+       "type": "sd",
+       "value": 4
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 8.2,
+      "spread": {
+       "type": "sd",
+       "value": 3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Score | 8.1(4.2) | 7.9(3.5) | 7.5(4.0) | 8.2(3.9) | 8.3(3.2) | 8.2(3.0) | 0.577 | 0.958"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.577,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Anxiety",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "HADS anxiety, 0 to 21",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.9,
+      "spread": {
+       "type": "sd",
+       "value": 3.3
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.6,
+      "spread": {
+       "type": "sd",
+       "value": 2.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Anxiety | 2.9(3.3) | 3.2(3.2) | 3.0(3.5) | 2.6(2.7) | 2.9(3.3) | 2.7(2.7) | 0.527 | 0.830"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Anxiety",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "HADS anxiety, 0 to 21",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 3,
+      "spread": {
+       "type": "sd",
+       "value": 3.5
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.7,
+      "spread": {
+       "type": "sd",
+       "value": 2.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Anxiety | 2.9(3.3) | 3.2(3.2) | 3.0(3.5) | 2.6(2.7) | 2.9(3.3) | 2.7(2.7) | 0.527 | 0.830"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.527,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Depression",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "HADS depression, 0 to 21",
+   "measureUnit": "points",
+   "timepoint": "12 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.7,
+      "spread": {
+       "type": "sd",
+       "value": 2.9
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.4,
+      "spread": {
+       "type": "sd",
+       "value": 2.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Depression | 2.7(2.9) | 2.7(2.9) | 2.6(2.7) | 2.4(2.5) | 2.5(2.5) | 2.4(2.0) | 0.895 | 0.732"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Depression",
+   "endpointType": "patient-reported",
+   "population": "354 patients analysed by follow-up actually received (72 home-based, 282 standard)",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "measure": "HADS depression, 0 to 21",
+   "measureUnit": "points",
+   "timepoint": "24 months after surgery",
+   "groups": [
+    {
+     "group": "Standard hospital follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.6,
+      "spread": {
+       "type": "sd",
+       "value": 2.7
+      }
+     }
+    },
+    {
+     "group": "Patient-led home-based follow-up",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.4,
+      "spread": {
+       "type": "sd",
+       "value": 2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 4",
+    "text": "Depression | 2.7(2.9) | 2.7(2.9) | 2.6(2.7) | 2.4(2.5) | 2.5(2.5) | 2.4(2.0) | 0.895 | 0.732"
+   },
+   "context": {
+    "location": "Table 4 header",
+    "text": " | Standard follow-up | PHFU | P | P interaction ⏎ 12m (baseline) | 18m | 24m | 12m (baseline) | 18m | 24m"
+   },
+   "hypothesisTest": {
+    "pValue": 0.895,
+    "test": "linear mixed-effects model, main effect of group across 12, 18 and 24 months"
    }
   }
  ]

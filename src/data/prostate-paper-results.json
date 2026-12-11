@@ -31176,6 +31176,1116 @@
     "pValue": 0.94,
     "relation": "equal"
    }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary incontinence median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary incontinence subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 398,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 85.5,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 371,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 85.5,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary incontinence, baseline (printed p. 19)",
+    "text": "Baseline             398      100      (85.5, 100)    91.4 (14.7)   371     100         (85.5,     91.3 (14.3)        0.75\n100)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.75,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary incontinence",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary incontinence mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary incontinence subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 398,
+     "summary": {
+      "statistic": "mean",
+      "value": 91.4,
+      "spread": {
+       "type": "sd",
+       "value": 14.7
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 371,
+     "summary": {
+      "statistic": "mean",
+      "value": 91.3,
+      "spread": {
+       "type": "sd",
+       "value": 14.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary incontinence, baseline (printed p. 19)",
+    "text": "Baseline             398      100      (85.5, 100)    91.4 (14.7)   371     100         (85.5,     91.3 (14.3)        0.75\n100)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary incontinence",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary incontinence median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary incontinence subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 241,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 79.3,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 246,
+     "summary": {
+      "statistic": "median",
+      "value": 96.9,
+      "spread": {
+       "type": "iqr",
+       "lower": 73,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary incontinence, 5 years (printed p. 19)",
+    "text": "5 years              241      100      (79.3, 100)    86.8 (18.3)   246     96.9      (73, 100)    84.4 (21.7)        0.45"
+   },
+   "hypothesisTest": {
+    "pValue": 0.45,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary incontinence",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary incontinence mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary incontinence subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 241,
+     "summary": {
+      "statistic": "mean",
+      "value": 86.8,
+      "spread": {
+       "type": "sd",
+       "value": 18.3
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 246,
+     "summary": {
+      "statistic": "mean",
+      "value": 84.4,
+      "spread": {
+       "type": "sd",
+       "value": 21.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary incontinence, 5 years (printed p. 19)",
+    "text": "5 years              241      100      (79.3, 100)    86.8 (18.3)   246     96.9      (73, 100)    84.4 (21.7)        0.45"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary incontinence",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary irritation or obstruction median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary irritation or obstruction subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 387,
+     "summary": {
+      "statistic": "median",
+      "value": 87.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 81.3,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 360,
+     "summary": {
+      "statistic": "median",
+      "value": 87.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 81.3,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary irritation or obstruction, baseline (printed p. 19)",
+    "text": "Baseline             387     87.5      (81.3, 100)    87.7 (13.1)   360     87.5       (81.3,      86.5 (13.9(        0.28\n100)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.28,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary irritation or obstruction",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary irritation or obstruction mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary irritation or obstruction subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 387,
+     "summary": {
+      "statistic": "mean",
+      "value": 87.7,
+      "spread": {
+       "type": "sd",
+       "value": 13.1
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 360,
+     "summary": {
+      "statistic": "mean",
+      "value": 86.5,
+      "spread": {
+       "type": "sd",
+       "value": 13.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary irritation or obstruction, baseline (printed p. 19)",
+    "text": "Baseline             387     87.5      (81.3, 100)    87.7 (13.1)   360     87.5       (81.3,      86.5 (13.9(        0.28\n100)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary irritation or obstruction",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary irritation or obstruction median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary irritation or obstruction subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "median",
+      "value": 93.8,
+      "spread": {
+       "type": "iqr",
+       "lower": 81.3,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "median",
+      "value": 93.8,
+      "spread": {
+       "type": "iqr",
+       "lower": 81.3,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary irritation or obstruction, 5 years (printed p. 19)",
+    "text": "5 years              233     93.8      (81.3, 100)    88.1 (13.6)   233     93.8       (81.3,      87.5 (14.1)        0.60\n100)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.6,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary irritation or obstruction",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 urinary irritation or obstruction mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 urinary irritation or obstruction subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "mean",
+      "value": 88.1,
+      "spread": {
+       "type": "sd",
+       "value": 13.6
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "mean",
+      "value": 87.5,
+      "spread": {
+       "type": "sd",
+       "value": 14.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Urinary irritation or obstruction, 5 years (printed p. 19)",
+    "text": "5 years              233     93.8      (81.3, 100)    88.1 (13.6)   233     93.8       (81.3,      87.5 (14.1)        0.60\n100)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Urinary irritation or obstruction",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 bowel bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 bowel bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 397,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 95.8,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 375,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 91.7,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Bowel bother, baseline (printed p. 19)",
+    "text": "Baseline             397      100      (95.8, 100)    95.9 (8.6)    375     100        (91.7,       94.9 (8.6)        0.17\n100)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.17,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 bowel bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 bowel bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 397,
+     "summary": {
+      "statistic": "mean",
+      "value": 95.9,
+      "spread": {
+       "type": "sd",
+       "value": 8.6
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 375,
+     "summary": {
+      "statistic": "mean",
+      "value": 94.9,
+      "spread": {
+       "type": "sd",
+       "value": 8.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Bowel bother, baseline (printed p. 19)",
+    "text": "Baseline             397      100      (95.8, 100)    95.9 (8.6)    375     100        (91.7,       94.9 (8.6)        0.17\n100)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 bowel bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 bowel bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 236,
+     "summary": {
+      "statistic": "median",
+      "value": 95.8,
+      "spread": {
+       "type": "iqr",
+       "lower": 87.5,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 237,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 87.5,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Bowel bother, 5 years (printed p. 19)",
+    "text": "5 years              236     95.8      (87.5, 100)    90.4 (13.9)   237     100        (87.5,      92.7 (10.9)        0.10\n100)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 bowel bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 bowel bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 236,
+     "summary": {
+      "statistic": "mean",
+      "value": 90.4,
+      "spread": {
+       "type": "sd",
+       "value": 13.9
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 237,
+     "summary": {
+      "statistic": "mean",
+      "value": 92.7,
+      "spread": {
+       "type": "sd",
+       "value": 10.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Bowel bother, 5 years (printed p. 19)",
+    "text": "5 years              236     95.8      (87.5, 100)    90.4 (13.9)   237     100        (87.5,      92.7 (10.9)        0.10\n100)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 sexual bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 sexual bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 378,
+     "summary": {
+      "statistic": "median",
+      "value": 54.2,
+      "spread": {
+       "type": "iqr",
+       "lower": 27.8,
+       "upper": 75
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 363,
+     "summary": {
+      "statistic": "median",
+      "value": 48.9,
+      "spread": {
+       "type": "iqr",
+       "lower": 22.2,
+       "upper": 77.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Sexual bother, baseline (printed p. 19)",
+    "text": "Baseline             378     54.2       (27.8, 75)    53.0 (28.7)   363     48.9       (22.2,      50.5 (29.6)        0.22\n77.8)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.22,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Sexual bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 sexual bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 sexual bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 378,
+     "summary": {
+      "statistic": "mean",
+      "value": 53,
+      "spread": {
+       "type": "sd",
+       "value": 28.7
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 363,
+     "summary": {
+      "statistic": "mean",
+      "value": 50.5,
+      "spread": {
+       "type": "sd",
+       "value": 29.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Sexual bother, baseline (printed p. 19)",
+    "text": "Baseline             378     54.2       (27.8, 75)    53.0 (28.7)   363     48.9       (22.2,      50.5 (29.6)        0.22\n77.8)"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Sexual bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 sexual bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 sexual bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 237,
+     "summary": {
+      "statistic": "median",
+      "value": 22.2,
+      "spread": {
+       "type": "iqr",
+       "lower": 16.7,
+       "upper": 52.8
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 235,
+     "summary": {
+      "statistic": "median",
+      "value": 26.3,
+      "spread": {
+       "type": "iqr",
+       "lower": 16.7,
+       "upper": 57
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Sexual bother, 5 years (printed p. 19)",
+    "text": "5 years              237     22.2      (16.7, 52.8)   34.0 (27.2)   235     26.3     (16.7, 57)    34.3 (27.2)        0.87"
+   },
+   "hypothesisTest": {
+    "pValue": 0.87,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Sexual bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 sexual bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 sexual bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 237,
+     "summary": {
+      "statistic": "mean",
+      "value": 34,
+      "spread": {
+       "type": "sd",
+       "value": 27.2
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 235,
+     "summary": {
+      "statistic": "mean",
+      "value": 34.3,
+      "spread": {
+       "type": "sd",
+       "value": 27.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Sexual bother, 5 years (printed p. 19)",
+    "text": "5 years              237     22.2      (16.7, 52.8)   34.0 (27.2)   235     26.3     (16.7, 57)    34.3 (27.2)        0.87"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Sexual bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 hormonal bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 hormonal bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 398,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 90,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 373,
+     "summary": {
+      "statistic": "median",
+      "value": 95,
+      "spread": {
+       "type": "iqr",
+       "lower": 90,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Hormonal bother, baseline (printed p. 19)",
+    "text": "Baseline        398           100       (90, 100)     92.6 (10.9)   373      95       (90, 100)    92.2 (11.2)        0.62"
+   },
+   "hypothesisTest": {
+    "pValue": 0.62,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Hormonal bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 hormonal bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 hormonal bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 398,
+     "summary": {
+      "statistic": "mean",
+      "value": 92.6,
+      "spread": {
+       "type": "sd",
+       "value": 10.9
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 373,
+     "summary": {
+      "statistic": "mean",
+      "value": 92.2,
+      "spread": {
+       "type": "sd",
+       "value": 11.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Hormonal bother, baseline (printed p. 19)",
+    "text": "Baseline        398           100       (90, 100)     92.6 (10.9)   373      95       (90, 100)    92.2 (11.2)        0.62"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Hormonal bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 hormonal bother median",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 hormonal bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 229,
+     "summary": {
+      "statistic": "median",
+      "value": 95,
+      "spread": {
+       "type": "iqr",
+       "lower": 85,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "median",
+      "value": 95,
+      "spread": {
+       "type": "iqr",
+       "lower": 85,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Hormonal bother, 5 years (printed p. 19)",
+    "text": "5 years              229      95        (85, 100)     90.9 (13.3)   233      95       (85, 100)    89.7 (14.1)        0.35"
+   },
+   "hypothesisTest": {
+    "pValue": 0.35,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Hormonal bother",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "EPIC-26 hormonal bother mean",
+   "endpointType": "patient-reported",
+   "measure": "EPIC-26 hormonal bother subdomain",
+   "population": "PACE-B participants with the stated EPIC-26 subdomain score at the visit",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measureUnit": "points",
+   "timepoint": "5 years",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Conventionally or moderately fractionated radiotherapy",
+     "n": 229,
+     "summary": {
+      "statistic": "mean",
+      "value": 90.9,
+      "spread": {
+       "type": "sd",
+       "value": 13.3
+      }
+     }
+    },
+    {
+     "group": "Five-fraction stereotactic body radiotherapy",
+     "n": 233,
+     "summary": {
+      "statistic": "mean",
+      "value": 89.7,
+      "spread": {
+       "type": "sd",
+       "value": 14.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Appendix S12, Hormonal bother, 5 years (printed p. 19)",
+    "text": "5 years              229      95        (85, 100)     90.9 (13.3)   233      95       (85, 100)    89.7 (14.1)        0.35"
+   },
+   "context": {
+    "location": "Supplementary Appendix S12, score footnote",
+    "text": "EPIC subdomain scores range from 0 to 100 with higher scores indicating better quality of life."
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Hormonal bother",
+    "higherIsBetter": true
+   }
   }
  ],
  "39266383": [
@@ -31643,6 +32753,382 @@
    "context": {
     "text": "incontinence (8\npoints), urinary irritative/obstructive (6 points), bowel (5\npoints), and sexual (11 points)",
     "location": "Methods, Statistical analysis"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "Number of daily urinary pads at 24 months, S8A sensitivity analysis",
+   "endpointDefinition": "By randomized assignment, including a separate missing response category.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Daily absorbent pad use"
+   },
+   "categories": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "Missing"
+   ],
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "denominator": 60,
+     "counts": [
+      {
+       "category": "0",
+       "n": 17
+      },
+      {
+       "category": "1",
+       "n": 15
+      },
+      {
+       "category": "2",
+       "n": 0
+      },
+      {
+       "category": "3",
+       "n": 1
+      },
+      {
+       "category": "Missing",
+       "n": 27
+      }
+     ]
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "denominator": 63,
+     "counts": [
+      {
+       "category": "0",
+       "n": 43
+      },
+      {
+       "category": "1",
+       "n": 2
+      },
+      {
+       "category": "2",
+       "n": 1
+      },
+      {
+       "category": "3",
+       "n": 0
+      },
+      {
+       "category": "Missing",
+       "n": 17
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S8A",
+    "text": "S8A.  Frequency and percentage for the number of urinary pads used at 24 months– by randomised treatment\nVisit\nNo. of pads used\nProstatectomy\nn (%)\nSBRT\nn (%)\nChi-square\n(p-value)\n24 Months\n0\n17 (52)\n43 (94)\n<0.001\n1\n15 (46)\n2 (4.4)\n2\n0\n1 (2.2)\n3\n1 (3.0)\n0\nMissing*\n27\n17\nTotal\n60\n63"
+   },
+   "sourceConflict": {
+    "text": "*Reason for missing data for prostatectomy and SBRT group respectively: Total (28 and 17)",
+    "location": "Supplementary Table S8A footnote",
+    "note": "The table's missing row prints 27 for prostatectomy. The footnote total prints 28."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "Number of daily urinary pads at 24 months, S9A sensitivity analysis",
+   "endpointDefinition": "Treatment received. The 36-month questionnaire replaced a missing 24-month score for eight participants.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Daily absorbent pad use"
+   },
+   "categories": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "denominator": 36,
+     "counts": [
+      {
+       "category": "0",
+       "n": 20
+      },
+      {
+       "category": "1",
+       "n": 15
+      },
+      {
+       "category": "2",
+       "n": 0
+      },
+      {
+       "category": "3",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "denominator": 50,
+     "counts": [
+      {
+       "category": "0",
+       "n": 47
+      },
+      {
+       "category": "1",
+       "n": 2
+      },
+      {
+       "category": "2",
+       "n": 1
+      },
+      {
+       "category": "3",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S9A",
+    "text": "S9A.  Frequency and percentage for the number of urinary pads used at 24 months: Sensitivity analysis – replacing 36-month data for 8 patients (4 Prostatectomy and 4 SBRT) with missing 24-month data\nVisit\nNo. of pads used\nProstatectomy\nn (%)\nSBRT\nn (%)\nChi-square (p-value)\n24 Months\n0\n20 (56)\n47 (94)\n<0.001\n1\n15 (42)\n2 (4.0)\n2\n0\n1 (2.0)\n3\n1 (2.8)\n0\nTotal\n36\n50"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "EPIC-26 bowel domain median, S8B sensitivity analysis",
+   "endpointDefinition": "By randomized assignment with available responses.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "measure": "EPIC-26 bowel domain",
+   "measureUnit": "points",
+   "timepoint": "24 months after completing treatment",
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "n": 31,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 100,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "n": 48,
+     "summary": {
+      "statistic": "median",
+      "value": 87.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 79.2,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S8B",
+    "text": "S8B. Descriptive statistics for EPIC bowel domain score at 24 months by randomised treatment\nBowel domain score is defined as the average of standardised score using response from 6 items of EPIC-26 questionnaire with higher scores representing better health related quality of life.\nEPIC Bowel domain\nProstatectomy\nSBRT\nMann–Whitney\nt-test\nn\nMean (SD)\nMedian (IQR)\nn\nMean (SD)\nMedian (IQR)\np-value\np-value\n24 months\n31\n97.7 (5.3)\n100 (100,100)\n48\n88.7 (12.6)\n87.5 (79.2, 100)\n<0.001\n<0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Mann-Whitney U",
+    "relation": "less-than"
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "EPIC-26 bowel domain mean, S8B sensitivity analysis",
+   "endpointDefinition": "By randomized assignment with available responses.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "measure": "EPIC-26 bowel domain",
+   "measureUnit": "points",
+   "timepoint": "24 months after completing treatment",
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "n": 31,
+     "summary": {
+      "statistic": "mean",
+      "value": 97.7,
+      "spread": {
+       "type": "sd",
+       "value": 5.3
+      }
+     }
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "n": 48,
+     "summary": {
+      "statistic": "mean",
+      "value": 88.7,
+      "spread": {
+       "type": "sd",
+       "value": 12.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S8B",
+    "text": "S8B. Descriptive statistics for EPIC bowel domain score at 24 months by randomised treatment\nBowel domain score is defined as the average of standardised score using response from 6 items of EPIC-26 questionnaire with higher scores representing better health related quality of life.\nEPIC Bowel domain\nProstatectomy\nSBRT\nMann–Whitney\nt-test\nn\nMean (SD)\nMedian (IQR)\nn\nMean (SD)\nMedian (IQR)\np-value\np-value\n24 months\n31\n97.7 (5.3)\n100 (100,100)\n48\n88.7 (12.6)\n87.5 (79.2, 100)\n<0.001\n<0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "t test",
+    "relation": "less-than"
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "EPIC-26 bowel domain median, S9B sensitivity analysis",
+   "endpointDefinition": "Treatment received. The 36-month questionnaire replaced a missing 24-month bowel score for nine participants.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measure": "EPIC-26 bowel domain",
+   "measureUnit": "points",
+   "timepoint": "24 months after completing treatment",
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "n": 36,
+     "summary": {
+      "statistic": "median",
+      "value": 100,
+      "spread": {
+       "type": "iqr",
+       "lower": 100,
+       "upper": 100
+      }
+     }
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "n": 52,
+     "summary": {
+      "statistic": "median",
+      "value": 91.7,
+      "spread": {
+       "type": "iqr",
+       "lower": 79.2,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S9B",
+    "text": "S9B. Descriptive statistics for EPIC bowel domain score at 24 months\nFor the co-primary endpoint of EPIC bowel domain score, data has been replaced for nine participants (five Prostatectomy and four SBRT)\nEPIC-26 bowel domain\nTreatment received\nMann-Whitney\nt-test\nProstatectomy\nSBRT (A)\nn\nMedian\nIQR\nMean (SD)\nn\nMedian\nIQR\nMean (SD)\np-value\np-value\n24 months post treatment\n36\n100\n100-100\n98.0 (4.9)\n52\n91.7\n79.2-100\n89.2 (12.4)\n0.001\n0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Mann-Whitney U",
+    "relation": "equal"
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel",
+    "higherIsBetter": true
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "analysis": "co-primary",
+   "endpoint": "EPIC-26 bowel domain mean, S9B sensitivity analysis",
+   "endpointDefinition": "Treatment received. The 36-month questionnaire replaced a missing 24-month bowel score for nine participants.",
+   "population": "PACE-A participants with localized prostate cancer",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "measure": "EPIC-26 bowel domain",
+   "measureUnit": "points",
+   "timepoint": "24 months after completing treatment",
+   "groups": [
+    {
+     "group": "Radical prostatectomy",
+     "n": 36,
+     "summary": {
+      "statistic": "mean",
+      "value": 98,
+      "spread": {
+       "type": "sd",
+       "value": 4.9
+      }
+     }
+    },
+    {
+     "group": "Stereotactic body radiotherapy",
+     "n": 52,
+     "summary": {
+      "statistic": "mean",
+      "value": 89.2,
+      "spread": {
+       "type": "sd",
+       "value": 12.4
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table S9B",
+    "text": "S9B. Descriptive statistics for EPIC bowel domain score at 24 months\nFor the co-primary endpoint of EPIC bowel domain score, data has been replaced for nine participants (five Prostatectomy and four SBRT)\nEPIC-26 bowel domain\nTreatment received\nMann-Whitney\nt-test\nProstatectomy\nSBRT (A)\nn\nMedian\nIQR\nMean (SD)\nn\nMedian\nIQR\nMean (SD)\np-value\np-value\n24 months post treatment\n36\n100\n100-100\n98.0 (4.9)\n52\n91.7\n79.2-100\n89.2 (12.4)\n0.001\n0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "t test",
+    "relation": "equal"
+   },
+   "patientReported": {
+    "instrument": "EPIC-26",
+    "domain": "Bowel",
+    "higherIsBetter": true
    }
   }
  ],

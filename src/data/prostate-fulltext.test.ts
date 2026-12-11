@@ -209,6 +209,43 @@ describe("prostate papers read in full", () => {
     });
   });
 
+  it("distinguishes PACE-A randomized assignment from sensitivity analyses by treatment received", () => {
+    const results = byPmid("39266383").reportedResults;
+    const randomized = results?.find(r => r.source.location === "Supplementary Table S8A");
+    expect(randomized).toMatchObject({
+      kind: "categorical-distribution",
+      groupBasis: "assigned-treatment",
+      groups: [
+        { denominator: 60, counts: expect.arrayContaining([{ category: "Missing", n: 27 }]) },
+        { denominator: 63 },
+      ],
+      sourceConflict: { text: expect.stringContaining("Total (28 and 17)") },
+    });
+    const replacement = results?.find(r => r.source.location === "Supplementary Table S9A");
+    expect(replacement).toMatchObject({
+      kind: "categorical-distribution",
+      groupBasis: "received-treatment",
+      groups: [{ denominator: 36 }, { denominator: 50 }],
+    });
+  });
+
+  it("preserves the two PACE-B EPIC statistics on the five-year available cases", () => {
+    const results = byPmid("39413377").reportedResults?.filter(
+      r => r.kind === "continuous-summary" && r.source.location === "Supplementary Appendix S12, Urinary incontinence, 5 years (printed p. 19)",
+    );
+    expect(results).toMatchObject([
+      {
+        groupBasis: "received-treatment",
+        timepoint: "5 years",
+        groups: [{ n: 241, summary: { statistic: "median", value: 100 } }, { n: 246, summary: { value: 96.9 } }],
+      },
+      {
+        timepoint: "5 years",
+        groups: [{ n: 241, summary: { statistic: "mean", value: 86.8 } }, { n: 246, summary: { value: 84.4 } }],
+      },
+    ]);
+  });
+
   it("retains PRESTO's printed interim P-value discrepancy", () => {
     const ratios = byPmid("38261983").reportedResults?.filter(
       r => r.kind === "relative-effect" && r.analysis === "interim",

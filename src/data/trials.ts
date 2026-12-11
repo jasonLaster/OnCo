@@ -35,6 +35,7 @@ const raw: TrialInput[] = [
   // ---- TNBC ----
   t({
      asOf:"2026-11-12", id: "keynote-522", name: "KEYNOTE-522", nct: "NCT03036488", phase: "3", status: "positive", yearReported: 2020, sponsor: "Merck",
+    keyPapers: ["paper-keynote-522-nejm-2022"],
     setting: "Early-stage (II-III) TNBC: pembrolizumab + chemotherapy before surgery, pembrolizumab after",
     tldr: "KEYNOTE-522 compared adding pembrolizumab before and after surgery with placebo on the same chemotherapy and surgery sequence in early triple-negative breast cancer. It measured improvements in response and survival.",
     summary: "KEYNOTE-522 randomised 1,174 people with previously untreated stage II or III triple-negative breast cancer to a whole pembrolizumab or placebo strategy before and after surgery, with the same chemotherapy backbone. The first-602 pCR analysis reported 64.8% versus 51.2%. The 2022 report estimated three-year event-free survival at 84.5% versus 76.8%; the 2024 report estimated five-year overall survival at 86.6% versus 81.7%. An ASCO 2026 conference abstract reports seven-year EFS of 78.3% versus 69.8% and OS of 85.1% versus 77.2%. Keep each endpoint, analysis cohort and follow-up cutoff attached to its result. The trial did not separately randomise postoperative pembrolizumab or chemotherapy omission.",
@@ -151,7 +152,7 @@ const raw: TrialInput[] = [
     drugs: ["olaparib"], cancers: ["tnbc", "breast-hr-positive", "tnbc-early", "hr-positive-early-high-risk"], targets: ["brca"], links: [{"label": "ClinicalTrials.gov NCT02032823", "url": "https://clinicaltrials.gov/study/NCT02032823"}, {"label": "OlympiA overall survival (Annals of Oncology 2022)", "url": "https://doi.org/10.1016/j.annonc.2022.09.159"}, {"label": "NICE TA886 (10 May 2023)", "url": "https://www.nice.org.uk/guidance/ta886"}, {"label": "Lynparza label (openFDA): OlympiA eligibility and results", "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name:%22LYNPARZA%22"}, {"label": "OlympiA six-year primary publication", "url": "https://doi.org/10.1016/j.annonc.2026.08.002"},
     {"label":"Tutt et al., OlympiA primary report and eligibility (2021)","url":"https://pubmed.ncbi.nlm.nih.gov/34081848/"},
     {"label":"Garber et al., OlympiA six-year report (2026)","url":"https://pubmed.ncbi.nlm.nih.gov/42636977/"}
-  ], keyPapers: ["paper-olympia-nejm-2021"], people: ["andrew-tutt", "charles-geyer", "judy-garber"],
+  ], keyPapers: ["paper-olympia-nejm-2021", "paper-olympia-6-year-update-ann-oncol-2026"], people: ["andrew-tutt", "charles-geyer", "judy-garber"],
     asOf: "2026-11-12",
     enrolled: 1836,
     enrolledBasis: "randomised",
@@ -222,7 +223,7 @@ const raw: TrialInput[] = [
     tldr: "Showed a targeted pill after lung cancer surgery halves the risk of death, the first such result for a targeted therapy.",
     summary: "ADAURA, trial NCT02511106 sponsored by AstraZeneca and reported in 2020 with survival results in 2023, showed that three years of osimertinib after resection of stage IB to IIIA EGFR-mutant non-small-cell lung cancer halves the risk of death, the first such result for a targeted therapy. It randomised 682 patients to osimertinib or placebo, met its primary disease-free survival endpoint in stage II to IIIA disease with a very large effect, and showed an overall survival benefit at five years. OnCo links it to non-small-cell lung cancer, EGFR as a target, osimertinib, Roy S. Herbst, Yi-Long Wu, ALINA, the Chinese Thoracic Oncology Group, Guangdong Provincial People's Hospital, the FLAURA and ADAURA papers and terms on data maturity and EGFR mutation subtypes. Whether three years is the right duration is the open question.",
     result: "OS HR 0.49.",
-    drugs: ["osimertinib"], cancers: ["nsclc", "egfr-mutant-nsclc", "resectable-nsclc"], targets: ["egfr"], links: [ct("NCT02511106")], people: ["roy-herbst", "wu-yi-long"], keyPapers: ["paper-flaura-nejm-2018", "paper-adaura-8-year-os-jto-2026"] }),
+    drugs: ["osimertinib"], cancers: ["nsclc", "egfr-mutant-nsclc", "resectable-nsclc"], targets: ["egfr"], links: [ct("NCT02511106")], people: ["roy-herbst", "wu-yi-long"], keyPapers: ["paper-flaura-nejm-2018", "paper-adaura-8-year-os-jto-2026", "paper-herbst-adaura-updated-dfs-jco-2023"] }),
   t({ id: "flaura2", technologies: ["kinase-inhibitors"], name: "FLAURA2", nct: "NCT04035486", phase: "3", status: "positive", yearReported: 2023, sponsor: "AstraZeneca",
     setting: "First-line EGFR-mutant NSCLC: osimertinib + chemotherapy vs osimertinib",
     tldr: "Adding chemotherapy to osimertinib extended both progression-free and, in 2025, overall survival.",

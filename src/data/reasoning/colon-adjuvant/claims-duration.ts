@@ -4,14 +4,13 @@ import { STAGE_II_HIGH_RISK, STAGE_III, STAGE_III_HIGH_RISK, STAGE_III_LOW_RISK,
 /**
  * Three or six months of oxaliplatin-based chemotherapy. IDEA randomized duration in six trials and let patient and
  * physician choose CAPOX or FOLFOX beforehand, so every split by regimen compares durations within a chosen regimen,
- * not the regimens. SCOT and TOSCA are inside IDEA; their own reports overlap IDEA's patients, which the cohort
- * registry cannot record (each cohort has one parent), so the notes say so.
+ * not the regimens. SCOT and TOSCA contributed patients to IDEA, so their reports overlap the pooled analysis.
  */
 const OX = ["oxaliplatin"];
 const CAPOX = ["oxaliplatin", "capecitabine"];
 const REGIMEN_CHOSEN = "The regimen was chosen by patient and physician before randomization of duration; the split compares durations within a chosen regimen.";
 const IDEA_2018 = "The 2018 report; the 2020 final analysis replaces it and is cited alongside.";
-const SCOT_IN_IDEA = "SCOT's stage III colon patients are also in IDEA, so SCOT is not independent of IDEA's estimate; the registry cannot record the overlap.";
+const SCOT_IN_IDEA = "SCOT contributed its stage III colon patients to IDEA, so the estimates share patients.";
 const SCOT_POPULATION = { primarySite: "SCOT enrolled colon and rectal cancer.", clinicalStage: "SCOT enrolled high-risk stage II and stage III disease together." };
 
 export const durationClaims: ClaimInput[] = [
@@ -31,7 +30,7 @@ export const durationClaims: ClaimInput[] = [
         applicability: { superseded: IDEA_2018 },
         overlapNote: "The first analysis of the same patients, cited because the card's figures come from it." },
       { result: "scot-dfs-hr-itt-2026", direction: "disputes", inference: "randomized-comparison",
-        applicability: { ...SCOT_POPULATION, analysis: SCOT_IN_IDEA } },
+        applicability: SCOT_POPULATION, overlapNote: SCOT_IN_IDEA },
     ],
   },
   {
@@ -131,10 +130,10 @@ export const durationClaims: ClaimInput[] = [
     comparator: OX,
     evidence: [
       { result: "idea-dfs-hr-capox-2020", direction: "supports", inference: "randomized-subgroup",
-        applicability: { intervention: "CAPOX: capecitabine with oxaliplatin.", comparator: "CAPOX for 6 months.", subgroup: REGIMEN_CHOSEN, imprecise: "The interval includes no effect, which is the CAPOX half of the claim." } },
+        applicability: { intervention: "CAPOX: capecitabine with oxaliplatin.", comparator: "CAPOX for 6 months.", imprecise: "The interval includes no effect, which is the CAPOX half of the claim." } },
       { result: "idea-dfs-hr-folfox-2020", direction: "supports", inference: "randomized-subgroup",
-        applicability: { intervention: "FOLFOX: fluorouracil with oxaliplatin.", comparator: "FOLFOX for 6 months.", subgroup: REGIMEN_CHOSEN },
-        overlapNote: "The other regimen in the same trial set: the claim is the contrast between the two." },
+        applicability: { intervention: "FOLFOX: fluorouracil with oxaliplatin.", comparator: "FOLFOX for 6 months." },
+        overlapNote: "The two groups come from the same trials. Patients and clinicians chose the regimen before randomisation to treatment duration." },
       { result: "idea-hrs2-dfs-hr-capox", direction: "supports", inference: "randomized-subgroup",
         applicability: { clinicalStage: "High-risk stage II, a separate IDEA population.", primarySite: "Colon and rectal cancer.",
           intervention: "CAPOX.", comparator: "CAPOX for 6 months.", subgroup: REGIMEN_CHOSEN, imprecise: "The interval includes no effect, which is the CAPOX half of the pattern." } },
@@ -154,10 +153,10 @@ export const durationClaims: ClaimInput[] = [
     evidence: [
       { result: "idea-neurotoxicity-grade2-2020", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "idea-neurotoxicity-grade2-capox-2020", direction: "supports", inference: "randomized-subgroup",
-        applicability: { intervention: "CAPOX.", comparator: "CAPOX for 6 months.", subgroup: REGIMEN_CHOSEN },
+        applicability: { intervention: "CAPOX.", comparator: "CAPOX for 6 months." },
         overlapNote: "The same patients split by regimen." },
       { result: "idea-neurotoxicity-grade2-folfox-2020", direction: "supports", inference: "randomized-subgroup",
-        applicability: { intervention: "FOLFOX.", comparator: "FOLFOX for 6 months.", subgroup: REGIMEN_CHOSEN },
+        applicability: { intervention: "FOLFOX.", comparator: "FOLFOX for 6 months." },
         overlapNote: "The same patients split by regimen." },
       { result: "scot-neuropathy-grade2-2018", direction: "supports", inference: "randomized-comparison",
         applicability: SCOT_POPULATION, overlapNote: SCOT_IN_IDEA },

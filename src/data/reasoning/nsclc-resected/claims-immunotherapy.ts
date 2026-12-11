@@ -153,10 +153,9 @@ export const immunotherapyClaims: ClaimInput[] = [
     intervention: ["pembrolizumab", "atezolizumab"],
     evidence: [
       { result: "keynote-091-grade-3-ae-2022", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: PEARLS_DRIVER, adjuvantChemotherapy: "Optional in PEARLS.", intervention: "Pembrolizumab only; the claim names two antibodies.",
-          immature: "Second interim analysis." } },
+        applicability: { driverAlteration: PEARLS_DRIVER, adjuvantChemotherapy: "Optional in PEARLS.", intervention: "Pembrolizumab only; the claim names two antibodies." } },
       { result: "impower010-grade-3-4-trae-2021", direction: "supports", inference: "single-arm",
-        applicability: { driverAlteration: DRIVER_OPEN, intervention: "Atezolizumab only; events the investigators attributed to the drug, in the treated arm alone.", immature: "Reported with the interim disease-free survival analysis; the 2023 report gives the same counts." } },
+        applicability: { driverAlteration: DRIVER_OPEN, intervention: "Atezolizumab only; events the investigators attributed to the drug, in the treated arm alone." } },
     ],
   },
 ];

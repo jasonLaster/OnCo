@@ -234,7 +234,7 @@ const colorectalTrialSupplements: SpikeSupplement[] = [
   { id: "opra", trials: ["cao-aro-aio-12", "iwwd", "stellar-rectal"] },
   { id: "prospect", trials: ["iwwd", "dutch-tme-trial", "cao-aro-aio-12"] },
   { id: "rapido", trials: ["stellar-rectal", "stockholm-iii", "dutch-tme-trial", "iwwd"] },
-  { id: "prodige-23", trials: ["stellar-rectal", "cao-aro-aio-12", "iwwd"] },
+  { id: "prodige-23", keyPapers: ["paper-conroy-prodige-23-long-term-ann-oncol-2024"], trials: ["stellar-rectal", "cao-aro-aio-12", "iwwd"] },
   { id: "sunlight", trials: ["recourse", "correct", "fresco"] },
   { id: "fresco-2", trials: ["fresco", "correct", "concur"] },
   { id: "codebreak-300", trials: ["nct06252649"] },

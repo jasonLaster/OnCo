@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import type { Situation } from "@/lib/reasoning/situation";
 import { RESECTABLE_BEFORE_TREATMENT, RESECTED_ANY_STAGE } from "./situations";
 
 /**
@@ -8,7 +9,7 @@ import { RESECTABLE_BEFORE_TREATMENT, RESECTED_ANY_STAGE } from "./situations";
  */
 const DRIVER_NOT_STATED = "The abstracts read do not say whether people with EGFR or ALK disease were excluded.";
 const NO_EDITION = "The abstracts read do not name the staging edition.";
-const CM816_STAGE = "Stage IB to IIIA: includes IB and excludes IIIB, so it only partly overlaps the claim's II to IIIB.";
+const CHECKMATE_816: Situation = { ...RESECTABLE_BEFORE_TREATMENT, lungStage: ["IB", "II", "IIIA"] };
 
 export const perioperativeClaims: ClaimInput[] = [
   {
@@ -49,16 +50,16 @@ export const perioperativeClaims: ClaimInput[] = [
     id: "nsclc-neoadjuvant-nivolumab-os",
     statement: "Three cycles of nivolumab with chemotherapy before surgery, with no immunotherapy after, lengthened overall survival in CheckMate-816 at the final analysis (hazard ratio 0.72, 95% CI 0.523 to 0.998; 65.4% against 55.0% alive at 5 years), after the interim analysis had not met its boundary (hazard ratio 0.57).",
     kind: "effect",
-    situation: RESECTABLE_BEFORE_TREATMENT,
+    situation: CHECKMATE_816,
     outcome: { endpoint: "overall-survival" },
     intervention: ["nivolumab"],
     evidence: [
       { result: "checkmate-816-os-hr-final-2025", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE } },
+        applicability: { driverAlteration: DRIVER_NOT_STATED } },
       { result: "checkmate-816-os-5y-2025", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE }, overlapNote: "The five-year rates behind the final hazard ratio." },
+        applicability: { driverAlteration: DRIVER_NOT_STATED }, overlapNote: "The five-year rates behind the final hazard ratio." },
       { result: "checkmate-816-os-hr-interim-2022", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE, superseded: "The interim estimate, replaced by the final one; cited because the interim did not meet its boundary.",
+        applicability: { driverAlteration: DRIVER_NOT_STATED, superseded: "The interim estimate, replaced by the final one; cited because the interim did not meet its boundary.",
           immature: "First interim analysis.", imprecise: "The 99.67% interval crossed 1; that is why the interim did not meet its criterion." },
         overlapNote: "The same patients at the interim analysis." },
     ],
@@ -67,15 +68,15 @@ export const perioperativeClaims: ClaimInput[] = [
     id: "nsclc-neoadjuvant-nivolumab-efs",
     statement: "In CheckMate-816, median event-free survival was 31.6 months with nivolumab plus chemotherapy and 20.8 months with chemotherapy alone (hazard ratio 0.63, 97.38% CI 0.43 to 0.91), and pathological complete response 24.0% against 2.2%.",
     kind: "effect",
-    situation: RESECTABLE_BEFORE_TREATMENT,
+    situation: CHECKMATE_816,
     outcome: { endpoint: "event-free-survival" },
     intervention: ["nivolumab"],
     evidence: [
-      { result: "checkmate-816-efs-hr-2022", direction: "supports", inference: "randomized-comparison", applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE } },
-      { result: "checkmate-816-efs-median-2022", direction: "supports", inference: "randomized-comparison", applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE },
+      { result: "checkmate-816-efs-hr-2022", direction: "supports", inference: "randomized-comparison", applicability: { driverAlteration: DRIVER_NOT_STATED } },
+      { result: "checkmate-816-efs-median-2022", direction: "supports", inference: "randomized-comparison", applicability: { driverAlteration: DRIVER_NOT_STATED },
         overlapNote: "The medians behind the same hazard ratio." },
       { result: "checkmate-816-pcr-2022", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE, endpoint: "Pathological complete response, a co-primary endpoint; cited for the second figure, not as a stand-in for survival." },
+        applicability: { driverAlteration: DRIVER_NOT_STATED, endpoint: "Pathological complete response, a co-primary endpoint; cited for the second figure, not as a stand-in for survival." },
         overlapNote: "The same patients' response at surgery." },
     ],
   },
@@ -110,12 +111,12 @@ export const perioperativeClaims: ClaimInput[] = [
     id: "nsclc-neoadjuvant-nivolumab-safety",
     statement: "In CheckMate-816, 33.5% of treated patients had grade 3 or 4 treatment-related adverse events with nivolumab plus chemotherapy compared with 36.9% with chemotherapy alone.",
     kind: "safety",
-    situation: RESECTABLE_BEFORE_TREATMENT,
+    situation: CHECKMATE_816,
     outcome: { endpoint: "adverse-event" },
     intervention: ["nivolumab"],
     evidence: [
       { result: "checkmate-816-grade-3-4-trae-2022", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE } },
+        applicability: { driverAlteration: DRIVER_NOT_STATED } },
     ],
   },
   {
@@ -146,11 +147,11 @@ export const perioperativeClaims: ClaimInput[] = [
     id: "nsclc-pcr-after-nivolumab-prognosis",
     statement: "After nivolumab with chemotherapy, a complete pathological response marked a very different outlook: 95.3% of those with one were alive at 5 years against 55.7% of those without, a comparison of people sorted by their own response.",
     kind: "prognosis",
-    situation: RESECTABLE_BEFORE_TREATMENT,
+    situation: CHECKMATE_816,
     outcome: { endpoint: "overall-survival" },
     evidence: [
       { result: "checkmate-816-os-5y-by-pcr-nivolumab-arm-2025", direction: "supports", inference: "prognostic-association",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, lungStage: CM816_STAGE, analysis: "Exploratory; the groups are formed by response at surgery, after randomization." } },
+        applicability: { driverAlteration: DRIVER_NOT_STATED, analysis: "Exploratory; the groups are formed by response at surgery, after randomization." } },
     ],
   },
   {

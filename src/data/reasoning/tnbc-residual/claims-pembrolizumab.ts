@@ -22,7 +22,7 @@ export const pembrolizumabClaims: ClaimInput[] = [
     intervention: ["pembrolizumab"],
     evidence: [
       { result: "keynote-522-os-60m-itt", direction: "supports", inference: "randomized-comparison",
-        applicability: { analysis: "Overall survival was a secondary end point, reported at the 2024 data cutoff; this result records the rates and the P value, not a hazard ratio." } },
+        applicability: {} },
     ],
   },
   {
@@ -103,8 +103,7 @@ export const pembrolizumabClaims: ClaimInput[] = [
     evidence: [
       { result: "a-brave-os-hr", direction: "supports", inference: "randomized-comparison",
         applicability: { neoadjuvantImmunotherapy: "The result does not record prior immunotherapy.", clinicalStage: "Not restricted in the result.",
-          phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to.",
-          analysis: "Secondary and, in the authors' words, descriptive." } },
+          phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to." } },
       { result: "a-brave-os-3y", direction: "supports", inference: "rate-description",
         applicability: { neoadjuvantImmunotherapy: "The result does not record prior immunotherapy.", clinicalStage: "Not restricted in the result.",
           phase: "Both strata: after upfront surgery (stratum A) and after neoadjuvant chemotherapy (stratum B).", pathologicResponse: "Stratum A had no neoadjuvant treatment to respond to." },

@@ -48,7 +48,7 @@ export const targetedClaims: ClaimInput[] = [
   },
   {
     id: "nsclc-osimertinib-os-egfr",
-    statement: "Osimertinib lengthened overall survival after resection of EGFR-mutated stage IB to IIIA disease: at the planned final analysis 88% against 78% were alive at 5 years (hazard ratio 0.49, 95.03% CI 0.34 to 0.70), and in a post hoc update 79% against 64% at 8 years (hazard ratio 0.52, 95% CI 0.39 to 0.71).",
+    statement: "Osimertinib lengthened overall survival after resection of EGFR-mutated stage IB to IIIA disease: at the planned final analysis 88% against 78% were alive at 5 years (hazard ratio 0.49, 95.03% CI 0.34 to 0.70), and in a post hoc update 79% against 64% at 8 years (hazard ratio 0.52, 95% CI 0.39 to 0.71). In the update, survival favoured osimertinib in the Ex19del subgroup (hazard ratio 0.45, 95% CI 0.29 to 0.68), while the benefit for L858R remained uncertain. This alone does not establish a difference between mutations.",
     kind: "effect",
     situation: EGFR_RESECTED,
     outcome: { endpoint: "overall-survival" },
@@ -63,6 +63,12 @@ export const targetedClaims: ClaimInput[] = [
         overlapNote: "The planned final analysis of the same patients." },
       { result: "adaura-os-5y-itt-2023", direction: "supports", inference: "randomized-comparison",
         applicability: {}, overlapNote: "The 5-year rates of the planned final analysis." },
+      { result: "adaura-os-hr-ex19del-2026", direction: "supports", inference: "randomized-subgroup",
+        applicability: { analysis: POST_HOC_FOLLOW_UP, subgroup: "The report does not say whether the comparison by EGFR mutation was planned." },
+        overlapNote: "The Ex19del subgroup is part of the overall ADAURA population. Its estimate describes survival for this mutation alone." },
+      { result: "adaura-os-hr-l858r-2026", direction: "disputes", inference: "randomized-subgroup",
+        applicability: { analysis: POST_HOC_FOLLOW_UP, subgroup: "The report does not say whether the comparison by EGFR mutation was planned." },
+        overlapNote: "The L858R subgroup contributes to the overall ADAURA result. Its own survival interval includes no effect, so the benefit for this mutation remains uncertain." },
     ],
   },
   {
@@ -93,7 +99,7 @@ export const targetedClaims: ClaimInput[] = [
     intervention: ["osimertinib"],
     evidence: [
       { result: "adaura-dfs-hr-with-adjuvant-chemo", direction: "supports", inference: "randomized-subgroup",
-        applicability: { immature: "Read at the 2020 primary analysis; no later estimate for this subgroup was found in a source that could be read (the 2023 updates print it only in forest plots)." } },
+        applicability: {} },
     ],
   },
   {
@@ -105,12 +111,12 @@ export const targetedClaims: ClaimInput[] = [
     intervention: ["osimertinib"],
     evidence: [
       { result: "adaura-dfs-hr-without-adjuvant-chemo", direction: "supports", inference: "randomized-subgroup",
-        applicability: { immature: "Read at the 2020 primary analysis; no later estimate for this subgroup was found in a source that could be read." } },
+        applicability: {} },
     ],
   },
   {
     id: "nsclc-osimertinib-os-l858r-uncertain",
-    statement: "The overall survival effect of osimertinib is less certain for L858R than for Ex19del: post hoc hazard ratios were 0.72 (95% CI 0.46 to 1.11) and 0.45 (95% CI 0.29 to 0.68).",
+    statement: "For people with EGFR L858R, the post hoc ADAURA analysis left the overall survival benefit of osimertinib uncertain (hazard ratio 0.72, 95% CI 0.46 to 1.11).",
     kind: "effect",
     situation: EGFR_RESECTED,
     outcome: { endpoint: "overall-survival" },
@@ -119,8 +125,6 @@ export const targetedClaims: ClaimInput[] = [
       { result: "adaura-os-hr-l858r-2026", direction: "supports", inference: "randomized-subgroup",
         applicability: { analysis: POST_HOC_FOLLOW_UP, subgroup: "Mutation type was a stratification factor; the 2026 paper does not say the comparison by mutation was planned.",
           imprecise: "The interval includes no effect: the claim is that the effect is uncertain, not absent." } },
-      { result: "adaura-os-hr-ex19del-2026", direction: "supports", inference: "randomized-subgroup",
-        applicability: { analysis: POST_HOC_FOLLOW_UP, subgroup: "As for L858R: a stratification factor, not stated as a planned comparison." } },
     ],
   },
   {

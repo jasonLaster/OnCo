@@ -14,6 +14,7 @@ import { prostateLocalised } from "./prostate-localised";
 import { pancreaticFirst } from "./pancreatic-first";
 import { gallbladderPolyp } from "./gallbladder-polyp";
 import { rectalNeoadjuvant, resolveRectalCard } from "./rectal-neoadjuvant";
+import { ovarianMaintenance } from "./ovarian-maintenance";
 import { colonAdjuvant } from "./colon-adjuvant";
 
 /**
@@ -24,7 +25,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
 const slices = [
   tnbcResidual, her2Residual, nsclcResected, hrPositiveCdk46,
   { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) },
-  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp,
+  rectalNeoadjuvant, breastSurgery, bccTreatment, prostateLocalised, pancreaticFirst, gallbladderPolyp, ovarianMaintenance,
 ];
 
 /** Every publication result that carries an id, by id. */

@@ -164,6 +164,16 @@ export const DIMENSIONS = {
   polypGrowth: ["first", "stable-before-two-years", "stable-at-two-years", "grew-2mm-in-two-years", "reached-10", "gone"],
   polypSymptoms: ["unexplained-biliary", "absent-or-explained"],
   polypSurgery: ["fit-and-accepts", "fit-undecided", "unsuitable-or-declined"],
+  // First-line ovarian maintenance. Missing or inconclusive assays leave the dimension open.
+  hrdStatus: ["hrd-positive", "hrd-negative"],
+  /** A tumour test can detect inherited or acquired variants. It does not establish germline status. */
+  tumourBrca: ["mutated", "wild-type"],
+  /** Clinical response after first-line platinum. PAOLA-1 also enrolled patients with no evidence of disease. */
+  platinumResponse: ["complete-or-partial", "no-evidence-of-disease"],
+  firstLineBevacizumab: ["given", "not-given"],
+  ovarianGrade: ["high-grade", "low-grade"],
+  /** Surgical entry criterion for stage III PRIMA (NCT02655016). Stage IV was eligible regardless. */
+  ovarianSurgery: ["upfront-complete", "upfront-residual", "interval", "inoperable"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

@@ -200,7 +200,7 @@ const KIND_FALLBACK: Record<string, string> = {
     "biomarkerRole distinguishes what the design supports from how the marker was described and whether the authors stated a limitation.",
     "patientReported names the instrument, domain, scale direction and meaningful-change threshold behind a patient-reported result.",
     "A restricted mean time carries its horizon and the stated difference. A landmark rate that counts events rather than survivors says estimand cumulative-incidence.",
-    "A one-sided interval is a confidenceBound. Diagnostic measures across readers can give a percentRange. A safety count can give an exposure-adjusted rate.",
+    "A one-sided interval is a confidenceBound. Diagnostic measures across readers can give a percentRange. A percentage estimate can give confidenceIntervalProportion when the source prints its interval on the proportion scale. A safety count can give an exposure-adjusted rate.",
     "externalComparator identifies the outside benchmark, its basis, value or range, unit, target and stated differences and the authors' conclusion.",
     "A landmark rate can say whether it is event-free or a cumulative incidence. Percent-agreement measures compare a test with another test, not with the truth.",
   ].join(" "),

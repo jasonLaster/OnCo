@@ -721,7 +721,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       numerator: count.optional(),
       denominator: z.number().int().positive().optional(),
       confidenceInterval: z.union([percentInterval, probabilityInterval]).optional(),
-    }).refine(m => [m.percent, m.proportion, m.percentRange].filter(v => v !== undefined).length === 1, "Give the measure as a percent, a proportion or a percent range, as printed")).min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
+      /** Some figures print a percentage estimate with its confidence interval on the proportion scale. */
+      confidenceIntervalProportion: probabilityInterval.optional(),
+    })
+      .refine(m => [m.percent, m.proportion, m.percentRange].filter(v => v !== undefined).length === 1, "Give the measure as a percent, a proportion or a percent range, as printed")
+      .refine(m => m.confidenceIntervalProportion === undefined || (m.percent !== undefined && m.confidenceInterval === undefined), "A proportion-scale interval for a percentage estimate replaces the usual interval"))
+      .min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
     ...assayContext,
     multiplicity: multiplicity.optional(),
     source,

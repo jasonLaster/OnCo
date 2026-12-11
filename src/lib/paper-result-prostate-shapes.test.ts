@@ -51,6 +51,15 @@ describe("patient-reported, restricted-mean, one-sided and reader-range results"
     expect(ok({ ...r, measures: [{ measure: "specificity", percent: 97.9, percentRange: { lower: 96.3, upper: 98.9 } }] })).toBe(false);
   });
 
+  it("keeps a proportion-scale confidence interval alongside a percentage estimate", () => {
+    const measure = { measure: "sensitivity", percent: 60, confidenceIntervalProportion: { lower: 0.44, upper: 0.76 } };
+    const result = { kind: "diagnostic-accuracy", test: "PET", referenceStandard: "Histology", population: "P", source, measures: [measure] };
+    expect(PaperResultSchema.parse(result)).toMatchObject({ measures: [measure] });
+    expect(ok({ ...result, measures: [{ ...measure, confidenceInterval: { lower: 44, upper: 76 } }] })).toBe(false);
+    expect(ok({ ...result, measures: [{ ...measure, confidenceIntervalProportion: { lower: 0.44, upper: 1.1 } }] })).toBe(false);
+    expect(ok({ ...result, measures: [{ ...measure, percent: undefined, proportion: 0.6 }] })).toBe(false);
+  });
+
   it("reads a figure dash and a dot operator as the minus sign and decimal point they stand for", () => {
     expect(numericText("‒6.3 and p=0∙0018")).toBe("-6.3 and p=0.0018");
     const r = PaperResultSchema.parse({ ...clinical, kind: "score-difference", instrument: "Q", group: "A", referenceGroup: "B", difference: -6.3, source: { ...source, text: "‒6.3 points" } });

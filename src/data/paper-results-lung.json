@@ -14318,20 +14318,1659 @@
     "minimum": 3,
     "maximum": 4
    },
-   "assessment": "Whole study",
-   "population": "All treated Japanese patients given nivolumab plus ipilimumab",
+   "assessment": "Through 100 days after the last dose",
+   "population": "All treated Japanese patients in CheckMate 227 Part 1, both tumour PD-L1 strata combined, nivolumab plus ipilimumab arm",
    "groupBasis": "single-group",
    "groups": [
     {
      "group": "Nivolumab plus ipilimumab",
-     "percent": 8
+     "percent": 8,
+     "numerator": 5,
+     "denominator": 66
     }
    ],
    "source": {
     "section": "full-text",
-    "text": "the most common (≥ 5%) grade 3–4 IMAEs were hypophysitis (8%)",
-    "location": "Results"
+    "location": "Table 6, immune-mediated adverse event incidence",
+    "text": "Incidence and times to onset and resolution of IMAEs in Japanese patients treated with nivolumab plus ipilimumab\n | Nivolumab plus ipilimumab(PD-L1 ≥ 1% and < 1%)(n = 66)\nIMAEa, n (%) | Any grade | Grade 3–4\nHypophysitis | 8 (12) | 5 (8)"
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Table 6, footnote a",
+    "text": "aIncludes adverse events considered as potential immune-mediated events by investigator occurring within 100 days of last dose of study drug regardless of causality and treated with immune-modulating medication, with the exception of endocrine events (adrenal insufficiency, hypophysitis, hypothyroidism/thyroiditis, hyperthyroidism, and diabetes mellitus), which were included in the analysis regardless of treatment since these events are often managed without immunosuppression."
    }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 1% or more",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 1% or more",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 28,
+     "median": "not-reached",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.2,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 39,
+     "median": 32.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24.8,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 28 | 39\nMedian OSa, months (95% CI) | NR(15.2–NR) | 32.8(24.8–NR)"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 1% or more",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 1% or more",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 28,
+     "percent": 57
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 39,
+     "percent": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 28 | 39\n5-year OS ratea, % | 57 | 36"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 1% or more",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 1% or more",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.37
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 28 | 39\nHRb (95% CI) | 0.70 (0.35–1.37)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 below 1%",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 below 1%",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 20,
+     "median": 31.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.3,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 24,
+     "median": 18.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.6,
+      "upper": 21.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 20 | 24\nMedian OSa, months (95% CI) | 31.2(13.3–NR) | 18.2(7.6–21.5)"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 below 1%",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 below 1%",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 20,
+     "percent": 40
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 24,
+     "percent": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 20 | 24\n5-year OS ratea, % | 40 | 17"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, tumour PD-L1 below 1%",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, tumour PD-L1 below 1%",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 1.08
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 20 | 24\nHRb (95% CI) | 0.53 (0.26–1.08)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 48,
+     "median": 58.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.4,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 63,
+     "median": 26.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.4,
+      "upper": 33.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 48 | 63\nMedian OSa, months (95% CI) | 58.3(20.4–NR) | 26.4(20.4–33.4)"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 48,
+     "percent": 50
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 63,
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 48 | 63\n5-year OS ratea, % | 50 | 29"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, non-squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Non-squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 1.08
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, non-squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nNon-squamous, n | 48 | 63\nHRb (95% CI) | 0.66 (0.41–1.08)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, tumour PD-L1 1% or more",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, tumour PD-L1 1% or more",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 13,
+     "median": 16.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.2,
+      "upper": 58.9
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 9,
+     "median": 9.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.9,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 ≥ 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 13 | 9\nMedian OSa, months(95% CI) | 16.6(12.2–58.9) | 9.2(2.9–NR)\nHRb (95% CI) | ND"
+   },
+   "sourceConflict": {
+    "location": "Supplementary Table 1, footnote b",
+    "text": "HR is not displayed when there are ≤ 10 patients in each treatment arm.",
+    "note": "The table marks the hazard ratio as not displayed for this subgroup, which has 13 and 9 patients in the two arms."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, tumour PD-L1 1% or more",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, tumour PD-L1 1% or more",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 13,
+     "percent": 23
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 9,
+     "percent": 22
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 ≥ 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 13 | 9\n5-year OS ratea, % | 23 | 22\nHRb (95% CI) | ND"
+   },
+   "sourceConflict": {
+    "location": "Supplementary Table 1, footnote b",
+    "text": "HR is not displayed when there are ≤ 10 patients in each treatment arm.",
+    "note": "The table marks the hazard ratio as not displayed for this subgroup, which has 13 and 9 patients in the two arms."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, tumour PD-L1 below 1%",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, tumour PD-L1 below 1%",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 5,
+     "median": 43.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.9,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 5,
+     "median": 20.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.3,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 5 | 5\nMedian OSa, months(95% CI) | 43.6(7.9–NR) | 20.0(5.3–NR)\nHRb (95% CI) | ND"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, tumour PD-L1 below 1%",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, tumour PD-L1 below 1%",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 5,
+     "percent": 20
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 5,
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 5 | 5\n5-year OS ratea, % | 20 | 25\nHRb (95% CI) | ND"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 18,
+     "median": 29.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.6,
+      "upper": 48.8
+     }
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 14,
+     "median": 9.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.3,
+      "upper": 41.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 18 | 14\nMedian OSa, months(95% CI) | 29.1(14.6–48.8) | 9.2(5.3–41.1)"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 18,
+     "percent": 22
+    },
+    {
+     "group": "Chemotherapy",
+     "n": 14,
+     "percent": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 18 | 14\n5-year OS ratea, % | 22 | 23"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Japanese patients randomized in CheckMate 227 Part 1, squamous histology, the two tumour PD-L1 strata combined",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Squamous histology, the two tumour PD-L1 strata combined",
+    "containedIn": "CheckMate 227 Part 1 randomized Japanese subgroup"
+   },
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Supplementary Table 1, footnotes",
+    "text": "aBased on Kaplan-Meier estimates. bHRs are based on an unstratified Cox proportional hazards model; HR is not displayed when there are ≤ 10 patients in each treatment arm.\nCI confidence interval; HR hazard ratio; ND not displayed; NR not reached; OS overall survival; PD-L1 programmed death ligand 1"
+   },
+   "measure": "hazard-ratio",
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Chemotherapy",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 1.68
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox proportional hazards model"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 1, squamous, PD-L1 ≥ 1% and < 1%",
+    "text": "Supplementary Table 1 OS by histology in Japanese patients and tumor PD-L1 subgroups\nPD-L1 ≥ 1% and < 1%\n | Nivolumab plus ipilimumab | Chemotherapy\nSquamous, n | 18 | 14\nHRb (95% CI) | 0.74 (0.33–1.68)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Treated Japanese patients in CheckMate 227 Part 1 across both tumour PD-L1 strata. Individual terms are those the table lists as reported in at least 15% of patients.",
+   "analysisSet": "safety",
+   "groupBasis": "assigned-treatment",
+   "gradingSystem": "CTCAE v4.0",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "denominator": 66
+    },
+    {
+     "group": "Chemotherapy",
+     "denominator": 76
+    }
+   ],
+   "events": [
+    {
+     "term": "Any treatment-related adverse event",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 63,
+       "percent": 95
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 73,
+       "percent": 96
+      }
+     ]
+    },
+    {
+     "term": "Any treatment-related adverse event",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 36,
+       "percent": 55
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 36,
+       "percent": 47
+      }
+     ]
+    },
+    {
+     "term": "Pyrexia",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 21,
+       "percent": 32
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 2,
+       "percent": 3
+      }
+     ]
+    },
+    {
+     "term": "Pyrexia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Maculopapular rash",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 17,
+       "percent": 26
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 7,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Maculopapular rash",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 14,
+       "percent": 21
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 8,
+       "percent": 11
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 12,
+       "percent": 18
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 35,
+       "percent": 46
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 3,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 10,
+       "percent": 15
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Pruritus",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "AST increased",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 10,
+       "percent": 15
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 11,
+       "percent": 14
+      }
+     ]
+    },
+    {
+     "term": "AST increased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Malaise",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 7,
+       "percent": 11
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 18,
+       "percent": 24
+      }
+     ]
+    },
+    {
+     "term": "Malaise",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "ALT increased",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 7,
+       "percent": 11
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 15,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "ALT increased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 6,
+       "percent": 9
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 25,
+       "percent": 33
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 2,
+       "percent": 3
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 9,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 5,
+       "percent": 8
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 45,
+       "percent": 59
+      }
+     ]
+    },
+    {
+     "term": "Constipation",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 4,
+       "percent": 6
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 39,
+       "percent": 51
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 1,
+       "percent": 1
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 33,
+       "percent": 43
+      }
+     ]
+    },
+    {
+     "term": "Neutrophil count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 15,
+       "percent": 20
+      }
+     ]
+    },
+    {
+     "term": "Dysgeusia",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 12,
+       "percent": 16
+      }
+     ]
+    },
+    {
+     "term": "Dysgeusia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Platelet count decreased",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 19,
+       "percent": 25
+      }
+     ]
+    },
+    {
+     "term": "Platelet count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 4,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Hiccups",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 25,
+       "percent": 33
+      }
+     ]
+    },
+    {
+     "term": "Hiccups",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "WBC count decreased",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 17,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "term": "WBC count decreased",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 6,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Treatment-related serious AEs",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 37,
+       "percent": 56
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 13,
+       "percent": 17
+      }
+     ]
+    },
+    {
+     "term": "Treatment-related serious AEs",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 28,
+       "percent": 42
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 7,
+       "percent": 9
+      }
+     ]
+    },
+    {
+     "term": "Treatment-related adverse events leading to discontinuation of ipilimumab alone or both study drugs, or of chemotherapy",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 19,
+       "percent": 29
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 14,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Treatment-related adverse events leading to discontinuation of ipilimumab alone or both study drugs, or of chemotherapy",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 11,
+       "percent": 17
+      },
+      {
+       "group": "Chemotherapy",
+       "n": 6,
+       "percent": 8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4",
+    "text": "Supplementary Table 4 Summary of TRAEs in all treated Japanese patients (PD-L1 ≥ 1% and < 1%)\nn (%) | Nivolumab plus ipilimumab (n=66) | Chemotherapy (n=76)\n | Any grade | Grade 3–4 | Any grade | Grade 3–4\nAny TRAEa, | 63 (95) | 36 (55) | 73 (96) | 36 (47)\nReported in ≥ 15% patients |  |  |  | \nPyrexia | 21 (32) | 1 (2) | 2 (3) | 0\nMaculopapular rash | 17 (26) | 3 (5) | 7 (9) | 0\nDiarrhea | 14 (21) | 0 | 8 (11) | 0\nDecreased appetite | 12 (18) | 1 (2) | 35 (46) | 3 (4)\nPruritus | 10 (15) | 0 | 1 (1) | 0\nAST increased | 10 (15) | 1 (2) | 11 (14) | 0\nMalaise | 7 (11) | 0 | 18 (24) | 0\nALT increased | 7 (11) | 1 (2) | 15 (20) | 0\nAnemia | 6 (9) | 2 (3) | 25 (33) | 9 (12)\nConstipation | 5 (8) | 0 | 45 (59) | 1 (1)\nNausea | 4 (6) | 1 (2) | 39 (51) | 1 (1)\nNeutrophil count decreased | 3 (5) | 0 | 33 (43) | 15 (20)\nDysgeusia | 3 (5) | 0 | 12 (16) | 0\nPlatelet count decreased | 1 (2) | 0 | 19 (25) | 4 (5)\nHiccups | 0 | 0 | 25 (33) | 0\nWBC count decreased | 0 | 0 | 17 (22) | 6 (8)\nTreatment-related serious AEs | 37 (56) | 28 (42) | 13 (17) | 7 (9)\nTRAEs leading to treatment discontinuationb | 19 (29) | 11 (17) | 14 (18) | 6 (8)"
+   },
+   "context": {
+    "location": "Supplementary Table 4, footnotes",
+    "text": "aIncluded events reported between first dose and 30 days after last dose of study therapy. bThese events included TRAEs leading to discontinuation of ipilimumab or both study drugs; discontinuation of nivolumab without discontinuation of ipilimumab was not permitted. cNivolumab plus ipilimumab: shock (n=1); chemotherapy: interstitial lung disease (n=1)."
+   },
+   "attribution": "treatment-related"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related deaths",
+   "endpointType": "safety",
+   "population": "All treated Japanese patients in CheckMate 227 Part 1, both tumour PD-L1 strata combined",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "From first dose through 30 days after the last dose",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 66
+    },
+    {
+     "group": "Chemotherapy",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 76
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplementary Table 4",
+    "text": "Supplementary Table 4 Summary of TRAEs in all treated Japanese patients (PD-L1 ≥ 1% and < 1%)\nn (%) | Nivolumab plus ipilimumab (n=66) | Chemotherapy (n=76)\nTreatment-related deaths | 1 (2)c | 1 (1)c\ncNivolumab plus ipilimumab: shock (n=1); chemotherapy: interstitial lung disease (n=1)."
+   },
+   "context": {
+    "location": "Supplementary Table 4, footnotes",
+    "text": "aIncluded events reported between first dose and 30 days after last dose of study therapy. bThese events included TRAEs leading to discontinuation of ipilimumab or both study drugs; discontinuation of nivolumab without discontinuation of ipilimumab was not permitted. cNivolumab plus ipilimumab: shock (n=1); chemotherapy: interstitial lung disease (n=1)."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "All treated Japanese patients in CheckMate 227 Part 1, both tumour PD-L1 strata combined, nivolumab plus ipilimumab arm, immune-mediated adverse events",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "gradingSystem": "CTCAE v4.0",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "denominator": 66
+    }
+   ],
+   "events": [
+    {
+     "term": "Rash",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 31,
+       "percent": 47
+      }
+     ]
+    },
+    {
+     "term": "Rash",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 4,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea/colitis",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 12,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea/colitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 7,
+       "percent": 11
+      }
+     ]
+    },
+    {
+     "term": "Pneumonitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Hepatitis",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 5,
+       "percent": 8
+      }
+     ]
+    },
+    {
+     "term": "Hepatitis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 3,
+       "percent": 5
+      }
+     ]
+    },
+    {
+     "term": "Hypersensitivity",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Hypersensitivity",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Nephritis and renal function",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Nephritis and renal function",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Adrenal insufficiency",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 8,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Adrenal insufficiency",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 4,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Hypothyroidism/thyroiditis",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 8,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Hypothyroidism/thyroiditis",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 1,
+       "percent": 2
+      }
+     ]
+    },
+    {
+     "term": "Hypophysitis",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 8,
+       "percent": 12
+      }
+     ]
+    },
+    {
+     "term": "Hyperthyroidism",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 7,
+       "percent": 11
+      }
+     ]
+    },
+    {
+     "term": "Hyperthyroidism",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "term": "Diabetes mellitus",
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 4,
+       "percent": 6
+      }
+     ]
+    },
+    {
+     "term": "Diabetes mellitus",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Nivolumab plus ipilimumab",
+       "n": 4,
+       "percent": 6
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 6, immune-mediated adverse event incidence",
+    "text": "Incidence and times to onset and resolution of IMAEs in Japanese patients treated with nivolumab plus ipilimumab\n | Nivolumab plus ipilimumab(PD-L1 ≥ 1% and < 1%)(n = 66)\nIMAEa, n (%) | Any grade | Grade 3–4\nNon-endocrine IMAEs |  | \nRash | 31 (47) | 4 (6)\nDiarrhea/colitis | 12 (18) | 3 (5)\nPneumonitis | 7 (11) | 3 (5)\nHepatitis | 5 (8) | 3 (5)\nHypersensitivity | 1 (2) | 0\nNephritis and renal function | 0 | 0\nEndocrine IMAEs |  | \nAdrenal insufficiency | 8 (12) | 4 (6)\nHypothyroidism/thyroiditis | 8 (12) | 1 (2)\nHypophysitis | 8 (12) | 5 (8)\nHyperthyroidism | 7 (11) | 0\nDiabetes mellitus | 4 (6) | 4 (6)"
+   },
+   "context": {
+    "location": "Table 6, footnote a",
+    "text": "aIncludes adverse events considered as potential immune-mediated events by investigator occurring within 100 days of last dose of study drug regardless of causality and treated with immune-modulating medication, with the exception of endocrine events (adrenal insufficiency, hypophysitis, hypothyroidism/thyroiditis, hyperthyroidism, and diabetes mellitus), which were included in the analysis regardless of treatment since these events are often managed without immunosuppression."
+   },
+   "attribution": "any-cause"
   }
  ],
  "25601342": [

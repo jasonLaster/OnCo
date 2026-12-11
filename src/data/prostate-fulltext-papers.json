@@ -2406,5 +2406,732 @@
     "url": "https://doi.org/10.1016/j.ijrobp.2024.08.044"
    }
   ]
+ },
+ {
+  "id": "paper-barcode1-polygenic-risk-screening-nejm-2025",
+  "kind": "paper",
+  "name": "Assessment of a Polygenic Risk Score in Screening for Prostate Cancer.",
+  "asOf": "2026-12-11",
+  "pmid": "40214032",
+  "journal": "The New England journal of medicine",
+  "year": 2025,
+  "doi": "10.1056/NEJMoa2407934",
+  "authors": "McHugh JK, Bancroft EK, Saunders E, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "New England Journal of Medicine",
+    "url": "https://doi.org/10.1056/NEJMoa2407934"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40214032/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617604/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03857477",
+    "url": "https://clinicaltrials.gov/study/NCT03857477"
+   }
+  ],
+  "participants": 468,
+  "sampleFlow": [
+   {
+    "stage": "Invited through UK primary care",
+    "n": 40292
+   },
+   {
+    "stage": "Expressed interest",
+    "n": 8953
+   },
+   {
+    "stage": "Genotyped",
+    "n": 6393
+   },
+   {
+    "stage": "At or above the PRS screening threshold",
+    "n": 745
+   },
+   {
+    "stage": "Underwent biopsy",
+    "n": 468
+   }
+  ],
+  "biomarkerDefinitions": [
+   {
+    "name": "Prostate cancer polygenic risk score",
+    "method": "130-variant custom high-throughput genotyping panel",
+    "specimen": "Postal saliva samples for germline DNA",
+    "positivity": "At or above the 90th percentile against a ProtecT reference population",
+    "cutoffBasis": "cohort-percentile"
+   }
+  ],
+  "tldr": "Prostate biopsy found cancer in 187 of 468 BARCODE1 participants in the highest polygenic-risk group who accepted biopsy.",
+  "whatItMeans": "The study shows the diagnostic yield of this selected screening pathway. It leaves open how it would affect deaths, overdiagnosis and treatment burden compared with usual care.",
+  "summary": "The prospective, single-arm UK study recruited self-reported European-ancestry men aged 55 to 69 from primary care. Participants with a score at or above the reference 90th percentile were offered PSA testing, multiparametric MRI and transperineal biopsy regardless of PSA or MRI. The custom germline assay used 130 weighted risk variants. The authors classified Gleason 3+4 or higher as clinically significant.",
+  "findings": [
+   "Biopsy identified 103 intermediate or higher-risk cancers among 187 cancers, including 40 unfavorable intermediate, high or very high-risk cancers.",
+   "Among 186 participants with a known cancer and MRI data, 30 met both the PSA and MRI rule used in the paper's retrospective comparison. One participant with cancer lacked MRI data."
+  ],
+  "caveats": [
+   "The study had no randomized comparator and did not perform equivalent biopsies below the score cut-off. People who declined biopsy may differ from those included.",
+   "The panel was validated for people of European ancestry. The accepted manuscript cites the 2023 NCCN criteria, and the final journal version cites the 2024 edition."
+  ]
+ },
+ {
+  "id": "paper-galahad-niraparib-patient-reports-jmcp-2023",
+  "kind": "paper",
+  "name": "Health-related quality of life in GALAHAD: A multicenter, open-label, phase 2 study of niraparib for patients with metastatic castration-resistant prostate cancer and DNA-repair gene defects.",
+  "asOf": "2026-12-11",
+  "pmid": "37404070",
+  "journal": "Journal of managed care & specialty pharmacy",
+  "year": 2023,
+  "doi": "10.18553/jmcp.2023.29.7.758",
+  "authors": "Smith MR, Sandhu S, George DJ, et al.",
+  "paperType": "nonrandomized-trial",
+  "studyRole": "secondary-analysis",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "Journal of Managed Care & Specialty Pharmacy",
+    "url": "https://doi.org/10.18553/jmcp.2023.29.7.758"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37404070/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10387937/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT02854436",
+    "url": "https://clinicaltrials.gov/study/NCT02854436"
+   }
+  ],
+  "participants": 223,
+  "sampleFlow": [
+   {
+    "stage": "Screened",
+    "n": 385
+   },
+   {
+    "stage": "Enrolled and included in safety analysis",
+    "n": 289
+   },
+   {
+    "stage": "ITT efficacy analysis",
+    "n": 223
+   },
+   {
+    "stage": "PRO baseline and at least one postbaseline evaluation",
+    "n": 221
+   }
+  ],
+  "analysisTiming": {
+   "arms": [
+    {
+     "name": "BRCA1/2 alteration",
+     "medianFollowUpMonths": 10.1,
+     "spread": {
+      "type": "range",
+      "lower": 0.3,
+      "upper": 47.4
+     }
+    },
+    {
+     "name": "Other homologous-recombination repair alteration",
+     "medianFollowUpMonths": 8.6,
+     "spread": {
+      "type": "range",
+      "lower": 0.4,
+      "upper": 35.3
+     }
+    }
+   ]
+  },
+  "tldr": "In GALAHAD, men with BRCA1/2 alterations reported larger early quality-of-life improvements while taking niraparib than men with other tested repair-gene alterations.",
+  "whatItMeans": "These patient reports describe the experience of two nonrandomized biomarker cohorts receiving the same drug. They leave uncertainty about how much of the difference came from the drug.",
+  "summary": "The prespecified phase 2 analysis used FACT-P and BPI-SF questionnaires in metastatic castration-resistant prostate cancer after prior androgen signaling inhibitors and taxane chemotherapy. Everyone received daily niraparib in 28-day cycles. The repeated-measures models included baseline score, visit, biomarker group and a group-by-visit interaction.",
+  "findings": [
+   "At cycle 3, estimated FACT-P changes were 6.03 points in the BRCA1/2 cohort and -0.07 in the other repair-gene cohort.",
+   "Time to the first 10-point FACT-P drop was 8.31 versus 3.71 months. The reported hazard ratio was 0.419 (95% CI 0.276 to 0.636)."
+  ],
+  "caveats": [
+   "There was no untreated comparator. Starting scores differed and the number of expected questionnaires shrank at later visits.",
+   "The source assigns the two cycle-10 pain-intensity estimates differently in the Results and Figure 4."
+  ]
+ },
+ {
+  "id": "paper-prisma-pet-progression-free-survival-euros-2026",
+  "kind": "paper",
+  "name": "Progression-free Survival Following Primary Staging with [18F]PSMA-1007-PET/ceCT Versus Na[18F]F-PET/ceCT in Prostate Cancer: Results from the PRISMA-PET Randomized Controlled Trial.",
+  "asOf": "2026-12-11",
+  "pmid": "42255253",
+  "journal": "European urology open science",
+  "year": 2026,
+  "doi": "10.1016/j.euros.2026.05.013",
+  "authors": "Buch-Olsen KM, Hansen S, Vilstrup MH, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "European Urology Open Science",
+    "url": "https://doi.org/10.1016/j.euros.2026.05.013"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42255253/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13233573/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT05123300",
+    "url": "https://clinicaltrials.gov/study/NCT05123300"
+   }
+  ],
+  "participants": 374,
+  "sampleFlow": [
+   {
+    "stage": "Randomized",
+    "n": 385
+   },
+   {
+    "stage": "Did not meet inclusion criteria",
+    "n": 2
+   },
+   {
+    "stage": "Withdrew informed consent",
+    "n": 9
+   },
+   {
+    "stage": "Analyzed by assigned scan group",
+    "n": 374
+   }
+  ],
+  "riskSets": [
+   {
+    "endpoint": "PFS, intermediate risk",
+    "location": "Figure 4A",
+    "timeUnit": "years",
+    "groups": [
+     {
+      "name": "18F-PSMA-1007 PET/CT staging",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 33
+       },
+       {
+        "time": 1,
+        "nAtRisk": 30
+       },
+       {
+        "time": 2,
+        "nAtRisk": 26
+       },
+       {
+        "time": 3,
+        "nAtRisk": 8
+       }
+      ]
+     },
+     {
+      "name": "18F-sodium fluoride PET/CT staging",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 38
+       },
+       {
+        "time": 1,
+        "nAtRisk": 36
+       },
+       {
+        "time": 2,
+        "nAtRisk": 27
+       },
+       {
+        "time": 3,
+        "nAtRisk": 9
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "PFS, high risk",
+    "location": "Figure 4B",
+    "timeUnit": "years",
+    "groups": [
+     {
+      "name": "18F-PSMA-1007 PET/CT staging",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 155
+       },
+       {
+        "time": 1,
+        "nAtRisk": 146
+       },
+       {
+        "time": 2,
+        "nAtRisk": 104
+       },
+       {
+        "time": 3,
+        "nAtRisk": 44
+       },
+       {
+        "time": 4,
+        "nAtRisk": 5
+       }
+      ]
+     },
+     {
+      "name": "18F-sodium fluoride PET/CT staging",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 148
+       },
+       {
+        "time": 1,
+        "nAtRisk": 138
+       },
+       {
+        "time": 2,
+        "nAtRisk": 96
+       },
+       {
+        "time": 3,
+        "nAtRisk": 37
+       },
+       {
+        "time": 4,
+        "nAtRisk": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "analysisTiming": {
+   "medianFollowUpMonths": 32,
+   "spread": {
+    "type": "iqr",
+    "lower": 25,
+    "upper": 39
+   },
+   "population": "297 patients with no PFS event"
+  },
+  "tldr": "PRISMA-PET found more advanced disease at staging with PSMA PET/CT, with an uncertain difference in progression-free survival.",
+  "whatItMeans": "The study compared decisions made after two imaging strategies. The primary analysis alone leaves uncertainty about whether PSMA staging prolongs time without progression.",
+  "summary": "Three Danish hospitals randomly assigned men with newly diagnosed prostate cancer requiring staging to PSMA-1007 PET/CT or sodium fluoride PET/CT. Treatment reflected routine practice. The progression-free survival clock began at randomization. Events were death, biochemical relapse after curative-intent treatment or a regimen change for men presenting with disseminated disease.",
+  "findings": [
+   "Distant metastases were reported at staging in 36 of 188 men assigned to PSMA PET/CT and 25 of 186 assigned to sodium fluoride PET/CT.",
+   "The analysis counted 34 versus 43 progression-free survival events, with a risk-adjusted hazard ratio of 0.74 (95% CI 0.47 to 1.16)."
+  ],
+  "caveats": [
+   "The trial stopped enrollment after guidelines changed and analyzed fewer men than the primary power calculation assumed.",
+   "The proportional-hazards diagnostic gave a global p value of 0.0495. Risk subgroup plots and the restricted mean analysis were exploratory. Figure 1 adds a sodium fluoride patient lost to follow-up without clarifying that patient’s relation to the analyzed count."
+  ]
+ },
+ {
+  "id": "paper-psmaisrt-guided-salvage-radiotherapy-jamaoncol-2025",
+  "kind": "paper",
+  "name": "Prostate-Specific Membrane Antigen PET-Guided Intensification of Salvage Radiotherapy After Radical Prostatectomy: A Phase 2 Randomized Clinical Trial.",
+  "asOf": "2026-12-11",
+  "pmid": "41037308",
+  "journal": "JAMA oncology",
+  "year": 2025,
+  "doi": "10.1001/jamaoncol.2025.3746",
+  "authors": "Belliveau C, Saad F, Duplan D, et al.",
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "JAMA Oncology",
+    "url": "https://doi.org/10.1001/jamaoncol.2025.3746"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41037308/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12581501/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03525288",
+    "url": "https://clinicaltrials.gov/study/NCT03525288"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT03378856",
+    "url": "https://clinicaltrials.gov/study/NCT03378856"
+   }
+  ],
+  "participants": 128,
+  "sampleFlow": [
+   {
+    "stage": "Randomized within the salvage stratum",
+    "n": 130
+   },
+   {
+    "stage": "Proceeded to radiotherapy and analyzed",
+    "n": 128
+   }
+  ],
+  "analysisTiming": {
+   "dataCutoff": "2023-10-26",
+   "medianFollowUpMonths": 37,
+   "spread": {
+    "type": "range",
+    "lower": 7,
+    "upper": 60
+   }
+  },
+  "riskSets": [
+   {
+    "endpoint": "Failure-free survival",
+    "location": "Figure 2A",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "PSMA-PET-guided salvage radiotherapy intensification",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 62
+       },
+       {
+        "time": 24,
+        "nAtRisk": 56
+       },
+       {
+        "time": 36,
+        "nAtRisk": 29
+       },
+       {
+        "time": 48,
+        "nAtRisk": 9
+       },
+       {
+        "time": 60,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "Standard salvage radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 62
+       },
+       {
+        "time": 24,
+        "nAtRisk": 56
+       },
+       {
+        "time": 36,
+        "nAtRisk": 25
+       },
+       {
+        "time": 48,
+        "nAtRisk": 5
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Biochemical progression-free survival",
+    "location": "Figure 2B",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "PSMA-PET-guided salvage radiotherapy intensification",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 62
+       },
+       {
+        "time": 24,
+        "nAtRisk": 56
+       },
+       {
+        "time": 36,
+        "nAtRisk": 29
+       },
+       {
+        "time": 48,
+        "nAtRisk": 9
+       },
+       {
+        "time": 60,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "Standard salvage radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 62
+       },
+       {
+        "time": 24,
+        "nAtRisk": 57
+       },
+       {
+        "time": 36,
+        "nAtRisk": 26
+       },
+       {
+        "time": 48,
+        "nAtRisk": 5
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Next-line treatment-free survival",
+    "location": "Figure 2C",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "PSMA-PET-guided salvage radiotherapy intensification",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 62
+       },
+       {
+        "time": 24,
+        "nAtRisk": 58
+       },
+       {
+        "time": 36,
+        "nAtRisk": 32
+       },
+       {
+        "time": 48,
+        "nAtRisk": 10
+       },
+       {
+        "time": 60,
+        "nAtRisk": 1
+       }
+      ]
+     },
+     {
+      "name": "Standard salvage radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 63
+       },
+       {
+        "time": 24,
+        "nAtRisk": 60
+       },
+       {
+        "time": 36,
+        "nAtRisk": 32
+       },
+       {
+        "time": 48,
+        "nAtRisk": 7
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "endpoint": "Eugonadal failure-free survival",
+    "location": "Figure 2D",
+    "timeUnit": "months",
+    "groups": [
+     {
+      "name": "PSMA-PET-guided salvage radiotherapy intensification",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 45
+       },
+       {
+        "time": 24,
+        "nAtRisk": 28
+       },
+       {
+        "time": 36,
+        "nAtRisk": 11
+       },
+       {
+        "time": 48,
+        "nAtRisk": 2
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     },
+     {
+      "name": "Standard salvage radiotherapy",
+      "observations": [
+       {
+        "time": 0,
+        "nAtRisk": 64
+       },
+       {
+        "time": 12,
+        "nAtRisk": 43
+       },
+       {
+        "time": 24,
+        "nAtRisk": 23
+       },
+       {
+        "time": 36,
+        "nAtRisk": 6
+       },
+       {
+        "time": 48,
+        "nAtRisk": 2
+       },
+       {
+        "time": 60,
+        "nAtRisk": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tldr": "In a phase 2 salvage radiotherapy trial, fewer men had treatment failure when PSMA-PET guided intensification after prostatectomy.",
+  "whatItMeans": "The interim result supports testing this imaging-guided treatment strategy in a larger trial. Most failure events were PSA recurrences, and there was one death per arm.",
+  "summary": "This salvage stratum of a two-center randomized trial was embedded in a registry. Doctors recorded planned treatment before assignment. PSMA-PET findings could increase radiation volumes or doses. Standard care used CT, with optional pelvic radiation and hormone therapy. Failure was measured from the last day of radiation.",
+  "findings": [
+   "Among 64 men per arm, 10 had a failure event with PSMA-PET guidance and 20 with standard care. The Results and Figure 2 report a hazard ratio of 0.46 (95% CI 0.22 to 0.99). The abstract reports 0.50.",
+   "The paper reports 59 versus 60 radiation-related events of grade 2 or higher. Completion of annual quality-of-life surveys differed between arms."
+  ],
+  "caveats": [
+   "The triggered interim analysis excluded two randomized men who did not proceed to radiation. The treatment strategy was open label and the PSA subgroup analysis was post hoc.",
+   "The source uses different PSA inequality wording. The eugonadal testosterone units in Methods and eTable 1 differ from the units in Results. Small toxicity totals and incomplete questionnaires limit comparisons."
+  ]
+ },
+ {
+  "id": "paper-euproms-two-one-year-survey-euros-2025",
+  "kind": "paper",
+  "name": "Impact of Additional Active Treatment for Prostate Cancer on Health-related Quality of Life of Men: Results from the EUPROMS 2.0 1-year Follow-up Survey.",
+  "asOf": "2026-12-11",
+  "pmid": "39801657",
+  "journal": "European urology open science",
+  "year": 2025,
+  "doi": "10.1016/j.euros.2024.11.006",
+  "authors": "Venderbos LDF, Remmers S, Deschamps A, et al.",
+  "paperType": "observational",
+  "studyRole": "updated-analysis",
+  "cancers": [
+   "prostate"
+  ],
+  "links": [
+   {
+    "label": "European Urology Open Science",
+    "url": "https://doi.org/10.1016/j.euros.2024.11.006"
+   },
+   {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39801657/"
+   },
+   {
+    "label": "Full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11722183/"
+   }
+  ],
+  "participants": 1006,
+  "sampleFlow": [
+   {
+    "stage": "Invited for the one-year survey",
+    "n": 1879
+   },
+   {
+    "stage": "Completed the one-year survey",
+    "n": 1006
+   }
+  ],
+  "tldr": "Men who answered the one-year EUPROMS survey reported different urinary, bowel and sexual outcomes depending on their treatment history.",
+  "whatItMeans": "The survey describes changes reported by men in routine care. Differences in who answered, disease status and treatment history make it difficult to attribute the changes to one treatment.",
+  "summary": "Europa Uomo reinvited men who had volunteered for follow-up after its earlier EUPROMS 2.0 survey. Validated questionnaires included EQ-5D-5L, EORTC QLQ-C30, EPIC-26 and two IIEF-15 items. The paper reports descriptive results by self-reported treatment history and timepoint.",
+  "findings": [
+   "Of 1006 respondents, 365 reported any additional treatment and 247 of those reported additional prostate cancer treatment.",
+   "New androgen deprivation was associated with a 6.2-point lower median urinary incontinence score. The paper gives a minimally important change range of 6 to 9 points for this domain."
+  ],
+  "caveats": [
+   "The study did not randomly assign treatments. The survey was voluntary and later respondents differed from the earlier survey population.",
+   "The Results and Discussion use inconsistent treatment and noncompletion counts. The response numbers here follow the Results."
+  ]
  }
 ]

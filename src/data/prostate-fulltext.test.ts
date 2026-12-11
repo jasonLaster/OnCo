@@ -14,6 +14,7 @@ const followUpPmids = new Set([
   "41198235", "39262180", "41349040", "40854410", "37866028",
   "38814624", "40680993", "42941658", "41160819", "40332939",
   "35422134", "42080884", "42890411", "37137444", "42315637",
+  "40214032", "37404070", "42255253", "41037308", "39801657",
 ]);
 
 describe("prostate papers read in full", () => {
@@ -109,6 +110,56 @@ describe("prostate papers read in full", () => {
       harms?.find(r => r.attribution === attribution)?.events.find(e => e.term === "Pain" && !e.adverseEventGrade)?.counts[0];
     expect(pain("any-cause")).toMatchObject({ n: 12, percent: 100 });
     expect(pain("treatment-related")).toMatchObject({ n: 2, percent: 17 });
+  });
+
+  it("keeps selected screening results distinct from modeled overdiagnosis", () => {
+    const results = byPmid("40214032").reportedResults;
+    expect(results).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "diagnostic-accuracy",
+        threshold: "PSA >3 µg/L and PI-RADS 3–5",
+        population: expect.stringContaining("High-polygenic-risk BARCODE1 participants who underwent prostate biopsy"),
+        endpointDefinition: "Clinically significant prostate cancer",
+        measures: expect.arrayContaining([{ measure: "sensitivity", percent: 27.5 }]),
+      }),
+      expect.objectContaining({
+        kind: "model-estimated-proportion",
+        groups: [{ group: "Polygenic risk plus PSA at least 3 µg/L", estimatedPercent: 17.2 }],
+        source: expect.objectContaining({ location: expect.stringContaining("Table S8") }),
+      }),
+    ]));
+  });
+
+  it("preserves the scan-strategy endpoint clocks and published discrepancies", () => {
+    expect(byPmid("41037308").reportedResults).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "relative-effect", analysis: "primary", groupBasis: "assigned-strategy",
+        endpointDefinition: expect.stringContaining("From the last day of radiotherapy"),
+        estimate: 0.46,
+        sourceConflict: expect.objectContaining({ text: expect.stringContaining("0.50") }),
+      }),
+      expect.objectContaining({
+        kind: "event-count",
+        source: expect.objectContaining({ location: expect.stringContaining("eTable 5") }),
+        groups: [
+          expect.objectContaining({ events: 17 }),
+          expect.objectContaining({ events: 23 }),
+        ],
+        sourceConflict: expect.objectContaining({ text: expect.stringContaining("25 events") }),
+      }),
+    ]));
+    expect(byPmid("42255253").reportedResults).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "continuous-summary",
+        endpointDefinition: expect.stringContaining("From randomization"),
+        measureUnit: "years", timepoint: expect.stringContaining("3.63 years"),
+        difference: expect.objectContaining({
+          value: 0.132, confidenceInterval: { levelPercent: 95, lower: -0.073, upper: 0.337 },
+        }),
+        source: expect.objectContaining({ location: expect.stringContaining("S8"), url: expect.stringContaining("mmc1.docx") }),
+        sourceConflict: expect.objectContaining({ text: expect.stringContaining("8.8") }),
+      }),
+    ]));
   });
 
   it("keeps one comparison's design off a platform trial's record", () => {

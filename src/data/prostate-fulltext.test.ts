@@ -314,6 +314,42 @@ describe("prostate papers read in full", () => {
     expect(PaperResultSchema.safeParse({ ...result, source: { ...result?.source, url: "file:///tmp/report.pdf" } }).success).toBe(false);
   });
 
+  it("keeps the AMPLITUDE dossier's observed scores and independent deterioration tests distinct", () => {
+    const results = byPmid("41057655").reportedResults;
+    const observed = results?.filter(r => r.kind === "continuous-summary" &&
+      r.source.location?.startsWith("Janssen Module 4 A, Table 4-57"));
+    expect(observed).toHaveLength(34);
+    expect(observed).toContainEqual(expect.objectContaining({
+      timepoint: "Cycle 1 (baseline)",
+      subgroup: expect.objectContaining({ definition: expect.stringContaining("high-risk BRCA1/2 subgroup") }),
+      groups: [
+        expect.objectContaining({ n: 58, summary: { statistic: "mean", value: 117.88, spread: { type: "sd", value: 21.94 } } }),
+        expect.objectContaining({ n: 50, summary: { statistic: "mean", value: 115.04, spread: { type: "sd", value: 20.43 } } }),
+      ],
+      source: expect.objectContaining({ decimalSeparator: ",", text: expect.stringContaining("117,88") }),
+    }));
+    expect(observed).toContainEqual(expect.objectContaining({
+      timepoint: "Cycle 57",
+      groups: [
+        expect.objectContaining({ n: 1, summary: { statistic: "mean", value: 144 } }),
+        expect.objectContaining({ n: 1, summary: { statistic: "mean", value: 130 } }),
+      ],
+    }));
+    const endpoint = "First deterioration in FACT-P total score";
+    expect(results).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: "relative-effect", endpoint, measure: "hazard-ratio", estimate: 0.65,
+        hypothesisTest: { pValue: 0.1798 },
+        source: expect.objectContaining({ location: "Janssen Module 4 A, Table 4-58, p. 216" }),
+      }),
+      expect.objectContaining({
+        kind: "comparison-test", endpoint,
+        hypothesisTest: { pValue: 0.177, test: "Log-rank test stratified by disease volume" },
+        source: expect.objectContaining({ location: expect.stringContaining("IQWiG assessment") }),
+      }),
+    ]));
+  });
+
   it("accepts a nonestimable lower bound only on a median time-to-event interval", () => {
     const results = byPmid("41057655").reportedResults;
     const survival = results?.find(r =>

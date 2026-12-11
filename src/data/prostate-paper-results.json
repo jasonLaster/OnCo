@@ -27926,6 +27926,2320 @@
      "denominator": 12
     }
    ]
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 1 (baseline)",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 58,
+     "summary": {
+      "statistic": "mean",
+      "value": 117.88,
+      "spread": {
+       "type": "sd",
+       "value": 21.94
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 50,
+     "summary": {
+      "statistic": "mean",
+      "value": 115.04,
+      "spread": {
+       "type": "sd",
+       "value": 20.43
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 1 (baseline)",
+    "text": "Zyklus 1 58 117,88 21,94 50 115,04 20,43 (Baseline)",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 2",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 56,
+     "summary": {
+      "statistic": "mean",
+      "value": 117.67,
+      "spread": {
+       "type": "sd",
+       "value": 19.05
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 50,
+     "summary": {
+      "statistic": "mean",
+      "value": 114.57,
+      "spread": {
+       "type": "sd",
+       "value": 22.83
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 2",
+    "text": "Zyklus 2 56 117,67 19,05 50 114,57 22,83",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 3",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 51,
+     "summary": {
+      "statistic": "mean",
+      "value": 116.4,
+      "spread": {
+       "type": "sd",
+       "value": 20.55
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 46,
+     "summary": {
+      "statistic": "mean",
+      "value": 116.1,
+      "spread": {
+       "type": "sd",
+       "value": 20.47
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 3",
+    "text": "Zyklus 3 51 116,40 20,55 46 116,10 20,47",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 4",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 52,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.1,
+      "spread": {
+       "type": "sd",
+       "value": 19.49
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 47,
+     "summary": {
+      "statistic": "mean",
+      "value": 119.58,
+      "spread": {
+       "type": "sd",
+       "value": 19.71
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 4",
+    "text": "Zyklus 4 52 118,10 19,49 47 119,58 19,71",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 5",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 52,
+     "summary": {
+      "statistic": "mean",
+      "value": 119.13,
+      "spread": {
+       "type": "sd",
+       "value": 19.15
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 48,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.91,
+      "spread": {
+       "type": "sd",
+       "value": 18.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 5",
+    "text": "Zyklus 5 52 119,13 19,15 48 118,91 18,60",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 6",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 52,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.13,
+      "spread": {
+       "type": "sd",
+       "value": 17.25
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 47,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.68,
+      "spread": {
+       "type": "sd",
+       "value": 18.75
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 6",
+    "text": "Zyklus 6 52 120,13 17,25 47 118,68 18,75",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 7",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 50,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.64,
+      "spread": {
+       "type": "sd",
+       "value": 18.29
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 47,
+     "summary": {
+      "statistic": "mean",
+      "value": 119.36,
+      "spread": {
+       "type": "sd",
+       "value": 19.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 7",
+    "text": "Zyklus 7 50 120,64 18,29 47 119,36 19,90",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 8",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 50,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.39,
+      "spread": {
+       "type": "sd",
+       "value": 16.66
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 46,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.87,
+      "spread": {
+       "type": "sd",
+       "value": 19.27
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 8",
+    "text": "Zyklus 8 50 120,39 16,66 46 118,87 19,27",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 9",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 47,
+     "summary": {
+      "statistic": "mean",
+      "value": 122.6,
+      "spread": {
+       "type": "sd",
+       "value": 16.32
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 45,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.21,
+      "spread": {
+       "type": "sd",
+       "value": 18.43
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 9",
+    "text": "Zyklus 9 47 122,60 16,32 45 120,21 18,43",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 10",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 44,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.12,
+      "spread": {
+       "type": "sd",
+       "value": 21.89
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 45,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.44,
+      "spread": {
+       "type": "sd",
+       "value": 20.47
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 10",
+    "text": "Zyklus 10 44 120,12 21,89 45 118,44 20,47",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 11",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 45,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.87,
+      "spread": {
+       "type": "sd",
+       "value": 18.17
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 44,
+     "summary": {
+      "statistic": "mean",
+      "value": 119.59,
+      "spread": {
+       "type": "sd",
+       "value": 20.84
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 11",
+    "text": "Zyklus 11 45 121,87 18,17 44 119,59 20,84",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 12",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 45,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.31,
+      "spread": {
+       "type": "sd",
+       "value": 18.89
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 41,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.68,
+      "spread": {
+       "type": "sd",
+       "value": 18.91
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 12",
+    "text": "Zyklus 12 45 121,31 18,89 41 121,68 18,91",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 13",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 41,
+     "summary": {
+      "statistic": "mean",
+      "value": 124.48,
+      "spread": {
+       "type": "sd",
+       "value": 18.17
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 40,
+     "summary": {
+      "statistic": "mean",
+      "value": 118.93,
+      "spread": {
+       "type": "sd",
+       "value": 20.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 13",
+    "text": "Zyklus 13 41 124,48 18,17 40 118,93 20,60",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 14",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 43,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.84,
+      "spread": {
+       "type": "sd",
+       "value": 20.75
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 35,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.72,
+      "spread": {
+       "type": "sd",
+       "value": 20.18
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 14",
+    "text": "Zyklus 14 43 121,84 20,75 35 121,72 20,18",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 15",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 40,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.69,
+      "spread": {
+       "type": "sd",
+       "value": 17.4
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 32,
+     "summary": {
+      "statistic": "mean",
+      "value": 125.22,
+      "spread": {
+       "type": "sd",
+       "value": 16.55
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 15",
+    "text": "Zyklus 15 40 123,69 17,40 32 125,22 16,55",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 16",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 41,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.96,
+      "spread": {
+       "type": "sd",
+       "value": 19.42
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 33,
+     "summary": {
+      "statistic": "mean",
+      "value": 126.72,
+      "spread": {
+       "type": "sd",
+       "value": 17.95
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 16",
+    "text": "Zyklus 16 41 123,96 19,42 33 126,72 17,95",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 17",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 42,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.12,
+      "spread": {
+       "type": "sd",
+       "value": 19.5
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 31,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.97,
+      "spread": {
+       "type": "sd",
+       "value": 17.72
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 17",
+    "text": "Zyklus 17 42 120,12 19,50 31 123,97 17,72",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 18",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 39,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.58,
+      "spread": {
+       "type": "sd",
+       "value": 20.89
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 32,
+     "summary": {
+      "statistic": "mean",
+      "value": 124.05,
+      "spread": {
+       "type": "sd",
+       "value": 18.63
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 18",
+    "text": "Zyklus 18 39 121,58 20,89 32 124,05 18,63",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 19",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 39,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.15,
+      "spread": {
+       "type": "sd",
+       "value": 21.91
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 30,
+     "summary": {
+      "statistic": "mean",
+      "value": 125.28,
+      "spread": {
+       "type": "sd",
+       "value": 18.02
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 213, Cycle 19",
+    "text": "Zyklus 19 39 120,15 21,91 30 125,28 18,02",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=214",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 20",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 39,
+     "summary": {
+      "statistic": "mean",
+      "value": 117.24,
+      "spread": {
+       "type": "sd",
+       "value": 24.48
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 27,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.56,
+      "spread": {
+       "type": "sd",
+       "value": 22.39
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 20",
+    "text": "Zyklus 20 39 117,24 24,48 27 123,56 22,39",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 21",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 35,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.53,
+      "spread": {
+       "type": "sd",
+       "value": 23.91
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 27,
+     "summary": {
+      "statistic": "mean",
+      "value": 122.94,
+      "spread": {
+       "type": "sd",
+       "value": 20.12
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 21",
+    "text": "Zyklus 21 35 120,53 23,91 27 122,94 20,12",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 22",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 34,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.73,
+      "spread": {
+       "type": "sd",
+       "value": 22.14
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 22,
+     "summary": {
+      "statistic": "mean",
+      "value": 131.11,
+      "spread": {
+       "type": "sd",
+       "value": 14.35
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 22",
+    "text": "Zyklus 22 34 120,73 22,14 22 131,11 14,35",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 23",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 34,
+     "summary": {
+      "statistic": "mean",
+      "value": 122.53,
+      "spread": {
+       "type": "sd",
+       "value": 19.28
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 23,
+     "summary": {
+      "statistic": "mean",
+      "value": 128.63,
+      "spread": {
+       "type": "sd",
+       "value": 19.15
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 23",
+    "text": "Zyklus 23 34 122,53 19,28 23 128,63 19,15",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 24",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 31,
+     "summary": {
+      "statistic": "mean",
+      "value": 122.97,
+      "spread": {
+       "type": "sd",
+       "value": 19.92
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 22,
+     "summary": {
+      "statistic": "mean",
+      "value": 126.84,
+      "spread": {
+       "type": "sd",
+       "value": 22.16
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 24",
+    "text": "Zyklus 24 31 122,97 19,92 22 126,84 22,16",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 25",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 32,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.29,
+      "spread": {
+       "type": "sd",
+       "value": 20.22
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 21,
+     "summary": {
+      "statistic": "mean",
+      "value": 130.63,
+      "spread": {
+       "type": "sd",
+       "value": 12.33
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 25",
+    "text": "Zyklus 25 32 123,29 20,22 21 130,63 12,33",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 29",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 31,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.15,
+      "spread": {
+       "type": "sd",
+       "value": 17.73
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 16,
+     "summary": {
+      "statistic": "mean",
+      "value": 128.65,
+      "spread": {
+       "type": "sd",
+       "value": 18.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 29",
+    "text": "Zyklus 29 31 120,15 17,73 16 128,65 18,10",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 33",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 29,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.33,
+      "spread": {
+       "type": "sd",
+       "value": 20.59
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 14,
+     "summary": {
+      "statistic": "mean",
+      "value": 130.02,
+      "spread": {
+       "type": "sd",
+       "value": 17.19
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 33",
+    "text": "Zyklus 33 29 123,33 20,59 14 130,02 17,19",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 37",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 25,
+     "summary": {
+      "statistic": "mean",
+      "value": 123.35,
+      "spread": {
+       "type": "sd",
+       "value": 18.85
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 8,
+     "summary": {
+      "statistic": "mean",
+      "value": 134.67,
+      "spread": {
+       "type": "sd",
+       "value": 13.65
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 37",
+    "text": "Zyklus 37 25 123,35 18,85 8 134,67 13,65",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 41",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 18,
+     "summary": {
+      "statistic": "mean",
+      "value": 128.32,
+      "spread": {
+       "type": "sd",
+       "value": 22.03
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 8,
+     "summary": {
+      "statistic": "mean",
+      "value": 124.36,
+      "spread": {
+       "type": "sd",
+       "value": 21.71
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 41",
+    "text": "Zyklus 41 18 128,32 22,03 8 124,36 21,71",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 45",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 14,
+     "summary": {
+      "statistic": "mean",
+      "value": 120.73,
+      "spread": {
+       "type": "sd",
+       "value": 17.12
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 8,
+     "summary": {
+      "statistic": "mean",
+      "value": 130.58,
+      "spread": {
+       "type": "sd",
+       "value": 18.18
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 45",
+    "text": "Zyklus 45 14 120,73 17,12 8 130,58 18,18",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 49",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 8,
+     "summary": {
+      "statistic": "mean",
+      "value": 121.79,
+      "spread": {
+       "type": "sd",
+       "value": 18.65
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 6,
+     "summary": {
+      "statistic": "mean",
+      "value": 135.33,
+      "spread": {
+       "type": "sd",
+       "value": 15.03
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 49",
+    "text": "Zyklus 49 8 121,79 18,65 6 135,33 15,03",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 53",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 134.5,
+      "spread": {
+       "type": "sd",
+       "value": 13.48
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 4,
+     "summary": {
+      "statistic": "mean",
+      "value": 127.04,
+      "spread": {
+       "type": "sd",
+       "value": 18.17
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 53",
+    "text": "Zyklus 53 4 134,50 13,48 4 127,04 18,17",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "Cycle 57",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 1,
+     "summary": {
+      "statistic": "mean",
+      "value": 144.0
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 1,
+     "summary": {
+      "statistic": "mean",
+      "value": 130.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, Cycle 57",
+    "text": "Zyklus 57 1 144,00 NA 1 130,00 NA",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Observed FACT-P total score",
+   "measure": "Available-case mean total score",
+   "measureUnit": "points",
+   "timepoint": "End of treatment",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true
+   },
+   "comparisonContext": {
+    "attributionLimit": "Participants contributing a questionnaire can change from one visit to the next."
+   },
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 21,
+     "summary": {
+      "statistic": "mean",
+      "value": 102.06,
+      "spread": {
+       "type": "sd",
+       "value": 26.06
+      }
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 32,
+     "summary": {
+      "statistic": "mean",
+      "value": 105.04,
+      "spread": {
+       "type": "sd",
+       "value": 24.37
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-57, p. 214, End of treatment",
+    "text": "Ende der 21 102,06 26,06 32 105,04 24,37 Behandlung",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=215",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "measure": "odds-ratio",
+   "estimate": 0.5,
+   "group": "Niraparib plus abiraterone, prednisone and ADT",
+   "referenceGroup": "Placebo plus abiraterone, prednisone and ADT",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "Stratified Cochran-Mantel-Haenszel"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 1.1
+   },
+   "hypothesisTest": {
+    "pValue": 0.0841
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-58, p. 216",
+    "text": "Gesamtscore FACT-P – erste Verschlechterung ≥Schwellenwert 23,4 0,50 0,66 -16,50% 0,65 Analyse- 19/58 NA 24/50 22,11 [0,22; 1,10] [0,41; 1,06] [-34,80%; 1,80%] [0,35; 1,22] population (32,8%) [16,62; NA] (48,0%) [11,60; NA] p=0,0841 p=0,0828 p=0,0772 p=0,1798",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=217",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": ", Relatives Risiko und Risikodifferenz (jeweils inkl. 95%-KI und p-Wert) berechnet mittels stratifizierter Cochran-Mantel-Haenszel-Methode. d: Hazard Ratio (inkl. 95 %-KI und p-Wert) berechnet mittels stratifiziertem Cox Proportional Hazard Modell mit Behandlung als einziger erklärenden Variablen.",
+    "location": "Janssen Module 4 A, Table 4-58, footnotes c and d"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "measure": "risk-ratio",
+   "estimate": 0.66,
+   "group": "Niraparib plus abiraterone, prednisone and ADT",
+   "referenceGroup": "Placebo plus abiraterone, prednisone and ADT",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "Stratified Cochran-Mantel-Haenszel"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 1.06
+   },
+   "hypothesisTest": {
+    "pValue": 0.0828
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-58, p. 216",
+    "text": "Gesamtscore FACT-P – erste Verschlechterung ≥Schwellenwert 23,4 0,50 0,66 -16,50% 0,65 Analyse- 19/58 NA 24/50 22,11 [0,22; 1,10] [0,41; 1,06] [-34,80%; 1,80%] [0,35; 1,22] population (32,8%) [16,62; NA] (48,0%) [11,60; NA] p=0,0841 p=0,0828 p=0,0772 p=0,1798",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=217",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": ", Relatives Risiko und Risikodifferenz (jeweils inkl. 95%-KI und p-Wert) berechnet mittels stratifizierter Cochran-Mantel-Haenszel-Methode. d: Hazard Ratio (inkl. 95 %-KI und p-Wert) berechnet mittels stratifiziertem Cox Proportional Hazard Modell mit Behandlung als einziger erklärenden Variablen.",
+    "location": "Janssen Module 4 A, Table 4-58, footnotes c and d"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "measure": "hazard-ratio",
+   "estimate": 0.65,
+   "group": "Niraparib plus abiraterone, prednisone and ADT",
+   "referenceGroup": "Placebo plus abiraterone, prednisone and ADT",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "name": "Stratified Cox proportional hazards"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.22
+   },
+   "hypothesisTest": {
+    "pValue": 0.1798
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-58, p. 216",
+    "text": "Gesamtscore FACT-P – erste Verschlechterung ≥Schwellenwert 23,4 0,50 0,66 -16,50% 0,65 Analyse- 19/58 NA 24/50 22,11 [0,22; 1,10] [0,41; 1,06] [-34,80%; 1,80%] [0,35; 1,22] population (32,8%) [16,62; NA] (48,0%) [11,60; NA] p=0,0841 p=0,0828 p=0,0772 p=0,1798",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=217",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": ", Relatives Risiko und Risikodifferenz (jeweils inkl. 95%-KI und p-Wert) berechnet mittels stratifizierter Cochran-Mantel-Haenszel-Methode. d: Hazard Ratio (inkl. 95 %-KI und p-Wert) berechnet mittels stratifiziertem Cox Proportional Hazard Modell mit Behandlung als einziger erklärenden Variablen.",
+    "location": "Janssen Module 4 A, Table 4-58, footnotes c and d"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 58,
+     "median": "not-reached",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.62,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 50,
+     "median": 22.11,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.6,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-58, p. 216",
+    "text": "Gesamtscore FACT-P – erste Verschlechterung ≥Schwellenwert 23,4 0,50 0,66 -16,50% 0,65 Analyse- 19/58 NA 24/50 22,11 [0,22; 1,10] [0,41; 1,06] [-34,80%; 1,80%] [0,35; 1,22] population (32,8%) [16,62; NA] (48,0%) [11,60; NA] p=0,0841 p=0,0828 p=0,0772 p=0,1798",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=217",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Die mediane Zeit bis zum Ereignis wird im Behandlungsarm nicht erreicht und beträgt 22,11 (Monate) im Kontrollarm.",
+    "location": "Janssen Module 4 A, p. 217, FACT-P median and units"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "assessment": "Through the second data cutoff",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "numerator": 19,
+     "denominator": 58
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "numerator": 24,
+     "denominator": 50
+    }
+   ],
+   "difference": {
+    "percentagePoints": -16.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -34.8,
+     "upper": 1.8
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.0772,
+    "test": "Stratified Cochran-Mantel-Haenszel"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Janssen Module 4 A, Table 4-58, p. 216",
+    "text": "Gesamtscore FACT-P – erste Verschlechterung ≥Schwellenwert 23,4 0,50 0,66 -16,50% 0,65 Analyse- 19/58 NA 24/50 22,11 [0,22; 1,10] [0,41; 1,06] [-34,80%; 1,80%] [0,35; 1,22] population (32,8%) [16,62; NA] (48,0%) [11,60; NA] p=0,0841 p=0,0828 p=0,0772 p=0,1798",
+    "url": "https://www.g-ba.de/downloads/92-975-9719/20260313_Modul%204_Niraparib_Abirateronacetat.pdf#page=217",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "Patienten mit neudiagnostiziertem mHSPC und BRCA1/2-Mutationen, die ein hohes Risiko aufweisen. Datenschnitt: Die Darstellung der Ergebnisse erfolgt für den zweiten Datenschnitt vom 3. Oktober 2025.",
+    "location": "Janssen Module 4 A, Table 4-54, p. 207, subgroup and second data cutoff"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "endpointType": "patient-reported",
+   "population": "Newly diagnosed high-risk metastatic hormone-sensitive prostate cancer with BRCA1/2 mutations, as selected for the German benefit dossier",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Newly diagnosed, high-risk BRCA1/2 subgroup selected for the German dossier",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "First deterioration in FACT-P total score",
+   "endpointDefinition": "First decline of at least 23.4 points from baseline. Death due to progression does not count as deterioration.",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "Total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 23.4,
+     "direction": "deterioration"
+    }
+   },
+   "missingData": "Patients without a baseline and a follow-up score were censored at randomization.",
+   "groups": [
+    "Niraparib plus abiraterone, prednisone and ADT",
+    "Placebo plus abiraterone, prednisone and ADT"
+   ],
+   "groupSizes": [
+    {
+     "group": "Niraparib plus abiraterone, prednisone and ADT",
+     "n": 58
+    },
+    {
+     "group": "Placebo plus abiraterone, prednisone and ADT",
+     "n": 50
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.177,
+    "test": "Log-rank test stratified by disease volume"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "IQWiG assessment A26-31 v1.1, Table 15, p. I.50, FACT-P overall score",
+    "text": "Gesamtscoree 58 n. e. [16,62; n. b.] 50 22,11 [11,60; n. b.] 0,65 [0,35; 1,22]; 0,177 19 (32,8) 24 (48,0)",
+    "url": "https://www.g-ba.de/downloads/92-975-9720/2026-06-15_Nutzenbewertung-IQWiG_Niraparib-Abirateronacetat_D-1314.pdf#page=61",
+    "decimalSeparator": ","
+   },
+   "context": {
+    "text": "p-Wert aus stratifiziertem Log-Rank- Test; jeweils stratifiziert nach Krankheitsvolumen (hoch vs. niedrig) b. zur Begründung siehe Abschnitt I 4.1 c. Zeit bis zur ersten Verschlechterung. Eine Zunahme um ≥ 1,5 Punkte im Vergleich zum Studienbeginn wird als klinisch relevante Verschlechterung angesehen (Skalenspannweite 0–10). d. Zeit bis zur ersten Verschlechterung. Eine Abnahme um ≥ 15 Punkte im Vergleich zum Studienbeginn wird als klinisch relevante Verschlechterung angesehen (Skalenspannweite 0–100). e. Zeit bis zur ersten Verschlechterung. Eine Abnahme um ≥ 23,4 Punkte im Vergleich zum Studienbeginn wird als klinisch relevante Verschlechterung angesehen (Skalenspannweite 0–156).",
+    "location": "IQWiG assessment A26-31 v1.1, Table 15, p. I.51, footnotes a and e"
+   }
   }
  ],
  "41101975": [

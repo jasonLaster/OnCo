@@ -1,0 +1,346 @@
+{
+ "33301740": [
+  {
+   "kind": "landmark-rate",
+   "id": "rapido-drtf-3y",
+   "cohort": "rapido-eligible",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-related treatment failure",
+   "population": "MRI high-risk locally advanced rectal cancer, eligible randomized patients",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then CAPOX or FOLFOX before surgery",
+     "percent": 23.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.8,
+      "upper": 27.6
+     }
+    },
+    {
+     "group": "Chemoradiotherapy then surgery with optional postoperative chemotherapy",
+     "percent": 30.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.1,
+      "upper": 34.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years after randomisation, the cumulative probability of disease-related treatment failure was 23·7% (95% CI 19·8-27·6) in the experimental group versus 30·4% (26·1-34·6) in the standard of care group (hazard ratio 0·75, 95% CI 0·60-0·95; p=0·019)."
+   },
+   "estimand": "cumulative-incidence",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "First locoregional failure, distant metastasis, new primary colorectal tumour or treatment-related death"
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "rapido-diarrhoea",
+   "cohort": "rapido-safety",
+   "endpoint": "Grade 3 or higher diarrhoea",
+   "population": "RAPIDO patients included in the preoperative diarrhoea comparison",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During preoperative therapy",
+   "groups": [
+    {
+     "group": "Short-course radiotherapy then CAPOX or FOLFOX before surgery",
+     "numerator": 81,
+     "denominator": 460
+    },
+    {
+     "group": "Chemoradiotherapy then surgery with optional postoperative chemotherapy",
+     "numerator": 41,
+     "denominator": 441
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3 or higher adverse event during preoperative therapy in both groups was diarrhoea (81 [18%] of 460 patients in the experimental group and 41 [9%] of 441 in the standard of care group) and neurological toxicity during adjuvant chemotherapy in the standard of care group (16 [9%] of 187 patients)."
+   }
+  }
+ ],
+ "33862000": [
+  {
+   "kind": "landmark-rate",
+   "id": "prodige23-dfs-3y",
+   "cohort": "prodige23-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with cT3 or cT4 M0 rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Induction mFOLFIRINOX, chemoradiotherapy, surgery and shorter adjuvant chemotherapy",
+     "percent": 76,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 69,
+      "upper": 81
+     }
+    },
+    {
+     "group": "Chemoradiotherapy, surgery and longer adjuvant chemotherapy",
+     "percent": 69,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62,
+      "upper": 74
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 46·5 months (IQR 35·4-61·6), 3-year disease-free survival rates were 76% (95% CI 69-81) in the neoadjuvant chemotherapy group and 69% (62-74) in the standard-of-care group (stratified hazard ratio 0·69, 95% CI 0·49-0·97; p=0·034)."
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "From randomization to the first cancer-related event, any second cancer or death from any cause"
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "prodige23-serious",
+   "cohort": "prodige23-itt",
+   "endpoint": "Serious adverse events",
+   "population": "Patients with cT3 or cT4 M0 rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Across the whole treatment period",
+   "groups": [
+    {
+     "group": "Induction mFOLFIRINOX, chemoradiotherapy, surgery and shorter adjuvant chemotherapy",
+     "numerator": 63,
+     "denominator": 231
+    },
+    {
+     "group": "Chemoradiotherapy, surgery and longer adjuvant chemotherapy",
+     "numerator": 50,
+     "denominator": 230
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Serious adverse events occurred in 63 (27%) of 231 participants in the neoadjuvant chemotherapy group and 50 (22%) of 230 patients in the standard-of-care group (p=0·167), during the whole treatment period."
+   }
+  }
+ ],
+ "38986769": [
+  {
+   "kind": "landmark-rate",
+   "id": "prodige23-dfs-7y",
+   "cohort": "prodige23-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "population": "Patients with cT3 or cT4 M0 rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Induction mFOLFIRINOX, chemoradiotherapy, surgery and shorter adjuvant chemotherapy",
+     "percent": 67.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.7,
+      "upper": 73.9
+     }
+    },
+    {
+     "group": "Chemoradiotherapy, surgery and longer adjuvant chemotherapy",
+     "percent": 62.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55.6,
+      "upper": 68.6
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 82.2 months, the 7-year DFS was 67.6% [95% confidence interval (CI) 60.7% to 73.9%] and 62.5% (95% CI 55.6% to 68.6%) [restricted mean survival time (RMST) difference 5.73 months, 95% CI 0.05-11.41 months, P = 0.048] in the neoadjuvant chemotherapy and the standard-of-care groups, respectively."
+   },
+   "supersedes": "prodige23-dfs-3y",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "From randomization to the first cancer-related event, any second cancer or death from any cause"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "prodige23-os-7y",
+   "cohort": "prodige23-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "population": "Patients with cT3 or cT4 M0 rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Induction mFOLFIRINOX, chemoradiotherapy, surgery and shorter adjuvant chemotherapy",
+     "percent": 81.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.8,
+      "upper": 86.6
+     }
+    },
+    {
+     "group": "Chemoradiotherapy, surgery and longer adjuvant chemotherapy",
+     "percent": 76.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 69.7,
+      "upper": 81.2
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 7-year OS was 81.9% (95% CI 75.8% to 86.6%) in the neoadjuvant chemotherapy group and 76.1% (95% CI 69.7% to 81.2%) in the standard-of-care group (RMST difference 4.37 months, 95% CI 0.35-8.38 months, P = 0.033)."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "35483010": [
+  {
+   "kind": "landmark-rate",
+   "id": "opra-dfs-3y",
+   "cohort": "opra-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Disease-free survival",
+   "population": "Stage II or III rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Induction chemotherapy then chemoradiation",
+     "percent": 76,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 69,
+      "upper": 84
+     }
+    },
+    {
+     "group": "Chemoradiation then consolidation chemotherapy",
+     "percent": 76,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 69,
+      "upper": 83
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Three-year DFS was 76% (95% CI, 69 to 84) for the INCT-CRT group and 76% (95% CI, 69 to 83) for the CRT-CNCT group, in line with the 3-year DFS rate (75%) observed historically."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "opra-tme-free-3y",
+   "cohort": "opra-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "TME-free survival (organ preservation)",
+   "population": "Stage II or III rectal adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Induction chemotherapy then chemoradiation",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": 50
+     }
+    },
+    {
+     "group": "Chemoradiation then consolidation chemotherapy",
+     "percent": 53,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45,
+      "upper": 62
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Three-year TME-free survival was 41% (95% CI, 33 to 50) in the INCT-CRT group and 53% (95% CI, 45 to 62) in the CRT-CNCT group."
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "40293177": [
+  {
+   "kind": "observed-proportion",
+   "id": "cercek-ccr-2025",
+   "supersedes": "cercek-ccr-2022",
+   "endpoint": "Clinical complete response and election of nonoperative management",
+   "assessment": "After completion of dostarlimab",
+   "groups": [
+    {
+     "group": "Dostarlimab",
+     "numerator": 49,
+     "denominator": 49
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In cohort 1, all 49 patients who completed treatment had a clinical complete response and elected to proceed with nonoperative management."
+   },
+   "cohort": "cercek-completers",
+   "population": "Rectal cohort with deficient mismatch repair who completed dostarlimab",
+   "endpointType": "surrogate",
+   "timeOrigin": "end-of-neoadjuvant-therapy",
+   "groupBasis": "single-group"
+  },
+  {
+   "kind": "event-count",
+   "id": "cercek-sustained-2025",
+   "supersedes": "cercek-sustained-2022",
+   "endpoint": "Clinical complete response sustained for at least 12 months",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Dostarlimab",
+     "events": 37
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A total of 37 patients had a sustained clinical complete response at 12 months, a finding that met the criterion for efficacy."
+   },
+   "cohort": "cercek-completers",
+   "population": "Rectal cohort with deficient mismatch repair who completed dostarlimab",
+   "endpointType": "surrogate",
+   "timeOrigin": "end-of-neoadjuvant-therapy",
+   "groupBasis": "single-group"
+  }
+ ]
+}

@@ -1023,6 +1023,29 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     perPersonYears: z.number().int().positive(),
     groups: groups(z.strictObject({ group: label, rate: z.number().nonnegative(), confidenceInterval: numericInterval.optional(), events: count.optional(), personYears: z.number().positive().optional() })),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
+  /**
+   * A number needed to screen, invite, treat or diagnose, as printed: how many people have the action for one
+   * outcome to be prevented, or, for "diagnose", how many extra diagnoses come with each one prevented. Publications
+   * work these out differently, so the figure is only ever the printed one. It is never derived from a hazard ratio
+   * or a risk difference, and the counts behind it are kept only when printed.
+   */
+  z.strictObject({
+    kind: z.literal("number-needed"),
+    ...clinical,
+    action: z.enum(["screen", "invite", "treat", "diagnose"]),
+    /** The strategy the number is about and what it is compared with. `endpoint` names the outcome prevented. */
+    group: label,
+    referenceGroup: label,
+    estimate: z.number().positive(),
+    confidenceInterval: numericInterval.refine(ci => ci.lower > 0, "A number needed has a positive interval").optional(),
+    /** A fixed analysis period, as when follow-up is cut at 9 years. A median or mean follow-up goes in `followUp`. */
+    horizon: z.strictObject({ value: z.number().positive(), unit: timeUnit }).optional(),
+    /** How the publication says it worked the figure out. */
+    method: label.optional(),
+    eventsPrevented: count.optional(),
+    /** Group sizes printed with the figure, each under the publication's own name for it. */
+    denominators: z.array(z.strictObject({ group: label, n: count })).min(1).optional(),
+  }),
   /** Ranked predictor importances or linear model weights from a model or feature screen, such as mean absolute SHAP values, composite importance scores or regression coefficients. */
   z.strictObject({
     kind: z.literal("feature-importance"),
@@ -1243,7 +1266,10 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
 ]).refine(r => !("statedSignificance" in r && r.statedSignificance && "hypothesisTest" in r && r.hypothesisTest),
   "Use stated significance only when a numeric test result is unavailable")
   .refine(r => r.kind !== "effect-modification-claim" || r.statedSignificance === undefined,
-    "Significance within a stratum belongs on the stratum result");
+    "Significance within a stratum belongs on the stratum result")
+  .refine(r => r.kind !== "number-needed" || r.horizon !== undefined || r.followUp !== undefined,
+    "A number needed means nothing without its period: give a horizon or a follow-up")
+  .refine(r => r.kind !== "number-needed" || r.groupBasis !== "single-group", "A number needed compares two groups");
 
 export type PaperResult = z.infer<typeof PaperResultSchema>;
 export type PaperResultInput = z.input<typeof PaperResultSchema>;

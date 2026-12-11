@@ -1207,3 +1207,38 @@ describe("shapes the colorectal full texts needed", () => {
     expect(early.difference).toMatchObject({ value: -0.9, comparison: "3 months minus 6 months" });
   });
 });
+
+describe("a number needed to screen, invite, treat or diagnose", () => {
+  // ERSPC, PMID 41160819, Table 2, the 23-year row.
+  const source = { section: "full-text" as const, location: "Table 2", text: "23 yr 0.87 (0.80–0.95) 13 0.22 (0.11–0.33) 456 (306–943) 12 (8–26)" };
+  const invite = {
+    kind: "number-needed", action: "invite", endpoint: "Prostate cancer mortality", population: "P", groupBasis: "assigned-treatment",
+    group: "Invited to screening", referenceGroup: "Not invited", estimate: 456,
+    confidenceInterval: { levelPercent: 95, lower: 306, upper: 943 }, horizon: { value: 23, unit: "years" }, source,
+  };
+
+  it("holds the printed figure, its interval and its period", () => {
+    expect(unsourcedNumbers(PaperResultSchema.parse(invite))).toEqual([]);
+  });
+
+  it("takes an interval as optional and a median follow-up in place of a fixed period", () => {
+    const { confidenceInterval, horizon, ...bare } = invite;
+    expect(confidenceInterval && horizon).toBeTruthy();
+    expect(PaperResultSchema.safeParse({ ...bare, horizon }).success).toBe(true);
+    expect(PaperResultSchema.safeParse({ ...bare, followUp: { statistic: "median", value: 23, unit: "years" } }).success).toBe(true);
+    expect(PaperResultSchema.safeParse(bare).success).toBe(false);
+  });
+
+  it("rejects a figure the source does not print, one group alone and a bound at or below nothing", () => {
+    // The inverse of the printed risk difference, 100 / 0.22, is not the printed 456.
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...invite, estimate: 455 }))).toEqual([455]);
+    expect(PaperResultSchema.safeParse({ ...invite, groupBasis: "single-group" }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...invite, confidenceInterval: { lower: 0, upper: 943 } }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...invite, action: "harm" }).success).toBe(false);
+  });
+
+  it("checks the counts printed behind the figure too", () => {
+    const screen = { ...invite, action: "screen", eventsPrevented: 415, denominators: [{ group: "Screened", n: 40621 }] };
+    expect(unsourcedNumbers(PaperResultSchema.parse(screen)).sort()).toEqual([40621, 415].sort());
+  });
+});

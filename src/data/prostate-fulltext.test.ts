@@ -7,10 +7,13 @@ import readings from "./prostate-fulltext-readings.json";
 const papers = () => graph().kind("paper");
 const byPmid = (pmid: string) => papers().find(p => p.pmid === pmid)!;
 const pmids = () => [...prostateFulltextPapers.map(p => p.pmid!), ...Object.keys(readings).map(id => graph().must(id) as { pmid?: string }).map(p => p.pmid!)];
-const followUpPmids = new Set(["29552975", "35671327", "41896701", "38440792", "39031642"]);
+const followUpPmids = new Set([
+  "29552975", "35671327", "41896701", "38440792", "39031642",
+  "39413377", "39266383", "38261983", "38043558", "36353661",
+]);
 
 describe("prostate papers read in full", () => {
-  it("retains the original twenty-five papers and attaches the five follow-ups to their own records", () => {
+  it("retains the original twenty-five papers and attaches the expansion papers to their own records", () => {
     const all = pmids();
     expect(new Set(all.filter(pmid => !followUpPmids.has(pmid))).size).toBe(25);
     expect(new Set(all.filter(pmid => followUpPmids.has(pmid)))).toEqual(followUpPmids);
@@ -181,6 +184,50 @@ describe("prostate papers read in full", () => {
     expect(correlations).toMatchObject([
       { population: expect.stringContaining("observed data"), value: 0.8, source: { location: expect.stringContaining("Figure 3A") } },
       { population: expect.stringContaining("imputed data"), value: 0.3, source: { location: expect.stringContaining("Figure 3B") } },
+    ]);
+  });
+
+  it("keeps PACE-B cumulative toxicity distinct from visit prevalence", () => {
+    const results = byPmid("39413377").reportedResults;
+    expect(results).toContainEqual(expect.objectContaining({
+      kind: "observed-proportion",
+      endpoint: "RTOG genitourinary toxicity",
+      assessment: "At the 5-year visit",
+      analysisSet: "as-treated",
+      groups: [
+        { group: "Five-fraction stereotactic body radiotherapy", numerator: 26, denominator: 355 },
+        { group: "Conventional or moderately hypofractionated radiotherapy", numerator: 16, denominator: 355 },
+      ],
+    }));
+    const cumulative = results?.find(
+      r => r.kind === "landmark-rate" && r.endpoint === "RTOG grade 2 or higher genitourinary toxicity",
+    );
+    expect(cumulative).toMatchObject({
+      landmark: { value: 5, unit: "years" },
+      estimand: "cumulative-incidence",
+      groups: [{ percent: 26.9 }, { percent: 18.3 }],
+    });
+  });
+
+  it("retains PRESTO's printed interim P-value discrepancy", () => {
+    const ratios = byPmid("38261983").reportedResults?.filter(
+      r => r.kind === "relative-effect" && r.analysis === "interim",
+    );
+    expect(ratios).toMatchObject([
+      { estimate: 0.52, hypothesisTest: { pValue: 0.00047 } },
+      {
+        estimate: 0.48,
+        hypothesisTest: { pValue: 0.00008, prespecifiedAlpha: 0.000632 },
+        sourceConflict: { location: "Figure 2B caption", text: expect.stringContaining("P = .0008") },
+      },
+    ]);
+  });
+
+  it("keeps randomized TheraP survival and the observational PET eligibility comparison separate", () => {
+    const means = byPmid("38043558").reportedResults?.filter(r => r.kind === "restricted-mean-time");
+    expect(means).toMatchObject([
+      { groupBasis: "assigned-treatment", restriction: { value: 36, unit: "months" }, difference: { value: -0.5 } },
+      { groupBasis: "measured-characteristic", difference: { value: 7.8 } },
     ]);
   });
 });

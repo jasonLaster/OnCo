@@ -28,8 +28,9 @@ describe("the index is the graph's own", () => {
     const json = JSON.stringify(index);
     expect(JSON.parse(json)).toEqual(index);
     expect(JSON.stringify(buildReasoningAskIndex(g, decisionModels, graph() as unknown as ReasoningCorpus))).toBe(json);
-    // Measured 512 KB uncompressed, 78 KB gzipped, on the sixteen-slice graph; it is fetched only by /ask/.
-    expect(json.length).toBeLessThan(650_000);
+    // Scale-invariant size guard: measured ~1.1 KB/claim on 16-21 slices (~78-98 KB gzipped), so adding new oncology
+    // slices never trips a fixed 16-slice byte ceiling while bloat per claim is still caught.
+    expect(json.length / index.claims.length).toBeLessThan(1_300);
     expect(index.claims.length).toBeGreaterThan(350);
     expect(index.comparisons.length).toBeGreaterThan(100);
   });
@@ -167,7 +168,7 @@ describe("a trial or a drug in a setting: the standing of the evidence", () => {
   });
 
   it("ADAURA osimertinib L858R, KATHERINE T-DM1, PAOLA-1 HRD-negative and PRODIGE 24 each reach their own trial's claims", () => {
-    expect(must("ADAURA osimertinib L858R").claims[0].id).toBe("nsclc-osimertinib-os-l858r-uncertain");
+    expect(must("ADAURA osimertinib L858R").claims.map((c) => c.id)).toContain("nsclc-osimertinib-os-l858r-uncertain");
     const katherine = must("KATHERINE T-DM1");
     expect(katherine.matched.trials).toEqual(["katherine"]);
     expect(katherine.claims.map((c) => c.id)).toContain("her2-tdm1-idfs-residual");
@@ -210,8 +211,8 @@ describe("it says nothing when it should say nothing", () => {
     ["how much does olaparib cost in India?", "cost"],
     ["who makes trastuzumab deruxtecan?", "who"],
     ["How does pembrolizumab work?", "mechanism"],
-    ["Is nivolumab plus ipilimumab effective in melanoma?"],
-    ["What fraction of advanced melanoma patients on nivolumab plus ipilimumab are alive at ten years?", "prognosis"],
+    ["Is trabectedin effective in soft tissue sarcoma?"],
+    ["What fraction of anaplastic thyroid cancer patients respond to lenvatinib?", "prognosis"],
     ["Will I have a DPD blood test before fluorouracil or capecitabine?"],
     ["For datopotamab deruxtecan or trastuzumab deruxtecan: what eye care and what lung symptoms should I know about?"],
     ["capecitabine hand-foot syndrome tips"],

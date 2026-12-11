@@ -1,6 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { LineageRequest } from "./LineageDrawer";
 // Types only: the builder loads the argument graph, which must never reach the browser (src/lib/client-bundle.test.ts).
 import type { ApiArgument, ApiClaim, ApiClaims, ApiDecision, ApiDowngrade, ApiIndex, ApiOpenQuestion, ApiOption, ApiTier } from "@/lib/reasoning/api-export";
 
@@ -25,6 +27,14 @@ const VERDICT_LABEL: Record<ApiOption["verdict"], string> = {
   supported: "Supported", uncertain: "Uncertain", contested: "Contested", undetermined: "Depends on the person", ineligible: "Not eligible",
 };
 const PAGE = 40;
+
+/** The provenance drawer, loaded only when a reader asks where something comes from. */
+const LineageDrawer = dynamic(() => import("./LineageDrawer").then((m) => m.LineageDrawer), { ssr: false });
+type Trace = (r: LineageRequest) => void;
+
+function TraceButton({ onClick, label = "Where this comes from" }: { onClick: () => void; label?: string }) {
+  return <button type="button" className="text-xs text-muted underline hover:text-foreground" onClick={onClick}>{label}</button>;
+}
 
 const trialUrl = (nct: string) => `https://clinicaltrials.gov/study/${nct}`;
 const pubmedUrl = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
@@ -64,7 +74,7 @@ function Downgrades({ items }: { items: ApiDowngrade[] }) {
   );
 }
 
-function Argument({ a }: { a: ApiArgument }) {
+function Argument({ a, onTrace }: { a: ApiArgument; onTrace: () => void }) {
   return (
     <li className="py-1.5">
       <div className="flex flex-wrap items-baseline gap-2"><TierChip tier={a.tier} /><span className="text-sm">{a.summary}</span></div>
@@ -73,6 +83,7 @@ function Argument({ a }: { a: ApiArgument }) {
         <p className="text-xs mt-1">{a.statement}</p>
         <p className="text-xs text-muted mt-1"><code>{a.claim}</code> · {a.independentCohorts} independent {a.independentCohorts === 1 ? "cohort" : "cohorts"} · {a.openDoubts} open {a.openDoubts === 1 ? "doubt" : "doubts"}</p>
         <div className="mt-1"><Downgrades items={a.downgrades} /></div>
+        <p className="mt-1"><TraceButton onClick={onTrace} label="Follow this claim to its sources" /></p>
       </details>
     </li>
   );
@@ -83,8 +94,9 @@ function Trials({ ids }: { ids: string[] }) {
   return <span className="inline-flex flex-wrap gap-1">{ids.map((n) => <a key={n} href={trialUrl(n)} className="chip chip-ref" rel="noopener noreferrer" target="_blank">{n}</a>)}</span>;
 }
 
-function OptionCard({ o, labels }: { o: ApiOption; labels: Map<string, string> }) {
+function OptionCard({ o, labels, model, trace }: { o: ApiOption; labels: Map<string, string>; model: string; trace: Trace }) {
   const name = (id: string) => labels.get(id) ?? id;
+  const claim = (claimId: string) => () => trace({ kind: "claim", claimId, file: { decision: model } });
   return (
     <li className="card p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -92,13 +104,14 @@ function OptionCard({ o, labels }: { o: ApiOption; labels: Map<string, string> }
         <span className="chip">{VERDICT_LABEL[o.verdict]}</span>
       </div>
       <p className="text-xs text-muted mt-1">Best evidence for: <TierChip tier={o.strongestFor} /> · against: <TierChip tier={o.strongestAgainst} /></p>
+      <p className="mt-1"><TraceButton onClick={() => trace({ kind: "option", modelId: model, optionId: o.id })} label="Trace this option to its sources" /></p>
       {o.missingDimensions.length > 0 && <p className="text-xs text-muted mt-1">Turns on: {o.missingDimensions.join(", ")}</p>}
       <details className="mt-2">
         <summary className="cursor-pointer text-xs text-muted">Who it applies to ({o.appliesTo.length} {o.appliesTo.length === 1 ? "branch" : "branches"})</summary>
         <ul className="text-xs mt-1 space-y-0.5">{o.appliesTo.map((b, i) => <li key={i}><code className="break-words">{b}</code></li>)}</ul>
       </details>
-      {o.argumentsFor.length > 0 && <><h4 className="kicker mt-3">For</h4><ul className="divide-y divide-border">{o.argumentsFor.map((a) => <Argument key={a.claim} a={a} />)}</ul></>}
-      {o.argumentsAgainst.length > 0 && <><h4 className="kicker mt-3">Against</h4><ul className="divide-y divide-border">{o.argumentsAgainst.map((a) => <Argument key={a.claim} a={a} />)}</ul></>}
+      {o.argumentsFor.length > 0 && <><h4 className="kicker mt-3">For</h4><ul className="divide-y divide-border">{o.argumentsFor.map((a) => <Argument key={a.claim} a={a} onTrace={claim(a.claim)} />)}</ul></>}
+      {o.argumentsAgainst.length > 0 && <><h4 className="kicker mt-3">Against</h4><ul className="divide-y divide-border">{o.argumentsAgainst.map((a) => <Argument key={a.claim} a={a} onTrace={claim(a.claim)} />)}</ul></>}
       {o.uncertainties.length > 0 && (
         <><h4 className="kicker mt-3">Not yet answered</h4>
           <ul className="text-sm space-y-1">{o.uncertainties.map((u) => <li key={u.claim}>{u.statement} <Trials ids={u.ongoingTrials} /></li>)}</ul></>
@@ -118,7 +131,7 @@ function OptionCard({ o, labels }: { o: ApiOption; labels: Map<string, string> }
   );
 }
 
-function DecisionView({ d }: { d: ApiDecision }) {
+function DecisionView({ d, trace }: { d: ApiDecision; trace: Trace }) {
   const labels = useMemo(() => new Map(d.options.map((o) => [o.id, o.label])), [d]);
   const byId = useMemo(() => new Map(d.options.map((o) => [o.id, o])), [d]);
   const h2h = d.pairs.filter((p) => p.relation === "head-to-head");
@@ -126,7 +139,7 @@ function DecisionView({ d }: { d: ApiDecision }) {
   return (
     <div className="mt-4 space-y-4">
       <p className="text-sm text-muted">Compared for the decision&apos;s own situation: <code className="break-words">{d.situationText}</code>. An option that depends on the person turns on a detail this situation leaves open.</p>
-      <ol className="grid gap-3 lg:grid-cols-2">{d.ranking.map((id) => byId.get(id)).filter((o): o is ApiOption => !!o).map((o) => <OptionCard key={o.id} o={o} labels={labels} />)}</ol>
+      <ol className="grid gap-3 lg:grid-cols-2">{d.ranking.map((id) => byId.get(id)).filter((o): o is ApiOption => !!o).map((o) => <OptionCard key={o.id} o={o} labels={labels} model={d.id} trace={trace} />)}</ol>
       <div className="card p-4">
         <h3 className="font-medium">Which options can be weighed against each other</h3>
         <p className="text-xs text-muted mt-1">A pair is head-to-head when a claim compares one option with the other. Any other ordering would compare across trials, which is not evidence of a difference.</p>
@@ -160,7 +173,7 @@ function QuestionList({ items }: { items: ApiOpenQuestion[] }) {
   );
 }
 
-function ClaimRow({ c }: { c: ApiClaim }) {
+function ClaimRow({ c, trace }: { c: ApiClaim; trace: Trace }) {
   return (
     <li className="py-2">
       <div className="flex flex-wrap items-baseline gap-2"><TierChip tier={c.tier} /><span className="text-xs text-muted">{c.kind} · {c.cancer}</span>{c.openDefeaters.length > 0 && <span className="chip">{c.openDefeaters.length} open {c.openDefeaters.length === 1 ? "objection" : "objections"}</span>}</div>
@@ -171,12 +184,13 @@ function ClaimRow({ c }: { c: ApiClaim }) {
         <div className="mt-1"><Downgrades items={c.downgrades} /></div>
         {c.citedPmids.length > 0 && <p className="text-xs mt-1 flex flex-wrap gap-1">{c.citedPmids.map((p) => <a key={p} href={pubmedUrl(p)} className="chip chip-ref" rel="noopener noreferrer" target="_blank">PMID {p}</a>)}</p>}
         {c.ongoingTrials.length > 0 && <p className="text-xs mt-1"><Trials ids={c.ongoingTrials} /></p>}
+        <p className="mt-1"><TraceButton onClick={() => trace({ kind: "claim", claimId: c.id, file: { slice: c.slice } })} label="Follow this claim to its sources" /></p>
       </details>
     </li>
   );
 }
 
-function ClaimSearch() {
+function ClaimSearch({ trace }: { trace: Trace }) {
   const [state, load] = useJson<ApiClaims>();
   const [q, setQ] = useState("");
   const [cancer, setCancer] = useState("");
@@ -212,7 +226,7 @@ function ClaimSearch() {
         <label className="text-xs text-muted flex flex-col gap-1">Open objections<select value={open} onChange={(e) => setOpen(e.target.value)} className={field}><option value="">Any</option><option value="yes">Some</option><option value="no">None</option></select></label>
       </div>
       <p className="text-sm text-muted mt-2" aria-live="polite">{hits.length} of {claims.length} claims</p>
-      <ul className="divide-y divide-border">{hits.slice(0, shown).map((c) => <ClaimRow key={c.id} c={c} />)}</ul>
+      <ul className="divide-y divide-border">{hits.slice(0, shown).map((c) => <ClaimRow key={c.id} c={c} trace={trace} />)}</ul>
       {hits.length > shown && <button type="button" className="ctl mt-2" onClick={() => setPaging({ sig, n: shown + PAGE })}>Show {Math.min(PAGE, hits.length - shown)} more</button>}
     </div>
   );
@@ -242,6 +256,7 @@ function QuestionQueue({ cancers }: { cancers: string[] }) {
 export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: string; title: string; cancer: string; options: number }[]; cancers: string[] }) {
   const [state, load] = useJson<ApiDecision>();
   const [chosen, setChosen] = useState("");
+  const [tracing, setTracing] = useState<LineageRequest | null>(null);
   const choose = (id: string) => { setChosen(id); if (id) void load(`decisions/${id}.json`); };
   // A link such as /reasoning/?decision=<id> (from the WebMCP tools) opens that model, deferred so the first render
   // matches the static HTML.
@@ -268,18 +283,19 @@ export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: st
           {state.loading && <p className="text-sm text-muted mt-3">Loading…</p>}
           {state.error && <p className="text-sm text-muted mt-3">{state.error}</p>}
         </div>
-        {state.data && state.data.id === chosen && <DecisionView d={state.data} />}
+        {state.data && state.data.id === chosen && <DecisionView d={state.data} trace={setTracing} />}
       </section>
       <section aria-labelledby="wb-claims">
         <h2 id="wb-claims" className="text-lg font-semibold">Search the claims</h2>
         <p className="text-sm text-muted mt-1">Every structured claim, filtered by cancer, certainty or whether an objection to it is still unanswered.</p>
-        <ClaimSearch />
+        <ClaimSearch trace={setTracing} />
       </section>
       <section aria-labelledby="wb-questions">
         <h2 id="wb-questions" className="text-lg font-semibold">Open questions for one cancer</h2>
         <p className="text-sm text-muted mt-1">The same ranking as above, within the decisions about one cancer.</p>
         <QuestionQueue cancers={cancers} />
       </section>
+      {tracing && <LineageDrawer request={tracing} onClose={() => setTracing(null)} />}
     </div>
   );
 }

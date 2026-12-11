@@ -798,6 +798,28 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }).refine(r => (r.auroc === undefined) !== (r.aurocPercent === undefined), "Give the discrimination as a proportion or a percent, as printed"),
+  /** Agreement between predicted risks and observed outcomes in one model evaluation cohort. */
+  z.strictObject({
+    kind: z.literal("model-calibration"),
+    model: label,
+    predictionTask: label,
+    endpointDefinition: label.optional(),
+    evaluationPopulation: label,
+    evaluationUnit: label,
+    validation: validation.optional(),
+    n: z.number().int().positive().optional(),
+    observedPercent: percent.optional(),
+    meanPredictedPercent: percent.optional(),
+    measures: z.array(z.strictObject({
+      measure: z.enum(["observed-to-expected-ratio", "calibration-in-the-large", "calibration-slope"]),
+      estimate: z.number(),
+      confidenceInterval: numericInterval.optional(),
+    }).refine(m => m.measure !== "observed-to-expected-ratio" || m.estimate >= 0,
+      "An observed-to-expected ratio cannot be negative"))
+      .min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each calibration measure appears once"),
+    source,
+    context: context.optional(),
+  }),
   /**
    * Adverse events by term and grade across groups, read from a safety table. Each count is per group with that
    * group's denominator; a percentage is kept only where the table prints one.

@@ -57,6 +57,7 @@ export type EvalReport = {
 
 const SLICES = [
   { slice: "tnbc-residual", decisionId: "tnbc-residual-adjuvant-decision" },
+  { slice: "metastatic-tnbc", decisionId: "metastatic-tnbc-sequencing-decision" },
   { slice: "her2-residual", decisionId: "her2-residual-adjuvant-decision" },
   { slice: "nsclc-resected", decisionId: "nsclc-resected-adjuvant-decision" },
   { slice: "hr-positive-cdk46", decisionId: "hr-positive-cdk46-adjuvant-decision" },

@@ -181,6 +181,12 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  // Metastatic TNBC. Combined positive score includes immune cells, unlike lung tumour-cell staining.
+  pdl1Cps: ["below-10", "10-or-more"],
+  /** Prior therapy or comorbidity can preclude a checkpoint inhibitor even at high CPS. */
+  checkpointEligibility: ["eligible", "ineligible"],
+  /** Within HER2-negative breast cancer, low means IHC 1+ or IHC 2+ with negative ISH. */
+  her2Expression: ["zero", "low"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

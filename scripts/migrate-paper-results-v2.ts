@@ -2,9 +2,10 @@
  * Converts publication results from schema version 1 (src/lib/paper-result.ts) to the proposed version 2
  * (src/lib/paper-result-v2.ts), and proves nothing was lost.
  *
- * It is a function of its input, so it can be run again whenever src/data/paper-results.json changes:
+ * It is a function of its input, so it can be run again whenever the results change. By default it reads every
+ * results file src/data/paper-results.ts joins; --in reads one file instead:
  *
- *   npx tsx scripts/migrate-paper-results-v2.ts [--in src/data/paper-results.json] [--out <file>] [--json]
+ *   npx tsx scripts/migrate-paper-results-v2.ts [--in <file>] [--out <file>] [--json]
  *
  * It prints, per version 1 kind, how many results converted, how many validate, and every version 1 value it could
  * not find in the version 2 output. With --out it writes the version 2 documents, keyed by PubMed id. It changes
@@ -19,7 +20,7 @@ import { z } from "zod";
 import { PaperResultSchema, type PaperResult } from "../src/lib/paper-result";
 import {
   PaperResultsV2Schema, type Anchor, type Interval, type PaperResultV2, type PaperResultsV2, type Quantity, type Test,
-  CANONICAL_ENDPOINTS, QUANTITY_SCALES,
+  CANONICAL_ENDPOINTS, ENDPOINT_MODIFIERS, QUANTITY_SCALES,
 } from "../src/lib/paper-result-v2";
 
 type V1<K extends PaperResult["kind"]> = Extract<PaperResult, { kind: K }>;
@@ -32,7 +33,24 @@ export interface PaperContext {
   endpoints?: { name: string }[];
   cohorts?: { name: string }[];
   biomarkerDefinitions?: { name: string }[];
+  /** Designed arms from the paper's own record ("paper") and from each linked trial (its id). */
+  arms?: { record: string; name: string; regimen?: { drugId?: string }[] }[];
+  /** Linked trials, so one whose arms no label names can be flagged. */
+  trials?: string[];
 }
+
+/** A name compared loosely enough to ignore typography and nothing else: case, dashes, spaces, a closing full stop. */
+export const sameName = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[‐-―−]/g, "-").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
+/** The words that tell arms apart. "No" stays, because "No bevacizumab" is not "Bevacizumab"; a plural is its singular. */
+const words = (s: string) => new Set(sameName(s).split(/[^a-z0-9]+/)
+  .filter(w => w && !["and", "plus", "with", "the", "of", "alone", "arm", "group", "cohort", "patients"].includes(w))
+  .map(w => w.length > 3 ? w.replace(/s$/, "") : w));
+/** The words two names share, as a share of all the words either uses: "Placebo" and "Placebo plus chemotherapy" share half. */
+const overlap = (a: string, b: string) => {
+  const [x, y] = [words(a), words(b)];
+  const shared = [...x].filter(w => y.has(w)).length;
+  return shared / (new Set([...x, ...y]).size || 1);
+};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Small helpers
@@ -75,8 +93,14 @@ const RELATION: Record<string, Quantity["relation"]> = {
 };
 const relation = (r: string | undefined) => r === undefined ? undefined : RELATION[r];
 
-const ci = (c: { levelPercent?: number; lower: number; upper: number | "not-reached" } | undefined, type: "confidence" | "credible" = "confidence"): Interval | undefined =>
-  c && { type, level: c.levelPercent, lower: c.lower, upper: c.upper };
+type V1Interval = { levelPercent?: number; lower: number | "not-estimable"; upper: number | "not-reached" | "not-estimable" };
+const ci = (c: V1Interval | undefined, type: "confidence" | "credible" = "confidence", scale?: "percent" | "proportion"): Interval | undefined =>
+  c && { type, level: c.levelPercent, lower: c.lower, upper: c.upper, scale };
+/** The single bound of a one-sided interval: the other side was not estimated, so it is not given one. */
+const oneSided = (b: { levelPercent?: number; direction: "lower" | "upper"; value: number } | undefined): Interval | undefined =>
+  b && { type: "confidence", level: b.levelPercent, oneSided: b.direction, [b.direction]: b.value };
+const range = (r: { lower: number; upper: number } | undefined, type: "range" | "iqr" = "range"): Interval | undefined =>
+  r && { type, lower: r.lower, upper: r.upper };
 
 type V1Spread = { type: "sd" | "sem" | "median-absolute-deviation"; value: number } | { type: "iqr" | "range" | "confidence-interval"; lower: number; upper: number };
 const spread = (s: V1Spread | undefined): Interval | undefined => {
@@ -118,15 +142,17 @@ function test(t: V1Hypothesis | undefined): Test | undefined {
     sidedness: t.sidedness,
     testType: t.testType,
     margin: marginQ(),
+    marginScale: t.margin === undefined ? t.marginScale : undefined,
   };
 }
 
 /** Prose, table or figure, read from the location the publication gives. */
-export function anchor(s: { section?: "abstract" | "full-text"; location?: string; text: string }): Anchor {
+export function anchor(s: { section?: "abstract" | "full-text"; location?: string; text: string; url?: string; decimalSeparator?: "," }): Anchor {
   const loc = s.location;
-  if (loc && /\btables?\b/i.test(loc)) return { type: "table", section: s.section, table: loc, text: s.text };
-  if (loc && /\bfig(ure|s|\.)?\b/i.test(loc)) return { type: "figure", section: s.section, figure: loc, text: s.text };
-  return { type: "prose", section: s.section, location: loc, text: s.text };
+  const common = { section: s.section, url: s.url, decimalSeparator: s.decimalSeparator };
+  if (loc && /(^|[^a-z])e?tables?\b/i.test(loc)) return { type: "table", ...common, table: loc, text: s.text };
+  if (loc && /(^|[^a-z])e?fig(ure|ures|s|\.)?\b/i.test(loc)) return { type: "figure", ...common, figure: loc, text: s.text };
+  return { type: "prose", ...common, location: loc, text: s.text };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -184,6 +210,7 @@ class Registries {
   }
 
   build(results: PaperResultV2[], context: PaperContext = {}): Omit<PaperResultsV2, "results"> {
+    const review: NonNullable<PaperResultsV2["review"]> = [];
     const lower = (s: string) => s.toLowerCase().trim();
     const paperEndpoints = new Map((context.endpoints ?? []).map(e => [lower(e.name), e.name]));
     const paperCohorts = new Map((context.cohorts ?? []).map(c => [lower(c.name), c.name]));
@@ -197,18 +224,87 @@ class Registries {
       for (const key of comparedGroups(r)) bases.set(key, (bases.get(key) ?? new Set()).add(r.basis));
     }
     for (const [key, set] of bases) if (set.size === 1) groups[key].basis = [...set][0] as PaperResultsV2["groups"][string]["basis"];
+
+    // Arms: a group is an arm only when its label is the arm's name. Anything else is a question for a reader.
+    const arms = context.arms ?? [];
+    const assigned = Object.entries(groups).filter(([, g]) => g.basis === "assigned-treatment" || g.basis === "assigned-strategy");
+    const armOf = new Map<string, string>();
+    for (const [key, g] of Object.entries(groups)) {
+      const matches = arms.filter(a => sameName(a.name) === sameName(g.label));
+      const records = new Set(matches.map(a => a.record));
+      // The paper's own record wins over a trial's; two trials naming the same arm differently would be a question.
+      const arm = matches.find(a => a.record === "paper") ?? (records.size === 1 ? matches[0] : undefined);
+      if (!arm) continue;
+      g.arm = { record: arm.record, name: arm.name };
+      const drugIds = [...new Set((arm.regimen ?? []).map(r => r.drugId).filter((d): d is string => d !== undefined && d !== null))];
+      if (drugIds.length) g.drugIds = drugIds;
+      armOf.set(key, `${arm.record}\u0000${arm.name}`);
+    }
+    if (assigned.length && !arms.length) review.push({ issue: "arms-not-recorded", keys: assigned.map(([k]) => k).sort() });
+    for (const [key, g] of assigned) {
+      if (g.arm || !arms.length) continue;
+      // Only the closest arms, and only when they share at least half of all the words the two names use.
+      const best = Math.max(0, ...arms.map(a => overlap(a.name, g.label)));
+      const candidates = best >= 0.5 ? arms.filter(a => overlap(a.name, g.label) === best) : [];
+      review.push(clean({ issue: "arm-not-matched" as const, keys: [key], candidates: candidates.length ? [...new Set(candidates.map(a => a.name))] : undefined }));
+      // A label that may be an arm another label already names may be the same group twice.
+      const twins = [...armOf].filter(([, arm]) => candidates.some(a => `${a.record}\u0000${a.name}` === arm)).map(([k]) => k);
+      for (const twin of twins) review.push({ issue: "possibly-same-group", keys: [twin, key].sort() });
+    }
+    for (const trial of context.trials ?? []) {
+      const trialArms = arms.filter(a => a.record === trial);
+      if (trialArms.length && assigned.length && !trialArms.some(a => [...armOf.values()].includes(`${a.record}\u0000${a.name}`))) {
+        review.push({ issue: "trial-arms-unmatched", candidates: [trial] });
+      }
+    }
+    // A paper endpoint is linked by its exact name, or else by its id when it is the paper's only endpoint with that id.
+    const paperByCanonical = new Map<string, string[]>();
+    for (const e of context.endpoints ?? []) {
+      const c = parseEndpoint(e.name).canonical;
+      if (c) paperByCanonical.set(c, [...(paperByCanonical.get(c) ?? []), e.name]);
+    }
     const endpoints: PaperResultsV2["endpoints"] = {};
     for (const [identity, e] of this.endpointEntries) {
-      endpoints[this.endpointKeys.get(identity)!] = clean({
+      const key = this.endpointKeys.get(identity)!;
+      const parsed = parseEndpoint(e.label);
+      const byId = parsed.canonical ? paperByCanonical.get(parsed.canonical) : undefined;
+      endpoints[key] = clean({
         label: e.label, definition: e.definition, type: e.type as PaperResultsV2["endpoints"][string]["type"],
-        canonical: canonicalEndpoint(e.label), paperEndpoint: paperEndpoints.get(lower(e.label)),
+        canonical: parsed.canonical, modifiers: parsed.modifiers, grade: parsed.grade, scope: parsed.scope,
+        paperEndpoint: paperEndpoints.get(lower(e.label)) ?? (byId?.length === 1 ? byId[0] : undefined),
       });
+      if (parsed.mixed) review.push({ issue: "endpoint-label-mixed", keys: [key] });
     }
     const cohorts: PaperResultsV2["cohorts"] = {};
     for (const label of this.cohortLabels) cohorts[this.cohortKeys.get(label)!] = clean({ label, paperCohort: paperCohorts.get(lower(label)) });
     const biomarkers: PaperResultsV2["biomarkers"] = {};
     for (const name of this.biomarkerNames) biomarkers[this.biomarkerKeys.get(name)!] = { name };
-    return { groups, endpoints, cohorts, biomarkers };
+
+    // A stratum's biomarker: only when the label begins with exactly one biomarker's name, as "PD-L1 positive" begins
+    // with "PD-L1". "No ctDNA detected" does not, and is left for a reader.
+    const known = new Map<string, string>();
+    for (const [key, b] of Object.entries(biomarkers)) known.set(sameName(b.name), key);
+    for (const b of context.biomarkerDefinitions ?? []) if (!known.has(sameName(b.name))) known.set(sameName(b.name), "");
+    for (const [key, g] of Object.entries(groups)) {
+      if (g.basis !== "measured-characteristic") continue;
+      const label = sameName(g.label);
+      const hits = [...known.keys()].filter(name => label === name || (label.startsWith(name) && /^[\s+\-:/(≥<>=]/.test(label.slice(name.length))));
+      const longest = hits.sort((a, b) => b.length - a.length)[0];
+      // A shorter name inside the longest ("PD-L1" in "PD-L1 CPS") is the same biomarker read more closely; two unrelated names are ambiguous.
+      if (longest && hits.every(h => longest.startsWith(h))) {
+        let bkey = known.get(longest)!;
+        if (!bkey) {
+          const name = context.biomarkerDefinitions!.find(b => sameName(b.name) === longest)!.name;
+          bkey = Object.hasOwn(biomarkers, slug(name)) ? `${slug(name, 34)}-${hash(name, 5)}` : slug(name);
+          biomarkers[bkey] = { name };
+          known.set(longest, bkey);
+        }
+        g.biomarker = bkey;
+      } else {
+        review.push(clean({ issue: "characteristic-not-linked" as const, keys: [key], candidates: hits.length ? hits : undefined }));
+      }
+    }
+    return clean({ groups, endpoints, cohorts, biomarkers, review: review.length ? review : undefined });
   }
 }
 
@@ -225,32 +321,137 @@ function comparedGroups(r: PaperResultV2): string[] {
   return [...new Set(keys.filter((k): k is string => k !== undefined))];
 }
 
+type Canonical = typeof CANONICAL_ENDPOINTS[number];
+type Modifier = typeof ENDPOINT_MODIFIERS[number];
+export interface ParsedEndpoint { canonical?: Canonical; modifiers?: Modifier[]; grade?: { minimum: number; maximum?: number }; scope?: string; mixed?: true }
+
 /**
- * Endpoints with a fixed meaning. A label counts only when it begins with the endpoint's name, after an optional
- * landmark ("5-year overall survival"), so "Non-pCR" and "Residual disease (non-pCR)" are left without one.
+ * Outcomes by the words that name them. Each must start the label, after any landmark or modifier, so "Non-pCR" and
+ * "Local progression-free survival" are left without an id rather than given a near one. Order matters: the longer
+ * name comes first ("invasive disease-free" before "disease-free").
  */
-const CANONICAL_PATTERNS: [typeof CANONICAL_ENDPOINTS[number], RegExp][] = [
-  ["pcr", /^(pathologic(al)? complete response|pcr)\b/i],
-  ["idfs", /^invasive disease[- ]free survival\b/i],
-  ["ddfs", /^distant disease[- ]free survival\b/i],
-  ["dfs", /^disease[- ]free survival\b/i],
-  ["efs", /^event[- ]free survival\b/i],
-  ["rfs", /^(relapse|recurrence)[- ]free survival\b/i],
-  ["pfs", /^progression[- ]free survival\b/i],
-  ["os", /^overall survival\b/i],
-  ["css", /^cancer[- ]specific survival\b/i],
-  ["orr", /^(objective|overall) response( rate)?\b(?! at day)/i],
-  ["ttp", /^time to progression\b/i],
-  ["dor", /^duration of response\b/i],
-  ["cbr", /^clinical benefit rate\b/i],
+const ENDPOINT_NAMES: [Canonical, RegExp][] = [
+  ["pcr", /^(pathologic(al)? complete (response|remission)|pcr)\b/i],
+  ["mpr", /^(major pathologic(al)? response|mpr)\b/i],
   ["rcb", /^residual cancer burden\b/i],
-  ["dlt", /^dose[- ]limiting toxicit(y|ies)\b/i],
+  ["idfs", /^(invasive disease[- ]free survival|idfs)\b/i],
+  ["ddfs", /^(distant disease[- ]free survival|ddfs)\b/i],
+  ["dfs", /^(disease[- ]free survival|dfs)\b/i],
+  ["efs", /^(event[- ]free survival|efs)\b/i],
+  ["drfs", /^distant (relapse|recurrence)[- ]free survival\b/i],
+  ["lrfs", /^(local|locoregional|loco-regional) (relapse|recurrence)[- ]free survival\b/i],
+  ["bcrfs", /^biochemical (relapse|recurrence|progression)[- ]free survival\b/i],
+  ["rfs", /^((relapse|recurrence)[- ]free survival|rfs)\b/i],
+  ["pfs2", /^(second progression[- ]free survival|progression[- ]free survival 2|progression[- ]free survival (after|on) (the )?next line of therapy|pfs2)\b/i],
+  ["rpfs", /^((radiographic|radiological) progression[- ]free survival|rpfs)\b/i],
+  ["pfs", /^(progression[- ]free survival|pfs)\b/i],
+  ["dmfs", /^distant metastasis[- ]free survival\b/i],
+  ["mfs", /^(metastasis[- ]free survival|mfs)\b/i],
+  ["ffs", /^failure[- ]free survival\b/i],
+  ["css", /^((\w+ )?cancer[- ]specific survival|css)\b/i],
+  ["os", /^(overall survival|os)\b/i],
+  ["ttp", /^time to (disease )?progression\b/i],
+  ["ttr", /^time to (recurrence|relapse)\b/i],
+  ["ttf", /^time to treatment failure\b/i],
+  ["tfst", /^time to first subsequent (anti-?cancer )?(therapy|treatment)\b/i],
+  ["dor", /^duration of (objective )?response\b/i],
+  ["orr", /^((objective|overall) response( rate)?|orr)\b(?! at day)/i],
+  ["bor", /^best overall response\b/i],
+  ["cr", /^complete (response|remission)( rate)?\b/i],
+  ["dcr", /^disease control( rate)?\b/i],
+  ["cbr", /^clinical benefit( rate)?\b/i],
+  // An event counted, not a time to it. "Progression" alone is left out: it means a grade, a stage or a best response as often as an event.
+  ["local-recurrence", /^(local|locoregional|loco-regional) (recurrence|relapse)\b(?!\s+or death)(?![- ]free)/i],
+  ["distant-metastasis", /^distant (metastasis|metastases|recurrence)\b(?!\s+or death)(?![- ]free)/i],
+  ["recurrence", /^((disease|radiologic(al)?) )?(recurrence|relapse)\b(?!\s+or death)(?![- ]free)/i],
+  ["cancer-incidence", /^(\w+ )?cancer incidence\b/i],
+  ["all-cause-mortality", /^(all[- ]cause mortality|deaths? from any cause|mortality from any cause)\b/i],
+  ["cancer-mortality", /^((\w+ )?cancer[- ](specific )?mortality|deaths? (attributed to|from) (\w+ )?cancer)\b/i],
+  ["other-cause-mortality", /^other[- ]cause mortality\b/i],
+  ["dlt", /^(dose[- ]limiting toxicit(y|ies)|dlts?)\b/i],
+  ["ae-discontinuation", /^((treatment )?discontinu(ation|ed)( of (treatment|study (drug|treatment)))?|discontinued (study )?(drug|treatment)) (because of|due to|for) (an? )?(treatment[- ]related |treatment[- ]emergent )?(adverse events?|toxicity)\b/i],
+  ["ae-dose-interruption", /^dose interruptions? (because of|due to|for) (an? )?(treatment[- ]related |treatment[- ]emergent )?adverse events?\b/i],
+  ["ae-dose-reduction", /^dose reductions? (because of|due to|for) (an? )?(treatment[- ]related |treatment[- ]emergent )?adverse events?\b/i],
+  ["adverse-events", /^(adverse events?|aes?|toxicit(y|ies))\b/i],
 ];
-export function canonicalEndpoint(label: string): typeof CANONICAL_ENDPOINTS[number] | undefined {
-  // "Progression-free survival and overall survival" is two endpoints, so neither.
-  if (/\band (overall|progression-free|disease-free|event-free) survival\b/i.test(label)) return undefined;
-  const bare = label.replace(/^\d+-(year|month)\s+/i, "");
-  return CANONICAL_PATTERNS.find(([, re]) => re.test(bare))?.[0];
+
+/** Words before the outcome that qualify it, each with what it means. Read off the front of the label one at a time. */
+const LEADING: [RegExp, (m: RegExpMatchArray, p: ParsedEndpoint) => void][] = [
+  [/^\d+(\.\d+)?[- ](year|month|week|day)s?[- ]/i, () => {}],
+  [/^(one|two|three|four|five|ten)[- ](year|month)[- ]/i, () => {}],
+  [/^confirmed /i, (_, p) => add(p, "confirmed")],
+  [/^investigator[- ](assessed|reported|determined) /i, (_, p) => add(p, "investigator-assessed")],
+  [/^(centrally|independently)[- ]assessed /i, (_, p) => add(p, "centrally-assessed")],
+  [/^restricted mean /i, (_, p) => add(p, "restricted-mean")],
+  [/^(participants|patients) with an? (event: )?/i, () => {}],
+  [/^(any|all)[- ]grade /i, (_, p) => add(p, "any-grade")],
+  [/^any (?=adverse|ae)/i, (_, p) => add(p, "any-grade")],
+  [/^(ctcae|rtog|nci[- ]ctcae)( v?\d(\.\d)?)? /i, () => {}],
+  [/^grade (\d) (?:or|to|-|–) (\d) /i, (m, p) => { p.grade = { minimum: Number(m[1]), maximum: Number(m[2]) }; }],
+  [/^grade (\d)(?: or (?:higher|above|worse|more|greater)|\+| and above) /i, (m, p) => { p.grade = { minimum: Number(m[1]) }; }],
+  [/^grade ?(?:≥|>=) ?(\d) /i, (m, p) => { p.grade = { minimum: Number(m[1]) }; }],
+  [/^grade (\d) /i, (m, p) => { p.grade = { minimum: Number(m[1]), maximum: Number(m[1]) }; }],
+  [/^serious /i, (_, p) => add(p, "serious")],
+  [/^(treatment|drug)[- ]related /i, (_, p) => add(p, "treatment-related")],
+  [/^treatment[- ]emergent /i, (_, p) => add(p, "treatment-emergent")],
+  [/^(potentially )?immune[- ](mediated|related) /i, (_, p) => add(p, "immune-mediated")],
+];
+/** Words after the outcome that qualify it. What is left after these is the scope. */
+const TRAILING: [RegExp, (m: RegExpMatchArray, p: ParsedEndpoint) => void][] = [
+  [/^\s*\((os|pfs|dfs|efs|rfs|idfs|orr|pcr|dor|ttp|rpfs|mfs|aes?)\)/i, () => {}],
+  [/^\s*,? ?(by|per|on|according to) (blinded )?independent (central )?review( committee)?( assessment)?(\s*\(bicr\))?/i, (_, p) => add(p, "centrally-assessed")],
+  [/^\s*,? ?(by|per|on) (bicr|central review|central assessment)/i, (_, p) => add(p, "centrally-assessed")],
+  [/^\s*\(bicr\)/i, (_, p) => add(p, "centrally-assessed")],
+  [/^\s*,? ?(by|per) investigator( assessment| review)?/i, (_, p) => add(p, "investigator-assessed")],
+  [/^\s*,? ?(of )?grade (\d) (?:or|to|-|–) (\d)\b/i, (m, p) => { p.grade = { minimum: Number(m[2]), maximum: Number(m[3]) }; }],
+  [/^\s*,? ?(of )?grade (\d)(?: or (?:higher|above|worse|more|greater)|\+| and above)/i, (m, p) => { p.grade = { minimum: Number(m[2]) }; }],
+  [/^\s*,? ?any cause\b/i, (_, p) => add(p, "any-cause")],
+  [/^\s*,? ?any grade\b/i, (_, p) => add(p, "any-grade")],
+];
+function add(p: ParsedEndpoint, m: Modifier) {
+  if (!(p.modifiers ??= []).includes(m)) p.modifiers.push(m);
+}
+const ADVERSE = new Set<Canonical>(["adverse-events", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction"]);
+
+/**
+ * Reads an endpoint label into its outcome, the modifiers it prints, and the slice of the outcome it is about. A label
+ * that names two outcomes ("Progression-free survival and overall survival") is `mixed` and gets no id.
+ */
+export function parseEndpoint(label: string): ParsedEndpoint {
+  const p: ParsedEndpoint = {};
+  let rest = label.normalize("NFKC").replace(/[‐-―−]/g, "-").trim();
+  for (let again = true; again;) {
+    again = false;
+    for (const [re, apply] of LEADING) {
+      const m = rest.match(re);
+      if (m) { apply(m, p); rest = rest.slice(m[0].length); again = true; }
+    }
+  }
+  const hit = ENDPOINT_NAMES.find(([, re]) => re.test(rest));
+  if (!hit) return {};
+  const [canonical, re] = hit;
+  rest = rest.slice(rest.match(re)![0].length);
+  for (let again = true; again;) {
+    again = false;
+    for (const [tre, apply] of TRAILING) {
+      const m = rest.match(tre);
+      if (m) { apply(m, p); rest = rest.slice(m[0].length); again = true; }
+    }
+  }
+  // A second outcome after "and" or "or" makes the label two endpoints, so it is neither.
+  const second = rest.match(/^\s*(,\s*)?(and|or|\/)\s+(.*)$/i);
+  if (second && parseEndpoint(second[3]).canonical) return { mixed: true };
+  // "Recurrence or incompletely resected disease" is a composite of the outcome and something else, so it is not the outcome.
+  if (/^\s*,?\s*or\s/i.test(rest)) return {};
+  // Grades and attributions belong to adverse events; on any other outcome they mean the label was misread.
+  if (!ADVERSE.has(canonical) && (p.grade || p.modifiers?.some(m => ["any-grade", "serious", "treatment-related", "treatment-emergent", "immune-mediated"].includes(m)))) return {};
+  const scope = rest.replace(/^[\s,:;–-]+/, "").replace(/\s+$/, "");
+  return clean({ canonical, modifiers: p.modifiers, grade: p.grade, scope: scope || undefined });
+}
+
+/** The canonical id alone, for callers that need only which outcome a label names. */
+export function canonicalEndpoint(label: string): Canonical | undefined {
+  return parseEndpoint(label).canonical;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -259,7 +460,8 @@ export function canonicalEndpoint(label: string): typeof CANONICAL_ENDPOINTS[num
 type Clinical = V1<"observed-proportion"> | V1<"reported-percentage"> | V1<"model-estimated-proportion"> | V1<"landmark-rate">
   | V1<"median-time-to-event"> | V1<"relative-effect"> | V1<"comparison-test"> | V1<"interaction-test"> | V1<"continuous-summary">
   | V1<"categorical-distribution"> | V1<"dose-escalation"> | V1<"score-difference"> | V1<"duration-bound"> | V1<"event-count">
-  | V1<"relative-change"> | V1<"stated-comparison"> | V1<"effect-modification-claim">;
+  | V1<"relative-change"> | V1<"stated-comparison"> | V1<"effect-modification-claim"> | V1<"restricted-mean-time"> | V1<"standardised-ratio">
+  | V1<"incidence-rate"> | V1<"number-needed">;
 type V1Model = NonNullable<V1<"relative-effect">["model"]>;
 
 /** The fields every kind shares, from whichever of them this version 1 result carries. */
@@ -295,6 +497,7 @@ function common(r: PaperResult, reg: Registries) {
     maturity: a.maturity,
     multiplicity: a.multiplicity,
     missingData: a.missingData,
+    patientReported: a.patientReported,
     ccAdjustment,
     comparisonContext,
     intervention: a.intervention?.map(i => ({ ...i, group: reg.group(i.group) })),
@@ -362,8 +565,11 @@ const percentQ = (value: number | "not-estimable" | undefined, ...ivs: (Interval
   if (value === undefined && !iv) return undefined;
   return value === "not-estimable" ? { scale: "percent", printed: "not-estimable", intervals: iv } : { scale: "percent", value, intervals: iv };
 };
-const difference = (d: { percentagePoints?: number; confidenceInterval?: V1<"observed-proportion">["groups"][number]["confidenceInterval"] } | undefined) =>
-  d && { value: { scale: "percentage-points" as const, value: d.percentagePoints, intervals: intervals(ci(d.confidenceInterval)) } };
+const difference = (d: V1<"observed-proportion">["difference"]) =>
+  d && { value: { scale: "percentage-points" as const, value: d.percentagePoints, intervals: intervals(ci(d.confidenceInterval), oneSided(d.confidenceBound)) } };
+/** A rate printed as a percent or as a proportion, with its interval on whichever scale the bounds were printed. */
+const rateQ = (percent: number | "not-estimable" | undefined, proportion: number | undefined, c: V1Interval | undefined): Quantity | undefined =>
+  proportion !== undefined ? { scale: "proportion", value: proportion, intervals: intervals(ci(c)) } : percentQ(percent, ci(c));
 
 /** A pharmacokinetic parameter as an estimate's statistic; "other" and "time-course" are named for their kind. */
 const PK_STATISTIC = (p: V1<"pharmacokinetics">["parameter"]) =>
@@ -403,8 +609,9 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
       case "landmark-rate":
         return {
           kind: "estimate", statistic: "landmark-rate", ...c, endpoint: clinicalEndpoint(r),
-          timing: r.landmark === "time-not-stated" ? { timeNotStated: true } : { time: { scale: r.landmark.unit, value: r.landmark.value } },
-          estimates: r.groups.map(x => ({ group: g(x.group), n: x.n, value: percentQ(x.percent, ci(x.confidenceInterval)) })),
+          timing: r.landmark === "time-not-stated" ? { timeNotStated: true } : { time: { scale: r.landmark.unit, value: r.landmark.value }, timeScale: r.timeScale },
+          estimand: r.estimand, competingRisks: r.competingRisks,
+          estimates: r.groups.map(x => ({ group: g(x.group), n: x.n, value: rateQ(x.percent, x.proportion, x.confidenceInterval) })),
           difference: difference(r.difference),
         };
       case "median-time-to-event":
@@ -413,8 +620,8 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           estimates: r.groups.map(x => ({
             group: g(x.group), n: x.n,
             value: {
-              scale: r.unit, ...(x.median === "not-reached" ? { printed: "not-reached" as const } : { value: x.median }),
-              intervals: intervals(ci(x.confidenceInterval), x.range && { type: "range", lower: x.range.lower, upper: x.range.upper }),
+              scale: r.unit, ...(typeof x.median === "number" ? { value: x.median } : { printed: x.median }),
+              intervals: intervals(ci(x.confidenceInterval), range(x.range), range(x.interquartileRange, "iqr")),
             },
           })),
         };
@@ -435,6 +642,36 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           difference: diff,
         };
       }
+      case "restricted-mean-time":
+        return {
+          kind: "estimate", statistic: "restricted-mean-time", ...c, endpoint: clinicalEndpoint(r),
+          timing: { time: { scale: r.restriction.unit, value: r.restriction.value } },
+          estimates: r.groups.map(x => ({ group: g(x.group), n: x.n, value: { scale: r.meanUnit ?? r.restriction.unit, value: x.mean, intervals: intervals(ci(x.confidenceInterval)) } })),
+          difference: r.difference && { value: { scale: r.meanUnit ?? r.restriction.unit, value: r.difference.value, intervals: intervals(ci(r.difference.confidenceInterval)) } },
+        };
+      case "incidence-rate":
+        return {
+          kind: "estimate", statistic: "incidence-rate", ...c, endpoint: clinicalEndpoint(r), perPersonYears: r.perPersonYears,
+          estimates: r.groups.map(x => ({
+            group: g(x.group), count: x.events, personYears: x.personYears,
+            value: { scale: "measure", unit: `per ${r.perPersonYears} person-years`, value: x.rate, intervals: intervals(ci(x.confidenceInterval)) },
+          })),
+        };
+      case "standardised-ratio":
+        return {
+          kind: "contrast", statistic: r.measure === "mortality" ? "standardised-mortality-ratio" : "standardised-incidence-ratio", ...c,
+          endpoint: clinicalEndpoint(r), referencePopulation: r.referencePopulation, standardisedOn: r.standardisationVariables,
+          expectedEvents: r.expectedEvents, personYears: r.personYears,
+          estimate: { scale: "ratio", value: r.estimate, intervals: intervals(ci(r.confidenceInterval)) },
+        };
+      case "number-needed":
+        return {
+          kind: "contrast", statistic: "number-needed", ...c, endpoint: clinicalEndpoint(r), action: r.action,
+          group: g(r.group), reference: g(r.referenceGroup), method: r.method, eventsPrevented: r.eventsPrevented,
+          timing: r.horizon && { time: { scale: r.horizon.unit, value: r.horizon.value } },
+          sizes: r.denominators?.map(d => ({ group: g(d.group)!, n: d.n })),
+          estimate: { scale: "count", value: r.estimate, intervals: intervals(ci(r.confidenceInterval)) },
+        };
       case "event-count":
         return { kind: "estimate", statistic: "event-count", ...c, endpoint: clinicalEndpoint(r), estimates: r.groups.map(x => ({ group: g(x.group), count: x.events })) };
       case "duration-bound":
@@ -474,7 +711,7 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           kind: "contrast", statistic: r.measure, ...c, endpoint: clinicalEndpoint(r),
           group: g(r.group), reference: r.referenceGroup === "not-stated" ? "not-stated" : g(r.referenceGroup), perUnit: r.perUnit,
           statedDirection: r.direction, adjustment: adjustment(r.adjustment, r.model, ccAdjustment),
-          estimate: { scale: "ratio", value: r.estimate, intervals: intervals(ci(r.confidenceInterval), ci(r.credibleInterval, "credible")) },
+          estimate: { scale: "ratio", value: r.estimate, intervals: intervals(ci(r.confidenceInterval), oneSided(r.confidenceBound), ci(r.credibleInterval, "credible")) },
           posterior: r.posteriorProbability && { statement: r.posteriorProbability.statement, probability: probabilityQ(r.posteriorProbability.probability)! },
         };
       case "score-difference":
@@ -489,7 +726,15 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           adjustment: adjustment(undefined, r.model, ccAdjustment),
         };
       case "relative-change":
-        if (r.direction === "ratio") throw new Error("A relative change with direction ratio");
+        // "2.9:1 in favour of PSMA PET/CT" is a ratio printed as such: a fold change on the ratio scale.
+        if (r.direction === "ratio") {
+          if (r.scale !== "fold-change") throw new Error("A ratio printed as a percent change");
+          return {
+            kind: "contrast", statistic: "fold-change", ...c, endpoint: clinicalEndpoint(r), measure: r.measure,
+            timing: r.timepoint === undefined ? undefined : { label: r.timepoint }, group: g(r.group), reference: g(r.comparator),
+            estimate: { scale: "ratio", value: r.value, relation: relation(r.relation), intervals: intervals(ci(r.confidenceInterval)) },
+          };
+        }
         return {
           kind: "contrast", statistic: r.scale, ...c, endpoint: clinicalEndpoint(r), measure: r.measure,
           timing: r.timepoint === undefined ? undefined : { label: r.timepoint }, group: g(r.group), reference: g(r.comparator),
@@ -518,24 +763,35 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           indexTest: r.test, threshold: r.threshold, development: r.development && developmentOf(r.development), counts: r.counts,
           measures: r.measures.map(m => ({
             measure: m.measure, count: m.numerator, n: m.denominator,
-            value: { scale: m.percent !== undefined ? "percent" as const : "proportion" as const, value: m.percent ?? m.proportion, intervals: intervals(ci(m.confidenceInterval)) },
+            value: {
+              scale: m.proportion !== undefined ? "proportion" as const : "percent" as const, value: m.percent ?? m.proportion,
+              intervals: intervals(range(m.percentRange), ci(m.confidenceInterval), ci(m.confidenceIntervalProportion, "confidence", "proportion")),
+            },
           })),
         };
       case "model-discrimination":
         return {
           kind: "agreement", statistic: r.metric, ...c, endpoint: reg.endpoint(r.predictionTask, r.endpointDefinition),
           cohort: reg.cohort(r.evaluationPopulation), model: r.model, evaluationUnit: r.evaluationUnit, n: r.n,
-          value: { scale: r.auroc !== undefined ? "proportion" : "percent", value: r.auroc ?? r.aurocPercent, intervals: intervals(ci(r.confidenceInterval)) },
+          value: { scale: r.aurocPercent !== undefined ? "percent" : "proportion", value: r.auroc ?? r.aurocPercent ?? r.auprc, intervals: intervals(ci(r.confidenceInterval)) },
           timing: r.horizon && { time: { scale: r.horizon.unit, value: r.horizon.value } },
           development: r.development && developmentOf(r.development), decisionCurve: r.decisionCurve,
         };
+      case "model-calibration":
+        return {
+          kind: "agreement", statistic: "calibration", ...c, endpoint: reg.endpoint(r.predictionTask, r.endpointDefinition),
+          cohort: reg.cohort(r.evaluationPopulation), model: r.model, evaluationUnit: r.evaluationUnit, validation: r.validation, n: r.n,
+          observed: r.observedPercent === undefined ? undefined : { scale: "percent", value: r.observedPercent },
+          meanPredicted: r.meanPredictedPercent === undefined ? undefined : { scale: "percent", value: r.meanPredictedPercent },
+          measures: r.measures.map(m => ({ measure: m.measure, value: { scale: "measure" as const, value: m.estimate, intervals: intervals(ci(m.confidenceInterval)) } })),
+        };
       case "adverse-event-table":
         return {
-          kind: "table", statistic: "adverse-events", ...c, gradingSystem: r.gradingSystem,
+          kind: "table", statistic: "adverse-events", ...c, gradingSystem: r.gradingSystem, attribution: r.attribution, leadingTo: r.leadingTo,
           groups: r.groups.map(x => ({ group: g(x.group)!, n: x.denominator })),
           rows: r.events.map(e => ({
             label: e.term, grade: e.adverseEventGrade,
-            cells: e.counts.map(x => ({ group: g(x.group), count: x.n, value: x.percent === undefined ? undefined : { scale: "percent" as const, value: x.percent } })),
+            cells: e.counts.map(x => ({ group: g(x.group), count: x.n, value: x.percent === undefined ? undefined : { scale: "percent" as const, value: x.percent }, exposureRate: x.exposureRate })),
           })),
         };
       case "categorical-distribution":
@@ -712,6 +968,8 @@ export function v1Leaves(r: PaperResult): Json[] {
       const renamed = RENAMED[`${typeof v}:${v}`];
       // A pharmacokinetic estimate's "other" or "time-course" parameter becomes its statistic, prefixed.
       if (key === "parameter" && r.kind === "pharmacokinetics" && !r.timeCourse && (v === "other" || v === "time-course")) out.push(`pharmacokinetic-${v}`);
+      // A standardised ratio's measure ("mortality", "incidence") becomes its statistic.
+      else if (key === "measure" && r.kind === "standardised-ratio") out.push(`standardised-${v}-ratio`);
       else out.push(renamed !== undefined ? renamed : v as Json);
     }
   };
@@ -753,15 +1011,60 @@ export function uncovered(r: PaperResult, v2: PaperResultV2, doc: Omit<PaperResu
   return missing;
 }
 
-export interface KindReport { kind: string; v2: string; results: number; converted: number; valid: number; uncoveredValues: number; problems: string[] }
-export interface MigrationReport { papers: number; results: number; byKind: KindReport[]; invalidPapers: string[]; registries: Record<string, number> }
+/**
+ * Every number in a result with the group it sits under: the label of the nearest enclosing object that names a group,
+ * or "" for a number that belongs to no group. A subgroup names the stratum a whole result is confined to, not a group
+ * a number belongs to, so it is not counted. `label` turns a version 2 key back into its label.
+ */
+function placedNumbers(r: unknown, label: (key: string) => string = k => k): string[] {
+  const out: string[] = [];
+  const walk = (v: unknown, group: string, key?: string) => {
+    if (key === "source" || key === "context" || key === "conflict" || key === "sourceConflict") return;
+    if (typeof v === "number") out.push(`${group}\u0000${v}`);
+    else if (Array.isArray(v)) v.forEach(x => walk(x, group));
+    else if (v && typeof v === "object") {
+      const own = (v as { group?: unknown }).group;
+      const here = typeof own === "string" && key !== "subgroup" ? label(own) : group;
+      for (const [k, x] of Object.entries(v)) walk(x, here, k);
+    }
+  };
+  walk(r, "");
+  return out.sort();
+}
+
+/**
+ * The version 1 numbers that version 2 puts under a different group, or under none. Coverage proves every value
+ * arrived; this proves each number arrived under the group it was reported for.
+ */
+export function misplaced(r: PaperResult, v2: PaperResultV2, doc: Omit<PaperResultsV2, "results">): string[] {
+  const have = new Map<string, number>();
+  for (const p of placedNumbers(v2, k => doc.groups[k]?.label ?? k)) have.set(p, (have.get(p) ?? 0) + 1);
+  const out: string[] = [];
+  for (const p of placedNumbers(r)) {
+    const n = have.get(p) ?? 0;
+    if (n > 0) have.set(p, n - 1);
+    else out.push(p.replace("\u0000", ": "));
+  }
+  return out;
+}
+
+export interface KindReport { kind: string; v2: string; results: number; converted: number; valid: number; uncoveredValues: number; misplacedNumbers: number; problems: string[] }
+export interface MigrationReport {
+  papers: number; results: number; byKind: KindReport[]; invalidPapers: string[]; registries: Record<string, number>;
+  /** How many of each review issue the papers raise. */
+  review: Record<string, number>;
+}
 
 /** Migrates every paper and checks every result: it converts, the paper validates, and no version 1 value is missing. */
 export function migrateAll(input: Record<string, unknown[]>, contexts: Record<string, PaperContext> = {}): { output: Record<string, PaperResultsV2>; report: MigrationReport } {
   const output: Record<string, PaperResultsV2> = {};
   const byKind = new Map<string, KindReport>();
   const invalidPapers: string[] = [];
-  const registries = { groups: 0, endpoints: 0, cohorts: 0, biomarkers: 0, canonicalEndpoints: 0, linkedPaperEndpoints: 0, groupsWithBasis: 0 };
+  const registries = {
+    groups: 0, groupsWithBasis: 0, assignedGroups: 0, groupsOnArms: 0, groupsWithDrugs: 0, measuredGroups: 0, groupsWithBiomarker: 0,
+    endpoints: 0, canonicalEndpoints: 0, linkedPaperEndpoints: 0, cohorts: 0, biomarkers: 0,
+  };
+  const review: Record<string, number> = {};
   let total = 0;
   for (const [pmid, raw] of Object.entries(input)) {
     const results = z.array(PaperResultSchema).parse(raw);
@@ -783,10 +1086,17 @@ export function migrateAll(input: Record<string, unknown[]>, contexts: Record<st
     registries.biomarkers += Object.keys(doc.biomarkers).length;
     registries.canonicalEndpoints += Object.values(doc.endpoints).filter(e => e.canonical).length;
     registries.linkedPaperEndpoints += Object.values(doc.endpoints).filter(e => e.paperEndpoint).length;
-    registries.groupsWithBasis += Object.values(doc.groups).filter(g => g.basis).length;
+    const gs = Object.values(doc.groups);
+    registries.groupsWithBasis += gs.filter(g => g.basis).length;
+    registries.assignedGroups += gs.filter(g => g.basis === "assigned-treatment" || g.basis === "assigned-strategy").length;
+    registries.groupsOnArms += gs.filter(g => g.arm).length;
+    registries.groupsWithDrugs += gs.filter(g => g.drugIds).length;
+    registries.measuredGroups += gs.filter(g => g.basis === "measured-characteristic").length;
+    registries.groupsWithBiomarker += gs.filter(g => g.biomarker).length;
+    for (const item of doc.review ?? []) review[item.issue] = (review[item.issue] ?? 0) + 1;
     results.forEach((r, i) => {
       const v2 = doc.results[i];
-      const k = byKind.get(r.kind) ?? { kind: r.kind, v2: `${v2.kind}`, results: 0, converted: 0, valid: 0, uncoveredValues: 0, problems: [] };
+      const k = byKind.get(r.kind) ?? { kind: r.kind, v2: `${v2.kind}`, results: 0, converted: 0, valid: 0, uncoveredValues: 0, misplacedNumbers: 0, problems: [] };
       if (!k.v2.split(", ").includes(v2.kind)) k.v2 += `, ${v2.kind}`;
       k.results++;
       k.converted++;
@@ -794,35 +1104,69 @@ export function migrateAll(input: Record<string, unknown[]>, contexts: Record<st
       const missing = uncovered(r, v2, doc);
       k.uncoveredValues += missing.length;
       if (missing.length) k.problems.push(`${pmid} ${v2.id}: not carried ${missing.map(m => JSON.stringify(m)).join(", ")}`);
+      const moved = misplaced(r, v2, doc);
+      k.misplacedNumbers += moved.length;
+      if (moved.length) k.problems.push(`${pmid} ${v2.id}: under another group ${moved.join("; ")}`);
       byKind.set(r.kind, k);
     });
   }
-  return { output, report: { papers: Object.keys(input).length, results: total, byKind: [...byKind.values()].sort((a, b) => b.results - a.results), invalidPapers, registries } };
+  return { output, report: { papers: Object.keys(input).length, results: total, byKind: [...byKind.values()].sort((a, b) => b.results - a.results), invalidPapers, registries, review } };
 }
 
 /** Paper records from the corpus, for linking registries to what the paper itself lists. */
 export async function paperContexts(): Promise<Record<string, PaperContext>> {
   const { graph } = await import("../src/lib/graph");
   const out: Record<string, PaperContext> = {};
-  for (const p of graph().kind("paper") as unknown as (PaperContext & { pmid?: string; pubmedIndex?: { pmid: string } })[]) {
+  type PaperRecord = Omit<PaperContext, "arms"> & {
+    pmid?: string; pubmedIndex?: { pmid: string }; trials?: string[];
+    studyDesign?: { arms?: { name: string; regimen?: { drugId?: string }[] }[] };
+  };
+  for (const p of graph().kind("paper") as unknown as PaperRecord[]) {
     const pmid = p.pmid ?? p.pubmedIndex?.pmid;
-    if (pmid) out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions };
+    if (!pmid) continue;
+    const arms: NonNullable<PaperContext["arms"]> = (p.studyDesign?.arms ?? []).map(a => ({ record: "paper", name: a.name, regimen: a.regimen }));
+    for (const trialId of p.trials ?? []) {
+      for (const a of (graph().get(trialId) as { arms?: { name: string; regimen?: { drugId?: string }[] }[] } | undefined)?.arms ?? []) {
+        arms.push({ record: trialId, name: a.name, regimen: a.regimen });
+      }
+    }
+    out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions, arms, trials: p.trials };
+  }
+  return out;
+}
+
+/** The results files src/data/paper-results.ts joins, read from its imports so the two cannot drift apart. */
+export function resultFiles(): string[] {
+  const source = fs.readFileSync("src/data/paper-results.ts", "utf8");
+  return [...source.matchAll(/^import \w+ from "\.\/([\w.-]+\.json)";$/gm)].map(m => `src/data/${m[1]}`);
+}
+
+/** Every paper's raw version 1 results, from all the results files. A PubMed id in two files is an error, as it is there. */
+export function readAllResults(files = resultFiles()): Record<string, unknown[]> {
+  const out: Record<string, unknown[]> = {};
+  for (const file of files) {
+    for (const [pmid, results] of Object.entries(JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown[]>)) {
+      if (Object.hasOwn(out, pmid)) throw new Error(`Results for ${pmid} are in two files`);
+      out[pmid] = results;
+    }
   }
   return out;
 }
 
 async function main() {
   const arg = (name: string) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : undefined; };
-  const input = JSON.parse(fs.readFileSync(arg("--in") ?? "src/data/paper-results.json", "utf8"));
+  const input = arg("--in") ? JSON.parse(fs.readFileSync(arg("--in")!, "utf8")) : readAllResults();
   const { output, report } = migrateAll(input, await paperContexts());
   if (arg("--out")) fs.writeFileSync(arg("--out")!, JSON.stringify(output, null, 2) + "\n");
   if (process.argv.includes("--json")) { console.log(JSON.stringify(report, null, 2)); return; }
   console.log(`${report.results} results in ${report.papers} papers\n`);
-  console.log("v1 kind".padEnd(28) + "v2 kind".padEnd(12) + "results  converted  valid  values not carried");
+  console.log("v1 kind".padEnd(28) + "v2 kind".padEnd(20) + "results  converted  valid  not carried  under another group");
   for (const k of report.byKind) {
-    console.log(k.kind.padEnd(28) + k.v2.padEnd(12) + String(k.results).padStart(7) + String(k.converted).padStart(11) + String(k.valid).padStart(7) + String(k.uncoveredValues).padStart(21));
+    console.log(k.kind.padEnd(28) + k.v2.padEnd(20) + String(k.results).padStart(7) + String(k.converted).padStart(11) + String(k.valid).padStart(7)
+      + String(k.uncoveredValues).padStart(13) + String(k.misplacedNumbers).padStart(21));
   }
   console.log(`\nRegistries: ${JSON.stringify(report.registries)}`);
+  console.log(`For review: ${JSON.stringify(report.review)}`);
   const problems = report.byKind.flatMap(k => k.problems);
   if (problems.length) console.log(`\nNot carried:\n${problems.join("\n")}`);
   if (report.invalidPapers.length) console.log(`\nInvalid:\n${report.invalidPapers.join("\n")}`);

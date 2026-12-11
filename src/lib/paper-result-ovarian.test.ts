@@ -46,6 +46,16 @@ describe("what the ovarian full texts added to the result and study types", () =
     expect(ninja.studyDesign?.eligibility?.priorTreatmentCriteria?.map(c => c.requirement)).toContain("excluded");
   });
 
+  it("keeps a five-year horizon beside means printed in months, without converting either", () => {
+    // ICON7 restricts at 5 years and prints the means in months.
+    const rm = of("26115797", "restricted-mean-time").find(r => r.restriction.unit === "years")!;
+    expect(rm).toMatchObject({ restriction: { value: 5 }, meanUnit: "months" });
+    expect(rm.groups.every(g => g.mean > rm.restriction.value)).toBe(true);
+    // In one unit, a mean longer than the horizon is still refused.
+    expect(PaperResultSchema.safeParse({ ...rm, meanUnit: undefined }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...rm, meanUnit: "years" }).success).toBe(false);
+  });
+
   it("does not give MIRASOL an overall progression-free hazard ratio the paper does not print", () => {
     const pfs = of("38055253", "relative-effect").filter(r => r.endpoint === "Progression-free survival by investigator" && !r.subgroup);
     expect(pfs).toEqual([]);

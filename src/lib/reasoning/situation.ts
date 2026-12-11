@@ -181,6 +181,11 @@ export const DIMENSIONS = {
   /** The aid combines vessel and nerve invasion. A positive answer does not identify which was present. */
   gallbladderInvasion: ["present", "absent", "unknown"],
   gallbladderSpill: ["intact", "bag", "perforated", "unknown"],
+  // CE.6 used 65 for eligibility. Fitness is a separate clinical assessment.
+  mgmtMethylation: ["methylated", "unmethylated", "indeterminate"],
+  gbmAgeGroup: ["under-65", "65-or-older"],
+  /** EF-14 randomised only after chemoradiation, excluding progressive disease. */
+  gbmSetting: ["initial", "maintenance-without-progression"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;

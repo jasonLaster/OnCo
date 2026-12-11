@@ -1,0 +1,138 @@
+[
+  {
+    "id": "gbm-stupp",
+    "description": "EORTC-NCIC histologically confirmed glioblastoma, age 18 to 70 by protocol (NCT00006353). The registry lists 575 enrolled. Both publications count 573 randomised. No IDH restriction in the protocol.",
+    "n": 573,
+    "trial": "eortc-26981"
+  },
+  {
+    "id": "gbm-hegi",
+    "description": "Patients with assessable MGMT promoter status in the EORTC-NCIC tissue study.",
+    "n": 206,
+    "containedIn": "gbm-stupp"
+  },
+  {
+    "id": "gbm-hegi-m",
+    "description": "Hegi, methylated MGMT promoter (Figure 2).",
+    "n": 92,
+    "containedIn": "gbm-hegi"
+  },
+  {
+    "id": "gbm-hegi-u",
+    "description": "Hegi, unmethylated MGMT promoter (Figure 2).",
+    "n": 114,
+    "containedIn": "gbm-hegi"
+  },
+  {
+    "id": "gbm-perry",
+    "description": "CE.6, age 65 or older. NCT00482677 required ECOG 0 to 2 and unsuitability for conventional six-week chemoradiation.",
+    "n": 562,
+    "trial": "cctg-ce6"
+  },
+  {
+    "id": "gbm-perry-m",
+    "description": "CE.6, methylated MGMT promoter.",
+    "n": 165,
+    "containedIn": "gbm-perry-tested"
+  },
+  {
+    "id": "gbm-perry-u",
+    "description": "CE.6, unmethylated MGMT promoter.",
+    "n": 189,
+    "containedIn": "gbm-perry-tested"
+  },
+  {
+    "id": "gbm-perry-tested",
+    "description": "CE.6 interaction by MGMT status in the two reported biomarker groups.",
+    "containedIn": "gbm-perry"
+  },
+  {
+    "id": "gbm-noa",
+    "description": "NOA-08, age over 65, Karnofsky score at least 60, glioblastoma or anaplastic astrocytoma. Of 412 enrolled, 373 started treatment. Both clocks start at surgery (NCT01502241).",
+    "n": 373,
+    "trial": "noa-08"
+  },
+  {
+    "id": "gbm-noa-tested",
+    "description": "NOA-08 with MGMT testing.",
+    "n": 209,
+    "containedIn": "gbm-noa"
+  },
+  {
+    "id": "gbm-noa-m",
+    "description": "NOA-08 with methylated MGMT promoter.",
+    "n": 73,
+    "containedIn": "gbm-noa-tested"
+  },
+  {
+    "id": "gbm-noa-u",
+    "description": "NOA-08 with unmethylated MGMT promoter.",
+    "containedIn": "gbm-noa-tested"
+  },
+  {
+    "id": "gbm-nordic",
+    "description": "Nordic trial (ISRCTN81470623), age 60 or older by abstract methods. Randomisation included both two-arm and three-arm allocations.",
+    "n": 342
+  },
+  {
+    "id": "gbm-nordic-short",
+    "description": "Nordic comparison of temozolomide with short-course radiation across both randomisation schemes.",
+    "n": 242,
+    "containedIn": "gbm-nordic"
+  },
+  {
+    "id": "gbm-nordic-tmz",
+    "description": "Nordic temozolomide arm with MGMT results.",
+    "containedIn": "gbm-nordic-short"
+  },
+  {
+    "id": "gbm-nordic-rt",
+    "description": "Nordic radiation recipients with MGMT results. The abstract gives no split by radiation schedule.",
+    "containedIn": "gbm-nordic"
+  },
+  {
+    "id": "gbm-ef",
+    "description": "EF-14 after chemoradiation, without progression and with Karnofsky score at least 70 (NCT00916409).",
+    "n": 695,
+    "trial": "ef-14"
+  },
+  {
+    "id": "gbm-ef-skin",
+    "description": "EF-14 safety comparison. The abstract does not specify the skin assessment denominators.",
+    "containedIn": "gbm-ef"
+  },
+  {
+    "id": "gbm-ceteg",
+    "description": "CeTeG/NOA-09 (NCT01149109), age 18 to 70, Karnofsky score at least 70, MGMT methylated.",
+    "n": 141
+  },
+  {
+    "id": "gbm-ceteg-treated",
+    "description": "CeTeG modified intention to treat, patients starting assigned chemotherapy.",
+    "n": 129,
+    "containedIn": "gbm-ceteg"
+  },
+  {
+    "id": "gbm-ava",
+    "description": "AVAglio, supratentorial glioblastoma, 458 and 463 assigned. Clocks from NCT00943826.",
+    "n": 921,
+    "trial": "avaglio"
+  },
+  {
+    "id": "gbm-rtog",
+    "description": "RTOG 0825 (NCT00884741), final analysis from 637 randomised (Gilbert et al., Results).",
+    "n": 621
+  },
+  {
+    "id": "gbm-cm498",
+    "description": "CheckMate 498, MGMT unmethylated (NCT02617589).",
+    "n": 560,
+    "trial": "checkmate-498"
+  },
+  {
+    "id": "gbm-cm548",
+    "description": "CheckMate 548, all randomised, including indeterminate MGMT (NCT02667587).",
+    "n": 716,
+    "trial": "checkmate-548"
+  }
+]

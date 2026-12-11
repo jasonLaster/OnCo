@@ -1,13 +1,27 @@
 # The weekly gap fill
 
-`.github/workflows/fill-gaps.yml` drafts records for gaps in the corpus once a week and opens one pull request for a
-person to read. The owner added the `ANTHROPIC_API_KEY` secret on 10 November 2026 and said on 16 November "turn on
-the weekly gap fill automation". It never merges, ships or deploys.
+`.github/workflows/fill-gaps.yml` drafts records for gaps in the corpus once a week and opens one pull request. The
+owner added the `ANTHROPIC_API_KEY` secret on 10 November 2026 and said on 16 November "turn on the weekly gap fill
+automation".
+
+On 7 December 2026 the owner said: "i want the auto prs eg like landmark paper watch to go in automatically if they
+are systems i built". Since then the pull request is merged by the run that opened it when the gates passed, and left
+open with the label `needs-review` when one failed. No person has read a merged record against its source: the gates
+prove shape, links, tone and budgets, not a figure. Set the repository variable `BOT_AUTOMERGE_PAUSED` to `true`
+(`gh variable set BOT_AUTOMERGE_PAUSED --body true`) to have these pull requests, and the weekly re-check's and the
+landmark watch's, wait for a person again. Nothing here ships or deploys: merged records go live at the next ship.
+
+The same file runs a second task, `papers`, on Mondays at 09:17 UTC. `landmark-papers.yml` lists the week's new
+papers in the leading journals two hours earlier and merges that list; the papers task reads it, writes a paper record
+from the abstract of each research paper worth one, adds the result to the trial and drug records it reports, and
+opens its own pull request on `bot/landmark-records`. Both tasks use the same three jobs, the same tools, the same
+allow-list of hosts and the same path filter.
 
 ## What it does
 
 It runs on Thursdays at 04:23 UTC, the morning after the universe refresh, and by hand from the Actions tab or with
-`gh workflow run fill-gaps.yml` (inputs: `max_items`, 1 to 15, default 10; `model`). It does nothing, and spends
+`gh workflow run fill-gaps.yml` (inputs: `task`, gaps or papers; `max_items`, 1 to 25, default 10 for gaps and 20 for
+papers; `model`). It does nothing, and spends
 nothing, when the standing issue "Freshness: stale sources and companies to add" is closed, or while the pull request
 from the last run is still open.
 
@@ -18,7 +32,7 @@ write to the repository.
 |---|---|---|---|---|
 | `fill` | yes | no | no | Claude Code reads the issue and the gap audit, reads primary sources, and drafts records under `src/data`. |
 | `check` | no | yes | no | Applies the patch, checks the change class (`scripts/change-class.ts`), runs the same gates as CI. |
-| `propose` | no | no | yes | Applies the same patch and opens a pull request labelled `needs-review`, `gap-fill` and `automated`. |
+| `propose` | no | no | yes | Applies the same patch, opens a pull request labelled `gap-fill` (or `landmark-papers`) and `automated`, and merges it when the gates passed. |
 
 A data file here is TypeScript, and the gates import it. So running a gate over files the model has just written is
 running the model's code. That is why the model cannot run the gates itself, and why they run in a job that has no
@@ -96,7 +110,9 @@ Any one of these:
   `gh variable set FILL_GAPS_PAUSED --body true`). All three jobs are skipped until it is removed or set to anything
   else (`gh variable delete FILL_GAPS_PAUSED`);
 - `gh workflow disable fill-gaps.yml`, and `gh workflow enable fill-gaps.yml` to resume;
-- leave the open gap-fill pull request unmerged: no new run starts while it is open.
+- leave an open pull request of that task unmerged: no new run of the task starts while it is open.
+
+To keep the runs and stop only the merging, set `BOT_AUTOMERGE_PAUSED` to `true`.
 
 To stop a run in progress: `gh run list --workflow fill-gaps.yml`, then `gh run cancel <id>`.
 

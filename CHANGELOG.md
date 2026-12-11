@@ -6,7 +6,181 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 10 December 2026
+- Faster deploys
+- chore: refresh institution research output from OpenAlex (#564)
+- chore: draft change proposals that need review (#562)
+- chore: EU regional rows read from the EMA register pages (#561)
+
+### 9 December 2026
+- Faster deploys: the similar-records step runs four times faster with identical output, the checks run side by side, and the live check asks every 10 seconds
+- Clarida Foundation
+- Clarida Foundation, a Denver nonprofit planning patient-centred cancer treatment and an open data commons
+- Rare disease pages read in order: understand it, care, life, research
+- Rare disease pages show warning signs, check-ups and treatments
+- Rare disease pages read in order: understand it, care, life, research, with plainer section titles
+- Rare disease pages show warning signs, check-ups and treatments, and no longer claim no doctor has read them
+- chore: check regional approvals against the EMA register (#560)
+- chore: refresh universe lists (NCI drugs and types, NCI centres, OECI, NHS alliances, NLM journals, OpenAlex, KEGG, ChEMBL, ClinicalTrials.gov, FDA OCE) (#559)
+- chore: draft change proposals that need review (#558)
+- chore: EU regional rows read from the EMA register pages (#557)
+
+### 8 December 2026
+- CellGemma, a weekly watch for new AI models, and a first rare disease page written by the new pipeline
+- A pipeline that writes a rare disease page from published sources and checks every statement against them
+- Rare disease pages: open studies, hospitals, family and genetics, living with it, and how we got here
+- CellGemma is in, and a weekly watch now looks for AI models OnCo does not hold
+- Rare disease pages in depth: warning signs, check-ups, treatments, trials and questions to ask
+- Check-up tables on the rare disease pages name their source once
+- Rare disease pages in depth: what needs help now, what happens by age, check-ups, treatments, trials and questions to ask
+- Tuberous sclerosis complex in depth, and two companies: Humane Genomics and Genomic Expression
+- Rare disease records have a tag page that says what they are
+- Tuberous sclerosis pages: cancer questions keep their cancer answers, and the birth figure uses its published correction
+- Tuberous sclerosis complex: treatments, trials, clinics and charities
+- How tuberous sclerosis complex is treated: the mTOR inhibitors, the seizure medicines, the operations, the trials, the registries and the two patient organisations
+- Tuberous sclerosis complex: genetics, diagnosis and the brain
+- Rare diseases, a first test: CLOVES syndrome and tuberous sclerosis complex
+- Tuberous sclerosis complex: how it is diagnosed, how it is inherited, and what it does to the brain
+- Tuberous sclerosis complex outside the brain: the kidney, lung, heart, skin, eye, teeth, liver, pancreas and bone, with the 2021 international surveillance schedule organ by organ
+- The KP-001 trial is no longer linked to a gene its registry entry does not name
+- Humane Genomics is making a virus for hepatoblastoma, not liver cancer in adults, and two companies behind RNA cancer tests and viral manufacturing are now on the map
+- CLOVES syndrome: what it is, how it is found, its risks, its medicines and its trials, each with its source
+- Rare diseases: a test page that gathers everything linked to one condition
+- Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources (#555)
+- chore: draft change proposals that need review (#554)
+- chore: EU regional rows read from the EMA register pages (#553)
+
+### 7 December 2026
+- Nineteen papers from this week's leading journals, written by the weekly run from their abstracts and linked from the trials and drugs they report
+- This week's new papers are linked from the trials, drugs and cancers they report, and one link pointed at a record that does not exist
+- New paper records from this week's leading journals, written from their abstracts
+- chore: propose this week's landmark oncology papers for review (#548)
+- The weekly re-check, the gap fill and the landmark-paper watch now merge their own pull requests when the gates pass
+- chore: weekly fact check, audit, and provenance refresh (#551)
+- chore: render this week's issue to public/newsletter/ (#550)
+- chore: refresh public/votes.json from Discussions reactions (#549)
+- chore: refresh trial counts from ClinicalTrials.gov (#547)
+
+### 6 December 2026
+- Trial summaries tied to the group they measured, and approval cards linked only to the cancer the approval covers
+- Eighteen new landmark papers, with results added to the trials and drugs they report
+- Two new paper entries tidied: a shorter summary and a link the trial's text did not support removed
+- Weekly re-check: stopped and completed trials stated as such, a new label use, and newly approved companion tests
+- Trial site lists kept in step with the registry reading they were built from
+- Landmark-paper watch of 23 to 30 November: eighteen papers become records, among them the lidERA trial of giredestrant after breast cancer surgery, the final survival results of TRITON3, the negative NRG-LU002 trial of local treatment in lung cancer with limited spread, and a pooled analysis of hormone drugs for advanced prostate cancer by age, with each result carried to the trial and drug records it bears on
+- Weekly upkeep: new logos and molecule structures, trial names, and four diffuse midline glioma trials no longer filed under glioblastoma
+- Sudan: links to the 2023 ecancer editorial on the collapse of cancer services now use the DOI that resolves
+- Obinutuzumab: the US label of November 2026 adds primary membranous nephropathy to its uses outside cancer
+- Trials the registry has closed now say so: two stopped early with their stated reasons and posted results, eight held-back statuses applied with their sentences
+- Gap-fill records read against their sources: bimiralisib links to thymic tumours only
+- Weekly upkeep corrected: four wrong trial acronyms and four diffuse midline glioma trials wrongly filed under glioblastoma removed, with the rules that produced them
+- Re-apply the reviewed FDA notice links to the newer snapshot
+- chore: draft change proposals that need review (#546)
+- chore: EU regional rows read from the EMA register pages (#545)
+
+### 5 December 2026
+- chore: draft change proposals that need review (#544)
+- chore: EU regional rows read from the EMA register pages (#543)
+
+### 4 December 2026
+- chore: draft change proposals that need review (#542)
+- chore: EU regional rows read from the EMA register pages (#541)
+
+### 3 December 2026
+- chore: refresh institution research output from OpenAlex (#540)
+- chore: EU regional rows read from the EMA register pages (#539)
+
+### 2 December 2026
+- Numenos added: an AI company predicting which patients benefit from a new medicine
+- chore: refresh universe lists (NCI drugs and types, NCI centres, OECI, NHS alliances, NLM journals, OpenAlex, KEGG, ChEMBL, ClinicalTrials.gov, FDA OCE) (#538)
+- chore: check regional approvals against the EMA register (#537)
+- chore: refresh FDA approvals feed (OCE notifications, openFDA drugsfda) (#536)
+- chore: draft change proposals that need review (#535)
+- chore: EU regional rows read from the EMA register pages (#534)
+
+### 1 December 2026
+- Lazarys added: a Massachusetts startup designing combined immune medicines with AI
+- Sharing image redrawn: the logo, the headline and one line, with nothing overlapping
+- Country menu: search for any country and go to its page
+- Country menu: a search box that goes to any country's page, with a link to the full list
+- Ship chain: renew the Vercel login before the deploy, since a lapsed login is what the refused deploys had in common
+- Cancer pages: the titles How it is found and How it is staged keep their line, with the sources under them
+- Cancer pages: a section title keeps its line when the sources beside it are long, and the sources go under it
+- chore: monthly identifier enrichment (HGNC, Wikidata) (#533)
+- chore: weekly maintenance (logos, structures, trial links, acronyms, orphan links)
+- Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources
+- chore: refresh HTA decisions and survival snapshots (#530)
+- chore: draft change proposals that need review (#529)
+- chore: EU regional rows read from the EMA register pages (#528)
+
+### 30 November 2026
+- Ship chain: a refused deploy keeps its log, so the reason for the refusal can be read after the retry
+- DIPG deep dive: the full account of diffuse intrinsic pontine glioma, from diagnosis and biology to every trial, country and family decision
+- Open drug engine: a link to one stopped reason jumps straight to it
+- Ask: a scan the question names by its abbreviation in capitals comes first
+- Three ONC201 trials give the sponsor's own reason for stopping
+- Open drug engine: the Stopped, and why list shows 30 reasons and loads the rest when asked
+- Tag pages for the DIPG deep dive say what the two tags hold
+- DIPG: the ACTION trial does not take tumours centred in the pons, and the page no longer offers it to children with DIPG
+- The UK GD2 CAR-T trial linked to the hospital that runs it
+- Two plain-language trial lines shortened
+- Diffuse intrinsic pontine glioma: seven sold-treatment records given a drawing, two stopped trials described as stopped in plain language, and one dead reference dropped from a treatment row
+- Two people records linked to the pages that support them
+- Diffuse intrinsic pontine glioma: eleven paper records completed from their full abstracts, and unsupported firsts removed from people records
+- Diffuse intrinsic pontine glioma: the six facets linked to one another
+- Diffuse intrinsic pontine glioma: registry facts corrected on six trial and drug records, and the warning cards on the page limited to what applies
+- Dordaviprone: plain-language lines and translations brought into line with the FDA label, and the NCI summary linked at its current address
+- Diffuse intrinsic pontine glioma: the ACTION trial excludes tumours of the pons, and every page that mentions it now says so
+- Dordaviprone: Japan's approval of 16 September 2026 added to the regional row, and the UK row says what was searched and found
+- Diffuse midline glioma and DIPG: access country by country, the trial consortia, registries, centres and investigators
+- DIPG: the family's side. Decisions, questions, same-day signs, the first sixty days, and living with the illness
+- DIPG: seven graded records for treatments sold to families, each with what has and has not been published
+- Diffuse intrinsic pontine glioma, treatment: what is given and what the evidence for it is
+- Diffuse intrinsic pontine glioma, the evidence: 48 trials written from their registry entries and published abstracts, 165 registry-only trials from a full ClinicalTrials.gov census, 108 papers, a roadmap and six open questions
+- The biology of diffuse midline glioma, read against its primary sources
+- Diffuse intrinsic pontine glioma: one link to the NCI summary, at its current address
+- Diffuse midline glioma family: the taxonomy decision written down, and five corrections to the earlier record logged
+- Diffuse intrinsic pontine glioma: the page rewritten from its sources, with separate pages for thalamic and spinal cord diffuse midline glioma
+- Right to Thrive Health added: a new US company offering to help patients reach individualised therapies, described from its own site with what the site does not say
+- Glyphic Biotechnologies added: a Berkeley research-tools company developing single-molecule protein sequencing, described from its own site
+- chore: weekly fact check, audit, and provenance refresh (#526)
+- chore: render this week's issue to public/newsletter/ (#525)
+- chore: refresh public/votes.json from Discussions reactions (#524)
+- chore: propose this week's landmark oncology papers for review
+- chore: refresh trial counts from ClinicalTrials.gov (#522)
+- chore: draft change proposals that need review (#521)
+- chore: EU regional rows read from the EMA register pages (#520)
+
+### 29 November 2026
+- chore: draft change proposals that need review (#519)
+- chore: EU regional rows read from the EMA register pages (#518)
+
+### 28 November 2026
+- chore: draft change proposals that need review (#517)
+- chore: EU regional rows read from the EMA register pages (#516)
+
+### 27 November 2026
+- Correct NIAGARA and EV-304 treatment sequencing in MIBC (#515)
+- Correct AZUR-1 interim outcomes and ATOMIC treatment sequence (#514)
+- Correct US Nelkarmi approval scope on NSCLC pages (#512)
+- chore: draft change proposals that need review (#506)
+- chore: EU regional rows read from the EMA register pages (#510)
+
+### 26 November 2026
+- Keep reviewed FDA approval links scoped to each indication
+- Correct Ekitna approval and post-imatinib GIST records (#511)
+- Make label disclosures large enough for touch
+- chore: draft records for gaps in the freshness issue, for review
+- chore: refresh institution research output from OpenAlex (#507)
+- chore: EU regional rows read from the EMA register pages (#505)
+
 ### 25 November 2026
+- Keep the metastatic TNBC summary within the readability limit
+- Explain the endpoint cohort used in evidence scoring
+- Cancel deferred search when the palette is closed
+- Correct trial outcome summaries and separate drug label requirements
+- Correct giredestrant approval in breast cancer summary (#504)
+- Complete oncology screening of the Elicit pharma market map (#503)
 - Weekly re-check acted on: 133 registry, FDA and EMA findings corrected, among them a selinexor lymphoma trial shown as active after it was stopped, and trial site lists rebuilt from a fresh registry reading
 - Two plain-language trial sentences shortened to fit the 200-character line after their status clause changed
 - Seven landmark papers of the week with their trials, and the weekly maintenance: 47 logos, six molecule structures and trial acronyms, each checked; seven wrong logos and one wrong structure left out

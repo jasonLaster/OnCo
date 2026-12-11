@@ -42,6 +42,7 @@ export const NO_DESCRIPTION = "No description yet";
  * records have in common), not from any outside meaning. Tags absent here read "No description yet" on their page.
  */
 export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  "rare-disease": "Records about rare diseases that share their biology with cancer, starting with tuberous sclerosis complex and CLOVES syndrome.",
   survivorship: "Records about life after cancer treatment: late effects, the checks that find them, and what helps recovery.",
   precision: "Records where care is limited by how precise it is: how precise a test, a beam, a margin or a dose is today, what limits it, and what more precision would buy a patient.",
   protocol: "Care protocols: how a part of cancer care is done, step by step, with the source behind each step, or a note where no source states it.",
@@ -54,6 +55,7 @@ export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
   "tnbc-evidence": "Papers, roadmap and ideas added by the September 2026 triple-negative breast cancer deep dive, each checked against Europe PMC or ClinicalTrials.gov on the date recorded.",
   "colorectal-evidence": "Papers, roadmap and ideas added by the September 2026 colorectal cancer deep dive, each checked against Europe PMC or ClinicalTrials.gov on the date recorded.",
   "lymphoma-evidence": "Trials, papers, roadmap and ideas added by the autumn 2026 lymphoma deep dive, each resolved against Europe PMC or ClinicalTrials.gov on the date recorded.",
+  "dipg-evidence": "Trials, papers, a roadmap and ideas added by the November 2026 diffuse intrinsic pontine glioma deep dive, with one glossary term that lists every trial, each resolved against Europe PMC or a trial registry on the date recorded.",
   pipeline: "Trials and products still moving through development for a cancer: recruiting, active or recently completed studies and the drugs they test.",
   leadership: "People who lead a cancer centre, department, programme or society, as recorded on their record.",
   "clinician-scientist": "People who both treat patients and run research programmes.",
@@ -76,6 +78,7 @@ export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
   "colorectal-deep-dive": "Registry-only phase 2 and 3 trials that name colorectal, colon or rectal cancer in their title or conditions, recorded from ClinicalTrials.gov during the colorectal cancer deep dive of September 2026; registry facts only, no outcomes.",
   "pancreatic-deep-dive": "Registry-only phase 2 and 3 trials that name pancreatic cancer in their title or conditions, recorded from ClinicalTrials.gov during the pancreatic cancer deep dive of September 2026; registry facts only, no outcomes.",
   "tnbc-deep-dive": "Registry-only phase 2 and 3 trials that name triple-negative breast cancer in their title or conditions, recorded from ClinicalTrials.gov during the triple-negative breast cancer deep dive.",
+  "dipg-deep-dive": "Records from the diffuse intrinsic pontine glioma deep dive of November 2026: the cancer page with its thalamic and spinal sibling pages, the glossary terms they share, and registry-only trials of any phase whose ClinicalTrials.gov entry names the tumour as a group the trial treats; registry facts only, no outcomes.",
   gi: "Records covering the cancers of the digestive tract: oesophagus, stomach, pancreas, liver and bile ducts, small bowel, colon, rectum, anus and appendix, most of them added by the gastrointestinal deep dives.",
   mechanism: "Pathways and ideas that explain how a cancer process works rather than a single product.",
   paediatric: "Cancers, trials, people and institutions concerned with cancer in children and young people.",

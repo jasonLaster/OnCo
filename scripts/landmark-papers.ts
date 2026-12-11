@@ -22,8 +22,9 @@
  *     OnCo holds (cancers, drugs, targets, trials, technologies, biomarkers, pathways named in the title or abstract),
  *     early citations; no abstract yet costs points, a review costs points.
  *  5. The best are written as proposed paper records: the linking fields filled from the matches, the abstract quoted
- *     as published, and the prose fields (tldr, summary, findings, whatItMeans, caveats) left for the person who reads
- *     the paper. Nothing is written under src/data, and the workflow never merges its pull request.
+ *     as published, and the prose fields (tldr, summary, findings, whatItMeans, caveats) left for whoever writes
+ *     the record. Nothing is written under src/data. The workflow merges the list, and the papers task of
+ *     .github/workflows/fill-gaps.yml writes the records from it (the owner's word of 7 December 2026).
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

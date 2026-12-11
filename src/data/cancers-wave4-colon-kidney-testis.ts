@@ -93,7 +93,7 @@ const testis = (x: Sub & { parent: string }): CancerInput => ({ kind: "cancer", 
 
 export const cancersWave4ColonKidneyTestis: CancerInput[] = linkSiblings([
   // ---------------- Colon ----------------
-  colon({ id: "colon-cancer", name: "Colon cancer (adenocarcinoma of the colon)", wikipedia: W("Colorectal_cancer"),
+  colon({ id: "colon-cancer", keyPapers: ["paper-bertillot-colon-cancer-architecture-heterogeneity-nature-2026", "paper-dias-costa-vitamin-d-colon-cancer-cancer-discov-2026"], name: "Colon cancer (adenocarcinoma of the colon)", wikipedia: W("Colorectal_cancer"),
     aka: ["Colon cancer", "Colonic adenocarcinoma", "Cancer of the colon", "Right-sided and left-sided colon cancer", "Rectal vs colon (different local therapy)"],
     burden: "GLOBOCAN reports the colon and the rectum separately as well as together: 1,206,011 new colon cancers within 2,041,007 new colorectal cancers in its 2024 estimates (IARC fact sheets), so most colorectal cancers arise in the colon. In the Munich registry, diagnoses 1998 to 2012, 34 percent of ordinary adenocarcinomas were in the proximal colon (J Cancer Res Clin Oncol 2016).",
     tldr: "Colon cancer is bowel cancer arising in the large bowel above the rectum. It shares its biology with colorectal cancer but is treated differently from rectal cancer: surgery comes first, usually without radiotherapy, chemotherapy afterwards is decided by stage, with a blood test for leftover tumour DNA under study, and the side the tumour started on changes which drugs work once it has spread.",

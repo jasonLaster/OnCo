@@ -113,7 +113,7 @@ export const prostateSubtypes: CancerInput[] = [
     links: [{ label: "Wikipedia", url: W("Biochemical_recurrence") }, { label: "NCCN Guidelines: Prostate Cancer", url: "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1459" }] },
 
   { id: "prostate-mhspc", related: ["prostate-mcrpc", "prostate-nmcrpc", "prostate-bcr", "prostate-high-risk"], kind: "cancer", trials: ["aranote", "enzamet", "nct02489318", "hero"], name: "Metastatic hormone-sensitive prostate cancer", group: "genitourinary", parent: "prostate", asOf, tags, wikipedia: W("Prostate_cancer#Metastatic_disease"),
-    keyPapers: ["paper-stampede-abiraterone-nejm-2017", "paper-latitude-nejm-2017", "paper-arasens-nejm-2022", "paper-chaarted-nejm-2015"],
+    keyPapers: ["paper-stampede-abiraterone-nejm-2017", "paper-latitude-nejm-2017", "paper-arasens-nejm-2022", "paper-chaarted-nejm-2015", "paper-stopcap-arpi-mhspc-ipd-meta-analysis-lancet-2026"],
     aka: ["mHSPC", "Metastatic castration-sensitive prostate cancer", "mCSPC", "De novo metastatic prostate cancer", "Hormone-naive metastatic prostate cancer"],
     burden: "About 9 percent of prostate cancers in the US SEER registries are metastatic at diagnosis, with a five-year relative survival of 40.1 percent (2016 to 2022); in the CHAARTED trial median survival was 47.2 months on hormone therapy alone and 57.6 months with docetaxel added.",
     tldr: "Metastatic hormone-sensitive prostate cancer is disease that has spread but still responds to lowering testosterone. Hormone therapy alone is no longer enough: adding an androgen receptor inhibitor, and docetaxel for high-volume disease, lengthens life.",

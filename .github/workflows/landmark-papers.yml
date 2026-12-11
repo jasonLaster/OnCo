@@ -17,8 +17,13 @@ concurrency:
 # New oncology papers in the top journals, proposed as paper records (owner ask of 1 November 2026: "map new cancer
 # research as it is published"). scripts/landmark-papers.ts reads Crossref, Europe PMC and PubMed, drops what the corpus
 # already holds by DOI or PubMed id, scores the rest and writes docs/proposals/landmark-papers.{md,json}. Nothing under
-# src/data is written. The pull request is labelled needs-review and is NEVER merged by this workflow: a person reads
-# each abstract and writes the records they choose, with the prose taken from the abstract only.
+# src/data is written here.
+#
+# The owner said on 7 December 2026: "i want the auto prs eg like landmark paper watch to go in automatically if they
+# are systems i built". So this workflow merges its own pull request, which carries the two proposal files and nothing
+# else, and two hours later the papers task of fill-gaps.yml (Mondays 09:17 UTC) reads that list, writes the paper
+# records from the abstracts and merges them when the gates pass. Set the repository variable BOT_AUTOMERGE_PAUSED to
+# true to have both wait for a person.
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -35,18 +40,24 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh label create needs-review --color D93F0B --description "A person must check this before it lands" --force || true
           gh label create landmark-papers --color 5319E7 --description "Proposed paper records from the weekly landmark watch" --force || true
       - uses: peter-evans/create-pull-request@v7
+        id: cpr
         with:
           branch: bot/landmark-papers
-          title: "Landmark-paper watch: proposed paper records for review"
-          commit-message: "chore: propose this week's landmark oncology papers for review"
+          add-paths: |
+            docs/proposals/landmark-papers.md
+            docs/proposals/landmark-papers.json
+          title: "Landmark-paper watch: this week's proposed paper records"
+          commit-message: "chore: list this week's landmark oncology papers for the record-writing run"
           body: |
             Drafted by `scripts/landmark-papers.ts`: oncology papers registered in the last seven days in the top journals (Nature, Science, Cell, NEJM, The Lancet, JAMA, BMJ, Lancet Oncology, Nature Medicine, Nature Cancer, Cancer Cell, Cancer Discovery, JCO, JAMA Oncology, Annals of Oncology, Blood and a few more), not already in OnCo by DOI or PubMed id, ranked by journal, trial results, early citations and the records OnCo holds that they name.
 
-            Read `docs/proposals/landmark-papers.md`. Each entry has the abstract as published, a suggested id, a guessed paper type and the record ids it would link to (name matches: check each). For a paper worth a record, write it in a `src/data/papers-*.ts` file with tldr, summary, findings, whatItMeans and caveats taken from the abstract only, push it to this branch or open your own, and merge by hand. Close the pull request otherwise.
-
-            This pull request is never merged automatically.
-          labels: needs-review, landmark-papers, automated
+            The list is `docs/proposals/landmark-papers.md`. Each entry has the abstract as published, a suggested id, a guessed paper type and the record ids it would link to (name matches, often wrong). This pull request carries those two files only and is merged by the run that opened it. The papers task of `fill-gaps.yml` then writes the records from the abstracts in a pull request of its own, merged when the gates pass.
+          labels: landmark-papers, automated
           delete-branch: true
+      - name: Merge the list (two proposal files, no data)
+        if: steps.cpr.outputs.pull-request-number != '' && vars.BOT_AUTOMERGE_PAUSED != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge --squash --delete-branch "${{ steps.cpr.outputs.pull-request-number }}" || echo "merge deferred, the pull request stays open for a person"

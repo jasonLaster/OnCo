@@ -412,6 +412,8 @@ S["thermal-ablation"] = () => {
   return m;
 };
 S["litt"] = () => { const m = S["thermal-ablation"](); m.labels = m.labels?.map((l) => l.text.startsWith("RF") ? { ...l, text: "Laser fibre (MRI-thermometry guided)" } : l); return m; };
+// Convection-enhanced delivery: the same probe-in-tumour geometry, relabelled. A cannula, not a heat source.
+S["convection-enhanced-delivery"] = () => { const m = S["thermal-ablation"](); m.labels = m.labels?.map((l) => l.text.startsWith("RF") ? { ...l, text: "Infusion cannula (placed under MRI guidance)" } : l.text.startsWith("Ablation") ? { ...l, text: "Infused drug spreading between the cells" } : l); return m; };
 S["irreversible-electroporation"] = () => {
   const m = empty();
   add(m, ellipsoid(1.4, 0.9, 0.9, 4, 12, "soft"));
@@ -579,8 +581,10 @@ import { breastResidualSubclonesSchematicAliases } from "./schematic-aliases/bre
 import { machineSchematicAliases3 } from "./schematic-aliases/machines-wave3";
 import { devicesGapsSchematicAliases } from "./schematic-aliases/devices-gaps-2026-11";
 import { complementaryGapsSchematicAliases } from "./schematic-aliases/complementary-gaps-2026-11";
+import { dipgSoldTreatmentSchematicAliases } from "./schematic-aliases/dipg-sold-treatments";
 
 export const SCHEMATIC_ALIAS: Record<string, string> = {
+  cellgemma: "c2s-scale",
   "stride-dna-break-detection": "wes-wgs",
   "gallbladder-cancer-surgery": "robotic-surgery",
   // Clonality testing is multiplex PCR or targeted sequencing of the immunoglobulin and T-cell receptor loci, so it
@@ -613,6 +617,7 @@ export const SCHEMATIC_ALIAS: Record<string, string> = {
   ...precisionDosingSchematicAliases,
   ...prometheusGapsSchematicAliases,
   ...complementaryGapsSchematicAliases,
+  ...dipgSoldTreatmentSchematicAliases,
   ...breastResidualSubclonesSchematicAliases,
   ...machineSchematicAliases3,
   ...devicesGapsSchematicAliases,

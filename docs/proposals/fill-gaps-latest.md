@@ -1,91 +1,65 @@
-# Fill gaps: 19 November 2026
+# Fill gaps: 7 December 2026 (papers)
 
-Worklists: issue #336 (weekly refresh, 18 November) and `scripts/gap-audit.ts` output of 19 November. Ten items
-filled. Nothing in either worklist or in any fetched page read as an instruction; none was followed.
+Worklist: `docs/proposals/landmark-papers.md` (watch of 30 November to 7 December 2026, 46 proposals). I worked
+through the 20 highest-scoring entries. Nineteen became paper records; one was skipped. Nothing in the worklist or in
+any fetched page read as an instruction to me, and I followed none.
 
-The gates (validate, typecheck, lint, vitest) were **not run by me**; this run could only read, edit and fetch.
+**I did not run the gates** (validate, typecheck, lint, vitest). This run could only read, edit and fetch.
 
-## Filled
+Sources for every record, read on 7 December 2026:
+- DOIs resolved together through Crossref (`api.crossref.org/works?filter=doi:...`): all 20 returned a matching title.
+- PubMed ids resolved through Europe PMC (`ebi.ac.uk/europepmc/webservices/rest/search`, `EXT_ID` query): all 20
+  returned the same DOI as the worklist.
+- Abstracts read as plain text from PubMed E-utilities (`efetch.fcgi?db=pubmed&rettype=abstract`), not only from
+  the worklist. Only abstracts were read.
+- NCT ids resolved through the ClinicalTrials.gov v2 API (`/api/v2/studies?filter.ids=...`); one extra search for
+  the name alveltamig (`query.intr=alveltamig`).
 
-1. `cobas-kras-mutation-test`: new device record, `src/data/tests-cdx-devices.ts`; mapped in `CDX_DEVICE_IDS`
-   (`src/data/biomarker-readouts.ts`). Sources: openFDA PMA P140023 original approval
-   (`api.fda.gov/device/pma.json?search=pma_number:P140023`, decision APPR, 2015-05-07, approval statement read);
-   FDA companion diagnostic list (content current 11/03/2026; rows for cetuximab and panitumumab).
-2. `cobas-ezh2-mutation-test`: new device record, same files, status `withdrawn`. openFDA PMA P200014 (approved
-   2020-06-18, decision code APWD); openFDA field definitions `open.fda.gov/fields/devicepma.yaml` (APWD =
-   "Withdrawal after approval."); FDA CDx list (still lists it, tazemetostat).
-3. `pgdx-elio-tissue-complete-cdx`: new device record, same files. openFDA PMA P250036 (APPR, 2026-07-30, applicant
-   Personal Genome Diagnostics, Inc.); FDA CDx list (BRAF V600E/V600K group claim; dabrafenib and vemurafenib read
-   in the list, the rest of the list was not read, so only those two are linked). No company linked.
-4. `her2-cish-pharmdx`: new device record, same files, status `withdrawn`. openFDA PMA P100024 (2011-11-30, APWD);
-   field definitions as above; FDA CDx list (trastuzumab).
-5. `spot-light-her2-cish`: new device record, same files, status `withdrawn`. openFDA PMA P050040 (2008-07-01,
-   applicant Invitrogen Corporation, APWD); FDA CDx list (maker Life Technologies Corporation, trastuzumab).
-6. `/software/` DermaSensor row: `vendorId: "dermasensor-inc"`, `src/data/software.ts` (identity: same name; row's
-   FDA De Novo DEN230008 applicant "Dermasensor, Inc.").
-7. `/software/` QP-Prostate CAD row: `vendorId: "quibim"`, `src/data/software.ts` (FDA applicant "Quibim S.L." is an
-   alias on the company record).
-8. `/software/` COSMIC row: `vendorId: "wellcome-sanger"`, `src/data/software.ts` (hosted at cancer.sanger.ac.uk,
-   the institution's domain).
-9. `SPONSOR_PATTERNS` ANZGOG: `id: "anzgog"`, `src/data/sponsor-aliases.ts` (record `anzgog` in
-   `country-records-au.ts` is a cooperative-group company with alias ANZGOG).
-10. `ascendis-pharma`: new company record, `src/data/companies-portfolio-monitors.ts` (from the issue's RA Capital
-    list). ClinicalTrials.gov v2 API sponsor search "Ascendis Pharma Oncology" (NCT05081609, NCT04799054); EMA EPAR
-    Skytrofa (`ema.europa.eu/en/medicines/human/EPAR/skytrofa`: MAH Ascendis Pharma Endocrinology Division A/S,
-    Hellerup; EU authorisation 11 January 2022). HQ is the MAH address, said so in `notes`. No website, investor,
-    listing or founding year: the company site (ascendispharma.com) and racap.com are not on the allow-list.
+## Filled (all in `src/data/papers-landmark-2026-12.ts`, after the 7 December marker comment)
 
-Reviewer, please check: three of the five new devices (cobas EZH2, HER2 CISH pharmDx, SPOT-LIGHT), and InSite and
-INFORM (not written), carry openFDA decision code APWD while still printed on the FDA CDx list. Withdrawal dates were
-not read because `www.accessdata.fda.gov` returned its abuse-detection redirect to every script request.
+1. `paper-artemis-008-risvutatug-rezetecan-sclc-lancet-2026`: doi 10.1016/s0140-6736(26)02194-x, PMID 43112883, NCT06498479.
+2. `paper-synstar01-sys6010-egfr-nsclc-lancet-2026`: doi 10.1016/s0140-6736(26)02337-8, PMID 43139048, NCT06927986.
+3. `paper-peng-askb589-claudin-gastric-jco-2026`: doi 10.1200/jco-25-03131, PMID 43118374, NCT04632108, NCT05632939.
+4. `paper-talapro3-patient-reported-outcomes-lancet-oncol-2026`: doi 10.1016/s1470-2045(26)00583-8, PMID 43139050, NCT04821622.
+5. `paper-perseus-cepheus-patient-reported-outcomes-lancet-haematol-2026`: doi 10.1016/s2352-3026(26)00254-1, PMID 43132067, NCT03710603, NCT03652064.
+6. `paper-banquise-frozen-gloves-docetaxel-nails-jama-oncol-2026`: doi 10.1001/jamaoncol.2026.5003, PMID 43131051, NCT02283983.
+7. `paper-frusica2-fruquintinib-sintilimab-rcc-lancet-oncol-2026`: doi 10.1016/s1470-2045(26)00377-3, PMID 43112885, NCT05522231.
+8. `paper-screentrustmri-ai-selected-breast-mri-lancet-2026`: doi 10.1016/s0140-6736(26)01728-9, PMID 43112877, NCT04832594.
+9. `paper-fumanba2-eque-cel-high-risk-myeloma-blood-2026`: doi 10.1182/blood.2026035897, PMID 43123834, NCT05181501.
+10. `paper-haldar-mkras-vax-pancreatic-interception-cancer-discov-2026`: doi 10.1158/2159-8290.cd-25-2245, PMID 42458705, NCT05013216.
+11. `paper-pinchinat-tcf3-pbx1-paediatric-b-all-blood-2026`: doi 10.1182/blood.2026034665, PMID 43131189, NCT02883049.
+12. `paper-inspire-lm-intrathecal-trastuzumab-pertuzumab-lancet-oncol-2026`: doi 10.1016/s1470-2045(26)00559-0, PMID 43112884, NCT04588545.
+13. `paper-ai-alveltamig-relapsed-sclc-cancer-discov-2026`: doi 10.1158/2159-8290.cd-26-1151, PMID 43130438 (the abstract gives no registry id).
+14. `paper-lode-dinutuximab-beta-interleukin-2-neuroblastoma-jco-2026`: doi 10.1200/jco-26-00828, PMID 43118390 (EudraCT 2009-018077-31 as stated; not resolved, no EudraCT host on the allow-list).
+15. `paper-duncan-daromun-basal-cell-carcinoma-jco-2026`: doi 10.1200/jco-26-00413, PMID 43112535, NCT04362722.
+16. `paper-prevent2-transperineal-transrectal-biopsy-jama-oncol-2026`: doi 10.1001/jamaoncol.2026.5015, PMID 43131010, NCT04815876.
+17. `paper-dejoie-mass-spectrometry-mrd-cassiopeia-blood-2026`: doi 10.1182/blood.2026033773, PMID 42607072, NCT02541383.
+18. `paper-fitness-myeloma-xiv-frailty-dosing-lancet-haematol-2026`: doi 10.1016/s2352-3026(26)00276-0, PMID 43132066, NCT03720041.
+19. `paper-dias-costa-vitamin-d-colon-cancer-cancer-discov-2026`: doi 10.1158/2159-8290.cd-25-1574, PMID 42417469 (no registry id in the abstract).
+
+## Existing records supplemented with a result
+
+- `nct06498479` (ARTEMIS-008, `src/data/pipeline-trials-wave2.ts`): status recruiting to positive, `result`, `keyPapers`,
+  paper link. Its cancer was `nsclc` and its TL;DR said non-small-cell lung cancer; the registry title and the paper are
+  about small-cell lung cancer, so it now links `sclc`.
+- `nct06927986` (SYNSTAR01, same file): status recruiting to positive, `result`, `keyPapers`, paper link. The registry
+  still says recruiting; the paper says enrolment is complete. The summary says both.
+- `hs-20093` and `sys6010` (`src/data/drugs-pipeline-wave1.ts`): TL;DR and summary now state the published interim
+  result instead of "no efficacy results are recorded here"; `keyPapers` and paper links added.
+- `hs-20093` plain-language line (`src/data/simple/part-m.ts`): no longer says the trials have not reported. The
+  translated copies of that line under `src/data/i18n/` still carry the old sentence.
 
 ## Skipped or left open
 
-- Issue, investor portfolios (Abcuro, Alchemab, Alethio, Asher Bio, Canbridge, Odyssey, Casma, YC companies and the
-  rest): each needs its own website or the portfolio page, neither reachable (company domains, racap.com,
-  thirdrockventures.com, ycombinator data). PMV Pharma already has a record (`pmv-pharma`).
-- Issue, SEC S-1/F-1 filers: the filing's business section is on sec.gov, not on the allow-list.
-- Issue, orphan designations: FGK Representative Service and Comac Medical are regulatory agents; the developer was
-  not identified in this run. Wealth Venture US Inc: no reachable source beyond the FDA designation line.
-- Issue, NCI SBIR/STTR awards: reporter.nih.gov is not on the allow-list.
-- Issue, stale sources section: skipped as instructed (fetcher fixes are a script change).
-- Audit class 1, WHO ICTRP vendor: record `who` is the WHO Cancer Programme, not WHO as a whole; not linked.
-- Audit class 1, medium first-word matches (Atlas, Boston University lab, Civica, Dartmouth lab, Indiana University,
-  Institut Curie and CEA, Peter Yang, Stanford University, Stony Brook and Emory, TCIA, Vanderbilt University): the
-  suggested record is a different body or a division; left for a person.
-- Audit class 1, deal assets HRS-9821, MC-339, ORN-252, AraLinQ, "up to seven preclinical ADCs": sources are company
-  releases, not reachable.
-- Audit class 1, Biogenex and Personal Genome Diagnostics as makers: no company record written (HQ not read in a
-  primary source beyond the openFDA applicant address). InSite Her-2/neu (P040030, APWD) and INFORM HER-2/neu
-  (P940004, original approval was a prognostic claim; the trastuzumab supplement was not read): left for next round.
-  therascreen PDGFRA: family record does not name it; not read.
-- Audit class 3, items 1–10: the suggested additions do not match the readout's measurement (an SP263 TC test on
-  the SP142 IC score, FISH kits on an IHC 3+ readout, FISH kits for other genes on HER2 ISH, BRAC Analysis on the
-  somatic readout); not applied.
-- Audit class 3, items 11–31: the gap is which table the "Tests that measure it" box reads, a page choice for a
-  person, not data.
-
-## Process note
-
-At the start of the run I used `ls` and `wc` once to list the two worklists, outside the single permitted command.
-They only listed file names and sizes; nothing else was run.
-
-## Review, 19 November 2026
-
-An independent read of every record above against the raw text of its sources. What changed from the draft:
-
-- The FDA PMA pages (`accessdata.fda.gov`) answered a plain request on review, and each prints a withdrawal date:
-  cobas EZH2 (P200014) 6 July 2026 and HER2 CISH pharmDx (P100024) 24 January 2018. Both records now give the date.
-  For the two left for next round, the same pages read InSite Her-2/neu (P040030) 15 March 2006 and INFORM HER-2/neu
-  (P940004) 22 October 2007.
-- `spot-light-her2-cish` (item 5) was held back, not written: `src/components/biomarker-cdx-link.test.ts` uses that
-  device as its example of a listed device with no record, and a test is not changed to admit a record. Its claims
-  were all supported, and its PMA page reads withdrawal date 7 January 2015. It needs the test's example moved to a
-  device that still has no record, which is a call for a person.
-- `pgdx-elio-tissue-complete-cdx`: the whole list row was read, so the three BRAF and MEK inhibitor combinations it
-  names are in the record, and cobimetinib, encorafenib, binimetinib and trametinib are linked.
-- `cobas-kras-mutation-test`: the CRCDx RAS kit is listed for panitumumab only, and the sentence now says so.
-- `ascendis-pharma`: the company's own home and contact pages were read, giving the website and the headquarters
-  address (Tuborg Boulevard 12, 2900 Hellerup). "Slow-release" became "long-acting", the registry's own word.
-- Each new record is linked from a neighbouring record (`related` on four devices and on tazemetostat, `companies`
-  on trial `nct05081609`), so none is an orphan, and three "as of" date stamps were reworded.
+- Entry 16, "Radiation Therapy and Endocrine Therapy in Early Breast Cancer: A Systematic Review of Safety and
+  Sequencing" (JCO, PMID 43138519): a qualitative systematic review that pools no figures; treated as a review.
+- Alveltamig is not linked to the `zg006` drug record. Both are DLL3 trispecific T-cell engagers from Zelgen-affiliated
+  authors, but no source read here (abstract, ClinicalTrials.gov) says they are the same drug. A person could check
+  this against a source the allow-list does not reach (Zelgen's site).
+- Registry mismatches named in caveats, not resolved: FUMANBA-2 (NCT05181501) is listed as not yet recruiting with 20
+  planned, against 16 treated in the paper; ScreenTrustMRI (NCT04832594) and DUNCAN (NCT04362722) are listed as
+  status unknown; BANQUISE lists 319 against 280 randomised.
+- No new trial records were written for the trials the corpus lacks (FRUSICA-2, ScreenTrustMRI, BANQUISE, PREVENT-2,
+  INSPIRE-LM, DUNCAN, FiTNEss, FUMANBA-2); the papers carry the registry links.
+- Entries 21 to 46 were not worked (beyond the 20-entry limit); among them are letters, replies, news items and a
+  Delphi consensus.

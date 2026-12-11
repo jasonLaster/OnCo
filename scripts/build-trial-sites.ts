@@ -10,7 +10,9 @@
  * keeps only what "Trials recruiting here" needs: for each study, the sites whose own status is RECRUITING, counted
  * by country and city, and the ones that are an institution OnCo holds (scripts/trial-sites.ts says how a site is
  * matched). A snapshot whose hash differs from the one the trial record carries is skipped, so the file never
- * describes a different reading from the one the page cites; run the fetcher first and then this.
+ * describes a different reading from the one the page cites; run the fetcher first and then this. Where the capture
+ * has no snapshot of the reading a record cites, the list already in src/data/trial-sites.ts for that same reading
+ * (same hash) is carried over, so a rebuild from a partial capture loses nothing.
  *
  * Writes src/data/trial-sites.ts.
  */
@@ -18,6 +20,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import { institutionNames, recruitingSites, type InstitutionNames } from "./trial-sites";
+import { TRIAL_SITES } from "../src/data/trial-sites";
 
 const root = process.cwd();
 const cacheArg = process.argv.slice(2).find((a) => a.startsWith("--cache="));
@@ -39,15 +42,19 @@ for (const i of g.kind("institution")) {
 
 type Out = { sha: string; countries: Record<string, Array<[string, number]>>; institutions?: Record<string, string[]> };
 const out: Record<string, Out> = {};
-let read = 0, missing = 0, stale = 0, unplaced = 0, sites = 0, matched = 0;
+let read = 0, carried = 0, missing = 0, stale = 0, unplaced = 0, sites = 0, matched = 0;
 const seen = new Set<string>();
 for (const t of g.kind("trial")) for (const p of t.participation ?? []) {
   if (seen.has(p.nct)) continue;
   seen.add(p.nct);
   const file = join(studies, `${p.nct}.json`);
-  if (!existsSync(file)) { missing++; continue; }
+  // A reading this capture does not hold, or holds in another version, keeps the site list already built from the
+  // same reading (the hash says it is the same one). Without this, a rebuild from a partial capture dropped every
+  // list it could not rebuild: the weekly re-check holds only the studies it re-read that week.
+  const kept = () => { const k = TRIAL_SITES[p.nct]; if (k && p.studySha256.startsWith(k.sha)) { out[p.nct] = k; carried++; return true; } return false; };
+  if (!existsSync(file)) { if (!kept()) missing++; continue; }
   const snap = JSON.parse(readFileSync(file, "utf8")) as { studySha256: string; study: { protocolSection?: { contactsLocationsModule?: { locations?: Array<{ facility?: string; city?: string; country?: string; status?: string }> } } } };
-  if (snap.studySha256 !== p.studySha256) { stale++; continue; }
+  if (snap.studySha256 !== p.studySha256) { if (!kept()) stale++; continue; }
   read++;
   const s = recruitingSites(snap.study.protocolSection?.contactsLocationsModule?.locations ?? [], byCountry);
   unplaced += s.unplaced;
@@ -66,7 +73,7 @@ const body = `/**
  * writes it, and the sites that are an institution OnCo holds, with the names the registry gives them. \`sha\` is
  * the first 16 hex digits of the SHA-256 the trial record carries for the same capture.
  *
- * Studies read ${read}; recruiting sites placed ${sites}, of which ${matched} distinct site names matched an institution;
+ * Studies read ${read}; lists carried over unchanged from the last build ${carried}; recruiting sites placed ${sites}, of which ${matched} distinct site names matched an institution;
  * recruiting sites in a country with no code ${unplaced}; snapshots missing ${missing}; snapshots newer than the record ${stale}.
  */
 export type TrialSites = { sha: string; countries: Record<string, Array<[string, number]>>; institutions?: Record<string, string[]> };
@@ -74,4 +81,4 @@ export type TrialSites = { sha: string; countries: Record<string, Array<[string,
 export const TRIAL_SITES: Record<string, TrialSites> = ${JSON.stringify(ordered)};
 `;
 writeFileSync(join(root, "src/data/trial-sites.ts"), body);
-console.log(JSON.stringify({ studies: Object.keys(ordered).length, read, sites, matched, unplaced, missing, stale, bytes: body.length }));
+console.log(JSON.stringify({ studies: Object.keys(ordered).length, read, carried, sites, matched, unplaced, missing, stale, bytes: body.length }));

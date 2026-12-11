@@ -245,6 +245,5 @@ export const ALLOWED_AMBIGUOUS: Readonly<Record<string, string>> = {
   // When that rule arrived on 4 November 2026 six entries left this list: the journal Cancer and the primers or
   // seminars titled "Breast cancer", "Colorectal cancer", "Endometrial cancer", "Gastric cancer" and "Thyroid cancer".
   "paper-rudin-nat-rev-dis-primers": "title is just \"Small-cell lung cancer\"",
-  "paper-hsieh-nat-rev-dis-primers": "title is just \"Renal cell carcinoma\"",
 };
-export const MAX_ALLOWED_AMBIGUOUS = 2;
+export const MAX_ALLOWED_AMBIGUOUS = 1;

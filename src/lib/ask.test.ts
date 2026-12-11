@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import MiniSearch from "minisearch";
-import { answerText, composeAnswer, NAMED_CONCEPT_KINDS, NAMED_CONCEPT_MIN, namedConcepts, namedDrugs, namedLookup, recordFromEntity, retrieveIds, sentences, specificConceptName, type AskRecord } from "./ask";
+import { abbreviationOf, answerText, composeAnswer, NAMED_CONCEPT_KINDS, NAMED_CONCEPT_MIN, namedAbbreviations, namedConcepts, namedDrugs, namedLookup, recordFromEntity, retrieveIds, sentences, specificConceptName, type AskRecord } from "./ask";
 import { benchmark, scoreAnswer } from "@/data/benchmark";
 import { askEval, askEvalNew, scoreAskEval } from "@/data/ask-eval";
 import { graph } from "./graph";
@@ -156,6 +156,84 @@ describe("retrieveIds: a technology the question names by its own one-word name 
     none("What are brachytherapys?", "brachytherapy");
     const deep = [...Array.from({ length: 12 }, (_, i) => `x${i}`), "brachytherapy"];
     none(q, ...deep);
+  });
+});
+
+describe("retrieveIds: a technology the question names by its abbreviation in capitals comes with the named technologies", () => {
+  const lookup = namedLookup([
+    { id: "ct", kind: "technology", name: "CT (computed tomography)", aka: "CT scan\ncomputed tomography\nCAT scan" },
+    { id: "pet", kind: "technology", name: "PET (positron emission tomography)", aka: "PET scan" },
+    { id: "mri", kind: "technology", name: "MRI" },
+    { id: "pet-ct", kind: "technology", name: "PET/CT", aka: "PET-CT" },
+    { id: "fapi-pet", kind: "technology", name: "FAPI PET" },
+    { id: "chief", kind: "technology", name: "CHIEF (Harvard, Yu Lab)" },
+    { id: "car-t", kind: "technology", name: "CAR-T" },
+    { id: "scan-anxiety", kind: "technology", name: "Scan anxiety", aka: "scanxiety" },
+    { id: "imaging", kind: "technology", name: "Imaging", aka: "MRI" },
+    { id: "recist", kind: "term", name: "RECIST" },
+    { id: "brachytherapy", kind: "technology", name: "Brachytherapy" },
+    { id: "trastuzumab-deruxtecan", kind: "drug", name: "Trastuzumab deruxtecan", aka: "Enhertu" },
+  ]);
+  const lex = (...ids: string[]) => ids.map((id) => ({ id }));
+  const q = "What is the difference between a CT scan and a PET scan?";
+
+  it("reads the abbreviation a record is named by, alone or with its expansion in brackets", () => {
+    for (const [name, abbr] of [["MRI", "MRI"], ["CT (computed tomography)", "CT"], ["PET (positron emission tomography)", "PET"], ["ESM3 (EvolutionaryScale)", "ESM3"], [" MRI ", "MRI"]] as const) expect(abbreviationOf(name), name).toBe(abbr);
+    for (const name of ["PET/CT", "FAPI PET", "CAR-T", "CAR-T cell therapy", "Brachytherapy", "Mri", "mri", "A", "AI in radiology", "MRI scanning", "(MRI)", "T (cell)", ""]) expect(abbreviationOf(name), name).toBeUndefined();
+  });
+
+  it("pins the technologies the question names in capitals, in the word search's order, ahead of better-fused records", () => {
+    expect(namedAbbreviations(q, lex("scan-anxiety", "pet-ct", "ct", "x1", "pet"), lookup)).toEqual(["ct", "pet"]);
+    // The case this was measured on: the word search has both, the concept search neither in its twelve, and a record about scans fuses above them.
+    const ids = retrieveIds(lex("scan-anxiety", "pet-ct", "ct", "x1", "pet"), lex("pet-ct", "x2", "x3", "scan-anxiety"), 3, { question: q, lookup });
+    expect(ids).toEqual(["ct", "pet", "pet-ct"]);
+    expect(retrieveIds(lex("scan-anxiety", "pet-ct", "ct", "x1", "pet"), lex("pet-ct", "x2", "x3", "scan-anxiety"), 3)).toEqual(["pet-ct", "scan-anxiety", "x2"]);
+    // A named medicine still comes first, then a technology named by its one-word name, then the abbreviation.
+    const all = retrieveIds(lex("x1", "mri", "brachytherapy", "trastuzumab-deruxtecan"), lex("x1"), 4, { question: "Is an MRI needed before brachytherapy while on Enhertu?", lookup });
+    expect(all).toEqual(["trastuzumab-deruxtecan", "brachytherapy", "mri", "x1"]);
+  });
+
+  it("needs the capitals: an ordinary lower-case word, or a question typed all in capitals, pins nothing", () => {
+    const none = (question: string, ...ids: string[]) => expect(namedAbbreviations(question, lex(...ids), lookup), question).toEqual([]);
+    none("Can my pet stay with me during chemotherapy?", "pet");
+    none("Who is the chief investigator of this trial?", "chief");
+    none("What does a ct scan show?", "ct");
+    none("WHAT IS THE CHIEF RISK OF A CT SCAN?", "chief", "ct");
+    expect(namedAbbreviations("What does CHIEF predict from a slide?", lex("chief"), lookup)).toEqual(["chief"]);
+  });
+
+  it("leaves a joined abbreviation and a longer record name to the record the reader named", () => {
+    const none = (question: string, ...ids: string[]) => expect(namedAbbreviations(question, lex(...ids), lookup), question).toEqual([]);
+    none("How do I prepare for a PET/CT scan?", "pet", "ct", "pet-ct");
+    none("How do I prepare for a PET-CT scan?", "pet", "ct", "pet-ct");
+    none("Is PET-adapted treatment standard, and when is a CT-guided biopsy used?", "pet", "ct");
+    none("What are PETs and CTs?", "pet", "ct");
+    // "FAPI PET" is the name of another record among the twelve, so the reader named that one.
+    none("What does a FAPI PET scan see that an FDG scan often misses?", "fapi-pet", "pet");
+    // Unless PET also stands on its own elsewhere in the question, or the longer name is not among the candidates.
+    expect(namedAbbreviations("How does a FAPI PET scan differ from an ordinary PET scan?", lex("fapi-pet", "pet"), lookup)).toEqual(["pet"]);
+    expect(namedAbbreviations("What does a FAPI PET scan see?", lex("pet"), lookup)).toEqual(["pet"]);
+  });
+
+  it("does not pin another kind, an alias, a name that is not an abbreviation, or a record outside the top twelve", () => {
+    const none = (question: string, ...ids: string[]) => expect(namedAbbreviations(question, lex(...ids), lookup), question).toEqual([]);
+    none("What does RECIST measure?", "recist");
+    none("Do I need an MRI?", "imaging");
+    none("How does CAR-T work?", "car-t");
+    none("Is Enhertu given by drip?", "trastuzumab-deruxtecan");
+    none("Do I need an MRI?", ...Array.from({ length: 12 }, (_, i) => `x${i}`), "mri");
+    expect(namedAbbreviations("Do I need an MRI?", lex("x1", "mri"), lookup)).toEqual(["mri"]);
+  });
+
+  it("finds no technology in the corpus named by an abbreviation that questions write in capitals for something else", () => {
+    // Places, regulators and everyday abbreviations a question types in capitals without meaning a technology. When
+    // this fails, give the record a name that says what it is; do not shorten this list.
+    const ORDINARY = new Set(["US", "USA", "UK", "EU", "UN", "FDA", "EMA", "NHS", "NICE", "WHO", "NCI", "AI", "IT", "OK", "TV", "ID", "GP", "ER", "IV", "OR", "DNA", "RNA", "HIV", "HPV", "BMI"]);
+    const named = graph().kind("technology").map((t) => abbreviationOf(t.name)).filter((a): a is string => !!a);
+    // Measured 30 November 2026: 13 technologies qualify, among them CT, MRI and PET.
+    for (const a of ["CT", "MRI", "PET"]) expect(named).toContain(a);
+    expect(named.filter((a) => ORDINARY.has(a))).toEqual([]);
+    expect(new Set(named).size).toBe(named.length);
   });
 });
 
@@ -610,6 +688,23 @@ describe("Ask OnCo end to end", () => {
     // 20 November 2026, three trial records held twice retired into their survivors (STAR-TREC, CaDAnCe-304, PILDI).
     // Measured immediately before and after at the same figures (scripts/ask-recall.ts).
     { date: "2026-11-20", recall: 0.4322, note: "three duplicate trial records merged; extractive rubric 0.6970, both unchanged by the merge" },
+    // 30 November 2026, the diffuse intrinsic pontine glioma deep dive (480 records, about 320 of them trials and
+    // papers). Main before it measured 0.4297; sampled commits of main measured 0.4347 on 25 November and 0.4297
+    // from 27 November on, through changes that recorded no row here. With the deep dive, 0.4272 and 0.6970, under the
+    // floor, and again no new record entered a top six by its own name. Two expected records went and one came:
+    // lung-17 lost osimertinib, which tied the LAURA trial at 0.281 in the concept list, fell behind it on the id
+    // tie-break, and then lost the sixth place to a record at the same fused score, again by id; img-48 ("What is
+    // the difference between a CT scan and a PET scan?") lost the CT record, which went from 12th in the concept
+    // list at 0.203 to 14th at 0.201 behind two PET tracers at 0.202 and so out of the twelve that are fused, while
+    // staying 4th in the word list; tech-58 gained vepdegestrant. The CT loss is fixed in the ranking (ask.ts
+    // namedAbbreviations): a technology named by an abbreviation that the question writes in the same capitals is
+    // placed with the named technologies. Measured 0.4297 and 0.6970 with it (scripts/ask-recall.ts); img-48 gains,
+    // as does the same wording in the first natural set (p-13), and no other question changes in the benchmark, the
+    // pipeline benchmark (rubric 0.8025), either natural set (0.9097 and 0.9944) or the 716 patient questions. Not
+    // taken, each measured: fusing sixteen or twenty-four records from each list instead of twelve (0.4050 and
+    // 0.3903), and breaking fused ties towards one list (450 questions change, rubric 0.6870). The osimertinib loss
+    // has no fix that is not a rule for one question, so it stands. The floor is unchanged and 0.0004 below.
+    { date: "2026-11-30", recall: 0.4297, note: "DIPG deep dive (0.4272 alone) plus a technology named by its abbreviation in capitals placed with the named technologies; extractive rubric 0.6970" },
   ];
   /** Floors set since the ratchet began, in order. Each entry must be at least the one before it. */
   const EXTRACTIVE_FLOORS: ReadonlyArray<{ date: string; recall: number; rubric: number; change: string }> = [

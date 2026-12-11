@@ -61,6 +61,7 @@ import { dentalAssessmentBeforeBoneModifyingAgents } from "./dental-assessment-b
 import { diagnosticBronchoscopyAndEbusPreparation } from "./diagnostic-bronchoscopy-and-ebus-preparation";
 import { dietAlcoholAndWeightDuringCancerTreatment } from "./diet-alcohol-and-weight-during-cancer-treatment";
 import { differentiationSyndromeRecognitionAndTreatment } from "./differentiation-syndrome-recognition-and-treatment";
+import { dipgRadiotherapyAndReIrradiation } from "./dipg-radiotherapy-and-re-irradiation";
 import { distressScreeningAndReferral } from "./distress-screening-and-referral";
 import { doseBandingOfAnticancerDrugs } from "./dose-banding-of-anticancer-drugs";
 import { dpydTestingBeforeFluoropyrimidines } from "./dpyd-testing-before-fluoropyrimidines";
@@ -309,6 +310,7 @@ export const protocols: ProtocolInput[] = [
   diagnosticBronchoscopyAndEbusPreparation,
   dietAlcoholAndWeightDuringCancerTreatment,
   differentiationSyndromeRecognitionAndTreatment,
+  dipgRadiotherapyAndReIrradiation,
   distressScreeningAndReferral,
   doseBandingOfAnticancerDrugs,
   dpydTestingBeforeFluoropyrimidines,

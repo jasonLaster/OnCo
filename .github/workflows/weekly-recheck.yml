@@ -14,11 +14,15 @@ name: Weekly re-check of trial statuses, approvals, labels and links
 # Two jobs, so that the job that runs repository code cannot write and the job that can write runs none:
 #   recheck  contents: read. Installs, runs the checks and the gates, and uploads the change as a patch.
 #   propose  contents: write. Runs no repository code: applies the patch through a path filter and opens the pull
-#            request, labelled needs-review, recheck and automated.
-# Nothing here merges, ships or deploys. A source that refuses a script is reported as blocked and left alone.
+#            request, labelled recheck and automated, and merges it when this run's gates passed.
+# The owner said on 7 December 2026: "i want the auto prs eg like landmark paper watch to go in automatically if they
+# are systems i built". So the pull request is merged here when the gates passed with its files in
+# the tree, and is left open, labelled needs-review, when one failed. Set the repository variable BOT_AUTOMERGE_PAUSED
+# to true to go back to opening it for a person. Nothing here ships or deploys: scripts/ship.sh does, at the next ship.
+# A source that refuses a script is reported as blocked and left alone.
 #
 # scripts/recheck/workflow.test.ts reads this file and fails if an action is not pinned to a commit, if a secret is
-# named, if the writing job runs repository code, or if a merge step appears.
+# named, if the writing job runs repository code, or if the merge step does not wait for the gates.
 
 on:
   schedule:
@@ -66,14 +70,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/weekly-recheck"
           npx tsx scripts/weekly-recheck.ts --apply --cache="$RUNNER_TEMP/weekly-recheck/cache" --summary="$RUNNER_TEMP/weekly-recheck/summary.md"
 
-      # The path list is the safeguard that does not depend on the scripts behaving: only the two generated trial
+      # The path list is the safeguard that does not depend on the scripts behaving: only the three generated trial
       # files, the re-check's own state files and the report can reach the pull request. Anything else the run
       # touched is dropped and named.
       - name: Stage what may be proposed
         id: patch
         run: |
           # A path a failed check never wrote is skipped rather than failing the step.
-          for p in src/data/trial-registry-status.ts src/data/trial-participation.ts src/data/recheck docs/proposals/weekly-recheck-latest.md docs/proposals/weekly-recheck-latest.json; do
+          for p in src/data/trial-registry-status.ts src/data/trial-participation.ts src/data/trial-sites.ts src/data/recheck docs/proposals/weekly-recheck-latest.md docs/proposals/weekly-recheck-latest.json; do
             if [ -e "$p" ]; then git add -A -- "$p"; fi
           done
           dropped=$(git status --porcelain | grep -v '^[AMD]  ' | cut -c4- || true)
@@ -143,7 +147,7 @@ jobs:
 
       - name: Apply the generated files and the report only
         run: |
-          git apply --index --include='src/data/trial-registry-status.ts' --include='src/data/trial-participation.ts' --include='src/data/recheck/*' --include='docs/proposals/weekly-recheck-latest.md' --include='docs/proposals/weekly-recheck-latest.json' "$RUNNER_TEMP/weekly-recheck/weekly-recheck.patch"
+          git apply --index --include='src/data/trial-registry-status.ts' --include='src/data/trial-participation.ts' --include='src/data/trial-sites.ts' --include='src/data/recheck/*' --include='docs/proposals/weekly-recheck-latest.md' --include='docs/proposals/weekly-recheck-latest.json' "$RUNNER_TEMP/weekly-recheck/weekly-recheck.patch"
           git diff --cached --stat | tail -8
 
       - name: Write the pull request body
@@ -158,9 +162,9 @@ jobs:
             echo
             echo "---"
             echo
-            echo "Written by [this run]($RUN_URL) of \`scripts/weekly-recheck.ts\`. **This pull request is never merged automatically.** The data files in it are generated and can be merged once the gates are green. The rows of the report are not applied to any record: each is for a person or an agent to read against its source."
+            echo "Written by [this run]($RUN_URL) of \`scripts/weekly-recheck.ts\`. The data files in it are generated. **It is merged by the same run when the gates below passed**, and left open with the label \`needs-review\` when one failed. The rows of the report are not applied to any record: each is for a person or an agent to read against its source."
             echo
-            if [ "$PASSED" = "true" ]; then echo "Gates: validate, typecheck, lint and the full test suite passed in this run, with these files in the tree."; else echo "Gates: **failed** in this run: ${FAILED:-the gates did not finish}. Read the run log before merging."; fi
+            if [ "$PASSED" = "true" ]; then echo "Gates: validate, typecheck, lint and the full test suite passed in this run, with these files in the tree."; else echo "Gates: **failed** in this run: ${FAILED:-the gates did not finish}. It was not merged; read the run log."; fi
             echo
             echo "Change class (\`scripts/change-class.ts\`): data and documents only, no product files."
             echo
@@ -172,18 +176,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh label create needs-review --color D93F0B --description "A person must check this before it lands" --force || true
           gh label create recheck --color 5319E7 --description "The weekly re-check of records against their sources" --force || true
           gh label create automated --color BFD4F2 --description "Opened by a workflow" || true
+          gh label create needs-review --color D93F0B --description "A person must check this before it lands" --force || true
 
       # One branch, so a new week's run updates the open pull request instead of opening a second: the report is
       # the latest reading or it is stale, which is the fault this workflow exists to stop.
       - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        id: cpr
         with:
           branch: bot/weekly-recheck
           title: "Weekly re-check: registry updates and a report of what needs reading"
           commit-message: "Weekly re-check: trial statuses and registry fields are brought up to date, with a report of what else has changed at the sources"
           body-path: ${{ runner.temp }}/pr-body.md
-          labels: needs-review, recheck, automated
+          labels: recheck, automated
           delete-branch: true
-      # Deliberately no merge step. See the header.
+
+      # The gates ran in the other job over exactly these files. A merge that GitHub refuses (a conflict with main,
+      # say) leaves the pull request open rather than failing the run.
+      - name: Merge it (only when this run's gates passed)
+        if: steps.cpr.outputs.pull-request-number != '' && needs.recheck.outputs.passed == 'true' && vars.BOT_AUTOMERGE_PAUSED != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+        run: gh pr merge --squash --delete-branch "$PR" || { gh pr edit "$PR" --add-label needs-review; echo "::warning::merge deferred, the pull request stays open for a person"; }
+      - name: Leave it for a person (a gate failed, or merging is paused)
+        if: steps.cpr.outputs.pull-request-number != '' && (needs.recheck.outputs.passed != 'true' || vars.BOT_AUTOMERGE_PAUSED == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+        run: gh pr edit "$PR" --add-label needs-review

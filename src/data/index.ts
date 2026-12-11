@@ -81,6 +81,7 @@ import { papersRareWave } from "./papers-rare-wave";
 import { papersPancreaticWave } from "./papers-pancreatic-wave";
 import { papersWatch202609 } from "./papers-watch-2026-09";
 import { papersWatch202611, trialsWatch202611 } from "./papers-watch-2026-11";
+import { papersLandmark202612 } from "./papers-landmark-2026-12";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
 import { ivermectinDrugs, ivermectinTrials, ivermectinPapers } from "./ivermectin";
 import { papersTrialsWave1 } from "./papers-trials-wave1";
@@ -398,10 +399,16 @@ import { companiesPortfolioMonitors } from "./companies-portfolio-monitors";
 import { companiesInvictus, drugsInvictus } from "./companies-invictus";
 import { portfolioMonitorDrugs, portfolioMonitorTrials } from "./products-portfolio-monitors";
 import { companiesNew2026DxAi } from "./companies-new-2026-dx-ai";
+import { companies202612, papers202612, tests202612 } from "./companies-2026-12";
 import { companiesNew2026Sponsors } from "./companies-new-2026-sponsors";
 import { monitorsEdgarA } from "./companies-monitors-2026-11-edgar-a";
 import { monitorsEdgarB } from "./companies-monitors-2026-11-edgar-b";
 import { monitorsOrphans } from "./companies-monitors-2026-11-orphans";
+import { clovesPapers, clovesTerms, clovesTrials } from "./rare/cloves";
+import { tscOrganPapers, tscOrganTerms } from "./rare/tsc-organs";
+import { tscCoreTerms, tscPapers } from "./rare/tsc-core";
+import { generatedTerms, rareHub } from "./rare/generated";
+import { tscCareEntities } from "./rare/tsc-care";
 import { hereditarySyndromesGaps2026, hereditaryTestCompaniesGaps2026, hereditaryTestsGaps2026 } from "./hereditary-gaps-2026-11";
 import { monitorsSbirA } from "./companies-monitors-2026-11-sbir-a";
 import { monitorsSbirB } from "./companies-monitors-2026-11-sbir-b";
@@ -588,7 +595,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...radiationPapersWave5,
   ...papersRareWave,
   ...papersPancreaticWave,
-  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
+  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
   ...papersTrialsWave1,
   ...papersCitedWave7,
   ...papersPeopleWave6,
@@ -707,6 +714,8 @@ const RAW_INPUTS: EntityInput[] = [
   ...companiesSponsorsWave3, ...companiesCooperativeGroups, ...companiesCooperativeGroupsMigrated,
   ...companiesMakersWave4,
   ...companiesNew2026Antibodies, ...companiesNew2026Radiopharma, ...companiesNew2026CellGene, ...companiesNew2026SmallMolecule, ...companiesNew2026DxAi, ...companiesNew2026Sponsors, ...companiesPortfolioMonitors, ...companiesInvictus,
+  ...clovesTerms, ...clovesTrials, ...clovesPapers, ...tscOrganTerms, ...tscOrganPapers, ...tscCoreTerms, ...tscPapers, ...tscCareEntities, ...generatedTerms, rareHub,
+  ...companies202612, ...tests202612, ...papers202612,
   ...hereditarySyndromesGaps2026, ...hereditaryTestCompaniesGaps2026, ...hereditaryTestsGaps2026,
   ...monitorsEdgarA, ...monitorsEdgarB, ...monitorsOrphans, ...monitorsSbirA, ...monitorsSbirB, ...monitorsSbirC, ...monitorsSbirD,
   ...prometheusGapTechnologies, ...prometheusGapDrugs, ...institutionsPrometheusGaps, ...collectionsPrometheusGaps, ...termsPrometheusGaps, ...companiesPrometheusGapsA, ...companiesPrometheusGapsB,

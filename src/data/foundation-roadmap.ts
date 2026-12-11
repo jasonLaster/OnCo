@@ -9,7 +9,7 @@ export const foundationRoadmaps: RoadmapInput[] = [
     name: "Virtual cell roadmap: from bulk omics to a predictive model of a cancer cell",
     tldr: "The attempt to build a computer model of a cell good enough to predict what a drug or mutation will do before anyone runs the experiment.",
     summary: "A virtual cell would let researchers test thousands of drug ideas in silico and personalise treatment from a patient's own tumour profile. The field moved from static atlases to perturbation-trained models in five years; the honest status is that current models generalise poorly to unseen contexts and barely beat simple baselines on rigorous benchmarks, while data generation has begun to scale to the size the problem needs.",
-    technologies: ["geneformer", "scgpt", "state-arc", "c2s-scale", "universal-cell-embedding", "gears", "transcriptformer", "single-cell-spatial", "crispr-screens"],
+    technologies: ["geneformer", "scgpt", "state-arc", "c2s-scale", "cellgemma", "universal-cell-embedding", "gears", "transcriptformer", "single-cell-spatial", "crispr-screens"],
     institutions: ["arc-institute", "stanford", "yale-school-of-medicine", "chan-zuckerberg-initiative"],
     companies: ["vevo-therapeutics", "google-deepmind"],
     steps: [

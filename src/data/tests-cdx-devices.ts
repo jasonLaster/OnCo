@@ -310,7 +310,7 @@ const devices: DrugInput[] = [
     tldr: "A tumour sequencing test approved in July 2026 as a companion diagnostic that finds BRAF V600E or V600K in melanoma, the mutations BRAF-targeted drugs act on.",
     summary: "Personal Genome Diagnostics, Inc. received FDA approval for PGDx elio tissue complete CDx on 30 July 2026 (PMA P250036). The FDA approval statement describes a qualitative, hybridisation-capture sequencing test on tumour tissue DNA that detects single-nucleotide variants, small insertions and deletions, copy number amplifications and translocations, intended as a companion diagnostic in melanoma. The FDA companion diagnostic list gives its claim as identifying melanoma with BRAF V600E and V600K for two groups of medicines approved by the FDA for that indication. The BRAF inhibitors it lists are dabrafenib (Tafinlar) and vemurafenib (Zelboraf); the BRAF and MEK inhibitor combinations it lists are cobimetinib (Cotellic) with vemurafenib, encorafenib (Braftovi) with binimetinib (Mektovi), and dabrafenib with trametinib (Mekinist).",
     approvals: [{ region: "US", year: 2026, indication: "BRAF V600E and V600K in melanoma, for BRAF inhibitors and BRAF and MEK inhibitor combinations approved by the FDA for that indication (group labelling)" }],
-    targets: ["braf"], drugs: ["dabrafenib", "vemurafenib", "cobimetinib", "encorafenib", "binimetinib", "trametinib"], cancers: ["melanoma"],
+    targets: ["braf"], drugs: ["dabrafenib", "vemurafenib", "cobimetinib", "encorafenib", "binimetinib", "trametinib"], cancers: ["melanoma"], companies: ["personal-genome-diagnostics"],
     technologies: ["companion-diagnostic"], terms: ["ngs", "companion-diagnostic-term"], related: ["cobas-4800-braf-v600", "thxid-braf"],
     links: [OPENFDA_PMA("P250036"), PMA("P250036"), FDA_CDX_LIST] }),
   d({ id: "her2-cish-pharmdx", asOf: "2026-11-19", name: "HER2 CISH pharmDx Kit", brand: "HER2 CISH pharmDx", modality: "Chromogenic in situ hybridisation test (HER2 gene status, breast tumour tissue)", status: "withdrawn",
@@ -355,7 +355,7 @@ const companies: CompanyInput[] = [
     summary: "Pillar Biosciences makes sequencing panels for solid tumour tissue, liquid biopsy and blood cancers. Its ONCO/Reveal Dx Lung & Colon Cancer Assay was approved by the FDA in July 2021 as a companion diagnostic for KRAS wild-type colorectal cancer (cetuximab, panitumumab) and for EGFR-mutant lung cancer (approved EGFR inhibitors).",
     drugs: ["onco-reveal-dx-lung-colon"], technologies: ["companion-diagnostic"], cancers: ["colorectal", "nsclc"],
     links: [{ label: "Official website", url: "https://www.pillarbiosci.com" }, PMA("P200011")] }),
-  co({ id: "arup-laboratories", name: "ARUP Laboratories", aka: ["ARUP"], hq: "Salt Lake City, UT", country: "US", companyType: "diagnostics", website: "https://www.aruplab.com", sections: ["diagnostics"],
+  co({ id: "arup-laboratories", wikipedia: "https://en.wikipedia.org/wiki/ARUP_Laboratories", name: "ARUP Laboratories", aka: ["ARUP"], hq: "Salt Lake City, UT", country: "US", companyType: "diagnostics", website: "https://www.aruplab.com", sections: ["diagnostics"],
     tldr: "The University of Utah's nonprofit national reference laboratory, which holds an FDA humanitarian approval for a KIT D816V test.",
     summary: "ARUP Laboratories describes itself as a national academic reference laboratory and a nonprofit enterprise of the University of Utah and its Department of Pathology. Its KIT D816V Assay was approved in December 2015 under a Humanitarian Device Exemption and is listed by the FDA as the companion diagnostic for imatinib in aggressive systemic mastocytosis.",
     drugs: ["arup-kit-d816v"], technologies: ["companion-diagnostic"], cancers: ["systemic-mastocytosis"],
@@ -378,6 +378,17 @@ const companies: CompanyInput[] = [
     summary: "One Lambda, Inc., the applicant at West Hills, California on the FDA record for its SeCore CDx HLA Sequencing System (BK241074, 1 August 2024), makes HLA typing products. The FDA companion diagnostic list names it as maker of SeCore CDx HLA for tebentafusp in uveal melanoma and for afamitresgene autoleucel in synovial sarcoma. Thermo Fisher Scientific lists One Lambda, Inc, a California company, among its subsidiaries in the exhibit to its annual report for 2025.",
     drugs: ["secore-cdx-hla"], technologies: ["companion-diagnostic"], cancers: ["uveal-melanoma", "synovial-sarcoma"],
     links: [K510("BK241074"), FDA_CDX_LIST, { label: "Thermo Fisher Scientific 10-K for 2025, Exhibit 21: subsidiaries (SEC)", url: "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/q4202510-kex21sublist.htm" }] }),
+  // Added 26 November 2026 (gap audit, class 1: the maker named on the BRAF V600E companion diagnostic row had no
+  // record). Sources read that day: openFDA's entry for PMA P250036 (applicant, address, decision date and approval
+  // statement) and the FDA companion diagnostic list; both were read again on 6 December 2026, when openFDA gave the
+  // applicant address as 3600 Boston St., Baltimore, MD 21224. No founding year or owner is given: personalgenome.com
+  // redirected that day to Labcorp's kitted solutions page, which sells the PGDx elio kits under the Labcorp name, and
+  // the Labcorp record says Labcorp Oncology includes the company.
+  ({ kind: "company", id: "personal-genome-diagnostics", asOf: "2026-11-26", name: "Personal Genome Diagnostics", aka: ["Personal Genome Diagnostics, Inc."], hq: "Baltimore, MD", country: "US", companyType: "diagnostics", sections: ["diagnostics"],
+    tldr: "Baltimore maker of a tumour sequencing test that the FDA approved in July 2026 as a companion diagnostic for BRAF-targeted drugs in melanoma.",
+    summary: "Personal Genome Diagnostics, Inc., the applicant at Baltimore, Maryland on the FDA record, received approval on 30 July 2026 for PGDx elio tissue complete CDx (PMA P250036). The FDA approval statement describes a sequencing test on DNA from tumour tissue that detects single-nucleotide variants, small insertions and deletions, copy number amplifications and translocations, intended as a companion diagnostic in melanoma. The FDA companion diagnostic list gives its claim as BRAF V600E and V600K in melanoma. The company's former web address, personalgenome.com, now leads to Labcorp's page for its PGDx elio test kits.",
+    drugs: ["pgdx-elio-tissue-complete-cdx"], technologies: ["companion-diagnostic"], cancers: ["melanoma"], related: ["labcorp"],
+    links: [OPENFDA_PMA("P250036"), PMA("P250036"), FDA_CDX_LIST, { label: "Labcorp: kitted solutions for cancer testing (PGDx elio)", url: "https://www.labcorp.com/oncology/providers/testing-solutions/kitted-solutions" }] } satisfies CompanyInput),
 ];
 
 export const testsCdxDevices: EntityInput[] = [...devices, ...companies];

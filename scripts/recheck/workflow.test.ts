@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * The weekly re-check's workflow is held to its own header: every action pinned to a commit, no secret, the job that
- * runs repository code unable to write, the job that can write running none, and never a merge.
+ * runs repository code unable to write, the job that can write running none, and a merge only after green gates.
  */
 const yml = readFileSync(join(process.cwd(), ".github", "workflows", "weekly-recheck.yml"), "utf8");
 const code = yml.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
@@ -54,15 +54,23 @@ describe("weekly-recheck.yml", () => {
   });
 
   it("lets only the generated files and the report reach the pull request, by the same list in both jobs", () => {
-    const paths = ["src/data/trial-registry-status.ts", "src/data/trial-participation.ts", "src/data/recheck", "docs/proposals/weekly-recheck-latest.md", "docs/proposals/weekly-recheck-latest.json"];
+    const paths = ["src/data/trial-registry-status.ts", "src/data/trial-participation.ts", "src/data/trial-sites.ts", "src/data/recheck", "docs/proposals/weekly-recheck-latest.md", "docs/proposals/weekly-recheck-latest.json"];
     for (const p of paths) { expect(recheck).toContain(p); expect(propose).toContain(`--include='${p}`); }
     expect([...propose.matchAll(/--include='([^']+)'/g)]).toHaveLength(paths.length);
   });
 
-  it("opens one labelled pull request and never merges it", () => {
+  // The owner asked on 7 December 2026 for the pull requests of the automations they built to go in by themselves. The
+  // merge is one step, in the job that runs no repository code, and it waits for the gates and for the pause switch.
+  it("opens one labelled pull request and merges it only when the gates passed", () => {
     expect(propose).toContain("branch: bot/weekly-recheck");
-    expect(propose).toContain("labels: needs-review, recheck, automated");
-    expect(code).not.toMatch(/gh pr merge|--auto|automerge|auto-merge|git push/i);
+    expect(propose).toContain("labels: recheck, automated");
+    expect(recheck).not.toMatch(/gh pr merge/);
+    expect(code).not.toMatch(/--auto\b|--admin|git push/i);
+    const merges = propose.split("\n      - ").filter((step) => /gh pr merge/.test(step));
+    expect(merges).toHaveLength(1);
+    expect(merges[0]).toContain("needs.recheck.outputs.passed == 'true'");
+    expect(merges[0]).toContain("vars.BOT_AUTOMERGE_PAUSED != 'true'");
+    expect(propose).toMatch(/passed != 'true' \|\| vars\.BOT_AUTOMERGE_PAUSED == 'true'\)[\s\S]*--add-label needs-review/);
     expect(propose).toContain("needs.recheck.outputs.product != 'true'");
   });
 

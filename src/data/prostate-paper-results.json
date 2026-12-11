@@ -9022,21 +9022,32 @@
    "endpoint": "Deterioration-free survival, physical functioning",
    "endpointDefinition": "From randomisation to the earliest of a 10-point or greater deterioration without later recovery, clinical progression, treatment discontinuation or death",
    "endpointType": "patient-reported",
-   "population": "ENZAMET participants with baseline and at least one post-baseline quality-of-life assessment (1,042 of 1,125)",
+   "population": "Randomized ENZAMET groups shown in Figure 3",
    "groupBasis": "assigned-treatment",
    "analysis": "secondary",
    "landmark": {
-    "value": 3,
-    "unit": "years"
+    "value": 36,
+    "unit": "months"
    },
+   "estimand": "event-free",
    "groups": [
     {
      "group": "Enzalutamide plus standard of care",
-     "percent": 31
+     "percent": 31,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 35
+     }
     },
     {
      "group": "Standard non-steroidal antiandrogen plus standard of care",
-     "percent": 22
+     "percent": 22,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 26
+     }
     }
    ],
    "hypothesisTest": {
@@ -9055,54 +9066,16 @@
    },
    "source": {
     "section": "full-text",
-    "text": "However, benefits in disease control attributable to enzalutamide resulted in crossing of the curves beyond 6 months such that improved deterioration-free survival rates at 3 years, and log-rank P values comparing the whole distributions, favored enzalutamide over control for physical functioning (31% v 22%; P = .0013), cognitive functioning (31% v 20%; P < .001), and OHQL (31% v 17%; P < .001), but not fatigue (24% v 18%; P = .16)."
+    "location": "Figure 3A (printed labels, transcribed)",
+    "text": "Figure 3A | Event-free 36m: % (CI) | Control: 22% (18 to 26) | ENZAMET: 31% (27 to 35) | P = .0013 | No. at risk at 0 mo: Enzalutamide 563, Control 562"
    },
    "context": {
     "text": "a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL"
-   }
-  },
-  {
-   "kind": "landmark-rate",
-   "endpoint": "Deterioration-free survival, cognitive functioning",
-   "endpointDefinition": "From randomisation to the earliest of a 10-point or greater deterioration without later recovery, clinical progression, treatment discontinuation or death",
-   "endpointType": "patient-reported",
-   "population": "ENZAMET participants with baseline and at least one post-baseline quality-of-life assessment (1,042 of 1,125)",
-   "groupBasis": "assigned-treatment",
-   "analysis": "post-hoc",
-   "landmark": {
-    "value": 3,
-    "unit": "years"
    },
-   "groups": [
-    {
-     "group": "Enzalutamide plus standard of care",
-     "percent": 31
-    },
-    {
-     "group": "Standard non-steroidal antiandrogen plus standard of care",
-     "percent": 20
-    }
-   ],
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than",
-    "test": "log-rank"
-   },
-   "patientReported": {
-    "instrument": "EORTC QLQ-C30",
-    "domain": "cognitive functioning",
-    "higherIsBetter": true,
-    "meaningfulChange": {
-     "points": 10,
-     "direction": "deterioration"
-    }
-   },
-   "source": {
-    "section": "full-text",
-    "text": "However, benefits in disease control attributable to enzalutamide resulted in crossing of the curves beyond 6 months such that improved deterioration-free survival rates at 3 years, and log-rank P values comparing the whole distributions, favored enzalutamide over control for physical functioning (31% v 22%; P = .0013), cognitive functioning (31% v 20%; P < .001), and OHQL (31% v 17%; P < .001), but not fatigue (24% v 18%; P = .16)."
-   },
-   "context": {
-    "text": "a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL"
+   "sourceConflict": {
+    "text": "Analyses included all participants who completed an assessment at baseline and at least one additional postbaseline time point.",
+    "location": "Statistical Considerations",
+    "note": "Figure 3 risk tables start with 563 and 562 participants, the full randomized groups. The methods describe the questionnaire analysis set."
    }
   },
   {
@@ -9110,25 +9083,36 @@
    "endpoint": "Deterioration-free survival, overall health and quality of life",
    "endpointDefinition": "From randomisation to the earliest of a 10-point or greater deterioration without later recovery, clinical progression, treatment discontinuation or death",
    "endpointType": "patient-reported",
-   "population": "ENZAMET participants with baseline and at least one post-baseline quality-of-life assessment (1,042 of 1,125)",
+   "population": "Randomized ENZAMET groups shown in Figure 3",
    "groupBasis": "assigned-treatment",
    "analysis": "secondary",
    "landmark": {
-    "value": 3,
-    "unit": "years"
+    "value": 36,
+    "unit": "months"
    },
+   "estimand": "event-free",
    "groups": [
     {
      "group": "Enzalutamide plus standard of care",
-     "percent": 31
+     "percent": 31,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 35
+     }
     },
     {
      "group": "Standard non-steroidal antiandrogen plus standard of care",
-     "percent": 17
+     "percent": 17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14,
+      "upper": 20
+     }
     }
    ],
    "hypothesisTest": {
-    "pValue": 0.001,
+    "pValue": 0.0001,
     "relation": "less-than",
     "test": "log-rank"
    },
@@ -9143,10 +9127,77 @@
    },
    "source": {
     "section": "full-text",
-    "text": "However, benefits in disease control attributable to enzalutamide resulted in crossing of the curves beyond 6 months such that improved deterioration-free survival rates at 3 years, and log-rank P values comparing the whole distributions, favored enzalutamide over control for physical functioning (31% v 22%; P = .0013), cognitive functioning (31% v 20%; P < .001), and OHQL (31% v 17%; P < .001), but not fatigue (24% v 18%; P = .16)."
+    "location": "Figure 3B (printed labels, transcribed)",
+    "text": "Figure 3B | Event-free 36m: % (CI) | Control: 17% (14 to 20) | ENZAMET: 31% (27 to 35) | P < .0001 | No. at risk at 0 mo: Enzalutamide 563, Control 562"
    },
    "context": {
     "text": "a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL"
+   },
+   "sourceConflict": {
+    "text": "Analyses included all participants who completed an assessment at baseline and at least one additional postbaseline time point.",
+    "location": "Statistical Considerations",
+    "note": "Figure 3 risk tables start with 563 and 562 participants, the full randomized groups. The methods describe the questionnaire analysis set."
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "endpoint": "Deterioration-free survival, cognitive functioning",
+   "endpointDefinition": "From randomisation to the earliest of a 10-point or greater deterioration without later recovery, clinical progression, treatment discontinuation or death",
+   "endpointType": "patient-reported",
+   "population": "Randomized ENZAMET groups shown in Figure 3",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Enzalutamide plus standard of care",
+     "percent": 31,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27,
+      "upper": 35
+     }
+    },
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "percent": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16,
+      "upper": 24
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "cognitive functioning",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3C (printed labels, transcribed)",
+    "text": "Figure 3C | Event-free 36m: % (CI) | Control: 20% (16 to 24) | ENZA: 31% (27 to 35) | P = .001 | No. at risk at 0 mo: Enzalutamide 563, Control 562"
+   },
+   "context": {
+    "text": "a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL"
+   },
+   "sourceConflict": {
+    "text": "Analyses included all participants who completed an assessment at baseline and at least one additional postbaseline time point.",
+    "location": "Statistical Considerations",
+    "note": "Figure 3 risk tables start with 563 and 562 participants, the full randomized groups. The methods describe the questionnaire analysis set."
    }
   },
   {
@@ -9154,21 +9205,32 @@
    "endpoint": "Deterioration-free survival, fatigue",
    "endpointDefinition": "From randomisation to the earliest of a 10-point or greater deterioration without later recovery, clinical progression, treatment discontinuation or death",
    "endpointType": "patient-reported",
-   "population": "ENZAMET participants with baseline and at least one post-baseline quality-of-life assessment (1,042 of 1,125)",
+   "population": "Randomized ENZAMET groups shown in Figure 3",
    "groupBasis": "assigned-treatment",
    "analysis": "post-hoc",
    "landmark": {
-    "value": 3,
-    "unit": "years"
+    "value": 36,
+    "unit": "months"
    },
+   "estimand": "event-free",
    "groups": [
     {
      "group": "Enzalutamide plus standard of care",
-     "percent": 24
+     "percent": 24,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 28
+     }
     },
     {
      "group": "Standard non-steroidal antiandrogen plus standard of care",
-     "percent": 18
+     "percent": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14,
+      "upper": 21
+     }
     }
    ],
    "hypothesisTest": {
@@ -9187,10 +9249,16 @@
    },
    "source": {
     "section": "full-text",
-    "text": "However, benefits in disease control attributable to enzalutamide resulted in crossing of the curves beyond 6 months such that improved deterioration-free survival rates at 3 years, and log-rank P values comparing the whole distributions, favored enzalutamide over control for physical functioning (31% v 22%; P = .0013), cognitive functioning (31% v 20%; P < .001), and OHQL (31% v 17%; P < .001), but not fatigue (24% v 18%; P = .16)."
+    "location": "Figure 3D (printed labels, transcribed)",
+    "text": "Figure 3D | Event-free 36m: % (CI) | Control: 18% (14 to 21) | ENZA: 24% (21 to 28) | P = .16 | No. at risk at 0 mo: Enzalutamide 563, Control 562"
    },
    "context": {
     "text": "a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL"
+   },
+   "sourceConflict": {
+    "text": "Analyses included all participants who completed an assessment at baseline and at least one additional postbaseline time point.",
+    "location": "Statistical Considerations",
+    "note": "Figure 3 risk tables start with 563 and 562 participants, the full randomized groups. The methods describe the questionnaire analysis set."
    }
   },
   {

@@ -1191,7 +1191,8 @@ describe("shapes the colorectal full texts needed", () => {
     const source = { section: "full-text" as const, text: "AUPRC: 0.85 (0.829–0.90)" };
     const pr = { kind: "model-discrimination", model: "M", predictionTask: "T", evaluationPopulation: "P", evaluationUnit: "patient", metric: "auprc", auprc: 0.85, confidenceInterval: { lower: 0.829, upper: 0.9 }, source };
     expect(unsourcedNumbers(PaperResultSchema.parse(pr))).toEqual([]);
-    expect(unsourcedNumbers(PaperResultSchema.parse({ ...pr, auprc: 0.84 }))).not.toEqual([]);
+    // The number check accepts a one-decimal rounding of a value, so only a value far from the printed one shows that auprc is read.
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...pr, auprc: 0.12 }))).toEqual([0.12]);
     const { auprc, ...bare } = pr;
     expect(PaperResultSchema.safeParse(bare).success).toBe(false);
     expect(PaperResultSchema.safeParse({ ...bare, auroc: auprc }).success).toBe(false);

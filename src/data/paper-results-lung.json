@@ -3106,6 +3106,84 @@
    "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
    "reader": "central",
    "biomarker": "PD-L1 tumour cell expression"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Less than 14 days from last radiation to random assignment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.66
+   },
+   "adjustment": "unadjusted",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Figure A1, PDF p. 15, last radiation to random assignment",
+    "text": "No. of Events / No. of Patients (%) Unstratified HR\nGroup Durvalumab Placebo (95% CI)\nLast radiation to random assignment\n< 14 days 62/120 (51.7) 49/62 (79.0) 0.45 (0.31 to 0.66)"
+   },
+   "context": {
+    "location": "Appendix Figure A1, caption",
+    "text": "Updated PFS (blinded independent central review) by prespeciﬁed and exploratory, post hoc subgroups."
+   },
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox regression"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Progression or death, with progression assessed by blinded independent central review",
+   "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent chemoradiotherapy, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "14 days or more from last radiation to random assignment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.8
+   },
+   "adjustment": "unadjusted",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Figure A1, PDF p. 15, last radiation to random assignment",
+    "text": "No. of Events / No. of Patients (%) Unstratified HR\nGroup Durvalumab Placebo (95% CI)\nLast radiation to random assignment\n≥ 14 days 206/356 (57.9) 126/175 (72.0) 0.64 (0.51 to 0.80)"
+   },
+   "context": {
+    "location": "Appendix Figure A1, caption",
+    "text": "Updated PFS (blinded independent central review) by prespeciﬁed and exploratory, post hoc subgroups."
+   },
+   "model": {
+    "type": "cox",
+    "name": "Unstratified Cox regression"
+   }
   }
  ],
  "28642008": [

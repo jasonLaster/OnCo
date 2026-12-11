@@ -1,10 +1,10 @@
 import type { ModelInputInput as Input } from "@/lib/reasoning/argument";
 
-const use = (card: string) => "pancreatic-first-treatment#" + card;
+const cardUse = (card: string) => "pancreatic-first-treatment#" + card;
 const sourced = (card: string, id: string, label: string, values: number[], claim: string, derivation?: string): Input =>
-  ({ id: "panc-card-" + id, use: use(card), label, values, basis: "claim", claim, derivation });
+  ({ id: "panc-card-" + id, use: cardUse(card), label, values, basis: "claim", claim, derivation });
 const gap = (card: string, id: string, label: string, values: number[], note: string): Input =>
-  ({ id: "panc-card-" + id, use: use(card), label, values, basis: "unsourced", note });
+  ({ id: "panc-card-" + id, use: cardUse(card), label, values, basis: "unsourced", note });
 const couple = (card: string) => sourced(card, card + "-relief", "Typical days to start feeling better after a stent", [2], "panc-drain-time",
   "Pancreatic Cancer UK says a couple of days. This is approximate.");
 const clears = (card: string) => sourced(card, card + "-clear", "Approximate weeks for jaundice to clear after a stent", [2, 3], "panc-drain-time",

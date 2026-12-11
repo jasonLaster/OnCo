@@ -1,8 +1,14 @@
 import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel } from "./decision";
+import { InterventionSchema, interventionKey, type InterventionItem } from "./intervention";
 import * as reasoner from "./reasoner";
-import { SituationSchema, SituationOrUnionSchema, cancerRelation, situationBranches, situationGaps, type Dimension, type DimensionGap, type Situation } from "./situation";
+import {
+  SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, situationBranches, situationGaps,
+  type CoverageCell, type Dimension, type DimensionGap, type Situation,
+} from "./situation";
+
+export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 
 /**
  * AN ARGUMENT GRAPH over publication results.
@@ -58,10 +64,13 @@ export const ResultBindingSchema = z.strictObject({
   /** A situation, or a union of situations for disjunctive eligibility (DESTINY-Breast05: ypN+ OR inoperable). */
   population: SituationOrUnionSchema,
   endpoint: z.enum(ENDPOINTS),
-  /** Corpus drug ids given in the experimental group, or measured exposure for an observational result. */
-  intervention: z.array(id).default([]),
-  /** Corpus drug ids in the reference group; empty with `comparatorKind` for placebo or no treatment. */
-  comparator: z.array(id).default([]),
+  /**
+   * What the experimental group was given, or the measured exposure for an observational result: corpus drug ids, or
+   * typed non-drug items (`{ kind: "radiotherapy", id }`) as `intervention.ts` describes.
+   */
+  intervention: InterventionSchema.default([]),
+  /** What the reference group was given; empty with `comparatorKind` for placebo or no treatment. */
+  comparator: InterventionSchema.default([]),
   comparatorKind: z.enum(["placebo", "observation", "active", "none"]).optional(),
   /**
    * The strategy or schedule compared when the drug lists cannot tell the arms apart: IDEA and SCOT give the same
@@ -144,8 +153,9 @@ export const ClaimSchema = z.strictObject({
   kind: z.enum(CLAIM_KINDS),
   situation: SituationSchema,
   outcome: z.strictObject({ endpoint: z.enum(ENDPOINTS), timeOrigin: z.enum(TIME_ORIGINS).optional() }).optional(),
-  intervention: z.array(id).default([]),
-  comparator: z.array(id).default([]),
+  /** Drug ids or typed non-drug items (procedure, radiotherapy, strategy, observation); see `intervention.ts`. */
+  intervention: InterventionSchema.default([]),
+  comparator: InterventionSchema.default([]),
   /** The strategy or schedule the claim is about, when the drugs alone do not say it ("3-months-vs-6-months"). */
   regimen: z.string().min(1).optional(),
   evidence: z.array(EvidenceLineSchema).default([]),
@@ -355,11 +365,13 @@ export class ArgumentGraph {
       gaps.push({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}`, population: g });
     }
     if (claim.kind === "effect" || claim.kind === "safety") {
-      const missing = claim.intervention.filter(d => !b.intervention.includes(d));
-      const extra = b.intervention.filter(d => !claim.intervention.includes(d) && !claim.comparator.includes(d));
-      if (missing.length || extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(claim.intervention)}, result ${fmt(b.intervention)}` });
-      const cmpDiff = claim.comparator.filter(d => !b.comparator.includes(d)).concat(b.comparator.filter(d => !claim.comparator.includes(d)));
-      if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(claim.comparator)}, result ${fmt(b.comparator)}` });
+      // Compared by kind, id and qualifier: a drug written bare or typed is the same; a radiotherapy is not a drug.
+      const [ci, cc, bi, bc] = [claim.intervention, claim.comparator, b.intervention, b.comparator].map(keysOf);
+      const missing = ci.filter(d => !bi.includes(d));
+      const extra = bi.filter(d => !ci.includes(d) && !cc.includes(d));
+      if (missing.length || extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(bi)}` });
+      const cmpDiff = cc.filter(d => !bc.includes(d)).concat(bc.filter(d => !cc.includes(d)));
+      if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(cc)}, result ${fmt(bc)}` });
     }
     if (claim.regimen && b.regimen !== claim.regimen) gaps.push({ key: "regimen", detail: `claim ${claim.regimen}, result ${b.regimen ?? "not recorded"}` });
     if (claim.outcome && b.endpoint !== claim.outcome.endpoint) gaps.push({ key: "endpoint", detail: `claim ${claim.outcome.endpoint}, result ${b.endpoint}` });
@@ -437,6 +449,50 @@ export class ArgumentGraph {
         if (this.shareCohort(a.result!, b.result!)) {
           add(`overlap-${b.result}`, "undermining", a, `shares patients with ${b.result}: not independent confirmation`, a.overlapNote !== undefined || b.overlapNote !== undefined);
         }
+      }
+    }
+    // A claim-level doubt for people no supporting line measured, cell by cell. Advisory, like an uncovered narrower
+    // line: reported and counted, not yet owed a note. It is stated (residual) when every dimension the empty cells
+    // turn on carries a note on some supporting line.
+    const cells = this.coverageGaps(claim);
+    if (cells.length) {
+      const dims = [...new Set(cells.flatMap(c => Object.keys(c)))];
+      const noted = dims.every(d => supporting.some(l => l.applicability[d] !== undefined));
+      out.push({
+        key: `${claim.id}/claim/coverage`, kind: "undercutting", on: { claim: claim.id },
+        statement: `no supporting line measured ${cells.length} cell(s) of the claim's people: ${cells.slice(0, 3).map(describeCell).join("; ")}${cells.length > 3 ? "; ..." : ""}`,
+        status: noted ? "residual" : "open", advisory: true,
+      });
+    }
+    return out;
+  }
+
+  /**
+   * The cells of the claim's situation that no supporting line measured, over the dimensions on which some line measured
+   * only part of the claim's values (`jointCoverageGaps`). Empty when the lines together measure everyone the claim
+   * speaks for, or when no line restricts any dimension more narrowly than the claim.
+   */
+  coverageGaps(claim: Claim): CoverageCell[] {
+    const populations = claim.evidence
+      .filter(l => l.direction === "supports" && l.result)
+      .map(l => this.bindings.get(l.result!)?.population)
+      .filter((p): p is NonNullable<typeof p> => p !== undefined);
+    return jointCoverageGaps(claim.situation, populations, this.cancerParents);
+  }
+
+  /**
+   * Applicability notes that name neither a gap the line has nor a doubt it raises: a note for imprecision on a line
+   * whose interval excludes no effect, or for an analysis concern the result does not carry. The gate on stale notes
+   * passes any note keyed by a doubt name; this says which of those the program cannot find a reason for.
+   */
+  staleNotes(claimId?: string): { claim: string; line: string; key: string }[] {
+    const out: { claim: string; line: string; key: string }[] = [];
+    for (const c of claimId ? [this.claims.get(claimId)!] : this.claims.values()) {
+      const doubts = this.doubts(c);
+      for (const l of c.evidence) {
+        const live = new Set(this.lineGaps(c, l).map(g => g.key));
+        const raised = new Set(doubts.filter(d => d.on.result === l.result && l.result).map(d => d.key.split("/").slice(2).join("/")));
+        for (const k of Object.keys(l.applicability)) if (!live.has(k) && !raised.has(k)) out.push({ claim: c.id, line: l.result ?? l.quote?.label ?? "", key: k });
       }
     }
     return out;
@@ -555,8 +611,11 @@ export class ArgumentGraph {
     return reasoner.compareOptions(this, model, patient);
   }
 
-  /** A chosen sequence of options checked against eligibility, prerequisites and mutual exclusions. */
-  validatePlan(model: DecisionModel, patient: Situation, selectedOptionIds: string[], priorDrugs: string[] = []) {
+  /**
+   * A chosen sequence of options checked against eligibility, prerequisites, mutual exclusions and the graph's evidence
+   * on combining them. `patient` is one situation, or one per step when the plan moves the person through phases.
+   */
+  validatePlan(model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = []) {
     return reasoner.validatePlan(this, model, patient, selectedOptionIds, priorDrugs);
   }
 
@@ -570,9 +629,24 @@ export class ArgumentGraph {
     return reasoner.whatIfResolved(this, model, patient);
   }
 
-  /** Corpus trial records that do not state the latest data cut this graph cites. */
+  /** Corpus trial records that print a superseded cut's figures, or do not list the paper of the latest cut. */
   auditTrialFreshness(corpus: reasoner.FreshnessCorpus) {
     return reasoner.auditTrialFreshness(this, corpus);
+  }
+
+  /** Every `supersedes` edge checked: cycles, branches, edges across cohorts, and earlier cuts cited without a note. */
+  auditSupersession() {
+    return reasoner.auditSupersession(this);
+  }
+
+  /** Claims citing several trials where one trial's line is an earlier cut and its latest cut is not cited. */
+  auditCrossTrialFreshness() {
+    return reasoner.auditCrossTrialFreshness(this);
+  }
+
+  /** Uncited strata of a positive effect claim's trials whose interval includes no effect. */
+  citeClosure() {
+    return reasoner.citeClosure(this);
   }
 
   /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards, inputs and corpus trials. */
@@ -636,6 +710,8 @@ export function resultEstimateNumbers(r: PaperResult): number[] {
 }
 
 const fmt = (v: readonly string[] | "any") => (v === "any" ? "any" : v.join("|") || "none");
+const keysOf = (xs: readonly InterventionItem[]) => xs.map(interventionKey);
+const describeCell = (c: CoverageCell) => Object.entries(c).map(([d, v]) => `${d}=${v}`).join(", ");
 
 /** The claim's values a narrower result leaves unmeasured. */
 const missingValues = (g: DimensionGap): readonly string[] =>

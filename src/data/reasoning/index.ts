@@ -1,8 +1,9 @@
 import { incidentalGallbladder } from "./incidental-gallbladder";
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
+import { graph } from "@/lib/graph";
 import {
-  ArgumentGraph, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
+  ArgumentGraph, cancerParentsFrom, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { breastSurgery } from "./breast-surgery";
@@ -57,6 +58,10 @@ export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).pars
 );
 
 let cached: ArgumentGraph | undefined;
+/**
+ * The argument graph over every slice, comparing cancers through the corpus hierarchy (`parent` links of the cancer
+ * records), so that a colorectal trial cited for a colon claim is broader, not different, for every caller.
+ */
 export function argumentGraph(): ArgumentGraph {
-  return (cached ??= new ArgumentGraph(argumentData, citableResults()));
+  return (cached ??= new ArgumentGraph(argumentData, citableResults(), { cancerParents: cancerParentsFrom(graph().kind("cancer")) }));
 }

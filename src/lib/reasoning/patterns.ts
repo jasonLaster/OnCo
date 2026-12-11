@@ -1,4 +1,5 @@
-import type { ArgumentGraph, Claim, Endpoint, EvidenceLine } from "./argument";
+import { statementNumbers, type ArgumentGraph, type Claim, type Endpoint, type EvidenceLine } from "./argument";
+import { interventionKey } from "./intervention";
 
 /**
  * ARGUMENT PATTERNS AND TRIAL-LEVEL DEFAULTS (Strategy 11).
@@ -69,8 +70,17 @@ export function claimEndpoints(g: ArgumentGraph, c: Claim): Set<Endpoint> {
 
 const SAFETY_ENDPOINTS: Endpoint[] = ["adverse-event", "treatment-discontinuation"];
 
+export type PatternOptions = {
+  /**
+   * The text a decision-tool card prints (title, meaning, quotes, questions) by `tool#card`, when the caller has the
+   * tools. A card that prints no figure owes no model input, so `decision-card-integrity` does not ask it for one.
+   * Without it every linked card is asked, as before.
+   */
+  cardText?: (use: string) => string | undefined;
+};
+
 /** Run the three cross-slice completeness patterns over an `ArgumentGraph`. */
-export function auditPatterns(g: ArgumentGraph): PatternAudit {
+export function auditPatterns(g: ArgumentGraph, options: PatternOptions = {}): PatternAudit {
   const claims = [...g.claims.values()];
   const gaps: PatternGap[] = [];
   const endpoints = new Map(claims.map(c => [c.id, claimEndpoints(g, c)]));
@@ -81,8 +91,9 @@ export function auditPatterns(g: ArgumentGraph): PatternAudit {
   const byDrug = new Map<string, { cancer: string; drugs: string[]; claims: typeof claims }>();
   for (const c of claims) {
     if (c.intervention.length === 0) continue;
-    const key = `${c.situation.cancer}:${[...c.intervention].sort().join("+")}`;
-    const entry = byDrug.get(key) ?? { cancer: c.situation.cancer, drugs: [...c.intervention].sort(), claims: [] };
+    const drugs = c.intervention.map(interventionKey).sort();
+    const key = `${c.situation.cancer}:${drugs.join("+")}`;
+    const entry = byDrug.get(key) ?? { cancer: c.situation.cancer, drugs, claims: [] };
     entry.claims.push(c);
     byDrug.set(key, entry);
   }
@@ -109,7 +120,7 @@ export function auditPatterns(g: ArgumentGraph): PatternAudit {
     const hasSafety = group.claims.some(c => c.kind === "safety" || speaksTo(c, SAFETY_ENDPOINTS));
     // Also check if any single drug in a combo or superset has a safety claim in the same cancer.
     const anyDrugSafety = hasSafety || group.drugs.some(d =>
-      claims.some(c => c.situation.cancer === group.cancer && c.intervention.includes(d)
+      claims.some(c => c.situation.cancer === group.cancer && c.intervention.some(x => interventionKey(x) === d)
         && (c.kind === "safety" || speaksTo(c, SAFETY_ENDPOINTS))),
     );
     if (!anyDrugSafety) {
@@ -141,6 +152,8 @@ export function auditPatterns(g: ArgumentGraph): PatternAudit {
   const cardUses = new Set(g.consumers.map(u => `${u.tool}#${u.card}`));
   for (const cardUse of cardUses) {
     const inputs = g.inputs.filter(i => i.use === cardUse);
+    const text = options.cardText?.(cardUse);
+    if (inputs.length === 0 && text !== undefined && statementNumbers(text).length === 0) continue;
     if (inputs.length === 0) {
       gaps.push({
         pattern: "decision-card-integrity",

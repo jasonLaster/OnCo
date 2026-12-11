@@ -312,6 +312,70 @@ export function within(inner: SituationOrUnion, outer: SituationOrUnion, cancerP
     situationGaps(o, i, cancerParents).every(g => g.kind === "narrower")));
 }
 
+/**
+ * The people an open dimension admits: every value, and also people nobody classified on it. Open is therefore the top
+ * of the order, strictly above a restriction that lists every value. A claim about "CPG 1 to 5" speaks for people
+ * whose group was assigned; a population that never recorded the group is broader than that claim, not equal to it.
+ */
+const UNCLASSIFIED = "\u0000unclassified";
+const admitted = (s: Situation, d: Dimension): Set<string> => new Set(valuesOf(s, d) ?? [...DIMENSIONS[d], UNCLASSIFIED]);
+
+/**
+ * How `other` stands against `reference` on one dimension, as a set relation: exactly one of match, broader, narrower,
+ * partial or differs. It is the relation `situationGaps(reference, other)` reports, extended to dimensions the
+ * reference leaves open, and it is dual: `dimensionRelation(a, b, d)` is broader exactly when `dimensionRelation(b, a,
+ * d)` is narrower. `within(inner, outer)` holds exactly when every dimension of inner is match or narrower against outer.
+ */
+export function dimensionRelation(reference: Situation, other: Situation, d: Dimension): GapKind {
+  const r = admitted(reference, d), o = admitted(other, d);
+  let inside = 0;
+  for (const v of o) if (r.has(v)) inside++;
+  if (inside === 0) return "differs";
+  if (inside === o.size) return o.size === r.size ? "match" : "narrower";
+  return inside === r.size ? "broader" : "partial";
+}
+
+/** One cell of a claim's situation: a single value on each dimension a coverage check splits it by. */
+export type CoverageCell = Partial<Record<Dimension, string>>;
+
+/** Above this many cells the check falls back to one dimension at a time, which is what the marginal check already does. */
+const MAX_COVERAGE_CELLS = 50_000;
+
+/**
+ * The cells of a claim's situation that no supporting population measured.
+ *
+ * `ArgumentGraph.narrowerCovered` asks one dimension at a time whether the supporting lines together measured every
+ * value the claim speaks for. That misses an empty cell: lines measuring stage IB with PD-L1 below 1% and stage II-IIIA
+ * with PD-L1 of 50% or more cover every stage and both PD-L1 bands, yet nobody with stage IB and PD-L1 of 50% or more
+ * was measured. This checks the Cartesian product of the claim's values over the dimensions on which some line
+ * measured only part of them (narrower or partial); a cell is covered when one population admits all of its values.
+ * A population that differs from the claim on a dimension covers none of its cells there: that is indirectness, which
+ * the line's own gap reports. Populations in an unrelated cancer cover nothing.
+ */
+export function jointCoverageGaps(claim: Situation, supporting: readonly SituationOrUnion[], cancerParents?: ReadonlyMap<string, string>): CoverageCell[] {
+  const branches = supporting.flatMap(situationBranches).filter(b => cancerRelation(claim.cancer, b.cancer, cancerParents) !== "differs");
+  if (!branches.length) return [];
+  const dims = DIMENSION_NAMES.filter(d => {
+    const c = valuesOf(claim, d);
+    return c !== undefined && branches.some(b => {
+      const v = valuesOf(b, d);
+      if (!v) return false;
+      const inside = c.filter(x => v.includes(x)).length;
+      return inside > 0 && inside < c.length;
+    });
+  });
+  if (!dims.length) return [];
+  const covers = (b: Situation, cell: CoverageCell) => (Object.keys(cell) as Dimension[]).every(d => {
+    const v = valuesOf(b, d);
+    return !v || v.includes(cell[d]!);
+  });
+  const size = dims.reduce((n, d) => n * valuesOf(claim, d)!.length, 1);
+  const grid: CoverageCell[] = size <= MAX_COVERAGE_CELLS
+    ? dims.reduce<CoverageCell[]>((cells, d) => cells.flatMap(cell => valuesOf(claim, d)!.map(v => ({ ...cell, [d]: v }))), [{}])
+    : dims.flatMap(d => valuesOf(claim, d)!.map(v => ({ [d]: v }) as CoverageCell));
+  return grid.filter(cell => !branches.some(b => covers(b, cell)));
+}
+
 /** One line per restricted dimension, for reports. A union prints its branches joined by OR. */
 export function describeSituation(s: SituationOrUnion): string {
   return situationBranches(s).map(b => {

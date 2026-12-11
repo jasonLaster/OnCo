@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { SituationOrUnionSchema, SituationSchema, situationBranches, situationGaps, within, type DimensionGap, type Situation } from "./situation";
+import { InterventionSchema } from "./intervention";
+import {
+  DIMENSION_NAMES, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, situationBranches, situationGaps,
+  type Dimension, type DimensionGap, type Situation,
+} from "./situation";
 import type { ArgumentGraph } from "./argument";
 
 /**
@@ -32,8 +36,11 @@ export const DecisionOptionSchema = z.strictObject({
    * conjunctive `Situation` cannot express.
    */
   appliesTo: SituationOrUnionSchema,
-  /** Corpus drug ids given by this option (empty for observation or strategy-only options). */
-  intervention: z.array(id).default([]),
+  /**
+   * What this option gives: corpus drug ids, or typed non-drug items (`{ kind: "procedure", id }`). Empty for an option
+   * that is a decision not to treat, until it is written as `{ kind: "observation", id }`.
+   */
+  intervention: InterventionSchema.default([]),
   argumentsFor: z.array(DecisionArgumentSchema).default([]),
   argumentsAgainst: z.array(DecisionArgumentSchema).default([]),
   /** Absence claim ids naming questions no trial has yet answered for this option. */
@@ -61,10 +68,21 @@ export type DecisionModelInput = z.input<typeof DecisionModelSchema>;
 
 export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
 
+export type Eligibility = "applies" | "ineligible" | "undetermined";
+
 export type OptionEvaluation = {
   id: string;
   label: string;
+  /** True exactly when `eligibility` is "applies"; kept for callers written before eligibility had three values. */
   applies: boolean;
+  /**
+   * applies: the patient lies inside some branch of `appliesTo`. ineligible: every branch is contradicted by something
+   * the patient's situation states. undetermined: no branch applies, none is contradicted by what is known, and at
+   * least one would be decided by a dimension the patient leaves open or states only as several possible values.
+   */
+  eligibility: Eligibility;
+  /** The dimensions whose values would decide an undetermined option, across its undetermined branches. */
+  missingDimensions: Dimension[];
   /** Minimum set of dimension gaps preventing `patient` from matching any eligibility branch of `appliesTo`. */
   eligibilityGaps: DimensionGap[];
   argumentsFor: { claim: string; summary: string; openDoubts: number; acceptedDoubts: number; independentCohorts: number }[];
@@ -74,13 +92,52 @@ export type OptionEvaluation = {
 };
 
 /**
+ * Three-valued eligibility of a patient for a union of branches.
+ *
+ * On each dimension a branch restricts, the patient is inside it (match or narrower), outside it (differs: no value in
+ * common), or not yet placed (the patient leaves the dimension open, or states several values of which only some are
+ * inside). A branch applies when the patient is inside it on every dimension, is contradicted when the patient is
+ * outside it on any, and is undetermined otherwise. A patient in a different cancer is outside every branch.
+ *
+ * This is the reading a disjunctive eligibility rule needs: DESTINY-Breast05 enrolled people node-positive at surgery
+ * OR stage III at diagnosis, so a stage II patient whose nodes are not yet known is neither eligible nor ineligible,
+ * and the answer turns on `residualNodes` alone.
+ */
+export function eligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
+  const missing = new Set<Dimension>();
+  let undetermined = false;
+  for (const b of situationBranches(appliesTo as Situation | Situation[])) {
+    const cancer = cancerRelation(b.cancer, patient.cancer, cancerParents);
+    if (cancer !== "match" && cancer !== "narrower") continue;
+    const open: Dimension[] = [];
+    let contradicted = false;
+    for (const d of DIMENSION_NAMES) {
+      if (!b[d]) continue;
+      const rel = dimensionRelation(b, patient, d);
+      if (rel === "match" || rel === "narrower") continue;
+      if (rel === "differs") { contradicted = true; break; }
+      open.push(d);
+    }
+    if (contradicted) continue;
+    if (!open.length) return { eligibility: "applies", missingDimensions: [] };
+    undetermined = true;
+    open.forEach(d => missing.add(d));
+  }
+  return undetermined
+    ? { eligibility: "undetermined", missingDimensions: DIMENSION_NAMES.filter(d => missing.has(d)) }
+    : { eligibility: "ineligible", missingDimensions: [] };
+}
+
+/**
  * Evaluate every option in a `DecisionModel` for a specific patient situation against the live `ArgumentGraph`.
- * An option applies when `patient` falls within at least one situation branch in `option.appliesTo`.
+ * An option applies when `patient` falls within at least one situation branch in `option.appliesTo`; it is
+ * undetermined when what would decide it is not yet known (`eligibilityOf`).
  */
 export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, patient: Situation): OptionEvaluation[] {
   return model.options.map(opt => {
     const branches = optionSituations(opt);
-    const applies = branches.some(b => within(patient, b, graph.cancerParents));
+    const { eligibility, missingDimensions } = eligibilityOf(patient, branches, graph.cancerParents);
+    const applies = eligibility === "applies";
     // A patient narrower than a branch is inside it on that dimension; only the other gaps stand in the way.
     const eligibilityGaps = applies
       ? []
@@ -121,6 +178,8 @@ export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, pat
       id: opt.id,
       label: opt.label,
       applies,
+      eligibility,
+      missingDimensions,
       eligibilityGaps,
       argumentsFor: summarize(opt.argumentsFor),
       argumentsAgainst: summarize(opt.argumentsAgainst),

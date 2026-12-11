@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
-import { allowedNumbers, cancerParentsFrom, ClaimSchema, cohortParents, resultEstimateNumbers, statementNumbers, type Claim } from "./argument";
-import { evaluateDecision, optionSituations } from "./decision";
+import {
+  allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, InterventionSchema, interventionDrugs, resultEstimateNumbers,
+  statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem,
+} from "./argument";
+import { DecisionOptionSchema, eligibilityOf, evaluateDecision, optionSituations, type DecisionModel } from "./decision";
 import { auditPatterns, claimEndpoints, withLineDefaults } from "./patterns";
 import { GRADE_TIERS } from "./reasoner";
-import { SituationOrUnionSchema, situationBranches, situationGaps, within, type Situation } from "./situation";
+import { DIMENSION_NAMES, dimensionRelation, jointCoverageGaps, SituationOrUnionSchema, situationBranches, situationGaps, within, type Situation } from "./situation";
 
 /**
  * The rules an argument graph is held to. Each is a property a reader cannot check by eye across a few hundred
@@ -18,6 +21,20 @@ const cancerParents = cancerParentsFrom(corpus.kind("cancer"));
 const g = argumentGraph().setCancerParents(cancerParents);
 const claims = [...g.claims.values()];
 const DOUBT_NOTE_KEYS = new Set(["imprecise", "subgroup", "post-randomization", "analysis", "immature", "confounded", "superseded"]);
+
+/** A new graph over an edited copy of the real graph's data and results, for tests that inject a fault. */
+function mutate(edit: (d: ArgumentData, results: Map<string, CitedResult>) => void): ArgumentGraph {
+  const d: ArgumentData = { claims: [...g.claims.values()], defeaters: [...g.defeaters], bindings: [...g.bindings.values()], cohorts: [...g.cohorts.values()], consumers: [...g.consumers], inputs: [...g.inputs] };
+  const results = new Map(g.results);
+  edit(d, results);
+  return new ArgumentGraph(d, results, { cancerParents: g.cancerParents });
+}
+
+/**
+ * Drug entries of an intervention list resolve to corpus drug records: bare strings and `kind: "drug"` items. A
+ * procedure, radiotherapy, strategy or observation is not a corpus drug and is not checked as one.
+ */
+const unresolvedDrugs = (items: readonly InterventionItem[]) => interventionDrugs(items).filter(d => corpus.get(d)?.kind !== "drug");
 
 describe("argument graph: identity and references", () => {
   it("gives every claim, defeater, binding and cohort a distinct id", () => {
@@ -63,11 +80,11 @@ describe("argument graph: identity and references", () => {
     for (const c of claims) {
       for (const p of c.premises) if (!g.claims.has(p)) bad.push(`${c.id} premise ${p}`);
       if (!corpus.get(c.situation.cancer)) bad.push(`${c.id} cancer ${c.situation.cancer}`);
-      for (const d of [...c.intervention, ...c.comparator]) if (corpus.get(d)?.kind !== "drug") bad.push(`${c.id} drug ${d}`);
+      for (const d of unresolvedDrugs([...c.intervention, ...c.comparator])) bad.push(`${c.id} drug ${d}`);
     }
     for (const b of argumentData.bindings) {
       for (const p of situationBranches(b.population)) if (!corpus.get(p.cancer)) bad.push(`${b.result} cancer ${p.cancer}`);
-      for (const d of [...b.intervention, ...b.comparator]) if (corpus.get(d)?.kind !== "drug") bad.push(`${b.result} drug ${d}`);
+      for (const d of unresolvedDrugs([...b.intervention, ...b.comparator])) bad.push(`${b.result} drug ${d}`);
     }
     for (const d of argumentData.defeaters) {
       for (const x of [d.target, d.basis]) if ("claim" in x && !g.claims.has(x.claim)) bad.push(`${d.id} claim ${x.claim}`);
@@ -188,8 +205,16 @@ describe("argument graph: narrower lines, unions, regimens and estimates", () =>
   });
 
   it("reports an uncovered narrower line as an advisory doubt, not an owed note", () => {
-    const c = g.claims.get("her2-rcb-separates-outcome-on-trastuzumab")!;
-    const narrower = g.doubts(c).filter(d => d.key.endsWith("/gap-neoadjuvantHer2Therapy"));
+    // Widen the HER2 RCB claim (whose supporting Symmans lines are single-blockade only) to single+dual in memory.
+    const G = mutate(d => {
+      d.claims = d.claims.map(x =>
+        x.id === "her2-rcb-separates-outcome-on-trastuzumab"
+          ? { ...x, situation: { ...x.situation, neoadjuvantHer2Therapy: ["single", "dual"] } }
+          : x,
+      );
+    });
+    const c = G.claims.get("her2-rcb-separates-outcome-on-trastuzumab")!;
+    const narrower = G.doubts(c).filter(d => d.key.endsWith("/gap-neoadjuvantHer2Therapy"));
     expect(narrower.length).toBeGreaterThan(0);
     expect(narrower.every(d => d.advisory === true)).toBe(true);
   });
@@ -241,9 +266,15 @@ describe("graph rules", () => {
     expect(g.standing("rcb-separates-outcome-without-io").independentCohorts).toBe(1);
   });
 
-  it("does not fire an imprecise doubt on a disputing null randomized line", () => {
-    const doubts = g.doubts(g.claims.get("hrpos-cdk46-class-idfs")!);
-    expect(doubts.some(d => d.key.endsWith("/imprecise") && (d.on.result === "pallas-idfs-hr-5y-2026" || d.on.result === "penelope-b-idfs-hr-final-2025"))).toBe(false);
+  it("does not fire an imprecise doubt on a disputing null randomized line, and does once it supports", () => {
+    // The ids the claim actually cites: the v1 version of this test named results the claim does not cite and passed vacuously.
+    const c = g.claims.get("hrpos-cdk46-class-idfs")!;
+    for (const rid of ["pallas-idfs-hr-itt-2026", "penelope-b-idfs-hr-itt-2021"]) {
+      expect(c.evidence.find(l => l.result === rid)?.direction, rid).toBe("disputes");
+      expect(g.doubts(c).some(d => d.on.result === rid && d.key.endsWith("/imprecise")), rid).toBe(false);
+      const flipped = mutate(d => { d.claims = d.claims.map(x => (x.id === c.id ? { ...x, evidence: x.evidence.map(l => (l.result === rid ? { ...l, direction: "supports" as const } : l)) } : x)); });
+      expect(flipped.doubts(flipped.claims.get(c.id)!).some(d => d.on.result === rid && d.key.endsWith("/imprecise")), rid).toBe(true);
+    }
   });
 
   it("reports affected inputs and corpus trials in impactOfResult", () => {
@@ -301,7 +332,7 @@ describe("decisions as data and argument patterns", () => {
       const optIds = new Set(m.options.map(o => o.id));
       for (const o of m.options) {
         for (const s of optionSituations(o)) if (!corpus.get(s.cancer)) bad.push(`${m.id}/${o.id} cancer ${s.cancer}`);
-        for (const d of [...o.intervention, ...o.requiresPrior]) if (corpus.get(d)?.kind !== "drug") bad.push(`${m.id}/${o.id} drug ${d}`);
+        for (const d of unresolvedDrugs([...o.intervention, ...o.requiresPrior])) bad.push(`${m.id}/${o.id} drug ${d}`);
         for (const c of [...o.argumentsFor, ...o.argumentsAgainst]) if (!g.claims.has(c.claim)) bad.push(`${m.id}/${o.id} claim ${c.claim}`);
         for (const u of o.uncertainties) {
           if (g.claims.get(u)?.kind !== "absence") bad.push(`${m.id}/${o.id} uncertainty ${u} not an absence claim`);
@@ -415,13 +446,265 @@ describe("semi-formal reasoner", () => {
     for (let i = 1; i < ranked.length; i++) expect(ranked[i - 1].unblocksOptions.length).toBeGreaterThanOrEqual(ranked[i].unblocksOptions.length);
   });
 
-  it("finds corpus trial records that do not state the latest cut the graph cites", () => {
+  it("finds corpus trial records that print a superseded cut or do not list the latest cut's paper", () => {
     const behind = g.auditTrialFreshness(corpus);
-    const trials = new Set(behind.map(r => r.trial));
-    for (const t of ["monarche", "natalee", "scot", "mosaic", "idea-collaboration", "dynamic"]) expect(trials.has(t), t).toBe(true);
+    const trials = new Set(behind.filter(r => r.status === "stale-figures").map(r => r.trial));
+    // monarchE, NATALEE, SCOT and MOSAIC print a hazard ratio only an earlier cut reported.
+    for (const t of ["monarche", "natalee", "scot", "mosaic"]) expect(trials.has(t), t).toBe(true);
+    // IDEA and DYNAMIC list the latest cut's paper and print no superseded figure. The figure-silence rule that used
+    // to report them is gone: a record that prints no figure points to its papers, and is not stale for that alone.
+    for (const t of ["idea-collaboration", "dynamic"]) expect(behind.some(r => r.trial === t), t).toBe(false);
     for (const r of behind) {
       expect(g.supersededBy(r.latest)).toBeUndefined();
       expect(r.earlier.length).toBeGreaterThan(0);
     }
+  });
+
+  it("reads trial freshness from content, never from the year a record was reported", () => {
+    const head = "dynamic-rfs-hr-itt-2025";
+    const record = corpus.get("dynamic") as unknown as Record<string, unknown>;
+    const earlier = g.results.get(head)!.result as { supersedes?: string };
+    const over = (edit: Record<string, unknown>) => ({ get: (id: string) => (id === "dynamic" ? { ...record, ...edit } : corpus.get(id)), kind: (k: "paper") => corpus.kind(k) });
+    const rows = (edit: Record<string, unknown>) => g.auditTrialFreshness(over(edit)).filter(r => r.trial === "dynamic");
+    expect(rows({ yearReported: 1990 })).toEqual([]);
+    expect(rows({ result: "Reported; see the papers." })).toEqual([]);
+    expect(rows({ keyPapers: (record.keyPapers as string[]).filter(p => p !== "paper-dynamic-nat-med-2025-update") }).map(r => r.status)).toContain("missing-head-paper");
+    expect(earlier.supersedes).toBeDefined();
+  });
+
+  it("audits every supersedes edge: no cycle, no branch, one cohort, every cited earlier cut noted", () => {
+    const audit = g.auditSupersession();
+    expect(audit.edges).toBeGreaterThan(50);
+    expect(audit.cycles).toEqual([]);
+    expect(audit.branches).toEqual([]);
+    expect(audit.cohortMismatches).toEqual([]);
+    expect(audit.unnotedCitations).toEqual([]);
+    const faulty = mutate((d, results) => {
+      const copy = (rid: string, id: string, edits: Record<string, unknown>) => results.set(id, { ...g.results.get(rid)!, result: { ...g.results.get(rid)!.result, id, ...edits } as CitedResult["result"] });
+      copy("olympia-os-hr-itt-2021", "t-branch", { supersedes: "olympia-os-hr-itt-2021" });
+      copy("olympia-os-hr-itt-2026", "t-cycle-a", { supersedes: "t-cycle-b" });
+      copy("olympia-os-hr-itt-2026", "t-cycle-b", { supersedes: "t-cycle-a" });
+    }).auditSupersession();
+    expect(faulty.branches.map(b => b.earlier)).toContain("olympia-os-hr-itt-2021");
+    expect(faulty.cycles.some(c => c.includes("t-cycle-a"))).toBe(true);
+  });
+
+  it("finds a claim that weighs one trial's earlier cut against another trial's latest", () => {
+    for (const r of g.auditCrossTrialFreshness()) {
+      expect(g.supersededBy(r.result)).toBeDefined();
+      expect(r.trials.length).toBeGreaterThanOrEqual(2);
+    }
+    const base = g.claims.get("hrpos-cdk46-class-idfs")!;
+    const line = base.evidence[0];
+    const G = mutate(d => { d.claims = [...d.claims, { ...base, id: "t-cross", evidence: [{ ...line, result: "olympia-os-hr-itt-2021" }, { ...line, result: "monarche-idfs-hr-itt-2026" }] }]; });
+    expect(G.auditCrossTrialFreshness().find(r => r.claim === "t-cross")).toMatchObject({ result: "olympia-os-hr-itt-2021", head: "olympia-os-hr-itt-2026" });
+  });
+});
+
+describe("wave 2 engine", () => {
+  const her2 = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
+  const tnbc = decisionModels.find(m => m.id === "tnbc-residual-adjuvant-decision")!;
+  const post: Situation = { cancer: "breast-cancer", receptorStatus: ["her2-positive"], phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"], neoadjuvantHer2Therapy: ["dual"], residualNodes: ["ypn-positive"], hormoneReceptor: ["positive"] };
+  const extended = (prior: Situation["adjuvantHer2Therapy"]): Situation => ({ cancer: "breast-cancer", receptorStatus: ["her2-positive"], phase: ["extended-adjuvant"], pathologicResponse: ["rcb-ii"], neoadjuvantHer2Therapy: ["dual"], hormoneReceptor: ["positive"], adjuvantHer2Therapy: prior });
+
+  it("reads the cancer hierarchy without being told", () => {
+    expect(argumentGraph().cancerParents.size).toBeGreaterThan(0);
+    expect(situationGaps({ cancer: "colon-cancer" }, { cancer: "colorectal" }, argumentGraph().cancerParents).map(x => x.kind)).toEqual(["broader"]);
+  });
+
+  it("relates two situations dimension by dimension, dually, and agrees with within()", () => {
+    const a: Situation = { cancer: "nsclc", lungStage: ["IB", "II"], pdl1TumourCells: ["below-1", "1-to-49", "50-or-more"] };
+    const b: Situation = { cancer: "nsclc", lungStage: ["II"], driverAlteration: ["no-egfr-alk"] };
+    expect(dimensionRelation(a, b, "lungStage")).toBe("narrower");
+    expect(dimensionRelation(b, a, "lungStage")).toBe("broader");
+    // Open is above a restriction listing every value: people never classified on it are counted too.
+    expect(dimensionRelation(a, b, "pdl1TumourCells")).toBe("broader");
+    expect(dimensionRelation(b, a, "pdl1TumourCells")).toBe("narrower");
+    expect(dimensionRelation(a, b, "germlineBrca")).toBe("match");
+    expect(dimensionRelation(a, { cancer: "nsclc", lungStage: ["II", "IIIA"] }, "lungStage")).toBe("partial");
+    expect(dimensionRelation(a, { cancer: "nsclc", lungStage: ["IIIB"] }, "lungStage")).toBe("differs");
+    for (const [x, y] of [[a, b], [b, a]] as const) {
+      expect(within(x, y)).toBe(DIMENSION_NAMES.every(d => ["match", "narrower"].includes(dimensionRelation(y, x, d))));
+    }
+  });
+
+  it("evaluates disjunctive eligibility in three values and names what is missing", () => {
+    const base: Situation = { cancer: "breast-cancer", receptorStatus: ["her2-positive"], phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"], neoadjuvantHer2Therapy: ["dual"] };
+    const tdxd = (p: Situation) => evaluateDecision(g, her2, p).find(o => o.id === "opt-her2-tdxd")!;
+    expect(tdxd({ ...base, residualNodes: ["ypn-positive"], clinicalStage: ["II"] }).eligibility).toBe("applies");
+    expect(tdxd({ ...base, residualNodes: ["ypn0"], clinicalStage: ["III"] }).eligibility).toBe("applies");
+    expect(tdxd({ ...base, residualNodes: ["ypn0"], clinicalStage: ["II"] }).eligibility).toBe("ineligible");
+    const unknown = tdxd({ ...base, clinicalStage: ["II"] });
+    expect(unknown).toMatchObject({ eligibility: "undetermined", applies: false, missingDimensions: ["residualNodes"] });
+    // A patient stating several possible values is not yet placed either.
+    expect(eligibilityOf({ ...base, residualNodes: ["ypn0", "ypn-positive"], clinicalStage: ["II"] }, optionSituations(her2.options.find(o => o.id === "opt-her2-tdxd")!)).eligibility).toBe("undetermined");
+    // The comparison ranks an undetermined option after the eligible ones and before the ineligible.
+    const cmp = g.compareOptions(her2, { ...base, clinicalStage: ["II"] });
+    expect(cmp.options.find(o => o.id === "opt-her2-tdxd")?.verdict).toBe("undetermined");
+  });
+
+  it("accepts typed non-drug interventions and compares them by kind, id and qualifier", () => {
+    const rt = { kind: "radiotherapy" as const, id: "whole-breast-irradiation" };
+    expect(InterventionSchema.parse(["capecitabine", rt, { kind: "procedure", id: "mastectomy", qualifier: "skin-sparing" }])).toHaveLength(3);
+    expect(InterventionSchema.safeParse([{ kind: "surgery", id: "x" }]).success).toBe(false);
+    expect(DecisionOptionSchema.safeParse({ ...decisionModels.find(m => m.id === "breast-surgery-decision")!.options[0], intervention: [{ kind: "procedure", id: "breast-conserving-surgery" }] }).success).toBe(true);
+    const effect = claims.find(c => c.kind === "effect" && c.evidence.some(l => l.result && l.direction === "supports"))!;
+    const rid = effect.evidence.find(l => l.result && l.direction === "supports")!.result!;
+    const gap = (claimItems: InterventionItem[], bindingItems: InterventionItem[]) => {
+      const G = mutate(d => {
+        d.bindings = d.bindings.map(b => (b.result === rid ? { ...b, intervention: bindingItems } : b));
+        d.claims = d.claims.map(c => (c.id === effect.id ? { ...c, intervention: claimItems } : c));
+      });
+      const c = G.claims.get(effect.id)!;
+      return G.lineGaps(c, c.evidence.find(l => l.result === rid)!).some(x => x.key === "intervention");
+    };
+    expect(gap([rt], [rt])).toBe(false);
+    expect(gap([rt], [{ ...rt, qualifier: "hypofractionated" }])).toBe(true);
+    expect(gap([rt], ["whole-breast-irradiation"])).toBe(true);
+    expect(gap(["capecitabine"], [{ kind: "drug", id: "capecitabine" }])).toBe(false);
+    expect(unresolvedDrugs([rt, { kind: "observation", id: "active-surveillance" }])).toEqual([]);
+    expect(unresolvedDrugs([{ kind: "drug", id: "not-a-drug" }])).toEqual(["not-a-drug"]);
+  });
+
+  it("finds an empty cell of a claim's people that each dimension alone hides", () => {
+    const claim: Situation = { cancer: "nsclc", lungStage: ["IB", "II", "IIIA"], pdl1TumourCells: ["below-1", "50-or-more"] };
+    const lines: Situation[] = [{ cancer: "nsclc", lungStage: ["IB"], pdl1TumourCells: ["below-1"] }, { cancer: "nsclc", lungStage: ["II", "IIIA"], pdl1TumourCells: ["50-or-more"] }];
+    expect(jointCoverageGaps(claim, lines)).toEqual([
+      { pdl1TumourCells: "below-1", lungStage: "II" },
+      { pdl1TumourCells: "below-1", lungStage: "IIIA" },
+      { pdl1TumourCells: "50-or-more", lungStage: "IB" },
+    ]);
+    expect(jointCoverageGaps(claim, [{ cancer: "nsclc" }])).toEqual([]);
+    // Widen her2-rcb-separates-outcome-on-trastuzumab to claim single+dual when its Symmans lines only measured single.
+    const G = mutate(d => {
+      d.claims = d.claims.map(x =>
+        x.id === "her2-rcb-separates-outcome-on-trastuzumab"
+          ? { ...x, situation: { ...x.situation, neoadjuvantHer2Therapy: ["single", "dual"] } }
+          : x,
+      );
+    });
+    const her2Rcb = G.claims.get("her2-rcb-separates-outcome-on-trastuzumab")!;
+    expect(G.coverageGaps(her2Rcb)).toEqual([{ neoadjuvantHer2Therapy: "dual" }]);
+    const doubt = G.doubts(her2Rcb).find(d => d.key.endsWith("/coverage"))!;
+    expect(doubt.advisory).toBe(true);
+  });
+
+  it("names the cause of every downgrade, leaves absence untested, and holds every claim under its weakest premise", () => {
+    for (const c of claims) {
+      const gr = g.gradeClaim(c.id);
+      const keys = new Set([...g.doubts(c).map(d => d.key), ...g.defeatersOn(c.id).map(d => d.id), ...c.premises, `${c.id}/assumption`, ...c.evidence.map(l => `${c.id}/${l.result}/disputes`)]);
+      for (const e of gr.ledger.filter(x => x.steps > 0)) {
+        expect(e.keys.length, `${c.id} ${e.domain}`).toBeGreaterThan(0);
+        for (const k of e.keys) expect(keys.has(k), `${c.id} ${e.domain} ${k}`).toBe(true);
+      }
+      if (c.kind === "absence") expect(gr.tier).toBe("untested");
+      for (const p of c.premises) {
+        const pt = g.gradeClaim(p).tier;
+        if (gr.tier !== "untested" && pt !== "untested") expect(GRADE_TIERS.indexOf(gr.tier), `${c.id} above ${p}`).toBeGreaterThanOrEqual(GRADE_TIERS.indexOf(pt));
+      }
+    }
+    // An absence claim given a graded premise is still untested.
+    const high = claims.find(c => g.gradeClaim(c.id).tier === "high" && !c.premises.length)!;
+    const absence = claims.find(c => c.kind === "absence")!;
+    const G = mutate(d => { d.claims = d.claims.map(c => (c.id === absence.id ? { ...c, premises: [high.id] } : c)); });
+    expect(G.gradeClaim(absence.id).tier).toBe("untested");
+  });
+
+  it("never lowers a claim for an independent supporting line of another design", () => {
+    const donor = claims.flatMap(c => c.evidence.filter(l => l.result && l.inference === "randomized-comparison").map(l => l))[0];
+    let checked = 0;
+    for (const c of claims) {
+      if (g.gradeClaim(c.id).tier === "untested" || !c.evidence.some(l => l.result && l.direction === "supports")) continue;
+      const G = mutate((d, results) => {
+        results.set("t-indep", { pmid: "t-indep", result: { ...g.results.get(donor.result!)!.result, id: "t-indep", cohort: "t-indep-cohort", supersedes: undefined } as CitedResult["result"] });
+        d.bindings = [...d.bindings, { ...g.bindings.get(donor.result!)!, result: "t-indep" }];
+        d.cohorts = [...d.cohorts, { id: "t-indep-cohort", description: "test" }];
+        d.claims = d.claims.map(x => (x.id === c.id ? { ...x, evidence: [...x.evidence, { ...donor, direction: "supports" as const, result: "t-indep", applicability: {} }] } : x));
+      });
+      expect(GRADE_TIERS.indexOf(G.gradeClaim(c.id).tier as (typeof GRADE_TIERS)[number]), c.id).toBeLessThanOrEqual(GRADE_TIERS.indexOf(g.gradeClaim(c.id).tier as (typeof GRADE_TIERS)[number]));
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
+  it("calls two options incomparable when no claim compares them head to head", () => {
+    const single: Situation = { ...post, neoadjuvantHer2Therapy: ["single"] };
+    const between = (m: DecisionModel, p: Situation, a: string, b: string) => g.compareOptions(m, p).pairs.find(x => [x.a, x.b].includes(a) && [x.a, x.b].includes(b))!;
+    const pair = (m: DecisionModel, p: Situation) => between(m, p, "opt-her2-tdxd", "opt-her2-tdm1");
+    expect(pair(her2, single).relation).toBe("head-to-head");
+    const without: DecisionModel = { ...her2, options: her2.options.map(o => ({ ...o, argumentsFor: o.argumentsFor.filter(a => a.claim !== "her2-tdxd-idfs-vs-tdm1") })) };
+    expect(pair(without, single).relation).toBe("incomparable");
+    // After dual blockade DESTINY-Breast05's own subgroup claim still compares them.
+    expect(pair(without, post)).toMatchObject({ relation: "head-to-head", claims: ["her2-tdxd-after-dual-blockade"] });
+    // T-DM1 against continued trastuzumab with pertuzumab: no trial, so no ordering.
+    expect(between(her2, post, "opt-her2-tdm1", "opt-her2-hp-continuation").relation).toBe("incomparable");
+  });
+
+  it("validates a sequenced plan step by step, satisfying a prerequisite by a drug that carries it", () => {
+    const seq = g.validatePlan(her2, [post, extended(["trastuzumab-emtansine"])], ["opt-her2-tdm1", "opt-her2-neratinib"]);
+    expect(seq.valid).toBe(true);
+    expect(seq.issues.find(i => i.kind === "requires-prior-class")).toMatchObject({ option: "opt-her2-neratinib", severity: "warning" });
+    expect(seq.issues.some(i => i.kind === "uncertainty" && i.detail.startsWith("her2-no-rct-neratinib-after-adc"))).toBe(true);
+    expect(seq.combinationWarnings.map(w => w.claims)).toContainEqual(["her2-no-rct-neratinib-after-adc"]);
+    const reversed = g.validatePlan(her2, [extended(["trastuzumab-emtansine"]), post], ["opt-her2-neratinib", "opt-her2-tdm1"]);
+    expect(reversed.issues.some(i => i.kind === "requires-prior" && i.severity === "error")).toBe(true);
+    // An option whose eligibility is not yet known is a warning, not an error.
+    const unknown = g.validatePlan(her2, { ...post, residualNodes: undefined, clinicalStage: ["II"] }, ["opt-her2-tdxd"]);
+    expect(unknown.issues.find(i => i.kind === "eligibility-undetermined")?.detail).toContain("residualNodes");
+  });
+
+  it("checks two options with no declared conflict against the graph's absence and safety claims", () => {
+    const plan = g.validatePlan(tnbc, tnbc.situation, ["opt-tnbc-adjuvant-pembrolizumab", "opt-tnbc-adjuvant-capecitabine"]);
+    expect(plan.combinationWarnings.map(w => `${w.kind}:${w.claims.join(",")}`).sort()).toEqual([
+      "combination-safety-evidence:capecitabine-plus-pembrolizumab-toxicity",
+      "untested-combination:no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab",
+    ]);
+    expect(plan.valid).toBe(true);
+    // A comparison of two drugs is not a combination of them: NALIRIFOX against FOLFIRINOX names no untested pairing.
+    const panc = decisionModels.find(m => m.id === "pancreatic-first-decision")!;
+    expect(g.validatePlan(panc, panc.situation, ["panc-perioperative", "panc-met-nal"]).combinationWarnings).toEqual([]);
+    expect(g.validatePlan(panc, panc.situation, ["panc-local-device", "panc-local-single"]).combinationWarnings).toEqual([]);
+  });
+
+  it("never counts one model's coefficients against each other, and finds a double count inside one claim", () => {
+    const doubles = (G: ArgumentGraph, ids: string[]) => G.covariateOverlaps(ids).overlaps.filter(o => o.kind === "double-count");
+    const ispy = g.claims.get("rcb-still-prognostic-after-io")!;
+    const split = mutate(d => { d.claims = d.claims.flatMap(c => (c.id === ispy.id ? [{ ...c, id: "t-ispy-a", evidence: [c.evidence[0]] }, { ...c, id: "t-ispy-b", evidence: [c.evidence[1]] }] : [c])); });
+    expect(doubles(split, ["t-ispy-a", "t-ispy-b"])).toEqual([]);
+    expect(doubles(g, [ispy.id])).toEqual([]);
+    const together = mutate(d => {
+      const rcb = d.claims.find(c => c.id === "rcb-separates-outcome-without-io")!, lvi = d.claims.find(c => c.id === "residual-lvi-prognosis")!;
+      d.claims = [...d.claims, { ...lvi, id: "t-rcb-lvi", evidence: [rcb.evidence.find(l => l.result === "yau-efs-hr-per-rcb-unit-tnbc-adjusted")!, lvi.evidence.find(l => l.result === "lee-dfs-hr-lvi-residual-tnbc-adjusted")!] }];
+    });
+    expect(doubles(together, ["t-rcb-lvi"]).map(o => o.concepts)).toContainEqual(["rcb"]);
+  });
+
+  it("finds uncited null strata under a positive effect claim", () => {
+    const rows = g.citeClosure();
+    expect(rows.some(r => r.claim === "nsclc-osimertinib-os-egfr" && r.stratum === "adaura-os-hr-l858r-2026")).toBe(true);
+    for (const r of rows) {
+      const c = g.claims.get(r.claim)!;
+      expect(c.evidence.some(l => l.result === r.stratum)).toBe(false);
+      expect(r.interval.lower < 1 && r.interval.upper > 1).toBe(true);
+    }
+  });
+
+  it("reports applicability notes that name neither a live gap nor a live doubt", () => {
+    for (const r of g.staleNotes()) {
+      const c = g.claims.get(r.claim)!;
+      const l = c.evidence.find(x => (x.result ?? x.quote?.label) === r.line)!;
+      expect(g.lineGaps(c, l).some(x => x.key === r.key)).toBe(false);
+    }
+  });
+
+  it("asks a decision card for a model input only when the card prints a figure", () => {
+    const text = (use: string) => {
+      const [tool, card] = use.split("#");
+      const c = DECISION_TOOLS.find(t => t.id === tool)?.cards.find(x => x.id === card);
+      return c ? [c.title, c.meaning, ...c.quotes.map(q => q.text), ...(c.questions ?? [])].join(" ") : undefined;
+    };
+    const withText = auditPatterns(g, { cardText: text }).gaps.filter(x => x.slot === "model-inputs");
+    for (const gap of withText) expect(statementNumbers(text(gap.subject) ?? "").length, gap.subject).toBeGreaterThan(0);
+    expect(withText.length).toBeLessThan(auditPatterns(g).gaps.filter(x => x.slot === "model-inputs").length);
   });
 });

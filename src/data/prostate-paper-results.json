@@ -88722,7 +88722,8 @@
    "context": {
     "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
     "location": "Supplementary Table 2, incident cohort sizes"
-   }
+   },
+   "endpointDefinition": "The BRCA2 carrier header gives 27 incident diagnoses. Its listed treatment counts sum to 26, and the table leaves the treatment-specific denominator unstated."
   },
   {
    "kind": "categorical-distribution",
@@ -89217,6 +89218,125 @@
     "text": "Median PSA at dx (IQR)\n                                  3·8 (3·5-6·3)         4·2 (3·3-5·7)        0·7         4·2 (3·2-5·4)     4·1 (3·5-8·8)     0·6\n (ng/mL)",
     "section": "full-text",
     "location": "Supplementary Table 2, p. 9, PSA at incident prostate cancer diagnosis",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Extent of incident prostate cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Organ-confined",
+    "Nonlocalized (T3 or higher)"
+   ],
+   "groups": [
+    {
+     "group": "BRCA2 carrier",
+     "denominator": 27,
+     "counts": [
+      {
+       "category": "Organ-confined",
+       "n": 21,
+       "percent": 78
+      },
+      {
+       "category": "Nonlocalized (T3 or higher)",
+       "n": 6,
+       "percent": 22
+      }
+     ]
+    },
+    {
+     "group": "BRCA2 noncarrier",
+     "denominator": 12,
+     "counts": [
+      {
+       "category": "Organ-confined",
+       "n": 9,
+       "percent": 75
+      },
+      {
+       "category": "Nonlocalized (T3 or higher)",
+       "n": 3,
+       "percent": 25
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.9,
+    "relation": "greater-than",
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Organ confined                   21        78%         9       75%                      9         82%      9      100%\n                                                                             >0.9                                            0·5\n Non Localised (T3+)              6         22%         3       25%                      2         18%      0        0",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, organ-confined versus nonlocalized incident cancer",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
+   },
+   "context": {
+    "text": "Incident Prostate           BRCA2+ (n=27)         BRCA2- (n=12)                    BRCA1+ (n=11)       BRCA1- (n=9)    p-value",
+    "location": "Supplementary Table 2, incident cohort sizes"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "population": "IMPACT cancers detected under the study algorithm in PSA screening rounds two through five",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Extent of incident prostate cancer",
+   "endpointType": "clinical",
+   "categories": [
+    "Organ-confined",
+    "Nonlocalized (T3 or higher)"
+   ],
+   "groups": [
+    {
+     "group": "BRCA1 carrier",
+     "denominator": 11,
+     "counts": [
+      {
+       "category": "Organ-confined",
+       "n": 9,
+       "percent": 82
+      },
+      {
+       "category": "Nonlocalized (T3 or higher)",
+       "n": 2,
+       "percent": 18
+      }
+     ]
+    },
+    {
+     "group": "BRCA1 noncarrier",
+     "denominator": 9,
+     "counts": [
+      {
+       "category": "Organ-confined",
+       "n": 9,
+       "percent": 100
+      },
+      {
+       "category": "Nonlocalized (T3 or higher)",
+       "n": 0,
+       "percent": 0
+      }
+     ]
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.5,
+    "test": "Fisher exact"
+   },
+   "source": {
+    "text": "Organ confined                   21        78%         9       75%                      9         82%      9      100%\n                                                                             >0.9                                            0·5\n Non Localised (T3+)              6         22%         3       25%                      2         18%      0        0",
+    "section": "full-text",
+    "location": "Supplementary Table 2, p. 9, organ-confined versus nonlocalized incident cancer",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283826000576-mmc1.pdf#page=9"
    },
    "context": {
@@ -95777,11 +95897,12 @@
    "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
    "groupBasis": "assigned-treatment",
    "analysisSet": "evaluable",
-   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpoint": "EORTC QLQ-PR25 sexual domain score",
    "endpointType": "patient-reported",
    "patientReported": {
     "instrument": "EORTC QLQ-PR25",
-    "domain": "Sexual symptoms"
+    "domain": "Sexual activity or functioning",
+    "higherIsBetter": true
    },
    "timepoint": "Baseline",
    "measure": "Mean observed score",
@@ -95817,6 +95938,11 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Sexual Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "location": "ClinicalTrials.gov NCT02203695, QLQ-PR25 score interpretation",
+    "text": "The European Organization for the Research and Treatment of Cancer (EORTC-QLQ-P25) quality of life questionnaire, Prostate Cancer Module. Uses a 4-point Likert scale, with responses ranging from \"not at all\" to \"very much\" for sexual symptoms and treatment related symptoms. Domain scores range 0 to 100, with higher scores reflecting either more symptoms (urinary, bowel, hormonal treatment-related symptoms) or higher levels of activity or functioning (sexual)."
    }
   },
   {
@@ -95824,11 +95950,12 @@
    "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
    "groupBasis": "assigned-treatment",
    "analysisSet": "evaluable",
-   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpoint": "EORTC QLQ-PR25 sexual domain score",
    "endpointType": "patient-reported",
    "patientReported": {
     "instrument": "EORTC QLQ-PR25",
-    "domain": "Sexual symptoms"
+    "domain": "Sexual activity or functioning",
+    "higherIsBetter": true
    },
    "timepoint": "End of treatment, 180 days",
    "measure": "Mean observed score",
@@ -95864,6 +95991,11 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment (180 days) -Sexual Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "location": "ClinicalTrials.gov NCT02203695, QLQ-PR25 score interpretation",
+    "text": "The European Organization for the Research and Treatment of Cancer (EORTC-QLQ-P25) quality of life questionnaire, Prostate Cancer Module. Uses a 4-point Likert scale, with responses ranging from \"not at all\" to \"very much\" for sexual symptoms and treatment related symptoms. Domain scores range 0 to 100, with higher scores reflecting either more symptoms (urinary, bowel, hormonal treatment-related symptoms) or higher levels of activity or functioning (sexual)."
    }
   },
   {
@@ -95871,11 +96003,12 @@
    "population": "SALV-ENZA patients with a recorded registry questionnaire at the visit",
    "groupBasis": "assigned-treatment",
    "analysisSet": "evaluable",
-   "endpoint": "EORTC QLQ-PR25 sexual symptoms score",
+   "endpoint": "EORTC QLQ-PR25 sexual domain score",
    "endpointType": "patient-reported",
    "patientReported": {
     "instrument": "EORTC QLQ-PR25",
-    "domain": "Sexual symptoms"
+    "domain": "Sexual activity or functioning",
+    "higherIsBetter": true
    },
    "timepoint": "Six months after treatment",
    "measure": "Mean observed score",
@@ -95911,6 +96044,11 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment-Sexual Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "location": "ClinicalTrials.gov NCT02203695, QLQ-PR25 score interpretation",
+    "text": "The European Organization for the Research and Treatment of Cancer (EORTC-QLQ-P25) quality of life questionnaire, Prostate Cancer Module. Uses a 4-point Likert scale, with responses ranging from \"not at all\" to \"very much\" for sexual symptoms and treatment related symptoms. Domain scores range 0 to 100, with higher scores reflecting either more symptoms (urinary, bowel, hormonal treatment-related symptoms) or higher levels of activity or functioning (sexual)."
    }
   },
   {
@@ -95959,7 +96097,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Treatment related Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96007,7 +96146,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of treatment (180 days) -Treatment related Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96055,7 +96195,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment-Treatment Related Symptoms",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96103,7 +96244,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96151,7 +96293,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treament (180 Days)",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96199,7 +96342,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 months Post-Treament",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96247,7 +96391,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Physical Functioning",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96295,7 +96440,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment - (180 Days) Physical Functioning",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96343,6 +96489,12 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 Months Post-treatment - Physical Functioning",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
+   },
+   "analysis": "secondary",
+   "sourceConflict": {
+    "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline-Physical Functioning",
+    "text": "How Well Participants Tolerate Treatment Assessed by the European Organization for Research and Treatment of Cancer Quality of Life Questionnaire (EORTC QLQ-C30).\nBaseline, End of Treatment (180 Days) and 6 Months Post-treatment\nBaseline-Physical Functioning\nGroup | Participants | MEAN | Standard Deviation\nSRT Plus Enzalutamide | 11 | 92.22 | 10.68\nSRT Plus Placebo | 11 | 100. | 0.00",
+    "note": "The posted six-month means and standard deviations exactly match the baseline values in both arms, with fewer participants assessed at six months. A duplicate registry entry is possible."
    }
   },
   {
@@ -96391,7 +96543,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, Baseline",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96439,7 +96592,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, End of Treatment (180 days)",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   },
   {
    "kind": "continuous-summary",
@@ -96487,7 +96641,8 @@
     "section": "full-text",
     "location": "ClinicalTrials.gov NCT02203695, Outcome Measures, 6 months Post-Treatment",
     "url": "https://clinicaltrials.gov/study/NCT02203695?tab=results"
-   }
+   },
+   "analysis": "secondary"
   }
  ],
  "41223345": [

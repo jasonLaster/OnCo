@@ -1,7 +1,7 @@
 import type MiniSearch from "minisearch";
 import type { SearchResult } from "minisearch";
 import type { SearchDoc } from "@/lib/search-index";
-import { NAME_BOOST, nameBoost, rankHits, recordWeight, SEARCH_INDEX_OPTIONS, TYPED_SEARCH_OPTIONS } from "@/lib/search-rank";
+import { NAME_BOOST, nameBoost, normaliseName, rankHits, recordWeight, SEARCH_INDEX_OPTIONS, TYPED_SEARCH_OPTIONS } from "@/lib/search-rank";
 import { contentWords } from "@/lib/semantic";
 import { fromNameDoc, type SearchNameDoc } from "@/lib/search-names";
 
@@ -120,6 +120,18 @@ export function askLexical(ms: MiniSearch<SearchDoc>, question: string, k: numbe
   // Deliberately not searchRanked: that raises the weight on prefix matches for someone typing into a box, and
   // on a whole question it costs extractive recall (see TYPED_SEARCH_OPTIONS).
   const hits = rankHits(ms.search(query) as RankedHit[], query).filter((h) => h.kind !== "page");
+  // A shared pair of words in the same order is stronger evidence than two
+  // independent matches. Keep each name, alias and summary as a separate field.
+  const words = normaliseName(query).split(" ");
+  const phrases = words.slice(1).map((word, i) => ` ${words[i]} ${word} `);
+  if (phrases.length) for (const hit of hits) {
+    const fields = [hit.name, ...(hit.aka ?? "").split("\n"), hit.tldr ?? ""];
+    const phraseMatch = fields.some(field => {
+      const text = ` ${normaliseName(field)} `;
+      return phrases.some(phrase => text.includes(phrase));
+    });
+    if (phraseMatch) hit.score *= 1.3;
+  }
   const byId = new Map(hits.map((h) => [String(h.id), h]));
   // A subtype's name carries its parent's name ("Large-cell lung carcinoma" under non-small-cell lung cancer), so on
   // the parent's tokens the subtypes crowd the parent out. When the parent is also a hit and the subtype matched no

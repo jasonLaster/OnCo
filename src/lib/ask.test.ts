@@ -705,6 +705,7 @@ describe("Ask OnCo end to end", () => {
     // 0.3903), and breaking fused ties towards one list (450 questions change, rubric 0.6870). The osimertinib loss
     // has no fix that is not a rule for one question, so it stands. The floor is unchanged and 0.0004 below.
     { date: "2026-11-30", recall: 0.4297, note: "DIPG deep dive (0.4272 alone) plus a technology named by its abbreviation in capitals placed with the named technologies; extractive rubric 0.6970" },
+    { date: "2026-12-11", recall: 0.4352, note: "full-text paper batch at 0.4227 before the lexical phrase boost; extractive rubric 0.6915 before and 0.6850 after" },
   ];
   /** Floors set since the ratchet began, in order. Each entry must be at least the one before it. */
   const EXTRACTIVE_FLOORS: ReadonlyArray<{ date: string; recall: number; rubric: number; change: string }> = [
@@ -718,6 +719,7 @@ describe("Ask OnCo end to end", () => {
     // Raised by a ranking change (ask.ts namedDrugs): measured 0.4343 and 0.6825, so recall moves to the measurement
     // minus 0.005; the rubric floor stays where it is, below the measurement.
     { date: "2026-11-11", recall: 0.4293, rubric: 0.66, change: "a medicine the question names placed first in retrieval (measured 0.4343, rubric 0.6825)" },
+    { date: "2026-12-11", recall: 0.4302, rubric: 0.66, change: "adjacent query words appearing together in one name, alias or summary (measured 0.4352)" },
   ];
 
   it("only ever raises the extractive floor", () => {

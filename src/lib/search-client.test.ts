@@ -31,3 +31,16 @@ describe("incremental search index", () => {
     expect(searchRanked(index.ms, "immunotherapy")[0].id).toBe(document.id);
   });
 });
+
+describe("Ask word search", () => {
+  it("prefers a whole phrase within one alias to the same words split across aliases", async () => {
+    const { askLexical, loadSearch } = await import("./search-client");
+    const entry = { ...document, name: "Example", tldr: "", tags: "" };
+    fetchIndex.mockResolvedValue(new Response(JSON.stringify([
+      { ...entry, id: "split", aka: "alpha\nbeta" },
+      { ...entry, id: "together", aka: "alpha beta" },
+    ])));
+    const index = await loadSearch();
+    expect(askLexical(index.ms, "What is alpha beta used for?", 2)).toEqual(["together", "split"]);
+  });
+});

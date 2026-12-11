@@ -51,6 +51,94 @@
   },
   {
    "kind": "observed-proportion",
+   "endpoint": "PTEN protein loss by detailed specimen type",
+   "endpointType": "biomarker",
+   "population": "Tumour specimens from patients treated with abiraterone after docetaxel; some patients contributed multiple specimens",
+   "analysisUnit": "specimens",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Stored primary and metastatic tissue",
+   "groups": [
+    {
+     "group": "Core biopsy",
+     "numerator": 40,
+     "denominator": 119
+    },
+    {
+     "group": "Transurethral resection",
+     "numerator": 10,
+     "denominator": 16
+    },
+    {
+     "group": "Prostatectomy",
+     "numerator": 4,
+     "denominator": 5
+    },
+    {
+     "group": "Liver biopsy",
+     "numerator": 7,
+     "denominator": 10
+    },
+    {
+     "group": "Bone marrow trephine",
+     "numerator": 17,
+     "denominator": 34
+    },
+    {
+     "group": "Soft tissue",
+     "numerator": 6,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Table 1, specimen type and PTEN status columns",
+    "text": "Specimen type and PTEN status by IHC / N= / 200 / PTEN-positive / No (%) / PTEN-negative / No (%) / P Value / Primary tumors / Core biopsies / TURP / Radical prostatectomy / 140 / 119 / 16 / 5 / 86 (61%) / 79 / 6 / 1 / 54 (38%) / 40 / 10 / 4 / 0.1* / Distant metastases / Liver biopsy / Bone marrow trephine / Soft tissue / 60 / 10 / 34 / 16 / 30 (50%) / 3 / 17 / 10 / 30 (50%) / 7 / 17 / 6"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "endpoint": "Joint PTEN status in paired primary tumour and distant metastasis",
+   "endpointType": "biomarker",
+   "population": "Patients with paired primary prostate cancer and distant metastatic tissue in Supplementary Table 2",
+   "groupBasis": "single-group",
+   "categories": [
+    "Retained in both",
+    "Lost in primary only",
+    "Lost in distant metastasis only",
+    "Lost in both"
+   ],
+   "groups": [
+    {
+     "group": "Matched pairs",
+     "denominator": 42,
+     "counts": [
+      {
+       "category": "Retained in both",
+       "n": 19
+      },
+      {
+       "category": "Lost in primary only",
+       "n": 2
+      },
+      {
+       "category": "Lost in distant metastasis only",
+       "n": 4
+      },
+      {
+       "category": "Lost in both",
+       "n": 17
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Supplement: Table 2, primary versus distant metastatic tissue",
+    "text": "PTEN status by IHC in matched primary prostate cancer tissue and metastatic tissue / Primary tumors / vs / distant metastases / 42 matched / (same patient) / Primary Prostate / Tumors / PTEN-positive / N=23 / PTEN-negative / N=19 / Distant / Metastases / PTEN-positive / N=21 / 19 / 2 / PTEN-negative / N=21 / 4 / 17"
+   }
+  },
+  {
+   "kind": "observed-proportion",
    "endpoint": "Same PTEN status in matched hormone-sensitive and castration-resistant tissue",
    "endpointType": "biomarker",
    "population": "Patients with matched tissue and an evaluable pair",
@@ -5943,24 +6031,41 @@
    "measures": [
     {
      "measure": "sensitivity",
-     "percent": 40.3
+     "percent": 40.3,
+     "confidenceIntervalProportion": {
+      "lower": 0.28,
+      "upper": 0.53
+     }
     },
     {
      "measure": "specificity",
-     "percent": 97.9
+     "percent": 97.9,
+     "confidenceIntervalProportion": {
+      "lower": 0.95,
+      "upper": 0.99
+     }
     },
     {
      "measure": "positive-predictive-value",
-     "percent": 86.7
+     "percent": 86.7,
+     "confidenceIntervalProportion": {
+      "lower": 0.7,
+      "upper": 0.95
+     }
     },
     {
      "measure": "negative-predictive-value",
-     "percent": 83.2
+     "percent": 83.2,
+     "confidenceIntervalProportion": {
+      "lower": 0.78,
+      "upper": 0.88
+     }
     }
    ],
    "source": {
     "section": "full-text",
-    "text": "The median results of the 3 18F-DCFPyL-PET/CT readers for detecting pelvic lymph node metastases were compared with CT or MRI; 18F-DCFPyL-PET/CT demonstrated threefold higher PPV (86.7% vs. 28.3%), higher specificity (97.9% vs. 65.1%) and slightly higher NPV (83.2% vs. 77.8%), and similar sensitivity (40.3% vs. 42.6%"
+    "location": "Figure 3 (printed labels, transcribed)",
+    "text": "Figure 3 | All Pelvic Lymph Nodes n=252 | Sensitivity 40.3 (0.28, 0.53) | Specificity 97.9 (0.95, 0.99) | PPV 86.7 (0.70, 0.95) | NPV 83.2 (0.78, 0.88)"
    },
    "context": {
     "text": "No minimum size or standard uptake value criterion was used as a threshold for considering a node positive by PET/CT, while any disease confirmed microscopically was considered positive histopathology."
@@ -5969,7 +6074,6 @@
   {
    "kind": "diagnostic-accuracy",
    "test": "Contrast-enhanced CT or MRI, one central radiologist",
-   "threshold": "No minimum size or uptake value required to call a node positive",
    "referenceStandard": "Histopathology of pelvic lymph node dissection",
    "population": "Cohort A: men with high-risk prostate cancer planned for radical prostatectomy with pelvic lymph node dissection, with evaluable histopathology",
    "reader": "central",
@@ -5994,9 +6098,60 @@
    "source": {
     "section": "full-text",
     "text": "The median results of the 3 18F-DCFPyL-PET/CT readers for detecting pelvic lymph node metastases were compared with CT or MRI; 18F-DCFPyL-PET/CT demonstrated threefold higher PPV (86.7% vs. 28.3%), higher specificity (97.9% vs. 65.1%) and slightly higher NPV (83.2% vs. 77.8%), and similar sensitivity (40.3% vs. 42.6%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Histopathology of pelvic lymph node dissection",
+   "population": "Cohort A: men with high-risk prostate cancer planned for radical prostatectomy with pelvic lymph node dissection, with evaluable histopathology",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Post-hoc exclusion of patients whose largest nodal metastasis was ≤5 mm",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 60.0,
+     "confidenceIntervalProportion": {
+      "lower": 0.44,
+      "upper": 0.76
+     }
+    },
+    {
+     "measure": "specificity",
+     "percent": 97.9,
+     "confidenceIntervalProportion": {
+      "lower": 0.95,
+      "upper": 0.99
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 84.6,
+     "confidenceIntervalProportion": {
+      "lower": 0.66,
+      "upper": 0.94
+     }
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 92.9,
+     "confidenceIntervalProportion": {
+      "lower": 0.89,
+      "upper": 0.97
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 3 (printed labels, transcribed)",
+    "text": "Figure 3 | Pelvic Lymph Nodes >5mm n=225 | Sensitivity 60.0 (0.44, 0.76) | Specificity 97.9 (0.95, 0.99) | PPV 84.6 (0.66, 0.94) | NPV 92.9 (0.89, 0.97)"
    },
    "context": {
-    "text": "No minimum size or standard uptake value criterion was used as a threshold for considering a node positive by PET/CT, while any disease confirmed microscopically was considered positive histopathology."
+    "text": "In a post hoc sensitivity analysis, we evaluated PET/CT for detection of nodal metastases >5 mm in diameter based on the assumption that smaller tumor deposits are below PET detection limits.19 After exclusion of the 27 patients whose largest nodal metastasis was ≤5 mm, sensitivity and specificity both met the success criteria, and high PPV and NPV results were preserved"
    }
   },
   {
@@ -6069,6 +6224,380 @@
    "source": {
     "section": "full-text",
     "text": "Median sensitivity was 95.8% (95% CI: 87.8%—99.0%) and median PPV was 81.9% (95% CI: 73.7%—90.2%"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Bone",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 96.8,
+     "confidenceIntervalProportion": {
+      "lower": 0.82,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 81.6,
+     "confidenceIntervalProportion": {
+      "lower": 0.69,
+      "upper": 0.94
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5A (printed labels, transcribed)",
+    "text": "Figure 5A | Bone n=43 n=44 | Sensitivity 96.8 (0.82, 1.0) | PPV 81.6 (0.69, 0.94)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Lymph nodes",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 96.7,
+     "confidenceIntervalProportion": {
+      "lower": 0.82,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 81.0,
+     "confidenceIntervalProportion": {
+      "lower": 0.68,
+      "upper": 0.94
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5A (printed labels, transcribed)",
+    "text": "Figure 5A | Lymph Nodes n=39 | Sensitivity 96.7 (0.82, 1.0) | PPV 81.0 (0.68, 0.94)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Visceral or soft tissue",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceIntervalProportion": {
+      "lower": 0.66,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 90.0,
+     "confidenceIntervalProportion": {
+      "lower": 0.57,
+      "upper": 1.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5A (printed labels, transcribed)",
+    "text": "Figure 5A | Visceral/soft tissues n=10 | Sensitivity 100 (0.66, 1.0) | PPV 90.0 (0.57, 1.0)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Pelvic region",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100.0,
+     "confidenceIntervalProportion": {
+      "lower": 0.76,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 77.8,
+     "confidenceIntervalProportion": {
+      "lower": 0.54,
+      "upper": 0.92
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5B (printed labels, transcribed)",
+    "text": "Figure 5B | Pelvis region n=15 n=18 | Sensitivity 100.0 (0.76, 1.0) | PPV 77.8 (0.54, 0.92)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Extrapelvic region",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 96.4,
+     "confidenceIntervalProportion": {
+      "lower": 0.87,
+      "upper": 0.997
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 83.1,
+     "confidenceIntervalProportion": {
+      "lower": 0.74,
+      "upper": 0.92
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5B (printed labels, transcribed)",
+    "text": "Figure 5B | Extra-pelvic n=56 n=65 | Sensitivity 96.4 (0.87, 0.997) | PPV 83.1 (0.74, 0.92)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA <0.2 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 50,
+     "confidenceIntervalProportion": {
+      "lower": 0.09,
+      "upper": 0.91
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 67,
+     "confidenceIntervalProportion": {
+      "lower": 0.2,
+      "upper": 0.94
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) <0.2 n=2 | Sensitivity 50 (0.09, 0.91) | PPV 67 (0.20, 0.94)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA 0.2 to <1 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceIntervalProportion": {
+      "lower": 0.29,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 40,
+     "confidenceIntervalProportion": {
+      "lower": 0.12,
+      "upper": 0.77
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) 0.2 to <1 n=2 n=5 | Sensitivity 100 (0.29, 1.0) | PPV 40 (0.12, 0.77)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA 1 to <2 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceIntervalProportion": {
+      "lower": 0.51,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 83,
+     "confidenceIntervalProportion": {
+      "lower": 0.42,
+      "upper": 0.99
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) 1 to <2 n=5 n=6 | Sensitivity 100 (0.51, 1.0) | PPV 83 (0.42, 0.99)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA 2 to <5 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceIntervalProportion": {
+      "lower": 0.7,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 69,
+     "confidenceIntervalProportion": {
+      "lower": 0.44,
+      "upper": 0.86
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) 2 to <5 n=11 n=16 | Sensitivity 100 (0.70, 1.0) | PPV 69 (0.44, 0.86)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA 5 to ≤20 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceIntervalProportion": {
+      "lower": 0.8,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 90,
+     "confidenceIntervalProportion": {
+      "lower": 0.7,
+      "upper": 0.99
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) 5 to ≤20 n=19 n=21 | Sensitivity 100 (0.80, 1.0) | PPV 90 (0.70, 0.99)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "18F-DCFPyL PET/CT, median of three readers",
+   "referenceStandard": "Biopsy histopathology",
+   "population": "Cohort B: men with radiological evidence of local recurrence or metastasis on conventional imaging who had a biopsy",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Baseline PSA >20 ng/mL",
+    "basis": "measured-characteristic"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 96.8,
+     "confidenceIntervalProportion": {
+      "lower": 0.82,
+      "upper": 1.0
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 91,
+     "confidenceIntervalProportion": {
+      "lower": 0.76,
+      "upper": 0.98
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Figure 5C (printed labels, transcribed)",
+    "text": "Figure 5C | Baseline PSA (ng/mL) >20 n=31 n=33 | Sensitivity 96.8 (0.82, 1.0) | PPV 91 (0.76, 0.98)"
    }
   },
   {

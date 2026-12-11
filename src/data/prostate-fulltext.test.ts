@@ -58,4 +58,15 @@ describe("prostate papers read in full", () => {
       ["Baseline prostate volume", "greater-than", 0.1],
     ]);
   });
+
+  it("keeps the OSPREY post-hoc accuracy estimate and interval on their printed scales", () => {
+    const results = byPmid("33634707").reportedResults;
+    const postHoc = results?.find(r => r.kind === "diagnostic-accuracy" && r.subgroup?.prespecified === false);
+    expect(postHoc).toMatchObject({
+      source: { location: "Figure 3 (printed labels, transcribed)" },
+      measures: expect.arrayContaining([
+        { measure: "sensitivity", percent: 60, confidenceIntervalProportion: { lower: 0.44, upper: 0.76 } },
+      ]),
+    });
+  });
 });

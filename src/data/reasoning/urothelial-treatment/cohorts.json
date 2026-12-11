@@ -1,0 +1,134 @@
+[
+  {
+    "id": "uro-niagara",
+    "description": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer",
+    "n": 1063,
+    "trial": "niagara"
+  },
+  {
+    "id": "uro-cm274",
+    "description": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+    "n": 709,
+    "trial": "checkmate-274"
+  },
+  {
+    "id": "uro-cm274-positive",
+    "description": "CheckMate 274, tumour PD-L1 expression of at least 1%",
+    "containedIn": "uro-cm274",
+    "trial": "checkmate-274"
+  },
+  {
+    "id": "uro-ambassador",
+    "description": "AMBASSADOR (NCT03244384), high-risk disease after radical surgery",
+    "n": 702
+  },
+  {
+    "id": "uro-im010",
+    "description": "IMvigor010 (NCT02450331), high-risk disease after radical surgery",
+    "n": 809
+  },
+  {
+    "id": "uro-im010-evaluable",
+    "description": "IMvigor010, baseline ctDNA evaluable",
+    "n": 581,
+    "containedIn": "uro-im010"
+  },
+  {
+    "id": "uro-im010-positive",
+    "description": "IMvigor010, baseline ctDNA detected",
+    "n": 214,
+    "containedIn": "uro-im010-evaluable"
+  },
+  {
+    "id": "uro-im011-enrolled",
+    "description": "IMvigor011, enrolled for surveillance after cystectomy",
+    "n": 761,
+    "trial": "imvigor011"
+  },
+  {
+    "id": "uro-im011",
+    "description": "IMvigor011, eligible patients randomised after ctDNA detection",
+    "n": 250,
+    "containedIn": "uro-im011-enrolled",
+    "trial": "imvigor011"
+  },
+  {
+    "id": "uro-ev",
+    "description": "EV-302, untreated locally advanced or metastatic urothelial carcinoma",
+    "n": 886,
+    "trial": "ev-302"
+  },
+  {
+    "id": "uro-ev-measurable",
+    "description": "EV-302, measurable disease at baseline by central review",
+    "containedIn": "uro-ev",
+    "trial": "ev-302"
+  },
+  {
+    "id": "uro-ev-eligible",
+    "description": "EV-302, measurable disease in the cisplatin-eligible subgroup",
+    "containedIn": "uro-ev-measurable",
+    "trial": "ev-302"
+  },
+  {
+    "id": "uro-ev-ineligible",
+    "description": "EV-302, measurable disease in the cisplatin-ineligible subgroup",
+    "containedIn": "uro-ev-measurable",
+    "trial": "ev-302"
+  },
+  {
+    "id": "uro-cm901",
+    "description": "CheckMate 901, cisplatin-eligible randomised chemotherapy substudy",
+    "n": 608,
+    "trial": "nct03036098"
+  },
+  {
+    "id": "uro-javelin",
+    "description": "JAVELIN Bladder 100, no progression after first-line platinum chemotherapy",
+    "n": 700,
+    "trial": "javelin-bladder-100"
+  },
+  {
+    "id": "uro-javelin-positive",
+    "description": "JAVELIN Bladder 100, PD-L1-positive by trial assay",
+    "containedIn": "uro-javelin",
+    "trial": "javelin-bladder-100"
+  },
+  {
+    "id": "uro-niagara-safety",
+    "description": "NIAGARA, cisplatin-eligible patients with operable muscle-invasive bladder cancer, safety analysis",
+    "containedIn": "uro-niagara",
+    "trial": "niagara"
+  },
+  {
+    "id": "uro-cm274-safety",
+    "description": "CheckMate 274, high-risk urothelial carcinoma after radical surgery, safety analysis",
+    "containedIn": "uro-cm274",
+    "trial": "checkmate-274"
+  },
+  {
+    "id": "uro-im011-safety",
+    "description": "IMvigor011, eligible patients randomised after ctDNA detection, safety analysis",
+    "containedIn": "uro-im011",
+    "trial": "imvigor011"
+  },
+  {
+    "id": "uro-ev-safety",
+    "description": "EV-302, untreated locally advanced or metastatic urothelial carcinoma, safety analysis",
+    "n": 873,
+    "containedIn": "uro-ev",
+    "trial": "ev-302"
+  },
+  {
+    "id": "uro-cm901-safety",
+    "description": "CheckMate 901, cisplatin-eligible randomised chemotherapy substudy, safety analysis",
+    "containedIn": "uro-cm901",
+    "trial": "nct03036098"
+  },
+  {
+    "id": "uro-javelin-safety",
+    "description": "JAVELIN Bladder 100, no progression after first-line platinum chemotherapy, safety analysis",
+    "containedIn": "uro-javelin",
+    "trial": "javelin-bladder-100"
+  }
+]

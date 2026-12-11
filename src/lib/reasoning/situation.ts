@@ -22,7 +22,7 @@ export const DIMENSIONS = {
    * `extended-adjuvant` (appended for the HER2-positive slice): after a completed course of adjuvant HER2-directed
    * treatment, as in ExteNET, where neratinib began once a year of trastuzumab had ended.
    */
-  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line", "extended-adjuvant"],
+  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line", "extended-adjuvant", "metastatic-maintenance"],
   /** What surgery after neoadjuvant treatment found. */
   pathologicResponse: ["pcr", "rcb-i", "rcb-ii", "rcb-iii", "residual-class-not-stated"],
   /** Pembrolizumab or another PD-1/PD-L1 antibody given with neoadjuvant chemotherapy. */
@@ -169,7 +169,7 @@ export const DIMENSIONS = {
   /** A tumour test can detect inherited or acquired variants. It does not establish germline status. */
   tumourBrca: ["mutated", "wild-type"],
   /** Clinical response after first-line platinum. PAOLA-1 also enrolled patients with no evidence of disease. */
-  platinumResponse: ["complete-or-partial", "no-evidence-of-disease"],
+  platinumResponse: ["complete-or-partial", "no-evidence-of-disease", "stable", "progressed"],
   firstLineBevacizumab: ["given", "not-given"],
   ovarianGrade: ["high-grade", "low-grade"],
   /** Surgical entry criterion for stage III PRIMA (NCT02655016). Stage IV was eligible regardless. */
@@ -219,6 +219,19 @@ export const DIMENSIONS = {
   psmaPet: ["positive", "negative"],
   /** PROfound cohort A was BRCA1, BRCA2 or ATM. Cohort B had one of twelve other repair genes. */
   hrrAlteration: ["brca1-brca2-atm", "other-hrr", "none-detected"],
+  // Urothelial carcinoma. Cisplatin ineligibility alone does not establish carboplatin eligibility.
+  platinumFitness: ["cisplatin", "carboplatin-only", "neither"],
+  /** Pathology after radical resection. Positive nodes take precedence over local stage. */
+  urothelialPathology: ["t2-n0", "t3-4a-or-node-positive", "other"],
+  /** The CheckMate 274 residual-disease route specifically required cisplatin before surgery. */
+  urothelialNac: ["cisplatin-based", "other-platinum", "non-platinum", "none"],
+  urothelialMargins: ["negative", "microscopic-positive"],
+  /** When no neoadjuvant cisplatin was given, trials differed on why adjuvant cisplatin was omitted. */
+  adjuvantCisplatin: ["ineligible-or-declined", "omitted-by-clinician", "planned"],
+  /** JAVELIN used the trial SP263 definition, distinct from tumour-cell staining in CheckMate 274. */
+  javelinPdL1: ["positive", "negative"],
+  /** Separate induction chemotherapy from first-line combinations containing a checkpoint inhibitor. */
+  urothelialFirstLine: ["gemcitabine-platinum-alone", "ev-pembrolizumab", "nivolumab-gemcitabine-cisplatin", "other"],
   // Cutaneous melanoma (src/data/reasoning/melanoma-io). `clinicalStage` and `phase` carry over.
   /** BRAF V600 mutation in the tumour, by the assay each trial required. Untested leaves the dimension open. */
   brafV600: ["mutant", "wild-type"],

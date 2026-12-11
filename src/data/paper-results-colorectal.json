@@ -25592,6 +25592,1054 @@
   {
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival",
+   "population": "Aged under 65 years patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.5,
+     "confidenceInterval": {
+      "lower": 3.79,
+      "upper": 6.21,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Age, years <65 30 5.5 (3.79–6.21) 0.57 (0.30–1.06) 0.0762 ≥65 24 7.0 (4.29–9.89)"
+   },
+   "subgroup": {
+    "definition": "Aged under 65 years (30 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Aged under 65 years patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 13.6,
+     "confidenceInterval": {
+      "lower": 9.29,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Age, years <65 30 13.6 (9.29–NA) 0.57 (0.26–1.27) 0.1711 ≥65 24 17.9 (12.18–27.29)"
+   },
+   "subgroup": {
+    "definition": "Aged under 65 years (30 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "context": {
+    "location": "Online Resource 5",
+    "text": "CI confidence interval, ECOG Eastern Cooperative Oncology Group, NA not achieved"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Aged under 65 years patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Aged under 65 years (30 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 30,
+     "confidenceInterval": {
+      "lower": 14.73,
+      "upper": 49.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Age, years <65 30 30.0% (14.73–49.40) 1.78 (0.53–5.95) 0.3479 ≥65 24 45.8% (25.55–67.18)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Aged 65 years or over patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 7,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 9.89,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Age, years <65 30 5.5 (3.79–6.21) 0.57 (0.30–1.06) 0.0762 ≥65 24 7.0 (4.29–9.89)"
+   },
+   "subgroup": {
+    "definition": "Aged 65 years or over (24 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Aged 65 years or over patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 17.9,
+     "confidenceInterval": {
+      "lower": 12.18,
+      "upper": 27.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Age, years <65 30 13.6 (9.29–NA) 0.57 (0.26–1.27) 0.1711 ≥65 24 17.9 (12.18–27.29)"
+   },
+   "subgroup": {
+    "definition": "Aged 65 years or over (24 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Aged 65 years or over patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Aged 65 years or over (24 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 45.8,
+     "confidenceInterval": {
+      "lower": 25.55,
+      "upper": 67.18,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Age, years <65 30 30.0% (14.73–49.40) 1.78 (0.53–5.95) 0.3479 ≥65 24 45.8% (25.55–67.18)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Male patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 6.1,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 8.32,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Sex Male 28 6.1 (4.29–8.32) 1.17 (0.55–2.49) 0.6764 Female 26 5.7 (4.11–6.25)"
+   },
+   "subgroup": {
+    "definition": "Male (28 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Male patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.7,
+     "confidenceInterval": {
+      "lower": 12.18,
+      "upper": 27.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Sex Male 28 14.7 (12.18–27.29) 1.62 (0.70–3.76) 0.2635 Female 26 12.6 (9.68–NA)"
+   },
+   "subgroup": {
+    "definition": "Male (28 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Male patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Male (28 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 32.1,
+     "confidenceInterval": {
+      "lower": 15.88,
+      "upper": 52.35,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Sex Male 28 32.1% (15.88–52.35) 1.44 (0.39–5.35) 0.5898 Female 26 42.3% (23.35–63.08)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Female patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.7,
+     "confidenceInterval": {
+      "lower": 4.11,
+      "upper": 6.25,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Sex Male 28 6.1 (4.29–8.32) 1.17 (0.55–2.49) 0.6764 Female 26 5.7 (4.11–6.25)"
+   },
+   "subgroup": {
+    "definition": "Female (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Female patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 12.6,
+     "confidenceInterval": {
+      "lower": 9.68,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Sex Male 28 14.7 (12.18–27.29) 1.62 (0.70–3.76) 0.2635 Female 26 12.6 (9.68–NA)"
+   },
+   "subgroup": {
+    "definition": "Female (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "context": {
+    "location": "Online Resource 5",
+    "text": "CI confidence interval, ECOG Eastern Cooperative Oncology Group, NA not achieved"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Female patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Female (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 42.3,
+     "confidenceInterval": {
+      "lower": 23.35,
+      "upper": 63.08,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Sex Male 28 32.1% (15.88–52.35) 1.44 (0.39–5.35) 0.5898 Female 26 42.3% (23.35–63.08)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "ECOG performance status 0 patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 6.1,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 6.57,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "ECOG performance status 0 37 6.1 (4.29–6.57) 0.79 (0.39–1.58) 0.5043 1 17 5.8 (2.36–7.96)"
+   },
+   "subgroup": {
+    "definition": "ECOG performance status 0 (37 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "ECOG performance status 0 patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.3,
+     "confidenceInterval": {
+      "lower": 12.21,
+      "upper": 27.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "ECOG performance status 0 37 14.3 (12.21–27.29) 1.74 (0.78–3.87) 0.1731 1 17 12.6 (8.61–19.29)"
+   },
+   "subgroup": {
+    "definition": "ECOG performance status 0 (37 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "ECOG performance status 0 patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "ECOG performance status 0 (37 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 29.7,
+     "confidenceInterval": {
+      "lower": 15.87,
+      "upper": 46.98,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "ECOG performance status 0 37 29.7% (15.87–46.98) 2.36 (0.64–8.65) 0.1963 1 17 52.9% (27.81–77.02)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "ECOG performance status 1 patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.8,
+     "confidenceInterval": {
+      "lower": 2.36,
+      "upper": 7.96,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "ECOG performance status 0 37 6.1 (4.29–6.57) 0.79 (0.39–1.58) 0.5043 1 17 5.8 (2.36–7.96)"
+   },
+   "subgroup": {
+    "definition": "ECOG performance status 1 (17 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "ECOG performance status 1 patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 12.6,
+     "confidenceInterval": {
+      "lower": 8.61,
+      "upper": 19.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "ECOG performance status 0 37 14.3 (12.21–27.29) 1.74 (0.78–3.87) 0.1731 1 17 12.6 (8.61–19.29)"
+   },
+   "subgroup": {
+    "definition": "ECOG performance status 1 (17 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "ECOG performance status 1 patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "ECOG performance status 1 (17 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 52.9,
+     "confidenceInterval": {
+      "lower": 27.81,
+      "upper": 77.02,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "ECOG performance status 0 37 29.7% (15.87–46.98) 2.36 (0.64–8.65) 0.1963 1 17 52.9% (27.81–77.02)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "No adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.8,
+     "confidenceInterval": {
+      "lower": 4.11,
+      "upper": 6.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Adjuvant chemotherapy No 38 5.8 (4.11–6.50) 1.03 (0.52–2.08) 0.9253 Yes 16 6.2 (4.29–7.89)"
+   },
+   "subgroup": {
+    "definition": "No adjuvant chemotherapy (38 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "No adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14,
+     "confidenceInterval": {
+      "lower": 11.39,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Adjuvant chemotherapy No 38 14.0 (11.39–NA) 1.38 (0.58–3.26) 0.4669 Yes 16 14.5 (7.79–19.29)"
+   },
+   "subgroup": {
+    "definition": "No adjuvant chemotherapy (38 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "context": {
+    "location": "Online Resource 5",
+    "text": "CI confidence interval, ECOG Eastern Cooperative Oncology Group, NA not achieved"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "No adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "No adjuvant chemotherapy (38 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 39.5,
+     "confidenceInterval": {
+      "lower": 24.04,
+      "upper": 56.61,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Adjuvant chemotherapy No 38 39.5% (24.04–56.61) 0.45 (0.11–1.83) 0.2671 Yes 16 31.3% (11.02–58.66)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 6.2,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 7.89,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Adjuvant chemotherapy No 38 5.8 (4.11–6.50) 1.03 (0.52–2.08) 0.9253 Yes 16 6.2 (4.29–7.89)"
+   },
+   "subgroup": {
+    "definition": "Adjuvant chemotherapy (16 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.5,
+     "confidenceInterval": {
+      "lower": 7.79,
+      "upper": 19.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Adjuvant chemotherapy No 38 14.0 (11.39–NA) 1.38 (0.58–3.26) 0.4669 Yes 16 14.5 (7.79–19.29)"
+   },
+   "subgroup": {
+    "definition": "Adjuvant chemotherapy (16 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Adjuvant chemotherapy patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Adjuvant chemotherapy (16 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 31.3,
+     "confidenceInterval": {
+      "lower": 11.02,
+      "upper": 58.66,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Adjuvant chemotherapy No 38 39.5% (24.04–56.61) 0.45 (0.11–1.83) 0.2671 Yes 16 31.3% (11.02–58.66)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Primary tumour not resected patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.9,
+     "confidenceInterval": {
+      "lower": 1.21,
+      "upper": 8.43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Resection of primary tumour No 12 5.9 (1.21–8.43) 0.74 (0.32–1.67) 0.4611 Yes 42 5.8 (4.29–6.57)"
+   },
+   "subgroup": {
+    "definition": "Primary tumour not resected (12 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Primary tumour not resected patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 12.9,
+     "confidenceInterval": {
+      "lower": 7.11,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Resection of primary tumour No 12 12.9 (7.11–NA) 0.39 (0.14–1.13) 0.0834 Yes 42 14.5 (11.39–27.29)"
+   },
+   "subgroup": {
+    "definition": "Primary tumour not resected (12 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "context": {
+    "location": "Online Resource 5",
+    "text": "CI confidence interval, ECOG Eastern Cooperative Oncology Group, NA not achieved"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Primary tumour not resected patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Primary tumour not resected (12 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 33.3,
+     "confidenceInterval": {
+      "lower": 9.92,
+      "upper": 65.11,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Resection of primary tumour No 12 33.3% (9.92–65.11) 1.30 (0.25–6.66) 0.7529 Yes 42 38.1% (23.57–54.36)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Primary tumour resected patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.8,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 6.57,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Resection of primary tumour No 12 5.9 (1.21–8.43) 0.74 (0.32–1.67) 0.4611 Yes 42 5.8 (4.29–6.57)"
+   },
+   "subgroup": {
+    "definition": "Primary tumour resected (42 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Primary tumour resected patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.5,
+     "confidenceInterval": {
+      "lower": 11.39,
+      "upper": 27.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Resection of primary tumour No 12 12.9 (7.11–NA) 0.39 (0.14–1.13) 0.0834 Yes 42 14.5 (11.39–27.29)"
+   },
+   "subgroup": {
+    "definition": "Primary tumour resected (42 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Primary tumour resected patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Primary tumour resected (42 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 38.1,
+     "confidenceInterval": {
+      "lower": 23.57,
+      "upper": 54.36,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Resection of primary tumour No 12 33.3% (9.92–65.11) 1.30 (0.25–6.66) 0.7529 Yes 42 38.1% (23.57–54.36)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "Under 600 days since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 6.1,
+     "confidenceInterval": {
+      "lower": 2.29,
+      "upper": 7.82,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Days after start of first-line therapy <600 27 6.1 (2.29–7.82) 0.64 (0.33–1.26) 0.1966 ≥600 26 5.8 (4.29–8.43)"
+   },
+   "subgroup": {
+    "definition": "Under 600 days since the start of first-line therapy (27 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "Under 600 days since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.1,
+     "confidenceInterval": {
+      "lower": 8.61,
+      "upper": 19.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Days after start of first-line therapy <600 27 14.1 (8.61–19.29) 0.86 (0.39–1.88) 0.6986 ≥600 26 14.7 (11.39–27.29)"
+   },
+   "subgroup": {
+    "definition": "Under 600 days since the start of first-line therapy (27 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "Under 600 days since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "Under 600 days since the start of first-line therapy (27 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 37,
+     "confidenceInterval": {
+      "lower": 19.4,
+      "upper": 57.63,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Days after start of first-line therapy <600 27 37.0% (19.40–57.63) 1.05 (0.29–3.83) 0.9451 ≥600 26 38.5% (20.23–59.43)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "population": "600 days or more since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 5.8,
+     "confidenceInterval": {
+      "lower": 4.29,
+      "upper": 8.43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 4",
+    "text": "Days after start of first-line therapy <600 27 6.1 (2.29–7.82) 0.64 (0.33–1.26) 0.1966 ≥600 26 5.8 (4.29–8.43)"
+   },
+   "subgroup": {
+    "definition": "600 days or more since the start of first-line therapy (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "population": "600 days or more since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "median": 14.7,
+     "confidenceInterval": {
+      "lower": 11.39,
+      "upper": 27.29,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 5",
+    "text": "Days after start of first-line therapy <600 27 14.1 (8.61–19.29) 0.86 (0.39–1.88) 0.6986 ≥600 26 14.7 (11.39–27.29)"
+   },
+   "subgroup": {
+    "definition": "600 days or more since the start of first-line therapy (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "population": "600 days or more since the start of first-line therapy patients",
+   "groupBasis": "single-group",
+   "assessment": "Best response",
+   "subgroup": {
+    "definition": "600 days or more since the start of first-line therapy (26 patients)",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "groups": [
+    {
+     "group": "Panitumumab plus trifluridine-tipiracil",
+     "percent": 38.5,
+     "confidenceInterval": {
+      "lower": 20.23,
+      "upper": 59.43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Online Resource 6",
+    "text": "Days after start of first-line therapy <600 27 37.0% (19.40–57.63) 1.05 (0.29–3.83) 0.9451 ≥600 26 38.5% (20.23–59.43)"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
    "population": "54 patients with RAS wild-type metastatic colorectal cancer in the full analysis set",
    "groupBasis": "observed-outcome",
    "analysis": "post-hoc",

@@ -2324,7 +2324,7 @@
    "endpointType": "patient-reported",
    "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
    "groupBasis": "assigned-treatment",
-   "analysis": "post-hoc",
+   "analysis": "secondary",
    "groups": [
     {
      "group": "Enzalutamide plus androgen deprivation therapy"
@@ -2348,6 +2348,1116 @@
    "source": {
     "section": "full-text",
     "text": "prespecified sensitivity analyses from the PRO SAP, using a clinically significant 2-point or greater increase from baseline in average BPI-SF score as the progression threshold, demonstrated that enzalutamide plus ADT delayed time to pain progression for worst pain and pain severity versus placebo plus ADT (Table 2"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "endpoint": "Time to PSA progression",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to PSA progression (months) | NR | NR | 0.19 (0.13 to 0.26) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.19,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.26
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "endpoint": "Time to PSA progression",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to PSA progression (months) | NR | NR | 0.19 (0.13 to 0.26) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": "not-reached"
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to deterioration in urinary symptoms",
+   "endpointDefinition": "Increase of at least one-half of the baseline standard deviation in the urinary symptoms subscale",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "urinary symptoms"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to deterioration of urinary symptoms (months) | NR | 16.8 | 0.88 (0.72 to 1.08) | .2162",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 1.08
+   },
+   "hypothesisTest": {
+    "pValue": 0.2162,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to deterioration in urinary symptoms",
+   "endpointDefinition": "Increase of at least one-half of the baseline standard deviation in the urinary symptoms subscale",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "urinary symptoms"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to deterioration of urinary symptoms (months) | NR | 16.8 | 0.88 (0.72 to 1.08) | .2162",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 16.8
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Time to first symptomatic skeletal event",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to first SSE, months | NR | NR | 0.52 (0.33 to 0.80) | .0026",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.0026,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Time to first symptomatic skeletal event",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to first SSE, months | NR | NR | 0.52 (0.33 to 0.80) | .0026",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": "not-reached"
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Time to castration resistance",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to castration resistance, months | NR | 13.8 | 0.28 (0.22 to 0.36) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.36
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "endpoint": "Time to castration resistance",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Median time to castration resistance, months | NR | 13.8 | 0.28 (0.22 to 0.36) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 13.8
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to deterioration in FACT-P total score",
+   "endpointDefinition": "Decrease of at least 10 points from baseline",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to deterioration of QoL (months) | 11.3 | 11.1 | 0.96 (0.81 to 1.14) | .6548",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "A deterioration of QoL is defined as a decrease of ≥ 10 points in the total Functional Assessment of Cancer Therapy–Prostate score from baseline.",
+    "location": "Table 2 footnotes"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.14
+   },
+   "hypothesisTest": {
+    "pValue": 0.6548,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to deterioration in FACT-P total score",
+   "endpointDefinition": "Decrease of at least 10 points from baseline",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "FACT-P",
+    "domain": "total score",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to deterioration of QoL (months) | 11.3 | 11.1 | 0.96 (0.81 to 1.14) | .6548",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "A deterioration of QoL is defined as a decrease of ≥ 10 points in the total Functional Assessment of Cancer Therapy–Prostate score from baseline.",
+    "location": "Table 2 footnotes"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": 11.3
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 11.1
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to pain progression, 30 percent threshold",
+   "endpointDefinition": "Increase from baseline of at least 30% in average pain severity",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain severity",
+    "higherIsBetter": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to pain progression (months) | 8.3 | 8.3 | 0.92 (0.78 to 1.07) | .2715",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.92,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.07
+   },
+   "hypothesisTest": {
+    "pValue": 0.2715,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to pain progression, 30 percent threshold",
+   "endpointDefinition": "Increase from baseline of at least 30% in average pain severity",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain severity",
+    "higherIsBetter": false
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to pain progression (months) | 8.3 | 8.3 | 0.92 (0.78 to 1.07) | .2715",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": 8.3
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 8.3
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to worsening in worst pain, sensitivity analysis",
+   "endpointDefinition": "Increase of at least two points in the worst pain item",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain item",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to worst pain (item 3) (months) | 14.1 | 11.1 | 0.82 (0.69 to 0.98) | .0322",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "Pain progression is defined as an increase of ≥ 2 points from baseline in the average Brief Pain Inventory–Short Form score.",
+    "location": "Table 2 footnotes"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 0.98
+   },
+   "hypothesisTest": {
+    "pValue": 0.0322,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to worsening in worst pain, sensitivity analysis",
+   "endpointDefinition": "Increase of at least two points in the worst pain item",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "worst pain item",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to worst pain (item 3) (months) | 14.1 | 11.1 | 0.82 (0.69 to 0.98) | .0322",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "Pain progression is defined as an increase of ≥ 2 points from baseline in the average Brief Pain Inventory–Short Form score.",
+    "location": "Table 2 footnotes"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": 14.1
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 11.1
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to worsening in pain severity, sensitivity analysis",
+   "endpointDefinition": "Increase of at least two points from baseline",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain severity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to pain severity (months) | 19.4 | 16.8 | 0.79 (0.65 to 0.97) | .0209",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "Pain progression is defined as an increase of ≥ 2 points from baseline in the average Brief Pain Inventory–Short Form score.",
+    "location": "Table 2 footnotes"
+   },
+   "measure": "hazard-ratio",
+   "group": "Enzalutamide plus androgen deprivation therapy",
+   "referenceGroup": "Placebo plus androgen deprivation therapy",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.97
+   },
+   "hypothesisTest": {
+    "pValue": 0.0209,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "population": "Men with metastatic hormone-sensitive prostate cancer, intention to treat",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "patient-reported",
+   "endpoint": "Time to worsening in pain severity, sensitivity analysis",
+   "endpointDefinition": "Increase of at least two points from baseline",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "BPI-SF",
+    "domain": "pain severity",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 2,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median time to pain severity (months) | 19.4 | 16.8 | 0.79 (0.65 to 0.97) | .0209",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "Pain progression is defined as an increase of ≥ 2 points from baseline in the average Brief Pain Inventory–Short Form score.",
+    "location": "Table 2 footnotes"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "median": 19.4
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "median": 16.8
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "PSA below 0.2 ng/mL",
+   "endpointType": "surrogate",
+   "population": "ITT patients with detectable PSA at baseline",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "assessment": "During study follow-up",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "numerator": 348,
+     "denominator": 511,
+     "percent": 68.1
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "numerator": 89,
+     "denominator": 506,
+     "percent": 17.6
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "PSA undetectable (< 0.2 ng/mL) rate | 348 (68.1) | 89 (17.6) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "This analysis was conducted using intent-to-treat patients who had detectable PSA values at baseline (enzalutamide plus ADT, n = 511; placebo plus ADT, n = 506).",
+    "location": "Table 2 footnotes"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "endpoint": "Objective response, measurable soft-tissue disease",
+   "endpointType": "surrogate",
+   "population": "ITT patients with measurable soft-tissue disease at baseline",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "assessment": "During study follow-up",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "numerator": 147,
+     "denominator": 177,
+     "percent": 83.1
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "numerator": 116,
+     "denominator": 182,
+     "percent": 63.7
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Objective response rate | 147 (83.1) | 116 (63.7) | < .001",
+    "location": "Table 2 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "This analysis was conducted using intent-to-treat patients who had measurable soft tissue disease at baseline (enzalutamide plus ADT, n = 177; placebo plus ADT, n = 182).",
+    "location": "Table 2 footnotes"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "ARCHES participants who received study drug",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "gradingSystem": "CTCAE version 4.03",
+   "groups": [
+    {
+     "group": "Enzalutamide plus androgen deprivation therapy",
+     "denominator": 572
+    },
+    {
+     "group": "Placebo plus androgen deprivation therapy",
+     "denominator": 574
+    }
+   ],
+   "events": [
+    {
+     "term": "AEs",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 487,
+       "percent": 85.1
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 493,
+       "percent": 85.9
+      }
+     ]
+    },
+    {
+     "term": "AEs",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 139,
+       "percent": 24.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 147,
+       "percent": 25.6
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Serious AEs",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 104,
+       "percent": 18.2
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 112,
+       "percent": 19.5
+      }
+     ]
+    },
+    {
+     "term": "Serious AEs",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 84,
+       "percent": 14.7
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 90,
+       "percent": 15.7
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Hot flash",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 155,
+       "percent": 27.1
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 128,
+       "percent": 22.3
+      }
+     ]
+    },
+    {
+     "term": "Hot flash",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 112,
+       "percent": 19.6
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 88,
+       "percent": 15.3
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 5,
+       "percent": 0.9
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 6,
+       "percent": 1.0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 70,
+       "percent": 12.2
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 61,
+       "percent": 10.6
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 4,
+       "percent": 0.7
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 43,
+       "percent": 7.5
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 62,
+       "percent": 10.8
+      }
+     ]
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 5,
+       "percent": 0.9
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 3,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Increased weight",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 35,
+       "percent": 6.1
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 44,
+       "percent": 7.7
+      }
+     ]
+    },
+    {
+     "term": "Increased weight",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 2,
+       "percent": 0.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 46,
+       "percent": 8.0
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 32,
+       "percent": 5.6
+      }
+     ]
+    },
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 19,
+       "percent": 3.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 10,
+       "percent": 1.7
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Diarrhea",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 34,
+       "percent": 5.9
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 33,
+       "percent": 5.7
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Edema, peripheral",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 29,
+       "percent": 5.1
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 38,
+       "percent": 6.6
+      }
+     ]
+    },
+    {
+     "term": "Edema, peripheral",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 37,
+       "percent": 6.5
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 29,
+       "percent": 5.1
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 31,
+       "percent": 5.4
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 28,
+       "percent": 4.9
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 6,
+       "percent": 1.0
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 3,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 28,
+       "percent": 4.9
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 31,
+       "percent": 5.4
+      }
+     ]
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Musculoskeletal pain",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 36,
+       "percent": 6.3
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 23,
+       "percent": 4.0
+      }
+     ]
+    },
+    {
+     "term": "Musculoskeletal pain",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 1,
+       "percent": 0.2
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    },
+    {
+     "term": "Dizziness",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 29,
+       "percent": 5.1
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 20,
+       "percent": 3.5
+      }
+     ]
+    },
+    {
+     "term": "Dizziness",
+     "counts": [
+      {
+       "group": "Enzalutamide plus androgen deprivation therapy",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus androgen deprivation therapy",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Event | Enzalutamide All Grades | Enzalutamide Grade ≥ 3 | placebo All Grades | placebo Grade ≥ 3\nAEs | 487 (85.1) | 139 (24.3) | 493 (85.9) | 147 (25.6)\nSerious AEs | 104 (18.2) | 84 (14.7) | 112 (19.5) | 90 (15.7)\nHot flash | 155 (27.1) | 2 (0.3) | 128 (22.3) | 0\nFatigue | 112 (19.6) | 5 (0.9) | 88 (15.3) | 6 (1.0)\nArthralgia | 70 (12.2) | 2 (0.3) | 61 (10.6) | 4 (0.7)\nBack pain | 43 (7.5) | 5 (0.9) | 62 (10.8) | 3 (0.5)\nIncreased weight | 35 (6.1) | 2 (0.3) | 44 (7.7) | 1 (0.2)\nHypertension | 46 (8.0) | 19 (3.3) | 32 (5.6) | 10 (1.7)\nDiarrhea | 34 (5.9) | 0 | 33 (5.7) | 1 (0.2)\nEdema, peripheral | 29 (5.1) | 1 (0.2) | 38 (6.6) | 1 (0.2)\nNausea | 37 (6.5) | 1 (0.2) | 29 (5.1) | 0\nAsthenia | 31 (5.4) | 6 (1.0) | 28 (4.9) | 3 (0.5)\nConstipation | 28 (4.9) | 0 | 31 (5.4) | 0\nMusculoskeletal pain | 36 (6.3) | 1 (0.2) | 23 (4.0) | 1 (0.2)\nDizziness | 29 (5.1) | 0 | 20 (3.5) | 0",
+    "location": "Table 3 (enzalutamide plus ADT | placebo plus ADT, image transcribed)"
+   },
+   "context": {
+    "text": "Event | Enzalutamide Plus ADT (n = 572) | Placebo Plus ADT (n = 574)",
+    "location": "Table 3 header"
    }
   }
  ],
@@ -6222,8 +7332,8 @@
    "analysis": "primary",
    "instrument": "EORTC QLQ-C30 overall health and quality of life",
    "measureUnit": "points on 0 to 100",
-   "group": "Enzalutamide plus standard of care",
-   "referenceGroup": "Standard non-steroidal antiandrogen plus standard of care",
+   "group": "Standard non-steroidal antiandrogen plus standard of care",
+   "referenceGroup": "Enzalutamide plus standard of care",
    "difference": 1.2,
    "hypothesisTest": {
     "pValue": 0.1,
@@ -6316,8 +7426,8 @@
    "analysis": "secondary",
    "instrument": "EORTC QLQ-C30 physical functioning",
    "measureUnit": "points on 0 to 100",
-   "group": "Enzalutamide plus standard of care",
-   "referenceGroup": "Standard non-steroidal antiandrogen plus standard of care",
+   "group": "Standard non-steroidal antiandrogen plus standard of care",
+   "referenceGroup": "Enzalutamide plus standard of care",
    "difference": 2.6,
    "confidenceInterval": {
     "levelPercent": 95,
@@ -6363,8 +7473,8 @@
    "analysis": "secondary",
    "instrument": "EORTC QLQ-C30 cognitive functioning",
    "measureUnit": "points on 0 to 100",
-   "group": "Enzalutamide plus standard of care",
-   "referenceGroup": "Standard non-steroidal antiandrogen plus standard of care",
+   "group": "Standard non-steroidal antiandrogen plus standard of care",
+   "referenceGroup": "Enzalutamide plus standard of care",
    "difference": 4.0,
    "confidenceInterval": {
     "levelPercent": 95,
@@ -6683,6 +7793,924 @@
    },
    "context": {
     "text": "The criterion of a 10-point reduction to signify a clinically important deterioration was specified a priori"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline physical functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "physical functioning",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 90.3,
+      "spread": {
+       "type": "sd",
+       "value": 14.0
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 89.0,
+      "spread": {
+       "type": "sd",
+       "value": 15.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Physical functioning | [518] 90.3 (14.0) | [517] 89.0 (15.0)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline role functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "role functioning",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 86.6,
+      "spread": {
+       "type": "sd",
+       "value": 23.0
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 516,
+     "summary": {
+      "statistic": "mean",
+      "value": 85.6,
+      "spread": {
+       "type": "sd",
+       "value": 22.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Role functioning | [518] 86.6 (23.0) | [516] 85.6 (22.9)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline emotional functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "emotional functioning",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 521,
+     "summary": {
+      "statistic": "mean",
+      "value": 83.4,
+      "spread": {
+       "type": "sd",
+       "value": 16.5
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 520,
+     "summary": {
+      "statistic": "mean",
+      "value": 84.1,
+      "spread": {
+       "type": "sd",
+       "value": 16.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Emotional functioning | [521] 83.4 (16.5) | [520] 84.1 (16.6)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline cognitive functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "cognitive functioning",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 521,
+     "summary": {
+      "statistic": "mean",
+      "value": 88.6,
+      "spread": {
+       "type": "sd",
+       "value": 15.7
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 520,
+     "summary": {
+      "statistic": "mean",
+      "value": 88.2,
+      "spread": {
+       "type": "sd",
+       "value": 15.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Cognitive functioning | [521] 88.6 (15.7) | [520] 88.2 (15.1)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline social functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "social functioning",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 521,
+     "summary": {
+      "statistic": "mean",
+      "value": 87.5,
+      "spread": {
+       "type": "sd",
+       "value": 18.7
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 519,
+     "summary": {
+      "statistic": "mean",
+      "value": 87.1,
+      "spread": {
+       "type": "sd",
+       "value": 19.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Social functioning | [521] 87.5 (18.7) | [519] 87.1 (19.6)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline overall health and quality of life score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "overall health and quality of life",
+    "higherIsBetter": true
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 76.7,
+      "spread": {
+       "type": "sd",
+       "value": 18.5
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 519,
+     "summary": {
+      "statistic": "mean",
+      "value": 75.9,
+      "spread": {
+       "type": "sd",
+       "value": 18.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "OHQL | [518] 76.7 (18.5) | [519] 75.9 (18.9)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline fatigue score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "fatigue",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 19.7,
+      "spread": {
+       "type": "sd",
+       "value": 18.1
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 22.1,
+      "spread": {
+       "type": "sd",
+       "value": 19.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Fatigue | [518] 19.7 (18.1) | [517] 22.1 (19.9)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline nausea and vomiting score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "nausea and vomiting",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 3.1,
+      "spread": {
+       "type": "sd",
+       "value": 8.9
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 2.9,
+      "spread": {
+       "type": "sd",
+       "value": 7.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Nausea and vomiting | [518] 3.1 (8.9) | [517] 2.9 (7.8)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline pain score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "pain",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 522,
+     "summary": {
+      "statistic": "mean",
+      "value": 15.8,
+      "spread": {
+       "type": "sd",
+       "value": 20.2
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 520,
+     "summary": {
+      "statistic": "mean",
+      "value": 17.4,
+      "spread": {
+       "type": "sd",
+       "value": 22.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Pain | [522] 15.8 (20.2) | [520] 17.4 (22.5)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline dyspnea score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "dyspnea",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 514,
+     "summary": {
+      "statistic": "mean",
+      "value": 9.0,
+      "spread": {
+       "type": "sd",
+       "value": 18.7
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 515,
+     "summary": {
+      "statistic": "mean",
+      "value": 10.7,
+      "spread": {
+       "type": "sd",
+       "value": 19.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Dyspnea | [514] 9.0 (18.7) | [515] 10.7 (19.0)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline insomnia score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "insomnia",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 518,
+     "summary": {
+      "statistic": "mean",
+      "value": 25.2,
+      "spread": {
+       "type": "sd",
+       "value": 26.5
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 515,
+     "summary": {
+      "statistic": "mean",
+      "value": 26.3,
+      "spread": {
+       "type": "sd",
+       "value": 27.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Insomnia | [518] 25.2 (26.5) | [515] 26.3 (27.7)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline appetite loss score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "appetite loss",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 516,
+     "summary": {
+      "statistic": "mean",
+      "value": 7.8,
+      "spread": {
+       "type": "sd",
+       "value": 18.0
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 6.9,
+      "spread": {
+       "type": "sd",
+       "value": 16.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Appetite loss | [516] 7.8 (18.0) | [517] 6.9 (16.5)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline constipation score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "constipation",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 516,
+     "summary": {
+      "statistic": "mean",
+      "value": 11.8,
+      "spread": {
+       "type": "sd",
+       "value": 22.8
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 516,
+     "summary": {
+      "statistic": "mean",
+      "value": 11.3,
+      "spread": {
+       "type": "sd",
+       "value": 20.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Constipation | [516] 11.8 (22.8) | [516] 11.3 (20.9)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline diarrhea score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "diarrhea",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 519,
+     "summary": {
+      "statistic": "mean",
+      "value": 7.3,
+      "spread": {
+       "type": "sd",
+       "value": 16.6
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 520,
+     "summary": {
+      "statistic": "mean",
+      "value": 6.5,
+      "spread": {
+       "type": "sd",
+       "value": 16.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Diarrhea | [519] 7.3 (16.6) | [520] 6.5 (16.2)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline financial problems score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "financial problems",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 10.7,
+      "spread": {
+       "type": "sd",
+       "value": 22.3
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 517,
+     "summary": {
+      "statistic": "mean",
+      "value": 10.7,
+      "spread": {
+       "type": "sd",
+       "value": 22.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Financial problems | [517] 10.7 (22.3) | [517] 10.7 (22.8)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline urinary symptoms score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "urinary symptoms",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 511,
+     "summary": {
+      "statistic": "mean",
+      "value": 18.9,
+      "spread": {
+       "type": "sd",
+       "value": 15.4
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 507,
+     "summary": {
+      "statistic": "mean",
+      "value": 19.8,
+      "spread": {
+       "type": "sd",
+       "value": 16.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Urinary symptoms | [511] 18.9 (15.4) | [507] 19.8 (16.1)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline bowel symptoms score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "bowel symptoms",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 520,
+     "summary": {
+      "statistic": "mean",
+      "value": 4.1,
+      "spread": {
+       "type": "sd",
+       "value": 7.5
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 508,
+     "summary": {
+      "statistic": "mean",
+      "value": 4.6,
+      "spread": {
+       "type": "sd",
+       "value": 8.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Bowel symptoms | [520] 4.1 (7.5) | [508] 4.6 (8.1)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline adt symptoms score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "adt symptoms",
+    "higherIsBetter": false
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 522,
+     "summary": {
+      "statistic": "mean",
+      "value": 9.7,
+      "spread": {
+       "type": "sd",
+       "value": 9.2
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 519,
+     "summary": {
+      "statistic": "mean",
+      "value": 10.6,
+      "spread": {
+       "type": "sd",
+       "value": 10.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "ADT symptoms | [522] 9.7 (9.2) | [519] 10.6 (10.8)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline sexual activity score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "sexual activity"
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 513,
+     "summary": {
+      "statistic": "mean",
+      "value": 77.5,
+      "spread": {
+       "type": "sd",
+       "value": 25.0
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 514,
+     "summary": {
+      "statistic": "mean",
+      "value": 77.6,
+      "spread": {
+       "type": "sd",
+       "value": 24.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Sexual activity | [513] 77.5 (25.0) | [514] 77.6 (24.6)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "endpoint": "Baseline sexual functioning score",
+   "endpointType": "patient-reported",
+   "population": "ENZAMET participants with a calculable baseline score for this domain",
+   "groupBasis": "assigned-treatment",
+   "measure": "Mean baseline score and standard deviation",
+   "measureUnit": "points",
+   "timepoint": "Baseline",
+   "patientReported": {
+    "instrument": "EORTC QLQ-PR25",
+    "domain": "sexual functioning"
+   },
+   "groups": [
+    {
+     "group": "Standard non-steroidal antiandrogen plus standard of care",
+     "n": 127,
+     "summary": {
+      "statistic": "mean",
+      "value": 40.4,
+      "spread": {
+       "type": "sd",
+       "value": 24.7
+      }
+     }
+    },
+    {
+     "group": "Enzalutamide plus standard of care",
+     "n": 110,
+     "summary": {
+      "statistic": "mean",
+      "value": 48.2,
+      "spread": {
+       "type": "sd",
+       "value": 24.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Sexual functioning | [127] 40.4 (24.7) | [110] 48.2 (24.9)",
+    "location": "Table 2 (Control | Enzalutamide; image transcribed)"
    }
   }
  ],
@@ -8517,6 +10545,1298 @@
    "source": {
     "section": "full-text",
     "text": "The most common grade 3 AEs were anemia (28.3% v 7.6%) and hypertension (14.6% v 12.3%) with niraparib + AAP versus placebo + AAP, respectively. Other grade 3/4 AEs of note include thrombocytopenia (6.6% v 2.4%) and neutropenia (6.6% v 1.4%) with niraparib + AAP versus placebo + AAP, respectively (Table 2)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "MAGNITUDE HRR-altered cohort safety population",
+   "analysisSet": "safety",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "denominator": 212
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "denominator": 211
+    }
+   ],
+   "events": [
+    {
+     "term": "Patients with ≥1 SAE",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 76,
+       "percent": 35.8
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 52,
+       "percent": 24.6
+      }
+     ]
+    },
+    {
+     "term": "Any TEAEs",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 210,
+       "percent": 99.1
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 199,
+       "percent": 94.3
+      }
+     ]
+    },
+    {
+     "term": "Any TEAEs",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 119,
+       "percent": 56.1
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 90,
+       "percent": 42.7
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Any TEAEs",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 23,
+       "percent": 10.8
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 8,
+       "percent": 3.8
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Anemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 98,
+       "percent": 46.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 43,
+       "percent": 20.4
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 60,
+       "percent": 28.3
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 16,
+       "percent": 7.6
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Anemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 3,
+       "percent": 1.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 66,
+       "percent": 31.1
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 44,
+       "percent": 20.9
+      }
+     ]
+    },
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 31,
+       "percent": 14.6
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 26,
+       "percent": 12.3
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Hypertension",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 65,
+       "percent": 30.7
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 29,
+       "percent": 13.7
+      }
+     ]
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Constipation",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 56,
+       "percent": 26.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 35,
+       "percent": 16.6
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 7,
+       "percent": 3.3
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 9,
+       "percent": 4.3
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Fatigue",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 50,
+       "percent": 23.6
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 29,
+       "percent": 13.7
+      }
+     ]
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Nausea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Thrombocytopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 45,
+       "percent": 21.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 18,
+       "percent": 8.5
+      }
+     ]
+    },
+    {
+     "term": "Thrombocytopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 6,
+       "percent": 2.8
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 5,
+       "percent": 2.4
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Thrombocytopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 8,
+       "percent": 3.8
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Dyspnea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 34,
+       "percent": 16.0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 12,
+       "percent": 5.7
+      }
+     ]
+    },
+    {
+     "term": "Dyspnea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 4,
+       "percent": 1.9
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 2,
+       "percent": 0.9
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Dyspnea",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 33,
+       "percent": 15.6
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 19,
+       "percent": 9.0
+      }
+     ]
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Asthenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 31,
+       "percent": 14.6
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 44,
+       "percent": 20.9
+      }
+     ]
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 5,
+       "percent": 2.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 2,
+       "percent": 0.9
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Back pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 30,
+       "percent": 14.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 13,
+       "percent": 6.2
+      }
+     ]
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Decreased appetite",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Hypokalemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 29,
+       "percent": 13.7
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 20,
+       "percent": 9.5
+      }
+     ]
+    },
+    {
+     "term": "Hypokalemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 6,
+       "percent": 2.8
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 6,
+       "percent": 2.8
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Hypokalemia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Neutropenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 29,
+       "percent": 13.7
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 12,
+       "percent": 5.7
+      }
+     ]
+    },
+    {
+     "term": "Neutropenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 11,
+       "percent": 5.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 3,
+       "percent": 1.4
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Neutropenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 3,
+       "percent": 1.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Vomiting",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 28,
+       "percent": 13.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 14,
+       "percent": 6.6
+      }
+     ]
+    },
+    {
+     "term": "Vomiting",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Vomiting",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 28,
+       "percent": 13.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 20,
+       "percent": 9.5
+      }
+     ]
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Arthralgia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Dizziness",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 24,
+       "percent": 11.3
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 12,
+       "percent": 5.7
+      }
+     ]
+    },
+    {
+     "term": "Dizziness",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Dizziness",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Insomnia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 22,
+       "percent": 10.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 8,
+       "percent": 3.8
+      }
+     ]
+    },
+    {
+     "term": "Insomnia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Insomnia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Leukopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 22,
+       "percent": 10.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 5,
+       "percent": 2.4
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 4,
+       "percent": 1.9
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Leukopenia",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Bone pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 21,
+       "percent": 9.9
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 24,
+       "percent": 11.4
+      }
+     ]
+    },
+    {
+     "term": "Bone pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 3,
+       "percent": 1.4
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 1,
+       "percent": 0.5
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Bone pain",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    },
+    {
+     "term": "Fall",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 11,
+       "percent": 5.2
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 26,
+       "percent": 12.3
+      }
+     ]
+    },
+    {
+     "term": "Fall",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 2,
+       "percent": 0.9
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 6,
+       "percent": 2.8
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     }
+    },
+    {
+     "term": "Fall",
+     "counts": [
+      {
+       "group": "Niraparib plus abiraterone and prednisone",
+       "n": 0
+      },
+      {
+       "group": "Placebo plus abiraterone and prednisone",
+       "n": 0
+      }
+     ],
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Event | NIRA + AAP (n = 212), All Grades | Grade 3 | Grade 4 | PBO + AAP (n = 211), All Grades | Grade 3 | Grade 4\nPatients with ≥1 SAE | 76 (35.8) |  |  | 52 (24.6) |  | \nAny TEAEs | 210 (99.1) | 119 (56.1) | 23 (10.8) | 199 (94.3) | 90 (42.7) | 8 (3.8)\nAnemia | 98 (46.2) | 60 (28.3) | 3 (1.4) | 43 (20.4) | 16 (7.6) | 0\nHypertension | 66 (31.1) | 31 (14.6) | 0 | 44 (20.9) | 26 (12.3) | 0\nConstipation | 65 (30.7) | 0 | 0 | 29 (13.7) | 0 | 0\nFatigue | 56 (26.4) | 7 (3.3) | 0 | 35 (16.6) | 9 (4.3) | 0\nNausea | 50 (23.6) | 1 (0.5) | 0 | 29 (13.7) | 0 | 0\nThrombocytopenia | 45 (21.2) | 6 (2.8) | 8 (3.8) | 18 (8.5) | 5 (2.4) | 0\nDyspnea | 34 (16.0) | 4 (1.9) | 0 | 12 (5.7) | 2 (0.9) | 0\nAsthenia | 33 (15.6) | 1 (0.5) | 1 (0.5) | 19 (9.0) | 1 (0.5) | 0\nBack pain | 31 (14.6) | 5 (2.4) | 0 | 44 (20.9) | 2 (0.9) | 0\nDecreased appetite | 30 (14.2) | 1 (0.5) | 0 | 13 (6.2) | 1 (0.5) | 0\nHypokalemia | 29 (13.7) | 6 (2.8) | 0 | 20 (9.5) | 6 (2.8) | 0\nNeutropenia | 29 (13.7) | 11 (5.2) | 3 (1.4) | 12 (5.7) | 3 (1.4) | 0\nVomiting | 28 (13.2) | 1 (0.5) | 0 | 14 (6.6) | 1 (0.5) | 0\nArthralgia | 28 (13.2) | 1 (0.5) | 0 | 20 (9.5) | 1 (0.5) | 0\nDizziness | 24 (11.3) | 1 (0.5) | 0 | 12 (5.7) | 0 | 0\nInsomnia | 22 (10.4) | 0 | 0 | 8 (3.8) | 0 | 0\nLeukopenia | 22 (10.4) | 4 (1.9) | 0 | 5 (2.4) | 1 (0.5) | 0\nBone pain | 21 (9.9) | 3 (1.4) | 0 | 24 (11.4) | 1 (0.5) | 0\nFall | 11 (5.2) | 2 (0.9) | 0 | 26 (12.3) | 6 (2.8) | 0",
+    "location": "Table 2, printed rows (image transcribed)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "Men with metastatic castration-resistant prostate cancer and a homologous recombination repair gene alteration (HRR+), first line",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.76
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "A: HRR+ cohort | Median, mo | NIRA + AAP 18.5 | PBO + AAP 9.3 | HR, 0.57; 95% CI, 0.43–0.76 | Nominal P < .001",
+    "location": "Figure 5A (printed labels, transcribed)"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "Men with metastatic castration-resistant prostate cancer and a homologous recombination repair gene alteration (HRR+), first line",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "median": 18.5
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 9.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "A: HRR+ cohort | Median, mo | NIRA + AAP 18.5 | PBO + AAP 9.3 | HR, 0.57; 95% CI, 0.43–0.76 | Nominal P < .001",
+    "location": "Figure 5A (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "Men with metastatic castration-resistant prostate cancer and a homologous recombination repair gene alteration (HRR+), first line",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR+ cohort"
+   },
+   "group": "Niraparib plus abiraterone and prednisone",
+   "referenceGroup": "Placebo plus abiraterone and prednisone",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "C: BRCA1/2 subgroup | Median, mo | NIRA + AAP NE | PBO + AAP 9.2 | HR, 0.46; 95% CI, 0.30–0.69 | Nominal P < .001",
+    "location": "Figure 5C (printed labels, transcribed)"
+   },
+   "multiplicity": {
+    "adjusted": false
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "endpoint": "Time to PSA progression",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "Men with metastatic castration-resistant prostate cancer and a homologous recombination repair gene alteration (HRR+), first line",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "unit": "months",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR+ cohort"
+   },
+   "groups": [
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "median": 9.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "C: BRCA1/2 subgroup | Median, mo | NIRA + AAP NE | PBO + AAP 9.2 | HR, 0.46; 95% CI, 0.30–0.69 | Nominal P < .001",
+    "location": "Figure 5C (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best observed response",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 20,
+     "denominator": 92
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 9,
+     "denominator": 82
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "B: ORRs in HRR+ cohort | CR: 21.7 (20 of 92) | 11.0 (9 of 82) | PR: 38.0 (35 of 92) | 17.1 (14 of 82) | RR, 2.13 | Nominal P < .001",
+    "location": "Figure 5B (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best observed response",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 35,
+     "denominator": 92
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 14,
+     "denominator": 82
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "B: ORRs in HRR+ cohort | CR: 21.7 (20 of 92) | 11.0 (9 of 82) | PR: 38.0 (35 of 92) | 17.1 (14 of 82) | RR, 2.13 | Nominal P < .001",
+    "location": "Figure 5B (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR+ cohort"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best observed response",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 10,
+     "denominator": 56
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 7,
+     "denominator": 48
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "D: ORRs in BRCA1/2 subgroup | CR: 17.9 (10 of 56) | 14.6 (7 of 48) | PR: 33.9 (19 of 56) | 16.7 (8 of 48) | RR, 1.86 | Nominal P = .04",
+    "location": "Figure 5D (printed labels, transcribed)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "population": "MAGNITUDE HRR-altered participants with measurable disease",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 alteration",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "HRR+ cohort"
+   },
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best observed response",
+   "groups": [
+    {
+     "group": "Niraparib plus abiraterone and prednisone",
+     "numerator": 19,
+     "denominator": 56
+    },
+    {
+     "group": "Placebo plus abiraterone and prednisone",
+     "numerator": 8,
+     "denominator": 48
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "D: ORRs in BRCA1/2 subgroup | CR: 17.9 (10 of 56) | 14.6 (7 of 48) | PR: 33.9 (19 of 56) | 16.7 (8 of 48) | RR, 1.86 | Nominal P = .04",
+    "location": "Figure 5D (printed labels, transcribed)"
    }
   }
  ],

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "monarche-itt",
+  "description": "monarchE randomized population: HR-positive, HER2-negative, node-positive early breast cancer at high risk, endocrine therapy with or without two years of abemaciclib, open-label",
+  "n": 5637,
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-safety",
+  "description": "monarchE patients who received treatment (safety population): 2791 abemaciclib plus endocrine therapy and 2800 endocrine therapy alone",
+  "n": 5591,
+  "containedIn": "monarche-itt",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-cohort-1",
+  "description": "monarchE cohort 1: four or more positive pathologic axillary nodes, or one to three with grade 3 disease or a tumour of 5 cm or more",
+  "n": 5120,
+  "containedIn": "monarche-itt",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-cohort-2",
+  "description": "monarchE cohort 2: one to three positive pathologic axillary nodes and central Ki-67 of 20% or more, without cohort 1's features",
+  "n": 517,
+  "containedIn": "monarche-itt",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-cohort-1-ki67-high",
+  "description": "monarchE cohort 1 patients with central Ki-67 of 20% or more",
+  "containedIn": "monarche-cohort-1",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-cohort-1-ki67-low",
+  "description": "monarchE cohort 1 patients with central Ki-67 below 20%",
+  "containedIn": "monarche-cohort-1",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-nac",
+  "description": "monarchE patients who had neoadjuvant chemotherapy before surgery (a stratification factor); 1.6% had no invasive cancer left in the breast",
+  "n": 2056,
+  "containedIn": "monarche-itt",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-nac-ypn-1-3",
+  "description": "monarchE neoadjuvant-chemotherapy patients with one to three positive axillary nodes at surgery",
+  "containedIn": "monarche-nac",
+  "trial": "monarche"
+ },
+ {
+  "id": "monarche-nac-ypn-4plus",
+  "description": "monarchE neoadjuvant-chemotherapy patients with four or more positive axillary nodes at surgery",
+  "containedIn": "monarche-nac",
+  "trial": "monarche"
+ },
+ {
+  "id": "natalee-itt",
+  "description": "NATALEE randomized population: HR-positive, HER2-negative early breast cancer, anatomical stage IIA (N0 with additional risk factors or N1), IIB or III; nonsteroidal aromatase inhibitor with or without three years of ribociclib 400 mg, open-label",
+  "n": 5101,
+  "trial": "natalee"
+ },
+ {
+  "id": "natalee-n0",
+  "description": "NATALEE patients without involved axillary nodes, enrolled only with additional risk factors",
+  "containedIn": "natalee-itt",
+  "trial": "natalee"
+ },
+ {
+  "id": "natalee-safety",
+  "description": "NATALEE safety set at the April 2024 cut-off: 2526 ribociclib plus a nonsteroidal aromatase inhibitor and 2441 the aromatase inhibitor alone",
+  "n": 4967,
+  "containedIn": "natalee-itt",
+  "trial": "natalee"
+ },
+ {
+  "id": "pallas-itt",
+  "description": "PALLAS intention-to-treat population: stage II-III HR-positive, HER2-negative early breast cancer, endocrine therapy with or without two years of palbociclib, open-label. 5761 in the 2022 report; the 2026 report counts 5753 enrolled (2883 and 2870)",
+  "n": 5761,
+  "trial": "pallas-penelope-b"
+ },
+ {
+  "id": "pallas-analysis-population",
+  "description": "PALLAS analysis population of the exposure and discontinuation study (Mayer 2022)",
+  "n": 5743,
+  "containedIn": "pallas-itt",
+  "trial": "pallas-penelope-b"
+ },
+ {
+  "id": "pallas-palbociclib-initiators",
+  "description": "PALLAS patients in the analysis population who started palbociclib",
+  "n": 2840,
+  "containedIn": "pallas-analysis-population",
+  "trial": "pallas-penelope-b"
+ },
+ {
+  "id": "penelope-b-itt",
+  "description": "PENELOPE-B randomized population: HR-positive, HER2-negative breast cancer with residual invasive disease after taxane-based neoadjuvant chemotherapy and a CPS-EG score of 3 or more, or 2 with ypN+; endocrine therapy with 13 cycles of palbociclib or placebo",
+  "n": 1250,
+  "trial": "penelope-b"
+ },
+ {
+  "id": "penelope-b-lobular",
+  "description": "PENELOPE-B patients with lobular breast cancer (post hoc subgroup)",
+  "containedIn": "penelope-b-itt",
+  "trial": "penelope-b"
+ },
+ {
+  "id": "penelope-b-premenopausal",
+  "description": "PENELOPE-B premenopausal patients",
+  "n": 616,
+  "containedIn": "penelope-b-itt",
+  "trial": "penelope-b"
+ },
+ {
+  "id": "penelope-b-premenopausal-tamoxifen-ofs",
+  "description": "PENELOPE-B premenopausal patients whose chosen endocrine therapy was tamoxifen with ovarian function suppression (not randomized)",
+  "containedIn": "penelope-b-premenopausal",
+  "trial": "penelope-b"
+ },
+ {
+  "id": "symmans-mdacc-tfac-hr-positive",
+  "description": "HR-positive, HER2-negative subset of the combined MD Anderson T/FAC cohorts, including complete responses (RCB 0); no immunotherapy",
+  "containedIn": "symmans-mdacc-tfac-combined"
+ },
+ {
+  "id": "yau-rcb-pooled-hr-positive",
+  "description": "Hormone receptor-positive, HER2-negative subset of the Yau pooled RCB analysis, including complete responses",
+  "containedIn": "yau-rcb-pooled"
+ }
+]

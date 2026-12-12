@@ -1106,9 +1106,41 @@ export class ArgumentGraph {
     return options?.interactions ? reasoner.citeClosure(this, { interactions: true }) : reasoner.citeClosure(this);
   }
 
+  private sameMaintenanceSetting(setting: Situation, claim: Claim, os: Claim): boolean {
+    // First-line maintenance encodes response to initial platinum on the parent
+    // cancer. The platinum-sensitive child denotes relapse, not a subgroup of
+    // that initial response. Neither slice sets phase.
+    const firstLine = (s: Situation) => s.cancer === "ovarian" && !!s.platinumResponse && !!s.clinicalStage;
+    const relapse = (s: Situation) => s.cancer === "platinum-sensitive-ovarian-cancer" || s.cancer === "platinum-resistant-ovarian-cancer";
+    if ((firstLine(setting) && relapse(os.situation)) || (firstLine(os.situation) && relapse(setting))) return false;
+    // Retreatment requires prior exposure. An unspecified PARP history
+    // (as in SOLO2) cannot establish that setting across different cohorts.
+    if (setting.priorParpInhibitor?.length === 1 && setting.priorParpInhibitor[0] === "exposed" && !os.situation.priorParpInhibitor) {
+      return claim.evidence.some(({ result }) => result && os.evidence.some(b => b.result && this.shareCohort(result, b.result)));
+    }
+    return true;
+  }
+
   /** Options argued for on a surrogate endpoint that do not cite the graph's survival claim on the same comparison. */
   surrogateClosure(models: readonly DecisionModel[]) {
-    return reasoner.surrogateClosure(this, models);
+    // The reasoner matches the arms and compares claim populations. Require a single
+    // population shared by both claims and one whole eligibility branch as well.
+    return reasoner.surrogateClosure(this, models).flatMap(gap => {
+      const option = models.find(m => m.id === gap.model)!.options.find(o => o.id === gap.option)!;
+      const claim = this.claims.get(gap.claim)!;
+      const settings = situationBranches(option.appliesTo).flatMap(branch => {
+        const shared = reasoner.meetSituations(branch, claim.situation, this.cancerParents);
+        return shared ? [shared] : [];
+      });
+      const survivalClaims = gap.survivalClaims.filter(id => {
+        const os = this.claims.get(id)!;
+        return settings.some(setting => {
+          if (!reasoner.meetSituations(setting, os.situation, this.cancerParents)) return false;
+          return this.sameMaintenanceSetting(setting, claim, os);
+        });
+      });
+      return survivalClaims.length ? [{ ...gap, survivalClaims }] : [];
+    });
   }
 
   /** Everything that rests on a result: claims that cite it, claims that rest on those, defeaters, page cards, inputs and corpus trials. */

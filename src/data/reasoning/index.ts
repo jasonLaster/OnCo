@@ -62,7 +62,8 @@ import { urothelialTreatment } from "./urothelial-treatment";
 import { gastricGejTreatment } from "./gastric-gej-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
 import { hccTreatment } from "./hcc-treatment";
-import { ingestionBackfill } from "./ingestion-backfill-2026-12";
+import { surrogateClosureBackfill } from "./surrogate-closure-backfill-2026-12";
+import { ingestionBackfill, type SliceAddition } from "./ingestion-backfill-2026-12";
 import { ingestionBackfillWave8 } from "./ingestion-backfill-wave8-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
 import { wave10hBreastBackfill } from "./ingestion-backfill-wave10-breast-2026-12";
@@ -137,13 +138,16 @@ const rawSlices = [
  * A slice with what the article-ingestion rounds added to it (docs/INGESTION-WORKFLOW.md): the additions live in their
  * own files so that a backfill never rewrites a slice's hand-built claims.
  */
-function extend<S extends { claims: readonly unknown[]; defeaters: readonly unknown[]; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
+function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters: Readonly<SliceAddition["defeaters"]>; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
   const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];
+  const closure = surrogateClosureBackfill(name, claims, slice.defeaters);
+  if (closure) adds.push(closure);
   const regulatory = REGULATORY_CLAIMS[name] ?? [];
   if (!adds.length && !regulatory.length) return slice;
   return {
     ...slice,
-    claims: [...slice.claims, ...adds.flatMap(a => a.claims), ...regulatory],
+    claims: [...claims, ...regulatory],
     defeaters: [...slice.defeaters, ...adds.flatMap(a => a.defeaters)],
     bindings: [...slice.bindings, ...adds.flatMap(a => a.bindings)],
     cohorts: [...slice.cohorts, ...adds.flatMap(a => a.cohorts)],

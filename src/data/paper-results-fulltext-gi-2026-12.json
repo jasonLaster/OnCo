@@ -1,0 +1,585 @@
+{
+  "34102137": [
+    {
+      "id": "gge-cm-os-interaction-5",
+      "cohort": "gge-cm",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, concurrent randomised arms with available PD-L1 combined positive scores",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contrast": "Nivolumab plus chemotherapy versus chemotherapy",
+      "modifier": "PD-L1 combined positive score (CPS), cutoff of 5",
+      "strata": [
+        "Below 5",
+        "At least 5"
+      ],
+      "analysis": "exploratory",
+      "maturity": {
+        "final": false,
+        "note": "Interim overall survival analysis at the primary progression-free survival analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0107,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.2,
+        "test": "Cox model with a treatment by biomarker interaction"
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "A prespecified analysis evaluated the treatment effect by biomarker (PD-L1 CPS, tumour cell PD-L1, and microsatellite instability [MSI]) on OS and PFS in all randomised patients using Cox models fitted with the biomarker as categorical variable, the treatment, and the interaction between the biomarker and treatment. The significance level for interaction was predefined at 0·2."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, PD-L1 CPS interaction analysis (appendix p 11)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "text": "Interaction analysis of OS by PD-L1 CPS cutoffs showed significant interaction by PD-L1 CPS at the cutoff of 5 (p=0·0107) but not at the cutoff of 1 (p=0·2041) (appendix p 11)."
+      }
+    },
+    {
+      "id": "gge-cm-os-interaction-1",
+      "cohort": "gge-cm",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, concurrent randomised arms with available PD-L1 combined positive scores",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contrast": "Nivolumab plus chemotherapy versus chemotherapy",
+      "modifier": "PD-L1 combined positive score (CPS), cutoff of 1",
+      "strata": [
+        "Below 1",
+        "At least 1"
+      ],
+      "analysis": "exploratory",
+      "maturity": {
+        "final": false,
+        "note": "Interim overall survival analysis at the primary progression-free survival analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.2041,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.2,
+        "test": "Cox model with a treatment by biomarker interaction"
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "A prespecified analysis evaluated the treatment effect by biomarker (PD-L1 CPS, tumour cell PD-L1, and microsatellite instability [MSI]) on OS and PFS in all randomised patients using Cox models fitted with the biomarker as categorical variable, the treatment, and the interaction between the biomarker and treatment. The significance level for interaction was predefined at 0·2."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, PD-L1 CPS interaction analysis (appendix p 11)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "text": "Interaction analysis of OS by PD-L1 CPS cutoffs showed significant interaction by PD-L1 CPS at the cutoff of 5 (p=0·0107) but not at the cutoff of 1 (p=0·2041) (appendix p 11)."
+      }
+    },
+    {
+      "id": "gge-cm-initial-stop",
+      "cohort": "gge-cm-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of any treatment component due to a treatment-related adverse event",
+      "population": "CheckMate 649, treated patients in the concurrent nivolumab plus chemotherapy and chemotherapy arms",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "assessment": "Initial report, patients receiving at least one dose",
+      "nAnalysed": 1549,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 284,
+          "denominator": 782
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 181,
+          "denominator": 767
+        }
+      ],
+      "context": {
+        "location": "Results, trial profile",
+        "text": "Of these, 1581 patients were concurrently randomised to receive nivolumab plus chemotherapy (789 patients) or chemotherapy (792 patients); 1549 patients received one or more doses of the assigned treatment (nivolumab plus chemotherapy, 782 patients; chemotherapy, 767 patients; figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, safety (Table 2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "text": "any-grade TRAEs leading to discontinuation were reported in 284 (36%) and 181 (24%) patients, respectively (table 2)."
+      }
+    },
+    {
+      "id": "gge-cm-initial-delay",
+      "cohort": "gge-cm-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Dose delay due to a treatment-related adverse event",
+      "population": "CheckMate 649, treated patients in the concurrent nivolumab plus chemotherapy and chemotherapy arms",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "assessment": "Initial report, patients receiving at least one dose",
+      "nAnalysed": 1549,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 524,
+          "denominator": 782
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 447,
+          "denominator": 767
+        }
+      ],
+      "context": {
+        "location": "Results, trial profile",
+        "text": "Of these, 1581 patients were concurrently randomised to receive nivolumab plus chemotherapy (789 patients) or chemotherapy (792 patients); 1549 patients received one or more doses of the assigned treatment (nivolumab plus chemotherapy, 782 patients; chemotherapy, 767 patients; figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, dose delays",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "text": "Dose delays due to any-grade TRAEs were observed in 524 of 782 (67%) and 447 of 767 (58%) patients in the nivolumab plus chemotherapy and chemotherapy groups, respectively."
+      }
+    },
+    {
+      "id": "gge-cm-initial-fatal",
+      "cohort": "gge-cm-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Death considered treatment related",
+      "population": "CheckMate 649, treated patients in the concurrent nivolumab plus chemotherapy and chemotherapy arms",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "assessment": "Initial report, patients receiving at least one dose",
+      "nAnalysed": 1549,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 16,
+          "denominator": 782
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 4,
+          "denominator": 767
+        }
+      ],
+      "context": {
+        "location": "Results, trial profile",
+        "text": "Of these, 1581 patients were concurrently randomised to receive nivolumab plus chemotherapy (789 patients) or chemotherapy (792 patients); 1549 patients received one or more doses of the assigned treatment (nivolumab plus chemotherapy, 782 patients; chemotherapy, 767 patients; figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, safety (Table 2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "text": "Sixteen deaths (2%) in the nivolumab plus chemotherapy group and four deaths (<1%) in the chemotherapy group were considered treatment related (table 2)."
+      }
+    }
+  ],
+  "37544412": [
+    {
+      "id": "opra-start-chemotherapy",
+      "cohort": "opra-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Started systemic chemotherapy",
+      "population": "OPRA, randomised patients with stage II or III rectal adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During total neoadjuvant therapy",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Induction chemotherapy then chemoradiation",
+          "numerator": 156,
+          "denominator": 158
+        },
+        {
+          "group": "Chemoradiation then consolidation chemotherapy",
+          "numerator": 156,
+          "denominator": 166
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In total, 324 patients were randomized and were included in this analysis; 158 patients were assigned to the INCT-CRT group, and 166 patients to the CRT-CNCT group. They represent the intention-to-treat population of the trial."
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Treatment Characteristics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11027192/",
+        "text": "In the INCT-CRT group, 156/158 patients (99%) started chemotherapy; 2 patients withdrew consent before starting chemotherapy [Table 1]. Of these 156 patients, 86% treated with FOLFOX completed all 8 cycles consisting of both fluorouracil and oxaliplatin, and 74% treated with CAPEOX completed their full 5 cycles of capecitabine and oxaliplatin. In the CRT-CNCT group 156/166 patients (94%) started chemotherapy, a smaller proportion than in the INCT-CRT group (P = .04)"
+      }
+    },
+    {
+      "id": "opra-start-radiation",
+      "cohort": "opra-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Started radiotherapy",
+      "population": "OPRA, randomised patients with stage II or III rectal adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During total neoadjuvant therapy",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Induction chemotherapy then chemoradiation",
+          "numerator": 147,
+          "denominator": 158
+        },
+        {
+          "group": "Chemoradiation then consolidation chemotherapy",
+          "numerator": 163,
+          "denominator": 166
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In total, 324 patients were randomized and were included in this analysis; 158 patients were assigned to the INCT-CRT group, and 166 patients to the CRT-CNCT group. They represent the intention-to-treat population of the trial."
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Treatment Characteristics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11027192/",
+        "text": "Radiotherapy was started in 147 patients (93%) treated with INCT-CRT and in 163 patients (98%) undergoing CRT-CNCT (P = .03) [Table 2]."
+      }
+    },
+    {
+      "id": "opra-treatment-deaths",
+      "cohort": "opra-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Death due to a treatment-related adverse event",
+      "population": "OPRA, randomised patients with stage II or III rectal adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During total neoadjuvant therapy",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Induction chemotherapy then chemoradiation",
+          "numerator": 2,
+          "denominator": 158
+        },
+        {
+          "group": "Chemoradiation then consolidation chemotherapy",
+          "numerator": 3,
+          "denominator": 166
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In total, 324 patients were randomized and were included in this analysis; 158 patients were assigned to the INCT-CRT group, and 166 patients to the CRT-CNCT group. They represent the intention-to-treat population of the trial."
+      },
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Toxicity and Adverse Events",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11027192/",
+        "text": "Five patients died of treatment-related AE; 2 in the INCT-CRT group and 3 in the CRT-CNCT group."
+      }
+    },
+    {
+      "id": "opra-grade3-by-sex",
+      "cohort": "opra-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher adverse events by sex",
+      "population": "OPRA, randomised patients with stage II or III rectal adenocarcinoma, both sequences combined",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "safety",
+      "assessment": "During total neoadjuvant therapy and up to 30 days after completion",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Female",
+          "numerator": 57,
+          "denominator": 119
+        },
+        {
+          "group": "Male",
+          "numerator": 64,
+          "denominator": 205
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "unadjusted",
+          "method": "Univariable analysis"
+        }
+      },
+      "context": {
+        "location": "Methods, Data Collection and Processing",
+        "text": "AE which occurred beyond 30 days from completion of TNT were not considered treatment-related."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Toxicity and Adverse Events",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11027192/",
+        "text": "In univariable analysis, patients who experienced grade 3+ AE were significantly older compared to patients who did not experience grade 3+ AE (62 years vs 56 years; P = .002) and grade 3+ AE were more frequent in females (57/119 females; 48%) compared to males (64/205 males; 31%) (P = .003)."
+      }
+    }
+  ],
+  "40163688": [
+    {
+      "id": "mcrc-fresco-os-6m",
+      "cohort": "mcrc-fresco",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "FRESCO-2, randomised patients with refractory metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Fruquintinib plus best supportive care",
+          "percent": 60.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55.9,
+            "upper": 64.9
+          }
+        },
+        {
+          "group": "Placebo plus best supportive care",
+          "percent": 41.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35,
+            "upper": 48
+          }
+        }
+      ],
+      "context": {
+        "location": "ClinicalTrials.gov NCT04322539, OS outcome definition",
+        "text": "OS was defined as the time (months) from date of randomization to death from any cause."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Patient characteristics and primary endpoint",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "text": "OS rates at 6 months were 60.4% (95% CI, 55.9-64.9) in patients receiving fruquintinib versus 41.5% (95% CI, 35.0-48.0) in patients receiving placebo, and OS rates at 9 months were 41.1% (95% CI, 36.4-45.8) in patients receiving fruquintinib versus 28.2% (95% CI, 22.1-34.3), in patients receiving placebo."
+      }
+    },
+    {
+      "id": "mcrc-fresco-os-9m",
+      "cohort": "mcrc-fresco",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "FRESCO-2, randomised patients with refractory metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Fruquintinib plus best supportive care",
+          "percent": 41.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.4,
+            "upper": 45.8
+          }
+        },
+        {
+          "group": "Placebo plus best supportive care",
+          "percent": 28.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.1,
+            "upper": 34.3
+          }
+        }
+      ],
+      "context": {
+        "location": "ClinicalTrials.gov NCT04322539, OS outcome definition",
+        "text": "OS was defined as the time (months) from date of randomization to death from any cause."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Patient characteristics and primary endpoint",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "text": "OS rates at 6 months were 60.4% (95% CI, 55.9-64.9) in patients receiving fruquintinib versus 41.5% (95% CI, 35.0-48.0) in patients receiving placebo, and OS rates at 9 months were 41.1% (95% CI, 36.4-45.8) in patients receiving fruquintinib versus 28.2% (95% CI, 22.1-34.3), in patients receiving placebo."
+      }
+    },
+    {
+      "id": "mcrc-fresco-pfs-6m",
+      "cohort": "mcrc-fresco",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "population": "FRESCO-2, randomised patients with refractory metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Fruquintinib plus best supportive care",
+          "percent": 23.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.7,
+            "upper": 28
+          }
+        },
+        {
+          "group": "Placebo plus best supportive care",
+          "percent": 1.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 2.6
+          }
+        }
+      ],
+      "context": {
+        "location": "ClinicalTrials.gov NCT04322539, PFS outcome definition",
+        "text": "PFS was defined as the time (months) from randomization until the first radiographic documentation of objective progression as assessed by investigator using RECIST v1.1, or death from any cause, whichever comes first."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Patient characteristics and primary endpoint",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "text": "PFS was also improved with fruquintinib versus placebo with 6-month PFS rates of 23.8% (95% CI, 19.7-28.0) versus 1.1% (95% CI, 0-2.6) and 9-month PFS rates of 11.3% (95% CI, 8.1-14.6) versus 0.5% (95% CI, 0-1.6)."
+      }
+    },
+    {
+      "id": "mcrc-fresco-pfs-9m",
+      "cohort": "mcrc-fresco",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "population": "FRESCO-2, randomised patients with refractory metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Fruquintinib plus best supportive care",
+          "percent": 11.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 14.6
+          }
+        },
+        {
+          "group": "Placebo plus best supportive care",
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 1.6
+          }
+        }
+      ],
+      "context": {
+        "location": "ClinicalTrials.gov NCT04322539, PFS outcome definition",
+        "text": "PFS was defined as the time (months) from randomization until the first radiographic documentation of objective progression as assessed by investigator using RECIST v1.1, or death from any cause, whichever comes first."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Patient characteristics and primary endpoint",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "text": "PFS was also improved with fruquintinib versus placebo with 6-month PFS rates of 23.8% (95% CI, 19.7-28.0) versus 1.1% (95% CI, 0-2.6) and 9-month PFS rates of 11.3% (95% CI, 8.1-14.6) versus 0.5% (95% CI, 0-1.6)."
+      }
+    },
+    {
+      "id": "mcrc-fresco-clot-severity",
+      "cohort": "mcrc-fresco-clot-severity-cases",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 among patients with treatment-related embolic or thrombotic events",
+      "endpointType": "safety",
+      "population": "FRESCO-2, fruquintinib recipients who had a treatment-related embolic or thrombotic event",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Patients with an embolic or thrombotic event attributed to fruquintinib",
+          "numerator": 6,
+          "denominator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "location": "Results, Safety and tolerability",
+        "text": "Treatment-related embolic and thrombotic events were only reported in 7 (1.5%) patients receiving fruquintinib plus BSC, although these were grade 3-4 in 6 of the 7 patients."
+      }
+    },
+    {
+      "id": "mcrc-fresco-ppe-stop",
+      "cohort": "mcrc-fresco-ppe-stop-cases",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation due to hand-foot syndrome among patients with the syndrome",
+      "endpointType": "safety",
+      "population": "FRESCO-2, fruquintinib recipients with treatment-related palmar-plantar erythrodysesthesia",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Patients with hand-foot syndrome attributed to fruquintinib",
+          "numerator": 3,
+          "denominator": 85
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957243/",
+        "location": "Discussion, hand-foot syndrome (Tables 4 and 5)",
+        "text": "Incidences of grade ≥3 PPE syndrome were reported in 6.1% of patients receiving fruquintinib plus BSC. The majority of cases of PPE syndrome were reversible (79/85; 92.9%) with only 3 cases leading to dose discontinuation, suggesting that this AE should not be prohibitive."
+      }
+    }
+  ],
+  "35915157": [
+    {
+      "id": "chronos-received",
+      "cohort": "chronos-molecular",
+      "kind": "observed-proportion",
+      "endpoint": "Received panitumumab under the amended protocol",
+      "population": "CHRONOS, patients who met the circulating tumour DNA screening criterion",
+      "groupBasis": "single-group",
+      "assessment": "After molecular screening and clinical review",
+      "groups": [
+        {
+          "group": "Molecularly eligible patients",
+          "numerator": 27,
+          "denominator": 36
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Clinical outcome to panitumumab rechallenge",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9386661/",
+        "text": "According to the ‘zero mutation ctDNA triage’, 36 patients were molecularly eligible for panitumumab rechallenge. Of these, 27 received the drug as per trial protocol, six did not meet clinical inclusion criteria, and three were treated otherwise as per physician choice (Fig. 1)."
+      }
+    }
+  ]
+}

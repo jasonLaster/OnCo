@@ -5,7 +5,7 @@ function limit(id: string, claim: string, statement: string, basis: Defeater["ba
 }
 export const defeaters: Defeater[] = [
   limit("missing-data", "ovarian-protection",
-    "Only 135 of 218 evaluable POEMS participants had complete ovarian failure data. Missing measurements weaken the estimate.",
+    "Only 135 evaluable POEMS participants had complete primary end-point data for ovarian failure. Missing measurements weaken the estimate.",
     { result: "bsurv-poems-failure" }, "undermining"),
   limit("different-purpose", "ovarian-protection",
     "POEMS tested temporary ovarian protection during chemotherapy in hormone receptor-negative disease. SOFT tested longer suppression as treatment for hormone receptor-positive cancer. A shared drug class cannot transfer the cancer benefit between these settings.",

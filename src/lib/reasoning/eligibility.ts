@@ -69,11 +69,26 @@ function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>):
     if (EXHAUSTIVE_DOMAIN_SIZE[d] && v.length >= EXHAUSTIVE_DOMAIN_SIZE[d]) continue;
     out[d] = v;
   }
-  // Pancreatic metastatic resectability <-> AJCC stage IV (mirrors situation.ts implication).
+  // Pancreatic metastatic resectability <-> AJCC stage IV (mirrors situation.ts DIMENSION_IMPLICATIONS + contrapositives).
   if (s.cancer === "pancreatic" || hasAncestor(s.cancer, "pancreatic", parents)) {
-    const res = out.resectability, st = out.clinicalStage;
-    if (!st && res && res.length === 1 && res[0] === "metastatic") out.clinicalStage = ["IV"];
-    if (!res && st && st.length === 1 && st[0] === "IV") out.resectability = ["metastatic"];
+    const steps: { from: "resectability" | "clinicalStage"; within: readonly string[]; to: "resectability" | "clinicalStage"; values: readonly string[] }[] = [
+      { from: "resectability", within: ["metastatic"], to: "clinicalStage", values: ["IV"] },
+      { from: "clinicalStage", within: ["I", "II", "III"], to: "resectability", values: ["resectable", "borderline", "locally-advanced"] },
+      { from: "clinicalStage", within: ["IV"], to: "resectability", values: ["metastatic"] },
+      { from: "resectability", within: ["resectable", "borderline", "locally-advanced"], to: "clinicalStage", values: ["I", "II", "III"] },
+    ];
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const step of steps) {
+        const from = out[step.from];
+        if (!from || !from.every(v => step.within.includes(v))) continue;
+        const cur = out[step.to];
+        const next = (cur ?? IMPLICATION_DOMAINS[step.to]).filter(v => step.values.includes(v));
+        if (!next.length || (cur && next.length === cur.length)) continue;
+        out[step.to] = next;
+        changed = true;
+      }
+    }
   }
   return out;
 }

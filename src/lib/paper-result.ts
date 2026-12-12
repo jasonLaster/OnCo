@@ -1358,13 +1358,22 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
 export type PaperResult = z.infer<typeof PaperResultSchema>;
 export type PaperResultInput = z.input<typeof PaperResultSchema>;
 
+type NumberVisitor = (n: number, key: string, parent: string, row: Record<string, unknown>) => void;
+
+function visitNumbers(value: unknown, visit: NumberVisitor, key = "", parent = "", row: Record<string, unknown> = {}) {
+  if (typeof value === "number") visit(value, key, parent, row);
+  else if (Array.isArray(value)) value.forEach(v => visitNumbers(v, visit, key, parent, row));
+  else if (value && typeof value === "object") {
+    for (const [field, v] of Object.entries(value)) {
+      if (field === "source" || field === "context" || field === "sourceConflict" || field === "levelPercent") continue;
+      visitNumbers(v, visit, field, key, value as Record<string, unknown>);
+    }
+  }
+}
+
 /** Every number a result asserts, for checking against its source text. */
 export function resultNumbers(value: unknown, out: number[] = []): number[] {
-  if (typeof value === "number") out.push(value);
-  else if (Array.isArray(value)) value.forEach(v => resultNumbers(v, out));
-  else if (value && typeof value === "object") {
-    for (const [key, v] of Object.entries(value)) if (key !== "source" && key !== "context" && key !== "sourceConflict" && key !== "levelPercent") resultNumbers(v, out);
-  }
+  visitNumbers(value, n => out.push(n));
   return out;
 }
 
@@ -1397,7 +1406,8 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2");
   const decimals = decimalSeparator === ","
     ? normalized.replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.")
-    : normalized.replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
+    // A comma after a decimal fraction separates bounds ("0.1711,468.249").
+    : normalized.replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
   return decimals
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
@@ -1409,9 +1419,58 @@ export function numericText(text: string, decimalSeparator?: ","): string {
       w => String(NUMBER_WORDS[w.toLowerCase()]));
 }
 
-/** The numbers a result asserts that its source sentence does not contain. */
-export function unsourcedNumbers(result: PaperResult | PaperResultInput): number[] {
+/** Separate unmatched figures from legacy study descriptors that still need
+ * a fuller excerpt before their source can be checked at token boundaries. */
+export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const ctx = "context" in result && result.context ? ` ${result.context.text}` : "";
   const text = numericText(result.source.text + ctx, result.source.decimalSeparator);
-  return resultNumbers(result).filter(n => ![String(n), n.toFixed(1), n.toFixed(2), n.toFixed(3)].some(form => text.includes(form)));
+  // Read whole tokens at the precision printed. Numeric equality admits .650
+  // for 0.65 without accepting 0.7 (or its prefix in 0.72) for that estimate.
+  const printed = new Set<number>();
+  for (const match of text.matchAll(/\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)) {
+    const value = Number(match[0]);
+    printed.add(value);
+    // A hyphen can also separate the two positive ends of an interval.
+    if (text[match.index - 1] === "-") printed.add(-value);
+  }
+  const missing: number[] = [], incompleteContext: number[] = [];
+  visitNumbers(result, (n, key, parent, row) => {
+    if (printed.has(n)) return;
+    // A probability can be transcribed on a percentage scale, including
+    // the two limits of an interval around a percentage.
+    if ((key === "percent" || (parent === "confidenceInterval" &&
+      (result.kind === "reported-percentage" || result.kind === "landmark-rate"))) && n > 1 && printed.has(n / 100)) return;
+    if (key === "prespecifiedAlpha" && [...text.matchAll(/(\d+(?:\.\d+)?)%\s*(CI\b)?/gi)].some(m =>
+      (m[2] ? 100 - Number(m[1]) : Number(m[1])) / 100 === n)) return;
+    // A table cell can flatten a footnote marker against a three-place
+    // inequality. Never round an equality or a point estimate this way.
+    if (key === "pValue" && row.relation === "less-than" &&
+      [...text.matchAll(/\|\s*<\s*(0\.\d{4})\s*\|/g)].some(m => Number(Number(m[1]).toFixed(3)) === n)) return;
+    if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
+      /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
+    if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {
+      // Some tables enumerate the affected patients by dose level in footnotes.
+      const levels = [...text.matchAll(/\bpatient \w+ \((DL\d+)\)/g)].map(m => m[1]);
+      if (levels.length && !levels.includes(row.level.replace(/\s/g, ""))) return;
+    }
+
+    // Some legacy excerpts omit study descriptors from the table header or
+    // methods. Retain their previous digit check only for this integer metadata,
+    // never for a measured value, an interval, a p-value or a fractional figure.
+    const descriptor = parent === "adverseEventGrade" ||
+      (result.kind === "landmark-rate" && key === "value" && (parent === "landmark" || parent === "followUp")) ||
+      (result.kind === "continuous-summary" && parent === "groups" && key === "n") ||
+      (result.kind === "relative-effect" && key === "nEvents");
+    if (descriptor && Number.isInteger(n) && text.includes(String(n))) {
+      incompleteContext.push(n);
+      return;
+    }
+    missing.push(n);
+  });
+  return { missing, incompleteContext };
+}
+
+/** Unmatched figures for the corpus gate. See reviewResultNumbers for context gaps. */
+export function unsourcedNumbers(result: PaperResult | PaperResultInput): number[] {
+  return reviewResultNumbers(result).missing;
 }

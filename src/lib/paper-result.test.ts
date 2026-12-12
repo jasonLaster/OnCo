@@ -101,6 +101,27 @@ describe("publication results", () => {
   it("reads numbers the way publications print them, without inventing any", () => {
     expect(numericText("six of 13; Twenty-seven; 1,047 specimens; P = 7.1 × 10^-3; r − 0.76")).toBe("6 of 13; 27; 1047 specimens; P = 7.1 0.0071; r -0.76");
     expect(numericText("one-sided")).not.toContain("2");
+    expect(numericText("95% CI=0.1711,468.249")).toBe("95% CI=0.1711,468.249");
+  });
+
+  it("grounds a whole estimate at its recorded precision, including equivalent typography", () => {
+    const hr = pick("35139274", "relative-effect");
+    const missing = (estimate: number, text: string) => unsourcedNumbers({
+      ...hr, estimate, context: undefined, source: { ...hr.source, text },
+    }).includes(estimate);
+    for (const text of ["0.72", "0.7", "10.65", "0.651", "0.065"]) expect(missing(0.65, text), text).toBe(true);
+    expect(missing(0.7, "0.72")).toBe(true);
+    expect(missing(65, "0.65")).toBe(true);
+    for (const text of ["0.65", ".650", "0·65", "0.31–0.65.", "6.5 × 10^-1"]) expect(missing(0.65, text), text).toBe(false);
+  });
+
+  it("keeps probability-to-percent conversion and rounded table thresholds specific to their fields", () => {
+    const hr = pick("35139274", "relative-effect");
+    const row = { ...hr, estimate: 65, context: undefined, source: { ...hr.source, text: "0.65 | <0.0012 |" } };
+    const threshold = { ...row, hypothesisTest: { relation: "less-than" as const, pValue: 0.001 } };
+    expect(unsourcedNumbers(threshold)).toContain(65);
+    expect(unsourcedNumbers(threshold)).not.toContain(0.001);
+    expect(unsourcedNumbers({ ...row, hypothesisTest: { relation: "equal", pValue: 0.001 } })).toContain(0.001);
   });
 
   it("reads decimal commas only for sources that specify them", () => {
@@ -1255,7 +1276,6 @@ describe("shapes the colorectal full texts needed", () => {
     const source = { section: "full-text" as const, text: "AUPRC: 0.85 (0.829–0.90)" };
     const pr = { kind: "model-discrimination", model: "M", predictionTask: "T", evaluationPopulation: "P", evaluationUnit: "patient", metric: "auprc", auprc: 0.85, confidenceInterval: { lower: 0.829, upper: 0.9 }, source };
     expect(unsourcedNumbers(PaperResultSchema.parse(pr))).toEqual([]);
-    // The number check accepts a one-decimal rounding of a value, so only a value far from the printed one shows that auprc is read.
     expect(unsourcedNumbers(PaperResultSchema.parse({ ...pr, auprc: 0.12 }))).toEqual([0.12]);
     const { auprc, ...bare } = pr;
     expect(PaperResultSchema.safeParse(bare).success).toBe(false);

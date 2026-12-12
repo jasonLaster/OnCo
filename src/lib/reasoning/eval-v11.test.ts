@@ -45,10 +45,9 @@ describe("Eval v11 source fidelity", () => {
     expect(report.probes.filter(p => p.mutation.pass === !!p.knownGap)).toEqual([]);
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
-    expect(report.probes.filter(p => p.knownGap).map(p => p.id)).toEqual([
-      "v11-mut-swapped-figure", "v11-mut-wrong-cohort-overlap", "v11-mut-dropped-defeater",
-    ]);
-    expect(report.knownGaps + report.passed).toBe(12);
+    expect(report.probes.filter(p => p.knownGap)).toEqual([]);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(12);
     expect(report.mutationsCaught).toBe(report.probes.filter(p => p.mutation.pass).length);
     expect(report.mutationCatchPct).toBe(100 * report.mutationsCaught / 12);
     for (const t of report.tracks) {

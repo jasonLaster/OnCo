@@ -62,8 +62,7 @@ function swappedFigure(g: ArgumentGraph) {
   const clean = unsourcedNumbers(os.result), bad = unsourcedNumbers(copy);
   return probe("A", "swapped-figure", olympia,
     { pass: !clean.length, detail: "OS estimate " + os.result.estimate + ", unsourced: " + JSON.stringify(clean) },
-    { pass: bad.includes(copy.estimate), detail: "DDFS estimate " + copy.estimate + ", unsourced: " + JSON.stringify(bad) },
-    "The grounding check accepts the swapped 0.65 because its rounded form 0.7 matches the start of 0.72.");
+    { pass: bad.includes(copy.estimate), detail: "DDFS estimate " + copy.estimate + ", unsourced: " + JSON.stringify(bad) });
 }
 
 function cohortAlias(g: ArgumentGraph) {
@@ -94,8 +93,7 @@ function cohortAlias(g: ArgumentGraph) {
   return probe("A", "wrong-cohort-overlap", id,
     { pass: count === 1 && !overlap(g).length, detail: count + " independent cohort(s)" },
     { pass: after === count || flagged, detail: after + " independent cohort(s), same provenance: " +
-      edited.sameProvenance(id, alias) + ", open overlap doubt: " + flagged },
-    "A new cohort ID for the same patients and PMID inflates the independent cohort count without an open overlap doubt.");
+      edited.sameProvenance(id, alias) + ", open overlap doubt: " + flagged });
 }
 
 function alteredClock(g: ArgumentGraph) {
@@ -162,8 +160,7 @@ function droppedDefeater(g: ArgumentGraph, baseline: Contradiction[]) {
   const after = finding(auditContradictions(edited, decisionModels, REGULATORY_RECORDS, graph()).findings);
   return probe("B", "dropped-defeater", defeater,
     { pass: !before, detail: before?.category ?? "Open no-control objection retained" },
-    { pass: !!after, detail: after?.category ?? "No finding at tier " + edited.gradeClaim(singleArm).tier },
-    "A separate survival limitation remains open, so the overgrading audit misses deletion of the no-control objection.");
+    { pass: !!after, detail: after?.category ?? "No finding at tier " + edited.gradeClaim(singleArm).tier });
 }
 
 function clauseTamper(g: ArgumentGraph) {

@@ -467,6 +467,38 @@ export class ArgumentGraph {
     return false;
   }
 
+  /**
+   * A new cohort id is not evidence of independent enrolment. Use this weaker
+   * test only for counting confirmations and raising doubts. It cannot prove
+   * that two endpoints measured the same people (as shareCohort can).
+   */
+  private possibleOverlap(a: string, b: string): boolean {
+    const left = this.results.get(a), right = this.results.get(b);
+    const ra = clinical(left?.result), rb = clinical(right?.result);
+    if (!left || !right || !ra?.cohort || !rb?.cohort) return false;
+    const ca = this.cohorts.get(ra.cohort), cb = this.cohorts.get(rb.cohort);
+    // A corpus page may cover independent trials (ICON7 and GOG-0218).
+    // A registration, in contrast, still identifies a trial across reports.
+    if (ca?.trial && cb?.trial && ca.trial !== cb.trial) return false;
+    if (left.pmid !== right.pmid) {
+      if (!ca?.trial || ca.trial !== cb?.trial) return false;
+      if (!/^nct\d{8}$/i.test(ca.trial) && ca.description !== cb.description
+        && ra.population !== rb.population && !this.sameProvenance(a, b)) return false;
+    }
+    const ba = this.bindings.get(a), bb = this.bindings.get(b);
+    if (ca && cb && ca.description !== cb.description) {
+      // Respect explicitly modelled sibling strata (e.g. N1 and N2) and
+      // separate comparisons collected by a single systematic review.
+      if (ca.containedIn && cb.containedIn) {
+        const roots = new Set(this.rootCohorts(ca.id));
+        if (this.rootCohorts(cb.id).some(r => roots.has(r))) return false;
+      }
+      if (ca.trial !== cb.trial && ba && bb && keysOf(ba.intervention).sort().join() !== keysOf(bb.intervention).sort().join()) return false;
+    }
+    return !ba || !bb || situationBranches(ba.population).some(branch =>
+      !memoSituationGaps(branch, bb.population, this.cancerParents).some(gap => gap.kind === "differs"));
+  }
+
   /** The root cohorts a cohort lies inside: the members of its chain with no parent. */
   rootCohorts(cohort: string): string[] {
     return this.cohortChain(cohort).filter(c => !cohortParents(this.cohorts.get(c)).length);
@@ -703,8 +735,12 @@ export class ArgumentGraph {
     for (let i = 0; i < supporting.length; i++) {
       for (let j = i + 1; j < supporting.length; j++) {
         const [a, b] = [supporting[i], supporting[j]];
-        if (this.shareCohort(a.result!, b.result!)) {
-          add(`overlap-${b.result}`, "undermining", a, `shares patients with ${b.result}: not independent confirmation`, a.overlapNote !== undefined || b.overlapNote !== undefined);
+        const shared = this.shareCohort(a.result!, b.result!);
+        if (shared || this.possibleOverlap(a.result!, b.result!)) {
+          // A cited pooled cohort can already connect the two lines. Its
+          // declared overlaps get their own doubts, without a speculative third.
+          if (!shared && supporting.some(l => this.shareCohort(a.result!, l.result!) && this.shareCohort(b.result!, l.result!))) continue;
+          add(`overlap-${b.result}`, "undermining", a, `${shared ? "shares" : "may share"} patients with ${b.result}: not independent confirmation`, a.overlapNote !== undefined || b.overlapNote !== undefined);
         }
       }
     }
@@ -963,7 +999,7 @@ export class ArgumentGraph {
     return out;
   }
 
-  /** Count connected components of the supporting lines that share participants. */
+  /** Count connected components of supporting lines that share or may share participants. */
   independentCohorts(claim: Claim): number {
     const store = this.derivedStore();
     let n = store.cohorts.get(claim);
@@ -985,7 +1021,7 @@ export class ArgumentGraph {
         for (let j = 0; j < supporting.length; j++) {
           if (seen.has(j)) continue;
           const a = supporting[cur].result!, b = supporting[j].result!;
-          if (a === b || this.shareCohort(a, b)) { seen.add(j); stack.push(j); }
+          if (a === b || this.shareCohort(a, b) || this.possibleOverlap(a, b)) { seen.add(j); stack.push(j); }
         }
       }
     }

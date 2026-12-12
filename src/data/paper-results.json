@@ -40436,7 +40436,7 @@
   {
    "id": "checkmate-067-os-median-10y",
    "cohort": "checkmate-067-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "supersedes": "checkmate-067-os-median-6-5y",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
@@ -40460,12 +40460,19 @@
    "source": {
     "section": "abstract",
     "text": "median overall survival was 71.9 months with nivolumab plus ipilimumab, 36.9 months with nivolumab, and 19.9 months with ipilimumab"
+   },
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "location": "PMC12080919, Supplementary Appendix, Assessments, page 3",
+    "text": "Overall survival was defined as the time from randomization to death"
    }
   },
   {
    "id": "checkmate-067-os-hr-nivo-ipi-vs-ipi-10y",
    "cohort": "checkmate-067-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -40476,17 +40483,25 @@
    "estimate": 0.53,
    "confidenceInterval": {
     "lower": 0.44,
-    "upper": 0.65
+    "upper": 0.65,
+    "levelPercent": 95
    },
    "source": {
     "section": "abstract",
     "text": "The hazard ratio for death was 0.53 (95% confidence interval [CI], 0.44 to 0.65) for nivolumab plus ipilimumab as compared with ipilimumab"
+   },
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "location": "PMC12080919, Supplementary Appendix, Assessments, page 3",
+    "text": "Overall survival was defined as the time from randomization to death"
    }
   },
   {
    "id": "checkmate-067-os-hr-nivo-vs-ipi-10y",
    "cohort": "checkmate-067-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -40497,11 +40512,21 @@
    "estimate": 0.63,
    "confidenceInterval": {
     "lower": 0.52,
-    "upper": 0.76
+    "upper": 0.76,
+    "levelPercent": 95
    },
    "source": {
-    "section": "abstract",
-    "text": "was 0.63 (95% CI, 0.52 to 0.76) for nivolumab as compared with ipilimumab"
+    "section": "full-text",
+    "location": "Results, survival outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12080919/",
+    "text": "The hazard ratio for death was 0.53 (95% CI, 0.44 to 0.65) with nivolumab-plus-ipilimumab versus ipilimumab and 0.63 (95% CI, 0.52 to 0.76) for nivolumab versus ipilimumab."
+   },
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "location": "PMC12080919, Supplementary Appendix, Assessments, page 3",
+    "text": "Overall survival was defined as the time from randomization to death"
    }
   },
   {
@@ -40527,6 +40552,13 @@
    "source": {
     "section": "abstract",
     "text": "Median melanoma-specific survival was more than 120 months with nivolumab plus ipilimumab (not reached, with 37% of the patients alive at the end of the trial), 49.4 months with nivolumab, and 21.9 months with ipilimumab"
+   },
+   "timeOrigin": "not-stated",
+   "analysis": "post-hoc",
+   "cohort": "checkmate-067-itt",
+   "context": {
+    "text": "In a post hoc analysis of melanoma-specific survival, events were defined as deaths due to melanoma; deaths due to other causes were censored.",
+    "location": "PMC12080919, Supplementary Appendix, Assessments, page 3"
    }
   },
   {
@@ -40555,6 +40587,13 @@
    "source": {
     "section": "abstract",
     "text": "10-year melanoma-specific survival was 96% with nivolumab plus ipilimumab, 97% with nivolumab, and 88% with ipilimumab"
+   },
+   "timeOrigin": "not-stated",
+   "analysis": "post-hoc",
+   "cohort": "checkmate-067-pfs-3y",
+   "context": {
+    "text": "In a post-hoc analysis, baseline characteristics of patients who were progression-free at 3-years (nivolumab-plus-ipilimumab, n=100; nivolumab, n=78; ipilimumab, n=21) are shown in Table S8.",
+    "location": "PMC12080919, Results, survival in subgroups"
    }
   }
  ],

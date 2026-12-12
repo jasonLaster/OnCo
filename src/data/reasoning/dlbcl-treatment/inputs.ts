@@ -7,7 +7,7 @@ function input(claim: string, label: string, ...values: number[]): ModelInputInp
 }
 
 export const inputs: ModelInputInput[] = [
-  input("polarix-pfs", "POLARIX progression-free survival HR at 2 years then 5 years, and 5-year rates (%)", 0.73, 0.77, 64.9, 59.1),
+  input("polarix-pfs", "POLARIX progression-free survival HR and 5-year rates (%)", 0.77, 64.9, 59.1),
   input("polarix-os", "POLARIX overall survival HR at 2 years then 5 years", 0.94, 0.85),
   input("polarix-abc-subgroup", "POLARIX activated B-cell subtype 5-year progression HR then death HR", 0.38, 0.49),
   input("zuma7-efs", "ZUMA-7 event-free survival HR and medians in months", 0.40, 8.3, 2.0),

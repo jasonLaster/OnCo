@@ -27,7 +27,7 @@ export const inputs: ModelInputInput[] = [
   input("profound-os", "PROfound cohort A OS HR and medians in months", 0.69, 19.1, 14.7),
   input("vision-os", "VISION OS HR and medians in months", 0.62, 15.3, 11.3),
   input("vision-harms", "VISION grade 3+ events (%)", 52.7, 38.0),
-  input("psmafore-rpfs", "PSMAfore rPFS HR, primary then updated", 0.41, 0.49),
+  input("psmafore-rpfs", "PSMAfore updated rPFS HR", 0.49),
   input("psmafore-os", "PSMAfore final OS HR, intention to treat then crossover-adjusted", 0.91, 0.59),
   input("therap-psa", "TheraP PSA50 response (%)", 66, 37),
   input("therap-os", "TheraP 36-month restricted mean survival in months", 19.1, 19.6),

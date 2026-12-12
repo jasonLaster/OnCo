@@ -23,23 +23,20 @@ export const secondLineClaims: ClaimInput[] = [
   },
   {
     ...early, id: "dlbcl-zuma7-os", kind: "effect", intervention: AXI,
-    statement: "Axicabtagene ciloleucel as second-line treatment improved overall survival: 4-year survival was 54.6% against 46.0% (hazard ratio 0.73, 95% CI 0.54 to 0.98), after an interim 2-year result of 61% against 52%.",
+    statement: "Axicabtagene ciloleucel as second-line treatment improved overall survival: 4-year survival was 54.6% against 46.0% (hazard ratio 0.73, 95% CI 0.54 to 0.98).",
     outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
     evidence: [
       { result: "zuma7-os-hr-itt-2023", direction: "supports", inference: "randomized-comparison" },
       { result: "zuma7-os-4y-itt-2023", direction: "supports", inference: "rate-description", overlapNote: "Absolute 4-year survival from the same prespecified analysis." },
-      { result: "zuma7-os-2y-interim-2022", direction: "supports", inference: "rate-description", overlapNote: "The earlier interim cut, kept so the claim states the sequence.", applicability: { immature: "An interim analysis, replaced by the 4-year follow-up.", superseded: "Replaced by the 4-year rates." } },
     ],
   },
   {
     ...eligible, id: "dlbcl-transform-efs", kind: "effect", intervention: LISO,
-    statement: "For transplant candidates with primary refractory or early relapsed disease, lisocabtagene maraleucel lengthened event-free survival against salvage chemoimmunotherapy then transplant: median 29.5 against 2.4 months at the long-term analysis (hazard ratio 0.375, 95% CI 0.259 to 0.542), after 0.356 at the primary analysis and 0.35 at the interim analysis.",
+    statement: "For transplant candidates with primary refractory or early relapsed disease, lisocabtagene maraleucel lengthened event-free survival against salvage chemoimmunotherapy then transplant: median 29.5 against 2.4 months at the long-term analysis (hazard ratio 0.375, 95% CI 0.259 to 0.542).",
     outcome: { endpoint: "event-free-survival", timeOrigin: "randomization" },
     evidence: [
       { result: "transform-efs-hr-3y-2025", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "transform-efs-median-3y-2025", direction: "supports", inference: "randomized-comparison", overlapNote: "Median event-free survival from the same 3-year cut.", applicability: {} },
-      { result: "transform-efs-hr-primary-2023", direction: "supports", inference: "randomized-comparison", overlapNote: "The earlier primary-analysis cut of the same patients.", applicability: { superseded: "Replaced by the 3-year follow-up." } },
-      { result: "transform-efs-hr-interim-2022", direction: "supports", inference: "randomized-comparison", overlapNote: "The earliest, interim cut of the same patients.", applicability: { immature: "An interim analysis, replaced by the primary and 3-year cuts.", superseded: "Replaced by the primary analysis and the 3-year follow-up." } },
     ],
   },
   {

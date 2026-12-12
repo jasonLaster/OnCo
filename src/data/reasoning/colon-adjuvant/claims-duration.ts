@@ -15,6 +15,13 @@ const SCOT_POPULATION = { primarySite: "SCOT enrolled colon and rectal cancer.",
 
 export const durationClaims: ClaimInput[] = [
   {
+    id: "colon-achieve-neuropathy", kind: "safety", situation: STAGE_III,
+    intervention: OX, comparator: OX, regimen: "3-months-vs-6-months", outcome: { endpoint: "adverse-event" },
+    statement: "In ACHIEVE, peripheral sensory neuropathy lasting three years was reported in 9.7% after three months of oxaliplatin-based chemotherapy and 24.3% after six months.",
+    evidence: [{ result: "achieve-psn-3y", direction: "supports", inference: "randomized-comparison",
+      applicability: { analysis: "A secondary outcome in an open-label trial. Duration was randomized, while physicians chose the regimen." } }],
+  },
+  {
     id: "colon-duration-stage3-dfs",
     statement: "In stage III colon cancer, 3 months of oxaliplatin-based chemotherapy was not shown to be non-inferior to 6 months for disease-free survival in IDEA's final analysis (hazard ratio 1.08, 95% CI 1.02 to 1.15); 3-year disease-free survival was 74.6% against 75.5% at the first analysis.",
     kind: "effect",
@@ -53,7 +60,7 @@ export const durationClaims: ClaimInput[] = [
   },
   {
     id: "colon-duration-low-risk",
-    statement: "For T1 to T3 N1 disease, FOLFOX and CAPOX together, 3-year disease-free survival was 83.1% with 3 months against 83.3% with 6 months in IDEA's first analysis (hazard ratio 1.01, 95% CI 0.90 to 1.12), and the final analysis gave a hazard ratio of 1.04 (95% CI 0.94 to 1.15).",
+    statement: "For T1 to T3 N1 disease, FOLFOX and CAPOX together, 3-year disease-free survival was 83.1% with 3 months against 83.3% with 6 months in IDEA's first analysis, and the final analysis gave a hazard ratio of 1.04 (95% CI 0.94 to 1.15).",
     kind: "effect",
     situation: STAGE_III_LOW_RISK,
     outcome: { endpoint: "disease-free-survival" },
@@ -65,9 +72,6 @@ export const durationClaims: ClaimInput[] = [
       { result: "idea-dfs-3y-low-risk-2018", direction: "supports", inference: "randomized-subgroup",
         applicability: { subgroup: "Risk group was not stated as prespecified in the first report; the final report names it as prespecified.", analysis: "Exploratory, as the first report labels it." },
         overlapNote: "The first analysis of the same patients, cited because the card's figures come from it." },
-      { result: "idea-dfs-hr-low-risk-2018", direction: "supports", inference: "randomized-subgroup",
-        applicability: { superseded: IDEA_2018, imprecise: "The interval includes no effect.", subgroup: "Not stated as prespecified in the first report.", analysis: "Exploratory, as the first report labels it." },
-        overlapNote: "The first analysis of the same patients." },
     ],
   },
   {

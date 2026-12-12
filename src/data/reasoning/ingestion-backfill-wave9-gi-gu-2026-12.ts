@@ -12,6 +12,7 @@ type ClaimOptions = {
   inference?: Evidence["inference"];
   applicability?: Evidence["applicability"];
   limit?: string;
+  contrary?: Evidence;
 };
 
 export const wave9hBackfill: Record<string, SliceAddition> = {};
@@ -27,11 +28,11 @@ function readout(slice: string, paper: string, population: Situation, comparison
     additions.claims.push({
       id, kind: options.kind ?? "effect", situation: population, intervention, comparator, regimen,
       outcome: { endpoint }, statement,
-      evidence: results.map((result, index) => ({
+      evidence: [...results.map((result, index): Evidence => ({
         result, direction: "supports", inference: options.inference ?? (index === 0 ? "randomized-comparison" : "rate-description"),
         applicability: options.applicability ?? {},
         ...(index > 0 && { overlapNote: "A companion result from the same trial report, with participants shared across the estimates." }),
-      })),
+      })), ...(options.contrary ? [options.contrary] : [])],
     });
     if (options.limit) additions.defeaters.push({
       id: `${results[0]}-limitation`, kind: "undercutting", status: "residual",
@@ -52,39 +53,40 @@ const ae = "adverse-event";
 const pcr = "pathologic-complete-response";
 const safety = { kind: "safety", inference: "rate-description" } as const;
 const description = { kind: "rate", inference: "rate-description" } as const;
-const unresectable: Situation = { cancer: "stage-iii-unresectable-nsclc", clinicalStage: ["III"] };
+// The lung vocabulary has no consolidation phase or operability dimension.
+// Model the IIIB application and keep the full post-CRT restriction explicit.
+const unresectable: Situation = { cancer: "nsclc", clinicalStage: ["III"], lungStage: ["IIIB"] };
 
-const pacific = readout("nsclc-resected", "pacific", unresectable, {
-  intervention: ["durvalumab"], comparator: [], comparatorKind: "placebo", regimen: "consolidation-after-concurrent-chemoradiotherapy",
+// Consolidation and adjuvant therapy can share a drug but are distinct comparisons.
+const consolidation = (id: string, regimen: string): Comparison => ({
+  intervention: [{ kind: "drug", id, qualifier: regimen }], comparator: [], comparatorKind: "placebo", regimen,
 });
+const pacificComparison = consolidation("durvalumab", "consolidation-after-concurrent-chemoradiotherapy");
+const pacific = readout("nsclc-resected", "pacific", unresectable, pacificComparison);
 const pacificLimit = "The long-term estimates come from an exploratory follow-up of patients whose cancer had not progressed after concurrent chemoradiotherapy.";
 const pacificNotes = { analysis: pacificLimit };
-pacific(os, "In the exploratory PACIFIC follow-up, estimated five-year overall survival was 42.9% with durvalumab and 33.4% with placebo after concurrent chemoradiotherapy.",
+pacific(os, "In unresectable stage III disease without progression after concurrent chemoradiotherapy, exploratory five-year overall survival in PACIFIC was 42.9% with durvalumab and 33.4% with placebo.",
   ["os-hr", "os-median", "os-5y"], { applicability: pacificNotes, limit: pacificLimit });
-pacific(pfs, "In the exploratory PACIFIC follow-up, estimated five-year progression-free survival was 33.1% with durvalumab and 19.0% with placebo.",
+pacific(pfs, "In unresectable stage III disease without progression after concurrent chemoradiotherapy, exploratory five-year progression-free survival in PACIFIC was 33.1% with durvalumab and 19.0% with placebo.",
   ["pfs-hr", "pfs-median", "pfs-5y"], { applicability: pacificNotes });
 
 // Keep the earlier PACIFIC cuts bound so the 3-cut supersession chains stay typed without creating standalone
 // claims that rest solely on superseded data cuts.
-const pacificComparison: Comparison = {
-  intervention: ["durvalumab"], comparator: [], comparatorKind: "placebo", regimen: "consolidation-after-concurrent-chemoradiotherapy",
-};
 wave9hBackfill["nsclc-resected"].bindings.push(
   { result: prefix("pacific", "pfs-primary"), endpoint: pfs, population: unresectable, ...pacificComparison },
   { result: prefix("pacific", "pfs-intermediate"), endpoint: pfs, population: unresectable, ...pacificComparison },
   { result: prefix("pacific", "os-primary"), endpoint: os, population: unresectable, ...pacificComparison },
 );
 
-const laura = readout("nsclc-resected", "laura", { ...unresectable, driverAlteration: ["egfr-sensitizing"] }, {
-  intervention: ["osimertinib"], comparator: [], comparatorKind: "placebo", regimen: "consolidation-after-chemoradiotherapy",
-});
-laura(pfs, "After chemoradiotherapy in LAURA, median progression-free survival was 39.1 months with osimertinib and 5.6 months with placebo.",
+const laura = readout("nsclc-resected", "laura", { ...unresectable, driverAlteration: ["egfr-sensitizing"] },
+  consolidation("osimertinib", "consolidation-after-chemoradiotherapy"));
+laura(pfs, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy in LAURA, median progression-free survival was 39.1 months with osimertinib and 5.6 months with placebo.",
   ["pfs-hr", "pfs-median", "pfs-12m"]);
 const lauraImmature = "Few of the planned deaths had occurred at the interim analysis. The confidence interval was wide, and the abstract could not establish a survival benefit.";
-laura(os, "The interim LAURA analysis did not establish that osimertinib extended overall survival.", ["os-hr", "os-36m"], {
+laura(os, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy, the interim LAURA analysis did not establish that osimertinib extended overall survival.", ["os-hr", "os-36m"], {
   applicability: { immature: lauraImmature, imprecise: lauraImmature }, limit: lauraImmature,
 });
-laura(ae, "Severe adverse events and radiation pneumonitis were more frequent with osimertinib than with placebo in LAURA.",
+laura(ae, "After chemoradiotherapy without progression in unresectable stage III EGFR-mutated disease, severe adverse events and radiation pneumonitis were more frequent with osimertinib than with placebo in LAURA.",
   ["grade3", "pneumonitis"], safety);
 
 const chemo = { kind: "strategy", id: "platinum-doublet-chemotherapy" } as const;
@@ -118,8 +120,15 @@ const triplet: Comparison = { intervention: ["durvalumab", "tremelimumab", chemo
 const doublet: Comparison = { ...triplet, intervention: ["durvalumab", chemo] };
 const poseidon = readout("metastatic-nsclc", "poseidon", wildType, triplet);
 const histologyLimit = "The abstract reports separate estimates by histology and gives no interaction test showing that benefit differs by histology.";
+const squamousUncertainty: Evidence = {
+  result: prefix("poseidon", "squamous-os"), direction: "disputes", inference: "randomized-subgroup",
+  applicability: {
+    subgroup: histologyLimit, imprecise: "The interval for squamous disease includes no effect.",
+  },
+  overlapNote: "A histology subgroup in the same trial. The five-year report did not restrict this estimate to the blood-evaluable population.",
+};
 poseidon(os, "In POSEIDON, the overall survival benefit from adding durvalumab and tremelimumab to chemotherapy persisted at the five-year follow-up.",
-  ["triplet-os-hr", "triplet-os-5y"]);
+  ["triplet-os-hr", "triplet-os-5y"], { contrary: squamousUncertainty });
 poseidon(os, "In POSEIDON, the survival effect estimate for adding both immunotherapy drugs was larger in nonsquamous than squamous cancers.",
   ["histology-os"], { ...description, limit: histologyLimit });
 for (const [histology, suffix, label] of [
@@ -136,6 +145,11 @@ poseidonDoublet(os, "The POSEIDON five-year estimate for adding durvalumab alone
 const tmbLimit = "Tumor mutational burden strata were measured. The abstract reports descriptive differences and gives no interaction test that establishes a threshold for choosing treatment.";
 const tmbTriplet = readout("metastatic-nsclc", "poseidon-tmb", wildType, triplet);
 const tmbDoublet = readout("metastatic-nsclc", "poseidon-tmb", wildType, doublet);
+// This is the randomized comparison within the blood-evaluable population,
+// distinct from both the five-year ITT estimate and a test of interaction.
+const bloodLimit = "Only participants with evaluable blood tumour mutational burden contributed. This comparison cannot establish a predictive threshold.";
+tmbTriplet(os, "Among POSEIDON participants with evaluable blood tumour mutational burden, the overall survival hazard ratio for tremelimumab and durvalumab with chemotherapy versus chemotherapy alone was 0.73 (95% CI 0.61 to 0.89).",
+  ["blood-evaluable-os"], { applicability: { subgroup: bloodLimit }, limit: bloodLimit, contrary: squamousUncertainty });
 tmbTriplet(os, "The POSEIDON biomarker analysis described a larger apparent survival benefit with dual immunotherapy plus chemotherapy in tumors with higher mutational burden.",
   ["triplet-os"], { ...description, applicability: { analysis: tmbLimit }, limit: tmbLimit });
 tmbDoublet(os, "The POSEIDON biomarker analysis described similar survival-effect estimates across mutational-burden strata when durvalumab alone was added to chemotherapy.",
@@ -215,12 +229,13 @@ wave9hBackfill["nsclc-resected"].cohorts.push(
   cohort("cm77t-safety", "nct04025879", "CheckMate 77T safety population", undefined, "cm77t-itt"),
 );
 wave9hBackfill["metastatic-nsclc"].cohorts.push(
-  cohort("flaura2-combination", "flaura2", "FLAURA2 combination arm, parent for the exposure periods"),
+  { ...cohort("flaura2-combination", "flaura2", "FLAURA2 combination arm, parent for the exposure periods"), containedIn: "flaura2-itt" },
   cohort("flaura2-induction", "flaura2", "FLAURA2 patients exposed to platinum-pemetrexed induction", 276, "flaura2-combination"),
   cohort("flaura2-maintenance", "flaura2", "FLAURA2 patients exposed to maintenance pemetrexed with osimertinib", 201, "flaura2-combination"),
   cohort("flaura2-osimertinib-only", "flaura2", "FLAURA2 combination-arm patients who reached the osimertinib-only period", 206, "flaura2-combination"),
   cohort("poseidon-itt", "nct03164616", "POSEIDON randomized population", 1013),
   cohort("poseidon-tmb-evaluable", "nct03164616", "POSEIDON patients with an evaluable blood or tissue mutational burden measurement", undefined, "poseidon-itt"),
+  cohort("poseidon-blood-evaluable", "nct03164616", "POSEIDON participants with evaluable blood tumour mutational burden", 784, "poseidon-tmb-evaluable"),
   cohort("poseidon-nonsquamous", "nct03164616", "POSEIDON nonsquamous subgroup", undefined, "poseidon-itt"),
   cohort("poseidon-squamous", "nct03164616", "POSEIDON squamous subgroup", undefined, "poseidon-itt"),
 );

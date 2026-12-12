@@ -8,7 +8,7 @@ const options: DecisionOptionInput[] = [
     id: "dlbcl-pola-r-chp", label: "Polatuzumab vedotin with R-CHP in place of R-CHOP",
     appliesTo: POLARIX_POP, intervention: ["polatuzumab-vedotin", "rituximab", "cyclophosphamide", "doxorubicin", "prednisone"],
     argumentsFor: [
-      { claim: "dlbcl-polarix-pfs", summary: "Longer progression-free survival at 2 and 5 years against R-CHOP." },
+      { claim: "dlbcl-polarix-pfs", summary: "Longer progression-free survival at 5 years against R-CHOP." },
       { claim: "dlbcl-polarix-abc-subgroup", summary: "A larger exploratory effect in the activated B-cell subtype, by a test few laboratories run." },
     ],
     argumentsAgainst: [

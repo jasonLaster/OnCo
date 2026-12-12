@@ -83,6 +83,7 @@ import { papersRareWave } from "./papers-rare-wave";
 import { papersPancreaticWave } from "./papers-pancreatic-wave";
 import { papersWatch202609 } from "./papers-watch-2026-09";
 import { papersWatch202611, trialsWatch202611 } from "./papers-watch-2026-11";
+import { wave11cPapers } from "./wave11c-papers";
 import { papersLandmark202612 } from "./papers-landmark-2026-12";
 import { papersIngestionPilot202612 } from "./papers-ingestion-pilot-2026-12";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -598,7 +599,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...radiationPapersWave5,
   ...papersRareWave,
   ...papersPancreaticWave,
-  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...papersIngestionPilot202612, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
+  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...wave11cPapers, ...papersIngestionPilot202612, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
   ...papersTrialsWave1,
   ...papersCitedWave7,
   ...papersPeopleWave6,
@@ -1004,6 +1005,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
       t = { ...t, links };
     }
     // Key papers found for trials by scripts/fetch-trial-papers.ts (wave 1), kept in one file rather than edited into every trial file.
+    if (t.id === "idea-collaboration") t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...wave11cPapers.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };
     // Sponsors verified through the ClinicalTrials.gov lead-sponsor field by scripts/fetch-company-drugs.ts (wave 6).
     if (trialCompaniesWave6[t.id]) t = { ...t, companies: [...(t.companies ?? []), ...trialCompaniesWave6[t.id].filter((id) => !(t.companies ?? []).includes(id))] };

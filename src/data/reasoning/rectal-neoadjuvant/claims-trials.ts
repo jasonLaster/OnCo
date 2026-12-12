@@ -43,7 +43,7 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "rectal-rapido-lrf", kind: "effect", situation: RAPIDO, ...shortCourse,
     outcome: { endpoint: "local-treatment-failure", timeOrigin: "randomization" },
-    statement: "At a median 5.6 years of follow-up in RAPIDO, locoregional failure occurred in 54 of 460 patients after short-course radiation and chemotherapy and 36 of 446 after standard chemoradiotherapy (P = 0.07).",
+    statement: "At a median 5.6 years of follow-up in RAPIDO, local or regional failure (including failure to clear the tumour or a pelvic recurrence) occurred in 54 of 460 patients after short-course radiation and chemotherapy and 36 of 446 after standard chemoradiotherapy (P = 0.07).",
     evidence: [{ ...comparison, result: "rapido-lrf" }],
   },
   {
@@ -71,8 +71,8 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "rectal-opra-preservation", kind: "effect", situation: LOCAL, ...sequence,
     outcome: { endpoint: "tme-free-survival", timeOrigin: "randomization" },
-    statement: "In OPRA, survival without total mesorectal excision was lower with chemotherapy before chemoradiotherapy than with consolidation chemotherapy afterwards (41% versus 53% at three years and 39% versus 54% at five years).",
-    evidence: [{ ...comparison, result: "opra-tme-free-5y" }, { ...comparison, result: "opra-tme-free-3y", ...opraCut }],
+    statement: "In OPRA, survival without total mesorectal excision was lower with chemotherapy before chemoradiotherapy than with consolidation chemotherapy afterwards (39% versus 54% at five years).",
+    evidence: [{ ...comparison, result: "opra-tme-free-5y" }],
   },
   {
     id: "rectal-opra-dfs", kind: "effect", situation: LOCAL, ...sequence,
@@ -113,8 +113,8 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "rectal-dmmr-response", kind: "rate", situation: DMMR, ...blockade,
     outcome: { endpoint: "clinical-complete-response", timeOrigin: "end-of-neoadjuvant-therapy" },
-    statement: "In the single-arm study by Cercek and colleagues, all 12 initial patients and all 49 in the updated group who completed dostarlimab for mismatch repair-deficient rectal cancer had a clinical complete response, and all 49 chose nonoperative management.",
-    evidence: [{ ...single, result: "cercek-ccr-2025", applicability: expanded }, { ...single, result: "cercek-ccr-2022", ...rectalCut }],
+    statement: "In the single-arm study by Cercek and colleagues, all 49 in the updated group who completed dostarlimab for mismatch repair-deficient rectal cancer had a clinical complete response, and all 49 chose nonoperative management.",
+    evidence: [{ ...single, result: "cercek-ccr-2025", applicability: expanded }],
   },
   {
     id: "rectal-dmmr-sustained", kind: "rate", situation: DMMR, ...blockade,

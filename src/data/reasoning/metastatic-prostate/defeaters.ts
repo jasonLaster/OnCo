@@ -4,6 +4,21 @@ const checkedOn = "2026-12-11";
 
 export const defeaters: Defeater[] = [
   {
+    id: "mprost-stopcap-availability", target: { claim: "mprost-stopcap-arpi-os" }, kind: "undermining", status: "residual",
+    statement: "Some eligible trials did not contribute participant data. The pooled estimate may not represent all trials, particularly those testing receptor inhibitors.",
+    basis: { result: "stopcap-arpi-os" },
+  },
+  {
+    id: "mprost-arches-follow-up", target: { claim: "mprost-arches-os" }, kind: "undermining", status: "residual",
+    statement: "The five-year survival analysis was post hoc. Its nominal significance does not provide an independent confirmatory test.",
+    basis: { result: "arches-os-5y" },
+  },
+  {
+    id: "mprost-psmafore-follow-up", target: { claim: "mprost-psmafore-rpfs" }, kind: "undermining", status: "residual",
+    statement: "The updated estimate follows the same randomized patients beyond the primary analysis. The two analyses cannot count as independent tests.",
+    basis: { result: "psmafore-rpfs-updated" },
+  },
+  {
     id: "mprost-arasens-control", target: { claim: "mprost-arasens-os" }, kind: "undercutting", status: "residual",
     statement: "The control group received androgen deprivation and docetaxel without an androgen receptor pathway inhibitor (ARPI). ARASENS cannot tell us whether adding docetaxel to androgen deprivation plus an ARPI prolongs life.",
     basis: { quote: { label: "ARASENS, Methods", checkedOn, url: "https://pubmed.ncbi.nlm.nih.gov/35179323/",

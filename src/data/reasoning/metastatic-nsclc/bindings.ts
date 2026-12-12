@@ -25,7 +25,7 @@ export const arms = {
 // Clocks from ClinicalTrials.gov primary and secondary outcomes for the randomized arms, checked
 // 2026-12-11. FLAURA2 also has a safety run-in with a different clock, outside the randomized cohort.
 // Stage III/IV or locally advanced disease and recurrent disease extend beyond the stage IV question.
-const advanced = (s: Situation): Situation => ({ ...s, clinicalStage: ["III", "IV"] });
+export const advanced = (s: Situation): Situation => ({ ...s, clinicalStage: ["III", "IV"] });
 const recurrent = (s: Situation): Situation => ({ ...s, clinicalStage: undefined });
 const bind = (trial: keyof typeof arms, population: Situation, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] =>
   ids.map(result => ({ result, population, endpoint, ...arms[trial], comparatorKind: "active" }));
@@ -49,6 +49,7 @@ export const bindings: ResultBindingInput[] = [
   ...bind("alex", advanced(ALK), os, "alex-os-hr-immature", "alex-os-hr-final"),
   ...bind("alex", advanced(ALK), ae, "alex-grade-3-5-ae"),
   ...bind("crown", advanced(ALK), pfs, "crown-pfs-hr-primary", "crown-pfs-hr-5y", "crown-pfs-hr-7y"),
+  { result: "crown-cns-ae-5y", population: advanced(ALK), endpoint: ae, intervention: ["lorlatinib"], comparator: [], comparatorKind: "none" },
   ...bind("crown", advanced(ALK), ae, "crown-grade-3-4-ae"),
   ...bind("kn024", HIGH, pfs, "keynote-024-pfs-hr-primary", "keynote-024-pfs-hr-5y"),
   ...bind("kn024", HIGH, os, "keynote-024-os-hr-initial", "keynote-024-os-hr-5y", "keynote-024-os-rate-5y"),

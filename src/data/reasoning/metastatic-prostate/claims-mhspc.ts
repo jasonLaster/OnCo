@@ -1,4 +1,5 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
+import { stopcap } from "./bindings";
 import { DE_NOVO, HIGH_VOLUME, LATITUDE, LOW_VOLUME, MHSPC } from "./situations";
 
 // Hormone-sensitive metastatic disease. Every comparison adds a drug to ADT; triplets add it to ADT and docetaxel.
@@ -15,6 +16,13 @@ const peace = { intervention: ["abiraterone", "docetaxel"], comparator: ["doceta
 
 export const mhspcClaims: ClaimInput[] = [
   {
+    id: "mprost-stopcap-arpi-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), ...stopcap,
+    statement: "In STOPCAP, adding an androgen receptor pathway inhibitor to standard care improved overall survival (pooled hazard ratio 0.66). This estimate combines trials of different drugs and cannot rank them.",
+    evidence: [assigned("stopcap-arpi-os", {
+      analysis: "Individual participant data were available for only part of the eligible population. The pooled analysis includes trials also reported separately.",
+    })],
+  },
+  {
     id: "mprost-chaarted-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
     statement: "In CHAARTED, adding docetaxel to ADT lengthened overall survival in the trial population as a whole: the hazard ratio was 0.61 at the first report, 0.72 at a median 53.7 months and 0.78 (95% CI 0.66 to 0.93) at ten years.",
     evidence: [
@@ -29,8 +37,8 @@ export const mhspcClaims: ClaimInput[] = [
   },
   {
     id: "mprost-chaarted-high-volume", kind: "effect", situation: HIGH_VOLUME, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
-    statement: "In high-volume disease, CHAARTED found longer survival with docetaxel (hazard ratio 0.67, 95% CI 0.55 to 0.82, at ten years, when 20.9% versus 11.4% were alive; 0.63 at the earlier analysis).",
-    evidence: [subgroup("chaarted-os-high-volume-10y"), { ...earlier("chaarted-os-high-volume-2018"), inference: "randomized-subgroup" as const }],
+    statement: "In high-volume disease, CHAARTED found longer survival with docetaxel (hazard ratio 0.67, 95% CI 0.55 to 0.82, at ten years, when 20.9% versus 11.4% were alive).",
+    evidence: [subgroup("chaarted-os-high-volume-10y")],
   },
   {
     id: "mprost-chaarted-low-volume", kind: "effect", situation: LOW_VOLUME, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
@@ -58,14 +66,13 @@ export const mhspcClaims: ClaimInput[] = [
   {
     id: "mprost-enzamet-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["enzalutamide"],
     statement: "ENZAMET found longer survival when enzalutamide rather than an older nonsteroidal antiandrogen was added to testosterone suppression (median 7.9 versus 5.8 years; 50% versus 40% alive at 8 years; hazard ratio 0.73, 95% CI 0.63 to 0.86).",
-    evidence: [assigned("enzamet-os-2026"), earlier("enzamet-os-2023")],
+    evidence: [assigned("enzamet-os-2026")],
   },
   {
     id: "mprost-arches-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["enzalutamide"],
-    statement: "ARCHES found longer survival with enzalutamide than placebo added to ADT (hazard ratio 0.66, 95% CI 0.53 to 0.81); after a median 61.4 months, 66% versus 53% were alive at five years (hazard ratio 0.70).",
+    statement: "In a post hoc analysis of ARCHES, survival was longer with enzalutamide plus androgen deprivation than with placebo plus androgen deprivation. After a median 61.4 months, 66% versus 53% were alive at five years (hazard ratio 0.70).",
     evidence: [
       assigned("arches-os-5y", { analysis: "The five-year update is a post hoc analysis of the same randomised groups, after the primary result was already significant." }),
-      earlier("arches-os-2022"),
     ],
   },
   {

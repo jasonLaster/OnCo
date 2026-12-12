@@ -46,6 +46,8 @@ const scot: Situation = { ...COLON_OR_RECTUM, clinicalStage: ["II", "III"] };
 const quasar: Situation = { cancer: "colorectal", primarySite: ["colon", "rectum"], phase: ["adjuvant-after-primary-surgery"] };
 
 export const bindings: B[] = [
+  { result: "achieve-psn-3y", population: III, endpoint: "adverse-event", intervention: OX, comparator: OX,
+    comparatorKind: "active", regimen: "3-months-vs-6-months" },
   ...duration(III, "disease-free-survival", OX)(["idea-dfs-hr-mitt-2018", "idea-dfs-3y-mitt-2018", "idea-dfs-hr-mitt-2020"]).map(b => (b.result === "idea-dfs-hr-mitt-2020" ? { ...b, regimen: "3-months-vs-6-months" } : b)),
   ...duration(III, "overall-survival", OX)(["idea-os-hr-mitt-2020", "idea-os-5y-mitt-2020"]),
   ...duration(III, "disease-free-survival", CAPOX)(["idea-dfs-hr-capox-2018", "idea-dfs-3y-capox-2018", "idea-dfs-hr-capox-2020"]),

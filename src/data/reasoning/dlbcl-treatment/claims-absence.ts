@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { AFTER_CAR_T, EARLY_FAILURE_ELIGIBLE, POLARIX_POP } from "./situations";
+import { AFTER_CAR_T, EARLY_FAILURE_ELIGIBLE, FIRST_LINE, POLARIX_POP } from "./situations";
 
 /**
  * What has not been tested, with the searches that looked. Run on 11 December 2026 against the ClinicalTrials.gov v2
@@ -22,6 +22,16 @@ const BISPECIFIC_DRUGS = "(epcoritamab OR glofitamab OR mosunetuzumab OR odronex
 const CART_DRUGS = "(axicabtagene ciloleucel OR lisocabtagene maraleucel OR tisagenlecleucel)";
 
 export const absenceClaims: ClaimInput[] = [
+  {
+    id: "dlbcl-zuma23-no-posted-results", kind: "absence", situation: FIRST_LINE,
+    intervention: ["axicabtagene-ciloleucel"],
+    statement: "The ZUMA-23 registry entry has no posted results comparing first-line axicabtagene ciloleucel with standard care in high-risk large B-cell lymphoma.",
+    searches: [{
+      registry: "clinicaltrials.gov", query: "NCT05605899", on: ON, found: 1,
+      url: "https://clinicaltrials.gov/api/v2/studies/NCT05605899", ongoingTrials: ["NCT05605899"],
+      reading: "Active, no longer recruiting, with no results posted. ZUMA-23 requires an International Prognostic Index of 4 or 5 at diagnosis and one cycle of rituximab with chemotherapy. The broader first-line population includes people outside these criteria.",
+    }],
+  },
   {
     id: "dlbcl-no-axi-cel-vs-liso-cel-randomized", kind: "absence", situation: EARLY_FAILURE_ELIGIBLE,
     intervention: ["axicabtagene-ciloleucel", "lisocabtagene-maraleucel"],

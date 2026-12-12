@@ -95,7 +95,7 @@ export const defeaters: Defeater[] = [
     id: "keytruda-label-adjuvant-cut-is-later-than-paper",
     target: { claim: "nsclc-pembrolizumab-adjuvant-after-chemotherapy" },
     kind: "undermining",
-    statement: "The label's chemotherapy subgroup (median disease-free survival 58.7 against 34.9 months) comes from a later data cut than the 2022 PEARLS paper (median 53.6 against 42.0 months in all patients); the label does not give the cutoff date, so the two cannot be placed in a supersedes chain.",
+    statement: "The label reports median disease-free survival of 58.7 against 34.9 months in the chemotherapy subgroup. The PEARLS paper also reports results for the whole population. These populations differ and the label gives no cutoff date, so the subgroup estimate cannot replace the overall one.",
     basis: { quote: { label: "KEYTRUDA US prescribing information, section 14", url: KEYTRUDA, text: "Median in months (95% CI) 58.7 (39.2, NR) 34.9 (28.6, NR) Hazard ratio Based on the unstratified univariate Cox regression model (95% CI) 0.73 (0.60, 0.89)", checkedOn: ON } },
     status: "residual",
   },

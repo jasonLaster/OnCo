@@ -14,7 +14,7 @@ const CHECKMATE_816: Situation = { ...RESECTABLE_BEFORE_TREATMENT, lungStage: ["
 export const perioperativeClaims: ClaimInput[] = [
   {
     id: "nsclc-perioperative-pembrolizumab-os",
-    statement: "Pembrolizumab with neoadjuvant chemotherapy and then for a year after surgery lengthened overall survival in KEYNOTE-671 (hazard ratio 0.72, 95% CI 0.56 to 0.93, at the second interim analysis), and at five years 64.6% against 53.6% were alive (hazard ratio 0.74, 95% CI 0.59 to 0.92).",
+    statement: "Pembrolizumab with neoadjuvant chemotherapy and then for a year after surgery lengthened overall survival in KEYNOTE-671 at the second interim analysis. At five years 64.6% against 53.6% were alive (hazard ratio 0.74, 95% CI 0.59 to 0.92).",
     kind: "effect",
     situation: RESECTABLE_BEFORE_TREATMENT,
     outcome: { endpoint: "overall-survival" },
@@ -24,10 +24,6 @@ export const perioperativeClaims: ClaimInput[] = [
         applicability: { driverAlteration: DRIVER_NOT_STATED } },
       { result: "keynote-671-os-5y-itt-2026", direction: "supports", inference: "randomized-comparison",
         applicability: { driverAlteration: DRIVER_NOT_STATED }, overlapNote: "The five-year rates behind the 2026 hazard ratio." },
-      { result: "keynote-671-os-hr-itt-2024", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, superseded: "The 2024 estimate is the one the trial was tested on (one-sided p=0.0052 against a 0.0054 boundary); the 2026 update replaces it as the latest estimate.",
-          immature: "Second interim analysis, at which the overall survival boundary was crossed." },
-        overlapNote: "The tested analysis of the same patients." },
     ],
   },
   {
@@ -48,7 +44,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "nsclc-neoadjuvant-nivolumab-os",
-    statement: "Three cycles of nivolumab with chemotherapy before surgery, with no immunotherapy after, lengthened overall survival in CheckMate-816 at the final analysis (hazard ratio 0.72, 95% CI 0.523 to 0.998; 65.4% against 55.0% alive at 5 years), after the interim analysis had not met its boundary (hazard ratio 0.57).",
+    statement: "Three cycles of nivolumab with chemotherapy before surgery, with no immunotherapy after, lengthened overall survival in CheckMate-816 at the final analysis (hazard ratio 0.72, 95% CI 0.523 to 0.998; 65.4% against 55.0% alive at 5 years).",
     kind: "effect",
     situation: CHECKMATE_816,
     outcome: { endpoint: "overall-survival" },
@@ -58,10 +54,6 @@ export const perioperativeClaims: ClaimInput[] = [
         applicability: { driverAlteration: DRIVER_NOT_STATED } },
       { result: "checkmate-816-os-5y-2025", direction: "supports", inference: "randomized-comparison",
         applicability: { driverAlteration: DRIVER_NOT_STATED }, overlapNote: "The five-year rates behind the final hazard ratio." },
-      { result: "checkmate-816-os-hr-interim-2022", direction: "supports", inference: "randomized-comparison",
-        applicability: { driverAlteration: DRIVER_NOT_STATED, superseded: "The interim estimate, replaced by the final one; cited because the interim did not meet its boundary.",
-          immature: "First interim analysis.", imprecise: "The 99.67% interval crossed 1; that is why the interim did not meet its criterion." },
-        overlapNote: "The same patients at the interim analysis." },
     ],
   },
   {

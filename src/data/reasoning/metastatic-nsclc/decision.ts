@@ -31,7 +31,11 @@ const options: DecisionOptionInput[] = [
       argument("mnsclc-flaura2-pfs", "Adding chemotherapy delayed progression."),
       argument("mnsclc-flaura2-os", "Longer overall survival than with osimertinib alone."),
     ],
-    argumentsAgainst: [argument("mnsclc-flaura2-harm", "More severe events with chemotherapy."), egfrLimit],
+    argumentsAgainst: [
+      argument("mnsclc-flaura2-harm", "The randomized comparison found more severe adverse events of any cause with chemotherapy."),
+      argument("wave9h-flaura2-induction-grade3-claim", "Within the combination arm, new severe treatment-related events were most frequent during induction. This post hoc analysis compared exposure periods."),
+      egfrLimit,
+    ],
     uncertainties: ["mnsclc-no-egfr-head-to-head"],
   },
   {
@@ -56,7 +60,11 @@ const options: DecisionOptionInput[] = [
   {
     id: "opt-mnsclc-lorlatinib", label: "Lorlatinib", appliesTo: ALK, intervention: arms.crown.intervention,
     argumentsFor: [argument("mnsclc-crown-pfs", "Disease control persisted in long-term follow-up against crizotinib.")],
-    argumentsAgainst: [argument("mnsclc-crown-harm", "More grade 3 or 4 events than with crizotinib."), alkLimit],
+    argumentsAgainst: [
+      argument("mnsclc-crown-harm", "More grade 3 or 4 events than with crizotinib."),
+      argument("mnsclc-crown-cns-safety", "CROWN also reported central nervous system side effects among people treated with lorlatinib."),
+      alkLimit,
+    ],
     uncertainties: ["mnsclc-no-alk-head-to-head", "mnsclc-await-crown-os"],
   },
   {

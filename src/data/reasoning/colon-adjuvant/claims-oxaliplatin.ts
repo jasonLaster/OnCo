@@ -34,7 +34,7 @@ export const oxaliplatinClaims: ClaimInput[] = [
   },
   {
     id: "colon-oxaliplatin-os-stage3",
-    statement: "In stage III colon cancer, adding oxaliplatin improved overall survival: MOSAIC hazard ratio 0.80 at 6 years (95% CI 0.65 to 0.97; 72.9% against 68.7%) and 0.80 at 10 years (67.1% against 59.0%), and 0.82 (95% CI 0.73 to 0.92) with NSABP C-07 pooled in ACCENT.",
+    statement: "In stage III colon cancer, adding oxaliplatin improved overall survival: MOSAIC reported 72.9% against 68.7% alive at 6 years and a hazard ratio of 0.80 at 10 years (67.1% against 59.0%), and 0.82 (95% CI 0.73 to 0.92) with NSABP C-07 pooled in ACCENT.",
     kind: "effect",
     situation: STAGE_III,
     outcome: { endpoint: "overall-survival" },
@@ -45,9 +45,6 @@ export const oxaliplatinClaims: ClaimInput[] = [
         overlapNote: "The same patients' 10-year rates." },
       { result: "mosaic-os-6y-stage3-2009", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: MOSAIC_SUBGROUP },
         overlapNote: "The same patients at 6 years, the figure the card's row names." },
-      { result: "mosaic-os-hr-stage3-2009", direction: "supports", inference: "randomized-subgroup",
-        applicability: { subgroup: MOSAIC_SUBGROUP, superseded: "The 6-year estimate; the 10-year report replaces it." },
-        overlapNote: "The same patients at 6 years." },
       { result: "accent-oxaliplatin-os-hr-stage3-2024", direction: "supports", inference: "randomized-comparison", applicability: {},
         overlapNote: ACCENT_HAS_MOSAIC },
     ],

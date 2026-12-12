@@ -10,8 +10,6 @@ function survivalCuts(trial: string, notes: Record<string, string> = {}) {
   return [
     line(trial + "-os-hr-5y", notes),
     line(trial + "-os-rate-5y", notes, "Absolute survival at five years in the same randomized groups."),
-    line(trial + "-os-hr-initial", { ...notes, superseded: "The five-year analysis updates the initial hazard ratio." },
-      "Earlier follow-up of the same trial, showing the change in the estimate."),
   ];
 }
 
@@ -22,13 +20,13 @@ export const immunotherapyClaims: ClaimInput[] = [
     line("keynote-024-pfs-hr-primary", { superseded: "The later follow-up used different readers and retained the same point estimate." },
       "The primary blinded central review of the same participants.")),
   comparison("kn024", HIGH, os, "mnsclc-keynote-024-os",
-    "With high PD-L1, five-year survival was 31.9% with pembrolizumab alone versus 16.3% with chemotherapy (hazard ratio 0.62, initially 0.60).",
+    "With high PD-L1, five-year survival was 31.9% with pembrolizumab alone versus 16.3% with chemotherapy (hazard ratio 0.62).",
     ...survivalCuts("keynote-024")),
   comparison("kn189", NON_SQUAMOUS, os, "mnsclc-keynote-189-os",
-    "In non-squamous disease five-year survival was 19.4% with pembrolizumab plus platinum and pemetrexed versus 11.3% with chemotherapy alone (hazard ratio 0.60, initially 0.49).",
+    "In non-squamous disease five-year survival was 19.4% with pembrolizumab plus platinum and pemetrexed versus 11.3% with chemotherapy alone (hazard ratio 0.60).",
     ...survivalCuts("keynote-189")),
   comparison("kn407", SQUAMOUS, os, "mnsclc-keynote-407-os",
-    "In squamous disease five-year survival was 18.4% with pembrolizumab plus carboplatin and a taxane versus 9.7% with chemotherapy alone (hazard ratio 0.71, initially 0.64).",
+    "In squamous disease five-year survival was 18.4% with pembrolizumab plus carboplatin and a taxane versus 9.7% with chemotherapy alone (hazard ratio 0.71).",
     ...survivalCuts("keynote-407", squamous)),
   comparison("persee", HIGH, pfs, "mnsclc-persee-pfs",
     "In high PD-L1 disease, adding chemotherapy to pembrolizumab prolonged median time alive without progression from 6.9 to 16.1 months (hazard ratio 0.56).",

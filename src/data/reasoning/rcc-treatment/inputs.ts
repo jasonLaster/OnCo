@@ -53,11 +53,11 @@ export const inputs: ModelInputInput[] = [
 
   /* First line, all risk groups */
   { id: "rcc-input-nivolumab-cabozantinib-os-itt", use: model("first-line-all-risk"),
-    label: "Nivolumab plus cabozantinib overall survival hazard ratio against sunitinib at 18.1 and 67.6 months, and 60-month survival, CheckMate 9ER",
-    values: [0.6, 0.79, 0.65, 0.96, 40.9, 35.4], basis: "claim", claim: "rcc-1l-nivolumab-cabozantinib-os-narrowing" },
+    label: "Nivolumab plus cabozantinib overall survival hazard ratio against sunitinib after 67.6 months of median follow-up, and 60-month survival, CheckMate 9ER",
+    values: [0.79, 0.65, 0.96, 40.9, 35.4], basis: "claim", claim: "rcc-1l-nivolumab-cabozantinib-os-narrowing" },
   { id: "rcc-input-pembrolizumab-axitinib-os-itt", use: model("first-line-all-risk"),
-    label: "Pembrolizumab plus axitinib overall survival hazard ratio against sunitinib at 12.8 months and in the five-year report, KEYNOTE-426",
-    values: [0.53, 0.38, 0.74, 0.84, 0.71, 0.99], basis: "claim", claim: "rcc-1l-pembrolizumab-axitinib-os-trend" },
+    label: "Pembrolizumab plus axitinib overall survival hazard ratio against sunitinib in the five-year report, KEYNOTE-426",
+    values: [0.84, 0.71, 0.99], basis: "claim", claim: "rcc-1l-pembrolizumab-axitinib-os-trend" },
   { id: "rcc-input-lenvatinib-pembrolizumab-os-itt", use: model("first-line-all-risk"),
     label: "Lenvatinib plus pembrolizumab overall survival hazard ratio against sunitinib at the final analysis, and 36-month survival, CLEAR",
     values: [0.79, 0.63, 0.99, 66.4, 60.2], basis: "claim", claim: "rcc-1l-lenvatinib-pembrolizumab-os" },

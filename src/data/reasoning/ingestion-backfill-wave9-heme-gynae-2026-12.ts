@@ -32,12 +32,26 @@ const RUC = ["rucaparib"];
 const DUO_BASE: Situation = { ...advanced, firstLineBevacizumab: ["given"] };
 const DUO_POP: Situation = { ...DUO_BASE, tumourBrca: ["wild-type"] };
 const DUO_HRD: Situation = wildType(DUO_BASE);
-const DO = ["durvalumab", "olaparib"];
+// The lists cover the whole assigned strategy. Olaparib starts only in maintenance.
+const DUO_CONTROL = ["carboplatin", "paclitaxel", "bevacizumab"];
+const DUR = [...DUO_CONTROL, "durvalumab"];
+const DO = [...DUR, "olaparib"];
 const DUO_REGIMEN = "durvalumab-with-olaparib-added-to-chemotherapy-and-bevacizumab";
 const DUR_REGIMEN = "durvalumab-added-to-chemotherapy-and-bevacizumab";
 const ath = (s: Situation, endpoint: B["endpoint"]) => bind(s, endpoint, RUC, [], "placebo");
 
 const NO_INTERACTION = "The subgroup estimates are exploratory and the report gives no test of whether the benefit differs by tumour group; the placebo group was small.";
+
+// This exploratory stratum lies within both populations. Its interval crosses
+// no effect, so keep it visible on both broader claims without counting it twice.
+const athenaUncertainStratum = {
+  result: "athena-mono-pfs-hr-brca-wt-loh-high", direction: "disputes", inference: "randomized-subgroup",
+  applicability: {
+    analysis: "Exploratory subgroup of BRCA wild-type tumours with high loss of heterozygosity outside the testing hierarchy.", subgroup: NO_INTERACTION,
+    imprecise: "The interval includes no effect and also substantial benefit.",
+  },
+  overlapNote: "These patients contributed to both the overall and homologous recombination deficient populations.",
+} as const;
 
 const ovarianMaintenance: SliceAddition = {
   cohorts: [
@@ -63,10 +77,10 @@ const ovarianMaintenance: SliceAddition = {
     ...ath(withHrd(response), "objective-response")("athena-mono-orr-hrd"),
     ...ath(response, "adverse-event")("athena-mono-grade3plus-teae", "athena-mono-myeloid-malignancy", "athena-mono-dose-interruption", "athena-mono-dose-reduction"),
     ...ath(response, "treatment-discontinuation")("athena-mono-discontinuation-teae"),
-    ...bind(DUO_HRD, "progression-free-survival", DO, [], "placebo", { regimen: DUO_REGIMEN })("duo-o-pfs-hr-hrd", "duo-o-pfs-median-hrd"),
-    ...bind(DUO_POP, "progression-free-survival", DO, [], "placebo", { regimen: DUO_REGIMEN })("duo-o-pfs-hr-itt", "duo-o-pfs-median-itt"),
-    ...bind(DUO_POP, "overall-survival", DO, [], "placebo", { regimen: DUO_REGIMEN })("duo-o-os-hr-itt"),
-    ...bind(DUO_POP, "progression-free-survival", ["durvalumab"], [], "placebo", { regimen: DUR_REGIMEN })("duo-o-pfs-hr-durvalumab-itt", "duo-o-pfs-median-durvalumab-itt"),
+    ...bind(DUO_HRD, "progression-free-survival", DO, DUO_CONTROL, "placebo", { regimen: DUO_REGIMEN })("duo-o-pfs-hr-hrd", "duo-o-pfs-median-hrd"),
+    ...bind(DUO_POP, "progression-free-survival", DO, DUO_CONTROL, "placebo", { regimen: DUO_REGIMEN })("duo-o-pfs-hr-itt", "duo-o-pfs-median-itt"),
+    ...bind(DUO_POP, "overall-survival", DO, DUO_CONTROL, "placebo", { regimen: DUO_REGIMEN })("duo-o-os-hr-itt"),
+    ...bind(DUO_POP, "progression-free-survival", DUR, DUO_CONTROL, "placebo", { regimen: DUR_REGIMEN })("duo-o-pfs-hr-durvalumab-itt", "duo-o-pfs-median-durvalumab-itt"),
   ],
   claims: [
     {
@@ -76,6 +90,7 @@ const ovarianMaintenance: SliceAddition = {
         { result: "athena-mono-pfs-hr-itt", direction: "supports", inference: "randomized-comparison",  },
         { result: "athena-mono-pfs-median-itt", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio; cited for the absolute difference in months." },
         { result: "athena-mono-pfs-24m-itt", direction: "supports", inference: "rate-description", overlapNote: "Landmark rates from the same analysis." },
+        athenaUncertainStratum,
       ],
     },
     {
@@ -84,6 +99,7 @@ const ovarianMaintenance: SliceAddition = {
       evidence: [
         { result: "athena-mono-pfs-hr-hrd", direction: "supports", inference: "randomized-comparison",  },
         { result: "athena-mono-pfs-median-hrd", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
+        athenaUncertainStratum,
       ],
     },
     {
@@ -134,7 +150,7 @@ const ovarianMaintenance: SliceAddition = {
       ],
     },
     {
-      id: "ovarian-duo-o-pfs-hrd", kind: "effect", situation: DUO_HRD, intervention: DO, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      id: "ovarian-duo-o-pfs-hrd", kind: "effect", situation: DUO_HRD, intervention: DO, comparator: DUO_CONTROL, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DUO-O patients without a tumour BRCA mutation whose tumour was homologous recombination deficiency-positive, adding durvalumab and olaparib maintenance to chemotherapy with bevacizumab delayed progression or death (hazard ratio 0.49, 95% CI 0.34 to 0.69; median 37.3 versus 23.0 months) at the interim analysis that served as the primary analysis.",
       evidence: [
         { result: "duo-o-pfs-hr-hrd", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." } },
@@ -142,15 +158,15 @@ const ovarianMaintenance: SliceAddition = {
       ],
     },
     {
-      id: "ovarian-duo-o-pfs-itt", kind: "effect", situation: DUO_POP, intervention: DO, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
-      statement: "In all DUO-O patients without a tumour BRCA mutation, durvalumab and olaparib added to chemotherapy with bevacizumab delayed progression or death (hazard ratio 0.63, 95% CI 0.52 to 0.76; median 24.2 versus 19.3 months).",
+      id: "ovarian-duo-o-pfs-itt", kind: "effect", situation: DUO_POP, intervention: DO, comparator: DUO_CONTROL, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      statement: "In all DUO-O patients without a tumour BRCA mutation, adding durvalumab to chemotherapy with bevacizumab and then giving durvalumab, bevacizumab and olaparib as maintenance delayed progression or death (hazard ratio 0.63, 95% CI 0.52 to 0.76; median 24.2 versus 19.3 months).",
       evidence: [
         { result: "duo-o-pfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." } },
         { result: "duo-o-pfs-median-itt", direction: "supports", inference: "rate-description", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." }, overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
-      id: "ovarian-duo-o-durvalumab-pfs", kind: "effect", situation: DUO_POP, intervention: ["durvalumab"], regimen: DUR_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      id: "ovarian-duo-o-durvalumab-pfs", kind: "effect", situation: DUO_POP, intervention: DUR, comparator: DUO_CONTROL, regimen: DUR_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DUO-O, adding durvalumab without olaparib to chemotherapy with bevacizumab did not clearly delay progression (hazard ratio 0.87, 95% CI 0.73 to 1.04, P = 0.13; median 20.6 versus 19.3 months).",
       evidence: [
         { result: "duo-o-pfs-hr-durvalumab-itt", direction: "supports", inference: "randomized-comparison", applicability: { imprecise: "The interval from 0.73 to 1.04 includes no effect.", analysis: "The same interim analysis as the combination comparison; investigator-assessed.", immature: "An interim analysis." } },
@@ -158,7 +174,7 @@ const ovarianMaintenance: SliceAddition = {
       ],
     },
     {
-      id: "ovarian-duo-o-os-interim", kind: "effect", situation: DUO_POP, intervention: DO, regimen: DUO_REGIMEN, outcome: { endpoint: "overall-survival" },
+      id: "ovarian-duo-o-os-interim", kind: "effect", situation: DUO_POP, intervention: DO, comparator: DUO_CONTROL, regimen: DUO_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "At an interim analysis with 39.0% maturity, DUO-O showed no difference in overall survival between durvalumab with olaparib and control (hazard ratio 0.95, 95% CI 0.76 to 1.20, P = 0.68).",
       evidence: [{ result: "duo-o-os-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { imprecise: "The interval from 0.76 to 1.20 includes no effect.", immature: "An interim overall survival analysis at 39.0% maturity; it does not show equal survival." } }],
     },
@@ -203,8 +219,6 @@ const ovarianMaintenance: SliceAddition = {
 const PEMBRO = ["pembrolizumab"];
 const KN716_POP: Situation = { cancer: "melanoma", clinicalStage: ["II"], melanomaPrimary: ["cutaneous"], phase: ["adjuvant-after-primary-surgery"] };
 const kn716 = (endpoint: B["endpoint"]) => bind(KN716_POP, endpoint, PEMBRO, [], "placebo");
-const KN716_PRIMARY = { immature: "An interim analysis, replaced by the longer follow-up of the final report.", superseded: "Replaced by the final analysis." };
-const PRIOR_CUT = (n: string) => ({ immature: `The ${n} interim analysis, replaced by the longer follow-up of the final report.`, superseded: "Replaced by the final analysis." });
 
 const melanomaIo: SliceAddition = {
   cohorts: [
@@ -221,13 +235,10 @@ const melanomaIo: SliceAddition = {
   claims: [
     {
       id: "melanoma-kn716-rfs", kind: "effect", situation: KN716_POP, intervention: PEMBRO, outcome: { endpoint: "recurrence-free-survival", timeOrigin: "randomization" },
-      statement: "In KEYNOTE-716, a year of adjuvant pembrolizumab lowered the risk of recurrence or death after resection of stage IIB or IIC melanoma compared with placebo: hazard ratio 0.62 (95% CI 0.49 to 0.79) at the final analysis, with 36-month recurrence-free survival of 76.2% against 63.4%, after 0.65, 0.61 and 0.64 at the earlier cuts.",
+      statement: "In KEYNOTE-716, a year of adjuvant pembrolizumab lowered the risk of recurrence or death after resection of stage IIB or IIC melanoma compared with placebo: hazard ratio 0.62 (95% CI 0.49 to 0.79) in the updated analysis, with 36-month recurrence-free survival of 76.2% against 63.4%.",
       evidence: [
         { result: "kn716-rfs-hr-final", direction: "supports", inference: "randomized-comparison" },
         { result: "kn716-rfs-36m-itt", direction: "supports", inference: "rate-description", overlapNote: "The 36-month landmark rates behind the same final analysis." },
-        { result: "kn716-rfs-hr-ia3", direction: "supports", inference: "randomized-comparison", applicability: { ...PRIOR_CUT("third") }, overlapNote: "The same patients at an earlier cut, kept so the claim states the sequence." },
-        { result: "kn716-rfs-hr-ia2", direction: "supports", inference: "randomized-comparison", applicability: { ...PRIOR_CUT("second") }, overlapNote: "The same patients at the second interim analysis." },
-        { result: "kn716-rfs-hr-ia1", direction: "supports", inference: "randomized-comparison", applicability: { ...KN716_PRIMARY }, overlapNote: "The same patients at the first interim analysis, where the primary endpoint was met." },
       ],
     },
     {
@@ -271,9 +282,10 @@ const melanomaIo: SliceAddition = {
 // ---------------------------------------------------------------------------------------------------------------------
 // DLBCL: POLARGO (PMID 42407012) and R-miniCHOP (PMID 21482186).
 // ---------------------------------------------------------------------------------------------------------------------
-const POLA = ["polatuzumab-vedotin"];
+const RGEMOX = ["rituximab", "gemcitabine", "oxaliplatin"];
+const POLA = ["polatuzumab-vedotin", ...RGEMOX];
 const POLA_REGIMEN = "polatuzumab-vedotin-added-to-rituximab-gemcitabine-oxaliplatin";
-const polargo = (endpoint: B["endpoint"]) => bind(INELIGIBLE_RELAPSED, endpoint, POLA, [], "active", { regimen: POLA_REGIMEN });
+const polargo = (endpoint: B["endpoint"]) => bind(INELIGIBLE_RELAPSED, endpoint, POLA, RGEMOX, "active", { regimen: POLA_REGIMEN });
 const POLARGO_POP = { subgroup: "POLARGO took patients with diffuse large B-cell lymphoma not otherwise specified or transformed from indolent lymphoma who had at least one prior line, were not eligible for transplant or CAR T-cell therapy at recruitment and had no prior polatuzumab vedotin; the corpus line dimension cannot separate these." };
 const MINI = ["rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "prednisone"];
 const MINI_REGIMEN = "reduced-dose-chop-with-full-dose-rituximab";
@@ -300,7 +312,7 @@ const dlbclTreatment: SliceAddition = {
   ],
   claims: [
     {
-      id: "dlbcl-polargo-os", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, regimen: POLA_REGIMEN, outcome: { endpoint: "overall-survival" },
+      id: "dlbcl-polargo-os", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "In POLARGO, adding polatuzumab vedotin to rituximab, gemcitabine and oxaliplatin improved overall survival in transplant-ineligible relapsed or refractory large B-cell lymphoma: median 19.5 versus 12.5 months, hazard ratio 0.60 (95% CI 0.43 to 0.83).",
       evidence: [
         { result: "polargo-os-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
@@ -308,7 +320,7 @@ const dlbclTreatment: SliceAddition = {
       ],
     },
     {
-      id: "dlbcl-polargo-pfs", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, regimen: POLA_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      id: "dlbcl-polargo-pfs", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In POLARGO, investigator-assessed progression-free survival was longer with polatuzumab vedotin (median 7.4 versus 2.7 months; hazard ratio 0.37, 95% CI 0.27 to 0.51).",
       evidence: [
         { result: "polargo-pfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
@@ -316,7 +328,7 @@ const dlbclTreatment: SliceAddition = {
       ],
     },
     {
-      id: "dlbcl-polargo-response", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, regimen: POLA_REGIMEN, outcome: { endpoint: "complete-response" },
+      id: "dlbcl-polargo-response", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "complete-response" },
       statement: "In POLARGO, a complete response at the end of treatment by independent review was recorded in 52 of 129 patients given polatuzumab vedotin and 24 of 126 given R-GemOx alone, and an overall response in 68 against 31.",
       evidence: [
         { result: "polargo-cr-rate-eot", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
@@ -324,7 +336,7 @@ const dlbclTreatment: SliceAddition = {
       ],
     },
     {
-      id: "dlbcl-polargo-safety", kind: "safety", situation: INELIGIBLE_RELAPSED, intervention: POLA, regimen: POLA_REGIMEN, outcome: { endpoint: "adverse-event" },
+      id: "dlbcl-polargo-safety", kind: "safety", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In POLARGO, grade 3 or 4 adverse events occurred in 73 of 128 patients given polatuzumab vedotin and 73 of 125 given R-GemOx, peripheral neuropathy of any grade in 73 against 36, grade 5 adverse events in 15 against 5, and a study drug was stopped for toxicity in 30 against 10.",
       evidence: [
         { result: "polargo-ae-grade3-4-any", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
@@ -337,7 +349,7 @@ const dlbclTreatment: SliceAddition = {
     },
     {
       id: "dlbcl-r-minichop-survival", kind: "rate", situation: FIRST_LINE, intervention: MINI, regimen: MINI_REGIMEN, outcome: { endpoint: "overall-survival" },
-      statement: "In patients older than eighty with diffuse large B-cell lymphoma, six cycles of rituximab with reduced-dose CHOP gave a median overall survival of 29 months and 2-year overall survival of 59%, with median progression-free survival of 21 months, in a single-arm phase 2 trial.",
+      statement: "In patients older than eighty with diffuse large B-cell lymphoma, six cycles of R-miniCHOP (rituximab with reduced-dose CHOP) gave a median overall survival of 29 months and 2-year overall survival of 59%, with median progression-free survival of 21 months, in a single-arm phase 2 trial.",
       evidence: [
         { result: "r-minichop-os-median", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP } },
         { result: "r-minichop-os-2y", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP }, overlapNote: "The 2-year survival rate in the same patients." },
@@ -391,11 +403,14 @@ const dlbclTreatment: SliceAddition = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Myeloma: DREAMM-7 (PMID 38828933) and DREAMM-8 (PMID 38828951).
 // ---------------------------------------------------------------------------------------------------------------------
-const BELA = ["belantamab-mafodotin"];
+const BVD = ["belantamab-mafodotin", "bortezomib", "dexamethasone"];
+const DVD = ["daratumumab", "bortezomib", "dexamethasone"];
+const BPD = ["belantamab-mafodotin", "pomalidomide", "dexamethasone"];
+const PVD = ["pomalidomide", "bortezomib", "dexamethasone"];
 const D7_REGIMEN = "belantamab-versus-daratumumab-added-to-bortezomib-and-dexamethasone";
 const D8_REGIMEN = "belantamab-versus-bortezomib-added-to-pomalidomide-and-dexamethasone";
-const d7 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BELA, ["daratumumab"], "active", { regimen: D7_REGIMEN });
-const d8 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BELA, ["bortezomib"], "active", { regimen: D8_REGIMEN });
+const d7 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BVD, DVD, "active", { regimen: D7_REGIMEN });
+const d8 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BPD, PVD, "active", { regimen: D8_REGIMEN });
 const D7_NOTE = { subgroup: "DREAMM-7 took patients whose myeloma progressed after at least one line of therapy; the corpus line-count values do not include an at-least-one band, so the dimension is left open on the result." };
 const D8_NOTE = { subgroup: "DREAMM-8 took lenalidomide-exposed patients after at least one line of therapy; the corpus has a lenalidomide-refractory dimension but not an exposed one, so it is left open on the result." };
 const OPEN_LABEL = "Open-label trial; response assessment details are not in the abstract.";
@@ -418,7 +433,7 @@ const myelomaTreatment: SliceAddition = {
   ],
   claims: [
     {
-      id: "mm-dreamm-7-pfs", kind: "effect", situation: relapse, intervention: BELA, comparator: ["daratumumab"], regimen: D7_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      id: "mm-dreamm-7-pfs", kind: "effect", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DREAMM-7, belantamab mafodotin with bortezomib and dexamethasone delayed progression or death compared with daratumumab with the same two drugs after at least one prior line (median 36.6 versus 13.4 months; hazard ratio 0.41, 95% CI 0.31 to 0.53).",
       evidence: [
         { result: "dreamm-7-pfs-hr", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE } },
@@ -426,7 +441,7 @@ const myelomaTreatment: SliceAddition = {
       ],
     },
     {
-      id: "mm-dreamm-7-os-response", kind: "effect", situation: relapse, intervention: BELA, comparator: ["daratumumab"], regimen: D7_REGIMEN, outcome: { endpoint: "overall-survival" },
+      id: "mm-dreamm-7-os-response", kind: "effect", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "In DREAMM-7, overall survival at 18 months was 84% with belantamab mafodotin and 73% with daratumumab, and a complete response or better with no measurable residual disease occurred in 25% against 10%; the abstract gives no interval or test for either.",
       evidence: [
         { result: "dreamm-7-os-18m", direction: "supports", inference: "rate-description", applicability: { ...D7_NOTE, immature: "A key secondary endpoint reported as an 18-month rate in the abstract, without an interval or a test." } },
@@ -434,7 +449,7 @@ const myelomaTreatment: SliceAddition = {
       ],
     },
     {
-      id: "mm-dreamm-7-safety", kind: "safety", situation: relapse, intervention: BELA, comparator: ["daratumumab"], regimen: D7_REGIMEN, outcome: { endpoint: "adverse-event" },
+      id: "mm-dreamm-7-safety", kind: "safety", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In DREAMM-7, grade 3 or higher adverse events occurred in 95% of patients given belantamab mafodotin and 78% given daratumumab, and ocular events in 79% against 29%.",
       evidence: [
         { result: "dreamm-7-grade3plus-aes", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE } },
@@ -442,7 +457,7 @@ const myelomaTreatment: SliceAddition = {
       ],
     },
     {
-      id: "mm-dreamm-8-pfs", kind: "effect", situation: relapse, intervention: BELA, comparator: ["bortezomib"], regimen: D8_REGIMEN, outcome: { endpoint: "progression-free-survival" },
+      id: "mm-dreamm-8-pfs", kind: "effect", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DREAMM-8, belantamab mafodotin with pomalidomide and dexamethasone delayed progression or death compared with pomalidomide, bortezomib and dexamethasone in lenalidomide-exposed patients (12-month progression-free survival 71% against 51%; hazard ratio 0.52, 95% CI 0.37 to 0.73).",
       evidence: [
         { result: "dreamm-8-pfs-hr", direction: "supports", inference: "randomized-comparison", applicability: { immature: "Progression-free survival was a primary analysis, while overall survival data were immature; a later cut could change the picture.", ...D8_NOTE } },
@@ -450,7 +465,7 @@ const myelomaTreatment: SliceAddition = {
       ],
     },
     {
-      id: "mm-dreamm-8-response", kind: "effect", situation: relapse, intervention: BELA, comparator: ["bortezomib"], regimen: D8_REGIMEN, outcome: { endpoint: "complete-response-or-better" },
+      id: "mm-dreamm-8-response", kind: "effect", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "complete-response-or-better" },
       statement: "In DREAMM-8, a complete response or better followed belantamab mafodotin in 40% of patients and the comparator in 16%, while a response of partial response or better was 77% against 72%.",
       evidence: [
         { result: "dreamm-8-response-cr-or-better", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE } },
@@ -458,7 +473,7 @@ const myelomaTreatment: SliceAddition = {
       ],
     },
     {
-      id: "mm-dreamm-8-safety", kind: "safety", situation: relapse, intervention: BELA, comparator: ["bortezomib"], regimen: D8_REGIMEN, outcome: { endpoint: "adverse-event" },
+      id: "mm-dreamm-8-safety", kind: "safety", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In DREAMM-8, grade 3 or higher adverse events occurred in 94% of patients given belantamab mafodotin and 76% given the comparator, ocular events in 89% against 30%, and ocular events led to discontinuation in 9% of the belantamab group.",
       evidence: [
         { result: "dreamm-8-grade3plus-aes", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE } },

@@ -9,6 +9,11 @@ const ON = "2026-12-11";
 
 export const defeaters: Defeater[] = [
   {
+    id: "colon-achieve-assessment", target: { claim: "colon-achieve-neuropathy" }, kind: "undermining", status: "residual",
+    statement: "Patients and clinicians knew the assigned duration. The abstract does not give the numbers assessed for persistent sensory symptoms, so it is unclear how missing assessments affected the rates.",
+    basis: { result: "achieve-psn-3y" },
+  },
+  {
     id: "colon-scot-card-uses-whole-trial-not-stage2",
     target: { result: "scot-dfs-3y-itt-2018" },
     kind: "undercutting",
@@ -44,7 +49,7 @@ export const defeaters: Defeater[] = [
     id: "colon-quasar-figures-shown-on-stage1-card-and-modelled",
     target: { claim: "colon-stage2-quasar-fluorouracil" },
     kind: "undercutting",
-    statement: "QUASAR's relative risks (0.82 for death, 0.78 for recurrence) come from all 3,239 randomized patients (91% stage II, 9% stage I/III; 71% colon, 29% rectal) and the 3.6% absolute survival improvement is modelled assuming 20% 5-year mortality without chemotherapy rather than observed. In the decision tool these stage II figures appear on the stage1-colon card because it quotes the combined stage I and low-risk stage II row.",
+    statement: "QUASAR's relative risks (0.82 for death, 0.78 for recurrence) come from all 3,239 randomized patients (91% stage II and 71% colon). The model estimated a 3.6% absolute survival improvement assuming 20% mortality at 5 years without chemotherapy. In the decision tool these stage II figures appear on the stage1-colon card because it quotes the combined stage I and low-risk stage II row.",
     basis: { result: "quasar-death-rr-itt" },
     status: "open",
   },

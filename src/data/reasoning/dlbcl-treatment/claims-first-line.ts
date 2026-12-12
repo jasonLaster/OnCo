@@ -15,12 +15,10 @@ const doubleHitLimits = {
 export const firstLineClaims: ClaimInput[] = [
   {
     ...base, id: "dlbcl-polarix-pfs", kind: "effect",
-    statement: "In untreated intermediate-risk or high-risk disease, replacing vincristine with polatuzumab vedotin in R-CHP lowered the risk of progression, relapse or death: 2-year progression-free survival was 76.7% against 70.2% (hazard ratio 0.73, 95% CI 0.57 to 0.95), and at 5 years 64.9% against 59.1% (hazard ratio 0.77, 95% CI 0.62 to 0.97).",
+    statement: "In untreated intermediate-risk or high-risk disease, replacing vincristine with polatuzumab vedotin in R-CHP lowered the risk of progression, relapse or death: 5-year progression-free survival was 64.9% against 59.1% (hazard ratio 0.77, 95% CI 0.62 to 0.97).",
     outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
     evidence: [
-      { result: "polarix-pfs-hr-itt-2022", direction: "supports", inference: "randomized-comparison", applicability: { superseded: "The 5-year report replaces this 2-year cut; both are cited so the claim states the first result and the later one." } },
-      { result: "polarix-pfs-2y-itt-2022", direction: "supports", inference: "rate-description", overlapNote: "Absolute 2-year rates from the same cut as the hazard ratio.", applicability: { superseded: "Replaced by the 5-year rates." } },
-      { result: "polarix-pfs-hr-itt-5y", direction: "supports", inference: "randomized-comparison", overlapNote: "The same patients, followed for a median of 64.1 months instead of 28.2." },
+      { result: "polarix-pfs-hr-itt-5y", direction: "supports", inference: "randomized-comparison" },
       { result: "polarix-pfs-5y-itt", direction: "supports", inference: "rate-description", overlapNote: "Absolute 5-year rates from the same cut as the 5-year hazard ratio." },
       { result: "polarix-pfs-hr-dhl-central-5y", direction: "disputes", inference: "randomized-subgroup", applicability: doubleHitLimits,
         overlapNote: "The central FISH subgroup within POLARIX had an estimate in the opposite direction, with a wide interval." },

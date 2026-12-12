@@ -999,6 +999,42 @@ boundaries.push(
       { pair: ["idhg-rt-pcv-grade3-oligodendroglioma", "idhg-tmz-alone-grade3-oligodendroglioma"] })],
 );
 
+// Waldenström macroglobulinaemia. A missing MYD88 test must not be read as wild type.
+const wmModel = "waldenstrom-treatment-decision";
+const wmFirst: Situation = { cancer: "waldenstrom", wmSetting: ["symptomatic-first-line"] };
+const wmAfter: Situation = { cancer: "waldenstrom", wmSetting: ["relapsed-after-covalent-btk"], performanceStatus: ["0-1"] };
+const wmRandomized = ["wm-zanubrutinib", "wm-ibrutinib"];
+const wmFrontline = ["wm-ibrutinib-rituximab", "wm-bendamustine-rituximab", "wm-drc"];
+const wmSalvage = ["wm-pirtobrutinib", "wm-venetoclax"];
+
+boundaries.push(
+  ["wm-first-mutated", "With symptomatic MYD88 L265P disease, which BTK inhibitors did ASPEN compare directly and which had less atrial fibrillation?",
+    single(wmModel, { ...wmFirst, wmMyd88: ["l265p"] }, {
+      pair: ["wm-zanubrutinib", "wm-ibrutinib", "wm-aspen-primary"], applies: wmFrontline,
+      excludes: ["wm-watchful-waiting", "wm-zanubrutinib-wild", ...wmSalvage],
+      scope: [["wm-aspen-af", "wm-aspen-af-selection", "residual", true]],
+      open: [["wm-zanubrutinib", "wm-aspen-bleeding-anticoagulation"], ["wm-ibrutinib-rituximab", "wm-innovate-pfs-surrogate"],
+        ["wm-bendamustine-rituximab", "wm-stil-pfs-surrogate"], ["wm-drc", "wm-drc-response-no-control"]],
+    })],
+  ["wm-first-wild", "Does wild-type MYD88 lead to the separate zanubrutinib cohort and leave first-line chemoimmunotherapy available?",
+    single(wmModel, { ...wmFirst, wmMyd88: ["wild-type"] }, {
+      applies: ["wm-zanubrutinib-wild", ...wmFrontline], excludes: [...wmRandomized, ...wmSalvage, "wm-watchful-waiting"],
+      scope: [["wm-aspen-af", "wm-aspen-af-selection", "residual", false]],
+      open: [["wm-zanubrutinib-wild", "wm-aspen-wild-deep-no-control"]],
+    }),
+    single(wmModel, wmFirst, { unknown: { "wm-zanubrutinib": ["wmMyd88"], "wm-ibrutinib": ["wmMyd88"], "wm-zanubrutinib-wild": ["wmMyd88"] } })],
+  ["wm-relapsed-after-btk", "After a covalent BTK inhibitor, can the single-arm studies rank pirtobrutinib against venetoclax?",
+    single(wmModel, { ...wmAfter, wmMyd88: ["l265p"] }, {
+      pair: ["wm-pirtobrutinib", "wm-venetoclax"], excludes: [...wmRandomized, ...wmFrontline, "wm-zanubrutinib-wild", "wm-watchful-waiting"],
+      open: [["wm-pirtobrutinib", "wm-bruin-response-no-control"], ["wm-venetoclax", "wm-venetoclax-response-no-control"]],
+    }),
+    single(wmModel, { ...wmAfter, wmMyd88: ["wild-type"] }, { applies: ["wm-pirtobrutinib"], excludes: ["wm-venetoclax", "wm-zanubrutinib-wild"] })],
+  ["wm-asymptomatic", "Without symptoms, impaired blood production or critically elevated IgM, does observation exclude all drug options?",
+    single(wmModel, { cancer: "waldenstrom", wmSetting: ["asymptomatic-observation"] }, {
+      applies: ["wm-watchful-waiting"], excludes: [...wmRandomized, ...wmFrontline, ...wmSalvage, "wm-zanubrutinib-wild"],
+    })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

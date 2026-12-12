@@ -636,6 +636,10 @@ export const DIMENSIONS = {
   idhgTreatmentNeed: ["can-wait", "needed-now"],
   /** High risk as RTOG 9802 drew it: 40 or over, or under 40 without a gross total removal. */
   idhgRisk: ["high-risk", "lower-risk"],
+  /** Confirmed IgM Waldenström disease only. Observation requires preserved blood production and no critical IgM elevation. */
+  wmSetting: ["asymptomatic-observation", "symptomatic-first-line", "relapsed-before-covalent-btk", "relapsed-after-covalent-btk"],
+  /** An untested tumour has no value here. ASPEN randomised the L265P group only. */
+  wmMyd88: ["l265p", "wild-type", "other-mutation"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1033,6 +1037,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   idhgTumourRemaining: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
   idhgTreatmentNeed: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
   idhgRisk: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  wmSetting: { cancers: ["waldenstrom"] },
+  wmMyd88: { cancers: ["waldenstrom"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

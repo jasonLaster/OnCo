@@ -32,6 +32,26 @@ describe("browser eligibility", () => {
     expect(evaluateEligibilityLite([patient], { ...rule, cancer: "elsewhere" }, parents).eligibility).toBe("ineligible");
   });
 
+  it.each(["idh-mutant-astrocytoma", "oligodendroglioma"])("keeps %s outside every glioblastoma branch in both engines", cancer => {
+    const g = argumentGraph();
+    const model = decisionModels.find(m => m.id === "glioblastoma-1l-decision")!;
+    expect(g.cancerParents.get(cancer)).toBe("glioblastoma");
+    expect(model.options.map(o => o.id)).toEqual(expect.arrayContaining(["standard", "short", "fields"]));
+    for (const option of model.options) {
+      const branches = optionSituations(option);
+      for (const branch of branches) {
+        const compare = (patient: Situation, expected: string) => {
+          const full = evaluateDecision(g, model, patient).find(o => o.id === option.id)!;
+          expect(full.eligibility, option.id).toBe(expected);
+          expect(evaluateEligibilityLite(branches, patient, g.cancerParents), option.id)
+            .toEqual({ eligibility: expected, missingDimensions: [] });
+        };
+        compare(branch, "applies");
+        compare({ ...branch, cancer }, "ineligible");
+      }
+    }
+  });
+
   it("matches every option on every branch and each single-dimension omission", () => {
     const g = argumentGraph();
     expect(decisionModels.length).toBeGreaterThanOrEqual(18);

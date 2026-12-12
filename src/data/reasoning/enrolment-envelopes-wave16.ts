@@ -4,10 +4,12 @@ import { EnrolmentEnvelopeSchema } from "./enrolment-envelopes-wave15";
 /**
  * Standalone cohort data for the graph integrator. Keep strict cutoffs, alternative routes and
  * the original performance scale intact. The graph's inclusive bounds alone cannot encode them.
- * Age fields below are registry minimum ages unless a protocol line or paper gives the range.
- * Registry criteria retain their list direction. List markers and Markdown escapes are removed.
+ * Age fields below use registry ages unless a protocol line or paper gives the range.
+ * Registry criteria retain their list direction. Leading list markers and Markdown escapes are removed.
  */
 export const Wave16EnvelopeSchema = EnrolmentEnvelopeSchema.extend({
+  // Some registries omit a lower age bound or contradict their own minimum age field.
+  ageMin: EnrolmentEnvelopeSchema.shape.ageMin.optional(),
   // An absent or unrepresentable CNS rule must stay unknown on the board.
   cns: EnrolmentEnvelopeSchema.shape.cns.optional(),
   kpsMin: z.number().int().min(0).max(100).optional(),
@@ -16,7 +18,8 @@ export const Wave16EnvelopeSchema = EnrolmentEnvelopeSchema.extend({
   qtcFMaxMs: z.strictObject({
     male: z.number().positive(), female: z.number().positive(), exclusive: z.boolean(),
   }).optional(),
-}).refine(row => Boolean(row.cns) !== Boolean(row.unverified?.cns), "Record a CNS policy or explain the gap.");
+}).refine(row => (row.ageMin !== undefined) !== Boolean(row.unverified?.ageMin), "Record a minimum age or explain the gap.")
+  .refine(row => Boolean(row.cns) !== Boolean(row.unverified?.cns), "Record a CNS policy or explain the gap.");
 export type Wave16Envelope = z.infer<typeof Wave16EnvelopeSchema>;
 type Source = Wave16Envelope["sources"][number];
 
@@ -636,6 +639,141 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
       registry("NCT02467270", "inclusion", ["renalMinCrCl"], "Estimated creatinine clearance >=30 milliliter per minute (mL/min) (Cockcroft-Gault formula)"),
       registry("NCT02467270", "inclusion", ["qtcFMaxMs.male", "qtcFMaxMs.female"], "Have normal QT interval corrected (Frederica) (QTcF) interval on screening electrocardiogram (ECG) evaluation, defined as QTcF of <=450 milliseconds (ms) in males or <=470 ms in females."),
       registry("NCT02467270", "exclusion", ["unverified.cns"], "Have active CNS disease as evidenced by cytology or pathology; in the absence of clinical CNS disease, lumbar puncture is not required. History itself of CNS involvement is not exclusionary if CNS has been cleared with a documented negative lumbar puncture."),
+    ],
+  },
+  {
+    cohortId: "anal-scc-podium",
+    nctId: "NCT04472429",
+    ageMin: 18, ecogMax: 1,
+    enrolled: {},
+    notes: { ageMin: "Local age requirements applied." },
+    unverified: { cns: "The registry excludes active CNS metastases but does not specify the conditions for entry after treatment." },
+    sources: [
+      registry("NCT04472429", "inclusion", ["ageMin"], "Are 18 years of age or older (or as applicable per local country requirements)."),
+      registry("NCT04472429", "inclusion", ["ecogMax"], "ECOG performance status 0 to 1."),
+      registry("NCT04472429", "exclusion", ["unverified.cns"], "Known active CNS metastases and/or carcinomatous meningitis."),
+    ],
+  },
+  {
+    cohortId: "anal-scc-interaact",
+    nctId: "NCT02051868",
+    ageMin: 18, ecogMax: 2, renalMinCrCl: 50, renalMinCrClExclusive: true,
+    cns: "excluded",
+    enrolled: {},
+    sources: [
+      registry("NCT02051868", "inclusion", ["ageMin"], "Age ≥18 years."),
+      registry("NCT02051868", "inclusion", ["ecogMax"], "ECOG Performance status ≤2."),
+      registry("NCT02051868", "inclusion", ["renalMinCrCl"], "creatinine clearance >50ml/minute"),
+      registry("NCT02051868", "exclusion", ["cns"], "Documented or symptomatic brain metastases and/or central nervous system metastases or leptomeningeal disease."),
+    ],
+  },
+  {
+    cohortId: "anal-scc-act-ii",
+    nctId: "NCT00025090",
+    cns: "excluded",
+    enrolled: {},
+    unverified: {
+      ageMin: "The registry specifies no age limit.",
+      ecogMax: "The registry gives a performance status range without naming the scale.",
+      renalMinCrCl: "The trial used glomerular filtration rate. No creatinine clearance limit is given.",
+    },
+    sources: [
+      registry("NCT00025090", "inclusion", ["unverified.ageMin"], "Age:\n\n* Not specified"),
+      registry("NCT00025090", "inclusion", ["unverified.ecogMax"], "Performance status:\n\n* 0-2"),
+      registry("NCT00025090", "inclusion", ["unverified.renalMinCrCl"], "Glomerular filtration rate at least 50 mL/min"),
+      registry("NCT00025090", "inclusion", ["cns"], "No metastatic disease"),
+    ],
+  },
+  {
+    cohortId: "tgct-getug13-randomised",
+    nctId: "NCT00104676",
+    renalMinCrCl: 60, renalMinCrClExclusive: true,
+    enrolled: {},
+    unverified: {
+      ageMin: "The age field starts at 16, but the eligibility text says over 16. The lower boundary is uncertain.",
+      ecogMax: "The registry specifies no performance status limit.",
+      cns: "The registry gives no brain metastasis criteria.",
+    },
+    sources: [
+      registry("NCT00104676", "inclusion", ["unverified.ageMin"], "16 Years", "minimum age field"),
+      registry("NCT00104676", "inclusion", ["unverified.ageMin"], "Over 16"),
+      registry("NCT00104676", "inclusion", ["unverified.ecogMax"], "Performance status\n\n* Not specified"),
+      registry("NCT00104676", "inclusion", ["renalMinCrCl"], "Creatinine clearance > 60 mL/min"),
+    ],
+  },
+  {
+    cohortId: "bone-sarcoma-euramos",
+    nctId: "NCT00134030",
+    ageMin: 5, ageMax: 40, ecogMax: 2, kpsMin: 50, renalMinCrCl: 70, lvefMin: 50,
+    enrolled: {},
+    notes: {
+      performance: "The registry lists the Lansky scale for children under 16.",
+      renal: "The registry also lists age-specific serum creatinine limits.",
+      cardiac: "The registry also lists a shortening fraction by echocardiogram.",
+    },
+    unverified: { cns: "Resectable metastases were allowed. The registry gives no specific brain metastasis rule." },
+    sources: [
+      registry("NCT00134030", "inclusion", ["ageMin"], "5 Years", "minimum age field"),
+      registry("NCT00134030", "inclusion", ["ageMax"], "40 Years", "maximum age field"),
+      registry("NCT00134030", "inclusion", ["ecogMax"], "Performance status - WHO or ECOG 0-2*"),
+      registry("NCT00134030", "inclusion", ["kpsMin"], "Performance status - Karnofsky 50-100%*"),
+      registry("NCT00134030", "inclusion", ["notes.performance"], "Performance status - Lansky 50-100% (for patients under 16 years of age)"),
+      registry("NCT00134030", "inclusion", ["renalMinCrCl"], "Creatinine clearance ≥ 70 mL/min"),
+      registry("NCT00134030", "inclusion", ["notes.renal"], "Creatinine based on age as follows:\n\n  * No greater than 1.0 mg/dL (for patients 5 to 10 years of age)\n  * No greater than 1.2 mg/dL (for patients 11 to 15 years of age)\n  * No greater than 1.5 mg/dL (for patients over 15 years of age)"),
+      registry("NCT00134030", "inclusion", ["lvefMin"], "Ejection fraction ≥ 50% by radionuclide angiogram"),
+      registry("NCT00134030", "inclusion", ["notes.cardiac"], "Shortening fraction ≥ 28% by echocardiogram"),
+      registry("NCT00134030", "inclusion", ["unverified.cns"], "Tumor (primary, metastatic, or both) resectable OR is expected to become resectable after neoadjuvant induction chemotherapy"),
+    ],
+  },
+  {
+    cohortId: "bone-sarcoma-vtc",
+    nctId: "NCT01231906",
+    ageMax: 50,
+    cns: "excluded",
+    enrolled: {},
+    unverified: {
+      ageMin: "The registry gives an upper age limit only.",
+      ecogMax: "The registry gives no performance status cutoff.",
+      renalMinCrCl: "The kidney criteria use body surface area or serum creatinine by age and sex. A clearance in mL/min alone cannot establish eligibility.",
+      lvefMin: "An acceptable shortening fraction could also qualify a patient.",
+    },
+    sources: [
+      registry("NCT01231906", "inclusion", ["ageMax"], "50 Years", "maximum age field"),
+      registry("NCT01231906", "inclusion", ["cns"], "Patients with newly diagnosed, biopsy confirmed, extracranial, non-metastatic Ewing sarcoma or primitive neuroectodermal tumor (PNET) of bone or soft tissue are eligible for this study; note:"),
+      registry("NCT01231906", "inclusion", ["unverified.renalMinCrCl"], "Creatinine clearance or radioisotope glomerular filtration rate (GFR) >= 70mL/min/1.73 m^2 or serum creatinine based on age/gender as follows:"),
+      registry("NCT01231906", "inclusion", ["unverified.lvefMin"], "Shortening fraction of >= 27% by echocardiogram, or ejection fraction of >= 50% by radionuclide angiogram"),
+    ],
+  },
+  {
+    cohortId: "idhg-indigo-itt",
+    nctId: "NCT04164901",
+    ageMin: 12, kpsMin: 80,
+    enrolled: {},
+    notes: { kpsMin: "Karnofsky applied from age 16. Younger participants used Lansky." },
+    unverified: {
+      ecogMax: "Neither performance scale was converted to ECOG.",
+      cns: "The trial enrolled people with primary glioma. The registry gives no brain metastasis rule.",
+    },
+    sources: [
+      registry("NCT04164901", "inclusion", ["ageMin"], "Be at least 12 years of age and weigh at least 40 kg."),
+      registry("NCT04164901", "inclusion", ["kpsMin"], "Have a Karnofsky Performance Scale (KPS) score (for participants ≥16 years of age) or Lansky Play Performance Scale (LPPS) score (for participants <16 years of age) of ≥80%."),
+      registry("NCT04164901", "inclusion", ["unverified.cns"], "Have Grade 2 oligodendroglioma or astrocytoma per WHO 2016 criteria."),
+    ],
+  },
+  {
+    cohortId: "idhg-catnon-itt",
+    nctId: "NCT00626990",
+    ageMin: 18, ecogMax: 2,
+    enrolled: {},
+    unverified: {
+      cns: "The trial studied primary glioma. The registry gives no brain metastasis rule.",
+      renalMinCrCl: "The registry gives a serum creatinine limit only.",
+    },
+    sources: [
+      registry("NCT00626990", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
+      registry("NCT00626990", "inclusion", ["ecogMax"], "WHO performance status 0-2"),
+      registry("NCT00626990", "inclusion", ["unverified.renalMinCrCl"], "Serum creatinine < 1.5 x ULN"),
+      registry("NCT00626990", "inclusion", ["unverified.cns"], "Histologically confirmed diagnosis of 1 of the following:\n\n  * Anaplastic oligodendroglioma\n  * Anaplastic oligoastrocytoma\n  * Anaplastic astrocytoma"),
     ],
   },
 ];

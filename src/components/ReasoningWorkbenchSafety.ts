@@ -17,6 +17,7 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
+  | "bleomycin-renal" | "ifosfamide-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
   | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked"
   | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk";
@@ -54,7 +55,7 @@ export const DRUG_LISTS_LITE = {
   lvefLabelled: ["trametinib", "ripretinib", "ponatinib"],
   neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
-  ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine"],
+  ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin"],
   // Label ids only. The test checks the lists against reproductive-safety.ts without bundling label text.
   pregnancyContraindicated: [
     "lenalidomide", "pomalidomide", "thalidomide", "letrozole", "fluorouracil-topical",
@@ -62,7 +63,7 @@ export const DRUG_LISTS_LITE = {
   fetalHarm: [
     "cyclophosphamide", "doxorubicin", "vincristine", "epirubicin", "docetaxel", "paclitaxel", "nab-paclitaxel",
     "carboplatin", "cisplatin", "oxaliplatin", "capecitabine", "fluorouracil", "gemcitabine", "irinotecan", "etoposide",
-    "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "cabazitaxel", "bleomycin", "vinblastine",
+    "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "cabazitaxel", "bleomycin", "ifosfamide", "vinblastine",
     "bendamustine", "fludarabine", "azacitidine", "trifluridine-tipiracil", "lurbinectedin", "topotecan",
     "liposomal-irinotecan", "cpx-351", "lenalidomide", "pomalidomide", "thalidomide", "olaparib", "niraparib",
     "rucaparib", "talazoparib", "tamoxifen", "letrozole", "anastrozole", "exemestane", "fulvestrant", "elacestrant",
@@ -121,6 +122,16 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     basis: "Below a creatinine clearance of 30 mL/min the European summary of product characteristics for capecitabine (Xeloda, section 4.3) contraindicates it, and the US label (section 8.6) establishes no dose and allows it only where no alternative exists, at a reduced starting dose with close monitoring; it is not started there before an oncology and renal review. From 30 to 50 mL/min the US label reduces the dose by 25% (section 2.7) and the EU summary reduces a 1,250 mg/m² starting dose to 75% (section 4.2); the clearance is measured, and the dose set from it, before starting.",
   },
   {
+    id: "bleomycin-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: hit(["bleomycin"], "warning"),
+    basis: "The US bleomycin label warns that kidney impairment slows elimination. Check the exact creatinine clearance. Below 50 mL/min, monitor kidney function closely and review whether a lower dose is needed. Pneumonitis can progress to pulmonary fibrosis. Lung toxicity was more common in patients over 70.",
+  },
+  {
+    id: "ifosfamide-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: hit(["ifosfamide"], "warning"),
+    basis: "The US ifosfamide label (IFEX, sections 5.2 and 5.3) identifies impaired kidney function as a risk factor for kidney damage and encephalopathy. Review kidney function before treatment and monitor for confusion during and after treatment. Give mesna and hydration to reduce the risk of haemorrhagic cystitis.",
+  },
+  {
     id: "pemetrexed-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
     match: (drugs, values) => {
       if (!drugs.includes("pemetrexed")) return undefined;
@@ -150,7 +161,7 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   },
   {
     id: "ild-labelled", dimension: "priorIld", when: ["history-of-ild"], match: hit(DRUG_LISTS_LITE.ildLabelled, "warning"),
-    basis: "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.",
+    basis: "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.",
   },
 ];
 

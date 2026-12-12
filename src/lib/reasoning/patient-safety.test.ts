@@ -751,6 +751,7 @@ describe("regimens, classes and labels (Wave 14A)", () => {
   it("reads a history of ILD for every drug whose label warns of pneumonitis, once", () => {
     for (const d of ["osimertinib", "abemaciclib", "palbociclib", "ribociclib", "alpelisib", "gemcitabine"]) expect(ILD_LABELLED).toContain(d);
     const cases: [string, string, string][] = [
+      ["testicular-gct-decision", "tgct-bep-three-cycles", "bleomycin"],
       ["metastatic-nsclc-1l-decision", "opt-mnsclc-osimertinib", "osimertinib"], ["hr-positive-cdk46-adjuvant-decision", "opt-hrpos-abemaciclib", "abemaciclib"],
       ["metastatic-hrpos-sequencing-decision", "mhrpos-alpelisib-after-ribociclib", "alpelisib"], ["biliary-tract-treatment-decision", "btc-gemcis", "gemcitabine"],
     ];
@@ -769,6 +770,43 @@ describe("regimens, classes and labels (Wave 14A)", () => {
     expect(ild(egfr, { interstitialLungDisease: "history" }).map(x => x.severity)).toEqual(["warning"]);
     expect(ild(egfr, { interstitialLungDisease: "active" }).map(x => x.severity)).toEqual(["error"]);
     expect(specificDetails("hr-positive-cdk46-adjuvant-decision", inside("hr-positive-cdk46-adjuvant-decision", "opt-hrpos-abemaciclib"), "opt-hrpos-abemaciclib", { interstitialLungDisease: "active" }).join()).toMatch(/abemaciclib.*pulmonary review/);
+  });
+
+  it("warns on bleomycin in BEP, keeps EP separate and respects measured cisplatin ineligibility", () => {
+    const id = "testicular-gct-decision", bep = "tgct-bep-three-cycles";
+    const low = fires(id, bep, { renalFunction: ["crcl-under-30"] }, "bleomycin-renal");
+    expect(low).toMatchObject({ drugs: ["bleomycin"], severity: "warning" });
+    expect(low.basis).toContain("pulmonary fibrosis");
+    expect(alertsOn(id, "tgct-ep-four-cycles", { renalFunction: ["crcl-under-30"], priorIld: ["history-of-ild"] })
+      .some(a => a.drugs.includes("bleomycin"))).toBe(false);
+    const measured = evaluateDecision(g, model(id), inside(id, bep), { atoms: { creatinineClearanceMlMin: 49 } });
+    expect(measured.find(o => o.id === bep)).toMatchObject({ eligibility: "ineligible" });
+  });
+
+  it("resolves the bleomycin precaution at 50 mL/min in ABVD without a competing cisplatin exclusion", () => {
+    const id = "hodgkin-lymphoma-decision", abvd = "chl-abvd";
+    const patient = inside(id, abvd);
+    const warnings = (creatinineClearanceMlMin: number, renalFunction?: Situation["renalFunction"]) =>
+      contraindicationAlertsFor(g, model(id), { ...patient, renalFunction }, undefined, { atoms: { creatinineClearanceMlMin } })
+        .filter(a => a.option === abvd && a.gate === "bleomycin-renal");
+    expect(fires(id, abvd, { renalFunction: ["crcl-30-to-59"] }, "bleomycin-renal").severity).toBe("warning");
+    expect(warnings(49)).toHaveLength(1);
+    expect(warnings(49, ["crcl-30-to-59"])).toHaveLength(1);
+    expect(warnings(50, ["crcl-30-to-59"])).toEqual([]);
+    expect(contextSafetyFindings(["bleomycin"], patient, { atoms: { interstitialLungDisease: "active" } }))
+      .toMatchObject([{ gate: "ild-measured", severity: "hold" }]);
+  });
+
+  it("prompts for mesna even with normal renal function and flags extra ifosfamide risks with impairment", () => {
+    const id = "testicular-gct-decision", tip = "tgct-tip-second-line";
+    const risk = fires(id, tip, { renalFunction: ["crcl-under-30"] }, "ifosfamide-renal");
+    expect(risk).toMatchObject({ drugs: ["ifosfamide"], severity: "warning" });
+    expect(risk.basis).toContain("encephalopathy");
+    const prompts = (option: string) => validatePlan(g, model(id), {
+      ...inside(id, option), renalFunction: ["crcl-60-or-higher"],
+    }, [option]).issues.filter(i => i.detail.includes("mesna"));
+    expect(prompts(tip)).toMatchObject([{ severity: "warning", detail: expect.stringContaining("haemorrhagic cystitis") }]);
+    expect(prompts("tgct-bep-three-cycles")).toEqual([]);
   });
 
   it("holds capecitabine below a creatinine clearance of 30, and cautions between 30 and 59", () => {

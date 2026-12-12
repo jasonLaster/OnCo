@@ -494,6 +494,8 @@ export const DRUG_COMPONENTS: { readonly [drug: string]: readonly string[] } = {
   "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
   // The glioma-setting record of bevacizumab: the same drug, held under its own id for its own evidence.
   "bevacizumab-glioma": ["bevacizumab"],
+  // The 7+3 induction regimen is cytarabine with an anthracycline, which may be daunorubicin or idarubicin.
+  "cytarabine-7-3": ["cytarabine"],
 };
 
 /** Every drug a drug id is made of, nearest first, not the drug itself. Empty for an id the registry does not list. */

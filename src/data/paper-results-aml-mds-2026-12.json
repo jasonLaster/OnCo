@@ -1,0 +1,1901 @@
+{
+  "32786187": [
+    {
+      "id": "aml-viale-a-os-hr-2020",
+      "cohort": "aml-viale-a",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Azacitidine plus venetoclax",
+      "referenceGroup": "Azacitidine plus placebo",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.85
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.5,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 20.5 months, the median overall survival was 14.7 months in the azacitidine-venetoclax group and 9.6 months in the control group (hazard ratio for death, 0.66; 95% confidence interval, 0.52 to 0.85; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-viale-a-os-median-2020",
+      "cohort": "aml-viale-a",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "median": 14.7
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "median": 9.6
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 20.5 months, the median overall survival was 14.7 months in the azacitidine-venetoclax group and 9.6 months in the control group (hazard ratio for death, 0.66; 95% confidence interval, 0.52 to 0.85; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-viale-a-cr-2020",
+      "cohort": "aml-viale-a",
+      "endpoint": "Complete remission",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 36.7
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "percent": 17.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of complete remission was higher with azacitidine-venetoclax than with the control regimen (36.7% vs. 17.9%; P<0.001), as was the composite complete remission (complete remission or complete remission with incomplete hematologic recovery) (66.4% vs. 28.3%; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-viale-a-crc-2020",
+      "cohort": "aml-viale-a",
+      "endpoint": "Complete remission or complete remission with incomplete haematologic recovery",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 66.4
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "percent": 28.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of complete remission was higher with azacitidine-venetoclax than with the control regimen (36.7% vs. 17.9%; P<0.001), as was the composite complete remission (complete remission or complete remission with incomplete hematologic recovery) (66.4% vs. 28.3%; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-viale-a-febrile-neutropenia-2020",
+      "cohort": "aml-viale-a",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 42
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "percent": 19
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Key adverse events included nausea of any grade (in 44% of the patients in the azacitidine-venetoclax group and 35% of those in the control group) and grade 3 or higher thrombocytopenia (in 45% and 38%, respectively), neutropenia (in 42% and 28%), and febrile neutropenia (in 42% and 19%)."
+      }
+    }
+  ],
+  "38343151": [
+    {
+      "id": "aml-viale-a-os-hr-2024",
+      "cohort": "aml-viale-a",
+      "supersedes": "aml-viale-a-os-hr-2020",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Azacitidine plus venetoclax",
+      "referenceGroup": "Azacitidine plus placebo",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 0.72
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 43.2,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 360,
+        "eventsPlanned": 360,
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At 43.2 months median follow-up, median OS was 14.7 months (95% confidence interval [CI], 12.1-18.7) with venetoclax-azacitidine, and 9.6 months (95% CI, 7.4-12.7) with placebo-azacitidine (hazard ratio, 0.58 [95% CI, 0.47-0.72], p < .001); the estimated 24-month OS rate was 37.5% and 16.9%, respectively."
+      },
+      "context": {
+        "text": "This final analysis was conducted when 100% of the predefined 360 OS events occurred."
+      }
+    },
+    {
+      "id": "aml-viale-a-os-median-2024",
+      "cohort": "aml-viale-a",
+      "supersedes": "aml-viale-a-os-median-2020",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "median": 14.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.1,
+            "upper": 18.7
+          }
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "median": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 12.7
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At 43.2 months median follow-up, median OS was 14.7 months (95% confidence interval [CI], 12.1-18.7) with venetoclax-azacitidine, and 9.6 months (95% CI, 7.4-12.7) with placebo-azacitidine (hazard ratio, 0.58 [95% CI, 0.47-0.72], p < .001); the estimated 24-month OS rate was 37.5% and 16.9%, respectively."
+      }
+    },
+    {
+      "id": "aml-viale-a-os-24m-2024",
+      "cohort": "aml-viale-a",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in patients ineligible for standard induction therapy because of coexisting conditions, age 75 years or older, or both",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 37.5
+        },
+        {
+          "group": "Azacitidine plus placebo",
+          "percent": 16.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At 43.2 months median follow-up, median OS was 14.7 months (95% confidence interval [CI], 12.1-18.7) with venetoclax-azacitidine, and 9.6 months (95% CI, 7.4-12.7) with placebo-azacitidine (hazard ratio, 0.58 [95% CI, 0.47-0.72], p < .001); the estimated 24-month OS rate was 37.5% and 16.9%, respectively."
+      }
+    }
+  ],
+  "35443108": [
+    {
+      "id": "aml-agile-efs-hr-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib plus azacitidine",
+      "referenceGroup": "Placebo plus azacitidine",
+      "estimate": 0.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.4,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "From randomization to treatment failure (no complete remission by week 24), relapse from remission, or death from any cause",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 12.4 months, event-free survival was significantly longer in the ivosidenib-and-azacitidine group than in the placebo-and-azacitidine group (hazard ratio for treatment failure, relapse from remission, or death, 0.33; 95% confidence interval [CI], 0.16 to 0.69; P = 0.002)."
+      }
+    },
+    {
+      "id": "aml-agile-efs-12m-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 37
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The estimated probability that a patient would remain event-free at 12 months was 37% in the ivosidenib-and-azacitidine group and 12% in the placebo-and-azacitidine group."
+      }
+    },
+    {
+      "id": "aml-agile-os-hr-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib plus azacitidine",
+      "referenceGroup": "Placebo plus azacitidine",
+      "estimate": 0.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.73
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 24.0 months with ivosidenib and azacitidine and 7.9 months with placebo and azacitidine (hazard ratio for death, 0.44; 95% CI, 0.27 to 0.73; P = 0.001)."
+      },
+      "context": {
+        "text": "At a median follow-up of 12.4 months, event-free survival was significantly longer in the ivosidenib-and-azacitidine group than in the placebo-and-azacitidine group"
+      }
+    },
+    {
+      "id": "aml-agile-os-median-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "median": 24.0
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "median": 7.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 24.0 months with ivosidenib and azacitidine and 7.9 months with placebo and azacitidine (hazard ratio for death, 0.44; 95% CI, 0.27 to 0.73; P = 0.001)."
+      }
+    },
+    {
+      "id": "aml-agile-neutropenia-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 27
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 16
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Common adverse events of grade 3 or higher included febrile neutropenia (28% with ivosidenib and azacitidine and 34% with placebo and azacitidine) and neutropenia (27% and 16%, respectively); the incidence of bleeding events of any grade was 41% and 29%, respectively."
+      }
+    },
+    {
+      "id": "aml-agile-febrile-neutropenia-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 28
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 34
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Common adverse events of grade 3 or higher included febrile neutropenia (28% with ivosidenib and azacitidine and 34% with placebo and azacitidine) and neutropenia (27% and 16%, respectively); the incidence of bleeding events of any grade was 41% and 29%, respectively."
+      }
+    },
+    {
+      "id": "aml-agile-differentiation-syndrome-2022",
+      "cohort": "aml-agile",
+      "endpoint": "Differentiation syndrome of any grade",
+      "endpointType": "safety",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 14
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Differentiation syndrome of any grade occurred in 14% of the patients receiving ivosidenib and azacitidine and 8% of those receiving placebo and azacitidine."
+      }
+    }
+  ],
+  "40706052": [
+    {
+      "id": "aml-agile-os-hr-2025",
+      "cohort": "aml-agile",
+      "supersedes": "aml-agile-os-hr-2022",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib plus azacitidine",
+      "referenceGroup": "Placebo plus azacitidine",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.65
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 28.6,
+        "unit": "months"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was significantly longer with ivosidenib (29.3 months; 95% confidence interval [CI], 13.2 to not reached) than with placebo (7.9 months; 95% CI, 4.1-11.3; hazard ratio, 0.42 [95% CI, 0.27-0.65]; P < .0001)."
+      },
+      "context": {
+        "text": "This post hoc analysis reports long-term follow-up results from AGILE after a median follow-up of 28.6 months. Overall, 148 patients were randomized to receive ivosidenib-azacitidine (n = 73) or placebo-azacitidine (n = 75)."
+      }
+    },
+    {
+      "id": "aml-agile-os-median-2025",
+      "cohort": "aml-agile",
+      "supersedes": "aml-agile-os-median-2022",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed IDH1-mutated acute myeloid leukaemia in patients ineligible for intensive induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "median": 29.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.2,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "median": 7.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 11.3
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was significantly longer with ivosidenib (29.3 months; 95% confidence interval [CI], 13.2 to not reached) than with placebo (7.9 months; 95% CI, 4.1-11.3; hazard ratio, 0.42 [95% CI, 0.27-0.65]; P < .0001)."
+      },
+      "context": {
+        "text": "This post hoc analysis reports long-term follow-up results from AGILE after a median follow-up of 28.6 months. Overall, 148 patients were randomized to receive ivosidenib-azacitidine (n = 73) or placebo-azacitidine (n = 75)."
+      }
+    }
+  ],
+  "32219442": [
+    {
+      "id": "aml-viale-c-os-hr-2020",
+      "cohort": "aml-viale-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Venetoclax plus low-dose cytarabine",
+      "referenceGroup": "Placebo plus low-dose cytarabine",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.07
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Planned primary analysis showed a 25% reduction in risk of death with venetoclax plus LDAC vs LDAC alone (hazard ratio [HR], 0.75; 95% confidence interval [CI], 0.52-1.07; P = .11), although not statistically significant; median OS was 7.2 vs 4.1 months, respectively."
+      }
+    },
+    {
+      "id": "aml-viale-c-os-median-2020",
+      "cohort": "aml-viale-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Venetoclax plus low-dose cytarabine",
+          "median": 7.2
+        },
+        {
+          "group": "Placebo plus low-dose cytarabine",
+          "median": 4.1
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Planned primary analysis showed a 25% reduction in risk of death with venetoclax plus LDAC vs LDAC alone (hazard ratio [HR], 0.75; 95% confidence interval [CI], 0.52-1.07; P = .11), although not statistically significant; median OS was 7.2 vs 4.1 months, respectively."
+      }
+    },
+    {
+      "id": "aml-viale-c-os-hr-2020-unplanned",
+      "cohort": "aml-viale-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Venetoclax plus low-dose cytarabine",
+      "referenceGroup": "Placebo plus low-dose cytarabine",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Unplanned analysis with additional 6-month follow-up demonstrated median OS of 8.4 months for the venetoclax arm (HR, 0.70; 95% CI, 0.50-0.98; P = .04)."
+      }
+    },
+    {
+      "id": "aml-viale-c-crc-2020",
+      "cohort": "aml-viale-c",
+      "endpoint": "Complete remission or complete remission with incomplete blood count recovery",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Venetoclax plus low-dose cytarabine",
+          "percent": 48
+        },
+        {
+          "group": "Placebo plus low-dose cytarabine",
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Complete remission (CR) plus CR with incomplete blood count recovery rates were 48% and 13% for venetoclax plus LDAC and LDAC alone, respectively."
+      }
+    },
+    {
+      "id": "aml-viale-c-neutropenia-2020",
+      "cohort": "aml-viale-c",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Venetoclax plus low-dose cytarabine",
+          "percent": 47
+        },
+        {
+          "group": "Placebo plus low-dose cytarabine",
+          "percent": 16
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Key grade ≥3 adverse events (venetoclax vs LDAC alone) were febrile neutropenia (32% vs 29%), neutropenia (47% vs 16%), and thrombocytopenia (45% vs 37%)."
+      }
+    }
+  ],
+  "34599139": [
+    {
+      "id": "aml-viale-c-os-hr-2021",
+      "cohort": "aml-viale-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Venetoclax plus low-dose cytarabine",
+      "referenceGroup": "Placebo plus low-dose cytarabine",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months"
+      },
+      "analysis": "post-hoc",
+      "sourceConflict": {
+        "text": "Unplanned analysis with additional 6-month follow-up demonstrated median OS of 8.4 months for the venetoclax arm (HR, 0.70; 95% CI, 0.50-0.98; P = .04).",
+        "location": "Blood 2020 abstract of the same trial (PubMed 32219442)",
+        "note": "The 2020 report prints the upper limit of the interval as 0.98; this report prints 0.99."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was (venetoclax +LDAC vs. placebo +LDAC) 8.4 vs. 4.1 months (HR = 0.70, 95% CI 0.50,0.99; P = 0.040); a 30% reduction in the risk of death with venetoclax."
+      },
+      "context": {
+        "text": "At the primary analysis, the study did not meet its primary endpoint of a statistically significant improvement in overall survival (OS), however, ~60% of patients had been on study for ≤6-months. Here, we present an additional 6-months of follow-up of VIALE-C (median follow-up 17.5 months; range 0.1-23.5)."
+      }
+    },
+    {
+      "id": "aml-viale-c-os-median-2021",
+      "cohort": "aml-viale-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Venetoclax plus low-dose cytarabine",
+          "median": 8.4
+        },
+        {
+          "group": "Placebo plus low-dose cytarabine",
+          "median": 4.1
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was (venetoclax +LDAC vs. placebo +LDAC) 8.4 vs. 4.1 months (HR = 0.70, 95% CI 0.50,0.99; P = 0.040); a 30% reduction in the risk of death with venetoclax."
+      },
+      "context": {
+        "text": "At the primary analysis, the study did not meet its primary endpoint of a statistically significant improvement in overall survival (OS), however, ~60% of patients had been on study for ≤6-months. Here, we present an additional 6-months of follow-up of VIALE-C (median follow-up 17.5 months; range 0.1-23.5)."
+      }
+    },
+    {
+      "id": "aml-viale-c-efs-hr-2021",
+      "cohort": "aml-viale-c",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Venetoclax plus low-dose cytarabine",
+      "referenceGroup": "Placebo plus low-dose cytarabine",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Transfusion independence rates (RBC) were 43% vs.19% and median event-free survival was 4.9 vs. 2.1 months (HR = 0.61; 95% CI 0.44,0.84; P = 0.002)."
+      },
+      "context": {
+        "text": "At the primary analysis, the study did not meet its primary endpoint of a statistically significant improvement in overall survival (OS), however, ~60% of patients had been on study for ≤6-months. Here, we present an additional 6-months of follow-up of VIALE-C (median follow-up 17.5 months; range 0.1-23.5)."
+      }
+    },
+    {
+      "id": "aml-viale-c-crc-2021",
+      "cohort": "aml-viale-c",
+      "endpoint": "Complete remission or complete remission with incomplete hematologic recovery",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Venetoclax plus low-dose cytarabine",
+          "percent": 48.3
+        },
+        {
+          "group": "Placebo plus low-dose cytarabine",
+          "percent": 13.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Complete response (CR)/CR with incomplete hematologic recovery (CRi) rates were 48.3% vs. 13.2%."
+      }
+    }
+  ],
+  "28644114": [
+    {
+      "id": "aml-ratify-os-hr-2017",
+      "cohort": "aml-ratify",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia with a FLT3 mutation in patients aged 18 to 59 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Midostaurin plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was significantly longer in the midostaurin group than in the placebo group (hazard ratio for death, 0.78; one-sided P=0.009), as was event-free survival (hazard ratio for event or death, 0.78; one-sided P=0.002)."
+      }
+    },
+    {
+      "id": "aml-ratify-efs-hr-2017",
+      "cohort": "aml-ratify",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia with a FLT3 mutation in patients aged 18 to 59 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Midostaurin plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was significantly longer in the midostaurin group than in the placebo group (hazard ratio for death, 0.78; one-sided P=0.009), as was event-free survival (hazard ratio for event or death, 0.78; one-sided P=0.002)."
+      }
+    },
+    {
+      "id": "aml-ratify-flt3-subtypes-2017",
+      "cohort": "aml-ratify",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed acute myeloid leukaemia with a FLT3 mutation in patients aged 18 to 59 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "effect-modification-claim",
+      "contrast": "Midostaurin versus placebo, each with standard chemotherapy",
+      "modifier": "FLT3 mutation subtype (ITD high ratio, ITD low ratio, or tyrosine kinase domain point mutation)",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "FLT3 ITD with a high allelic ratio",
+        "FLT3 ITD with a low allelic ratio",
+        "FLT3 tyrosine kinase domain point mutation"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "abstract",
+        "text": "In both the primary analysis and an analysis in which data for patients who underwent transplantation were censored, the benefit of midostaurin was consistent across all FLT3 subtypes."
+      }
+    },
+    {
+      "id": "aml-ratify-severe-ae-2017",
+      "cohort": "aml-ratify",
+      "endpoint": "Severe adverse events",
+      "endpointType": "safety",
+      "population": "Newly diagnosed acute myeloid leukaemia with a FLT3 mutation in patients aged 18 to 59 years",
+      "groupBasis": "assigned-treatment",
+      "kind": "stated-comparison",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy"
+        },
+        {
+          "group": "Placebo plus chemotherapy"
+        }
+      ],
+      "direction": "The rate of severe adverse events was similar in the two groups",
+      "source": {
+        "section": "abstract",
+        "text": "The rate of severe adverse events was similar in the two groups."
+      }
+    }
+  ],
+  "37116523": [
+    {
+      "id": "aml-quantum-first-os-hr-2023",
+      "cohort": "aml-quantum-first",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed FLT3-ITD-positive acute myeloid leukaemia in patients aged 18 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Quizartinib plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 39.2,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 39·2 months (IQR 31·9-45·8), median overall survival was 31·9 months (95% CI 21·0-not estimable) for quizartinib versus 15·1 months (13·2-26·2) for placebo (hazard ratio 0·78, 95% CI 0·62-0·98, p=0·032)."
+      }
+    },
+    {
+      "id": "aml-quantum-first-os-median-2023",
+      "cohort": "aml-quantum-first",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed FLT3-ITD-positive acute myeloid leukaemia in patients aged 18 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Quizartinib plus chemotherapy",
+          "median": 31.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.0,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "median": 15.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.2,
+            "upper": 26.2
+          }
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 39·2 months (IQR 31·9-45·8), median overall survival was 31·9 months (95% CI 21·0-not estimable) for quizartinib versus 15·1 months (13·2-26·2) for placebo (hazard ratio 0·78, 95% CI 0·62-0·98, p=0·032)."
+      }
+    },
+    {
+      "id": "aml-quantum-first-grade3-ae-2023",
+      "cohort": "aml-quantum-first",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-ITD-positive acute myeloid leukaemia in patients aged 18 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Quizartinib plus chemotherapy",
+          "numerator": 244,
+          "denominator": 265
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 240,
+          "denominator": 268
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Similar proportions of patients in the quizartinib and placebo groups had at least one adverse event (264 [100%] of 265 in the quizartinib group and 265 [99%] of 268 in the placebo group) and one grade 3 or higher adverse event (244 [92%] of 265 in the quizartinib group and 240 [90%] of 268 in the placebo group)."
+      }
+    }
+  ],
+  "30024784": [
+    {
+      "id": "aml-cpx-351-os-hr-2018",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "CPX-351",
+      "referenceGroup": "Cytarabine plus daunorubicin (7+3)",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "CPX-351 significantly improved median overall survival versus 7+3 (9.56 v 5.95 months; hazard ratio, 0.69; 95% CI, 0.52 to 0.90; one-sided P = .003)."
+      }
+    },
+    {
+      "id": "aml-cpx-351-os-median-2018",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "CPX-351",
+          "median": 9.56
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "median": 5.95
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "CPX-351 significantly improved median overall survival versus 7+3 (9.56 v 5.95 months; hazard ratio, 0.69; 95% CI, 0.52 to 0.90; one-sided P = .003)."
+      }
+    },
+    {
+      "id": "aml-cpx-351-remission-2018",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Overall remission",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "After induction",
+      "groups": [
+        {
+          "group": "CPX-351",
+          "percent": 47.7
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "percent": 33.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall remission rate was also significantly higher with CPX-351 versus 7+3 (47.7% v 33.3%; two-sided P = .016)."
+      }
+    },
+    {
+      "id": "aml-cpx-351-early-mortality-30d-2018",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Mortality through day 30",
+      "endpointType": "safety",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Through day 30",
+      "groups": [
+        {
+          "group": "CPX-351",
+          "percent": 5.9
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "percent": 10.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.149,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Early mortality rates with CPX-351 and 7+3 were 5.9% and 10.6% (two-sided P = .149) through day 30 and 13.7% and 21.2% (two-sided P = .097) through day 60."
+      }
+    },
+    {
+      "id": "aml-cpx-351-early-mortality-60d-2018",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Mortality through day 60",
+      "endpointType": "safety",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Through day 60",
+      "groups": [
+        {
+          "group": "CPX-351",
+          "percent": 13.7
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "percent": 21.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.097,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Early mortality rates with CPX-351 and 7+3 were 5.9% and 10.6% (two-sided P = .149) through day 30 and 13.7% and 21.2% (two-sided P = .097) through day 60."
+      }
+    }
+  ],
+  "34171279": [
+    {
+      "id": "aml-cpx-351-os-hr-2021",
+      "cohort": "aml-cpx-351",
+      "supersedes": "aml-cpx-351-os-hr-2018",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "CPX-351",
+      "referenceGroup": "Cytarabine plus daunorubicin (7+3)",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.91
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 60·91 months (IQR 60·06-62·98) in the CPX-351 group and 59·93 months (59·73-60·50) in the 7+3 group, median overall survival was 9·33 months (95% CI 6·37-11·86) with CPX-351 and 5·95 months (4·99-7·75) with 7+3 (HR 0·70, 95% CI 0·55-0·91)."
+      }
+    },
+    {
+      "id": "aml-cpx-351-os-median-2021",
+      "cohort": "aml-cpx-351",
+      "supersedes": "aml-cpx-351-os-median-2018",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "CPX-351",
+          "median": 9.33,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.37,
+            "upper": 11.86
+          }
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "median": 5.95,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.99,
+            "upper": 7.75
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 60·91 months (IQR 60·06-62·98) in the CPX-351 group and 59·93 months (59·73-60·50) in the 7+3 group, median overall survival was 9·33 months (95% CI 6·37-11·86) with CPX-351 and 5·95 months (4·99-7·75) with 7+3 (HR 0·70, 95% CI 0·55-0·91)."
+      }
+    },
+    {
+      "id": "aml-cpx-351-os-5y-2021",
+      "cohort": "aml-cpx-351",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed high-risk or secondary acute myeloid leukaemia in patients aged 60 to 75 years",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "CPX-351",
+          "percent": 18,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12,
+            "upper": 25
+          }
+        },
+        {
+          "group": "Cytarabine plus daunorubicin (7+3)",
+          "percent": 8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4,
+            "upper": 13
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "5-year overall survival was 18% (95% CI 12-25%) in the CPX-351 group and 8% (4-13%) in the 7+3 group."
+      }
+    }
+  ],
+  "33369355": [
+    {
+      "id": "aml-quazar-os-median-2020",
+      "cohort": "aml-quazar",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Acute myeloid leukaemia in first remission after intensive chemotherapy, in patients aged 55 years or older who were not candidates for stem-cell transplantation",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Oral azacitidine (CC-486)",
+          "median": 24.7
+        },
+        {
+          "group": "Placebo",
+          "median": 14.8
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival from the time of randomization was significantly longer with CC-486 than with placebo (24.7 months and 14.8 months, respectively; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-quazar-rfs-median-2020",
+      "cohort": "aml-quazar",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "population": "Acute myeloid leukaemia in first remission after intensive chemotherapy, in patients aged 55 years or older who were not candidates for stem-cell transplantation",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Oral azacitidine (CC-486)",
+          "median": 10.2
+        },
+        {
+          "group": "Placebo",
+          "median": 4.8
+        }
+      ],
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median relapse-free survival was also significantly longer with CC-486 than with placebo (10.2 months and 4.8 months, respectively; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-quazar-neutropenia-2020",
+      "cohort": "aml-quazar",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "Acute myeloid leukaemia in first remission after intensive chemotherapy, in patients aged 55 years or older who were not candidates for stem-cell transplantation",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Oral azacitidine (CC-486)",
+          "percent": 41
+        },
+        {
+          "group": "Placebo",
+          "percent": 24
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Common grade 3 or 4 adverse events were neutropenia (in 41% of patients in the CC-486 group and 24% of patients in the placebo group) and thrombocytopenia (in 22% and 21%, respectively)."
+      }
+    }
+  ],
+  "31665578": [
+    {
+      "id": "aml-admiral-os-hr-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib",
+      "referenceGroup": "Salvage chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival in the gilteritinib group was significantly longer than that in the chemotherapy group (9.3 months vs. 5.6 months; hazard ratio for death, 0.64; 95% confidence interval [CI], 0.49 to 0.83; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-admiral-os-median-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Gilteritinib",
+          "median": 9.3
+        },
+        {
+          "group": "Salvage chemotherapy",
+          "median": 5.6
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival in the gilteritinib group was significantly longer than that in the chemotherapy group (9.3 months vs. 5.6 months; hazard ratio for death, 0.64; 95% confidence interval [CI], 0.49 to 0.83; P<0.001)."
+      }
+    },
+    {
+      "id": "aml-admiral-efs-hr-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib",
+      "referenceGroup": "Salvage chemotherapy",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.09
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Freedom from treatment failure (relapse or lack of remission) or death",
+      "source": {
+        "section": "abstract",
+        "text": "The median event-free survival was 2.8 months in the gilteritinib group and 0.7 months in the chemotherapy group (hazard ratio for treatment failure or death, 0.79; 95% CI, 0.58 to 1.09)."
+      }
+    },
+    {
+      "id": "aml-admiral-crh-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Complete remission with full or partial hematologic recovery",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Gilteritinib",
+          "percent": 34.0
+        },
+        {
+          "group": "Salvage chemotherapy",
+          "percent": 15.3
+        }
+      ],
+      "analysis": "co-primary",
+      "difference": {
+        "percentagePoints": 18.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 9.8,
+          "upper": 27.4
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The percentage of patients who had complete remission with full or partial hematologic recovery was 34.0% in the gilteritinib group and 15.3% in the chemotherapy group (risk difference, 18.6 percentage points; 95% CI, 9.8 to 27.4); the percentages with complete remission were 21.1% and 10.5%, respectively (risk difference, 10.6 percentage points; 95% CI, 2.8 to 18.4)."
+      }
+    },
+    {
+      "id": "aml-admiral-grade3-ae-adjusted-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Adverse events of grade 3 or higher, adjusted for therapy duration",
+      "endpointType": "safety",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "kind": "stated-comparison",
+      "groups": [
+        {
+          "group": "Gilteritinib"
+        },
+        {
+          "group": "Salvage chemotherapy"
+        }
+      ],
+      "direction": "Adverse events of grade 3 or higher and serious adverse events occurred less frequently in the gilteritinib group than in the chemotherapy group, in an analysis adjusted for therapy duration",
+      "source": {
+        "section": "abstract",
+        "text": "In an analysis that was adjusted for therapy duration, adverse events of grade 3 or higher and serious adverse events occurred less frequently in the gilteritinib group than in the chemotherapy group; the most common adverse events of grade 3 or higher in the gilteritinib group were febrile neutropenia (45.9%), anemia (40.7%), and thrombocytopenia (22.8%)."
+      }
+    },
+    {
+      "id": "aml-admiral-febrile-neutropenia-2019",
+      "cohort": "aml-admiral",
+      "endpoint": "Grade 3 or higher febrile neutropenia in the gilteritinib group",
+      "endpointType": "safety",
+      "population": "Relapsed or refractory FLT3-mutated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Gilteritinib",
+          "percent": 45.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In an analysis that was adjusted for therapy duration, adverse events of grade 3 or higher and serious adverse events occurred less frequently in the gilteritinib group than in the chemotherapy group; the most common adverse events of grade 3 or higher in the gilteritinib group were febrile neutropenia (45.9%), anemia (40.7%), and thrombocytopenia (22.8%)."
+      }
+    }
+  ],
+  "39121437": [
+    {
+      "id": "aml-augment-kmt2ar-crh-2025",
+      "cohort": "aml-augment-kmt2ar-efficacy",
+      "endpoint": "Complete remission or complete remission with partial hematologic recovery",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory acute leukaemia with a KMT2A rearrangement, in patients aged 30 days or older",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 22.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.7,
+            "upper": 35.8
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0036,
+        "relation": "equal"
+      },
+      "analysisSet": "evaluable",
+      "externalComparator": {
+        "description": "The null hypothesis of a complete remission or complete remission with partial hematologic recovery rate of 10%, assumed in the design",
+        "basis": "assumed-in-design",
+        "value": 10,
+        "unit": "percent",
+        "authorsConclusion": "better"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the efficacy-evaluable patients (n = 57), the CR + CRh rate was 22.8% (95% CI, 12.7 to 35.8), exceeding the null hypothesis of 10% ( P = .0036)."
+      }
+    },
+    {
+      "id": "aml-augment-kmt2ar-orr-2025",
+      "cohort": "aml-augment-kmt2ar-efficacy",
+      "endpoint": "Overall response rate",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory acute leukaemia with a KMT2A rearrangement, in patients aged 30 days or older",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 63.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49.3,
+            "upper": 75.6
+          }
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "abstract",
+        "text": "Overall response rate was 63.2% (95% CI, 49.3 to 75.6), with 15 of 22 patients (68.2%) having no detectable residual disease."
+      }
+    },
+    {
+      "id": "aml-augment-kmt2ar-mrd-2025",
+      "cohort": "aml-augment-kmt2ar-efficacy",
+      "endpoint": "No detectable residual disease among responders",
+      "endpointType": "biomarker",
+      "population": "Relapsed or refractory acute leukaemia with a KMT2A rearrangement, in patients aged 30 days or older",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "numerator": 15,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall response rate was 63.2% (95% CI, 49.3 to 75.6), with 15 of 22 patients (68.2%) having no detectable residual disease."
+      }
+    },
+    {
+      "id": "aml-augment-kmt2ar-differentiation-syndrome-2025",
+      "cohort": "aml-augment-kmt2ar-treated",
+      "endpoint": "Grade 3 or higher differentiation syndrome",
+      "endpointType": "safety",
+      "population": "Relapsed or refractory acute leukaemia with a KMT2A rearrangement, in patients aged 30 days or older",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 16.0
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade ≥3 adverse events included febrile neutropenia (37.2%), differentiation syndrome (16.0%), and QTc prolongation (13.8%)."
+      }
+    },
+    {
+      "id": "aml-augment-kmt2ar-qtc-2025",
+      "cohort": "aml-augment-kmt2ar-treated",
+      "endpoint": "Grade 3 or higher QTc prolongation",
+      "endpointType": "safety",
+      "population": "Relapsed or refractory acute leukaemia with a KMT2A rearrangement, in patients aged 30 days or older",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 13.8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade ≥3 adverse events included febrile neutropenia (37.2%), differentiation syndrome (16.0%), and QTc prolongation (13.8%)."
+      }
+    }
+  ],
+  "40332046": [
+    {
+      "id": "aml-augment-npm1-crh-2025",
+      "cohort": "aml-augment-npm1-efficacy",
+      "endpoint": "Complete remission or complete remission with partial hematologic recovery",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory NPM1-mutated acute myeloid leukaemia",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 23.4
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0014,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "abstract",
+        "text": "The CR + CRh rate was 23.4% (1-sided P = .0014); the ORR was 46.9%."
+      }
+    },
+    {
+      "id": "aml-augment-npm1-orr-2025",
+      "cohort": "aml-augment-npm1-efficacy",
+      "endpoint": "Overall response rate",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory NPM1-mutated acute myeloid leukaemia",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "percent": 46.9
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "abstract",
+        "text": "The CR + CRh rate was 23.4% (1-sided P = .0014); the ORR was 46.9%."
+      }
+    },
+    {
+      "id": "aml-augment-npm1-duration-2025",
+      "cohort": "aml-augment-npm1-efficacy",
+      "endpoint": "Duration of complete remission or complete remission with partial hematologic recovery",
+      "endpointType": "clinical",
+      "population": "Relapsed or refractory NPM1-mutated acute myeloid leukaemia",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "median": 4.7
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median duration of CR + CRh was 4.7 months."
+      }
+    },
+    {
+      "id": "aml-augment-npm1-discontinuation-2025",
+      "cohort": "aml-augment-npm1-treated",
+      "endpoint": "Discontinuation for treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Relapsed or refractory NPM1-mutated acute myeloid leukaemia",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Revumenib",
+          "numerator": 4,
+          "percent": 4.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events led to treatment discontinuation in 4 patients (4.8%)."
+      }
+    }
+  ],
+  "42685316": [
+    {
+      "id": "aml-paradigm-efs-hr-2026",
+      "cohort": "aml-paradigm",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in adults eligible for induction chemotherapy, excluding core binding factor fusions, FLT3 mutations and, below age 60, NPM1 mutations",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Azacitidine plus venetoclax",
+      "referenceGroup": "Induction chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.9,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 21.9 months, the median event-free survival was 14.5 months (95% confidence interval [CI], 10.4 to 24.4) in the azacitidine-venetoclax group, as compared with 6.2 months (95% CI, 4.1 to 10.1) in the induction chemotherapy group, corresponding to a hazard ratio for event or death of 0.57 (95% CI, 0.39 to 0.84; P = 0.002 by the stratified log-rank test)."
+      },
+      "context": {
+        "text": "A total of 172 patients underwent randomization, with 86 patients assigned to each group. The median age of the patients was 64 years. A total of 72% of the patients had adverse-risk disease according to the European LeukemiaNet 2022 classification."
+      }
+    },
+    {
+      "id": "aml-paradigm-efs-median-2026",
+      "cohort": "aml-paradigm",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Previously untreated acute myeloid leukaemia in adults eligible for induction chemotherapy, excluding core binding factor fusions, FLT3 mutations and, below age 60, NPM1 mutations",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "median": 14.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.4,
+            "upper": 24.4
+          }
+        },
+        {
+          "group": "Induction chemotherapy",
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 10.1
+          }
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 21.9 months, the median event-free survival was 14.5 months (95% confidence interval [CI], 10.4 to 24.4) in the azacitidine-venetoclax group, as compared with 6.2 months (95% CI, 4.1 to 10.1) in the induction chemotherapy group, corresponding to a hazard ratio for event or death of 0.57 (95% CI, 0.39 to 0.84; P = 0.002 by the stratified log-rank test)."
+      },
+      "context": {
+        "text": "A total of 172 patients underwent randomization, with 86 patients assigned to each group. The median age of the patients was 64 years. A total of 72% of the patients had adverse-risk disease according to the European LeukemiaNet 2022 classification."
+      }
+    },
+    {
+      "id": "aml-paradigm-infection-2026",
+      "cohort": "aml-paradigm",
+      "endpoint": "Grade 3 or higher infection",
+      "endpointType": "safety",
+      "population": "Previously untreated acute myeloid leukaemia in adults eligible for induction chemotherapy, excluding core binding factor fusions, FLT3 mutations and, below age 60, NPM1 mutations",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 28,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19,
+            "upper": 39
+          }
+        },
+        {
+          "group": "Induction chemotherapy",
+          "percent": 41,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 52
+          }
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Infection of grade 3 or higher occurred in 28% of the patients (95% CI, 19 to 39) receiving azacitidine-venetoclax and in 41% of those (95% CI, 30 to 52) receiving induction chemotherapy; hemorrhage of grade 3 or higher occurred in 2% (95% CI, 0.3 to 8) and 12% (95% CI, 6 to 20), respectively."
+      }
+    },
+    {
+      "id": "aml-paradigm-hemorrhage-2026",
+      "cohort": "aml-paradigm",
+      "endpoint": "Grade 3 or higher hemorrhage",
+      "endpointType": "safety",
+      "population": "Previously untreated acute myeloid leukaemia in adults eligible for induction chemotherapy, excluding core binding factor fusions, FLT3 mutations and, below age 60, NPM1 mutations",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Azacitidine plus venetoclax",
+          "percent": 2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 8
+          }
+        },
+        {
+          "group": "Induction chemotherapy",
+          "percent": 12,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 20
+          }
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Infection of grade 3 or higher occurred in 28% of the patients (95% CI, 19 to 39) receiving azacitidine-venetoclax and in 41% of those (95% CI, 30 to 52) receiving induction chemotherapy; hemorrhage of grade 3 or higher occurred in 2% (95% CI, 0.3 to 8) and 12% (95% CI, 6 to 20), respectively."
+      }
+    }
+  ]
+}

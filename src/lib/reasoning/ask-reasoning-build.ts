@@ -1,11 +1,11 @@
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
-import { interventionDrugs } from "./intervention";
+import { interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
 import {
   OTHER_CANCER, normalise, preparedTerms, scanTerms, tokensOf,
-  type ReasoningAskIndex, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm, type ReasoningTrialOutcome,
+  type ReasoningAskIndex, type ReasoningAskManifest, type ReasoningAskShard, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm, type ReasoningTrialOutcome,
 } from "../ask-reasoning";
 
 /**
@@ -35,6 +35,69 @@ const SHOWN_KINDS = new Set<Claim["kind"]>(["effect", "absence", "safety", "rate
 const cap = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…`);
 const unique = <T,>(xs: readonly T[]): T[] => [...new Set(xs)];
 const sortedKey = (xs: readonly string[]) => unique(xs).sort().join("+");
+
+/**
+ * Procedures, radiotherapy schedules, monitoring strategies and biomarkers a question can be about without naming a drug
+ * or a trial. Each topic is an id and the phrases a question or a claim says it with (normalised as the matcher
+ * normalises them: lower case, a hyphen is a space). A phrase that names two topics is dropped, never guessed.
+ *
+ * A claim's topics are these phrases found in its statement, plus its interventions that are not drugs (a mastectomy, a
+ * course of radiotherapy, a ctDNA-guided strategy): an intervention this table does not cover becomes a topic of its own,
+ * spelled out from its id. Nothing here names a cancer; the cancers of a topic are the cancers of the claims that carry it.
+ */
+export const TOPICS: ReadonlyArray<readonly [id: string, phrases: readonly string[]]> = [
+  ["nipple-sparing-mastectomy", ["nipple sparing mastectomy", "nipple sparing", "nipple preserving mastectomy", "nipple preservation", "nipple areola sparing mastectomy", "nsm"]],
+  ["skin-sparing-mastectomy", ["skin sparing mastectomy", "skin sparing"]],
+  ["contralateral-prophylactic-mastectomy", ["contralateral prophylactic mastectomy", "contralateral mastectomy", "contralateral surgery", "bilateral mastectomy", "prophylactic mastectomy", "risk reducing mastectomy", "cpm"]],
+  ["mastectomy", ["mastectomy", "total mastectomy", "simple mastectomy"]],
+  ["breast-conservation", ["breast conservation", "breast conserving surgery", "breast conserving therapy", "breast conserving", "lumpectomy", "partial mastectomy", "wide local excision"]],
+  ["breast-reconstruction", ["breast reconstruction", "implant reconstruction", "immediate reconstruction", "implant based reconstruction"]],
+  ["sentinel-node-biopsy", ["sentinel node biopsy", "sentinel lymph node biopsy", "sentinel biopsy", "sentinel lymph node", "sentinel node", "slnb"]],
+  ["axillary-dissection", ["axillary dissection", "axillary lymph node dissection", "axillary node dissection", "axillary clearance", "axillary node clearance", "axillary surgery", "completion axillary dissection", "alnd"]],
+  ["targeted-axillary-dissection", ["targeted axillary dissection", "targeted axillary"]],
+  ["axillary-radiotherapy", ["axillary radiotherapy", "axillary radiation", "axillary irradiation"]],
+  ["postmastectomy-radiotherapy", ["postmastectomy radiotherapy", "post mastectomy radiotherapy", "postmastectomy radiation", "post mastectomy radiation", "postmastectomy irradiation", "radiotherapy after mastectomy", "radiation after mastectomy", "chest wall radiotherapy", "chest wall radiation", "chest wall irradiation", "pmrt"]],
+  ["regional-nodal-irradiation", ["regional nodal irradiation", "regional node irradiation", "regional nodal radiotherapy", "regional nodal radiation", "nodal irradiation", "regional radiotherapy", "regional irradiation", "regional radiation", "internal mammary irradiation", "rni"]],
+  ["tumour-bed-boost", ["tumour bed boost", "tumor bed boost", "radiotherapy boost", "radiation boost", "boost radiotherapy", "boost radiation", "boost dose", "boost to the tumour bed", "boost to the tumor bed", "lumpectomy cavity boost", "boost"]],
+  ["hypofractionated-radiotherapy", ["five fractions", "5 fractions", "five fraction", "hypofractionated", "hypofractionation", "ultra hypofractionated", "ultra hypofractionation", "fractionation"]],
+  ["whole-breast-irradiation", ["whole breast irradiation", "whole breast radiotherapy", "whole breast radiation", "breast irradiation", "wbi"]],
+  ["partial-breast-irradiation", ["partial breast irradiation", "partial breast radiotherapy", "accelerated partial breast", "apbi"]],
+  ["ctdna", ["ctdna", "circulating tumour dna", "circulating tumor dna", "cell free dna", "cfdna", "molecular relapse", "liquid biopsy"]],
+  ["minimal-residual-disease", ["minimal residual disease", "mrd"]],
+  ["intensive-surveillance", ["intensive surveillance", "intensive imaging", "intensive follow up", "intensive monitoring", "intensive systemic surveillance", "surveillance imaging", "imaging surveillance", "follow up imaging", "surveillance mri", "breast mri surveillance", "surveillance mammography", "mammography surveillance"]],
+  ["active-surveillance", ["active surveillance", "watchful waiting", "expectant management"]],
+  ["ovarian-suppression", ["ovarian suppression", "ovarian function suppression", "ovarian protection", "ovarian function", "ovarian failure", "premature ovarian insufficiency", "gnrh agonist", "gnrha"]],
+  ["fertility-preservation", ["fertility preservation", "fertility", "oocyte cryopreservation", "embryo cryopreservation", "cryopreservation"]],
+  ["pregnancy-after-cancer", ["pregnancy", "pregnant", "become pregnant", "conceive", "conception", "breastfeeding"]],
+  ["endocrine-interruption", ["interrupt endocrine therapy", "interrupting endocrine therapy", "interruption of endocrine therapy", "pause endocrine therapy", "pausing endocrine therapy", "endocrine interruption", "temporary interruption"]],
+  ["car-t", ["car t", "car t cell", "car t cells", "car t cell therapy", "chimeric antigen receptor"]],
+  ["autologous-transplant", ["autologous transplant", "autologous transplantation", "autologous stem cell transplant", "autologous stem cell transplantation", "autologous stem cell", "asct"]],
+  ["radical-prostatectomy", ["radical prostatectomy", "prostatectomy"]],
+  ["salvage-radiotherapy", ["salvage radiotherapy", "salvage radiation"]],
+  ["radical-cystectomy", ["radical cystectomy", "cystectomy", "bladder preservation", "bladder sparing", "trimodality therapy"]],
+  ["watch-and-wait", ["watch and wait", "organ preservation", "non operative management"]],
+  ["total-neoadjuvant-therapy", ["total neoadjuvant therapy", "total neoadjuvant treatment", "short course radiotherapy", "short course radiation"]],
+  ["cholecystectomy", ["cholecystectomy", "radical cholecystectomy", "gallbladder removal"]],
+  ["lobectomy", ["lobectomy", "segmentectomy", "sublobar resection", "wedge resection"]],
+  ["nephrectomy", ["cytoreductive nephrectomy", "nephrectomy"]],
+  ["cytoreductive-surgery", ["cytoreductive surgery", "interval debulking", "debulking surgery", "debulking", "hipec"]],
+  ["tumour-treating-fields", ["tumour treating fields", "tumor treating fields", "ttfields"]],
+  ["stereotactic-radiotherapy", ["stereotactic body radiotherapy", "stereotactic radiotherapy", "stereotactic radiosurgery", "stereotactic radiation", "sbrt"]],
+  ["mohs-surgery", ["mohs surgery", "mohs micrographic surgery", "mohs", "curettage"]],
+  ["extent-of-resection", ["extent of resection", "gross total resection", "re resection", "repeat resection", "reoperation"]],
+  ["completion-lymph-node-dissection", ["completion lymph node dissection", "completion dissection"]],
+];
+
+/** Interventions that are not procedures or schedules; they never become a topic of their own. */
+const NOT_A_TOPIC = /chemotherapy|systemic-therapy|endocrine-therapy|immunotherapy/;
+const spelled = (id: string) => id.replace(/-/g, " ");
+
+/** Lookup rows for the topics: one row per phrase, a phrase that names two topics dropped. */
+export function topicTermRows(extra: ReadonlyArray<readonly [string, readonly string[]]> = []): ReasoningTerm[] {
+  const owner = new Map<string, Set<string>>();
+  for (const [id, phrases] of [...TOPICS, ...extra]) for (const ph of phrases) { const n = normalise(ph); (owner.get(n) ?? owner.set(n, new Set()).get(n)!).add(id); }
+  return [...owner].filter(([, ids]) => ids.size === 1).map(([n, ids]): ReasoningTerm => [n, "topic", [...ids][0]]);
+}
 
 /** Phrases a record is called by: its name, aliases, brand, code and the curated Ask aliases, each with a parenthetical abbreviation split out. */
 function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
@@ -189,6 +252,23 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     return s;
   };
 
+  // Topics: the table's, and every intervention that is not a drug and that the table does not cover, spelled out from its id.
+  const nonDrug = (xs: readonly InterventionItem[]) => xs.filter((x) => interventionKind(x) !== "drug");
+  const seedPrepared = preparedTerms(topicTermRows());
+  const ownTopics = new Map<string, [string, string[]]>();
+  for (const c of claimsIn) for (const x of nonDrug([...c.intervention, ...c.comparator])) {
+    const id = typeof x === "string" ? x : x.id;
+    if (NOT_A_TOPIC.test(id) || ownTopics.has(id) || scanTerms(tokensOf(spelled(id)), seedPrepared).length) continue;
+    const phrase = normalise(spelled(id));
+    if (phrase.split(" ").length >= 2) ownTopics.set(id, [id, [phrase]]);
+  }
+  const topicRows = topicTermRows([...ownTopics.values()]);
+  const topicPrepared = preparedTerms(topicRows);
+  const topicsOf = (c: Claim): string[] => unique([
+    ...scanTerms(tokensOf(c.statement), topicPrepared).map((h) => h.id),
+    ...nonDrug([...c.intervention, ...c.comparator]).flatMap((x) => scanTerms(tokensOf(spelled(typeof x === "string" ? x : x.id)), topicPrepared).map((h) => h.id)),
+  ]).sort();
+
   const claims: ReasoningClaim[] = claimsIn.map((c) => {
     const grade = g.gradeClaim(c.id);
     const standing = g.standing(c.id);
@@ -202,6 +282,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     const direct = trialsOfLines(c);
     const trials = unique(direct.length ? direct : g.premisesOf(c.id).flatMap((p) => trialsOfLines(g.claims.get(p)!)));
     const endpoints = unique([...(c.outcome ? [c.outcome.endpoint] : []), ...lines.map((l) => g.bindings.get(l.result!)?.endpoint).filter((e): e is NonNullable<typeof e> => !!e)]);
+    const topics = topicsOf(c);
     const given = interventionDrugs(c.intervention);
     const openQuestions = [...(optionUncertainties.get(c.id) ?? [])].filter((id) => {
       const u = g.claims.get(id);
@@ -216,7 +297,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     });
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
-      drugs, ...(core.length < drugs.length ? { core } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
+      drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
       downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({ domain: e.domain, steps: e.steps, reason: cap(e.reason, 200), ...(e.status ? { status: e.status } : {}) })),
       openDefeaters: unique(defeaters.map((d) => d.id)).map((id) => ({ id, statement: cap(defeaters.find((d) => d.id === id)!.statement, 260) })),
       openDoubts: standing.own.open + standing.inherited.open,
@@ -322,7 +403,12 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
 
   // A phrase that names a drug, a cancer or a class is never also a trial: "bevacizumab" and "NSCLC" turn up among trial aliases.
   const taken = new Set([...drugTerms, ...cancerTerms, ...classTerms].map((t) => t[0]));
-  const terms = [...drugTerms, ...cancerTerms, ...classTerms, ...trialTerms.filter((t) => !taken.has(t[0]))].sort((u, v) => u[0].localeCompare(v[0]) || u[1].localeCompare(v[1]));
+  // A topic is kept only when a claim carries it: a question about a topic the graph says nothing about gets no card.
+  const carried = new Set(claims.flatMap((c) => c.topics ?? []));
+  const topicTerms = topicRows.filter((t) => carried.has(t[2]));
+  const topicCancers: Record<string, string[]> = {};
+  for (const id of [...carried].sort()) topicCancers[id] = unique(claims.filter((c) => c.topics?.includes(id)).map((c) => c.cancer)).sort();
+  const terms = [...drugTerms, ...cancerTerms, ...classTerms, ...topicTerms, ...trialTerms.filter((t) => !taken.has(t[0]))].sort((u, v) => u[0].localeCompare(v[0]) || u[1].localeCompare(v[1]));
 
   /* ---------------------------------------------------------------- names, supersessions */
   const names: Record<string, string> = {};
@@ -353,5 +439,51 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     names[trial] ??= displayName(entity(trial), trial);
   }
 
-  return { version: 1, terms, names, classes, claims, comparisons, supersessions, outcomes };
+  return { version: 1, terms, names, classes, topicCancers, claims, comparisons, supersessions, outcomes };
+}
+
+/**
+ * The index cut by cancer: a manifest of the lookup terms and the map to the shards, and one shard per cancer with its
+ * claims, the comparisons of its decision models and what they cite. `mergeReasoningShards` puts them back together, and
+ * the result is the index this was cut from; the file names are the cancer ids.
+ */
+export function splitReasoningIndex(index: ReasoningAskIndex): { manifest: ReasoningAskManifest; shards: Record<string, ReasoningAskShard> } {
+  const cancers = unique([...index.claims.map((c) => c.cancer), ...index.comparisons.map((c) => c.cancer)]).sort();
+  const shards: Record<string, ReasoningAskShard> = {};
+  const used = new Set<string>();
+  const heads = new Map(index.supersessions.map((s) => [s.headResultId, s]));
+  for (const cancer of cancers) {
+    const claims = index.claims.filter((c) => c.cancer === cancer);
+    const comparisons = index.comparisons.filter((c) => c.cancer === cancer);
+    const trials = unique(claims.flatMap((c) => c.trials));
+    const ids = unique([
+      ...claims.flatMap((c) => [c.cancer, ...c.drugs, ...c.trials]),
+      ...comparisons.flatMap((c) => [c.modelId, c.cancer, ...c.drugsA, ...c.drugsB]),
+      ...trials,
+    ]);
+    const names: Record<string, string> = {};
+    for (const id of ids) if (index.names[id] !== undefined) { names[id] = index.names[id]; used.add(id); }
+    shards[cancer] = {
+      version: 1, cancer, claims, comparisons,
+      supersessions: unique(claims.flatMap((c) => c.heads)).map((h) => heads.get(h)).filter((s): s is ReasoningSupersession => !!s).sort((u, v) => u.headResultId.localeCompare(v.headResultId)),
+      outcomes: Object.fromEntries(trials.filter((t) => index.outcomes?.[t]).sort().map((t) => [t, index.outcomes![t]])),
+      names,
+    };
+  }
+  // Names no shard carries (and names of ids a supersession or an outcome added) stay with the manifest.
+  const leftover: Record<string, string> = {};
+  for (const [id, n] of Object.entries(index.names)) if (!used.has(id)) leftover[id] = n;
+  const fileOf = (cancer: string) => `${cancer.replace(/[^a-z0-9-]/gi, "-")}.json`;
+  const manifest: ReasoningAskManifest = {
+    version: 1, ...(index.built ? { built: index.built } : {}), terms: index.terms, classes: index.classes,
+    ...(index.topicCancers ? { topicCancers: index.topicCancers } : {}), names: leftover,
+    modelOrder: unique(index.comparisons.map((c) => c.modelId)),
+    shards: Object.fromEntries(cancers.map((cancer) => [cancer, {
+      file: fileOf(cancer), claims: shards[cancer].claims.length, comparisons: shards[cancer].comparisons.length,
+      drugs: unique([...shards[cancer].claims.flatMap((c) => c.drugs), ...shards[cancer].comparisons.flatMap((c) => [...c.drugsA, ...c.drugsB])]).sort(),
+      trials: unique(shards[cancer].claims.flatMap((c) => c.trials)).sort(),
+      topics: unique(shards[cancer].claims.flatMap((c) => c.topics ?? [])).sort(),
+    }])),
+  };
+  return { manifest, shards };
 }

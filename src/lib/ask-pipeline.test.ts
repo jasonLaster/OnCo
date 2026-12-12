@@ -49,3 +49,26 @@ describe("the latest data cut beside a trial's answer", () => {
     }
   });
 });
+
+describe("a procedure or a biomarker asked about with no drug and no trial named", () => {
+  it("attaches the card beside an answer that is otherwise unchanged", async () => {
+    for (const [q, claim] of [
+      ["Does contralateral prophylactic mastectomy reduce breast cancer mortality?", "mst-mortality"],
+      ["Does positive ctDNA after treatment predict recurrence in residual TNBC?", "residual-ctdna-prognosis"],
+    ] as const) {
+      const [plain, r] = await both(q);
+      expect(r.reasoning?.claims.map((c) => c.id), q).toContain(claim);
+      expect(r.reasoning?.matched.topics?.length, q).toBeGreaterThan(0);
+      expect(r.sentences, q).toEqual(plain.sentences);
+      expect(r.sources, q).toEqual(plain.sources);
+      expect(r.confidence, q).toBe(plain.confidence);
+    }
+  });
+
+  it("adds nothing to a question about how the thing is done", async () => {
+    for (const q of ["How is a surgical bra fitted after mastectomy?", "How is plasma separated for a ctDNA assay?", "How is a mammogram performed after lumpectomy?"]) {
+      const [, r] = await both(q);
+      expect("reasoning" in r, q).toBe(false);
+    }
+  });
+});

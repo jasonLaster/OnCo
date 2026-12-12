@@ -6,25 +6,25 @@ import { traceLineage, walkLineage } from "./lineage";
 import { corpusLineageContext } from "./lineage-export";
 import { SituationSchema, validateSituationScope } from "./situation";
 
-// Measured after Wave 7F (28 slices, 29 models, Perioperative TNBC). Raise affected floors with each improvement.
+// Measured after Wave 9C (Ask Reasoning v2 + Wave 7F Perioperative TNBC: 68.32% overall, 91.11% Ask).
 // Keep the individual checks too, so a win cannot pay for a regression.
 // In declaration order, 1 means required, 0 means still open at baseline.
 const baseline = [
   // decision    claims            lineage           Ask
-  ["11111111", "1111111101101",  "11111110110111", "101"], // Q1
+  ["11111111", "1111111101101",  "11111110110111", "111"], // Q1
   ["10000",    "11110000",       "111110000",      "111"], // Q2
   ["11110",    "1111111",        "11110",          "111"], // Q3
   ["111",      "11",             "11",             "111"], // Q4 (100% strict pass!)
   ["00",       "11101000011",    "11101000011",    "101"], // Q5
-  ["00",       "1000000",        "1100001000",     "011"], // Q6
-  ["111",      "10000111001001", "0000111001001",  "001"], // Q7
-  ["1101",     "111111011001",   "1111011001",     "001"], // Q8
-  ["1100",     "01000011111",    "0100001111111",  "101"], // Q9
-  ["100",      "00111111",       "001111110",      "101"], // Q10
-  ["11111",    "11111100010010", "1111000100100",  "001"], // Q11
+  ["00",       "1000000",        "1100001000",     "111"], // Q6
+  ["111",      "10000111001001", "0000111001001",  "111"], // Q7
+  ["1101",     "111111011001",   "1111011001",     "111"], // Q8
+  ["1100",     "01000011111",    "0100001111111",  "111"], // Q9
+  ["100",      "00111111",       "001111110",      "111"], // Q10
+  ["11111",    "11111100010010", "1111000100100",  "101"], // Q11
   ["000",      "1111",           "11111",          "111"], // Q12
   ["111",      "110101000",      "1101010000",     "101"], // Q13
-  ["10",       "1001001",        "1001001",        "001"], // Q14
+  ["10",       "1001001",        "1001001",        "111"], // Q14
   ["10",       "01110001",       "0111001",        "011"], // Q15
 ];
 
@@ -67,7 +67,7 @@ describe("Real-world clinical questions", () => {
       expect(r.passed).toBe(r.score === 1);
     }
     expect(report.score).toBe(report.results.reduce((sum, r) => sum + r.score, 0) / 15);
-    expect(report.score).toBeGreaterThanOrEqual(0.62);
+    expect(report.score).toBeGreaterThanOrEqual(0.68);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 15);
     expect(report.newDefects).toEqual([]);
   });

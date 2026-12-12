@@ -23,6 +23,15 @@
     "levelPercent": 95,
     "lower": 0.51,
     "upper": 0.75
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Stratified log-rank test"
+   },
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "The log-rank test, with stratification according to prior treatment status and region, was used to compare independently assessed progression-free survival between the two groups."
    }
   }
  ],
@@ -50,7 +59,8 @@
     "levelPercent": 95,
     "lower": 0.52,
     "upper": 0.84
-   }
+   },
+   "supersedes": "cleopatra-os-hr-interim-2012"
   }
  ],
  "32171426": [

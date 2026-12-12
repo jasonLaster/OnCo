@@ -71,6 +71,16 @@
    "source": {
     "section": "abstract",
     "text": "Median progression-free survival was significantly longer in the olaparib group than in the standard-therapy group (7.0 months vs. 4.2 months; hazard ratio for disease progression or death, 0.58; 95% confidence interval, 0.43 to 0.80; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Assessed by blinded independent central review",
+   "nAnalysed": 302,
+   "context": {
+    "text": "Of the 302 patients who underwent randomization, 205 were assigned to receive olaparib and 97 were assigned to receive standard therapy."
    }
   }
  ],
@@ -129,7 +139,7 @@
   {
    "id": "mtnbc-embraca-pfs",
    "cohort": "mtnbc-embraca",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -147,6 +157,15 @@
    "source": {
     "section": "abstract",
     "text": "Median progression-free survival was significantly longer in the talazoparib group than in the standard-therapy group (8.6 months vs. 5.6 months; hazard ratio for disease progression or death, 0.54; 95% confidence interval [CI], 0.41 to 0.71; P<0.001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Radiographic progression-free survival by blinded independent central review",
+   "context": {
+    "text": "Progression-free survival was defined as time from randomization to the date of first documented radiographic progression per RECIST criteria or the date of death from any cause, whichever occurred first."
    }
   }
  ],
@@ -172,7 +191,8 @@
    "source": {
     "section": "abstract",
     "text": "HR for OS with talazoparib versus chemotherapy was 0.848 (95% CI 0.670-1.073; P = 0.17); median (95% CI) 19.3 months (16.6-22.5 months) versus 19.5 months (17.4-22.4 months)."
-   }
+   },
+   "supersedes": "embraca-os-hr-interim-2018"
   }
  ],
  "41062831": [

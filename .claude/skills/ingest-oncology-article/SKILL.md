@@ -51,3 +51,23 @@ thing it can ship.
 - Two endpoints in one result must be two results.
 - Cohort ids are unique across every slice.
 - Never resolve contributor changes by union; read each hunk.
+
+## Traps from the second backfill (wave 8)
+
+- The gate is `scripts/reasoning/check-results.ts`, not `scripts/check-results.ts`. Give it no argument to check the whole corpus.
+- Raise a thin legacy result in place (ids, cohort, `hypothesisTest`, `analysis`, `timeOrigin`) before adding a result for the
+  same quantity: the audit picks an already wired result first, so a duplicate leaves the score where it was.
+- `timeOrigin: "not-stated"` counts as missing in the typing score. An abstract that gives no clock cannot earn that item; do
+  not add many timed abstract-only results hoping to raise it, they can lower it.
+- An `adverse-event-table` takes no `id` and no `cohort`; Zod rejects both.
+- `supersedes` goes on the LATER result and names the earlier result's id. It is needed only when two papers of one trial
+  report the same endpoint family; a subgroup paper reads as another data cut, a ceiling the audit cannot tell apart.
+- `interaction-untested` is not an applicability key. The lint may advise it; do not write it. A note for a gap the lint did
+  not compute (a `clinicalStage` note on a trial that does not need one) is a "stale note" and fails.
+- A claim statement may print a number only if a cited result carries it, sign included: a result quoting "−5.4" does not
+  carry "5.4". Quote the figure as the source writes it, and keep trial names free of loose numbers ("ACCORD 11").
+- Register a new backfill file in `src/data/paper-results.ts` (the `batches` array) and in `extend()` in
+  `src/data/reasoning/index.ts`; the `SliceAddition` of each slice merges with the first backfill's.
+- A PMC author manuscript can differ from the abstract (a 99.5% interval against a 95% one, 6.5 against 6.9 months). Keep both
+  and mark the later one with `sourceConflict`; never choose silently.
+- Verify every `source.text` against the fetched abstract or full text with a script before writing the file, not after.

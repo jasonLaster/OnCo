@@ -82,14 +82,34 @@ const detected = breast({ ...rd, ctdna: ["detected"] });
 const primary = breast({ ...neo, phase: ["adjuvant-after-primary-surgery"] });
 const hr = breast({ ...primary, receptorStatus: ["hr-positive-her2-negative"] });
 const planning = breast({ clinicalStage: ["II"], receptorStatus: ["triple-negative"], germlineBrca: ["pathogenic-variant"],
-  breastProcedure: ["planning"], conservationWithRt: ["feasible"] });
+  ageBand: ["under-70"], breastProcedure: ["planning"], conservationWithRt: ["feasible"] });
 const local = breast({ clinicalStage: ["II"], breastProcedure: ["planning"], conservationWithRt: ["feasible"] });
-const axilla = breast({ ...rd, breastProcedure: ["mastectomy"], axillaryFinding: ["clinically-negative"] });
-const cleared = breast({ ...axilla, residualNodes: ["ypn0"] });
-const involved = breast({ ...rd, breastProcedure: ["mastectomy"], residualNodes: ["ypn-positive"] });
-const conserved = breast({ ...primary, breastProcedure: ["conservation"], breastRtOmission: ["outside-ng101"] });
+const nsmLocal = breast({ ...local, phase: ["adjuvant-after-primary-surgery"], mastectomyType: ["nipple-sparing"], nippleMargin: ["negative"], tumourToNippleDistance: ["1-to-2cm"] });
+const nsmPostNeo = breast({ ...rd, mastectomyType: ["nipple-sparing"], nippleMargin: ["negative"], tumourToNippleDistance: ["1-to-2cm"] });
+const multiLocal = breast({ ...local, mastectomyType: ["breast-conserving"], breastFocality: ["multifocal-multicentric"] });
+const axilla = breast({ ...rd, breastProcedure: ["planning"], axillaryFinding: ["clinically-negative"],
+  baselineNodalStatus: ["cN1"], postNeoadjuvantClinicalNodes: ["ycN0"], axillaryStagingMethod: ["targeted-axillary-dissection"] });
+const axillaItc = breast({ ...axilla, postNeoadjuvantPathNodes: ["ypN-itc"] });
+const cleared = breast({ ...rd, breastProcedure: ["mastectomy"], axillaryFinding: ["clinically-negative"], residualNodes: ["ypn0"],
+  baselineNodalStatus: ["cN1"], postNeoadjuvantClinicalNodes: ["ycN0"], postNeoadjuvantPathNodes: ["ypN0"],
+  axillaryStagingMethod: ["slnb-3plus-dual-tracer"], breastB51Criteria: ["meets"] });
+const involved = breast({ ...rd, breastProcedure: ["mastectomy"], residualNodes: ["ypn-positive"],
+  baselineNodalStatus: ["cN1"], postNeoadjuvantClinicalNodes: ["ycN0"], postNeoadjuvantPathNodes: ["ypN-macro"],
+  axillaryStagingMethod: ["targeted-axillary-dissection"] });
+const upfrontN0 = breast({ ...primary, breastProcedure: ["conservation"], baselineNodalStatus: ["cN0"], axillaryFinding: ["sentinel-1-2-macro"] });
+const upfrontMastectomy = breast({ ...primary, breastProcedure: ["mastectomy"], axillaryNodes: ["1-3"], axillaryStagingMethod: ["alnd"], breastSupremoRisk: ["intermediate"] });
+const upfrontConserved = breast({ ...primary, breastProcedure: ["conservation"], axillaryNodes: ["1-3"] });
+const conserved = breast({ ...primary, breastProcedure: ["conservation"], breastRtOmission: ["outside-ng101"], breastRtField: ["whole-breast"] });
+const conservedConv = breast({ ...conserved, breastRtSchedule: ["conventional-25f"] });
+const conservedMod = breast({ ...conserved, breastRtSchedule: ["moderate-hypofractionated-15f"] });
+const conserved5f = breast({ ...conserved, breastRtSchedule: ["ultra-hypofractionated-5f"] });
+const conservedNodal = breast({ ...conserved, breastRtField: ["regional-nodal"] });
+const reconMastectomy = breast({ ...primary, breastProcedure: ["mastectomy"], breastRtField: ["chest-wall-pmrt"], breastReconstruction: ["implant"] });
 const luminal = breast({ ...hr, clinicalStage: ["I"], breastProcedure: ["conservation"], breastRtOmission: ["meets-ng101"],
-  axillaryNodes: ["none"], histologicGrade: ["1"] });
+  breastRtField: ["whole-breast"], hormoneReceptor: ["positive"], ageBand: ["70-or-older"], axillaryNodes: ["none"], histologicGrade: ["1"] });
+const premenoTnbc = breast({ ...primary, menopausalStatus: ["premenopausal"], hormoneReceptor: ["negative"], fertilityGoal: ["ovarian-protection"] });
+const premenoHr = breast({ ...hr, menopausalStatus: ["premenopausal"], hormoneReceptor: ["positive"], fertilityGoal: ["future-pregnancy"] });
+const followUp = breast({ ...conserved, surveillanceContext: ["asymptomatic-curative-follow-up"] });
 
 const cape = "capecitabine", pembro = "pembrolizumab", ola = "olaparib";
 const rt = /\b(?:radiotherapy|irradiation|radiation)\b/i;
@@ -240,21 +260,21 @@ export const realWorldCases: RealWorldCase[] = [
     silent("How is plasma separated for a ctDNA assay?"),
   ]),
   question("Q7", "Nipple preservation", "How do tumour-to-nipple distance, margin status and radiotherapy affect nipple-sparing versus skin-sparing surgery or conservation?", [
-    visit("Nipple preservation", local, /\bnipple[- ]sparing\b/i),
-    visit("Skin preservation", local, /\bskin[- ]sparing\b/i),
-    visit("Conservation alternative to nipple preservation", local, conserve, { incomparable: /\bnipple[- ]sparing\b/i }),
+    visit("Nipple preservation", nsmLocal, /\bnipple[- ]sparing\b/i),
+    visit("Skin preservation", nsmLocal, /\bskin[- ]sparing\b/i),
+    visit("Conservation alternative to nipple preservation", nsmLocal, conserve, { incomparable: /\bnipple[- ]sparing\b/i }),
   ], [
-    absence("Randomized oncologic comparison", local, { topic: /\bnipple[- ]sparing\b/i }),
+    absence("Randomized oncologic comparison", nsmLocal, { topic: /\bnipple[- ]sparing\b/i }),
     ...["27898991", "26242363", "42252358", "20224371"].map(id =>
-      paper("Observational surgical synthesis " + id, "effect", local, id, cohort)),
-    paper("Therapeutic nipple preservation", "rate", local, "30225833", { tierAtMost: "low" }),
-    paper("Nipple-areola recurrence", "rate", local, "31461141", { tierAtMost: "low" }),
-    paper("Matched distance comparison", "effect", local, "33423119", cohort),
-    ...["34110325", "30907805"].map(id => paper("Tumour-to-nipple distance " + id, "prognosis", local, id, prognostic)),
-    paper("After neoadjuvant treatment", "rate", rd, "32209903", { tierAtMost: "low" }),
+      paper("Observational surgical synthesis " + id, "effect", nsmLocal, id, cohort)),
+    paper("Therapeutic nipple preservation", "rate", nsmLocal, "30225833", { tierAtMost: "low" }),
+    paper("Nipple-areola recurrence", "rate", nsmLocal, "31461141", { tierAtMost: "low" }),
+    paper("Matched distance comparison", "effect", nsmLocal, "33423119", cohort),
+    ...["34110325", "30907805"].map(id => paper("Tumour-to-nipple distance " + id, "prognosis", nsmLocal, id, prognostic)),
+    paper("After neoadjuvant treatment", "rate", nsmPostNeo, "32209903", { tierAtMost: "low" }),
     paper("Prophylactic BRCA series is indirect", "translation", planning, "28903167", { tierAtMost: "low" }),
-    paper("Consensus on margins and nipple involvement", "practice", local, "30182349", { topic: /\b(?:margin\w*|involvement)\b/i }),
-    paper("Radiation and reconstruction", "safety", local, "25811561", { tierAtMost: "low" }),
+    paper("Consensus on margins and nipple involvement", "practice", nsmLocal, "30182349", { topic: /\b(?:margin\w*|involvement)\b/i }),
+    paper("Radiation and reconstruction", "safety", nsmLocal, "25811561", { tierAtMost: "low" }),
   ], [
     card("Has nipple-sparing been randomized against skin-sparing mastectomy for breast cancer?", "27898991"),
     card("How close to the nipple can a tumour be for nipple-sparing mastectomy?", "33423119"),
@@ -274,7 +294,7 @@ export const realWorldCases: RealWorldCase[] = [
       paper("Observational surgery comparison " + id, "effect", planning, id, cohort)),
     paper("Hereditary breast cancer guidance", "practice", planning, "32243226", { inference: ["guideline"] }),
     paper("POSH young carriers", "prognosis", planning, "29337092", prognostic),
-    paper("Z11102 multiple sites", "rate", local, "36977292", { inference: ["single-arm", "rate-description"] }),
+    paper("Z11102 multiple sites", "rate", multiLocal, "36977292", { inference: ["single-arm", "rate-description"] }),
   ], [
     card("Does breast conservation with radiotherapy affect survival in young BRCA carriers?", "34766244"),
     card("Does contralateral prophylactic mastectomy reduce breast cancer mortality?", "39052262"),
@@ -290,8 +310,8 @@ export const realWorldCases: RealWorldCase[] = [
       paper("Diagnostic accuracy " + id, "rate", axilla, id, { topic: /\bfalse[- ]negative\b/i })),
     paper("Barrio nodal recurrence", "rate", cleared, "34617979", { tierAtMost: "low" }),
     paper("OPBC-04 outcomes", "effect", cleared, "38662396", cohort),
-    paper("OPBC-05 isolated cells", "effect", axilla, "39509672", { ...cohort, topic: /\b(?:isolated|ypN0i)\b/i }),
-    ...["38598571", "37733364", "39665649"].map(id => paper("Upfront surgery context " + id, "effect", local, id, randomized)),
+    paper("OPBC-05 isolated cells", "effect", axillaItc, "39509672", { ...cohort, topic: /\b(?:isolated|ypN0i)\b/i }),
+    ...["38598571", "37733364", "39665649"].map(id => paper("Upfront surgery context " + id, "effect", upfrontN0, id, randomized)),
     absence("Residual nodal disease", involved, { ongoing: ["NCT01901094", "NCT03513614"] }),
     absence("Axillary de-escalation", cleared, { ongoing: ["NCT04109079", "NCT04373655"] }),
   ], [
@@ -306,9 +326,9 @@ export const realWorldCases: RealWorldCase[] = [
   ], [
     paper("B-51 ypN0 population", "effect", cleared, "40466065", { ...randomized, stratum: "residualNodes", tierAtLeast: "moderate" }),
     paper("RAPCHEM registry", "rate", cleared, "35952707", { tierAtMost: "low" }),
-    ...["41191939", "26200977", "26200978", "24656685", "37931633"].map(id =>
-      paper("Upfront radiation evidence " + id, "effect", primary, id, randomized)),
-    paper("DBCG-IMN cohort", "effect", primary, "26598752", cohort),
+    ...(["41191939", "26200977", "26200978", "24656685", "37931633"] as const).map(id =>
+      paper("Upfront radiation evidence " + id, "effect", id === "26200977" ? upfrontConserved : upfrontMastectomy, id, randomized)),
+    paper("DBCG-IMN cohort", "effect", upfrontMastectomy, "26598752", cohort),
   ], [
     card("NSABP B-51 regional nodal irradiation after ypN0 response", "40466065", { phases: ["adjuvant-after-primary-surgery"] }),
     card("Can radiation after mastectomy be omitted after nodes clear with chemotherapy?", "40466065"),
@@ -318,15 +338,17 @@ export const realWorldCases: RealWorldCase[] = [
     visit("Whole breast irradiation", conserved, /\b(?:irradiation after .*conservation|whole[- ]breast)\b/i),
     visit("Do not extrapolate omission to TNBC", conserved, /\bomit\w* (?:irradiation|radiotherapy)\b/i, { eligibility: "ineligible" }),
     visit("Low-risk HR-positive omission discussion", luminal, /\bomit\w* (?:irradiation|radiotherapy)\b/i),
-    visit("Tumour-bed boost", conserved, /\bboost\b/i),
-    visit("Five fractions", conserved, /\b(?:five|5)[- ]fractions?\b/i),
+    visit("Tumour-bed boost", conservedConv, /\bboost\b/i),
+    visit("Five fractions", conserved5f, /\b(?:five|5)[- ]fractions?\b/i),
   ], [
     probe("Guideline schedule", "practice", conserved, { topic: /\b(?:5|five) fractions\b/i, inference: ["guideline"] }),
     probe("Omission restricted to hormone-positive disease", "practice", luminal, { stratum: "receptorStatus", topic: /\bomission\b/i, inference: ["guideline"] }),
     paper("Randomized radiation after conservation", "effect", conserved, "22019144", { ...randomized, tierAtLeast: "moderate" }),
-    ...["25500422", "37302395", "42114027", "32580883", "42134381", "41794436"].map(id =>
-      paper("Randomized boost or schedule " + id, "effect", conserved, id, randomized)),
-    paper("RT CHARM reconstruction", "safety", breast({ ...primary, breastProcedure: ["mastectomy"] }), "42863096", randomized),
+    ...(["25500422", "37302395", "42114027", "32580883", "42134381", "41794436"] as const).map(id =>
+      paper("Randomized boost or schedule " + id, "effect",
+        id === "25500422" ? conservedConv : id === "37302395" || id === "42114027" ? conservedMod : id === "41794436" ? conservedNodal : conserved5f,
+        id, randomized)),
+    paper("RT CHARM reconstruction", "safety", reconMastectomy, "42863096", randomized),
     ...["36791159", "23690420", "39675376"].map(id =>
       paper("Hormone-positive radiation comparison " + id, "effect", luminal, id, { ...randomized, stratum: "receptorStatus" })),
     paper("LUMINA single cohort", "rate", luminal, "37585627", { stratum: "receptorStatus", tierAtMost: "low" }),
@@ -340,7 +362,7 @@ export const realWorldCases: RealWorldCase[] = [
   ], [
     paper("Capecitabine cohorts", "safety", rd, "42323768 39672514", { drugs: [cape], topic: rt, tierAtMost: "low" }),
     olaRt,
-    paper("Pembrolizumab observational safety", "safety", rd, "40778461", { drugs: [pembro], topic: rt, tierAtMost: "low" }),
+    paper("Pembrolizumab observational safety", "safety", breast({ ...rd, concurrentSystemicRt: ["pembrolizumab"] }), "40778461", { drugs: [pembro], topic: rt, tierAtMost: "low" }),
     absence("Concurrent pembrolizumab randomized safety gap", rd, { drugs: [pembro], topic: rt }),
   ], [
     card("Is olaparib safe with radiotherapy?", "42520859"),
@@ -348,30 +370,30 @@ export const realWorldCases: RealWorldCase[] = [
     silent("How is skin marked before radiation treatment?"),
   ]),
   question("Q13", "Fertility and pregnancy", "Does ovarian suppression during chemotherapy protect ovarian function in hormone-negative disease, and what evidence covers pregnancy after treatment?", [
-    visit("Ovarian protection during chemotherapy", primary, /\b(?:goserelin|ovarian protection|ovarian suppression)\b/i),
-    visit("Fertility preservation", primary, /\b(?:fertility preservation|cryopreservation)\b/i),
-    visit("Endocrine interruption in hormone-positive disease", hr, /\b(?:interrupt\w*|paus\w*)\b.*\bendocrine\b/i),
+    visit("Ovarian protection during chemotherapy", premenoTnbc, /\b(?:goserelin|ovarian protection|ovarian suppression)\b/i),
+    visit("Fertility preservation", premenoTnbc, /\b(?:fertility preservation|cryopreservation)\b/i),
+    visit("Endocrine interruption in hormone-positive disease", premenoHr, /\b(?:interrupt\w*|paus\w*)\b.*\bendocrine\b/i),
   ], [
     ...["25738668", "30371800", "26720025", "29718793"].map(id =>
-      paper("Ovarian protection " + id, "effect", primary, id, { ...randomized, topic: /\b(?:ovarian|pregnanc\w*)\b/i })),
-    paper("POSITIVE single group", "safety", hr, "37133584", { inference: ["single-arm", "observational-comparison"], stratum: "receptorStatus", tierAtMost: "low" }),
+      paper("Ovarian protection " + id, "effect", premenoTnbc, id, { ...randomized, topic: /\b(?:ovarian|pregnanc\w*)\b/i })),
+    paper("POSITIVE single group", "safety", premenoHr, "37133584", { inference: ["single-arm", "observational-comparison"], stratum: "receptorStatus", tierAtMost: "low" }),
     paper("BRCA pregnancy cohort", "safety", planning, "38059899", cohort),
-    ...["29863451", "36521078"].map(id => paper("Endocrine therapy in HR-positive disease " + id, "effect", hr, id, { ...randomized, stratum: "receptorStatus" })),
-    paper("ASCO fertility guidance", "practice", primary, "40106739", { inference: ["guideline"] }),
+    ...["29863451", "36521078"].map(id => paper("Endocrine therapy in HR-positive disease " + id, "effect", premenoHr, id, { ...randomized, stratum: "receptorStatus" })),
+    paper("ASCO fertility guidance", "practice", premenoTnbc, "40106739", { inference: ["guideline"] }),
   ], [
     card("Does goserelin protect ovarian function during chemotherapy for TNBC in POEMS?", "25738668", { receptors: ["hr-positive-her2-negative"] }),
     card("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?", "37133584", { receptors: ["triple-negative"] }),
     silent("How are frozen oocytes stored during breast cancer treatment?"),
   ], ["NCT02308085"]),
   question("Q14", "Surveillance imaging", "Does intensive imaging improve survival over mammography and clinical follow-up after curative breast cancer treatment?", [
-    visit("Routine surveillance", conserved, /\b(?:mammography|clinical follow[- ]up)\b/i),
-    visit("Intensive surveillance", conserved, /\bintensive (?:imaging|surveillance|follow[- ]up)\b/i),
+    visit("Routine surveillance", followUp, /\b(?:mammography|clinical follow[- ]up)\b/i),
+    visit("Intensive surveillance", followUp, /\bintensive (?:imaging|surveillance|follow[- ]up)\b/i),
   ], [
     ...["8182811", "7848404", "10235147", "27230946"].map(id =>
-      paper("Surveillance survival evidence " + id, "effect", conserved, id, { ...randomized, endpoint: "overall-survival" })),
-    paper("ASCO follow-up guidance", "practice", conserved, "23129741", { inference: ["guideline"] }),
-    paper("MRI detection", "rate", conserved, "31161975", { tierAtMost: "low" }),
-    absence("SURVIVE surveillance", conserved, { ongoing: ["NCT05658172"] }),
+      paper("Surveillance survival evidence " + id, "effect", followUp, id, { ...randomized, endpoint: "overall-survival" })),
+    paper("ASCO follow-up guidance", "practice", followUp, "23129741", { inference: ["guideline"] }),
+    paper("MRI detection", "rate", followUp, "31161975", { tierAtMost: "low" }),
+    absence("SURVIVE surveillance", followUp, { ongoing: ["NCT05658172"] }),
   ], [
     card("Does intensive imaging after breast cancer treatment improve survival in GIVIO?", "8182811"),
     pending("Is ctDNA-guided intensive surveillance being tested after early breast cancer?", "NCT05658172"),

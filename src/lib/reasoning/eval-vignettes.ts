@@ -159,6 +159,13 @@ const missing: Case[] = [
   ["ihc-zero-unsplit", "IHC 0 without a membrane staining qualifier",
     single(mHr, { ...laterHr, her2LowStatus: ["her2-zero", "her2-ultralow"] },
       { unknown: { "mhrpos-tdxd-ultralow": ["her2LowStatus"] }, excludes: ["mhrpos-tdxd-low"] })],
+  ["nsm-margin-pending", "Stage II breast cancer with conservation feasible, tumour-to-nipple distance and nipple margin unrecorded",
+    single("mastectomy-type-decision", { cancer: "breast-cancer", clinicalStage: ["II"], conservationWithRt: ["feasible"] },
+      { unknown: { "mst-nsm": ["tumourToNippleDistance", "nippleMargin"] }, applies: ["mst-ssm", "mst-bct"] })],
+  ["b51-criteria-pending", "Post-neoadjuvant cN1 downstaged to ypN0 after mastectomy, B-51 eligibility criteria unrecorded",
+    single("breast-axilla-nodal-rt-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["post-neoadjuvant"],
+      baselineNodalStatus: ["cN1"], postNeoadjuvantPathNodes: ["ypN0"], breastProcedure: ["mastectomy"] },
+      { unknown: { "omit-pmrt": ["breastB51Criteria"] } })],
 ];
 
 const boundaries: Case[] = [
@@ -221,6 +228,20 @@ const boundaries: Case[] = [
   ["mm-prior-bcma-excludes-cart", "Prior BCMA CAR-T excludes CARTITUDE-4, KarMMa-3 and MajesTEC-1 BCMA-naive cohorts",
     single("myeloma-treatment-decision", { cancer: "multiple-myeloma", myelomaSetting: ["relapsed-refractory"], priorMyelomaLines: ["three"], myelomaExposure: ["triple-class-refractory"], priorBcma: ["car-t"], performanceStatus: ["0-1"], lenalidomideRefractory: ["yes"], lastRegimenRefractory: ["yes"] },
       { applies: ["mm-teclistamab-after-bcma"], excludes: ["mm-cilta-cel", "mm-ide-cel", "mm-teclistamab", "mm-elranatamab"] })],
+  ["b51-ypn-macro-excludes-omit", "Post-neoadjuvant residual macrometastasis excludes omission of dissection or postmastectomy radiation",
+    single("breast-axilla-nodal-rt-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["post-neoadjuvant"],
+      baselineNodalStatus: ["cN1"], postNeoadjuvantClinicalNodes: ["ycN0"], postNeoadjuvantPathNodes: ["ypN-macro"],
+      axillaryStagingMethod: ["targeted-axillary-dissection"], breastProcedure: ["mastectomy"], breastB51Criteria: ["outside"] },
+      { applies: ["alnd", "high-risk-pmrt"], excludes: ["omit-alnd", "omit-pmrt"], uncertainty: ["alnd", "axrt-residual-pending"] })],
+  ["rt-omission-excludes-tnbc", "Stage I TNBC after breast-conserving surgery fits five-fraction whole-breast radiation and excludes omission",
+    single("breast-radiotherapy-decision", { cancer: "breast-cancer", clinicalStage: ["I"], phase: ["adjuvant-after-primary-surgery"],
+      receptorStatus: ["triple-negative"], breastProcedure: ["conservation"], breastRtField: ["whole-breast"],
+      breastRtSchedule: ["ultra-hypofractionated-5f"], breastRtOmission: ["outside-ng101"] },
+      { applies: ["wbi-5f"], excludes: ["omit-rt", "wbi-15f"] })],
+  ["positive-pause-excludes-tnbc", "Premenopausal hormone-negative early breast cancer fits ovarian protection and fertility freezing, not POSITIVE endocrine pause",
+    single("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"],
+      receptorStatus: ["triple-negative"], hormoneReceptor: ["negative"], menopausalStatus: ["premenopausal"], fertilityGoal: ["future-pregnancy"] },
+      { applies: ["bsurv-goserelin", "bsurv-cryopreservation"], excludes: ["bsurv-pause", "bsurv-tamoxifen", "bsurv-exemestane"] })],
 ];
 
 const comparisons: Case[] = [
@@ -264,6 +285,14 @@ const comparisons: Case[] = [
   ["bcc-direct", "Superficial low-risk BCC after declining excision, two topical arms",
     single("bcc-treatment-decision", { cancer: "basal-cell-carcinoma", bccRisk: ["low"], bccSubtype: ["superficial"], bccExcision: ["unsuitable-or-declined"] },
       { pair: ["bcc-imiquimod", "bcc-fluorouracil", "bcc-imi-fu"] })],
+  ["nsm-vs-bct-indirect", "Nipple-sparing mastectomy and breast conservation with radiation have no direct randomized comparison",
+    single("mastectomy-type-decision", { cancer: "breast-cancer", clinicalStage: ["II"], conservationWithRt: ["feasible"],
+      tumourToNippleDistance: ["1-to-2cm"], nippleMargin: ["negative"] },
+      { pair: ["mst-nsm", "mst-bct"], uncertainty: ["mst-nsm", "mst-no-direct-trial"] })],
+  ["soft-text-direct", "SOFT and TEXT compare exemestane versus tamoxifen with ovarian suppression directly in premenopausal HR-positive disease",
+    single("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"],
+      receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], menopausalStatus: ["premenopausal"] },
+      { pair: ["bsurv-exemestane", "bsurv-tamoxifen", "bsurv-combined-dfs"] })],
 ];
 
 const dreamseq: Episode = {
@@ -321,6 +350,9 @@ const sequencing: Case[] = [
   ["protect-high", "CPG 4 or 5, pooled ProtecT and limits of CPG alone for docetaxel",
     single(prostate, { ...local, prostateCpg: ["4", "5"] }, { applies: ["opt-prostate-ebrt-extended"], excludes: ["opt-prostate-surveillance"],
       open: [["opt-prostate-ebrt-extended", "prostate-high-risk-measured"]], scope: [["prostate-docetaxel", "prostate-docetaxel-routing", "open", true]] })],
+  ["surveillance-conflict", "Routine clinical follow-up and scheduled intensive systemic imaging conflict in asymptomatic survivorship",
+    conflict("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], surveillanceContext: ["asymptomatic-curative-follow-up"] },
+      "bsurv-standard", "bsurv-intensive")],
 ];
 
 // A visit is a fresh assessment. Only drugs selected at earlier visits (and

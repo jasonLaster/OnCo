@@ -6,25 +6,25 @@ import { traceLineage, walkLineage } from "./lineage";
 import { corpusLineageContext } from "./lineage-export";
 import { SituationSchema, validateSituationScope } from "./situation";
 
-// Measured on 8426708c0. Raise the affected floors with each improvement.
+// Measured on d69fae05e (28 slices, 29 models, Wave 7G Ask fixes). Raise affected floors with each improvement.
 // Keep the individual checks too, so a win cannot pay for a regression.
 // In declaration order, 1 means required, 0 means still open at baseline.
 const baseline = [
   // decision    claims            lineage           Ask
   ["11111111", "1111111101101",  "11111110110111", "101"], // Q1
   ["10000",    "11110000",       "111110000",      "111"], // Q2
-  ["11000",    "1111000",        "11110",          "101"], // Q3 (Q3.1 fixed by Wave 7G optionClaims)
+  ["11000",    "1111000",        "11110",          "101"], // Q3
   ["000",      "00",             "00",             "001"], // Q4
-  ["00",       "00001000000",    "00001000000",    "001"], // Q5 (GeparSixto 30335131 landed in Wave 6G)
+  ["00",       "00001000000",    "00001000000",    "001"], // Q5
   ["00",       "1000000",        "1100000000",     "001"], // Q6
-  ["000",      "00000000000000", "0000000000000",  "001"], // Q7
-  ["1100",     "111100000000",   "1100000000",     "001"], // Q8
-  ["0000",     "00000000000",    "0000000000000",  "001"], // Q9
-  ["000",      "00000000",       "000000000",      "001"], // Q10
-  ["11100",    "11100000000000", "1000000000000",  "001"], // Q11
-  ["000",      "1100",           "11110",          "011"], // Q12
-  ["000",      "000000000",      "0000000000",     "001"], // Q13
-  ["00",       "0000000",        "0000000",        "001"], // Q14
+  ["111",      "10000111001001", "0000111001001",  "001"], // Q7
+  ["1101",     "111111011001",   "1111011001",     "001"], // Q8
+  ["1100",     "01000011111",    "0100001111111",  "101"], // Q9
+  ["100",      "00111111",       "001111110",      "101"], // Q10
+  ["11111",    "11111100010010", "1111000100100",  "001"], // Q11
+  ["000",      "1111",           "11111",          "111"], // Q12
+  ["111",      "110101000",      "1101010000",     "101"], // Q13
+  ["10",       "1001001",        "1001001",        "001"], // Q14
   ["10",       "00000001",       "0000001",        "001"], // Q15
 ];
 
@@ -67,7 +67,7 @@ describe("Real-world clinical questions", () => {
       expect(r.passed).toBe(r.score === 1);
     }
     expect(report.score).toBe(report.results.reduce((sum, r) => sum + r.score, 0) / 15);
-    expect(report.score).toBeGreaterThanOrEqual(0.348);
+    expect(report.score).toBeGreaterThanOrEqual(0.494);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 15);
     expect(report.newDefects).toEqual([]);
   });

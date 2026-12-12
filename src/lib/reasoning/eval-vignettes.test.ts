@@ -6,11 +6,11 @@ const results = runVignetteEval();
 const floors: Record<Category, number> = { missing: 10, boundaries: 10, comparisons: 8, sequencing: 8, journeys: 6 };
 
 describe("Clinical vignette and tumour-board benchmark", () => {
-  it("exercises all registered decisions across the 20 slices", () => {
+  it("exercises all registered decisions across all 28 slices", () => {
     const covered = new Set(results.flatMap(r => r.models));
     expect(covered).toEqual(new Set(decisionModels.map(m => m.id)));
-    expect(covered.size).toBeGreaterThanOrEqual(21);
-    expect(namedSlices.length).toBeGreaterThanOrEqual(20);
+    expect(covered.size).toBeGreaterThanOrEqual(29);
+    expect(namedSlices.length).toBeGreaterThanOrEqual(28);
     for (const [name, slice] of namedSlices) {
       expect(slice.decisions.some(d => covered.has(d.id)), name).toBe(true);
     }

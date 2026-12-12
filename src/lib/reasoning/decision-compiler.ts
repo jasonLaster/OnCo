@@ -779,7 +779,10 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
   const assumed = new Set(unstated.map(u => u.dimension));
   const missing = distinguishing.filter(d => !owner.has(d) && !unaskedIndex.has(d) && !assumed.has(d));
   if (missing.length) throw new Error(`${model.id}: the options turn on ${missing.join(", ")}, which no question asks and none is named as unasked`);
-  if (allOptions.some(o => o.requiresPrior.length) && !config.questions.some(q => q.options.some(o => o.drugs?.length))) throw new Error(`${model.id}: options require prior treatment and no question asks for it`);
+  // With card specs only the options a card shows are judged, so an option of a further model that no card shows (G4)
+  // asks for no treatment history.
+  const carded = config.cards ? new Set(config.cards.flatMap(specOptions)) : undefined;
+  if (allOptions.some(o => o.requiresPrior.length && (!carded || carded.has(o.id))) && !config.questions.some(q => q.options.some(o => o.drugs?.length))) throw new Error(`${model.id}: options require prior treatment and no question asks for it`);
 
   // What an option may depend on: each question by its label, each derived question by its label, then each unasked
   // criterion; a dimension none of them asks nor names (one the model fixes for every option) is reported by name.

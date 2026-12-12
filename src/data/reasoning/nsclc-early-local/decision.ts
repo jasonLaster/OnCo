@@ -8,6 +8,8 @@ const considering: Situation = { ...early, resectability: ["resectable"], lungSu
 // The aid groups IIB with operable stage III. For either group, declining surgery and a tumour
 // that cannot be removed are separate routes. The aid does not ask about tolerance of combined
 // treatment. Leave that open until the team assesses it, independently of the spirometry answer.
+// Chemoradiotherapy is written for stage II too, unsplit as the resection trials stage it, because
+// NG122 1.6.16 says "stage 2 or 3" and the compiled aid reads its operable answer in those terms.
 const withoutSurgery = (lungStage: Situation["lungStage"], nsclcCrt: Situation["nsclcCrt"]): Situation[] => [
   { ...local, lungStage, nsclcCrt, resectability: ["locally-advanced"] },
   { ...local, lungStage, nsclcCrt, lungSurgeryStance: ["decline"] },
@@ -43,7 +45,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "nsclc-early-radical-crt", label: "Consider chemoradiotherapy aimed at cure",
-      appliesTo: withoutSurgery(["IIB", "IIIA", "IIIB"], ["suitable", "planning-concurrent"]),
+      appliesTo: withoutSurgery(["II", "IIB", "IIIA", "IIIB"], ["suitable", "planning-concurrent"]),
       intervention: [{ kind: "strategy", id: "definitive-chemoradiotherapy" }],
       // Safety screening uses the concurrent platinum alternatives documented in the PACIFIC-2
       // protocol (see siii-early in nsclc-stage3/decision.ts). NG122 1.6.16 does not choose a regimen.

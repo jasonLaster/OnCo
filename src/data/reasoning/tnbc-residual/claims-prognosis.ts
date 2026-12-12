@@ -34,6 +34,9 @@ export const prognosisClaims: ClaimInput[] = [
         "RCB score was prognostic within each breast cancer subtype, with higher RCB score significantly associated with worse event-free survival.", "prognostic-association"),
       abstract("Yau et al., residual cancer burden pooled analysis (Lancet Oncology 2022)", "34902335",
         "Although variability in hormone receptor subtype definitions and treatment across patients are likely to affect prognostic performance, the association we observed between RCB and a patient's residual risk suggests that prospective evaluation of RCB could be considered to become part of standard pathology reporting after neoadjuvant therapy.", "prognostic-association"),
+      // The size of the pooled analysis, which the aid's RCB card prints.
+      abstract("Yau et al., residual cancer burden pooled analysis (Lancet Oncology 2022)", "34902335",
+        "We analysed participant-level data from 5161 patients treated with neoadjuvant chemotherapy between Sept 12, 1994, and Feb 11, 2019.", "prognostic-association"),
     ],
   },
   {

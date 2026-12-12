@@ -7,7 +7,7 @@ import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/a
 import { JSDOM } from "jsdom";
 import ToolPage from "@/app/tools/[id]/page";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { CLASSIC_DECISION_TOOLS, DECISION_TOOLS, clientTool } from "@/lib/decision-tools";
+import { CLASSIC_DECISION_TOOLS, DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, clientTool } from "@/lib/decision-tools";
 import { compiledModelIds } from "@/lib/reasoning/decision-compiler";
 import { corpusLineageContext } from "@/lib/reasoning/lineage-export";
 import { buildProofBundle, buildProofManifest, type ProofManifest } from "@/lib/reasoning/proof";
@@ -32,9 +32,11 @@ const TEXT = new RegExp(`^Verified proof trace [0-9a-f]{${SHORT_ROOT_LENGTH}}$`)
 const g = argumentGraph();
 const ctx = corpusLineageContext(g);
 const gapTool = DECISION_TOOLS.find(t => t.compiled?.gapCard)!;
-const compiledTool = DECISION_TOOLS.find(t => t.compiled && t.id !== gapTool.id)!;
-// The two classic aids still served (colorectal adjuvant chemotherapy is compiled since Wave 21A), then two compiled ones.
-const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "lung-early-stage")!, gapTool, compiledTool];
+const REPLACED = ["tnbc-after-chemotherapy", "lung-early-stage"];
+const compiledTool = DECISION_TOOLS.find(t => t.compiled && t.id !== gapTool.id && !REPLACED.includes(t.id) && !HAND_WRITTEN_DECISION_TOOLS.some(h => h.id === t.id))!;
+// No classic aid is served any more (Wave 22A compiled the last two). The two compiled last, each from a model built for
+// it and lung from three (G4), in the hand-written aids' places; then one with a coverage card and one model-native aid.
+const TOOLS = [...REPLACED.map(id => DECISION_TOOLS.find(t => t.id === id)!), gapTool, compiledTool];
 
 type Rendered = { toolId: string; doc: Document; html: string };
 let manifest: ProofManifest;
@@ -66,8 +68,12 @@ const statements = (p: Rendered) => p.doc.querySelector("#statements")!;
 const cardItem = (p: Rendered, cardId: string) => p.doc.getElementById(`card-${cardId}`);
 
 describe("proof-carrying decision-aid cards", () => {
-  it("covers classic and compiled aids, and one with a coverage card", () => {
-    expect(TOOLS.map(t => !!t.compiled)).toEqual([false, false, true, true]);
+  it("covers the replaced classic aids, now compiled, and compiled aids with and without a coverage card", () => {
+    expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
+    expect(TOOLS.map(t => !!t.compiled)).toEqual([true, true, true, true]);
+    expect(TOOLS.map(t => t.id)).toEqual([...REPLACED, gapTool.id, compiledTool.id]);
+    expect(new Set(TOOLS.map(t => t.id)).size).toBe(4);
+    expect(compiledModelIds(TOOLS[1].compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
     expect(gapTool.cards.some(c => c.id === gapTool.compiled!.gapCard)).toBe(true);
   });
 

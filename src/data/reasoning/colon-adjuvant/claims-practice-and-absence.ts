@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { STAGE_II_DMMR, STAGE_III, STAGE_III_DMMR, STAGE_III_OLDER } from "./situations";
+import { STAGE_II_DMMR, STAGE_II_III, STAGE_III, STAGE_III_DMMR, STAGE_III_OLDER } from "./situations";
 
 /**
  * UK guideline practice claims (NICE NG151, checked 2026-12-11), absence claims for questions no randomized trial has
@@ -33,6 +33,18 @@ const OLDER_PM = 'oxaliplatin[tiab] AND adjuvant[tiab] AND (colon[tiab] OR color
 const CTDNA_PM = '(ctDNA[tiab] OR "circulating tumor DNA"[tiab]) AND adjuvant[tiab] AND colon[tiab] AND "stage III"[tiab] AND randomized controlled trial[pt]';
 
 export const practiceAndAbsenceClaims: ClaimInput[] = [
+  {
+    id: "colon-dpd-testing", kind: "practice", situation: STAGE_II_III,
+    statement: "The UK medicines regulator advises testing for DPD deficiency before intravenous fluorouracil or capecitabine because deficiency increases the risk of severe or fatal toxicity.",
+    evidence: [
+      "patients with complete or partial dihydropyrimidine dehydrogenase (DPD) deficiency are at increased risk of severe and fatal toxicity during treatment with medicines containing 5-fluorouracil (intravenous), capecitabine, and tegafur",
+      "test all patients for DPD deficiency before initiation of treatment with these products",
+    ].map(text => ({
+      direction: "supports" as const, inference: "regulatory" as const,
+      quote: { label: "MHRA, DPD testing before fluoropyrimidine treatment", checkedOn: "2026-12-12", text,
+        url: "https://www.gov.uk/drug-safety-update/5-fluorouracil-intravenous-capecitabine-tegafur-dpd-testing-recommended-before-initiation-to-identify-patients-at-increased-risk-of-severe-and-fatal-toxicity" },
+    })),
+  },
   {
     id: "colon-no-reported-circulate-us-result",
     statement: "These searches found no reported result from CIRCULATE-US, a randomised trial that uses a tumour DNA blood test after surgery to choose adjuvant chemotherapy for colon cancer.",

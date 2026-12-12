@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "./decision";
 import { interventionKey } from "./intervention";
-import { optionDrugs } from "./patient-safety";
+import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { contraindicationAlertsFor, optionDrugs } from "./patient-safety";
 import {
   DAILYMED_SETIDS, EMBRYO_FETAL_TOXIC, FERTILITY_IMPAIRING, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_SECTION, LABEL_NO_FETAL_HARM_STATEMENT,
   MALE_FERTILITY_COUNSELLING, NON_DRUG_IDS, PREGNANCY_BOXED_WARNING_TEXT, PREGNANCY_CONTRAINDICATED, PREGNANCY_CONTRAINDICATION_SECTION,
@@ -47,7 +48,11 @@ describe("the label lists", () => {
       ...Object.keys(MALE_FERTILITY_COUNSELLING), ...Object.keys(PREGNANCY_BOXED_WARNING_TEXT),
     ]);
     for (const d of listed) expect(DAILYMED_SETIDS[d], d).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-    for (const d of EMBRYO_FETAL_TOXIC) expect(FETAL_HARM_TEXT[d], d).toMatch(/\b(?:can|may) cause fetal harm\b/);
+    for (const d of EMBRYO_FETAL_TOXIC) {
+      // Section 5.4 of therapeutic I-131 names the specific harm instead of using the general phrase.
+      if (d === "radioiodine") expect(FETAL_HARM_TEXT[d]).toContain("fetal exposure can lead to neonatal hypothyroidism");
+      else expect(FETAL_HARM_TEXT[d], d).toMatch(/\b(?:can|may) cause fetal harm\b/);
+    }
     for (const d of PREGNANCY_CONTRAINDICATED) {
       expect(EMBRYO_FETAL_TOXIC, d).toContain(d);
       expect(PREGNANCY_CONTRAINDICATION_TEXT[d], d).toMatch(/pregnan/i);
@@ -429,5 +434,61 @@ describe("Wave 22D: tebentafusp's label and plaque brachytherapy in pregnancy", 
     const row = board.options.find(x => x.id === o.id)!;
     expect(row.safety.filter(x => x.gate === "pregnancy-radiotherapy").map(x => [x.severity, x.drugs])).toEqual([["hold", ["iodine-125-plaque-brachytherapy"]]]);
     expect(board.contraindicated.find(c => c.option === o.id)?.severity).toBe("hold");
+  });
+});
+
+describe("pregnancy coverage across decision models", () => {
+  it("distinguishes contraindications from oncology holds and quotes the matching label", () => {
+    const [blocked, held] = pregnancyAlerts(["bexarotene", "radioiodine", "methotrexate", "lutetium-dotatate"], { pregnancyStatus: ["pregnant"] });
+    expect(blocked).toMatchObject({ severity: "contraindicated", drugs: ["bexarotene", "radioiodine"] });
+    expect(blocked.sources.map(s => s.text)).toContain("TARGRETIN must not be administered to a pregnant woman.");
+    expect(blocked.sources.map(s => s.text)).toContain(FETAL_HARM_TEXT.radioiodine);
+    expect(held).toMatchObject({ gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["methotrexate", "lutetium-dotatate"] });
+    for (const drug of [...blocked.drugs, ...held.drugs]) {
+      expect(pregnancyLabelReadings([drug])[0].source).toMatchObject({
+        checkedOn: "2026-12-12", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" + DAILYMED_SETIDS[drug],
+      });
+    }
+  });
+
+  it("finds current radiation independently of the intervention list and checks both gates", () => {
+    const g = argumentGraph();
+    const rt = /\b(?:radiotherapy|radiation|irradiation|chemoradiotherapy|chemoradiation|sabr|sbrt|brachytherapy)\b/i;
+    // Omission, treatment already finished, deferred treatment and disease beyond local cure.
+    // "Without nodal irradiation" still treats the breast or chest wall.
+    const noCurrentField = [
+      /\b(?:omit(?:ting)? (?:whole-brain |involved-field |both chest-wall and regional )?|avoid routine |without |no )(?:irradiation|radiation|radiotherapy)\b/i,
+      /\bafter (?:definitive |concurrent |sequential |platinum |or |long-course )*chemoradi(?:ation|otherapy)\b/i,
+      /after (?:surgery|induction treatment) and radiotherapy|radiotherapy cannot cure|radiation and drug treatment can wait/i,
+    ];
+    const highRisk = new Set(["rectal-standard", "rectal-short-course", "rectal-induction", "rectal-opra-induction",
+      "rectal-consolidation", "rectal-selective", "panc-chemoradiation", "sts-radiotherapy"]);
+    const checked = new Set<string>();
+    let matched = 0;
+    expect(decisionModels.length).toBeGreaterThanOrEqual(68);
+    for (const m of decisionModels) for (const o of m.options) {
+      const intervention = o.intervention.map(interventionKey);
+      const named = rt.test(o.label) && !noCurrentField.some(pattern => pattern.test(o.label));
+      if (!named && !radiotherapyItems(intervention).length && !highRisk.has(o.id)) continue;
+      const where = m.id + " / " + o.id;
+      const branches = optionSituations(o);
+      const patient: Situation = { ...branches[0], pregnancyStatus: ["pregnant"] };
+      const server = contraindicationAlertsFor(g, m, patient).filter(a => a.option === o.id && a.gate === "pregnancy-radiotherapy");
+      const browser = safetyAlertsLite([{ id: o.id, intervention, branches, coAdministered: o.coAdministered }],
+        m.situation, patient, g.cancerParents).filter(a => a.gate === "pregnancy-radiotherapy");
+      expect(server, where).toHaveLength(1);
+      expect(browser, where).toMatchObject([{ option: o.id, severity: server[0].severity, drugs: server[0].drugs }]);
+      if (highRisk.has(o.id)) expect(server[0].severity, where).toBe("contraindicated");
+      checked.add(o.id);
+      if (named) matched++;
+    }
+    console.info({ models: decisionModels.length, radiationLabels: matched, highRiskFields: highRisk.size });
+    for (const id of [...highRisk, "conserve-rt", "axillary-rt", "whole-breast", "pmrt", "implant-15f", "rt-alone", "nsclc-early-sublobar-or-sabr"]) {
+      expect(checked.has(id), id).toBe(true);
+    }
+    const [pancreas] = radiotherapyPregnancyAlerts(["pancreatic-radiotherapy"], { pregnancyStatus: ["pregnant"] });
+    expect(pancreas.detail).not.toContain("treats the pelvis");
+    expect(pancreas.sources.at(-1)?.url).toContain("PMC11975343");
+    expect(radiotherapyItems(["procedure:sabr", "strategy:sublobar-resection-or-sabr", "strategy:unsabred"])).toEqual(["sabr", "sublobar-resection-or-sabr"]);
   });
 });

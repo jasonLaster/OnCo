@@ -10,6 +10,8 @@ const skinAlcl = "primary-cutaneous-anaplastic-large-cell-lymphoma";
 const adult: Situation["tclAge"] = ["18-60", "61-67", "68-80", "over-80"];
 const untreated: Situation = { cancer: ptcl, tclAge: adult, tclSetting: ["untreated-ptcl"] };
 const nonAlkPositive: Situation["tclHistology"] = ["ptcl-nos", "tfh", "alk-negative-alcl"];
+// The NICE first-line CHOP option remains available outside the CD30-positive trial.
+export const cd30Negative: Situation = { ...untreated, tclCd30: ["negative"] };
 export const echelon: Situation = { ...untreated, tclCd30: ["positive"], performanceStatus: ["0-1", "2"] };
 export const ro: Situation = { ...untreated, tclHistology: nonAlkPositive, tclAge: ["18-60", "61-67", "68-80"] };
 export const act: Situation = { ...ro, tclAge: ["61-67", "68-80"], performanceStatus: ["0-1", "2"] };

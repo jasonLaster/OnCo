@@ -187,13 +187,13 @@ const cards: ToolCard[] = [
   },
   {
     id: "dpd-and-monitoring",
-    title: "Before the first dose: the DPD test, and what to report during treatment",
+    title: "Ask about DPD testing and which side effects to report",
     tone: "watch", action: "context",
     quotes: [
       { text: "Emphasise to people the importance of monitoring and managing side effects during non-surgical treatment to try to prevent permanent damage (for example, monitoring prolonged sensory symptoms after platinum-based chemotherapy treatment, which can be a sign that the dose needs to be reduced to minimise future permanent peripheral neuropathy).", source: NG151 },
       { text: "Give people who have had treatments for colorectal cancer information about possible short-term, long-term, permanent and late side effects which can affect quality of life, including: pain, altered bowel, urinary or sexual function, nerve damage and neuropathy, mental and emotional changes, including anxiety, depression, chemotherapy-related cognitive impairment, and changes to self-perception and social identity.", source: NG151 },
     ],
-    meaning: "Every one of these options contains a fluoropyrimidine, so a DPD blood test comes first: low DPD has no symptoms of its own and raises the risk of severe toxicity. During treatment, tingling in the fingers and toes is the symptom to report at every visit rather than at the end, because that is when the dose can still be changed.",
+    meaning: "If your team is considering capecitabine or intravenous fluorouracil, ask about testing for DPD deficiency before treatment. Low DPD activity can increase the risk of severe side effects. Tell your team about persistent tingling or numbness during oxaliplatin treatment. They may need to adjust the dose.",
     questions: ["Has my DPD test been done, and what was the result?", "Who do I tell about tingling, and how quickly?"],
     links: [LINKS.pharmacogenomics, LINKS.neuropathy],
   },

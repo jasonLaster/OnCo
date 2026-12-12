@@ -18,7 +18,7 @@ import type { Dimension, Situation } from "./situation";
  *                          reports impaired fertility in treated people, unless the patient has said it does not apply.
  *
  * Every drug list here was read from its US label on DailyMed on 2026-12-12 (`DAILYMED_SETIDS` names the label read),
- * by the label's own words, not by class: "can cause fetal harm" or "may cause fetal harm" for the pregnancy list,
+ * by the label's own words, not by class: "can cause fetal harm" or "may cause fetal harm" or a specified fetal harm for the pregnancy list,
  * pregnancy under CONTRAINDICATIONS for the contraindicated list, and a statement about people (not only animals) for
  * the fertility list. A drug not listed is not thereby safe: dacarbazine, erlotinib and sotorasib were read and their
  * labels do not use that phrase, and drugs not read are not listed.
@@ -27,7 +27,7 @@ import type { Dimension, Situation } from "./situation";
  * patient offered chemoradiation for anal cancer or para-aortic radiotherapy for seminoma was told nothing.
  * `radiotherapyPregnancyAlerts` reads the radiotherapy an option gives (`radiotherapyItems`, from its intervention keys)
  * against ICRP Publication 84, read on PubMed on 2026-12-12: radiotherapy to the pelvis is contraindicated in pregnancy,
- * and radiotherapy elsewhere is held until the fetal dose has been estimated and the plan reviewed (AAPM Task Group 36;
+ * as are pancreatic and retroperitoneal fields here (Wirth and colleagues). Other fields require dose review (AAPM Task Group 36;
  * Kal and Struikmans). The browser mirror copies the lists (ReasoningWorkbenchSafety.ts `RADIOTHERAPY_LITE`).
  *
  * ROUTE. A drug id names the systemic product. Where an option gives a drug by another route whose own label says
@@ -85,6 +85,10 @@ const dailymed = (setid: string) => `https://dailymed.nlm.nih.gov/dailymed/drugI
 
 /** The DailyMed label read for each drug id listed here, by set id. */
 export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
+  "bexarotene": "1d056725-0576-4338-8089-6336e768ccdc",
+  "methotrexate": "70c09984-2b36-424f-8b27-3fd0cd4e833d",
+  "radioiodine": "380e8e26-0625-4233-b36e-afb9f66e8a77",
+  "lutetium-dotatate": "72d1a024-00b7-418a-b36e-b2cb48f2ab55",
   "cyclophosphamide": "b75d72ab-861c-4463-884b-d499d306bbd2", "doxorubicin": "00634b2b-4e48-4178-8877-28582af894ad",
   "vincristine": "b22e4c8e-dbe1-4d4b-a026-e1812974071c", "epirubicin": "0a03c798-a652-4895-b29c-3b521a89ba42",
   "docetaxel": "3538b979-8cac-49ed-b8dc-50f73ce38c72", "paclitaxel": "e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
@@ -155,8 +159,12 @@ export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
   "tebentafusp": "24a49f57-d2fc-4ffe-9eb1-fe0460c6b067",
 };
 
-/** The sentence of each label that says the drug can, or may, cause fetal harm, in the label's words. */
+/** The label's own fetal harm statement. I-131 names the harm directly in section 5.4. */
 export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
+  "bexarotene": "TARGRETIN can cause fetal harm when administered to a pregnant female.",
+  "methotrexate": "Based on published reports and its mechanism of action, methotrexate tablets can cause fetal harm, including fetal death, when administered to a pregnant woman.",
+  "radioiodine": "Sodium Iodide I-131 Solution is contraindicated in pregnancy because sodium iodide I-131 crosses the placenta and fetal exposure can lead to neonatal hypothyroidism.",
+  "lutetium-dotatate": "Based on its mechanism of action, LUTATHERA can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology (12.1)].",
   "cyclophosphamide": "Embryo-Fetal Toxicity Based on its mechanism of action and published reports of effects in pregnant patients or animals, cyclophosphamide capsules can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations (8.1) , Clinical Pharmacology (12.1) and Nonclinical Toxicology (13.1) ] .",
   "doxorubicin": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, Doxorubicin Hydrochloride Injection can cause fetal harm when administered to a pregnant woman; avoid the use of Doxorubicin Hydrochloride Injection during the 1 st trimester.",
   "vincristine": "Pregnancy Vincristine sulfate can cause fetal harm when administered to a pregnant woman.",
@@ -279,7 +287,7 @@ export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
   "tebentafusp": "Embryo-Fetal Toxicity Based on the mechanism of action, KIMMTRAK may cause fetal harm when administered to a pregnant woman.",
 };
 
-/** Drugs whose label says the drug can, or may, cause fetal harm when given in pregnancy. */
+/** Drugs whose label describes fetal harm in pregnancy. */
 export const EMBRYO_FETAL_TOXIC: readonly string[] = Object.keys(FETAL_HARM_TEXT);
 
 /**
@@ -287,6 +295,8 @@ export const EMBRYO_FETAL_TOXIC: readonly string[] = Object.keys(FETAL_HARM_TEXT
  * is a different section and is quoted apart (`PREGNANCY_BOXED_WARNING_TEXT`).
  */
 export const PREGNANCY_CONTRAINDICATION_TEXT: Readonly<Record<string, string>> = {
+  "bexarotene": "TARGRETIN is a member of the retinoid class of drugs that is associated with birth defects in humans and is contraindicated in females who are pregnant.",
+  "radioiodine": "Pregnancy [see Warnings and Precautions (5.4), see Use in Specific Populations (8.1)] .",
   lenalidomide: "lenalidomide is contraindicated in females who are pregnant [see Boxed Warning ].",
   pomalidomide: "4.1 Pregnancy POMALYST is contraindicated in females who are pregnant.",
   thalidomide: "4.1 Pregnancy THALOMID is contraindicated in females who are pregnant.",
@@ -297,12 +307,14 @@ export const PREGNANCY_CONTRAINDICATED: readonly string[] = Object.keys(PREGNANC
 
 /** The section of each label that `PREGNANCY_CONTRAINDICATION_TEXT` quotes. Efudex's older label numbers no sections. */
 export const PREGNANCY_CONTRAINDICATION_SECTION: Readonly<Record<string, string>> = {
+  bexarotene: "section 4.1", radioiodine: "section 4",
   lenalidomide: "section 4.1", pomalidomide: "section 4.1", thalidomide: "section 4.1", letrozole: "section 4",
   "fluorouracil-topical": "CONTRAINDICATIONS",
 };
 
 /** A boxed warning against use in pregnancy, quoted where it was read; not the CONTRAINDICATIONS section. */
 export const PREGNANCY_BOXED_WARNING_TEXT: Readonly<Record<string, string>> = {
+  "bexarotene": "TARGRETIN must not be administered to a pregnant woman.",
   lenalidomide: "Embryo-Fetal Toxicity Do not use REVLIMID during pregnancy.",
 };
 
@@ -405,6 +417,8 @@ export const MALE_FERTILITY_COUNSELLING: Readonly<Record<string, string>> = {
 // Keep route and product IDs for label lookup and structured findings only. Most multiword
 // drug names are space-separated, but these names need a different order or punctuation.
 const DRUG_NAMES: Readonly<Record<string, string>> = {
+  radioiodine: "sodium iodide I-131",
+  "lutetium-dotatate": "lutetium Lu 177 dotatate",
   "fluorouracil-topical": "topical fluorouracil",
   "cpx-351": "CPX-351",
   "nab-paclitaxel": "albumin-bound paclitaxel",
@@ -473,6 +487,7 @@ export function pregnancyAlerts(drugs: readonly string[], patient: Patient, cont
       basis: `The US label lists pregnancy under CONTRAINDICATIONS for ${contraindicated.map(contraindicationWhere).join("; ")}.`,
       sources: contraindicated.flatMap(d => [
         labelSource(d, PREGNANCY_CONTRAINDICATION_TEXT[d], PREGNANCY_CONTRAINDICATION_SECTION[d]),
+        ...(d === "radioiodine" ? [labelSource(d, FETAL_HARM_TEXT[d], "section 5.4")] : []),
         ...(PREGNANCY_BOXED_WARNING_TEXT[d] ? [labelSource(d, PREGNANCY_BOXED_WARNING_TEXT[d], "boxed warning")] : []),
       ]),
     });
@@ -533,7 +548,7 @@ export function pregnancyLabelReadings(drugs: readonly string[], context?: Repro
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Words of a strategy id that say it gives radiotherapy; a `radiotherapy:` item always does. */
-export const RADIOTHERAPY_WORDS: readonly string[] = ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy"];
+export const RADIOTHERAPY_WORDS: readonly string[] = ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy", "sabr", "sbrt", "radiation", "chemoradiation"];
 /** Radiotherapy ids whose field is the pelvis, besides those that name it ("pelvic", "pelvis"). */
 export const PELVIC_RADIOTHERAPY_IDS: readonly string[] = ["external-beam-and-brachytherapy"];
 /** Cancers (the decision model's) whose every radiotherapy option in the corpus treats the pelvis: anal cancer. */
@@ -558,7 +573,11 @@ export const pelvicRadiotherapy = (id: string, cancer?: string): boolean =>
   id.split("-").some(w => w === "pelvic" || w === "pelvis") || PELVIC_RADIOTHERAPY_IDS.includes(id)
   || (cancer !== undefined && PELVIC_RADIOTHERAPY_CANCERS.includes(cancer));
 
+// These two treatment fields may be close to the uterus. Do not apply this rule to distant sarcoma sites.
+const abdominalRadiotherapy = (id: string): boolean => id === "pancreatic-radiotherapy" || id === "retroperitoneal-radiotherapy";
+
 const RADIOTHERAPY_NAMES: Readonly<Record<string, string>> = {
+  sabr: "stereotactic ablative radiotherapy",
   "para-aortic-radiotherapy": "para-aortic radiotherapy",
   "external-beam-and-brachytherapy": "external beam radiotherapy and brachytherapy",
   "iodine-125-plaque-brachytherapy": "iodine-125 plaque brachytherapy",
@@ -584,14 +603,20 @@ const KAL_STRUIKMANS: Source = {
   text: "This threshold dose is not generally reached with curative radiotherapy during pregnancy, provided that tumours are located sufficiently far from the fetus and that precautions have been taken to protect the unborn child against leakage radiation and collimator scatter of the teletherapy machine",
   checkedOn: CHECKED,
 };
+const ABDOMINAL_RT: Source = {
+  label: "Wirth and colleagues, Chemo- and Radiotherapy of Gastrointestinal Tumors during Pregnancy, treatment planning and dose calculations",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11975343/",
+  text: "abdominal or pelvic irradiation of a pregnant woman should only be considered in rare, exceptional cases with vital indications",
+  checkedOn: CHECKED,
+};
 export const RADIOTHERAPY_PREGNANCY_SOURCES: readonly Source[] = [ICRP_84, AAPM_TG36, KAL_STRUIKMANS];
 
 /** The basis of the radiotherapy gate, with the words of its sources (read on PubMed and Crossref, 2026-12-12). */
-export const RADIOTHERAPY_PREGNANCY_BASIS = "Radiation reaches the fetus directly when the pelvis is treated, and by scatter and leakage when another site is. ICRP Publication 84 (2000) says it is important to ascertain whether a patient is pregnant before radiotherapy, that cancers remote from the pelvis usually can be treated with radiotherapy during pregnancy with careful planning, and that \"Cancers in the pelvis cannot be adequately treated during pregnancy without severe or lethal consequences for the fetus.\" The AAPM Task Group 36 report (Stovall and colleagues, 1995) gives medical physicists the data and techniques \"to estimate the radiation dose the fetus will receive and to reduce this dose with appropriate shielding\", and Kal and Struikmans (2005) write that effects such as organ malformation probably arise only above a threshold dose of 0.1 to 0.2 Gy, which \"is not generally reached with curative radiotherapy during pregnancy, provided that tumours are located sufficiently far from the fetus\" and leakage radiation and collimator scatter are shielded. Pelvic radiotherapy is contraindicated while the pregnancy continues; radiotherapy elsewhere is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
+export const RADIOTHERAPY_PREGNANCY_BASIS = "Radiation reaches the fetus directly when the pelvis is treated, and by scatter and leakage when another site is. ICRP Publication 84 (2000) says it is important to ascertain whether a patient is pregnant before radiotherapy, that cancers remote from the pelvis usually can be treated with radiotherapy during pregnancy with careful planning, and that \"Cancers in the pelvis cannot be adequately treated during pregnancy without severe or lethal consequences for the fetus.\" The AAPM Task Group 36 report (Stovall and colleagues, 1995) gives medical physicists the data and techniques \"to estimate the radiation dose the fetus will receive and to reduce this dose with appropriate shielding\", and Kal and Struikmans (2005) write that effects such as organ malformation probably arise only above a threshold dose of 0.1 to 0.2 Gy, which \"is not generally reached with curative radiotherapy during pregnancy, provided that tumours are located sufficiently far from the fetus\" and leakage radiation and collimator scatter are shielded. Pelvic radiotherapy is contraindicated while the pregnancy continues. As a precaution this board also rules out pancreatic and retroperitoneal fields because safe distance from the fetus cannot be assumed. Other radiotherapy is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
 
 /**
- * A pregnant patient and the radiotherapy an option gives (`radiotherapyItems`): contraindicated when a field is the
- * pelvis (`pelvicRadiotherapy`), and held otherwise. One alert, naming every radiotherapy the option gives. `cancer` is
+ * A pregnant patient and the radiotherapy an option gives (`radiotherapyItems`): contraindicated for pelvic,
+ * pancreatic and retroperitoneal fields, and held otherwise. One alert, naming every radiotherapy the option gives. `cancer` is
  * the decision model's cancer. Its detail starts from the radiotherapy, not the patient: the board puts the option and
  * the pregnancy before it.
  */
@@ -599,17 +624,21 @@ export function radiotherapyPregnancyAlerts(radiotherapy: readonly string[], pat
   const values = stated(patient, "pregnancyStatus");
   if (!allAmong(values, ["pregnant"]) || !radiotherapy.length) return [];
   const pelvic = radiotherapy.filter(r => pelvicRadiotherapy(r, cancer));
-  const other = radiotherapy.filter(r => !pelvic.includes(r));
+  const abdominal = radiotherapy.filter(abdominalRadiotherapy);
+  const other = radiotherapy.filter(r => !pelvic.includes(r) && !abdominal.includes(r));
   const named = (rs: readonly string[]) => rs.map(radiotherapyName).join(", ");
   return [{
-    gate: "pregnancy-radiotherapy", severity: pelvic.length ? "contraindicated" : "hold", dimension: "pregnancyStatus", values: values!,
+    gate: "pregnancy-radiotherapy", severity: pelvic.length || abdominal.length ? "contraindicated" : "hold", dimension: "pregnancyStatus", values: values!,
     drugs: [...radiotherapy],
     detail: [
       pelvic.length && `${named(pelvic)} treats the pelvis, which cannot be irradiated in pregnancy without severe or lethal harm to the fetus: not given while the pregnancy continues, and the timing of treatment is planned with the oncology and obstetric teams`,
+      abdominal.length && `${named(abdominal)} treats the abdomen. This board rules it out during pregnancy because of the risk to the fetus. Discuss timing and alternatives with the radiation oncology and obstetric teams`,
       other.length && `${named(other)} reaches the fetus by scatter: not started until a medical physicist has estimated and minimised the fetal dose and the radiation oncology and obstetric teams have reviewed the plan`,
     ].filter(Boolean).join("; "),
-    basis: RADIOTHERAPY_PREGNANCY_BASIS,
-    sources: [...RADIOTHERAPY_PREGNANCY_SOURCES],
+    basis: RADIOTHERAPY_PREGNANCY_BASIS + (abdominal.length
+      ? " Wirth and colleagues modelled fetal exposure and advise considering abdominal irradiation only in exceptional, vital circumstances without an alternative."
+      : ""),
+    sources: abdominal.length ? [...RADIOTHERAPY_PREGNANCY_SOURCES, ABDOMINAL_RT] : [...RADIOTHERAPY_PREGNANCY_SOURCES],
   }];
 }
 

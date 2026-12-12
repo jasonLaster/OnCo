@@ -65,7 +65,7 @@ export const colonAdjuvant: {
         "colon-stage2-dynamic-chemo-reduction", "colon-dmmr-stage2-no-fluorouracil-benefit",
       ] },
     { tool: "colorectal-adjuvant-chemotherapy", card: "dpd-and-monitoring",
-      claims: ["colon-duration-neurotoxicity", "colon-oxaliplatin-neuropathy-persistence"] },
+      claims: ["colon-dpd-testing", "colon-duration-neurotoxicity", "colon-oxaliplatin-neuropathy-persistence"] },
     { tool: "colorectal-adjuvant-chemotherapy", card: "follow-up",
       claims: ["colon-practice-ng151-followup"] },
   ],

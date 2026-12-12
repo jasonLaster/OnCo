@@ -41,6 +41,4 @@ export const inputs: ModelInputInput[] = [
   row("reconstruction-undecided", "stages-again", "Usually more than one operation", [1], "trade"),
   row("reconstruction-undecided", "delay", "Chemotherapy timing in weeks from surgery, Cancer Research UK patient information", [6], "delay"),
   row("lymphoedema-whatever-you-choose", "fifth", "More than one in five survivors", [1, 5], "arm-incidence"),
-  { id: "bsurg-card-first-month", use: "breast-surgery-choice#lymphoedema-whatever-you-choose", basis: "unsourced", values: [1],
-    label: "Nearly all prevention arranged in the first month", note: "NG101 requires information before treatment. Neither it nor the incidence review establishes this one-month window." },
 ];

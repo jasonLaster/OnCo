@@ -45,6 +45,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "axillary-rt", label: "Review the investigational alternative of axillary irradiation instead of completion dissection",
+      intervention: [{ kind: "radiotherapy", id: "axillary-irradiation" }],
       appliesTo: { ...residualSample, ...n1, postNeoadjuvantClinicalNodes: ["ycN0"] }, conflictsWith: ["alnd"],
       argumentsAgainst: [arg("alnd", "Replacing dissection remains unresolved. Alliance A011202 and TAXIS include nodal irradiation in both arms. Trial eligibility needs separate review.")],
       uncertainties: pending,
@@ -61,6 +62,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "omit-rni", label: "Discuss whole-breast irradiation alone after conservation",
+      intervention: [{ kind: "radiotherapy", id: "whole-breast-irradiation" }],
       appliesTo: { ...responder, breastProcedure: ["conservation"] },
       argumentsFor: [b51],
     },
@@ -75,6 +77,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "high-risk-pmrt", label: "Discuss chest-wall and regional nodal irradiation after mastectomy",
+      intervention: [{ kind: "radiotherapy", id: "chest-wall-and-regional-nodal-irradiation" }],
       appliesTo: [
         { ...advanced, breastProcedure: ["mastectomy"] },
         { ...residual, breastProcedure: ["mastectomy"], residualNodes: ["ypn-positive"] },
@@ -84,22 +87,26 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "advanced-rni", label: "Review regional irradiation after conservation despite a complete nodal response",
+      intervention: [{ kind: "radiotherapy", id: "regional-nodal-irradiation" }],
       appliesTo: { ...advanced, breastProcedure: ["conservation"], postNeoadjuvantPathNodes: ["ypN0"] },
       argumentsFor: [arg("advanced-rni", "This is consensus guidance for initial cN2–3 disease, outside the B-51 population.")],
     },
     {
       id: "residual-rni", label: "Discuss regional irradiation with breast irradiation after conservation",
+      intervention: [{ kind: "radiotherapy", id: "breast-and-regional-nodal-irradiation" }],
       appliesTo: { ...residual, breastProcedure: ["conservation"] },
       argumentsFor: [arg("residual-rni", "Guidance supports regional treatment when nodal metastases remain.")],
     },
     {
       id: "intermediate-pmrt", label: "Weigh chest-wall control against treatment burden after intermediate-risk primary mastectomy",
+      intervention: [{ kind: "radiotherapy", id: "chest-wall-irradiation" }],
       appliesTo: supremo,
       argumentsFor: [arg("supremo-local", "SUPREMO found fewer chest-wall recurrences with irradiation.")],
       argumentsAgainst: [arg("supremo", "There was no clear overall survival gain.")],
     },
     {
       id: "primary-node-positive-pmrt", label: "Review chest-wall and regional radiation with one to three positive nodes after primary mastectomy and dissection",
+      intervention: [{ kind: "radiotherapy", id: "chest-wall-and-regional-nodal-irradiation" }],
       appliesTo: { ...supremo, axillaryNodes: ["1-3"], axillaryStagingMethod: ["alnd"] },
       argumentsFor: [arg("pmrt", "Older trials of combined radiation fields found lower breast cancer mortality. Current absolute benefit may differ.")],
       argumentsAgainst: [arg("supremo", "The contemporary chest-wall trial asked a narrower question and found no clear survival gain.")],

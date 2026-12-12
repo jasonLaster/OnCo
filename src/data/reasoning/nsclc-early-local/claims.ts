@@ -14,6 +14,24 @@ const q = (section: string, text: string, chapter = "Management") => ({
 
 export const claims: ClaimInput[] = [
   {
+    id: "nsclc-ild-pneumonitis", kind: "safety", situation: { ...nsclc, priorIld: ["history-of-ild"] },
+    statement: "People with interstitial lung disease are at higher risk of severe or fatal lung inflammation (pneumonitis) after chest radiotherapy.",
+    evidence: [{ direction: "supports", inference: "systematic-review", quote: {
+      label: "Saha and colleagues, systematic review of thoracic radiotherapy in lung cancer with interstitial lung disease",
+      url: "https://pubmed.ncbi.nlm.nih.gov/35168842/", checkedOn: "2026-12-12",
+      text: "In conclusion, patients with lung cancer associated with ILD have a poor prognosis. They are at high risk of severe and even fatal radiation pneumonitis.",
+    } }],
+  },
+  {
+    id: "nsclc-pdq-stage-ii-rt", kind: "practice", situation: { ...nsclc, lungStage: ["II", "IIB"] },
+    statement: "For stage II disease when surgery is medically unsuitable or the tumour is inoperable, the NCI describes radiotherapy aimed at cure if lung function allows.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "National Cancer Institute, NSCLC Treatment PDQ, treatment of stage II disease",
+      url: "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq", checkedOn: "2026-12-12",
+      text: "Patients with potentially operable tumors with medical contraindications to surgery or those with inoperable stage II disease and with sufficient pulmonary reserve are candidates for radiation therapy with curative intent.",
+    } }],
+  },
+  {
     id: "nsclc-ng122-lobectomy", kind: "practice", situation: nsclc,
     statement: "NICE offers lobectomy to people well enough for treatment aimed at cure. A larger operation is reserved for when it is needed to get clear margins.",
     evidence: [

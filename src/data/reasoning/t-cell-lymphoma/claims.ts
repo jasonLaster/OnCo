@@ -16,6 +16,16 @@ function claim(key: string, statement: string, first = key, second?: string, not
     result: id(second), direction: "supports", inference, applicability: note?.analysis ? note : undefined,
     overlapNote: "The absolute estimate and hazard ratio describe the same participants.",
   });
+  // The primary report targeted 75% sALCL. Its Results give the observed case mix for both analyses.
+  if (key === "echelon-pfs" || key === "echelon-os") {
+    statement += " Systemic anaplastic large cell lymphoma accounted for 316 of 452 participants (70%). The overall estimate may differ for other types, including follicular helper T-cell lymphoma.";
+    for (const text of ["A total of 452 subjects across 17 countries were recruited and randomised", "most subjects (316 subjects [70%]) had sALCL"]) evidence.push({
+      direction: "supports", inference: "rate-description",
+      quote: { label: "ECHELON-2, primary report, Results (PMID 30522922)", checkedOn: "2026-12-12",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436818/",
+        text },
+    });
+  }
   return {
     id: id(key), statement, situation: population, intervention, comparator, outcome: { endpoint }, evidence,
     kind: endpoint === "adverse-event" ? "safety" : comparator.length ? "effect" : "rate",

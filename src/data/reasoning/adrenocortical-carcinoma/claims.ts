@@ -57,7 +57,7 @@ export const claims: ClaimInput[] = [
   trial("adiuvo-rfs-hr", "After complete removal of a lower-risk tumour, five-year recurrence-free survival was 79% with mitotane and 75% with surveillance, a difference that could be chance.",
     crossesOne, [["adiuvo-rfs-5y"]]),
   claim("effect", "randomized-comparison", "adiuvo-os-5y",
-    "In the same trial, five-year overall survival was 95% with mitotane and 86% with surveillance. Two and five people died, and the difference was not significant."),
+    "In ADIUVO, after complete removal of a tumour with a low Ki-67, five-year overall survival was 95% with mitotane and 86% with surveillance. Two and five people died, and the difference was not significant."),
   safety("adiuvo-discontinued", "All 42 people who took mitotane in the trial had side effects, and 19% stopped treatment."),
 
   series("terzolo-hr-italy", "In a look back at records, median time free of recurrence after surgery was 42 months with mitotane, against 10 and 25 months in two groups without it.",
@@ -73,6 +73,8 @@ export const claims: ClaimInput[] = [
     { ...notAssigned, analysis: "An exploratory look made after the fact.", subgroup: "The report does not say these groups were planned in advance." },
     [["calabrese-os-stage-iii", { ...notAssigned, analysis: "An exploratory look made after the fact.", subgroup: "The report does not say this group was planned in advance." }]]),
 
+  guideline("ese-margin-review", s.uncertainMargin, [], "We recommend that all patients with suspected and proven ACC are discussed in a multidisciplinary expert team meeting.",
+    "The European guideline recommends discussion by an expert team. Ask the team to review the pathology when the surgical margin is uncertain."),
   guideline("ese-adjuvant-high-risk", s.resected, ["mitotane"], guidelineText.highRisk,
     "The European Society of Endocrinology and ENSAT guideline suggests mitotane after surgery when the risk of return is thought high: ENSAT stage III, an R1 resection, or Ki-67 above 10%."),
   guideline("ese-advanced-edp-mitotane", s.advanced, edpMitotane, guidelineText.advanced,

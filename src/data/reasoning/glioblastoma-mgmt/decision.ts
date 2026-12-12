@@ -13,6 +13,7 @@ const combinedTreatment = [
   reason("perry-interaction", "CE.6 also left the difference in benefit by MGMT status uncertain."),
 ];
 const tmz = ["temozolomide"];
+const radiation = { kind: "radiotherapy", id: "brain-radiotherapy" } as const;
 // Fitness is judged separately from age. The discussion labels preserve trial criteria that
 // the shared fitness categories cannot express, including Karnofsky thresholds.
 export const decisions: DecisionModelInput[] = [{
@@ -21,7 +22,7 @@ export const decisions: DecisionModelInput[] = [{
   options: [
     {
       id: "standard", label: "Discuss conventional radiation with concurrent and adjuvant temozolomide",
-      appliesTo: { ...INITIAL, treatmentFitness: ["fit"] }, intervention: tmz, conflictsWith: ["short", "lomustine"],
+      appliesTo: { ...INITIAL, treatmentFitness: ["fit"] }, intervention: [...tmz, radiation], conflictsWith: ["short", "lomustine"],
       argumentsFor: [
         reason("standard", "The guideline supports this approach in IDH-wildtype disease."),
         reason("stupp", "The survival advantage persisted through five years."),
@@ -30,7 +31,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "short", label: "Discuss short-course radiation with temozolomide if conventional chemoradiation is unsuitable and ECOG is 0 to 2",
-      appliesTo: { ...OLDER, treatmentFitness: ["less-fit"], performanceStatus: ["0-1", "2"] }, intervention: tmz,
+      appliesTo: { ...OLDER, treatmentFitness: ["less-fit"], performanceStatus: ["0-1", "2"] }, intervention: [...tmz, radiation],
       argumentsFor: [reason("short-course", "CE.6 found longer survival when temozolomide was added to short-course radiation.")],
       argumentsAgainst: [reason("perry-interaction", "The size of the benefit by MGMT group is uncertain.")],
       conflictsWith: ["standard", "tmz-alone", "rt-alone", "supportive"],
@@ -52,6 +53,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "rt-alone", label: "Discuss radiation alone if combined treatment is too burdensome",
+      intervention: [radiation],
       appliesTo: { ...OLDER_U, treatmentFitness: ["less-fit"] },
       argumentsFor: [
         reason("single", "The guideline includes radiation alone for unmethylated tumours."),
@@ -80,7 +82,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "lomustine", label: "Discuss the investigational CeTeG schedule for ages 18 to 70 with Karnofsky score at least 70",
-      appliesTo: { ...M, treatmentFitness: ["fit"] }, intervention: ["lomustine", ...tmz], conflictsWith: ["standard"],
+      appliesTo: { ...M, treatmentFitness: ["fit"] }, intervention: ["lomustine", ...tmz, radiation], conflictsWith: ["standard"],
       argumentsFor: [reason("ceteg-os", "The small trial suggested a survival advantage."),
         reason("ceteg-eligibility", "The trial enrolled adults aged 18 to 70 whose Karnofsky score was at least 70, the group this option is written for.")],
       argumentsAgainst: [reason("ceteg-tox", "Severe adverse events were common on both schedules.")],
@@ -88,18 +90,21 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "bevacizumab", label: "Review evidence against routine first-line bevacizumab with chemoradiation",
+      intervention: [...tmz, radiation],
       appliesTo: { ...INITIAL, treatmentFitness: ["fit"] },
       argumentsFor: [reason("bev-os", "Neither survival comparison showed an advantage."), reason("rtog-pfs", "RTOG missed its progression-free survival threshold.")],
       argumentsAgainst: [reason("ava-pfs", "AVAglio showed longer progression-free survival.")],
     },
     {
       id: "retain-tmz", label: "Keep temozolomide instead of substituting nivolumab during radiation",
+      intervention: [...tmz, radiation],
       appliesTo: { ...U, treatmentFitness: ["fit"] },
       argumentsFor: [reason("cm498-os", "Survival was shorter after substitution."), reason("cm498-pfs", "The hazard of progression or death was also higher.")],
       uncertainties: ["gbm-niraparib-pending"],
     },
     {
       id: "omit-nivolumab", label: "Avoid routine addition of nivolumab to chemoradiation",
+      intervention: [...tmz, radiation],
       appliesTo: { ...CM548, treatmentFitness: ["fit"] },
       argumentsFor: [reason("cm548-os", "Overall survival did not improve."), reason("cm548-pfs", "Blinded review found no progression-free survival gain.")],
     },

@@ -4,7 +4,7 @@ import { BCS, BREAST, LIMITED, MACRO, MASTECTOMY, NEEDLE, OMISSION, PLANNING } f
 const mastectomyDiscussion = { record: "nice-ng101-2025-04", branch: 0, dimension: "breastProcedure" as const, option: ["planning"], detected: ["mastectomy"] };
 
 // Options describe discussions at successive visits. Procedure and pathology are prerequisites,
-// while intervention and requiresPrior are reserved for corpus drugs.
+// while the radiation field is part of the proposed treatment.
 export const decisions: DecisionModelInput[] = [{
   id: "breast-surgery-decision",
   title: "Local treatment for early breast cancer, from surgical planning to postoperative radiotherapy",
@@ -12,6 +12,7 @@ export const decisions: DecisionModelInput[] = [{
   options: [
     {
       id: "conserve-rt", label: "Plan breast conservation with radiotherapy",
+      intervention: [{ kind: "radiotherapy", id: "breast-irradiation" }],
       appliesTo: [
         { ...PLANNING, conservationWithRt: ["feasible"], germlineBrca: ["pathogenic-variant"] },
         { ...PLANNING, conservationWithRt: ["feasible"] },
@@ -60,6 +61,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "axillary-rt", label: "Discuss axillary irradiation instead of clearance", appliesTo: MACRO,
+      intervention: [{ kind: "radiotherapy", id: "axillary-irradiation" }],
       argumentsFor: [{ claim: "bsurg-arm", summary: "Fewer people had lymphoedema with irradiation." },
         { claim: "bsurg-axillary-control", summary: "Axillary recurrence was uncommon with both treatments." }],
       conflictsWith: ["clearance", "no-further-axilla"],
@@ -72,6 +74,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "whole-breast", label: "Discuss irradiation after clear-margin breast conservation", appliesTo: BCS,
+      intervention: [{ kind: "radiotherapy", id: "whole-breast-irradiation" }],
       argumentsFor: [{ claim: "bsurg-whole", summary: "NICE normally offers whole-breast irradiation after clear-margin surgery for invasive disease." }],
       uncertainties: ["bsurg-debra-pending"], conflictsWith: ["omit-breast"],
     },
@@ -83,6 +86,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "pmrt", label: "Offer or consider radiotherapy after primary mastectomy according to pathology",
+      intervention: [{ kind: "radiotherapy", id: "postmastectomy-radiotherapy" }],
       appliesTo: { ...MASTECTOMY, phase: ["adjuvant-after-primary-surgery"], postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear"] },
       argumentsFor: [{ claim: "bsurg-pmrt", summary: "Offer for involved margins or macrometastases and consider for node-negative T3 or T4 disease." }],
       uncertainties: ["bsurg-tailor-pending"],

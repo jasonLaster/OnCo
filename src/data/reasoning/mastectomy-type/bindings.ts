@@ -44,6 +44,7 @@ export const studies = {
   "pretreated-regional": bind(postChemo, regional, nipple),
   "pretreated-nipple": bind(postChemo, nac, nipple),
   "mri-distance": bind(nsm, regional, nipple, nipple, "MRI distance at most 2 cm versus over 2 cm"),
+  "distance-letter": bind(nsm, regional, nipple, nipple, "MRI distance at most 1 cm versus over 1 cm"),
   explant: bind(nsm, "reconstruction-complication", [...implant, radiation("post-mastectomy-radiotherapy")], implant),
   prevention: bind(brca, "second-primary", [procedure("risk-reducing-nipple-sparing-mastectomy")]),
   sweden: bind(breast, os, mastectomy, bct, "Mastectomy without radiation versus conservation with radiation"),

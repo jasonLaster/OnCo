@@ -9,7 +9,21 @@ const first: Situation = { cancer: "nsclc", phase: ["metastatic-first-line"], cl
 const eligible = (s: Situation) => evaluateDecision(graph, model, s).filter(o => o.applies).map(o => o.id).sort();
 const neither: Situation = { ...first, driverAlteration: ["no-egfr-alk"] };
 
-describe("first-line metastatic NSCLC evidence", () => {
+describe("metastatic NSCLC evidence", () => {
+  it("requires non-squamous ALK disease and progression on lorlatinib for the later-line guideline option", () => {
+    const later: Situation = { ...first, phase: ["metastatic-later-line"], driverAlteration: ["alk-rearranged"], nsclcHistology: ["non-squamous"] };
+    const progressed: Situation = { ...later, lorlatinibProgression: ["progressed"] };
+    const id = "opt-mnsclc-platinum-after-lorlatinib";
+    expect(eligible(progressed)).toEqual([id]);
+    expect(eligible(later)).toEqual([]);
+    expect(eligible({ ...later, lorlatinibProgression: ["no-progression"] })).toEqual([]);
+    expect(eligible({ ...progressed, nsclcHistology: ["squamous"] })).toEqual([]);
+    expect(eligible({ ...progressed, driverAlteration: ["egfr-sensitizing"] })).toEqual([]);
+    expect(graph.validatePlan(model, progressed, [id], ["lorlatinib"]).valid).toBe(true);
+    expect(graph.validatePlan(model, progressed, [id], ["alectinib"]).valid).toBe(false);
+    expect(graph.claims.get("mnsclc-platinum-after-lorlatinib")?.evidence[0].inference).toBe("guideline");
+  });
+
   it("requires a driver result even when PD-L1 is high and keeps the targeted comparisons separate", () => {
     const high: Situation = { ...first, pdl1TumourCells: ["50-or-more"], nsclcHistology: ["non-squamous"] };
     expect(eligible(high)).toEqual([]);

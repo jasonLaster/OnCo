@@ -6,6 +6,7 @@ import {
 const arg = (id: string, summary: string) => ({ claim: "axrt-" + id, summary });
 const pending = ["axrt-residual-pending"];
 const b51 = arg("b51", "B-51 found no clear reduction in invasive recurrence or breast cancer death. Its confidence interval still allows benefit or harm.");
+const b51Limits = arg("b51-application", "The pooled result cannot establish that omission is equally safe for each operation or subtype. Outcomes for people with isolated tumour cells were not reported separately.");
 
 export const decisions: DecisionModelInput[] = [{
   id: "breast-axilla-nodal-rt-decision",
@@ -65,6 +66,7 @@ export const decisions: DecisionModelInput[] = [{
       intervention: [{ kind: "radiotherapy", id: "whole-breast-irradiation" }],
       appliesTo: { ...responder, breastProcedure: ["conservation"] },
       argumentsFor: [b51],
+      argumentsAgainst: [b51Limits],
     },
     {
       id: "omit-pmrt", label: "Discuss omitting both chest-wall and regional irradiation after mastectomy",
@@ -73,7 +75,7 @@ export const decisions: DecisionModelInput[] = [{
         { ...responder, breastProcedure: ["mastectomy"] },
       ],
       argumentsFor: [b51],
-      argumentsAgainst: [arg("conditional", "The joint guideline still conditionally recommends irradiation. Review initial extent and individual risks.")],
+      argumentsAgainst: [b51Limits, arg("conditional", "The joint guideline still conditionally recommends irradiation. Review initial extent and individual risks.")],
     },
     {
       id: "high-risk-pmrt", label: "Discuss chest-wall and regional nodal irradiation after mastectomy",

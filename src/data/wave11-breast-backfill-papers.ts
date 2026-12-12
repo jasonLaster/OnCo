@@ -11,7 +11,7 @@ const ct = (nct: string) => ({ label: `ClinicalTrials.gov ${nct}`, url: `https:/
  * Six breast cancer and checkpoint-toxicity publications resolved live through PubMed, Europe PMC, Crossref and
  * ClinicalTrials.gov on 11 December 2026 for Wave 11I (early breast cancer real-world reasoning coverage). Every
  * PubMed id and DOI was checked against the corpus first so no duplicate paper record is created; PMID 34110325
- * carries no abstract on PubMed or Europe PMC and no PubMed Central full text, so it is omitted rather than guessed.
+ * carries no abstract on PubMed or Europe PMC and no PubMed Central full text, so it was omitted here. The mastectomy slice now cites its text via OpenAlex.
  * Every load-bearing figure sits in src/data/paper-results-backfill-wave11-breast-2026-12.json beside its verbatim
  * source span.
  */

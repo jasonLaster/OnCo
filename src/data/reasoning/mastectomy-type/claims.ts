@@ -3,8 +3,8 @@ import { studies } from "./bindings";
 import { absenceClaims } from "./claims-absence";
 import { brca, breast, clear, nsm } from "./situations";
 
-type Design = "observational-comparison" | "observational-rate" | "systematic-review" | "single-arm";
-function finding(id: keyof typeof studies, kind: "effect" | "rate" | "safety", inference: Design,
+type Design = "observational-comparison" | "observational-rate" | "systematic-review" | "single-arm" | "prognostic-association";
+function finding(id: keyof typeof studies, kind: "effect" | "rate" | "safety" | "prognosis", inference: Design,
   statement: string, applicability: Record<string, string> = {}): ClaimInput {
   const { population, endpoint, intervention, comparator, regimen } = studies[id];
   return {
@@ -44,6 +44,8 @@ export const claims: ClaimInput[] = [
   finding("distance-nipple", "effect", comparison, "At distances up to 1 cm versus farther away, 5-year nipple or areola recurrence was 5.1% versus 2.8% (P = 0.072).", matched),
   finding("mri-distance", "effect", comparison, "The MRI subset showed a trend toward more local or regional recurrences at distances up to 2 cm (8.7% versus 2.0%).",
     { confounded: "MRI was available only for a subset. No factor was significant in regression analysis." }),
+  finding("distance-letter", "prognosis", "prognostic-association",
+    "Wu’s letter describes the same MRI series by Frey. Local or regional recurrence was more frequent with tumours up to 1 cm from the nipple than farther away (25% versus 2.4%), but the closer group was too small to estimate risk reliably."),
   finding("pretreated-regional", "rate", rate, "After preoperative chemotherapy and nipple preservation, the series estimated 5-year local or regional recurrence at 11.0%."),
   finding("pretreated-nipple", "rate", rate, "The same post-chemotherapy series estimated 5-year nipple or areola recurrence at 1.9%."),
   finding("explant", "safety", comparison, "After nipple preservation and immediate implant reconstruction, postoperative radiation was associated with more implant removals (odds ratio 5.634, 95% CI 1.405 to 22.603)."),
@@ -109,7 +111,7 @@ export const claims: ClaimInput[] = [
   {
     id: "mst-close", kind: "translation", situation: { ...clear, tumourToNippleDistance: ["up-to-1cm"] },
     statement: "A short distance alone leaves room to discuss nipple preservation if examination and imaging show no involvement and the margin behind the nipple is clear.",
-    premises: ["mst-no-direct-trial", "mst-distance-local", "mst-distance-nipple", "mst-mri-distance", "mst-nipple-margin"],
+    premises: ["mst-no-direct-trial", "mst-distance-local", "mst-distance-nipple", "mst-mri-distance", "mst-distance-letter", "mst-nipple-margin"],
     assumption: "Without direct randomised evidence, the discussion relies on selection and pathology assessment comparable to the matched cohort. The studies cannot establish a universal safe distance.",
   },
   {

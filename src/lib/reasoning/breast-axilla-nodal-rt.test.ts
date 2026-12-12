@@ -82,6 +82,14 @@ describe("Axillary surgery and regional radiotherapy", () => {
       expect(model.options.flatMap(o => o.argumentsFor.map(a => a.claim))).not.toContain(c.id);
     }
     expect(g.gradeClaim("axrt-b51").ledger.some(entry => entry.domain === "imprecision")).toBe(true);
+    expect(g.gradeClaim("axrt-b51").tier).toBe("moderate");
+    expect(g.gradeClaim("axrt-b51-application").tier).toBe("low");
+    expect(g.defeatersOn("axrt-b51-application").map(d => d.id).sort()).toEqual([
+      "axrt-limit-cells", "axrt-limit-stage", "axrt-limit-subtype-transfer",
+    ]);
+    for (const id of ["omit-rni", "omit-pmrt"]) {
+      expect(model.options.find(o => o.id === id)?.argumentsAgainst.map(a => a.claim)).toContain("axrt-b51-application");
+    }
     for (const id of ["ma20", "eortc", "dbcg"]) expect(g.shareCohort("axrt-nodes", "axrt-" + id)).toBe(true);
     expect(g.shareCohort("axrt-b51", "axrt-b51-tnbc")).toBe(true);
     expect(g.gradeClaim("axrt-b51-tnbc").tier).not.toBe("high");

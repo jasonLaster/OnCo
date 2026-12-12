@@ -592,8 +592,7 @@ export function v6Trajectories(): V6Trajectory[] {
         revision("CROWN progression-free survival as of 2020, 2024 and 2026", "crown-pfs-hr-7y", [[2020, "crown-pfs-hr-primary", true], [2024, "crown-pfs-hr-5y", true], [2026, "crown-pfs-hr-7y", true]]),
         gate("a strong CYP3A4 inducer contraindicates lorlatinib", MNSCLC, alk, { cyp3a4Comedication: ["strong-inducer"] }, "opt-mnsclc-lorlatinib", "drug-interaction-cyp3a4", "contraindicated"),
         abstains("after progression on lorlatinib the first-line model offers nothing", MNSCLC, P({ ...alk, phase: ["metastatic-later-line"] })),
-        modelCovers("a decision model for ALK-positive disease after lorlatinib", "later-line ALK-positive NSCLC", m => writtenOn(m, "driverAlteration", "alk-rearranged") && writtenOn(m, "phase", "metastatic-later-line"),
-          "No later-line ALK model is in the graph; after lorlatinib the graph abstains rather than offering an untested option."),
+        modelCovers("a decision model for ALK-positive disease after lorlatinib", "later-line ALK-positive NSCLC", m => writtenOn(m, "driverAlteration", "alk-rearranged") && writtenOn(m, "phase", "metastatic-later-line")),
       ],
     });
   }

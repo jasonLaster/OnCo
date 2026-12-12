@@ -59,9 +59,16 @@ export const claims: ClaimInput[] = [
     "In INSEMA, omitting sentinel surgery met the noninferiority criterion for invasive disease-free survival with planned breast conservation.",
     { imprecise: "The interval spans no effect and allows differences within the noninferiority margin." }),
 
+  // The randomized estimate is direct for the entire enrolled population. Applying it to a particular
+  // operation or subtype is a separate inference, with its own limits on both omission cards.
   finding("b51", "effect", "randomized-comparison",
-    "In B-51, adding regional irradiation after nodal response did not significantly improve the invasive breast cancer recurrence-free interval (HR 0.88, 95% CI 0.60 to 1.28) after median follow-up of 59.5 months.",
+    "Across both operations and all subtypes in B-51, regional nodal irradiation did not significantly improve the invasive breast cancer recurrence-free interval after nodal response (HR 0.88, 95% CI 0.60 to 1.28, median follow-up 59.5 months). The interval allows both benefit and harm.",
     { imprecise: "The interval includes benefit and harm. A superiority trial with 109 events cannot establish equivalence." }),
+  {
+    id: "axrt-b51-application", kind: "translation", situation: responder, premises: ["axrt-b51"],
+    statement: "B-51 supports discussing omission after a complete nodal response within the trial criteria. The pooled result cannot establish equal outcomes for each operation, breast cancer subtype or group with isolated tumour cells.",
+    assumption: "Applying the average effect to a person assumes that the operation, subtype and residual isolated tumour cells do not materially change that effect.",
+  },
   finding("tnbc", "effect", "randomized-subgroup",
     "The exploratory triple-negative subgroup estimate was imprecise (HR 2.30, 95% CI 1.00 to 5.25) and cannot establish harm from irradiation.",
     { subgroup: "A smaller subtype stratum within the whole trial.", analysis: "Exploratory comparison with wide limits and multiple subgroups." }),

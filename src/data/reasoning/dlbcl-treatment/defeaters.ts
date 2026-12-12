@@ -17,7 +17,7 @@ export const defeaters: Defeater[] = [
     id: "dlbcl-belinda-delay-unexplained",
     target: { claim: "dlbcl-second-line-car-t-class-efs" },
     kind: "undercutting",
-    statement: "BELINDA measured a median of 52 days from leukapheresis to infusion and more progression at week 6 on tisagenlecleucel (25.9% against 13.8%), but the abstract reports no analysis that separates patients infused promptly from patients infused late, so the delay is a candidate explanation for the null result, not a finding.",
+    statement: "In BELINDA, the median time from leukapheresis to infusion was 52 days, and more patients on tisagenlecleucel had progression at week 6 (25.9% against 13.8%). The abstract reports no comparison of prompt and late infusions, so delay remains a possible explanation for the null result.",
     basis: { result: "belinda-manufacturing-interval-2022" },
     status: "open",
   },
@@ -143,7 +143,7 @@ export const defeaters: Defeater[] = [
     id: "dlbcl-starglo-regional-subgroups",
     target: { claim: "dlbcl-starglo-os" },
     kind: "undermining",
-    statement: "STARGLO reports regional subgroup analyses and attributes differences between them to small samples, baseline imbalance and different next therapy; the 3-year report prints no regional hazard ratios in the text read here, so whether the survival benefit holds in every region is not shown.",
+    statement: "STARGLO’s authors attribute regional differences in the subgroup analyses to small samples, differences at baseline and the treatments patients received next. The text reviewed from the 3-year report gives no regional hazard ratios, so whether the survival benefit holds in every region remains unclear.",
     basis: {
       quote: {
         label: "Abramson et al., STARGLO 3-year follow-up, Blood Adv 2026 (PMID 42269085), Results",

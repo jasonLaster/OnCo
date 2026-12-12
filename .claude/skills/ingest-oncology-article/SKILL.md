@@ -18,16 +18,19 @@ thing it can ship.
   private material, the id is public and may be used; nothing else from where you found it may be.
 - Work in your own git worktree. Do not ship, push or set `ONCO_PRODUCT_APPROVED`: data ships on its own, product
   changes wait for the owner.
+- Run no Node on the laptop: no `node`, `npx`, `tsx`, `vitest`, `tsc`, `eslint` or `npm run`. Parallel worktrees ran
+  the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `rg`, `curl`, small
+  `python3` and file edits.
 
 ## Procedure
 
-1. **Pick the paper.** For a backfill: `npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30`, or `--slice
-   <name>`. For a new paper: you have a PMID or DOI.
+1. **Pick the paper.** For a backfill: `ingestion-audit.ts --top-backfill 30`, or `--slice <name>` (on Modal). For a
+   new paper: you have a PMID or DOI.
 2. **Resolve and read.** Fetch the full text (Europe PMC `fullTextXML` for the PMC id, saved to a scratch directory
    outside the repository). Fall back to the abstract and say so. Read the numbers from the raw text, not from a
    summary of it.
-3. **Check what exists.** Search the corpus for the PMID, DOI and NCT id; run `npm run dedupe`; for a known paper,
-   `ingestion-audit.ts --paper <pmid>`. Supplement the record that exists; do not write a second one.
+3. **Check what exists.** Search the corpus for the PMID, DOI and NCT id with `rg`; run `npm run dedupe` and, for a
+   known paper, `ingestion-audit.ts --paper <pmid>`, both on Modal. Supplement the record that exists; do not write a second one.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
    grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write
    `not-stated` when the paper does not say); cohorts with sample sizes; supersession of an earlier cut.
@@ -37,9 +40,8 @@ thing it can ship.
    `src/data/index.ts`: DOI, PMID, trial, registration, `studyRole`, and a caveat that says only what the paper says.
 6. **Wire it.** Cohorts, bindings, claims and defeaters in a dated module under `src/data/reasoning/`, appended to
    its slice in `src/data/reasoning/index.ts`. Write a defeater wherever the analysis limits the claim.
-7. **Gate it**: `npx tsx scripts/reasoning/check-results.ts <file>`; `npx tsx scripts/reasoning/lint.ts` (target "0
-   owed"); `npx tsx scripts/reasoning/eval.ts`; validate, typecheck, lint and the reasoning, tone and audit tests,
-   on Modal through the `onco-modal-runner` skill rather than a busy laptop.
+7. **Gate it, on Modal.** Every command below runs in a Modal sandbox through the `onco-modal-runner` skill; the
+   recipes are under "Run the gates on Modal". Then work down the pre-commit checklist below.
 8. **Measure.** Re-run `ingestion-audit.ts --paper <pmid>` and report the before and after score and the items still
    below full credit, with the reason.
 
@@ -73,3 +75,68 @@ thing it can ship.
 - A PMC author manuscript can differ from the abstract (a 99.5% interval against a 95% one, 6.5 against 6.9 months). Keep both
   and mark the later one with `sourceConflict`; never choose silently.
 - Verify every `source.text` against the fetched abstract or full text with a script before writing the file, not after.
+
+## Run the gates on Modal
+
+`R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py`, run from the worktree. Call it as `uv run --script $R`;
+`python3 $R` fails with "No module named 'modal'". Each `--cmd` is `name=command` in its own sandbox; repeat it to run
+several at once, and `--pull` copies a file back into the trace, never into the worktree.
+
+```sh
+uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
+  --cmd "results=npx tsx scripts/reasoning/check-results.ts src/data/<file>.json" \
+  --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
+  --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
+  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts" \
+  --cmd "eval=npx tsx scripts/reasoning/eval.ts && npx tsx scripts/reasoning/eval-vignettes.ts --strict"
+uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
+uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts \
+  src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts src/data/orphans.test.ts \
+  src/lib/reasoning/eval-v4-surfaces-stress.test.ts scripts/audit.test.ts"
+uv run --script $R run --worktree "$PWD" --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>"
+```
+
+`lint.ts` wants "0 owed"; `trace-lineage.ts --audit` exits 1 on any broken hop; the freshness ratchet exits 0 only at
+0 stale and 0 mixed; `eval-vignettes.ts --strict` fails on known gaps too. A remote failure is real until shown
+otherwise; read `~/.onco-modal/traces/<run>/jobs/<job>.log`.
+
+## Sources the abstract leaves out
+
+- **Supplementary tables.** When the abstract reports only the subgroups that differed, the null strata are usually in
+  the appendix. Europe PMC serves an open-access paper's supplement as one ZIP:
+  `curl -sL -o supp.zip "https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles"`. Unzip it into
+  its own empty scratch directory outside the repository, read the table there (a PDF or DOCX may need text extraction;
+  an image-only table cannot be read, so name the gap), and quote the row verbatim in `source.text` with `section`
+  naming the supplementary table. A supplement table is evidence, not a reason to drop the abstract's own result.
+- **DOI-only conference updates** (an ASCO or ESMO abstract, an online-first NEJM paper not yet in PubMed). Results are
+  keyed by PubMed id, so such a cut cannot be a `PaperResult`. Resolve the DOI through Crossref, then record what it
+  says as a defeater or quote whose `basis.quote` carries the meeting abstract's own words, a `doi.org` URL and
+  `checkedOn`, labelled as a meeting abstract; `oes-adj-survival` in
+  `src/data/reasoning/oesophageal-treatment/defeaters.ts` is the model. Never borrow or guess a PubMed id for it. When
+  the full paper is indexed, ingest it as a result with `supersedes` and retire the quote.
+
+## Shaping results
+
+- **One comparison per result.** When a paper reports three or more arms, write a separate `PaperResult` and a
+  separate binding for each pairwise comparison, with its own `group` and `referenceGroup`. A three-arm hazard ratio
+  bound to the union of arms lets `compareOptions()` and `gradeClaim()` read one arm's effect as another's. Models:
+  `arms.etAo`, `arms.etA` and `arms.etAoVsA` for ELEVATE-TN in `src/data/reasoning/cll-treatment/bindings.ts`, and the
+  pairwise Dutch BCC bindings in `src/data/reasoning/bcc-treatment/bindings.ts`.
+- **No superseded lines on a head claim.** A claim cites the latest cut. The history lives on the result: the later
+  `PaperResult` names the earlier one in `supersedes`, and the earlier one stays in the corpus. Do not add an earlier
+  cut as a second evidence line on the head claim: the graph turns each such line into an undermining "superseded"
+  doubt on the claim (`src/lib/reasoning/argument.ts`), and `gates.test.ts` refuses a claim that rests only on
+  superseded cuts.
+
+## Pre-commit checklist
+
+- [ ] No orphan paper: every new paper record has an inbound link (the trial's or cancer's `keyPapers`, or a result
+      that cites it); `src/data/orphans.test.ts` holds the floor.
+- [ ] Every new PubMed id is in `src/data/paper-ids.json` and agrees with its DOI (`npx tsx scripts/paper-ids.ts` on
+      Modal, then `src/data/paper-identity.test.ts`).
+- [ ] No unsourced digit in an option label, an option summary, a defeater statement or an input label: the
+      `v4-e2e-free-text-numbers` probe in `eval-v4-surfaces-stress.test.ts`. Spell out what no result carries.
+- [ ] `check-freshness-ratchet.ts`: 0 stale, 0 mixed. A trial summary that still prints an earlier cut's figure fails.
+- [ ] `tone.test.ts` and `corpus-rules.test.ts` pass: no em or en dash in a paper summary or anywhere rendered (write
+      "to" for a range), and no trial or endpoint abbreviation in a `tldr` that the glossary does not define.
+- [ ] `check-results.ts`, `lint.ts` ("0 owed"), `trace-lineage.ts --audit` and `eval.ts` all clean on Modal.

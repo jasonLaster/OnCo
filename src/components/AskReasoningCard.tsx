@@ -142,6 +142,23 @@ function Outcomes({ card }: { card: ReasoningCard }) {
   );
 }
 
+/**
+ * Claims of the same trials that speak for another group of patients or another point in treatment than the question
+ * did (`otherPopulations`). They are set aside so the card never answers about one group with another's result, and
+ * listed here, closed by default, so that nothing is hidden. A native disclosure: no script.
+ */
+function OtherPopulations({ card }: { card: ReasoningCard }) {
+  const others = card.otherPopulations ?? [];
+  if (!others.length) return null;
+  return (
+    <details className="mt-3 border-t border-border pt-3">
+      <summary className="cursor-pointer text-sm font-medium">Evidence in other patient groups ({others.length})</summary>
+      <p className="mt-1.5 mb-2 text-xs text-muted">From the same trials, for a different group of patients or a different point in treatment than the question asked about. It does not answer the question above.</p>
+      <ul className="divide-y divide-border">{others.map((c) => <Claim key={c.id} claim={c} card={card} />)}</ul>
+    </details>
+  );
+}
+
 export function AskReasoningCard({ card }: { card: ReasoningCard }) {
   return (
     <section className="mt-6 card p-4" aria-label="Structured evidence check">
@@ -174,6 +191,7 @@ export function AskReasoningCard({ card }: { card: ReasoningCard }) {
       )}
       <Outcomes card={card} />
       {card.supersessionNote && <p className="mt-3 text-sm text-muted">{card.supersessionNote}</p>}
+      <OtherPopulations card={card} />
     </section>
   );
 }

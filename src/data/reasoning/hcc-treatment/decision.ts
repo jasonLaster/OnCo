@@ -65,16 +65,21 @@ const adjuvantAfterLocal: DecisionOptionInput[] = [
   },
 ];
 
+// EMERALD-1 (PMID 39798579), appendix, protocol Table 7. These are local TACE alternatives.
+// Mitomycin C was also permitted but is outside the safety engine's CYTOTOXIC list.
+const taceChemotherapy = [["doxorubicin"], ["epirubicin"], ["cisplatin"]];
 const embolisation: DecisionOptionInput[] = [
   {
     id: "hcc-tace-durva-bev", label: "Chemoembolisation with durvalumab and bevacizumab",
     appliesTo: taceEligible, intervention: arms.emerald.intervention,
+    coAdministered: taceChemotherapy,
     uncertainties: ["hcc-emerald-os-pending"],
     argumentsFor: [reason("emerald-pfs", "Longer progression-free survival versus chemoembolisation with placebo. The report left overall survival open.")],
   },
   {
     id: "hcc-tace-durva", label: "Chemoembolisation with durvalumab alone",
     appliesTo: taceEligible, intervention: arms.emeraldDurva.intervention,
+    coAdministered: taceChemotherapy,
     uncertainties: ["hcc-emerald-durva-os-pending"],
     argumentsAgainst: [reason("emerald-durva-pfs", "No clear progression-free survival gain versus chemoembolisation with placebo.")],
   },

@@ -30,7 +30,6 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: id("imatinib-standard"), label: "First-line imatinib at 400 mg daily", appliesTo: s.eleven(s.first), intervention: standard,
       argumentsFor: [arg("standard-dose", "This is the usual starting dose for KIT exon eleven disease."),
-        arg("b2222-response", "The early dose trial showed tumour shrinkage with imatinib."),
         arg("meta-os", "Starting higher did not improve overall survival in the pooled trials."),
         arg("s0033-ae", "The higher dose caused more severe toxicity.")],
       argumentsAgainst: [arg("meta-interaction", "The higher dose delayed progression in the separate KIT exon nine subgroup."),
@@ -74,7 +73,7 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [arg("intrigue-ae", "Fewer people had severe side effects than on sunitinib."),
         arg("intrigue-loop", "An exploratory blood analysis favoured ripretinib for KIT exon 11 with additional mutations only in exons 17 or 18.")],
       argumentsAgainst: [arg("intrigue-pfs", "INTRIGUE did not show superior progression-free survival."),
-        arg("intrigue-os", "Final survival results remained uncertain."),
+        arg("intrigue-os", "Overall survival data were immature at the interim analysis. The final analysis found no clear difference between ripretinib and sunitinib."),
         arg("intrigue-exon9", "The small subgroup with a primary KIT exon 9 mutation favoured sunitinib for progression-free survival."),
         arg("intrigue-pocket", "The exploratory blood analysis favoured sunitinib for KIT exon 11 with additional mutations only in exons 13 or 14.")],
       uncertainties: [id("insight-pending")],

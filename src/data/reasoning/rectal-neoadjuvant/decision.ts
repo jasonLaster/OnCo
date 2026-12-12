@@ -5,6 +5,8 @@ const argument = (claim: string, summary: string) => ({ claim, summary });
 const strategies: DecisionOptionInput[] = [
   {
     id: "rectal-standard", label: "Preoperative radiation or chemoradiotherapy, then surgery if resectable", appliesTo: LOCAL,
+    // Concurrent drugs only for chemoradiotherapy. See the RAPIDO and PROSPECT comparators in bindings.ts.
+    coAdministered: [["capecitabine"], ["fluorouracil"]],
     argumentsFor: [argument("rectal-preoperative-offer", "NICE describes the conventional local treatment options.")],
     argumentsAgainst: [argument("rectal-rapido-failure", "In MRI high-risk disease, the short-course sequence reduced the composite failure rate.")],
   },
@@ -83,6 +85,9 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "rectal-after-crt", label: "Individual review of postoperative chemotherapy after long-course chemoradiotherapy", appliesTo: AFTER_CRT,
+      // RAPIDO standard arm (PMID 33301740): cytotoxics in optional postoperative CAPOX or FOLFOX.
+      // This is separate from the NICE offer after short-course radiation or no preoperative treatment.
+      coAdministered: [["capecitabine", "oxaliplatin"], ["fluorouracil", "oxaliplatin"]],
       argumentsFor: [argument("rectal-after-crt-boundary", "The NICE adjuvant offer does not cover this sequence.")],
     },
     {

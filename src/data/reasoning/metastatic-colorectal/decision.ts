@@ -49,6 +49,9 @@ export const decisions: DecisionModelInput[] = [{
       id: "mcrc-post-raf-chemo", label: "Second-line chemotherapy with bevacizumab after targeted therapy",
       appliesTo: { ...s.later, priorCrcLines: ["one"], brafStatus: ["v600e"], priorRafMekEgfr: ["given"] },
       intervention: [{ kind: "strategy", id: "fluorouracil-based-chemotherapy" }, "bevacizumab"],
+      // Avastin label section 14.1 (E3200 and ML18147): cytotoxics in IV fluorouracil doublets.
+      // The backbone depends on prior therapy. Neither study tested this post-RAF sequence specifically.
+      coAdministered: [["fluorouracil", "oxaliplatin"], ["fluorouracil", "irinotecan"]],
       argumentsFor: [reason("us-label-bevacizumab", "The label covers second-line treatment. The team checks which chemotherapy was already used and whether another targeted treatment is suitable.")],
       argumentsAgainst: [reason("bev-bleeding", "Serious bleeding can occur. The label does not measure benefit specifically after encorafenib.")],
     },

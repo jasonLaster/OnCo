@@ -6,7 +6,7 @@ import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { clientTool, DECISION_TOOLS, TONE_CLASS, TONE_ICON, TONE_LABEL, toolById, toolRoute } from "@/lib/decision-tools";
-import { buildCardEvidenceMeta } from "@/lib/reasoning/decision-compiler";
+import { buildCardEvidenceMeta, compiledModelIds } from "@/lib/reasoning/decision-compiler";
 import { toolProofHandles } from "@/lib/reasoning/proof-handle";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -40,10 +40,11 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
   const tool = toolById(id);
   if (!tool) notFound();
   const c = graph().must(tool.cancerId);
-  const model = tool.compiled ? decisionModels.find((m) => m.id === tool.compiled!.model) : undefined;
+  // Every model the aid reads, primary first: an aid compiled from several (a colon and a rectal model) passes them all.
+  const models = tool.compiled ? compiledModelIds(tool.compiled).flatMap((id) => decisionModels.filter((m) => m.id === id)) : [];
   // A compiled aid with card specs passes its bindings, so a card that is a facet of an option, a companion, or a card
   // that names its own claims reads the claims it rests on rather than only a card whose id is an option's.
-  const evidence = buildCardEvidenceMeta(argumentGraph(), tool.id, tool.cards.map((card) => card.id), model, tool.compiled?.cards);
+  const evidence = buildCardEvidenceMeta(argumentGraph(), tool.id, tool.cards.map((card) => card.id), models.length ? models : undefined, tool.compiled?.cards);
   // Server-only: each card's verified proof root. Passed to the printed statements below, never to DecisionToolView.
   const proofs = toolProofHandles(tool.id, tool.cards.map((card) => card.id));
   return (

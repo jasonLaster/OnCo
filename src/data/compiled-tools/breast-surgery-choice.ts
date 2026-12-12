@@ -5,14 +5,14 @@ import type { CardSpec, CompileConfig, CompiledQuestion, QuoteRef } from "@/lib/
 import type { Dimension } from "@/lib/reasoning/situation";
 
 /**
- * THE BREAST SURGERY CHOICE AID, COMPILED FROM THE ARGUMENT GRAPH: built in shadow, not registered.
+ * THE BREAST SURGERY CHOICE AID, COMPILED FROM THE ARGUMENT GRAPH: served in the hand-written aid's place.
  *
- * Compiled from `breast-surgery-decision` (src/data/reasoning/breast-surgery/decision.ts) to stand in for the
- * hand-written aid in src/data/decision-tools/breast-surgery-choice.ts, which stays live and is the reference this is
- * proved equal to (src/lib/reasoning/decision-compiler-batch3.test.ts): the same 18 cards in the same order on all 108
- * combinations of answers, each showing as applying; the same questions; and on every card the same words, grade,
- * papers, claims and sources. Registering it in COMPILED_TOOL_CONFIGS (src/data/compiled-tools/index.ts) with
- * `status: "served"` is the whole switch.
+ * Compiled from `breast-surgery-decision` (src/data/reasoning/breast-surgery/decision.ts) and registered in
+ * COMPILED_TOOL_CONFIGS (src/data/compiled-tools/index.ts) in place of the hand-written aid in
+ * src/data/decision-tools/breast-surgery-choice.ts, which stays as the reference this is proved equal to
+ * (src/lib/reasoning/decision-compiler-batch3.test.ts): the same 18 cards in the same order on all 108 combinations of
+ * answers, each showing as applying; the same questions; and on every card the same words, grade, papers, claims and
+ * sources.
  *
  * What the graph decides here: the model holds the choice between conservation and mastectomy, and the aid is read
  * while that operation is being planned, so mastectomy always applies and the closing card that stands for both
@@ -20,10 +20,11 @@ import type { Dimension } from "@/lib/reasoning/situation";
  * the sentence it quotes is written for, and so does this one.
  *
  * Every quote is a line of NG101, Macmillan, Cancer Research UK or a trial abstract as the graph holds it, a run of its
- * words (`excerpt`), or lines of one page joined into the passage the classic aid quotes (`join`). Two passages differ
- * from the classic aid in punctuation only, pinned in the test as FOLDED: the classic aid prints Macmillan's bulleted
- * list with commas between the items, where the graph holds each bullet as written; and it ends the EBCTCG sentence at
- * "year 10" with a full stop of its own, where the graph quotes the run of words.
+ * words (`excerpt`), or lines of one page joined into the passage the classic aid quotes (`join`). Macmillan's bulleted
+ * list of reasons for a mastectomy is printed as the classic aid prints it, its items joined by commas
+ * (`joinWith: ", "`). Two passages differ from the classic aid in punctuation only, pinned in the test as FOLDED: the
+ * classic aid turns Macmillan's en dash before "this is called multicentric breast cancer" into a comma; and it ends
+ * the EBCTCG sentence at "year 10" with a full stop of its own, where the graph quotes the run of words.
  *
  * The words a reader sees (titles, meanings, questions, links, notes) are the classic aid's, read from it, and the
  * claims each card rests on are the classic card's, read from the slice's consumers; neither is retyped here.
@@ -93,9 +94,9 @@ export const BREAST_SURGERY_CHOICE_CARDS: CardSpec[] = [
     companion: { plan: ["small", "small-omit"] }, lead: { plan: OMIT },
   },
   { ...card("bcs-or-mastectomy-by-size", [at("conserve"), at("shape", 3)]), companion: { plan: ["large", "large-omit", "prior-rt-omit"] }, lead: { plan: OMIT } },
-  // Macmillan's list of reasons, bullet by bullet, as one passage.
+  // Macmillan's list of reasons, bullet by bullet, as one passage: the items separated by commas, as a sentence.
   {
-    ...card("mastectomy-indicated", [at("conserve", 0, { join: [at("extent"), at("extent", 1), at("extent", 3), at("prior-rt"), at("extent", 4)] })]),
+    ...card("mastectomy-indicated", [at("conserve", 0, { join: [at("extent"), at("extent", 1), at("extent", 3), at("prior-rt"), at("extent", 4)], joinWith: ", " })]),
     companion: { plan: NOT_CONSERVING },
   },
   { ...card("survival-same", [at("cause"), at("b06", 2)]), companion: {}, lead: { plan: OMIT } },
@@ -123,8 +124,7 @@ export const BREAST_SURGERY_CHOICE_CARDS: CardSpec[] = [
 
 export const breastSurgeryChoiceCompiledConfig: CompileConfig = {
   toolId: reference.id,
-  // Built in shadow: nothing serves it until it is registered in COMPILED_TOOL_CONFIGS with status "served".
-  status: "shadow",
+  status: "served",
   cancerId: reference.cancerId,
   entityIds: reference.entityIds,
   title: reference.title,

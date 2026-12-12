@@ -553,15 +553,17 @@ class Tracer {
     const card = tool?.cards.find(c => c.id === cardId);
     const compiled = !!tool?.compiled;
     const gapCard = compiled && tool!.compiled!.gapCard === cardId;
+    // An aid compiled from several models (G4) names each card's home model on its binding; the primary otherwise.
+    const home = tool?.compiled ? (tool.compiled.cards?.[cardId] as CompiledCardBinding | undefined)?.model ?? tool.compiled.model : undefined;
     const n = this.node("output", depth, {
-      kind: "tool-card", toolId, cardId, title: card?.title ?? "", compiled, ...(tool?.compiled ? { model: tool.compiled.model } : {}), gapCard,
+      kind: "tool-card", toolId, cardId, title: card?.title ?? "", compiled, ...(home ? { model: home } : {}), gapCard,
     }, `${toolId}#${cardId}`);
     if (!tool) { this.issue(n, "missing-tool", `tool ${toolId} does not exist`); return n; }
     if (!card) { this.issue(n, "missing-card", `${toolId} has no card ${cardId}`); return n; }
     for (const q of card.quotes) n.children.push(this.statement({ label: q.source.label, url: q.source.url, text: q.text, checkedOn: tool.asOf }, depth + 1));
     if (tool.compiled) {
-      const model = this.ctx.models.find(m => m.id === tool.compiled!.model);
-      if (!model) { this.issue(n, "missing-model", `${toolId} is compiled from ${tool.compiled.model}, which is not loaded`); return n; }
+      const model = this.ctx.models.find(m => m.id === home);
+      if (!model) { this.issue(n, "missing-model", `${toolId} is compiled from ${home}, which is not loaded`); return n; }
       if (gapCard) {
         this.issue(n, "gap-card", `the card that says no option of ${model.id} matches; it states the model's coverage and quotes nothing`);
         n.children.push(this.node("output", depth + 1, { kind: "decision-model", modelId: model.id, title: model.title, situation: describeSituation(model.situation) }, model.id));

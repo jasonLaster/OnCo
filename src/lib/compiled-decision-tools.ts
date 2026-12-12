@@ -3208,7 +3208,8 @@ function compile(id: string): DecisionTool {
   const m = decisionModels.find(x => x.id === id);
   if (!m) throw new Error(`No decision model ${id}`);
   const config = CONFIGS[id];
-  const t = compileDecisionModelToTool(argumentGraph(), m, config);
+  // An aid that reads several models (`config.models`) finds them among the slices' models.
+  const t = compileDecisionModelToTool(argumentGraph(), m, config, decisionModels);
   // A card quotes full source sentences (>20 characters, src/lib/decision-tools.test.ts), not a short registry bullet
   // cited only to anchor an eligibility threshold when full-sentence trial quotes already stand on the card. A card
   // spec that names its quotes is exempt: it quotes a guideline's list line by line ("Asian ethnicity" is one of the

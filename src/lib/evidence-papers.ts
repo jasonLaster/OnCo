@@ -62,6 +62,8 @@ import tnbcFulltextPapers from "@/data/spikes/tnbc-fulltext-papers";
 import { tnbcPerioperativePapers } from "@/data/spikes/tnbc-perioperative-papers";
 import { tnbcResidualAdjuvantPapers } from "@/data/spikes/tnbc-residual-adjuvant-papers";
 import urothelialTreatmentPapers from "@/data/spikes/urothelial-treatment-papers";
+import uvealMelanomaPapers from "@/data/spikes/uveal-melanoma-papers";
+import waldenstromTreatmentPapers from "@/data/spikes/waldenstrom-treatment-papers";
 
 /**
  * The paper records the reasoning slices added as evidence (src/data/spikes/*-papers.ts). Each one reports a trial
@@ -135,9 +137,11 @@ const RECORDS = [
   tnbcPerioperativePapers,
   tnbcResidualAdjuvantPapers,
   urothelialTreatmentPapers.entities,
+  uvealMelanomaPapers.entities,
+  waldenstromTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 64;
+export const EVIDENCE_PAPER_FILES = 66;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

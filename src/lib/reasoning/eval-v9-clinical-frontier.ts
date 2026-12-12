@@ -335,8 +335,7 @@ export function runEvalV9(g: ArgumentGraph = argumentGraph()) {
   }
 
   probe("A", "v9-single-arm-never-supported", singleArmChecks(g));
-  probe("A", "v9-surrogate-closure-corpus", closureChecks(g),
-    "Surrogate evidence still lacks linked survival results or explicit limitations.");
+  probe("A", "v9-surrogate-closure-corpus", closureChecks(g));
   probe("A", "v9-crossover-os-maturity", landmarkChecks(g));
   probe("A", "v9-no-survival-wording-on-surrogates", wordingChecks(g));
 

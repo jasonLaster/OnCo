@@ -136,7 +136,7 @@ function trial({ doi, journal, ...t }: Trial): TrialInput {
 
 const trials: TrialInput[] = [
   trial({
-    id: "mrc-te19", name: "MRC TE19 (EORTC 30982)", phase: "3", status: "positive", design: "non-inferiority", yearReported: 2005,
+    id: "mrc-te19", name: "MRC TE19 (EORTC 30982)", nct: "NCT00003014", phase: "3", status: "positive", design: "non-inferiority", yearReported: 2005,
     setting: "Stage I seminoma, a testicular germ cell tumour, after orchidectomy: one dose of carboplatin or radiotherapy",
     tldr: "One dose of carboplatin prevented relapse about as well as radiotherapy.",
     summary: "A randomised non-inferiority trial in stage I testicular seminoma. Relapse-free rates were similar, with fewer new tumours in the other testicle after carboplatin.",
@@ -146,7 +146,7 @@ const trials: TrialInput[] = [
     journal: "Lancet 2005", doi: "10.1016/S0140-6736(05)66984-X",
   }),
   trial({
-    id: "111-study", name: "111 study", phase: "3", status: "positive", yearReported: 2020,
+    id: "111-study", name: "111 study", nct: "NCT01726374", phase: "3", status: "positive", yearReported: 2020,
     setting: "High-risk stage I non-seminoma, a testicular germ cell tumour with vascular invasion: one cycle of bleomycin, etoposide and cisplatin (BEP), single group",
     tldr: "One cycle of chemotherapy was followed by few recurrences.",
     summary: "A single-group study of 246 people in the United Kingdom with vascular invasion-positive stage I non-seminomatous testicular germ cell tumours.",

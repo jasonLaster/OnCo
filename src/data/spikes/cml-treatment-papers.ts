@@ -172,7 +172,6 @@ function trial(id: Study, name: string, phase: TrialInput["phase"], enrolled: nu
     id, name, kind: "trial", asOf, cancers, nct: studies[id], phase, enrolled, setting, status: "completed",
     drugs: latest.drugs, targets: ["bcr-abl"], keyPapers: [...original, ...keyPapers(id)],
     links: [registry(studies[id]), ...reports.map(p => pubmed(p.pmid!))],
-    ...(id === "cml-euro-ski" ? { enrolledNote: "The registry lists 868 participants. The interim paper reports 868 screened, 758 enrolled and 755 evaluable." } : {}),
     tldr: latest.tldr, summary: setting + ". " + latest.summary, result: latest.findings![0],
   };
 }

@@ -116,7 +116,10 @@ const PHASE3_WITHOUT_NCT = new Set(["abc-02", "bilcap", "cadance-304", "circulat
   "nsabp-b04", "nsabp-b06", "milan-i", "eortc-10801", "almanac",
   // START-A shares ISRCTN59368779 with START-B, which already holds it; FAST is registered only under the Cancer
   // Research UK reference CRUKE/04/015.
-  "start-a", "fast-trial"]);
+  "start-a", "fast-trial",
+  // Pre-registration era phase 3 trials (1980s-1990s): EORTC/MRC 3 vs 4 BEP (1995-1998), GETUG T93BP (1993-1998),
+  // INT-0133 osteosarcoma (1993-1997), Intergroup 0099 nasopharyngeal (1989-1995), and UKCCCR ACT I anal cancer (1987-1994).
+  "eortc-mrc-bep-three-versus-four", "getug-t93bp", "int-0133", "intergroup-0099", "ukcccr-act-i"]);
 
 /** Standard-of-care rows whose approach is surgery or observation, with no product to reference. */
 const SOC_ROWS_WITHOUT_REFS = new Set(["cholangiocarcinoma: Resectable", "dlbcl: Frontline", "endometrial: Early", "neuroendocrine: Localised", "ovarian: Platinum-sensitive relapse"]);

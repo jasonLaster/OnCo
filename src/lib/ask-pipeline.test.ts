@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { askHarness } from "./ask-harness";
+import { updatedCutNote } from "./ask-reasoning";
 
 /**
  * Ask OnCo end to end with the reasoning index attached: a trial the answer is about carries its headline result at the
@@ -10,11 +11,12 @@ const h = askHarness();
 const both = (q: string) => Promise.all([h.ask(q), h.ask(q, undefined, { reasoning: true })]);
 
 describe("the latest data cut beside a trial's answer", () => {
-  it("KATHERINE, named in capitals: the card shows the 2025 cut and says the trial summary still quotes 0.50", async () => {
+  it("KATHERINE, named in capitals: the card shows the 2025 head cut and confirms the trial summary is aligned", async () => {
     const [plain, r] = await both("What did the KATHERINE trial show?");
     const o = r.reasoning?.outcomes?.find((x) => x.trialId === "katherine");
     expect(o?.cuts.map((c) => c.figure)).toEqual(["HR 0.54 (95% CI 0.44 to 0.66)", "HR 0.66 (95% CI 0.51 to 0.87)"]);
-    expect(o?.updatedNote).toContain("still quotes 0.5 (2019 report)");
+    expect(o?.cuts[0]?.replaces?.some((x) => x.includes("0.5"))).toBe(true);
+    expect(o?.updatedNote).toBeUndefined();
     expect(r.sentences).toEqual(plain.sentences);
     expect(r.sources).toEqual(plain.sources);
     expect(r.confidence).toBe(plain.confidence);
@@ -28,11 +30,16 @@ describe("the latest data cut beside a trial's answer", () => {
     expect(r.sentences).toEqual(plain.sentences);
   });
 
-  it("ADAURA: overall survival 0.52 at the 2026 cut, with the summary's 0.49 named as replaced", async () => {
+  it("ADAURA: overall survival 0.52 at the 2026 head cut, aligned in prose and naming 0.49 as replaced", async () => {
     const [, r] = await both("What were the results of ADAURA?");
     const o = r.reasoning!.outcomes!.find((x) => x.trialId === "adaura")!;
-    expect(o.cuts.find((c) => c.endpoint === "Overall survival")).toMatchObject({ figure: "HR 0.52 (95% CI 0.39 to 0.71)", year: 2026, pmid: "42732874" });
-    expect(o.updatedNote).toContain("0.49 (2023 report)");
+    const os = o.cuts.find((c) => c.endpoint === "Overall survival")!;
+    expect(os).toMatchObject({ figure: "HR 0.52 (95% CI 0.39 to 0.71)", year: 2026, pmid: "42732874" });
+    expect(os.replaces?.some((x) => x.includes("0.49"))).toBe(true);
+    expect(o.updatedNote).toBeUndefined();
+    // Synthetic stale-summary check: updatedCutNote still flags a summary quoting the replaced cut.
+    const note = updatedCutNote({ ...o, stale: [{ figure: 0.49, year: 2023, head: o.cuts.indexOf(os) }] }, "ADAURA");
+    expect(note).toContain("0.49 (2023 report)");
   });
 
   it("adds nothing to a question Ask reads as a definition", async () => {

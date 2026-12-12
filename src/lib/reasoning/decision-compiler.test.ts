@@ -121,7 +121,7 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 61 compiled aids and no classic one, covering 62 of 66 decision models", () => {
+  it("serves 61 compiled aids and no classic one, covering 62 of 68 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
@@ -146,9 +146,9 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([
-      "adrenocortical-carcinoma-decision", "t-cell-lymphoma-decision", "uveal-melanoma-decision", "waldenstrom-treatment-decision",
+      "adrenocortical-carcinoma-decision", "kaposi-sarcoma-decision", "pcnsl-treatment-decision", "t-cell-lymphoma-decision", "uveal-melanoma-decision", "waldenstrom-treatment-decision",
     ]);
-    expect(decisionModels).toHaveLength(66);
+    expect(decisionModels).toHaveLength(68);
     expect(covered.size).toBe(62);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;

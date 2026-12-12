@@ -32,6 +32,7 @@ import indolentMantleLymphomaPapers from "@/data/spikes/indolent-mantle-lymphoma
 import ingestionBackfillWave10BreastPapers from "@/data/spikes/ingestion-backfill-wave10-breast-papers";
 import ingestionBackfillWave9GiGuPapers from "@/data/spikes/ingestion-backfill-wave9-gi-gu-papers";
 import ingestionBackfillWave9HemeGynaePapers from "@/data/spikes/ingestion-backfill-wave9-heme-gynae-papers";
+import kaposiSarcomaPapers from "@/data/spikes/kaposi-sarcoma-papers";
 import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
 import melanomaIoPapers from "@/data/spikes/melanoma-io-papers";
 import metastaticHer2Papers from "@/data/spikes/metastatic-her2-papers";
@@ -50,6 +51,7 @@ import ovarianFulltextPapers from "@/data/spikes/ovarian-fulltext-papers";
 import ovarianMaintenancePapers from "@/data/spikes/ovarian-maintenance-papers";
 import ovarianRecurrentPapers from "@/data/spikes/ovarian-recurrent-papers";
 import { pancreaticFirstPapers } from "@/data/spikes/pancreatic-first-papers";
+import pcnslTreatmentPapers from "@/data/spikes/pcnsl-treatment-papers";
 import pleuralMesotheliomaPapers from "@/data/spikes/pleural-mesothelioma-papers";
 import prostateFulltextPapers from "@/data/spikes/prostate-fulltext-papers";
 import { localisedPilotPapers } from "@/data/spikes/prostate-localised-papers";
@@ -109,6 +111,7 @@ const RECORDS = [
   ingestionBackfillWave10BreastPapers.entities,
   ingestionBackfillWave9GiGuPapers.entities,
   ingestionBackfillWave9HemeGynaePapers.entities,
+  kaposiSarcomaPapers.entities,
   mastectomyTypePapers.entities,
   melanomaIoPapers.entities,
   metastaticHer2Papers.entities,
@@ -127,6 +130,7 @@ const RECORDS = [
   ovarianMaintenancePapers.entities,
   ovarianRecurrentPapers.entities,
   pancreaticFirstPapers,
+  pcnslTreatmentPapers.entities,
   pleuralMesotheliomaPapers.entities,
   prostateFulltextPapers.entities,
   localisedPilotPapers,
@@ -145,7 +149,7 @@ const RECORDS = [
   waldenstromTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 68;
+export const EVIDENCE_PAPER_FILES = 70;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

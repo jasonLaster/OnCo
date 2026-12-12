@@ -311,7 +311,7 @@ export function contraindicationAlertsFor(
       const fired = new Set<string>();
       for (const gate of SAFETY_GATES) {
         const values = valuesOf(patient, gate.dimension);
-        if (!allIn(values, gate.when) || reads.has(gate.dimension)) continue;
+        if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
         const m = gate.match(drugs);
         if (!m) continue;
         // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
@@ -323,7 +323,7 @@ export function contraindicationAlertsFor(
         const severity: SafetySeverity = deferred ? "warning" : m.severity;
         out.push({
           option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
-          detail: `${o.id} gives ${m.drugs.join(", ")} and ${gate.dimension} = ${values!.join(" or ")}`
+          detail: `${o.id} gives ${m.drugs.join(", ")} and ${gate.dimension} = ${values.join(" or ")}`
             + (m.note ? `; ${m.note}` : "")
             + (deferred ? `; the model reads ${gate.dimension} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
           basis: gate.basis,

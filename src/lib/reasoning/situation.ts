@@ -658,6 +658,14 @@ export const DIMENSIONS = {
   lungSurgeryStance: ["considering", "decline"],
   /** Reduced includes a low predicted postoperative result. It does not by itself rule out surgery. */
   lungFunctionAssessment: ["normal", "reduced", "not-tested"],
+  // T-cell lymphoma. Omit CD30 when untested. Count systemic treatments separately from skin radiation.
+  tclSetting: ["untreated-ptcl", "first-consolidation", "relapsed-refractory-ptcl", "ctcl-after-radiation-only", "ctcl-after-one-systemic", "ctcl-after-multiple-systemic"],
+  tclCd30: ["positive", "negative"],
+  tclAge: ["under-18", "18-60", "61-67", "68-80", "over-80"],
+  tclTransplant: ["eligible", "ineligible"],
+  tclHistology: ["ptcl-nos", "tfh", "alk-negative-alcl", "alk-positive-alcl", "other"],
+  tclSkinStage: ["ia", "ib-iva", "ivb"],
+  tclBexarotene: ["received", "intolerant", "neither"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1065,6 +1073,13 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   umPriorTherapy: { cancers: ["uveal-melanoma"] },
   lungSurgeryStance: { cancers: ["nsclc"] },
   lungFunctionAssessment: { cancers: ["nsclc"] },
+  tclSetting: { cancers: ["peripheral-t-cell-lymphoma"] },
+  tclCd30: { cancers: ["peripheral-t-cell-lymphoma"] },
+  tclAge: { cancers: ["peripheral-t-cell-lymphoma"] },
+  tclTransplant: { cancers: ["peripheral-t-cell-lymphoma"] },
+  tclHistology: { cancers: ["peripheral-t-cell-lymphoma"] },
+  tclSkinStage: { cancers: ["cutaneous-t-cell-lymphoma"] },
+  tclBexarotene: { cancers: ["cutaneous-t-cell-lymphoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

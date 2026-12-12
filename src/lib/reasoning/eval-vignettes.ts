@@ -19,6 +19,7 @@ type Visit = {
   pair?: [a: string, b: string, directClaim?: string];
   uncertainty?: [option: string, claim: string];
   open?: [option: string, defeater: string][];
+  against?: [option: string, claim: string][];
   // Some scope limitations live on a graph claim only, outside option warnings.
   scope?: [claim: string, defeater: string, status: "open" | "residual", inPopulation: boolean][];
   overlaps?: boolean;
@@ -1113,6 +1114,64 @@ missing.push(
       { applies: [lungReview], excludes: [lobectomy, smaller, sabr], unknown: { [radicalCrt]: ["nsclcCrt"], [radicalRt]: ["nsclcCrt"] } })],
 );
 
+// CTCL has a systemic PTCL navigation parent. Include contradictory settings to exercise the diagnosis guard itself.
+const tclModel = "t-cell-lymphoma-decision";
+const tclFirst: Situation = {
+  cancer: "peripheral-t-cell-lymphoma", tclSetting: ["untreated-ptcl"], performanceStatus: ["0-1"],
+  tclAge: ["61-67"], tclHistology: ["ptcl-nos"], tclTransplant: ["eligible"],
+};
+const tclLater: Situation = { ...tclFirst, tclSetting: ["relapsed-refractory-ptcl"] };
+const tclSkin: Situation = {
+  cancer: "mycosis-fungoides", tclAge: ["61-67"], tclSetting: ["ctcl-after-multiple-systemic"], tclSkinStage: ["ib-iva"],
+  performanceStatus: ["0-1"], tclBexarotene: ["received"],
+};
+const tclSkinOptions = ["tcl-bv-skin", "tcl-skin-choice", "tcl-mogamulizumab", "tcl-vorinostat-control", "tcl-vorinostat"];
+const tclSystemic = ["tcl-bv-chp", "tcl-chop", "tcl-ro-chop", "tcl-act", "tcl-nlg", "tcl-auto", "tcl-allo",
+  "tcl-alisertib", "tcl-azacitidine", "tcl-pralatrexate", "tcl-romidepsin", "tcl-belinostat"];
+
+missing.push(
+  ["tcl-first-cd30", "Which untreated peripheral T-cell lymphomas match the brentuximab vedotin plus CHP comparison?",
+    single(tclModel, { ...tclFirst, tclCd30: ["positive"] },
+      { pair: ["tcl-bv-chp", "tcl-chop", "tcl-echelon-os"], excludes: tclSkinOptions }),
+    single(tclModel, tclFirst, { unknown: { "tcl-bv-chp": ["tclCd30"], "tcl-chop": ["tclCd30"] } }),
+    single(tclModel, { ...tclFirst, tclCd30: ["negative"] }, { excludes: ["tcl-bv-chp", "tcl-chop"] })],
+);
+boundaries.push(
+  ["tcl-negative-trials", "What argues against adding romidepsin or alemtuzumab to CHOP, or using alisertib at relapse?",
+    single(tclModel, tclFirst, { applies: ["tcl-ro-chop", "tcl-act"], excludes: ["tcl-alisertib"],
+      against: [["tcl-ro-chop", "tcl-ro-pfs"], ["tcl-ro-chop", "tcl-ro-platelets"], ["tcl-act", "tcl-act-os"], ["tcl-act", "tcl-act-infection"]] }),
+    single(tclModel, { ...tclFirst, tclAge: ["18-60"] }, { excludes: ["tcl-act"] }),
+    single(tclModel, tclLater, { applies: ["tcl-alisertib"], excludes: ["tcl-ro-chop", "tcl-act", "tcl-azacitidine"],
+      against: [["tcl-alisertib", "tcl-lumiere-pfs"], ["tcl-alisertib", "tcl-lumiere-orr"]] }),
+    single(tclModel, { ...tclLater, cancer: "angioimmunoblastic-t-cell-lymphoma", tclHistology: ["tfh"] },
+      { applies: ["tcl-azacitidine"], against: [["tcl-azacitidine", "tcl-oracle-pfs"]], open: [["tcl-azacitidine", "tcl-oracle-pfs-primary"]] })],
+  ["tcl-cutaneous-comparisons", "Which comparisons apply after systemic treatment for CD30-positive mycosis fungoides?",
+    single(tclModel, { ...tclSkin, tclCd30: ["positive"] }, { pair: ["tcl-bv-skin", "tcl-skin-choice", "tcl-alcanza-orr4"],
+      excludes: tclSystemic, open: [["tcl-bv-skin", "tcl-alcanza-orr4-surrogate"]] }),
+    single(tclModel, { ...tclSkin, tclCd30: ["positive"] }, { pair: ["tcl-mogamulizumab", "tcl-vorinostat-control", "tcl-mavoric-pfs"],
+      open: [["tcl-mogamulizumab", "tcl-mavoric-pfs-surrogate"]] }),
+    single(tclModel, tclSkin, { unknown: { "tcl-bv-skin": ["tclCd30"], "tcl-skin-choice": ["tclCd30"] }, applies: ["tcl-mogamulizumab"] }),
+    single(tclModel, { ...tclSkin, tclCd30: ["negative"] }, { excludes: ["tcl-bv-skin", "tcl-skin-choice"] }),
+    single(tclModel, { ...tclSkin, cancer: "primary-cutaneous-anaplastic-large-cell-lymphoma", tclCd30: ["positive"], tclSetting: ["ctcl-after-radiation-only"] },
+      { applies: ["tcl-bv-skin"], excludes: ["tcl-mogamulizumab", "tcl-vorinostat", ...tclSystemic] })],
+  ["tcl-disjoint-uncontrolled", "Which single-arm studies lack a control, and where must systemic and skin lymphoma evidence stay separate?",
+    single(tclModel, tclFirst, { applies: ["tcl-nlg"], open: [["tcl-nlg", "tcl-nlg-os-no-control"]] }),
+    single(tclModel, tclLater, { applies: ["tcl-pralatrexate", "tcl-romidepsin", "tcl-belinostat"], excludes: tclSkinOptions,
+      open: [["tcl-pralatrexate", "tcl-propel-orr-no-control"], ["tcl-romidepsin", "tcl-romidepsin-orr-no-control"], ["tcl-belinostat", "tcl-belief-orr-no-control"]] }),
+    single(tclModel, { ...tclSkin, cancer: "sezary-syndrome", tclCd30: ["positive"] }, { applies: ["tcl-vorinostat", "tcl-mogamulizumab"],
+      excludes: ["tcl-bv-skin", "tcl-skin-choice", ...tclSystemic], open: [["tcl-vorinostat", "tcl-vorinostat-orr-no-control"]] }),
+    single(tclModel, { ...tclSkin, tclSetting: ["ctcl-after-one-systemic"] }, { applies: ["tcl-mogamulizumab"], excludes: ["tcl-vorinostat"] }),
+    single(tclModel, { ...tclFirst, tclAge: ["18-60"], tclSetting: ["first-consolidation"] },
+      { pair: ["tcl-allo", "tcl-auto", "tcl-aatt-os"], open: [["tcl-allo", "tcl-aatt-harm-selection"]] }),
+    ...["cutaneous-t-cell-lymphoma", "mycosis-fungoides", "sezary-syndrome", "extranodal-nk-t-cell-lymphoma"].flatMap(cancer => [
+      single(tclModel, { ...tclFirst, cancer, tclCd30: ["positive"] }, { excludes: tclSystemic }),
+      single(tclModel, { ...tclLater, cancer }, { excludes: tclSystemic }),
+    ]),
+    single(tclModel, { ...tclSkin, cancer: "alk-negative-anaplastic-large-cell-lymphoma", tclCd30: ["positive"] }, { excludes: tclSkinOptions }),
+    single(tclModel, { ...tclFirst, cancer: "alk-positive-anaplastic-large-cell-lymphoma", tclHistology: ["alk-positive-alcl"] },
+      { excludes: ["tcl-nlg", "tcl-ro-chop", "tcl-act"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };
@@ -1210,6 +1269,9 @@ function checkVisit(g: Graph, model: DecisionModel, visit: Visit, key: string, c
   if (visit.uncertainty) {
     const [id, claim] = visit.uncertainty;
     check(`${id} uncertainty ${claim}`, true, option(id).uncertainties.some(u => u.claim === claim && !!u.statement) && g.claims.get(claim)?.kind === "absence");
+  }
+  for (const [id, claim] of visit.against ?? []) {
+    check(`${id} against ${claim}`, true, option(id).argumentsAgainst.some(a => a.claim === claim) && !option(id).argumentsFor.some(a => a.claim === claim));
   }
   for (const [id, doubt] of visit.open ?? []) check(`${id} open ${doubt}`, true, option(id).openDefeaters.includes(doubt));
   for (const [claim, doubt, status, inside] of visit.scope ?? []) {

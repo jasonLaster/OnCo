@@ -34,6 +34,14 @@ export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?:
   if (branch.cancer === "localised-anal-cancer" && analExtent?.includes("metastatic")) return true;
   // Bowen's disease is in situ, even if a conflicting invasive treatment setting is supplied.
   if (branch.cancer === "cutaneous-scc" && (branch as SituationLite).csccSetting && cancer === "bowens-disease") return true;
+  // CTCL sits under PTCL for navigation. Systemic nodal evidence must never follow that link into skin disease.
+  if (branch.cancer === "peripheral-t-cell-lymphoma" && (branch as SituationLite).tclSetting) {
+    const histology = (branch as SituationLite).tclHistology;
+    if (cancer === "angioimmunoblastic-t-cell-lymphoma") return disjointValues(histology, ["tfh"]);
+    if (cancer === "alk-positive-anaplastic-large-cell-lymphoma") return disjointValues(histology, ["alk-positive-alcl"]);
+    if (cancer === "alk-negative-anaplastic-large-cell-lymphoma") return disjointValues(histology, ["alk-negative-alcl"]);
+    return cancer !== branch.cancer;
+  }
   if (branch.cancer === "gist") {
     const { gistGenotype, gistSetting } = branch as SituationLite;
     if (cancer === "gist-pdgfra-d842v") return disjointValues(gistGenotype, ["pdgfra-d842v"]);
@@ -139,6 +147,7 @@ const dimensions = [
   "wmSetting", "wmMyd88",
   "umSetting", "umTumourSize", "umHlaA0201", "umLiverSpread", "umLiverInvolvement", "umPriorTherapy",
   "lungSurgeryStance", "lungFunctionAssessment",
+  "tclSetting", "tclCd30", "tclAge", "tclTransplant", "tclHistology", "tclSkinStage", "tclBexarotene",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

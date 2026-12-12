@@ -95,7 +95,60 @@ describe("JATS source spans", () => {
     expect(urls).toHaveLength(2);
     expect(urls[0]).toContain("PMC456/fullTextXML");
     expect(urls[1]).toContain("db=pmc");
-    expect(checks.map(c => c.status)).toEqual(["matched", "mismatch"]);
+    expect(checks.map(c => c.status)).toEqual(["matched-table", "mismatch"]);
+  });
+
+  it("checks prose, ordered cells and footnotes in their own structures", async () => {
+    const article = xml.replace("</body>", `
+      <p>Control 35 14. Safety through 30 days.</p>
+      <table-wrap><label>Table 2</label><table>
+        <thead><tr><th>Arm</th><th>Early</th><th>Late</th></tr></thead>
+        <tbody><tr><th>Control</th><td>14</td><td>35</td></tr>
+          <tr><th>Change</th><td>−1·25</td><td>2–4</td></tr>
+          <tr><th>Interval</th><td>1.04 (0.56,<break/>1.93)</td><td>1,000</td></tr></tbody>
+      </table><table-wrap-foot><fn><label>a</label><p>Safety through 30 days.</p></fn>
+        <p>Denominator: 125 patients.</p></table-wrap-foot></table-wrap></body>`);
+    const spans = [
+      ["Results", "Results & harms: 12 vs 21", "matched-body"],
+      ["Table 2", "Arm | Early| Late", "matched-table"],
+      ["Table 2", "Control|14 | 35", "matched-table"],
+      ["Table 2", "Control | 35 | 14", "mismatch"],
+      ["Table 2", "Control 35 14", "mismatch"],
+      ["Table 2", "Change | -1.25 | 2-4", "matched-table"],
+      ["Table 2", "Change | 1.25 | 2-4", "mismatch"],
+      ["Table 2", "14|35|Change", "mismatch"],
+      ["Table 2", "Interval 1.04 (0.56,1.93) 1,000", "matched-table"],
+      ["Table 2", "Interval | 1.04 (0.56,1.93) | 1,000", "matched-table"],
+      ["Table 2", "Interval | 1.04 (0.56,1.39) | 1,000", "mismatch"],
+      ["Table 2", "Interval | 1.04 (0.56,1.93) | 1, 000", "mismatch"],
+      ["Table 2, footnote a", "a | Safety through 30 days.", "matched-footnote"],
+      ["Table 2, footnote a", "Safety through 30 days.", "matched-footnote"],
+      ["Table 2, footnote", "Denominator: 125 patients.", "matched-footnote"],
+      ["Table 2, footnote", "Control 14 35", "mismatch"],
+      ["Table 2", "1.25", "mismatch"],
+      ["Table 2", "-1.2", "mismatch"],
+      ["Results", "sults & harms", "mismatch"],
+    ];
+    const checks = await verifyPaper("123", spans.map(([location, text]) =>
+      ({ id: text, source: { ...source, location, text } })), async () => new Response(article));
+    expect(checks.map(c => c.status)).toEqual(spans.map(([, , status]) => status));
+  });
+
+  it("reports linked files as candidates and never counts figure or appendix locations as verified", async () => {
+    const article = xml.replace("</body>", `
+      <fig><caption>Unverified image</caption></fig>
+      <supplementary-material xmlns:xlink="http://www.w3.org/1999/xlink">
+        <label>Appendix 1</label><media xlink:href="appendix.pdf"/><ext-link xlink:href="appendix.pdf"/>
+      </supplementary-material></body>`);
+    const spans = ["Appendix 1", "Supplement", "Table S2", "Figure S1", "Figure 1", "Results, Figure 1"]
+      .map(location => ({ id: location, source: { ...source, location, text: "Results & harms" } }));
+    const checks = await verifyPaper("123", spans, async () => new Response(article));
+    for (const check of checks.slice(0, 4)) expect(check).toMatchObject({
+      status: "in-supplementary-appendix", supplements: [{ label: "Appendix 1", href: "appendix.pdf" }],
+    });
+    expect(checks.slice(4).map(c => c.status)).toEqual(["in-figure", "matched-body"]);
+    expect((await verifyPaper("123", spans.slice(0, 1), async () => new Response(xml)))[0].supplements).toEqual([]);
+    expect((await verifyPaper("123", spans.slice(0, 1), async () => new Response("")))[0].status).toBe("xml-unavailable");
   });
 
   it("classifies missing XML, HTML and wrong-paper responses separately from mismatches", async () => {

@@ -42,7 +42,7 @@
    "estimate": 0.98,
    "group": "MAPIE",
    "referenceGroup": "MAP",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "confidenceInterval": {
     "levelPercent": 95,
     "lower": 0.78,
@@ -53,11 +53,23 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/27569442/",
     "text": "Event-free survival did not differ between treatment groups (hazard ratio [HR] 0·98 [95% CI 0·78-1·23]); hazards were non-proportional (p=0·0003)."
-   }
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "test": "log-rank",
+    "sidedness": "two-sided"
+   },
+   "context": {
+    "location": "Results, event-free survival, Figure 2",
+    "text": "p=0·86), but the proportionality of hazards assumption did not hold (p=0·0003)"
+   },
+   "endpointDefinition": "The primary outcome measure was event-free survival, defined as the time from randomisation until first event (local recurrence, evidence of new or progressive metastatic disease, second malignancy, death, or a combination of those events) or censoring at last contact."
   },
   {
    "id": "bone-sarcoma-mapie-toxicity",
-   "cohort": "bone-sarcoma-poor",
+   "cohort": "bone-sarcoma-poor-safety",
    "population": "Resectable high-grade osteosarcoma with a poor response to preoperative chemotherapy",
    "endpoint": "Grade 4 non-haematological toxicity",
    "endpointType": "safety",
@@ -82,7 +94,8 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/27569442/",
     "text": "MAPIE was associated with more frequent grade 4 non-haematological toxicity than MAP (35 [12%] of 301 in the MAP group vs 71 [24%] of 298 in the MAPIE group)."
-   }
+   },
+   "analysisSet": "safety"
   }
  ],
  "18235123": [

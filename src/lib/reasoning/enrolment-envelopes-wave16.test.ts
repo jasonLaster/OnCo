@@ -20,19 +20,22 @@ const expected = [
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
   "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
   "tcl-echelon", "tcl-ro", "tcl-alcanza-enrolled", "tcl-mavoric", "acc-firmact-itt", "acc-adiuvo-itt",
-<<<<<<< HEAD
   "db05-itt", "katherine-itt", "aphinity-itt", "mher2-cleo", "mher2-db09",
   "mher2-db03", "monarche-itt", "natalee-itt", "pallas-itt", "mhrpos-emerald",
   "mhrpos-solar", "mhrpos-post", "bsurv-soft", "keynote-522-itt", "olympia-itt",
   "ascent-04-itt", "mtnbc-embraca", "solo1-itt", "paola-itt", "prima-itt",
   "athena-mono-itt", "ovrec-mirasol", "gyn-ruby", "gyn-gy018", "gyn-duo",
   "gyn-k826",
-=======
   "protect-itt", "pivot-itt", "arches-itt", "titan-itt", "chaarted-itt", "arasens-itt", "latitude-itt",
   "peace1-itt", "psmafore-itt", "profound-cohort-a", "vision-itt", "uro-niagara", "uro-cm274", "uro-ev",
   "uro-javelin", "kn564-itt", "nadina-itt", "keynote-054-itt", "combi-ad-itt", "checkmate-067-itt",
   "dreamseq-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select", "thy-libretto531",
->>>>>>> f94df9e5d98fc548b77b1e07a31ef5232e7ea4b6
+  "aml-viale-a", "aml-agile", "aml-ratify", "aml-quazar", "aml-admiral",
+  "all-e1910", "all-phallcon", "all-tower", "all-inovate", "mpn-comfort-1-itt",
+  "mpn-simplify-1-itt", "mpn-momentum-itt", "mpn-response-itt", "cml-enestnd", "cml-ascembl",
+  "gbm-stupp", "gbm-perry", "gbm-ef", "gist-ssg", "gist-invictus",
+  "sts-palette", "net-clarinet", "net-netter1", "net-cabinet", "ks-a5264-itt",
+  "ks-a5263-etoposide",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -299,6 +302,20 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(rowFor("thy-libretto531").notes?.ageMin).toContain("local authorities");
   });
 
+  it("keeps age-dependent and later-step criteria separate from unconditional entry limits", () => {
+    expect(rowFor("aml-viale-a").ecogMax).toBeUndefined();
+    expect(rowFor("all-e1910").ecogMax).toBe(3);
+    expect(rowFor("aml-admiral").renalMinCrCl).toBeUndefined();
+    expect(rowFor("aml-admiral").lvefMin).toBeUndefined();
+    for (const id of ["gbm-ef", "sts-palette"]) expect(rowFor(id).ageMin).toBeUndefined();
+    for (const id of ["ks-a5264-itt", "ks-a5263-etoposide", "net-netter1"]) {
+      expect(rowFor(id).kpsMin).toBe(60);
+      expect(rowFor(id).ecogMax).toBeUndefined();
+    }
+    expect(rowFor("gist-invictus")).toMatchObject({ renalMinCrCl: 50, renalSerumCreatinineAlternative: "Serum creatinine ≤1.5 x ULN", lvefMin: 50 });
+    expect(rowFor("cml-ascembl").qtcFMaxMs).toEqual({ male: 450, female: 460, exclusive: true });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
@@ -309,6 +326,9 @@ describe("Wave 16 enrolment envelopes", () => {
       "prospect-itt", "mcrc-kn", "mcrc-cm", "hcc-himalaya", "hcc-cm9dw", "gge-cm", "gge-k859", "oes-key",
       "protect-itt", "chaarted-itt", "arasens-itt", "peace1-itt", "uro-ev", "uro-javelin",
       "checkmate-067-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select",
+      "aml-viale-a", "aml-ratify", "aml-admiral", "all-e1910", "all-phallcon", "all-inovate",
+      "mpn-comfort-1-itt", "mpn-simplify-1-itt", "mpn-momentum-itt", "mpn-response-itt", "cml-enestnd",
+      "gbm-stupp", "gbm-perry", "gbm-ef", "gist-invictus", "net-clarinet", "ks-a5264-itt", "ks-a5263-etoposide",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

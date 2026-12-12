@@ -80,6 +80,7 @@ import adrenocorticalCarcinoma from "./paper-results-adrenocortical-carcinoma-20
 import fullTextGi from "./paper-results-fulltext-gi-2026-12.json";
 import thoracicFullText from "./paper-results-fulltext-thoracic-2026-12.json";
 import guMelHnsccResults from "./paper-results-fulltext-gu-mel-hnscc-2026-12.json";
+import fullTextMyeloidCnsSarcoma from "./paper-results-fulltext-myeloid-cns-sarcoma-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 
 /**
@@ -89,7 +90,7 @@ import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
 const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal, amlMds, sclc, stageThree, ovarianRecurrent, indolentMantleLymphoma, wave13b, hodgkinLymphoma, thyroidTreatment, neuroendocrineTreatment, pleuralMesothelioma, allTreatment, gistTreatment, mpnTreatment, softTissueSarcoma, cutaneousSccMerkel, cmlTreatment, nasopharyngealCarcinoma, analScc, testicularGct, boneSarcoma, idhMutantGlioma, waldenstrom, uvealMelanoma, tCellLymphoma, adrenocorticalCarcinoma, pcnsl, kaposiSarcoma,
-  fulltextBreastGynae, fullTextGi, thoracicFullText, guMelHnsccResults,
+  fulltextBreastGynae, fullTextGi, thoracicFullText, guMelHnsccResults, fullTextMyeloidCnsSarcoma,
 ];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {

@@ -33,7 +33,11 @@ describe("head and neck squamous cell carcinoma", () => {
     expect(options(hpv)).toEqual(["hn-radiotherapy-cisplatin", "hn-radiotherapy-cetuximab"]);
     expect(options({ ...hpv, hnsccCisplatinFitness: ["ineligible"] })).toEqual([]);
     expect(options({ ...hpv, hnsccPathway: ["surgery-based"] })).toEqual([]);
-    expect(options(surgery)).toEqual(["hn-perioperative-pembrolizumab"]);
+    // The US and EU approvals cover only tumours with a combined positive score of 1 or more, so the option needs the score.
+    expect(options({ ...surgery, hnsccCps: ["1-to-9"] })).toEqual(["hn-perioperative-pembrolizumab"]);
+    expect(options({ ...surgery, hnsccCps: ["below-1"] })).toEqual([]);
+    expect(options(surgery)).toEqual([]);
+    expect(evaluate(surgery).find(o => o.id === "hn-perioperative-pembrolizumab")).toMatchObject({ eligibility: "undetermined", missingDimensions: ["hnsccCps"] });
     expect(options({ ...surgery, phase: ["adjuvant-after-primary-surgery"] })).toEqual([]);
     expect(options({ cancer: "head-and-neck", phase: ["metastatic-first-line"] })).toEqual([]);
   });

@@ -80,7 +80,8 @@ describe("gastric and junction adenocarcinoma", () => {
     for (const p of papers.entities) expect(cancer.keyPapers).toContain(p.id);
     const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
-    expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
+    // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
+    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     const inputs = g.inputs.filter(i => i.use === "gastric-gej-treatment-plan");
     expect(inputs).toHaveLength(34);
     for (const i of inputs) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");

@@ -2,7 +2,8 @@ import batch from "../../paper-results-gynae-endometrial-cervical.json";
 import type { ClaimInput, Endpoint, ModelInputInput, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { a18, deficient, firstYear, interlace, later, positive, proficient, recurrent, ruby } from "./situations";
-import { noComparison } from "./claims-absence";
+import { noComparison, osPending } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 
 const cp = ["carboplatin", "paclitaxel"];
 const crt = ["cisplatin", { kind: "radiotherapy" as const, id: "external-beam-and-brachytherapy" }];
@@ -31,6 +32,7 @@ type Row = {
   subgroup?: boolean; notes?: Notes; earlier?: Notes;
 };
 const interim = { immature: "The authors reported an interim analysis. Further follow-up can change the estimate." };
+const duoInterim = { immature: "The report calls overall survival interim, with maturity of about 28%. Further follow-up can change the estimate." };
 const imprecise = { imprecise: "The interval includes no difference in survival." };
 const nominal = { ...interim, subgroup: "The abstract reports nominal tests within repair groups without establishing a separate confirmatory survival test for each." };
 const exploratory = { analysis: "The planned repair subgroup comparisons were exploratory. They do not test whether adding olaparib works differently by repair status." };
@@ -59,6 +61,10 @@ const rows: Row[] = [
     statement: "In DUO-E, durvalumab with chemotherapy followed by durvalumab improved progression-free survival versus control (hazard ratio 0.71)." },
   { arm: "ola", situation: firstYear, endpoint: pfs, id: "duo-ola-pfs",
     statement: "In DUO-E, durvalumab with chemotherapy followed by durvalumab and olaparib improved progression-free survival versus control (hazard ratio 0.55)." },
+  { arm: "duo", situation: firstYear, endpoint: os, id: "duo-os", notes: { ...duoInterim, ...imprecise },
+    statement: "At an interim analysis with about 28% maturity, overall survival favoured durvalumab with chemotherapy over control (hazard ratio 0.77), but the interval includes no difference." },
+  { arm: "ola", situation: firstYear, endpoint: os, id: "duo-ola-os", notes: duoInterim,
+    statement: "At the same interim analysis, overall survival favoured durvalumab with chemotherapy followed by durvalumab and olaparib over control (hazard ratio 0.59)." },
   { arm: "duo", situation: deficient(firstYear), endpoint: pfs, id: "duo-d-pfs", subgroup: true, notes: exploratory,
     statement: "In the exploratory deficient repair analysis, the hazard ratio for progression or death with durvalumab versus control was 0.42." },
   { arm: "duo", situation: proficient(firstYear), endpoint: pfs, id: "duo-p-pfs", subgroup: true, notes: exploratory,
@@ -108,7 +114,7 @@ const rows: Row[] = [
     statement: "Grade 3 or worse adverse events occurred in 59% with induction before chemoradiotherapy and 48% with chemoradiotherapy alone." },
 ];
 
-export const claims: ClaimInput[] = [noComparison];
+export const claims: ClaimInput[] = [noComparison, ...osPending, ...regulatoryClaims];
 export const bindings: ResultBindingInput[] = [];
 export const inputs: ModelInputInput[] = [];
 
@@ -139,3 +145,11 @@ for (const { arm, situation, endpoint, id, statement, subgroup, notes, earlier }
     values: effect ? [current.estimate] : current.groups.map(g => g.percent),
   });
 }
+
+// RUBY's overall survival hazard ratio for the whole trial averages two repair groups that did not behave alike. The
+// proficient repair stratum is cited against it, so the claim shows where survival benefit was not established.
+claims.find(c => c.id === "gyn-ruby-os")!.evidence!.push({
+  result: "gyn-ruby-p-os", direction: "disputes", inference: "randomized-subgroup",
+  applicability: { ...nominal, ...imprecise },
+  overlapNote: "A subgroup of the same randomised participants. Its interval includes no difference.",
+});

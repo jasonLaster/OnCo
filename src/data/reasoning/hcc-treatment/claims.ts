@@ -2,6 +2,7 @@ import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
 import { firstLineGaps, survivalGaps } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import { adjuvant, first, himalaya, im150, leap, reflect, taceEligible } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -82,6 +83,7 @@ export const claims: ClaimInput[] = [
     line("emerald-durva-pfs", { imprecise })),
   ...survivalGaps,
   ...firstLineGaps,
+  ...regulatoryClaims,
   {
     id: "hcc-indirect-choice", kind: "translation", situation: first,
     statement: "The first-line trials cannot rank the immunotherapy combinations by overall survival.",

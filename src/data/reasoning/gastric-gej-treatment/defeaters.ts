@@ -11,6 +11,22 @@ export const defeaters: Defeater[] = [
   limit("efs-boundary", "k585-efs", "k585-efs-test", "The updated confidence interval excludes no difference, but the trial missed its prespecified significance boundary."),
   limit("neo-denominator", "neo-pcr", "neo-pcr", "Only patients who underwent surgery could have a pathological response assessed. There was no randomised comparison with chemotherapy."),
   limit("inf-denominator", "inf-pcr", "inf-pcr", "The evaluable surgical cohort cannot establish the safety of avoiding surgery after a clinical response."),
+  {
+    id: "gge-neo-single-arm", kind: "undermining", status: "residual", target: { claim: "gge-neo-pcr" }, basis: { result: "gge-neo-pcr" },
+    statement: "NEONIPIGA had no control arm and the rate comes from the 29 patients who had surgery. A response rate from one small uncontrolled group does not show benefit over chemotherapy or survival.",
+  },
+  {
+    id: "gge-inf-single-arm", kind: "undermining", status: "residual", target: { claim: "gge-inf-pcr" }, basis: { result: "gge-inf-pcr" },
+    statement: "The neoadjuvant INFINITY cohort had no control arm and the rate comes from 15 evaluable patients. A response rate from one small uncontrolled group does not show benefit over chemotherapy or survival.",
+  },
+  {
+    id: "gge-cm-cps0", kind: "undercutting", status: "residual", target: { claim: "gge-cm-all-os" }, basis: { claim: "gge-cm-cps0-label" },
+    statement: "The all-randomised estimate includes people with a combined positive score below 1. For that group the label reports an exploratory estimate whose interval includes no difference.",
+  },
+  {
+    id: "gge-k859-cps0", kind: "undercutting", status: "residual", target: { claim: "gge-k859-os" }, basis: { claim: "gge-k859-cps0-label" },
+    statement: "The all-randomised estimate includes people with a combined positive score below 1. For that group the label reports an exploratory estimate whose interval includes no difference.",
+  },
   limit("cm-nested", "cm-one-os", "cm-os", "The broader score group includes the primary population. It does not establish how much benefit people with lower positive scores receive."),
   limit("k859-nested", "k859-one-os", "k859-high-os", "The higher score group is part of the positive group. The estimates do not independently confirm a benefit at each score."),
   {

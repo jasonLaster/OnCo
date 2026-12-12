@@ -23,3 +23,4 @@ export const toga: Situation = { ...first, gastricHer2: ["ihc-3", "ihc-2-ish-pos
 export const positive: Situation = { ...first, gastricHer2: ["ihc-3", "ihc-2-ish-positive"] };
 export const doublePositive: Situation = { ...positive, gastricCps: cpsOne.gastricCps };
 export const belowOne: Situation = { ...positive, gastricCps: ["below-1"] };
+export const cpsZero: Situation = { ...negative, gastricCps: ["below-1"] };

@@ -2,6 +2,7 @@ import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
 import { absenceClaims } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import { belowOne, claudin, cpsFive, cpsOne, cpsTen, deficient, doublePositive, matterhorn, negative, overlap, peri, positive, toga } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -111,7 +112,9 @@ export const claims: ClaimInput[] = [
     line("k811-pfs"), prior("k811-pfs-interim", longTerm, false, interim)),
   claim("k811", positive, os, "k811-os",
     "In the global cohort the final analysis showed longer survival with pembrolizumab added to trastuzumab and chemotherapy (20.0 versus 16.8 months, hazard ratio 0.80).",
-    line("k811-os"), prior("k811-os-interim", finalOs, false, { ...imprecise, ...interim })),
+    line("k811-os"), prior("k811-os-interim", finalOs, false, { ...imprecise, ...interim }),
+    // The score below 1 stratum of the same trial, cited against the all-patient claim so the page shows where benefit was not seen.
+    { ...sub("k811-low-os", { ...exploratory, ...imprecise }), direction: "disputes", overlapNote: "An exploratory subgroup of the same randomised participants. Its interval includes no difference." }),
   claim("k811", doublePositive, pfs, "k811-one-pfs",
     "In tumours with PD-L1 CPS ≥1, adding pembrolizumab to trastuzumab and chemotherapy delayed progression or death (hazard ratio 0.72).",
     sub("k811-one-pfs", { analysis: "This is a subgroup estimate from the survival update.", subgroup: exploratory.subgroup })),
@@ -123,6 +126,7 @@ export const claims: ClaimInput[] = [
   claim("k811", positive, ae, "k811-ae",
     "Grade 3 or worse treatment-related events occurred in 58% with pembrolizumab versus 51% with placebo alongside trastuzumab and chemotherapy."),
   ...absenceClaims,
+  ...regulatoryClaims,
   {
     id: "gge-overlap", kind: "translation", situation: overlap,
     statement: "When both markers are positive, separate trials against chemotherapy cannot establish which added antibody extends life more.",

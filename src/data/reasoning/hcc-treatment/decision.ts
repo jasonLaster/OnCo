@@ -54,6 +54,17 @@ const afterLocalTreatment: DecisionOptionInput[] = [
   },
 ];
 
+const adjuvantAfterLocal: DecisionOptionInput[] = [
+  {
+    id: "hcc-adjuvant-atezo-bev", label: "Adjuvant atezolizumab plus bevacizumab after resection or ablation, argued against",
+    appliesTo: adjuvant, intervention: arms.im050.intervention,
+    argumentsAgainst: [reason("im050-rfs", "The early advantage in recurrence-free survival was lost with longer follow-up."),
+      reason("im050-os", "Overall survival remains uncertain, and the point estimate did not favour treatment."),
+      reason("im050-safety", "Severe events were more frequent than with surveillance."),
+      reason("us-label-atezo-bev", "The US label covers it for unresectable or metastatic disease, not after resection or ablation.")],
+  },
+];
+
 const embolisation: DecisionOptionInput[] = [
   {
     id: "hcc-tace-durva-bev", label: "Chemoembolisation with durvalumab and bevacizumab",
@@ -73,7 +84,7 @@ const embolisation: DecisionOptionInput[] = [
 export const decisions: DecisionModelInput[] = [{
   id: "hcc-treatment-decision", situation: hcc,
   title: "Hepatocellular carcinoma trial evidence after resection or ablation, with chemoembolisation and at first systemic treatment",
-  options: [firstLine, afterLocalTreatment, embolisation].flatMap(group => group.map(option => ({
+  options: [firstLine, [...afterLocalTreatment, ...adjuvantAfterLocal], embolisation].flatMap(group => group.map(option => ({
     ...option, conflictsWith: group.filter(other => other.id !== option.id).map(other => other.id),
   }))),
 }];

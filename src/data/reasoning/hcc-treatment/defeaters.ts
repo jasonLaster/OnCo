@@ -25,6 +25,17 @@ export const defeaters: Defeater[] = [
     statement: "The overall hazard ratio hides higher early mortality with dual immunotherapy before the survival curves crossed.",
     basis: { result: "hcc-cm9dw-early" },
   },
+  ...[["stride", "stride-os", "tremelimumab with durvalumab"], ["durva", "durva-os", "durvalumab alone"]].map(([id, claim, regimen]): Defeater => ({
+    id: "hcc-himalaya-portal-" + id, target: { claim: "hcc-" + claim }, kind: "undercutting", status: "residual",
+    statement: `HIMALAYA excluded main portal vein tumour thrombosis, as REFLECT excluded invasion of the main portal vein. The survival comparison for ${regimen} does not cover that group.`,
+    basis: { quote: { label: "HIMALAYA exclusion criteria", checkedOn: "2026-12-11", url: "https://clinicaltrials.gov/study/NCT03298451",
+      text: "Main portal vein tumor thrombosis" } },
+  })),
+  ...[["reflect", "lenvatinib"], ["durva", "durvalumab alone"]].map(([id, regimen]): Defeater => ({
+    id: "hcc-" + id + "-anchor", target: { claim: "hcc-" + id + "-os" }, kind: "undercutting", status: "residual",
+    statement: `The trial compared ${regimen} only with sorafenib and tested non-inferiority. It had no placebo or untreated arm, so the result does not show how much either drug extends life against no treatment.`,
+    basis: { result: "hcc-" + id + "-os" },
+  })),
   {
     id: "hcc-reflect-scope", target: { claim: "hcc-reflect-os" }, kind: "undercutting", status: "residual",
     statement: "REFLECT excluded invasion of the main portal vein. The survival comparison does not cover that group.",

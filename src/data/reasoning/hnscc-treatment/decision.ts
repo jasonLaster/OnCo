@@ -1,6 +1,6 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { arms } from "./bindings";
-import { cps1, first, hn, hpv, perioperative, refractory } from "./situations";
+import { cps1, first, hn, hpv, perioperativeCps1, refractory } from "./situations";
 
 const reason = (claim: string, summary: string) => ({ claim: "hn-" + claim, summary });
 // A trial match here shows which evidence applies to a person's situation. It does not determine approval or suitability.
@@ -16,6 +16,9 @@ export const decisions: DecisionModelInput[] = [{
         reason("k048-mono-cps20", "Longer survival than cetuximab with chemotherapy when the score was 20 or more."),
         reason("k048-mono-cps1", "Longer survival than cetuximab with chemotherapy when the score was 1 or more."),
         reason("k048-safety", "Fewer severe adverse events of any cause than either chemotherapy regimen."),
+        reason("us-label-first-line", "The US label allows it when the score is 1 or more."),
+        reason("eu-label-first-line", "The EU authorisation allows it only when the score is 1 or more."),
+        reason("nice-ta661", "NICE recommends it as a single agent when the score is 1 or more."),
       ],
       argumentsAgainst: [
         reason("k048-mono-pfs", "Progression-free survival did not improve."),
@@ -37,6 +40,8 @@ export const decisions: DecisionModelInput[] = [{
         reason("k048-safety", "Most participants had a severe adverse event of any cause, as with the cetuximab regimen."),
         reason("k048-combo-pfs", "Progression-free survival did not improve."),
         reason("k048-combo-cps0", "Below a score of 1, the survival comparison was uncertain."),
+        reason("eu-label-first-line", "The EU authorisation limits the combination to a score of 1 or more. The US label sets no score."),
+        reason("nice-ta661", "NICE recommends pembrolizumab only as a single agent, so its recommendation does not cover this combination."),
       ],
       uncertainties: ["hn-no-mono-vs-combo"], conflictsWith: ["hn-pembrolizumab-alone", "hn-cetuximab-chemotherapy"],
     },
@@ -68,11 +73,12 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "hn-pembrolizumab-after-platinum", label: "Pembrolizumab after progression on platinum",
       appliesTo: refractory, intervention: arms.k040.intervention,
+      // The survival claim is cited once, for the option. The close upper confidence limit is recorded as a defeater on
+      // that claim (hn-k040-nominal), so it is not also argued against here from the same estimate.
       argumentsFor: [
-        reason("k040-os", "Longer median survival than methotrexate, docetaxel or cetuximab."),
+        reason("k040-os", "Longer median survival than methotrexate, docetaxel or cetuximab, with an upper confidence limit close to no effect."),
         reason("k040-safety", "Fewer severe treatment-related events than standard single-agent treatment."),
       ],
-      argumentsAgainst: [reason("k040-os", "The upper confidence limit lay close to no effect.")],
       uncertainties: ["hn-no-nivo-vs-pembro"], conflictsWith: ["hn-nivolumab-after-platinum"],
     },
     {
@@ -101,16 +107,19 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "hn-perioperative-pembrolizumab", label: "Pembrolizumab before and after surgery for resectable locally advanced disease",
-      appliesTo: perioperative, intervention: arms.perioperative.intervention,
+      appliesTo: perioperativeCps1, intervention: arms.perioperative.intervention,
       argumentsFor: [
         reason("k689-cps10", "Longer event-free survival when the score was 10 or more."),
         reason("k689-cps1", "Longer event-free survival when the score was 1 or more."),
-        reason("k689-total", "Longer event-free survival across all participants."),
+        reason("k689-total", "Longer event-free survival across all participants, a group that includes people with a score below 1."),
+        reason("fda-perioperative-cps1", "The US approval covers only tumours with a score of 1 or more."),
+        reason("eu-label-perioperative", "The EU authorisation also requires a score of 1 or more."),
       ],
       argumentsAgainst: [
         reason("k689-safety", "Severe treatment-related events occurred in both groups."),
         reason("k689-immune", "Severe potentially immune-mediated events occurred with pembrolizumab."),
       ],
+      uncertainties: ["hn-no-perioperative-os"],
     },
   ],
 }];

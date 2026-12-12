@@ -1,0 +1,2366 @@
+{
+ "23782513": [
+  {
+   "id": "hgg-nimo-os",
+   "cohort": "hgg-nimo-analysed",
+   "population": "Newly diagnosed high-grade glioma, pooled anaplastic astrocytoma and glioblastoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "median": 17.76
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "median": 12.63
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.032,
+    "test": "Weibull parametric model"
+   },
+   "analysis": "primary",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Results, survival in the intention-to-treat population",
+    "text": "The mean and median survival time for the intent to treat (ITT) population in the nimotuzumab cohort was 31.06 and 17.76 months, and 21.07 and 12.63 months for those patients treated with placebo and irradiation (HR=0,64). This difference was statistically significant according the Weibull parametric model (Weibull statistics, p = 0.032)."
+   },
+   "context": {
+    "location": "Results, patients analysed",
+    "text": "A total of 73 patients were included in the study: 43 patients with Anaplastic Astrocytoma (AA) and 30 patients with Glioblastoma Multiforme (GBM). Three patients from the nimotuzumab arm (10, 54 and 61) abandoned the study from inclusion and did not receive any therapy. Information was available from 70 subjects: 41 AA and 29 GBM patients. In the AA group, 41 patients were analyzed per intention to treat: 23 received placebo and 18 received nimotuzumab. In the GBM group, 29 patients were analyzed, 15 of these received placebo and 14 received nimotuzumab."
+   }
+  },
+  {
+   "id": "hgg-nimo-gbm-os",
+   "cohort": "hgg-nimo-gbm",
+   "population": "Glioblastoma at diagnosis",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "median": 8.4
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "median": 8.36
+    }
+   ],
+   "nAnalysed": 29,
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "Glioblastoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.026,
+    "test": "Weibull parametric model"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Results, survival by histology",
+    "text": "For AA patients, the mean and median survival time was 41.29 and 44.56 months, if they received nimotuzumab vs. 29.67 and 17.56 months for the control patients (Weibull statistics, p = 0.311). For the GBM patients, mean and median overall survival corresponded to 17.24 and 8.40 (nimotuzumab arm) vs. 9.84 and 8.36 months (placebo arm), respectively (Weibull statistics, p = 0.026)."
+   },
+   "context": {
+    "location": "Results, patients analysed",
+    "text": "A total of 73 patients were included in the study: 43 patients with Anaplastic Astrocytoma (AA) and 30 patients with Glioblastoma Multiforme (GBM). Three patients from the nimotuzumab arm (10, 54 and 61) abandoned the study from inclusion and did not receive any therapy. Information was available from 70 subjects: 41 AA and 29 GBM patients. In the AA group, 41 patients were analyzed per intention to treat: 23 received placebo and 18 received nimotuzumab. In the GBM group, 29 patients were analyzed, 15 of these received placebo and 14 received nimotuzumab."
+   }
+  },
+  {
+   "id": "hgg-nimo-aa-os",
+   "cohort": "hgg-nimo-aa",
+   "population": "Anaplastic astrocytoma at diagnosis",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "median": 44.56
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "median": 17.56
+    }
+   ],
+   "nAnalysed": 41,
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "Anaplastic astrocytoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.311,
+    "test": "Weibull parametric model"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Results, survival by histology",
+    "text": "For AA patients, the mean and median survival time was 41.29 and 44.56 months, if they received nimotuzumab vs. 29.67 and 17.56 months for the control patients (Weibull statistics, p = 0.311). For the GBM patients, mean and median overall survival corresponded to 17.24 and 8.40 (nimotuzumab arm) vs. 9.84 and 8.36 months (placebo arm), respectively (Weibull statistics, p = 0.026)."
+   },
+   "context": {
+    "location": "Results, patients analysed",
+    "text": "A total of 73 patients were included in the study: 43 patients with Anaplastic Astrocytoma (AA) and 30 patients with Glioblastoma Multiforme (GBM). Three patients from the nimotuzumab arm (10, 54 and 61) abandoned the study from inclusion and did not receive any therapy. Information was available from 70 subjects: 41 AA and 29 GBM patients. In the AA group, 41 patients were analyzed per intention to treat: 23 received placebo and 18 received nimotuzumab. In the GBM group, 29 patients were analyzed, 15 of these received placebo and 14 received nimotuzumab."
+   }
+  },
+  {
+   "id": "hgg-nimo-pfs",
+   "cohort": "hgg-nimo-analysed",
+   "population": "Newly diagnosed high-grade glioma, pooled anaplastic astrocytoma and glioblastoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "median": 15.73
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "median": 6.5
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Results, progression-free survival",
+    "text": "PFS was evaluated as a secondary endpoint. In the ITT analysis, the mPFS was 15.73 months for nimotuzumab + RT and 6.5 months for the control arm."
+   },
+   "context": {
+    "location": "Results, patients analysed",
+    "text": "A total of 73 patients were included in the study: 43 patients with Anaplastic Astrocytoma (AA) and 30 patients with Glioblastoma Multiforme (GBM). Three patients from the nimotuzumab arm (10, 54 and 61) abandoned the study from inclusion and did not receive any therapy. Information was available from 70 subjects: 41 AA and 29 GBM patients. In the AA group, 41 patients were analyzed per intention to treat: 23 received placebo and 18 received nimotuzumab. In the GBM group, 29 patients were analyzed, 15 of these received placebo and 14 received nimotuzumab."
+   }
+  },
+  {
+   "id": "hgg-nimo-response",
+   "cohort": "hgg-nimo-response",
+   "population": "Newly diagnosed high-grade glioma, pooled anaplastic astrocytoma and glioblastoma, evaluable for response",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Imaging every three months by modified WHO criteria",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "percent": 59.25
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "percent": 53.84
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Results, antitumour response",
+    "text": "Antitumor response was confirmed for 33 patients in the AA stratum (17 controls and 16 nimotuzumab treated subjects) and 20 patients in the GBM arm (9 controls and 11 antibody treated subjects). No significant differences were detected between the 2 groups in relation to overall response or disease control rate. Objective response was 59.25% for nimotuzumab and 53.84%, for the placebo arm. Disease control rate was 85.18% for the active drug group vs. 84.61%, in the placebo cohort."
+   },
+   "context": {
+    "location": "Methods, imaging",
+    "text": "For response evaluation, nuclear magnetic resonance (MRI) or CT-scans were done before inclusion and then, every 3 months. Response was classified according to WHO modified criteria."
+   }
+  },
+  {
+   "id": "hgg-nimo-seizures",
+   "cohort": "hgg-nimo-analysed",
+   "population": "Newly diagnosed high-grade glioma, pooled anaplastic astrocytoma and glioblastoma",
+   "endpoint": "Seizure events classified as unrelated or unlikely to be related",
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "kind": "event-count",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus radiotherapy",
+     "events": 6
+    },
+    {
+     "group": "Placebo plus radiotherapy",
+     "events": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691625/",
+    "location": "Table 2, unrelated events, seizures, placebo column first",
+    "text": "Adverse event | Placebo arm | Nimotuzumab arm\nNumber of events | Number of events\nUnrelated (Not related and unlikely)\nHeadache | 42 | 17\nSeizures | 16 | 6"
+   },
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The groups were balanced for the most important prognostic features: histology, age, surgical intervention and KPS. In total, 32 patients received nimotuzumab and RT while 38 patients were treated with irradiation and a placebo."
+   }
+  }
+ ],
+ "38454126": [
+  {
+   "id": "hgg-cart-os",
+   "cohort": "hgg-cart-survival",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "median": 8,
+     "confidenceInterval": {
+      "lower": 6.2,
+      "upper": 10.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "timeOrigin": "surgery",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Table 1, survival in months, All column",
+    "text": " | AllN = 57 | Arms 1 and 2(ICT)N = 19 | Arm 3(ICV)N = 10 | Arm 4(Dual)N = 8 | Arms 1–4(Tcm)N = 37 | Arm 5(Dual Tn/mem)N = 20\nOS Monthsmedian (95% CI) | 8.0 (6.2, 10.1) | 8.0 (5.8, 16.3) | 8.2 (6.5, NA) | 4.5 (3.4, NA) | 7.5 (5.8, 10.1) | 10.2 (7.5, 19.9)"
+   },
+   "context": {
+    "location": "Extended Data Figure 1b, survival origin",
+    "text": "Overall survival of all evaluable patients from date of surgery. Thin lines denote 95% CIs; dashed lines depict medians in months (Mo)."
+   }
+  },
+  {
+   "id": "hgg-cart-gbm-os",
+   "cohort": "hgg-cart-gbm",
+   "population": "Recurrent glioblastoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "median": 7.7,
+     "confidenceInterval": {
+      "lower": 6,
+      "upper": 10.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "timeOrigin": "surgery",
+   "subgroup": {
+    "definition": "Recurrent glioblastoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Table 1, survival in months, All column",
+    "text": " | AllN = 57 | Arms 1 and 2(ICT)N = 19 | Arm 3(ICV)N = 10 | Arm 4(Dual)N = 8 | Arms 1–4(Tcm)N = 37 | Arm 5(Dual Tn/mem)N = 20\nrGBM Patient^^ OS Months median (95% CI) | 7.7 (6.0, 10.1) | 6.9 (4.8, 12.2) | 7.5 (4.2, NA) | 4.5 (3.4, NA) | 6.1 (4.8, 9.5) | 10.2 (7.7, NA)"
+   },
+   "context": {
+    "location": "Extended Data Figure 1b, survival origin",
+    "text": "Overall survival of all evaluable patients from date of surgery. Thin lines denote 95% CIs; dashed lines depict medians in months (Mo)."
+   }
+  },
+  {
+   "id": "hgg-cart-gbm-dual-os",
+   "cohort": "hgg-cart-gbm-dual",
+   "population": "Recurrent glioblastoma, arm 5 only",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "median": 10.2,
+     "n": 13
+    }
+   ],
+   "analysis": "post-hoc",
+   "analysisSet": "evaluable",
+   "timeOrigin": "surgery",
+   "subgroup": {
+    "definition": "Recurrent glioblastoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Table 1, survival in months, arm 5, footnote ^^",
+    "text": " | AllN = 57 | Arms 1 and 2(ICT)N = 19 | Arm 3(ICV)N = 10 | Arm 4(Dual)N = 8 | Arms 1–4(Tcm)N = 37 | Arm 5(Dual Tn/mem)N = 20\nrGBM Patient^^ OS Months median (95% CI) | 7.7 (6.0, 10.1) | 6.9 (4.8, 12.2) | 7.5 (4.2, NA) | 4.5 (3.4, NA) | 6.1 (4.8, 9.5) | 10.2 (7.7, NA)\n^^For rGBM sample size, reference no. (%) of grade 4 GBM IDH-wildtype histology at surgery (fourth row), the exception being arm 5 with a sample size of n = 13."
+   },
+   "context": {
+    "location": "Extended Data Figure 1b, survival origin",
+    "text": "Overall survival of all evaluable patients from date of surgery. Thin lines denote 95% CIs; dashed lines depict medians in months (Mo)."
+   },
+   "maturity": {
+    "note": "Table 1 reports the upper confidence limit as NA."
+   }
+  },
+  {
+   "id": "hgg-cart-severe",
+   "cohort": "hgg-cart-treated",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma, all treated patients",
+   "endpoint": "Grade 3 or higher toxicities at least possibly attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "percent": 35,
+     "denominator": 65,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 48,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "primary",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "Grade 3 and above toxicities with possible or higher attribution to CAR-T cells were seen in 35% (95% confidence interval (CI) 24–48%) of patients (Tcm arms 1–4: 17/43, 40%, 95% CI 25–56%; Tn/mem arm 5: 6/22, 27%, 95% CI 11–50%), with one grade 3 encephalopathy and one grade 3 ataxia with probable attribution to CAR-T cells."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  },
+  {
+   "id": "hgg-cart-early-severe",
+   "cohort": "hgg-cart-early",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma, arms 1 to 4, Tcm manufacturing",
+   "endpoint": "Grade 3 or higher toxicities at least possibly attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "percent": 40,
+     "numerator": 17,
+     "denominator": 43,
+     "confidenceInterval": {
+      "lower": 25,
+      "upper": 56,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "primary",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "Grade 3 and above toxicities with possible or higher attribution to CAR-T cells were seen in 35% (95% confidence interval (CI) 24–48%) of patients (Tcm arms 1–4: 17/43, 40%, 95% CI 25–56%; Tn/mem arm 5: 6/22, 27%, 95% CI 11–50%), with one grade 3 encephalopathy and one grade 3 ataxia with probable attribution to CAR-T cells."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  },
+  {
+   "id": "hgg-cart-dual-severe",
+   "cohort": "hgg-cart-dual",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma, arm 5, dual delivery with Tn/mem manufacturing",
+   "endpoint": "Grade 3 or higher toxicities at least possibly attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "percent": 27,
+     "numerator": 6,
+     "denominator": 22,
+     "confidenceInterval": {
+      "lower": 11,
+      "upper": 50,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "primary",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "Grade 3 and above toxicities with possible or higher attribution to CAR-T cells were seen in 35% (95% confidence interval (CI) 24–48%) of patients (Tcm arms 1–4: 17/43, 40%, 95% CI 25–56%; Tn/mem arm 5: 6/22, 27%, 95% CI 11–50%), with one grade 3 encephalopathy and one grade 3 ataxia with probable attribution to CAR-T cells."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  },
+  {
+   "id": "hgg-cart-ataxia",
+   "cohort": "hgg-cart-treated",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma",
+   "endpoint": "Grade 3 ataxia probably attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "numerator": 1,
+     "denominator": 65
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "with one grade 3 encephalopathy and one grade 3 ataxia with probable attribution to CAR-T cells."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  },
+  {
+   "id": "hgg-cart-encephalopathy",
+   "cohort": "hgg-cart-treated",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma",
+   "endpoint": "Grade 3 encephalopathy probably attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "numerator": 1,
+     "denominator": 65
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "with one grade 3 encephalopathy and one grade 3 ataxia with probable attribution to CAR-T cells."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  },
+  {
+   "id": "hgg-cart-oedema",
+   "cohort": "hgg-cart-treated",
+   "population": "IL-13Rα2-positive recurrent high-grade glioma",
+   "endpoint": "Grade 4 cerebral oedema possibly attributed to CAR T cells",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On protocol therapy, CTCAE v4.0",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Locoregional IL-13Rα2 CAR T cells",
+     "numerator": 2,
+     "denominator": 65
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404/",
+    "location": "Results, safety and feasibility, Table 2",
+    "text": "two patients with extensive residual/recurrent tumors did experience transient grade 4 cerebral edema shortly after receiving cycle 1 with possible attribution to CAR-T cells (Table 2)."
+   },
+   "context": {
+    "location": "Results, disposition and evaluability",
+    "text": "Sixty-five patients received at least one CAR-T infusion (Extended Data Table 1). Fifty-eight patients received at least three CAR-T infusions and were evaluable for disease response (n = 58), overall survival (OS; n = 57) or dose escalation (n = 54) (Figs. 1c and 2a, and Supplementary Table 1)."
+   }
+  }
+ ],
+ "31173362": [
+  {
+   "id": "sts-trab-median",
+   "cohort": "sts-trab",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "median": 13.7,
+     "confidenceInterval": {
+      "lower": 12.2,
+      "upper": 16,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "median": 13.1,
+     "confidenceInterval": {
+      "lower": 9.1,
+      "upper": 16.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary",
+   "maturity": {
+    "final": true,
+    "eventsObserved": 381,
+    "eventsPlanned": 376
+   },
+   "followUp": {
+    "statistic": "median",
+    "unit": "months",
+    "value": 21.2
+   },
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Results, final overall survival",
+    "text": "At the time of the final OS analysis, the median duration of survival follow‐up was 21.2 months. Data were censored for 126 (33%) patients in the trabectedin arm and 70 (36%) in the dacarbazine arm. A total of 381 deaths had occurred: 258 (67%) and 123 (64%) in the trabectedin and dacarbazine arms, respectively. The median OS was 13.7 months (95% confidence interval [CI], 12.2‐16.0) for the trabectedin arm and 13.1 months (95% CI, 9.1‐16.2) for the dacarbazine arm."
+   },
+   "context": {
+    "location": "Methods, study design, final cutoff on 5 January 2015",
+    "text": "Per protocol, a final analysis of OS—defined as time between randomization and death due to any cause—was to be conducted after 376 death events had occurred, with a protocol‐specified interim analysis after 50% of those deaths had occurred."
+   }
+  },
+  {
+   "id": "sts-trab-ipcw",
+   "cohort": "sts-trab",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy",
+   "endpoint": "Overall survival weighted for censoring at subsequent therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trabectedin",
+   "referenceGroup": "Dacarbazine",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 1.02,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "analysisMethod": "ipcw",
+   "maturity": {
+    "final": true,
+    "note": "Sensitivity analysis at the final survival cut"
+   },
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.06
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Table 3, inverse probability of censoring weighted analysis",
+    "text": " | HR (95% CI) | P\nInverse probability of censoring weighted analysis | 0.68 (0.45‐1.02) | .06"
+   },
+   "context": {
+    "location": "Results, sensitivity analyses",
+    "text": "Given the prevalence of post‐study anticancer therapy use, post hoc sensitivity analyses were conducted to investigate a potential confounding effect of those therapies on OS. A stronger trend toward improved survival was observed when OS analyses excluded patients with post‐study anticancer therapy or censored them at initiation of that therapy (Supporting Fig. 2). An analysis with post‐study anticancer therapy as a time‐dependent covariate and an inverse probability of censoring weighted analysis were conducted."
+   }
+  },
+  {
+   "id": "sts-trab-lms-os",
+   "cohort": "sts-trab-lms",
+   "population": "Leiomyosarcoma after prior chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "median": 14.1,
+     "confidenceInterval": {
+      "lower": 12.2,
+      "upper": 16.5,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "median": 13.6,
+     "confidenceInterval": {
+      "lower": 9.1,
+      "upper": 17.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "nAnalysed": 423,
+   "maturity": {
+    "final": true,
+    "note": "Final overall survival analysis, 5 January 2015"
+   },
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.37
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Figure 2B and C, survival by histology",
+    "text": "Kaplan‐Meier estimate of overall survival (OS) at the final analysis. (A) OS for total patient population. (B) OS for patients with leiomyosarcoma. (C) OS for patients with liposarcoma. The median OS (95% confidence interval [CI]) for patients with leiomyosarcoma was 14.1 (12.2‐16.5) versus 13.6 (9.1‐17.2) months (P = .37) for patients in the trabectedin versus dacarbazine arms; for those with liposarcoma, the median OS was 13.1 (7.0‐25.6) versus 12.6 (9.3‐17.8) months (P = .83)."
+   },
+   "context": {
+    "location": "Results, histology at final analysis",
+    "text": "Of the 577 randomized patients, 423 (73%; 282 trabectedin, 141 dacarbazine) and 154 (27%; 102 trabectedin, 52 dacarbazine) had LMS and LPS, respectively."
+   }
+  },
+  {
+   "id": "sts-trab-lms-pfs",
+   "cohort": "sts-trab-lms-early",
+   "population": "Leiomyosarcoma after prior chemotherapy, earlier analysis",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "median": 4.3,
+     "confidenceInterval": {
+      "lower": 3.6,
+      "upper": 5,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "median": 1.6,
+     "confidenceInterval": {
+      "lower": 1.5,
+      "upper": 2.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "local",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Results, preplanned histology-specific subgroup analyses",
+    "text": "For patients with LMS, the median PFS was 4.3 months (95% CI, 3.6‐5.0 months) in the trabectedin arm versus 1.6 months (95% CI, 1.5‐2.8 months) in the dacarbazine arm (P < .001)."
+   },
+   "context": {
+    "location": "Results, timing of progression assessment",
+    "text": "In both LMS/LPS histologic subgroups, improvements in PFS, assessed at the time of the interim OS analysis, were of equal magnitude for patients treated with trabectedin vs dacarbazine (Fig. 4)."
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Hochberg procedure across histology subgroups (Statistical Analysis)"
+   }
+  },
+  {
+   "id": "sts-trab-lms-febrile",
+   "cohort": "sts-trab-lms-treated",
+   "population": "Leiomyosarcoma after prior chemotherapy, treated patients",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Final safety report",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 4,
+     "denominator": 276
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 2,
+     "denominator": 127
+    }
+   ],
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Safety, histology-specific findings",
+    "text": "Febrile neutropenia was increased in the trabectedin arm for both histologic subgroups (4% for LMS and 7% for LPS) when compared with dacarbazine‐treated patients (2% each for LMS or LPS) (Supporting Table 5)."
+   },
+   "context": {
+    "location": "Table 2, treatment exposure by histology",
+    "text": " | Liposarcoma (n = 147) | Leiomyosarcoma (n = 403) | Total (n = 550)\nDacarbazine (n = 45) | Trabectedin (n = 102) | Dacarbazine (n = 127) | Trabectedin (n = 276) | Dacarbazine (n = 172) | Trabectedin (n = 378)"
+   }
+  },
+  {
+   "id": "sts-trab-lps-os",
+   "cohort": "sts-trab-lps",
+   "population": "Liposarcoma after prior chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "median": 13.1,
+     "confidenceInterval": {
+      "lower": 7,
+      "upper": 25.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "median": 12.6,
+     "confidenceInterval": {
+      "lower": 9.3,
+      "upper": 17.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "nAnalysed": 154,
+   "maturity": {
+    "final": true,
+    "note": "Final overall survival analysis, 5 January 2015"
+   },
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.83
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Figure 2B and C, survival by histology",
+    "text": "Kaplan‐Meier estimate of overall survival (OS) at the final analysis. (A) OS for total patient population. (B) OS for patients with leiomyosarcoma. (C) OS for patients with liposarcoma. The median OS (95% confidence interval [CI]) for patients with leiomyosarcoma was 14.1 (12.2‐16.5) versus 13.6 (9.1‐17.2) months (P = .37) for patients in the trabectedin versus dacarbazine arms; for those with liposarcoma, the median OS was 13.1 (7.0‐25.6) versus 12.6 (9.3‐17.8) months (P = .83)."
+   },
+   "context": {
+    "location": "Results, histology at final analysis",
+    "text": "Of the 577 randomized patients, 423 (73%; 282 trabectedin, 141 dacarbazine) and 154 (27%; 102 trabectedin, 52 dacarbazine) had LMS and LPS, respectively."
+   }
+  },
+  {
+   "id": "sts-trab-lps-pfs",
+   "cohort": "sts-trab-lps-early",
+   "population": "Liposarcoma after prior chemotherapy, earlier analysis",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "median": 3,
+     "confidenceInterval": {
+      "lower": 1.5,
+      "upper": 4.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "median": 1.5,
+     "confidenceInterval": {
+      "lower": 1.4,
+      "upper": 2.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "local",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.009
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Results, preplanned histology-specific subgroup analyses",
+    "text": "For patients with LPS, the median PFS (95% CI) was 3.0 months (95% CI, 1.5‐4.8 months) in the trabectedin arm vs 1.5 months (95% CI, 1.4‐2.7 months) in the dacarbazine arm (P = .009)."
+   },
+   "context": {
+    "location": "Results, timing of progression assessment",
+    "text": "In both LMS/LPS histologic subgroups, improvements in PFS, assessed at the time of the interim OS analysis, were of equal magnitude for patients treated with trabectedin vs dacarbazine (Fig. 4)."
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Hochberg procedure across histology subgroups (Statistical Analysis)"
+   }
+  },
+  {
+   "id": "sts-trab-lps-febrile",
+   "cohort": "sts-trab-lps-treated",
+   "population": "Liposarcoma after prior chemotherapy, treated patients",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Final safety report",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 7,
+     "denominator": 102
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 2,
+     "denominator": 45
+    }
+   ],
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Safety, histology-specific findings",
+    "text": "Febrile neutropenia was increased in the trabectedin arm for both histologic subgroups (4% for LMS and 7% for LPS) when compared with dacarbazine‐treated patients (2% each for LMS or LPS) (Supporting Table 5)."
+   },
+   "context": {
+    "location": "Table 2, treatment exposure by histology",
+    "text": " | Liposarcoma (n = 147) | Leiomyosarcoma (n = 403) | Total (n = 550)\nDacarbazine (n = 45) | Trabectedin (n = 102) | Dacarbazine (n = 127) | Trabectedin (n = 276) | Dacarbazine (n = 172) | Trabectedin (n = 378)"
+   }
+  },
+  {
+   "id": "sts-trab-fatal",
+   "cohort": "sts-trab-final-treated",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy",
+   "endpoint": "Treatment-related deaths",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "assessment": "Final safety analysis",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "numerator": 9,
+     "denominator": 378
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 0,
+     "denominator": 172
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Safety, deaths after the first dose",
+    "text": "Although the incidence of patients who died within 60 days of first dose of study drug was similar in both treatment arms (7% each), deaths due to treatment‐related adverse events were reported for 9 (2%) patients in the trabectedin arm and none in the dacarbazine arm."
+   },
+   "context": {
+    "location": "Results, disposition",
+    "text": "After the interim analysis of OS, an additional 59 patients had enrolled, reflecting a total randomized population of 577 patients (384 trabectedin, 193 dacarbazine). Of these, 550 patients (378 trabectedin, 172 dacarbazine) received the study drug."
+   }
+  },
+  {
+   "id": "sts-trab-early-death",
+   "cohort": "sts-trab-final-treated",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy",
+   "endpoint": "Death from any cause within 60 days of the first dose",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Within 60 days of the first dose",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 7,
+     "denominator": 378
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 7,
+     "denominator": 172
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Safety, deaths after the first dose",
+    "text": "Although the incidence of patients who died within 60 days of first dose of study drug was similar in both treatment arms (7% each), deaths due to treatment‐related adverse events were reported for 9 (2%) patients in the trabectedin arm and none in the dacarbazine arm."
+   },
+   "context": {
+    "location": "Results, disposition",
+    "text": "After the interim analysis of OS, an additional 59 patients had enrolled, reflecting a total randomized population of 577 patients (384 trabectedin, 193 dacarbazine). Of these, 550 patients (378 trabectedin, 172 dacarbazine) received the study drug."
+   },
+   "endpointDefinition": "Death within 60 days of the first dose, irrespective of cause"
+  },
+  {
+   "id": "sts-trab-post-study-therapy",
+   "cohort": "sts-trab",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy",
+   "endpoint": "Use of post-study anticancer therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At final overall survival analysis",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 71
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 69
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Results, post-study therapy",
+    "text": "The use of post‐study anticancer therapy was more balanced between treatment arms at the time of final OS analysis (71% vs 69% for trabectedin and dacarbazine, respectively) than at the time of interim analysis (47% vs 56%); however, qualitative differences were observed in patterns of therapies received (Supporting Table 3)."
+   },
+   "context": {
+    "location": "Results, disposition",
+    "text": "After the interim analysis of OS, an additional 59 patients had enrolled, reflecting a total randomized population of 577 patients (384 trabectedin, 193 dacarbazine). Of these, 550 patients (378 trabectedin, 172 dacarbazine) received the study drug."
+   }
+  },
+  {
+   "id": "sts-trab-all-stops",
+   "cohort": "sts-trab-final-treated",
+   "population": "Advanced leiomyosarcoma or liposarcoma after prior chemotherapy, treated patients",
+   "endpoint": "Treatment discontinuation for any reason",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "At final overall survival analysis, including discontinuation for progression",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "numerator": 370,
+     "denominator": 378
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 170,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "location": "Results, patient disposition, Figure 1",
+    "text": "Of these, 550 patients (378 trabectedin, 172 dacarbazine) received the study drug. The most frequent reason for nontreatment was withdrawal of consent for both the trabectedin and dacarbazine arms (0.8% vs 9.8%, respectively). At the time of final OS analysis, 370 patients (trabectedin) and 170 patients (dacarbazine) had discontinued study treatment, with disease progression most commonly cited as the reason for discontinuation in each arm (71% and 80%, respectively) (Fig. 1)."
+   }
+  }
+ ],
+ "32673170": [
+  {
+   "id": "csccm-kn629-rm-os",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "lower": 10.7,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "analysis": "interim",
+   "estimator": "kaplan-meier",
+   "maturity": {
+    "final": false,
+    "eventsObserved": 40,
+    "note": "First interim analysis, 8 April 2019. Median survival had not been reached."
+   },
+   "nAnalysed": 105,
+   "followUp": {
+    "statistic": "median",
+    "value": 11.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.4,
+     "upper": 16.3
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, Figure 3B",
+    "text": "Of the 105 patients, 40 (38.1%) had died. Median OS was NR (95% CI, 10.7 months to NR; Fig 3B), and OS rates were 79.0% (95% CI, 69.9% to 85.7%) at 6 months and 60.3% (95% CI, 49.8% to 69.3%) at 12 months."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   },
+   "endpointDefinition": "Kaplan-Meier survival during follow-up measured from treatment start (Methods, end points and assessments)"
+  },
+  {
+   "id": "csccm-kn629-rm-year",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 60.3,
+     "confidenceInterval": {
+      "lower": 49.8,
+      "upper": 69.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "eventsObserved": 40,
+    "note": "First interim analysis, 8 April 2019. Median survival had not been reached."
+   },
+   "nAnalysed": 105,
+   "followUp": {
+    "statistic": "median",
+    "value": 11.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.4,
+     "upper": 16.3
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, Figure 3B",
+    "text": "Of the 105 patients, 40 (38.1%) had died. Median OS was NR (95% CI, 10.7 months to NR; Fig 3B), and OS rates were 79.0% (95% CI, 69.9% to 85.7%) at 6 months and 60.3% (95% CI, 49.8% to 69.3%) at 12 months."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   },
+   "endpointDefinition": "Kaplan-Meier survival during follow-up measured from treatment start (Methods, end points and assessments)"
+  },
+  {
+   "id": "csccm-kn629-rm-related",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 66.7,
+     "numerator": 70,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "70 patients (66.7%) experienced a treatment-related adverse event (TRAE)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-severe",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Grade 3 to 5 treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 5.7,
+     "numerator": 6,
+     "denominator": 105
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "Most TRAEs were mild to moderate; 6 patients (5.7%) experienced grade 3 to 5 TRAEs (Table 3)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-serious",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 6.7,
+     "numerator": 7,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "Treatment-related serious AEs occurred in 7 patients (6.7%; Data Supplement)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-fatal",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Treatment-related death from cranial nerve neuropathy",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 1,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "One patient died of treatment-related cranial nerve neuropathy (details in the Data Supplement)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-stop",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Discontinuation for any adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 12.4,
+     "numerator": 13,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "Overall, AEs led to treatment interruption in 28 patients (26.7%) and treatment discontinuation in 13 patients (12.4%; Data Supplement)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-related-stop",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Discontinuation for a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 4.8,
+     "numerator": 5,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "TRAEs led to treatment interruption in 9 patients (8.6%) and treatment discontinuation in 5 patients (4.8%; Data Supplement)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-interrupt",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Interruption due to a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 8.6,
+     "numerator": 9,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "TRAEs led to treatment interruption in 9 patients (8.6%) and treatment discontinuation in 5 patients (4.8%; Data Supplement)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-immune",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Immune-mediated adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 21.9,
+     "numerator": 23,
+     "denominator": 105
+    }
+   ],
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "Twenty-three patients (21.9%) experienced at least 1 immune-mediated AE."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-rash",
+   "cohort": "csccm-kn629-rm",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose",
+   "endpoint": "Grade 3 or higher immune-mediated skin reactions",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis. During study and for 30 days afterwards, 90 days for serious events (Methods, CTCAE v4.0).",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 4.8,
+     "numerator": 5,
+     "denominator": 105
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, safety",
+    "text": "The most frequently reported immune-mediated AEs were hypothyroidism (n = 10; 9.5%), severe (grade ≥ 3) skin reactions (n = 5; 4.8%)"
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Between October 26, 2017, and June 15, 2018, 144 patients with R/M cSCC were screened, and 105 were enrolled and received at least one dose of pembrolizumab (Data Supplement). Median follow-up was 11.4 months (range, 0.4 to 16.3 months) for the overall population (N = 105)."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-positive",
+   "cohort": "csccm-kn629-rm-positive",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose, PD-L1 CPS at least 1",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis, RECIST v1.1",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 33.3,
+     "numerator": 23,
+     "denominator": 69
+    }
+   ],
+   "analysis": "exploratory",
+   "reader": "central",
+   "subgroup": {
+    "definition": "PD-L1 CPS at least 1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, exploratory analyses by PD-L1 combined positive score",
+    "text": "In the 69 patients with PD-L1 CPS 1 or greater tumors, ORR was 33.3% (n = 23 [2 CR and 21 PR]), median PFS was 5.4 months, and median OS was NR. In the 10 patients with PD-L1 CPS less than 1 tumors, ORR was 20.0% (n = 2 [2 PR]), median PFS was 4.2 months, and median OS was NR."
+   },
+   "context": {
+    "location": "Statistical analysis, exploratory endpoints",
+    "text": "Exploratory analyses of ORR, PFS, and OS by line of therapy, primary disease site, PD-L1 status, and disease status were also performed."
+   }
+  },
+  {
+   "id": "csccm-kn629-rm-low",
+   "cohort": "csccm-kn629-rm-low",
+   "population": "Recurrent or metastatic cutaneous squamous cell carcinoma, at least one dose, PD-L1 CPS below 1",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "First interim analysis, RECIST v1.1",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 20,
+     "numerator": 2,
+     "denominator": 10
+    }
+   ],
+   "analysis": "exploratory",
+   "reader": "central",
+   "subgroup": {
+    "definition": "PD-L1 CPS below 1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460151/",
+    "location": "Results, exploratory analyses by PD-L1 combined positive score",
+    "text": "In the 69 patients with PD-L1 CPS 1 or greater tumors, ORR was 33.3% (n = 23 [2 CR and 21 PR]), median PFS was 5.4 months, and median OS was NR. In the 10 patients with PD-L1 CPS less than 1 tumors, ORR was 20.0% (n = 2 [2 PR]), median PFS was 4.2 months, and median OS was NR."
+   },
+   "context": {
+    "location": "Statistical analysis, exploratory endpoints",
+    "text": "Exploratory analyses of ORR, PFS, and OS by line of therapy, primary disease site, PD-L1 status, and disease status were also performed."
+   }
+  }
+ ],
+ "38182785": [
+  {
+   "id": "gist-intrigue-dna-interaction",
+   "cohort": "gist-intrigue-ctdna",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "interaction-test",
+   "contrast": "Ripretinib versus sunitinib",
+   "modifier": "KIT mutational subgroup in circulating tumour DNA",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0179
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, overall survival interaction, Extended Data Table 2",
+    "text": "Improved OS was observed with ripretinib versus sunitinib in the KIT exon 11 + 17/18 population (median, not reached versus 17.5 months; HR, 0.34; 95% CI, 0.15 to 0.76; nominal P = 0.0061; Extended Data Fig. 3b) with a median follow-up of 29.7 months for ripretinib and 31.4 months for sunitinib. These results remained robust when accounting for multiple treatment comparisons across mutational subgroups, with a significant interaction between treatment and mutational subgroup (nominal P = 0.0179; Extended Data Table 2)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-both",
+   "cohort": "gist-intrigue-both",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, resistance mutations in both binding pocket and activation loop",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 2.84,
+    "levelPercent": 95
+   },
+   "nAnalysed": 22,
+   "reader": "central",
+   "subgroup": {
+    "definition": "KIT resistance mutations in both ATP-binding pocket and activation loop",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.8843,
+    "test": "Two-sided unstratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, Figure 3, co-occurring resistance mutations",
+    "text": "In patients with co-occurring imatinib-resistant secondary mutations in both the KIT ATP-binding pocket and activation loop (n = 22/362 (6%)), no difference was revealed between sunitinib and ripretinib (HR, 1.07; 95% CI, 0.41–2.84; nominal P = 0.8843; Fig. 3)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-pocket-os",
+   "cohort": "gist-intrigue-pocket",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 13/14 only",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 1.75,
+   "confidenceInterval": {
+    "lower": 0.72,
+    "upper": 4.24,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Updated 1 September 2022. Median not reached with sunitinib"
+   },
+   "subgroup": {
+    "definition": "KIT exon 11 + 13/14 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.2085,
+    "test": "Two-sided unstratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, Extended Data Figure 3a",
+    "text": "Median OS was not reached for patients receiving sunitinib in the KIT exon 11 + 13/14 population, whereas the median OS for patients receiving ripretinib was 24.5 months (HR, 1.75; 95% CI, 0.72–4.24; nominal P = 0.2085; Extended Data Fig. 3a) with a median follow-up of 24.1 and 30.7 months for sunitinib and ripretinib, respectively."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-pocket-orr",
+   "cohort": "gist-intrigue-pocket",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 13/14 only",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Independent radiologic review, 1 September 2021",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 9.5
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 15
+    }
+   ],
+   "difference": {
+    "percentagePoints": -5.5,
+    "confidenceInterval": {
+     "lower": -27.6,
+     "upper": 16.2,
+     "levelPercent": 95
+    }
+   },
+   "reader": "central",
+   "subgroup": {
+    "definition": "KIT exon 11 + 13/14 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.5922,
+    "test": "Chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, Figure 5, objective response by mutation group",
+    "text": "In the KIT exon 11 + 13/14 population, the objective response rate (ORR) was 9.5% with ripretinib versus 15.0% with sunitinib (response difference (RD), −5.5%; 95% CI, −27.6 to 16.2; nominal P = 0.5922; Fig. 5a,b)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-pocket-tox",
+   "cohort": "gist-intrigue-pocket-safety",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 13/14 only, safety analysis",
+   "endpoint": "Grade 3 or 4 drug-related treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Treatment-emergent events through 1 September 2021",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 28.6
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 50
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysisSet": "safety",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "KIT exon 11 + 13/14 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, safety, Extended Data Table 3",
+    "text": "There were more grade 3/4 drug-related TEAEs in patients receiving sunitinib versus ripretinib (KIT exon 11 + 13/14: 50.0% versus 28.6%; KIT exon 11 + 17/18: 50.0% versus 33.3%, respectively; Extended Data Table 3)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-loop-os",
+   "cohort": "gist-intrigue-loop",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 17/18 only",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "lower": 0.15,
+    "upper": 0.76,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Updated 1 September 2022. Median not reached with ripretinib"
+   },
+   "subgroup": {
+    "definition": "KIT exon 11 + 17/18 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0061,
+    "test": "Two-sided unstratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, Extended Data Figure 3b",
+    "text": "Improved OS was observed with ripretinib versus sunitinib in the KIT exon 11 + 17/18 population (median, not reached versus 17.5 months; HR, 0.34; 95% CI, 0.15 to 0.76; nominal P = 0.0061; Extended Data Fig. 3b) with a median follow-up of 29.7 months for ripretinib and 31.4 months for sunitinib."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-loop-orr",
+   "cohort": "gist-intrigue-loop",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 17/18 only",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Independent radiologic review, 1 September 2021",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 44.4
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 0
+    }
+   ],
+   "difference": {
+    "percentagePoints": 44.4,
+    "confidenceInterval": {
+     "lower": 23,
+     "upper": 62.7,
+     "levelPercent": 95
+    }
+   },
+   "reader": "central",
+   "subgroup": {
+    "definition": "KIT exon 11 + 17/18 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "multiplicity": {
+    "adjusted": false,
+    "method": "Nominal P values in the exploratory analysis"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "test": "Chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, Figure 5, objective response by mutation group",
+    "text": "A higher ORR was observed with ripretinib versus sunitinib in the KIT exon 11 + 17/18 population (44.4% versus 0%; RD, 44.4%; 95% CI, 23.0–62.7; nominal P = 0.0001; Fig. 5c,d)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  },
+  {
+   "id": "gist-intrigue-dna-loop-tox",
+   "cohort": "gist-intrigue-loop-safety",
+   "population": "Advanced GIST after imatinib, baseline ctDNA analysis, KIT exon 11 + 17/18 only, safety analysis",
+   "endpoint": "Grade 3 or 4 drug-related treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Treatment-emergent events through 1 September 2021",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 33.3
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 50
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysisSet": "safety",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "KIT exon 11 + 17/18 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "location": "Results, safety, Extended Data Table 3",
+    "text": "There were more grade 3/4 drug-related TEAEs in patients receiving sunitinib versus ripretinib (KIT exon 11 + 13/14: 50.0% versus 28.6%; KIT exon 11 + 17/18: 50.0% versus 33.3%, respectively; Extended Data Table 3)."
+   },
+   "context": {
+    "location": "Methods, analysis dates",
+    "text": "Data cutoff was 1 September 2021 for all outcomes except OS, which had an updated data cutoff of 1 September 2022."
+   }
+  }
+ ],
+ "40408605": [
+  {
+   "id": "gist-intrigue-final-eleven",
+   "cohort": "gist-intrigue-eleven",
+   "population": "Advanced GIST after imatinib, KIT exon 11 intention-to-treat population",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.34,
+    "levelPercent": 95
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": true,
+    "eventsObserved": 151,
+    "eventsPlanned": 145,
+    "note": "At least 145 events planned, cutoff 15 March 2023"
+   },
+   "subgroup": {
+    "definition": "KIT exon 11",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Results, final survival, Figure 1B",
+    "text": "The KIT exon 11 ITT population had 151 OS events (46%); median OS was 35.5 months with ripretinib versus 32.8 months with sunitinib (HR, 0.98 [95% CI, 0.71 to 1.34]; Fig 1B)."
+   },
+   "context": {
+    "location": "Methods, endpoints and prespecified analysis timing",
+    "text": "OS (time from random assignment until death due to any cause) was a key secondary end point.3 Patients still alive or lost to follow-up were censored at the last contact date. Final analysis of OS was prespecified to occur with approximately 200 and ≥145 OS events in the overall ITT and KIT exon 11 ITT populations, respectively. Second PFS (PFS on third-line therapy; time between the date of the first dose of nonprotocol follow-up therapy and progression based on investigator assessment or death due to any cause) was an exploratory end point. Long-term safety results are presented. The data cutoff was March 15, 2023."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-eleven-median",
+   "cohort": "gist-intrigue-eleven",
+   "population": "Advanced GIST after imatinib, KIT exon 11 intention-to-treat population",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "median": 35.5
+    },
+    {
+     "group": "Sunitinib",
+     "median": 32.8
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": true,
+    "eventsObserved": 151,
+    "note": "15 March 2023"
+   },
+   "subgroup": {
+    "definition": "KIT exon 11",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Results, final survival, Figure 1B",
+    "text": "The KIT exon 11 ITT population had 151 OS events (46%); median OS was 35.5 months with ripretinib versus 32.8 months with sunitinib (HR, 0.98 [95% CI, 0.71 to 1.34]; Fig 1B)."
+   },
+   "context": {
+    "location": "Methods, endpoints and prespecified analysis timing",
+    "text": "OS (time from random assignment until death due to any cause) was a key secondary end point.3 Patients still alive or lost to follow-up were censored at the last contact date. Final analysis of OS was prespecified to occur with approximately 200 and ≥145 OS events in the overall ITT and KIT exon 11 ITT populations, respectively. Second PFS (PFS on third-line therapy; time between the date of the first dose of nonprotocol follow-up therapy and progression based on investigator assessment or death due to any cause) was an exploratory end point. Long-term safety results are presented. The data cutoff was March 15, 2023."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-median",
+   "cohort": "gist-intrigue",
+   "population": "Advanced GIST after imatinib",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "median": 35.5
+    },
+    {
+     "group": "Sunitinib",
+     "median": 31.5
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": true,
+    "eventsObserved": 211,
+    "note": "15 March 2023. Approximately 200 deaths planned."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 34.5,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 33.5,
+     "upper": 35.7
+    }
+   },
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Results, final survival, Figure 1A",
+    "text": "There were 211 OS events (47%) in the overall ITT population; median OS was 35.5 months with ripretinib versus 31.5 months with sunitinib (hazard ratio [HR], 0.86 [95% CI, 0.65 to 1.13]; Fig 1A)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Median follow-up for all patients was 34.5 months (95% CI, 33.5 to 35.7)."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-third-line",
+   "cohort": "gist-intrigue-third",
+   "population": "Advanced GIST after imatinib, received third-line therapy",
+   "endpoint": "Progression-free survival on third-line treatment (second PFS)",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "lower": 0.78,
+    "upper": 1.35,
+    "levelPercent": 95
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "start-of-treatment",
+   "endpointDefinition": "From first dose of subsequent therapy to investigator-assessed progression or death",
+   "subgroup": {
+    "definition": "Started subsequent therapy",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Results, Figure 1C",
+    "text": "In the overall ITT population, median second PFS (on third-line therapy chosen by site physicians after discontinuation of the study drug) was 7.7 months with ripretinib and 7.4 months with sunitinib (HR, 1.03 [95% CI, 0.78 to 1.35]; Fig 1C)."
+   },
+   "context": {
+    "location": "Methods, endpoints and prespecified analysis timing",
+    "text": "OS (time from random assignment until death due to any cause) was a key secondary end point.3 Patients still alive or lost to follow-up were censored at the last contact date. Final analysis of OS was prespecified to occur with approximately 200 and ≥145 OS events in the overall ITT and KIT exon 11 ITT populations, respectively. Second PFS (PFS on third-line therapy; time between the date of the first dose of nonprotocol follow-up therapy and progression based on investigator assessment or death due to any cause) was an exploratory end point. Long-term safety results are presented. The data cutoff was March 15, 2023."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-subsequent",
+   "cohort": "gist-intrigue",
+   "population": "Advanced GIST after imatinib",
+   "endpoint": "Receipt of any third-line therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Through 15 March 2023",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 70,
+     "numerator": 158,
+     "denominator": 226
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 63,
+     "numerator": 142,
+     "denominator": 227
+    }
+   ],
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Appendix Table A1, any third-line therapy",
+    "text": "Therapy, No. (%) | Ripretinib (n = 226) | Sunitinib (n = 227)\nAny third-line therapy | 158 (70) | 142 (63)"
+   },
+   "sourceConflict": {
+    "location": "Results, Patients, opening sentence",
+    "text": "Baseline characteristics (N = 453) were balanced between arms (ripretinib, n = 223; sunitinib, n = 221; Table 1).",
+    "note": "The prose uses the treated counts. Tables 1 and A1 agree on the randomised denominators for subsequent therapy."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-related",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Grade 3 or 4 drug-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 27,
+     "numerator": 61,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 58,
+     "numerator": 128,
+     "denominator": 221
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Related or possibly related by investigator, including missing assessments (Table 2, footnote b).",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any grade 3/4 drug-related TEAE, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny grade 3/4 drug-related TEAE | 61 (27) | 128 (58) | 189 (43)"
+   },
+   "context": {
+    "location": "Table 2, footnotes a and b",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs.\nDrug-related TEAEs were defined as those related or possibly related to the study drug as assessed by the investigator. Any AE with a missing relationship to the study drug were counted as related to the study drug."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-serious",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 29,
+     "numerator": 64,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 28,
+     "numerator": 61,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Regardless of attribution.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any treatment-emergent SAE, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny treatment-emergent SAE | 64 (29) | 61 (28) | 125 (28)"
+   },
+   "context": {
+    "location": "Table 2, footnote a",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-related-serious",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Serious drug-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 9,
+     "numerator": 19,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 10,
+     "numerator": 22,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Related or possibly related by investigator, including missing assessments (Table 2, footnote b).",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any drug-related treatment-emergent SAE, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny drug-related treatment-emergent SAE | 19 (9) | 22 (10) | 41 (9)"
+   },
+   "context": {
+    "location": "Table 2, footnotes a and b",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs.\nDrug-related TEAEs were defined as those related or possibly related to the study drug as assessed by the investigator. Any AE with a missing relationship to the study drug were counted as related to the study drug."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-reduce",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Dose reduction due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 20,
+     "numerator": 45,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 48,
+     "numerator": 107,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Regardless of attribution.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any TEAE leading to dose reduction, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny TEAE leading to dose reduction | 45 (20) | 107 (48) | 152 (34)"
+   },
+   "context": {
+    "location": "Table 2, footnote a",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-interrupt",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Dose interruption due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 31,
+     "numerator": 70,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 43,
+     "numerator": 95,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Regardless of attribution.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any TEAE leading to dose interruption, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny TEAE leading to dose interruption | 70 (31) | 95 (43) | 165 (37)"
+   },
+   "context": {
+    "location": "Table 2, footnote a",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-stop",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Treatment discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 5,
+     "numerator": 11,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 9,
+     "numerator": 20,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Regardless of attribution.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any TEAE leading to treatment discontinuation, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny TEAE leading to treatment discontinuation | 11 (5) | 20 (9) | 31 (7)"
+   },
+   "context": {
+    "location": "Table 2, footnote a",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-fatal",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Adverse event leading to death",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 3,
+     "numerator": 6,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 4,
+     "numerator": 8,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Regardless of attribution.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any TEAE leading to death, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny TEAE leading to death | 6 (3) | 8 (4) | 14 (3)"
+   },
+   "context": {
+    "location": "Table 2, footnote a",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs."
+   }
+  },
+  {
+   "id": "gist-intrigue-final-drug-death",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib, treated patients",
+   "endpoint": "Drug-related adverse event leading to death",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "assessment": "After first dose until 30 days after last dose or the day before new anticancer therapy, whichever came first. Later drug-related events included.",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "numerator": 0,
+     "denominator": 223
+    },
+    {
+     "group": "Sunitinib",
+     "numerator": 1,
+     "denominator": 221
+    }
+   ],
+   "analysisSet": "safety",
+   "endpointDefinition": "Treatment-emergent. Related or possibly related by investigator, including missing assessments (Table 2, footnote b).",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "location": "Table 2, Any drug-related TEAE leading to death, treated population",
+    "text": "TEAE Summary | Ripretinib (n = 223), No. (%) | Sunitinib (n = 221), No. (%) | Total (N = 444), No. (%)\nAny drug-related TEAE leading to death | 0 | 1 (0.5) | 1 (0.2)"
+   },
+   "context": {
+    "location": "Table 2, footnotes a and b",
+    "text": "TEAEs were defined as any AE that occurred after administration of the first dose of the study drug and through 30 days after the last dose of the study drug or the day before the start of subsequent new anticancer drug therapy, whichever occurred first. Drug-related AEs reported >30 days after the last dose of the study drug were also considered TEAEs.\nDrug-related TEAEs were defined as those related or possibly related to the study drug as assessed by the investigator. Any AE with a missing relationship to the study drug were counted as related to the study drug."
+   }
+  }
+ ]
+}

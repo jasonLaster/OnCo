@@ -8,7 +8,7 @@ import { CRC, asOf, doi, pubmed } from "./colorectal-evidence-shared";
  * supportive-care trial with a survival endpoint. Metadata verbatim from Europe PMC, read 2026-09-24; figures only
  * from the indexed abstracts.
  */
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: PaperInput["asOf"] };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, tags: ["colorectal-evidence"], ...x });
 
 // ======================= ADJUVANT CHEMOTHERAPY =======================
@@ -280,6 +280,9 @@ export const colorectalImmunotherapyPapers: PaperInput[] = [
     tldr: "In this single-arm phase 2 study, 49 of 49 rectal and 35 of 54 nonrectal patients who completed treatment had a clinical complete response. Across both cohorts, 82 patients did not undergo surgery.",
     summary: "Cercek, Foote, Rousseau and colleagues conducted a phase 2 study in which patients with stage I, II or III mismatch repair-deficient solid tumours amenable to curative-intent surgery were treated with neoadjuvant dostarlimab, a PD-1 blocking agent, for six months. Response was assessed in two cohorts: cohort 1 had mismatch repair-deficient locally advanced rectal cancer and cohort 2 had mismatch repair-deficient non-rectal solid tumours. Patients with a clinical complete response could elect non-operative management; those with residual disease were to undergo resection. The primary end point, assessed in cohort 1, was a sustained clinical complete response at 12 months.\n\nThe investigators reported that the option of curative resection was preserved during and after treatment.",
     journal: "New England Journal of Medicine", year: 2025, doi: "10.1056/NEJMoa2404512", pmid: "40293177",
+    asOf: "2026-12-12",
+    registrations: [{ id: "NCT04165772", registry: "ClinicalTrials.gov", relation: "primary-study",
+      url: "https://clinicaltrials.gov/study/NCT04165772" }],
     authors: "Cercek A, Foote MB, Rousseau B, et al.", paperType: "nonrandomized-trial", changedPractice: true, participants: 117,
     findings: ["All 49 patients in cohort 1 who completed treatment had a clinical complete response and elected non-operative management; 37 had a sustained clinical complete response at 12 months, meeting the efficacy criterion.", "In cohort 2, 35 of 54 patients who completed treatment had a clinical complete response and 33 elected non-operative management.", "Across both cohorts, 84 of 103 patients who completed treatment had a clinical complete response and 82 did not undergo surgery.", "Recurrence-free survival at two years 92 percent (95 percent CI 86 to 99) among all 117 patients, at a median 20.0 months of follow-up for recurrence.", "95 percent of patients had reversible grade 1 or 2 adverse events (60 percent) or none (35 percent)."],
     whatItMeans: "The study documents organ preservation after a clinical complete response in selected patients. Responses in the nonrectal cohort varied by tumour site.",

@@ -1505,6 +1505,138 @@ const CONFIGS: Record<string, CompileConfig> = {
     ],
     asOf: ASOF,
   },
+
+  "oesophageal-treatment-decision": {
+    cancerId: "esophageal",
+    entityIds: ["esophageal"],
+    title: "Oesophageal and junction cancer: treatment around surgery, and first treatment for advanced squamous cancer",
+    short: "Oesophageal cancer treatment",
+    lede: `For cancer of the oesophagus or the gastro-oesophageal junction: chemotherapy or chemoradiation before an operation, nivolumab after it when cancer remains, and the first treatments studied for squamous cancer that cannot be removed or has spread, by PD-L1 results. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("oesophageal-treatment", "oesophageal-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "resectable", label: "Can be removed, treatment before the operation planned", set: { phase: ["neoadjuvant"], resectability: ["resectable"] } },
+        { value: "after-operation", label: "Treatment before the operation and the operation are done", set: { phase: ["post-neoadjuvant"] } },
+        { value: "locally-advanced", label: "Cannot be removed, has not spread to other organs: no treatment for it yet", set: { phase: ["metastatic-first-line"], resectability: ["locally-advanced"] } },
+        { value: "metastatic", label: "Has spread to other organs: no treatment for it yet", set: { phase: ["metastatic-first-line"], resectability: ["metastatic"] } },
+      ] },
+      { id: "histology", label: "Type of cancer on the pathology report", icon: "shape", options: [
+        { value: "adenocarcinoma", label: "Adenocarcinoma", set: { oesophagealHistology: ["adenocarcinoma"] } },
+        { value: "squamous", label: "Squamous cell carcinoma", set: { oesophagealHistology: ["squamous"] } },
+        { value: "other", label: "Another type", set: { oesophagealHistology: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "stage", label: "Stage before treatment", hint: "The stage group your team gave before any treatment.", icon: "layers", options: [
+        { value: "i", label: "Stage I", set: { clinicalStage: ["I"] } },
+        { value: "ii", label: "Stage II", set: { clinicalStage: ["II"] } },
+        { value: "iii", label: "Stage III", set: { clinicalStage: ["III"] } },
+        { value: "iv", label: "Stage IV", set: { clinicalStage: ["IV"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "operation", label: "Treatment before the operation, and what the pathology found", hint: "Only once the operation is done.", icon: "margin", options: [
+        { value: "chemoradiation-residual", label: "Chemoradiation before it; cancer remained in what was removed, with clear margins", set: { oesophagealPretreatment: ["chemoradiation"], oesophagealMargins: ["r0"], oesophagealPathology: ["residual"] } },
+        { value: "chemoradiation-complete", label: "Chemoradiation before it; no cancer remained in what was removed", set: { oesophagealPretreatment: ["chemoradiation"], oesophagealPathology: ["complete-response"] } },
+        { value: "involved-margin", label: "Cancer reached the edge of what was removed (margins not clear)", set: { oesophagealMargins: ["involved"] } },
+        { value: "chemotherapy", label: "Chemotherapy alone before it", set: { oesophagealPretreatment: ["chemotherapy"] } },
+        { value: "none", label: "No treatment before it", set: { oesophagealPretreatment: ["none"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "cps", label: "PD-L1 combined positive score (CPS)", hint: "Counts tumour and immune cells. From a test on the tumour.", icon: "scan", options: [
+        { value: "below-1", label: "Below 1", set: { oesophagealCps: ["below-1"] } },
+        { value: "1-9", label: "1 to 9", set: { oesophagealCps: ["1-to-9"] } },
+        { value: "10-plus", label: "10 or more", set: { oesophagealCps: ["10-or-more"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "tumour-cells", label: "PD-L1 on tumour cells", hint: "A separate scale that counts tumour cells only.", icon: "scan", options: [
+        { value: "below-1", label: "Below 1%", set: { pdl1TumourCells: ["below-1"] } },
+        { value: "1-49", label: "1% to 49%", set: { pdl1TumourCells: ["1-to-49"] } },
+        { value: "50-plus", label: "50% or more", set: { pdl1TumourCells: ["50-or-more"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "tap", label: "PD-L1 tumour area positivity (TAP)", hint: "Another PD-L1 test, the one used in the tislelizumab trial.", icon: "scan", options: [
+        { value: "below-5", label: "Below 5%", set: { oesophagealTap: ["below-5"] } },
+        { value: "5-plus", label: "5% or more", set: { oesophagealTap: ["5-or-more"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "checkpoint", label: "Could you have an immunotherapy?", hint: "Some autoimmune conditions or earlier treatments rule it out.", icon: "flag", options: [
+        { value: "eligible", label: "Yes", set: { checkpointEligibility: ["eligible"] } },
+        { value: "ineligible", label: "No", set: { checkpointEligibility: ["ineligible"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Is my cancer an adenocarcinoma or a squamous cell carcinoma, and how does that change the options?",
+      "Which PD-L1 tests have been done on my tumour, and on which scale is each result?",
+      "Which of these options have been compared directly with each other?",
+    ],
+    notes: [
+      "The first-line options are alternatives the trials studied separately, not a ranking, unless a card says so.",
+      "The combined positive score, staining on tumour cells and tumour area positivity are different PD-L1 tests; a result on one is not a result on another.",
+      "The aid covers the trials in the decision model, not every treatment for oesophageal cancer.",
+    ],
+    links: [
+      { label: "Oesophageal cancer", href: "/cancers/esophageal/" },
+      { label: "Nivolumab", href: "/drugs/nivolumab/" },
+      { label: "Pembrolizumab", href: "/drugs/pembrolizumab/" },
+      { label: "Tislelizumab", href: "/drugs/tislelizumab/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "cll-treatment-decision": {
+    cancerId: "cll",
+    entityIds: ["cll"],
+    title: "Chronic lymphocytic leukaemia: first treatment, and treatment after it comes back",
+    short: "CLL treatment",
+    lede: `For chronic lymphocytic leukaemia that needs treatment: the targeted drugs and chemoimmunotherapy studied as first treatment, by fitness and TP53 result, and the drugs studied when it comes back, by which targeted drug came before. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("cll-treatment", "cll-treatment-decision"),
+    questions: [
+      { id: "line", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "first", label: "First treatment", set: { cllLine: ["first-line"] } },
+        { value: "relapsed", label: "Came back after treatment, or stopped responding to it", set: { cllLine: ["relapsed-refractory"] } },
+      ] },
+      { id: "fitness", label: "Fitness for chemoimmunotherapy", hint: "For first treatment. The team judges this from age, other illnesses and kidney function.", icon: "age", options: [
+        { value: "fit", label: "Fit enough for fludarabine, cyclophosphamide and rituximab", set: { cllFitness: ["fit-for-chemoimmunotherapy"] } },
+        { value: "older-or-comorbid", label: "Older, or with other illnesses or reduced kidney function", set: { cllFitness: ["older-or-comorbid"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "tp53", label: "Deletion 17p or TP53 mutation", hint: "From a test on the leukaemia cells.", icon: "flag", options: [
+        { value: "intact", label: "Neither found", set: { cllTp53Status: ["intact"] } },
+        { value: "aberrant", label: "Deletion 17p or a TP53 mutation found", set: { cllTp53Status: ["del17p-or-tp53-mutated"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "prior", label: "Targeted drugs already given", hint: "For leukaemia that came back. A BTK inhibitor is ibrutinib, acalabrutinib, zanubrutinib or pirtobrutinib.", icon: "layers", options: [
+        { value: "neither", label: "Neither a BTK inhibitor nor venetoclax", set: { cllPriorTargeted: ["targeted-therapy-naive"] } },
+        { value: "btk", label: "A BTK inhibitor, not venetoclax", set: { cllPriorTargeted: ["btk-inhibitor-exposed"] } },
+        { value: "venetoclax", label: "Venetoclax, not a BTK inhibitor", set: { cllPriorTargeted: ["venetoclax-exposed"] } },
+        { value: "both", label: "Both a BTK inhibitor and venetoclax", set: { cllPriorTargeted: ["btk-inhibitor-and-venetoclax-exposed"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Has my leukaemia been tested for deletion 17p, TP53 mutation and IGHV status, and what were the results?",
+      "Would you suggest a fixed course of treatment or one continued until the leukaemia grows, and why?",
+      "Which of these options have been compared directly with each other?",
+    ],
+    notes: [
+      "The options are alternatives the trials studied separately, not a ranking, unless a card says so.",
+      "Not everyone with chronic lymphocytic leukaemia needs treatment straight away; this aid is for when your team has said treatment is needed.",
+      "The aid covers the trials in the decision model, not every treatment for chronic lymphocytic leukaemia.",
+    ],
+    links: [
+      { label: "Chronic lymphocytic leukaemia", href: "/cancers/cll/" },
+      { label: "Venetoclax", href: "/drugs/venetoclax/" },
+      { label: "Ibrutinib", href: "/drugs/ibrutinib/" },
+      { label: "Acalabrutinib", href: "/drugs/acalabrutinib/" },
+      { label: "Zanubrutinib", href: "/drugs/zanubrutinib/" },
+      { label: "Obinutuzumab", href: "/drugs/obinutuzumab/" },
+    ],
+    asOf: ASOF,
+  },
 };
 
 /** The model ids compiled into aids, in the order the tools index lists them. */

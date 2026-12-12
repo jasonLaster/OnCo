@@ -6,8 +6,12 @@ import { graph } from "./graph";
 import { askHarness } from "./ask-harness";
 import { analyseQuestion } from "./ask-intent";
 import { AskReasoningCard } from "@/components/AskReasoningCard";
-import { buildReasoningAskIndex, type ReasoningCorpus } from "./reasoning/ask-reasoning-build";
-import { matchReasoningForQuestion, normalise, preparedTerms, scanTerms, tokensOf, type ReasoningAskIndex, type ReasoningCard } from "./ask-reasoning";
+import { buildReasoningAskIndex, splitReasoningIndex, type ReasoningCorpus } from "./reasoning/ask-reasoning-build";
+import { realWorldCases } from "./reasoning/eval-real-world";
+import {
+  matchReasoningForQuestion, mergeReasoningShards, normalise, preparedTerms, scanTerms, selectReasoningShards, tokensOf,
+  type ReasoningAskIndex, type ReasoningCard,
+} from "./ask-reasoning";
 
 /**
  * Ask's structured reasoning layer, over the real argument graph (all sixteen slices): what the card says for the
@@ -257,8 +261,9 @@ describe("it says nothing when it should say nothing", () => {
         expect(card.claims.length + (card.comparison ? 1 : 0), q).toBeGreaterThan(0);
       }
     }
-    // Four of 720 at the time of writing (KEYNOTE-522 survival, two first-line lung questions the graph holds an absence claim for,
-    // an ADC-ordering question); each is about something the graph models. A rise means a rule loosened.
+    // Seven of 720 at the time of writing (KEYNOTE-522 survival, DESTINY-Breast05, two first-line lung questions the graph holds an
+    // absence claim for, VISION, melanoma at ten years, an ADC-ordering question); each names a drug or a trial the graph models, and
+    // none is a procedure, a schedule or a biomarker asked about in the first person or as how it is done. A rise means a rule loosened.
     expect(fired.length, fired.join("\n")).toBeLessThanOrEqual(Math.ceil(questions.length * 0.01));
   });
 });
@@ -472,6 +477,183 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
     for (const [trial, o] of Object.entries(index.outcomes ?? {}).concat(Object.entries(staleIndex.outcomes ?? {}))) {
       expect(o.cuts.some((c) => c.replaces?.length), trial).toBe(true);
       for (const s of o.stale ?? []) expect(o.cuts[s.head], trial).toBeDefined();
+    }
+  });
+});
+
+describe("Wave 9C: procedures, schedules and biomarkers, with no drug and no trial named", () => {
+  const cites = (card: ReasoningCard) => [...card.claims, ...(card.optionClaims ?? [])].flatMap((c) => c.headPmids);
+
+  it("answers a question that names a cancer, a procedure and what is asked of the evidence from the claims about that procedure", () => {
+    const nsm = must("Has nipple-sparing been randomized against skin-sparing mastectomy for breast cancer?");
+    expect(nsm.claims[0]).toMatchObject({ id: "mst-no-direct-trial", kind: "absence" });
+    expect(nsm.matched.topics).toEqual(expect.arrayContaining(["nipple-sparing-mastectomy", "skin-sparing-mastectomy"]));
+    expect(cites(must("Does contralateral prophylactic mastectomy reduce breast cancer mortality?"))).toContain("39052262");
+    expect(cites(must("Does a tumour-bed boost reduce local recurrence after breast conservation?"))).toContain("25500422");
+    expect(cites(must("Can radiation after mastectomy be omitted after nodes clear with chemotherapy?"))).toContain("40466065");
+    expect(must("Can axillary dissection be omitted with positive nodes after neoadjuvant chemotherapy?").ongoingTrials).toContain("NCT01901094");
+    expect(cites(must("Does intensive imaging after breast cancer treatment improve survival in GIVIO?"))).toContain("8182811");
+    expect(must("Is ctDNA-guided intensive surveillance being tested after early breast cancer?").ongoingTrials).toContain("NCT05658172");
+    expect(cites(must("Does positive ctDNA after treatment predict recurrence in residual TNBC?"))).toContain("36878909");
+    // Names no cancer: the topic belongs to one cancer alone in the graph, so that is the cancer.
+    expect(must("Does breast conservation with radiotherapy affect survival in young BRCA carriers?").matched.cancers).toEqual(["breast-cancer"]);
+    for (const q of ["Can axillary dissection be omitted with positive nodes after neoadjuvant chemotherapy?", "Does a tumour-bed boost reduce local recurrence after breast conservation?"]) {
+      expect(must(q).matched.cancers, q).toEqual(["breast-cancer"]);
+    }
+  });
+
+  it("reaches other cancers by the same route", () => {
+    expect(must("Does CAR-T improve survival in relapsed DLBCL?").claims.every((c) => c.cancer === "dlbcl")).toBe(true);
+    expect(must("Do tumour treating fields improve survival in glioblastoma?").claims.every((c) => c.cancer === "glioblastoma")).toBe(true);
+    expect(must("Does mohs surgery reduce recurrence of basal cell carcinoma?").claims.every((c) => c.cancer === "basal-cell-carcinoma")).toBe(true);
+    expect(must("Does CAR-T improve survival in relapsed myeloma?").claims.every((c) => c.cancer === "multiple-myeloma")).toBe(true);
+  });
+
+  it("says nothing to every negative control of the real-world benchmark, and to how a thing is done, fitted or scored", () => {
+    const controls = realWorldCases.flatMap((c) => c.ask.filter((a) => a.expect === "silent").map((a) => a.q));
+    expect(controls.length).toBe(15);
+    for (const q of controls) expect(ask(q), q).toBeUndefined();
+    for (const q of [
+      "How are frozen oocytes stored during breast cancer treatment?",
+      "How is a surgical bra fitted after mastectomy for breast cancer?",
+      "How is ctDNA collected in breast cancer?",
+      "How is sentinel node biopsy performed in breast cancer?",
+      "What is nipple-sparing mastectomy in breast cancer?",
+    ]) expect(ask(q), q).toBeUndefined();
+  });
+
+  it("says nothing when a topic is named without a cancer (and the topic belongs to several), without a question about evidence, in the first person, or about a study the graph has never heard of", () => {
+    expect(ask("Does ctDNA predict recurrence?")).toBeUndefined();
+    expect(ask("nipple-sparing mastectomy in breast cancer")).toBeUndefined();
+    expect(ask("Am I suitable for breast-conserving surgery, and is it as safe for me as a mastectomy?")).toBeUndefined();
+    expect(ask("If I choose watch and wait, exactly how often will I be examined and scanned?")).toBeUndefined();
+    // c-TRAK TN is in no claim: claims about ctDNA in general are not an answer about it.
+    expect(ask("Did acting on ctDNA in c-TRAK TN improve outcomes in TNBC?")).toBeUndefined();
+    // "boost" is a radiotherapy boost only beside the words for radiotherapy.
+    expect(ask("Does vitamin D boost survival in breast cancer?")).toBeUndefined();
+    // Two topics, no claim about both (endocrine interruption and pregnancy): not answered by a claim about one.
+    expect(ask("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?")).toBeUndefined();
+  });
+
+  it("every claim shown for a topic carries that topic, or one of its family", () => {
+    for (const q of ["Does contralateral prophylactic mastectomy reduce breast cancer mortality?", "How close to the nipple can a tumour be for nipple-sparing mastectomy?", "Does CAR-T improve survival in relapsed DLBCL?"]) {
+      const card = must(q);
+      for (const c of card.claims) expect(c.topics?.length, `${q} -> ${c.id}`).toBeGreaterThan(0);
+    }
+    // A topic is a term of the index only when a claim carries it; and every cancer a topic names holds a claim that carries it.
+    for (const [topic, cancers] of Object.entries(index.topicCancers ?? {})) {
+      for (const cancer of cancers) expect(index.claims.some((c) => c.cancer === cancer && c.topics?.includes(topic)), `${topic} ${cancer}`).toBe(true);
+      expect(index.terms.some((t) => t[1] === "topic" && t[2] === topic), topic).toBe(true);
+    }
+  });
+});
+
+describe("Wave 9C: a named trial, a choice between drugs, and what an absence claim may crowd out", () => {
+  it("a question that names a trial gets that trial's own claims, and two named trials each get theirs", () => {
+    for (const [q, trial] of [["NADINA melanoma", "nadina"], ["FAST-Forward", "fast-forward"], ["POLARIX", "polarix"], ["NIAGARA", "niagara"], ["DREAMseq", "dreamseq"]] as const) {
+      const card = must(q);
+      for (const c of card.claims) expect(c.trials, `${q} -> ${c.id}`).toContain(trial);
+    }
+    const two = must("CheckMate 214 vs CheckMate 9ER in RCC");
+    expect(two.matched.trials.sort()).toEqual(["checkmate-214", "checkmate-9er"]);
+    for (const t of ["checkmate-214", "checkmate-9er"]) expect(two.claims.some((c) => c.trials.includes(t)), t).toBe(true);
+  });
+
+  it("two drugs with no trial between them: the absence claim, and what each rests on, not three absence claims", () => {
+    const card = must("What did NALIRIFOX vs FOLFIRINOX show?");
+    expect(card.claims.map((c) => c.id)).toContain("panc-no-triplet-comparison");
+    expect(card.optionClaims?.length).toBeGreaterThan(0);
+    expect(card.optionClaims!.every((c) => c.kind !== "absence")).toBe(true);
+    for (const c of index.comparisons.slice(0, 200)) {
+      const q = `${index.names[c.drugsA[0]] ?? c.drugsA[0]} versus ${index.names[c.drugsB[0]] ?? c.drugsB[0]}`;
+      const got = ask(q, "compare");
+      if (got && got.claims.length >= 3 && !got.claims.some((x) => x.kind !== "absence")) expect(got.optionClaims?.length ?? 0, q).toBeGreaterThan(0);
+    }
+  });
+
+  it("\"or\" joins two drugs of one comparison into a choice when a cancer is named or the question asks which", () => {
+    expect(must("lorlatinib or alectinib in ALK NSCLC").comparison?.modelId).toBe("metastatic-nsclc-1l-decision");
+    expect(must("Which is better, lorlatinib or alectinib?").comparison).toBeDefined();
+    expect(ask("lorlatinib or alectinib")).toBeUndefined();
+    expect(ask("Will I have a DPD blood test before fluorouracil or capecitabine?")).toBeUndefined();
+    const three = must("Capecitabine or pembrolizumab or olaparib after surgery for residual TNBC: what is the evidence?");
+    expect(three.optionClaims!.map((c) => (c.core ?? c.drugs)[0]).sort()).toEqual(expect.arrayContaining(["capecitabine", "olaparib"]));
+  });
+
+  it("a neoadjuvant regimen is answered from the claims before surgery, and quality of life only when asked for", () => {
+    const card = must("Can carboplatin and docetaxel plus pembrolizumab replace KEYNOTE-522 for TNBC?");
+    for (const c of card.claims) expect(c.trials).toContain("keynote-522");
+    expect(card.claims.some((c) => /quality of life|patient[- ]reported/i.test(c.statement))).toBe(false);
+  });
+});
+
+describe("Wave 9C: the index cut by cancer", () => {
+  let cut: ReturnType<typeof splitReasoningIndex>;
+  beforeAll(() => { cut = splitReasoningIndex({ ...index, built: "2026-12-11T00:00:00.000Z" }); });
+
+  it("holds every claim and comparison once, in the shard of its cancer, and every shard survives JSON unchanged", () => {
+    const { manifest, shards } = cut;
+    expect(Object.keys(shards).sort()).toEqual(Object.keys(manifest.shards).sort());
+    expect(Object.values(shards).reduce((n, s) => n + s.claims.length, 0)).toBe(index.claims.length);
+    expect(Object.values(shards).reduce((n, s) => n + s.comparisons.length, 0)).toBe(index.comparisons.length);
+    for (const [cancer, shard] of Object.entries(shards)) {
+      expect(JSON.parse(JSON.stringify(shard)), cancer).toEqual(shard);
+      expect(shard.claims.every((c) => c.cancer === cancer) && shard.comparisons.every((c) => c.cancer === cancer), cancer).toBe(true);
+      expect(manifest.shards[cancer]).toMatchObject({ file: `${cancer}.json`, claims: shard.claims.length, comparisons: shard.comparisons.length });
+    }
+    expect(JSON.parse(JSON.stringify(manifest))).toEqual(manifest);
+  });
+
+  it("puts back together as the index it was cut from, however the shards arrive", () => {
+    const { manifest, shards } = cut;
+    const whole = { ...index, built: "2026-12-11T00:00:00.000Z" };
+    expect(mergeReasoningShards(manifest, Object.values(shards))).toEqual(whole);
+    expect(mergeReasoningShards(manifest, Object.values(shards).reverse())).toEqual(whole);
+    // The manifest alone is light: terms, classes and the map, no claims.
+    expect(JSON.stringify(manifest).length).toBeLessThan(JSON.stringify(index).length / 3);
+  });
+
+  it("gives the question the card the whole index gives, from only the shards it names", () => {
+    const { manifest, shards } = cut;
+    const partial = new Map<string, ReasoningAskIndex>();
+    const viaShards = (q: string, named: string[] = []) => {
+      const wanted = selectReasoningShards(q, named, manifest);
+      const key = wanted.join(",");
+      if (!partial.has(key)) partial.set(key, mergeReasoningShards(manifest, wanted.map((c) => shards[c])));
+      return { wanted, card: matchReasoningForQuestion(q, named, partial.get(key)!) };
+    };
+    const questions = [
+      ...realWorldCases.flatMap((c) => c.ask.map((a) => a.q)),
+      "T-DXd vs T-DM1 in HER2 breast cancer", "OlympiA overall survival", "ADAURA overall survival", "KATHERINE T-DM1", "CHAARTED overall survival",
+      "What did NALIRIFOX vs FOLFIRINOX show?", "CheckMate 214 vs CheckMate 9ER in RCC", "NADINA melanoma", "lorlatinib or alectinib in ALK NSCLC",
+      "Does CAR-T improve survival in relapsed DLBCL?", "Do tumour treating fields improve survival in glioblastoma?", "olaparib safe with radiotherapy",
+      "daratumumab survival myeloma", "temozolomide older glioblastoma", "osimertinib in lung cancer", "Is there a trial of capecitabine after pembrolizumab?",
+      "Does mohs surgery reduce recurrence of basal cell carcinoma?", "Does CAR-T improve survival in relapsed myeloma?",
+    ];
+    let fewer = 0;
+    for (const q of questions) {
+      const { wanted, card } = viaShards(q);
+      expect(card, q).toEqual(matchReasoningForQuestion(q, [], index));
+      if (wanted.length < Object.keys(shards).length) fewer++;
+    }
+    // Most questions need a shard or two, not all sixteen.
+    expect(fewer).toBeGreaterThan(questions.length * 0.8);
+    const sizes = Object.values(manifest.shards).map((s) => s.claims);
+    expect(Math.max(...sizes)).toBeLessThan(index.claims.length);
+  });
+
+  it("is the same for the curated Ask questions: no card appears, and none changes, when only the shards are read", async () => {
+    const h = askHarness();
+    const questions = [...new Set(h.index.pairs.map((p) => p.q))].filter((_, i) => i % 5 === 0);
+    const { manifest, shards } = cut;
+    const partial = new Map<string, ReasoningAskIndex>();
+    for (const q of questions) {
+      const a = analyseQuestion(q, h.index);
+      const named = a.entities.filter((r) => r.strong).map((r) => r.entry.id);
+      const wanted = selectReasoningShards(q, named, manifest);
+      const key = wanted.join(",");
+      if (!partial.has(key)) partial.set(key, mergeReasoningShards(manifest, wanted.map((c) => shards[c])));
+      expect(matchReasoningForQuestion(q, named, partial.get(key)!, { intent: a.intent }), q).toEqual(matchReasoningForQuestion(q, named, index, { intent: a.intent }));
     }
   });
 });

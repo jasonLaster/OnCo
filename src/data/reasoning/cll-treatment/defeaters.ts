@@ -9,12 +9,12 @@ const glowCardiac = {
 export const defeaters: Defeater[] = [
   {
     id: "cll-glow-cardiac-deaths", kind: "undercutting", status: "open", target: { claim: "cll-glow-safety" },
-    statement: "A 2025 review of cardiac events with ibrutinib plus venetoclax states that GLOW reported a number of cardiac and sudden deaths, and that these have been cited to downplay the regimen's efficacy. The trial report counts one treatment-related death on the regimen, and the review's own framing shows the weight of the cardiac deaths is contested. The safety claim here does not settle the cardiac risk for older people or those with heart disease.",
+    statement: "A review of cardiac events with ibrutinib plus venetoclax states that GLOW reported a number of cardiac and sudden deaths, and that these have been cited to downplay the regimen's efficacy. The trial report counts one treatment-related death on the regimen, and the review's own framing shows the weight of the cardiac deaths is contested. The safety claim here does not settle the cardiac risk for older people or those with heart disease.",
     basis: { quote: glowCardiac },
   },
   {
     id: "cll-flair-cardiac-vs-survival", kind: "undercutting", status: "residual", target: { claim: "cll-flair-os" },
-    statement: "Overall survival was a secondary endpoint at 43.7 months and rests on 9 deaths with ibrutinib plus venetoclax and 25 with fludarabine, cyclophosphamide and rituximab. The same report finds cardiac serious adverse events far more often with ibrutinib plus venetoclax, so a survival advantage at this length of follow-up does not rule out a later cardiac cost.",
+    statement: "Overall survival was a secondary endpoint resting on few deaths in either group. The same report finds cardiac serious adverse events far more often with ibrutinib plus venetoclax, so an early survival advantage does not rule out a later cardiac cost.",
     basis: { result: "cll-flair-cardiac-sae-2024" },
   },
   {
@@ -29,12 +29,12 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "cll-cll17-interim", kind: "undercutting", status: "residual", target: { claim: "cll-cll17-vo" },
-    statement: "CLL17 reports a prespecified interim analysis at 34.2 months of follow-up, and its continuous arm is ibrutinib. The non-inferiority finding does not show that fixed-duration venetoclax with obinutuzumab matches continuous acalabrutinib or zanubrutinib.",
+    statement: "CLL17 reports a prespecified interim analysis, and its continuous arm is ibrutinib. The non-inferiority finding does not show that fixed-duration venetoclax with obinutuzumab matches continuous acalabrutinib or zanubrutinib.",
     basis: { result: "cll-cll17-pfs-hr-vo-2026" },
   },
   {
     id: "cll-cll17-vi-interim", kind: "undercutting", status: "residual", target: { claim: "cll-cll17-vi" },
-    statement: "CLL17 reports a prespecified interim analysis at 34.2 months of follow-up, and its continuous arm is ibrutinib. The non-inferiority finding does not show that fixed-duration venetoclax with ibrutinib matches continuous acalabrutinib or zanubrutinib.",
+    statement: "CLL17 reports a prespecified interim analysis, and its continuous arm is ibrutinib. The non-inferiority finding does not show that fixed-duration venetoclax with ibrutinib matches continuous acalabrutinib or zanubrutinib.",
     basis: { result: "cll-cll17-pfs-hr-vi-2026" },
   },
   {

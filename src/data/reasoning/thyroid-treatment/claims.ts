@@ -192,5 +192,15 @@ export const claims: ClaimInput[] = [
       checkedOn: "2026-12-11",
     } }],
   },
+  {
+    id: "thy-anaplastic-braf-v600e", kind: "practice", situation: { cancer: "anaplastic-thyroid-cancer" },
+    intervention: ["dabrafenib", "trametinib"],
+    statement: "Anaplastic thyroid cancer has a separate treatment pathway. The US label covers dabrafenib plus trametinib for locally advanced or metastatic disease when an FDA-approved test confirms BRAF V600E and there is no satisfactory local or regional treatment.",
+    evidence: [{ direction: "supports", inference: "regulatory", quote: {
+      label: "Tafinlar US prescribing information, section 1.5", checkedOn: "2026-12-12",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fee1e6b1-e1a5-4254-9f2e-a70e0f8dbdea",
+      text: "TAFINLAR is indicated, in combination with trametinib, for the treatment of patients with locally advanced or metastatic anaplastic thyroid cancer (ATC) with BRAF V600E mutation, as detected by an FDA-approved test, and with no satisfactory locoregional treatment options",
+    } }],
+  },
   ...absenceClaims,
 ];

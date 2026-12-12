@@ -33,6 +33,18 @@ describe("Classical Hodgkin lymphoma", () => {
     }
   });
 
+  it("excludes NLPHL even with otherwise matching classical stage, transplant or relapse details", () => {
+    for (const situation of [s.hd16, s.echelon, s.aethera, s.keynote]) {
+      expect(evaluateDecision(g, model, situation).some(o => o.applies)).toBe(true);
+      const patient = { ...situation, cancer: "nodular-lymphocyte-predominant-hodgkin-lymphoma" };
+      for (const o of evaluateDecision(g, model, patient)) {
+        expect(o.eligibility, o.id).toBe("ineligible");
+        expect(o.eligibilityGaps, o.id).toContainEqual(expect.objectContaining({ dimension: "cancer" }));
+      }
+    }
+    expect(option({ ...s.echelon, cancer: "advanced-stage-classical-hodgkin-lymphoma" }, "chl-bv-avd").applies).toBe(true);
+  });
+
   it("distinguishes the factorial estimates from whole regimens and argues against omission after a negative scan", () => {
     expect(g.bindings.get("chl-hd10-cycles")?.intervention).not.toEqual(g.bindings.get("chl-hd10-regimens")?.intervention);
     expect(option(s.hd16, "chl-short-combined").eligibility).toBe("applies");
@@ -66,6 +78,7 @@ describe("Classical Hodgkin lymphoma", () => {
     expect(option({ ...s.swog, chlAge: ["under-12"] }, "chl-nivo-avd").eligibility).toBe("ineligible");
     expect(evaluateDecision(g, model, s.hodgkin).every(o => o.eligibility === "undetermined")).toBe(true);
     expect(g.results.get("chl-swog-pfs")?.result).toMatchObject({ estimate: 0.45, context: { text: expect.stringContaining("second planned interim analysis") } });
+    expect(g.defeatersOn("chl-swog-pfs")).toContainEqual(expect.objectContaining({ id: "chl-swog-older" }));
     expect(g.supersededBy("chl-echelon-interim")).toBe("chl-echelon-os");
   });
 

@@ -412,8 +412,8 @@ export const trialsSubtypesWave: TrialInput[] = [
   // Paediatric
   t({ id: "aall0434", technologies: ["cytotoxic-chemotherapy"], name: "COG AALL0434", aka: ["AALL0434"], nct: "NCT00408005", phase: "3", status: "positive", yearReported: 2020, sponsor: "Children's Oncology Group (National Cancer Institute)", enrolled: 1895,
     setting: "Newly diagnosed T-cell acute lymphoblastic leukaemia and lymphoblastic lymphoma in children and young adults: augmented BFM chemotherapy with or without nelarabine, and Capizzi-style escalating methotrexate against high-dose methotrexate",
-    tldr: "AALL0434 was the largest trial ever run in childhood T-cell leukaemia; it showed that adding the drug nelarabine to standard chemotherapy cut relapses, and that most children could be cured without radiation to the brain.",
-    summary: "The Children's Oncology Group trial AALL0434 enrolled 1895 patients aged 1 to 30 with newly diagnosed T-cell acute lymphoblastic leukaemia or T-lymphoblastic lymphoma. Intermediate- and high-risk patients were randomised in a two-by-two design to augmented Berlin-Frankfurt-Munster chemotherapy with or without six courses of nelarabine, and to Capizzi escalating-dose methotrexate with pegaspargase or to high-dose methotrexate.\n\nNelarabine improved disease-free survival in T-cell leukaemia, with fewer central nervous system relapses, and the Capizzi methotrexate arm outperformed high-dose methotrexate. Cranial irradiation was omitted for all but the highest-risk group without excess central nervous system relapse. Overall survival across the trial was the best yet reported for T-cell leukaemia, and nelarabine became part of front-line therapy for higher-risk disease.",
+    tldr: "Adding nelarabine to chemotherapy reduced relapses in the brain and spinal cord in children and young adults with T-cell leukaemia. Everyone except those with low-risk disease received radiation to the brain.",
+    summary: "The AALL0434 report on T-cell acute lymphoblastic leukaemia included 1,562 evaluable patients aged 1 to 31. After induction, the researchers randomly assigned patients with intermediate-risk or high-risk disease to chemotherapy with or without six courses of nelarabine. Everyone except those with low-risk disease received cranial irradiation.\n\nFive-year disease-free survival was 88.2% with nelarabine and 82.1% without it. Relapses involving the central nervous system occurred in 1.3% and 6.9%, respectively. This comparison cannot establish whether most patients could safely omit cranial irradiation.",
     result: "Nelarabine improved disease-free survival in T-cell acute lymphoblastic leukaemia, and Capizzi methotrexate outperformed high-dose methotrexate.",
     outcomes: [
       { endpoint: "Disease-free survival at 5 years (nelarabine randomisation)", unit: "%", arms: [{ name: "Nelarabine", n: 323, value: 88.2 }, { name: "No nelarabine", n: 336, value: 82.1 }], p: "0.029", source: "https://doi.org/10.1200/JCO.20.00256" },
@@ -1045,7 +1045,7 @@ export const tldrZh: Record<string, string> = {
   "aspen-wm": "ASPEN 在华氏巨球蛋白血症中头对头比较两种 BTK 抑制剂：泽布替尼的深度缓解并未在统计上多于伊布替尼，但心律失常等副作用少得多，因此许多指南现在优先推荐它。",
   "echelon-2": "ECHELON-2 是数十年来首个在 T 细胞淋巴瘤中超越 CHOP 化疗的试验：用抗体药物偶联物维布妥昔单抗替换长春新碱使患者活得更久，间变性大细胞淋巴瘤获益尤甚。",
   "alcanza": "ALCANZA 显示，在 CD30 阳性皮肤 T 细胞淋巴瘤中，维布妥昔单抗使远多于标准口服药甲氨蝶呤或贝沙罗汀的患者获得持久的皮肤病变改善。",
-  "aall0434": "AALL0434 是儿童 T 细胞白血病史上最大的试验，显示在标准化疗中加入奈拉滨可减少复发，且多数儿童无需脑部放疗即可治愈。",
+  "aall0434": "AALL0434 试验显示，在化疗中加入奈拉滨可减少儿童和年轻成人 T 细胞白血病患者的中枢神经系统复发。除低危患者外，所有患者均接受了颅脑放疗。",
   "aren0532": "AREN0532 检验最低危的肾母细胞瘤仅手术不化疗，以及仅对携带特定染色体缺失的患儿加强治疗；两种思路都成功，如今指导每个患儿应接受多少治疗。",
   "acns0332": "ACNS0332 发现，放疗期间同时给予卡铂可改善最具侵袭性的第 3 组髓母细胞瘤患儿的生存，而同一试验中检验的异维 A 酸无效并被弃用。",
   "cabone": "CABONE 显示，口服药卡博替尼可使标准化疗后复发的尤因肉瘤和骨肉瘤缩小或稳定，是首个在两种骨癌中都显示确切活性的药物。",

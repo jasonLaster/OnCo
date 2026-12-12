@@ -53,6 +53,37 @@ export function interventionKey(x: InterventionItem): string {
 export const interventionDrugs = (xs: readonly InterventionItem[]): string[] =>
   xs.flatMap(x => (typeof x === "string" ? [x] : x.kind === "drug" ? [x.id] : []));
 
+const ABVD = ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"];
+const ESCALATED_BEACOPP = ["bleomycin", "etoposide", "doxorubicin", "cyclophosphamide", "vincristine", "procarbazine", "prednisone"];
+
+/**
+ * Strategies that are a definite regimen, or a choice between named drugs, by the corpus drugs they give. A strategy's
+ * identity is unchanged (`interventionKey`), and `interventionDrugs` still leaves it out: this list exists so that the
+ * safety gates (patient-safety.ts `optionDrugs`) see the drugs a strategy gives. Definitions only. ABVD and escalated
+ * BEACOPP are the component lists of the corpus regimen records of those ids (src/data/regimens.ts); BrECADD is the
+ * HD21 paper's own list (brentuximab vedotin, etoposide, cyclophosphamide, doxorubicin, dacarbazine and dexamethasone).
+ * A strategy not here (investigator's choice, "chemotherapy") names no drugs a gate could act on.
+ */
+export const STRATEGY_COMPONENTS: { readonly [strategy: string]: readonly string[] } = {
+  "physician-choice-cabozantinib-or-vandetanib": ["cabozantinib", "vandetanib"],
+  "pet-guided-brecadd": ["brentuximab-vedotin", "etoposide", "cyclophosphamide", "doxorubicin", "dacarbazine", "dexamethasone"],
+  "pet-guided-escalated-beacopp": ESCALATED_BEACOPP,
+  "switch-to-escalated-beacopp": ESCALATED_BEACOPP,
+  "two-cycles-abvd": ABVD,
+  "four-cycles-abvd": ABVD,
+};
+
+/** Strategies whose components are alternatives, one of which is given: the physician chooses cabozantinib or vandetanib. */
+export const EITHER_OR_STRATEGIES: readonly string[] = ["physician-choice-cabozantinib-or-vandetanib"];
+
+/** The drugs the strategies of a list give, by `STRATEGY_COMPONENTS`. */
+export const strategyDrugs = (xs: readonly InterventionItem[]): string[] =>
+  xs.flatMap(x => (typeof x !== "string" && x.kind === "strategy" ? [...(STRATEGY_COMPONENTS[x.id] ?? [])] : []));
+
+/** The alternatives a list offers: for each either-or strategy, the drugs of which one is given. */
+export const strategyAlternatives = (xs: readonly InterventionItem[]): string[][] =>
+  xs.flatMap(x => (typeof x !== "string" && x.kind === "strategy" && EITHER_OR_STRATEGIES.includes(x.id) ? [[...STRATEGY_COMPONENTS[x.id]]] : []));
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Drug classes and ADC payloads
 // ---------------------------------------------------------------------------------------------------------------------

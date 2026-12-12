@@ -69,8 +69,19 @@ export const DIMENSIONS = {
    * turns on a driver alteration, PD-L1, the stage group and chemotherapy already given, not on receptor status.
    * `clinicalStage` is too coarse there: the adjuvant trials enrol IB to IIIA, which cuts across its I and III.
    */
-  /** EGFR exon 19 deletion or L858R, ALK rearrangement, or tested and carrying neither. */
-  driverAlteration: ["egfr-sensitizing", "alk-rearranged", "no-egfr-alk"],
+  /**
+   * The actionable driver of a non-small-cell lung cancer: EGFR exon 19 deletion or L858R, ALK rearrangement, or tested
+   * and carrying neither (the first three values). The values after `no-egfr-alk` were appended in Wave 15B for the full
+   * first-line driver panel: ROS1 and RET rearrangement, MET exon 14 skipping, BRAF V600E, KRAS G12C, an NTRK fusion, an
+   * activating HER2 (ERBB2) mutation, and an EGFR exon 20 insertion, which is not a sensitising mutation.
+   *
+   * Since then `no-egfr-alk` means tested and carrying none of the drivers listed here. Situations written before the
+   * panel was added say `no-egfr-alk` for trials that selected on EGFR and ALK alone; for a patient with another driver
+   * the gap they show records that the evidence was not selected for that driver, not that the trial excluded it. A
+   * tumour with two of these drivers is stated with the one listed first.
+   */
+  driverAlteration: ["egfr-sensitizing", "alk-rearranged", "no-egfr-alk", "ros1-rearranged", "ret-rearranged", "met-exon14-skipping",
+    "braf-v600e", "kras-g12c", "ntrk-fusion", "her2-mutant", "egfr-exon20-insertion"],
   /**
    * PD-L1 on tumour cells, in the bands lung trials use. The assays differ (IMpower010 SP263 tumour cells, PEARLS
    * 22C3 tumour proportion score); a claim that names a band says whose.
@@ -238,8 +249,12 @@ export const DIMENSIONS = {
   gbmAgeGroup: ["under-65", "65-or-older"],
   /** EF-14 randomised only after chemoradiation, excluding progressive disease. */
   gbmSetting: ["initial", "maintenance-without-progression"],
-  /** Brain metastases at the treatment decision. HER2CLIMB and DESTINY-Breast12 pool the two active groups. */
-  cnsMetastasisStatus: ["none", "stable-treated", "active-untreated", "active-progressing"],
+  /**
+   * Brain metastases at the treatment decision. HER2CLIMB and DESTINY-Breast12 pool the two active groups.
+   * `leptomeningeal` (appended in Wave 15B): leptomeningeal disease, with or without parenchymal brain metastases, which
+   * takes precedence over the parenchymal values because trials that admit brain metastases usually exclude it.
+   */
+  cnsMetastasisStatus: ["none", "stable-treated", "active-untreated", "active-progressing", "leptomeningeal"],
   // Metastatic prostate cancer. A dimension left open counts both values.
   prostateDiseaseState: ["mhspc", "mcrpc"],
   /** CHAARTED volume: visceral metastases or four or more bone metastases with one beyond the spine and pelvis. */
@@ -332,6 +347,11 @@ export const DIMENSIONS = {
 
   // A reproductive goal and a reason for testing describe different decisions.
   menopausalStatus: ["premenopausal", "postmenopausal"],
+  /**
+   * What the person wants for their fertility before treatment. Scoped to every cancer since Wave 15B: a gonadotoxic
+   * regimen is given in many. `future-pregnancy` is the wish to keep the possibility of a biological child, whether the
+   * pregnancy would be the patient's or a partner's; `ovarian-protection` applies only to ovarian function.
+   */
   fertilityGoal: ["ovarian-protection", "future-pregnancy", "not-applicable"],
   // Time to recurrence after adjuvant chemotherapy differs across first-line trials.
   endometrialHistory: ["untreated", "adjuvant-under-6m", "adjuvant-6-to-under-12m", "adjuvant-at-least-12m",
@@ -504,6 +524,42 @@ export const DIMENSIONS = {
   allMrd: ["negative", "positive"],
   /** Age bands cut at the limits the leukaemia trials enrolled between. */
   allAge: ["under-1", "1-to-2", "3-to-17", "18-to-24", "25", "26-to-29", "30-to-31", "32-to-65", "66-to-70", "over-70"],
+
+  // Reproductive and pharmacogenomic safety, and receptor conversion (Wave 15B). Facts about the patient read by
+  // reproductive-safety.ts and by no trial population yet. A gate acts only on a value the patient states.
+  /**
+   * The strongest CYP2D6 inhibitor among the medicines the patient takes, as the interaction tables grade it. The
+   * tamoxifen label names paroxetine as a strong inhibitor; CPIC (2018) advises against prolonged overlap of tamoxifen
+   * with strong and moderate inhibitors.
+   */
+  cyp2d6Comedication: ["none", "weak-inhibitor", "moderate-inhibitor", "strong-inhibitor"],
+  /** Whether the patient is pregnant at the treatment decision. Left open where it cannot apply. */
+  pregnancyStatus: ["not-pregnant", "pregnant"],
+  /**
+   * Receptor-defined type of a breast cancer on the primary tumour and on a biopsy of metastatic disease, kept apart
+   * because the two can differ (receptor conversion). `receptorStatus`, which the options are written on, stays the
+   * type the treatment decision rests on.
+   */
+  primaryReceptorStatus: ["triple-negative", "hr-positive-her2-negative", "her2-positive"],
+  metastaticReceptorStatus: ["triple-negative", "hr-positive-her2-negative", "her2-positive"],
+  // A negative molecular test and an untested tumour are different. Omit gistGenotype until tested.
+  gistGenotype: ["kit-exon-11", "kit-exon-9", "pdgfra-d842v", "kit-pdgfra-wild-type"],
+  gistSetting: ["resected-high-risk", "after-three-adjuvant-years", "advanced-first-line", "after-imatinib", "after-imatinib-sunitinib", "after-imatinib-sunitinib-regorafenib"],
+  // Additional resistance mutations detected in circulating tumour DNA after imatinib.
+  gistResistance: ["exon-17-18-only", "exon-13-14-only", "other-or-mixed"],
+  /** Myelofibrosis prognostic risk group (IPSS or DIPSS) as the trials enrolled by it. */
+  mfRisk: ["low", "intermediate-1", "intermediate-2", "high"],
+  /** Platelet count in thousand millions per litre, cut where myelofibrosis trials and labels cut it. */
+  mfPlatelets: ["below-50", "50-to-99", "100-or-more"],
+  mfAnaemia: ["anaemic", "not-anaemic"],
+  /** Whether a JAK inhibitor has been given before. */
+  mfPriorJak: ["naive", "exposed"],
+  pvRisk: ["low", "high"],
+  /** Standing on hydroxyurea: never or briefly given, working, or failed or not tolerated. */
+  pvHydroxyurea: ["naive", "responding", "resistant-or-intolerant"],
+  pvSpleen: ["enlarged", "not-enlarged"],
+  /** Whether phlebotomy is still needed to hold the haematocrit down. */
+  pvPhlebotomy: ["dependent", "not-dependent"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -576,6 +632,10 @@ const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const
 
 /** Why the organ-function and assay dimensions are kept with no situation using them. */
 const SAFETY_RESERVED = "A patient fact read by the safety gates of patient-safety.ts, not by any trial population; no claim or option restricts it yet.";
+/** Why the reproductive and pharmacogenomic dimensions of Wave 15B are kept with no situation using them. */
+const REPRODUCTIVE_RESERVED = "A patient fact read by reproductive-safety.ts, not by any trial population; no claim or option restricts it yet.";
+/** Why the specimen-specific receptor dimensions are kept with no situation using them. */
+const CONVERSION_RESERVED = "A patient fact recording receptor conversion between primary and metastatic biopsies; options are written on receptorStatus and none restricts it yet.";
 
 export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   receptorStatus: { cancers: BREAST },
@@ -728,7 +788,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   hccVarices: { cancers: HCC },
   hccGiBleeding: { cancers: HCC },
   menopausalStatus: { cancers: BREAST },
-  fertilityGoal: { cancers: BREAST },
+  fertilityGoal: { cancers: "all" },
   endometrialHistory: { cancers: ["endometrial"] },
   cervicalCps: { cancers: ["cervical"] },
   cervicalFigo2014: { cancers: ["cervical"] },
@@ -822,6 +882,21 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   allPhStatus: { cancers: ["all-leukemia"] },
   allMrd: { cancers: ["all-leukemia"] },
   allAge: { cancers: ["all-leukemia"] },
+  cyp2d6Comedication: { cancers: "all", reservedReason: REPRODUCTIVE_RESERVED },
+  pregnancyStatus: { cancers: "all", reservedReason: REPRODUCTIVE_RESERVED },
+  primaryReceptorStatus: { cancers: BREAST, reservedReason: CONVERSION_RESERVED },
+  metastaticReceptorStatus: { cancers: BREAST, reservedReason: CONVERSION_RESERVED },
+  gistGenotype: { cancers: ["gist"] },
+  gistSetting: { cancers: ["gist"] },
+  gistResistance: { cancers: ["gist"] },
+  mfRisk: { cancers: ["primary-myelofibrosis"] },
+  mfPlatelets: { cancers: ["primary-myelofibrosis"] },
+  mfAnaemia: { cancers: ["primary-myelofibrosis"] },
+  mfPriorJak: { cancers: ["primary-myelofibrosis"] },
+  pvRisk: { cancers: ["polycythaemia-vera"] },
+  pvHydroxyurea: { cancers: ["polycythaemia-vera"] },
+  pvSpleen: { cancers: ["polycythaemia-vera"] },
+  pvPhlebotomy: { cancers: ["polycythaemia-vera"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */
@@ -1222,6 +1297,16 @@ export const ATOMIC_QUANTITIES = {
   psa: { unit: "microgram/litre" },
   gleasonGradeGroup: { values: [1, 2, 3, 4, 5] },
   tStage: { values: ["T1", "T2", "T3", "T4"] },
+  // Measured organ function and fitness, read by the safety gates and by trial enrolment envelopes
+  // (enrolment-envelope.ts). Each is more specific than the band of the dimension it refines.
+  /** Age in completed years; refines `ageBand`. */
+  ageYears: { unit: "years" },
+  /** ECOG/WHO performance status; refines `performanceStatus`. */
+  ecogScore: { values: [0, 1, 2, 3, 4] },
+  /** Creatinine clearance; refines `renalFunction`. */
+  creatinineClearanceMlMin: { unit: "mL/min" },
+  /** Left ventricular ejection fraction; refines `cardiacFunction`. */
+  lvefPercent: { unit: "%" },
 } as const;
 
 /** One atom's condition: one of `values`, or within `min`/`max` (inclusive unless said otherwise). */

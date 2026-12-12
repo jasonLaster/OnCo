@@ -2,6 +2,7 @@ import type { ArgumentGraph } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import { contraindicationAlertsFor, excludedOptions, optionDrugs, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
+import { requiredScreensFor, type RequiredScreen } from "./pretreatment-screens";
 import { GRADE_TIERS, compareOptions, dominates, type GradeTier, type OptionComparison } from "./reasoner";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, cancerAncestors, cancerRelation, type AtomicValues, type Dimension, type Situation,
@@ -52,6 +53,11 @@ export { minimalMissingDimensions } from "./decision";
  *                       in for a tissue test, a PD-L1 assay, a fitness the model does not read.
  *   unreadFacts         every fact the patient states that no option of the model is written on, always returned, so
  *                       that no supplied fact is silently dropped (`unreadFactsFor`).
+ *   requiredScreens     safety tests an open or pending option's drugs call for before the first dose that the patient
+ *                       has not stated (pretreatment-screens.ts: DPYD before a fluoropyrimidine, hepatitis B serology
+ *                       before a B-cell directed drug, the ejection fraction before an anthracycline or HER2-directed
+ *                       drug, a baseline ECG before a QT-prolonging drug). A side channel: it changes no verdict, no
+ *                       ranking and no pending test.
  *
  * Nothing here estimates a benefit, and nothing orders two options because their trials reported different numbers:
  * that would be a cross-trial comparison. The board's order is only what the head-to-head evidence orders.
@@ -71,7 +77,11 @@ export type ExclusionRule = {
   /** Cancers (and their descendants) the rule applies to; omitted for every cancer the two dimensions are used in. */
   cancers?: readonly string[];
   when: { dimension: Dimension; values: readonly string[] };
-  forbids: { dimension: Dimension; values: readonly string[] };
+  /**
+   * The facts `when` rules out. Omitted, the cancer itself is the other fact: `when` cannot hold of anyone with one of
+   * `cancers` (a neuroendocrine carcinoma is never a well-differentiated tumour), and `cancers` is then required.
+   */
+  forbids?: { dimension: Dimension; values: readonly string[] };
   basis: string;
 };
 
@@ -127,6 +137,30 @@ export const SITUATION_EXCLUSIONS: readonly ExclusionRule[] = [
     when: { dimension: "dlbclLine", values: ["first-line"] }, forbids: { dimension: "priorCarT", values: ["given"] },
     basis: "A line of treatment after CAR T-cell therapy is not the first line.",
   },
+  // Neuroendocrine neoplasms of the digestive system: the 2019 WHO classification (Nagtegaal and colleagues,
+  // Histopathology 2020, table 2) grades G1 at a Ki-67 index below 3%, G2 at 3 to 20% and G3 above 20%, and "the final
+  // grade is based on whichever of the two proliferation indexes places the neoplasm in the higher-grade category".
+  // A grade 3 tumour may be graded by its mitotic rate with a lower Ki-67, so grade 3 forbids no Ki-67 band.
+  {
+    id: "net-grade-1-has-ki67-below-3", cancers: ["neuroendocrine"],
+    when: { dimension: "netGrade", values: ["grade-1"] }, forbids: { dimension: "netKi67", values: ["10-through-20", "above-20-through-55", "above-55"] },
+    basis: "A grade 1 neuroendocrine tumour has a Ki-67 index below 3% (WHO 2019); a Ki-67 of 10% or more grades it at least grade 2.",
+  },
+  {
+    id: "net-grade-2-has-ki67-at-most-20", cancers: ["neuroendocrine"],
+    when: { dimension: "netGrade", values: ["grade-2"] }, forbids: { dimension: "netKi67", values: ["above-20-through-55", "above-55"] },
+    basis: "A grade 2 neuroendocrine tumour has a Ki-67 index of 3 to 20% (WHO 2019); above 20% the tumour is grade 3, whatever its mitotic rate.",
+  },
+  {
+    id: "nec-is-poorly-differentiated", cancers: ["extrapulmonary-nec"],
+    when: { dimension: "netGrade", values: ["grade-1", "grade-2", "grade-3", "lung-carcinoid"] },
+    basis: "A neuroendocrine carcinoma is poorly differentiated by definition (WHO 2019, small-cell or large-cell type); the grades of a well-differentiated neuroendocrine tumour, and a lung carcinoid, are a different neoplasm.",
+  },
+  {
+    id: "grade-3-net-is-grade-3", cancers: ["grade-3-net"],
+    when: { dimension: "netGrade", values: ["grade-1", "grade-2", "lung-carcinoid", "poorly-differentiated"] },
+    basis: "A grade 3 well-differentiated neuroendocrine tumour is graded 3 and well differentiated (WHO 2019); grade 1 or 2, a lung carcinoid, or a poorly differentiated carcinoma is a different neoplasm.",
+  },
   ...(["priorMyelomaLines", "lenalidomideRefractory", "lastRegimenRefractory", "priorBcma", "myelomaExposure"] as const).map((d): ExclusionRule => ({
     id: `newly-diagnosed-myeloma-has-no-${d.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}`, cancers: ["multiple-myeloma"],
     when: { dimension: "myelomaSetting", values: ["newly-diagnosed"] },
@@ -135,7 +169,8 @@ export const SITUATION_EXCLUSIONS: readonly ExclusionRule[] = [
   })),
 ];
 
-export type SituationConflict = { rule: string; dimensions: [Dimension, Dimension]; detail: string; basis: string };
+/** `dimensions` holds one dimension when the conflict is between a fact and the cancer itself. */
+export type SituationConflict = { rule: string; dimensions: [Dimension, Dimension] | [Dimension]; detail: string; basis: string };
 
 const valuesOf = (s: Situation, d: Dimension) => s[d] as readonly string[] | undefined;
 const allIn = (vs: readonly string[] | undefined, set: readonly string[]) => Boolean(vs && vs.length && vs.every(v => set.includes(v)));
@@ -152,7 +187,14 @@ export function situationConflicts(patient: Situation, cancerParents?: ReadonlyM
   const out: SituationConflict[] = [];
   for (const r of SITUATION_EXCLUSIONS) {
     if (!inCancers(patient.cancer, r.cancers, cancerParents)) continue;
-    const a = valuesOf(patient, r.when.dimension), b = valuesOf(patient, r.forbids.dimension);
+    const a = valuesOf(patient, r.when.dimension);
+    if (!r.forbids) {
+      if (r.cancers?.length && allIn(a, r.when.values)) {
+        out.push({ rule: r.id, dimensions: [r.when.dimension], detail: `${r.when.dimension}=${a!.join("|")} in ${patient.cancer}`, basis: r.basis });
+      }
+      continue;
+    }
+    const b = valuesOf(patient, r.forbids.dimension);
     if (allIn(a, r.when.values) && allIn(b, r.forbids.values)) {
       out.push({ rule: r.id, dimensions: [r.when.dimension, r.forbids.dimension], detail: `${r.when.dimension}=${a!.join("|")} with ${r.forbids.dimension}=${b!.join("|")}`, basis: r.basis });
     }
@@ -277,6 +319,8 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
   rechallenge: RechallengeWarning[];
   /** Safety alerts on this option (patient-safety.ts). One of severity contraindicated or hold takes it out of the ranking. */
   safety: SafetyAlert[];
+  /** Safety tests this option's drugs call for that the patient has not stated (pretreatment-screens.ts); never its verdict. */
+  requiredScreens: RequiredScreen[];
 };
 
 /** An option the evidence leaves open or pending, excluded by a patient fact; `verdict` is still the evidence's. */
@@ -308,6 +352,8 @@ export type BoardComparison = {
   safetyWarnings: SafetyAlert[];
   /** Facts the patient states that no option of the model is written on. Returned even when the situation is rejected. */
   unreadFacts: UnreadFact[];
+  /** Each unstated pre-treatment screen, with the open or pending options that call for it. Empty when rejected. */
+  requiredScreens: { dimension: Dimension; test: string; options: string[]; basis: string; sources: readonly string[] }[];
 };
 
 export type BoardOptions = {
@@ -363,7 +409,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   if (conflicts.length) {
     return {
       model: model.id, options: [], strata: [], comparable: [], headToHead: [], pending: [], nextTests: [], coverage: "none", conflicts, rejected: true,
-      prerequisiteUnmet: [], rechallenge: [], contraindicated: [], safetyWarnings: [], unreadFacts,
+      prerequisiteUnmet: [], rechallenge: [], contraindicated: [], safetyWarnings: [], unreadFacts, requiredScreens: [],
     };
   }
   const base = compareOptions(g, model, patient);
@@ -402,6 +448,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     return {
       ...b, applies: OPEN.includes(verdict) && !excluded.has(b.id), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
       verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety: alerts.filter(a => a.option === b.id),
+      requiredScreens: open ? requiredScreensFor(opt, patient, g.cancerParents) : [],
     };
   });
 
@@ -448,6 +495,14 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     .sort((a, b) => b.resolves.length - a.resolves.length || DIMENSION_NAMES.indexOf(a.dimension as Dimension) - DIMENSION_NAMES.indexOf(b.dimension as Dimension));
 
   const openOrPending = new Set([...available.map(o => o.id), ...pending.map(p => p.option)]);
+  const screens = new Map<Dimension, BoardComparison["requiredScreens"][number]>();
+  for (const o of options) {
+    if (!openOrPending.has(o.id)) continue;
+    for (const r of o.requiredScreens) {
+      const s = screens.get(r.dimension) ?? screens.set(r.dimension, { dimension: r.dimension, test: r.test, options: [], basis: r.basis, sources: r.sources }).get(r.dimension)!;
+      s.options.push(o.id);
+    }
+  }
   return {
     model: model.id, options, strata, comparable, headToHead, pending, nextTests,
     coverage: available.length === 0 && pending.length === 0 ? "none" : pending.length ? "partial" : "full",
@@ -457,6 +512,8 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     contraindicated,
     safetyWarnings: options.filter(o => openOrPending.has(o.id)).flatMap(o => o.safety.filter(a => a.severity === "warning")),
     unreadFacts,
+    requiredScreens: [...screens.values()].map(s => ({ ...s, options: s.options.sort(byId) }))
+      .sort((a, b) => DIMENSION_NAMES.indexOf(a.dimension) - DIMENSION_NAMES.indexOf(b.dimension)),
   };
 }
 

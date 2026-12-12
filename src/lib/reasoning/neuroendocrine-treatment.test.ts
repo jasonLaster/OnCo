@@ -3,7 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { neuroendocrineTreatment } from "@/data/reasoning/neuroendocrine-treatment";
 import { decisionId } from "@/data/reasoning/neuroendocrine-treatment/decision";
 import {
-  cabinetExtrapancreatic, clarinet, netter1, netter2Eligibility, oclurandom,
+  cabinetExtrapancreatic, cabinetPancreatic, clarinet, netter1, netter2Eligibility, oclurandom,
 } from "@/data/reasoning/neuroendocrine-treatment/situations";
 import papers from "@/data/spikes/neuroendocrine-treatment-papers";
 import { graph } from "@/lib/graph";
@@ -30,6 +30,31 @@ describe("Neuroendocrine treatment trial reasoning", () => {
     expect(reasoning.cohorts.get("net-radiant4")?.trial).toBe("nct01524783");
     expect(reasoning.cohorts.get("net-cabinet-p")?.n).toBe(95);
     expect(reasoning.cohorts.get("net-cabinet-ep")?.n).toBe(203);
+  });
+
+  it("excludes poorly differentiated extrapulmonary NEC even when reported as grade three", () => {
+    for (const [branch, id] of [
+      [netter2Eligibility[1], "net-first-line-dotatate"],
+      [cabinetPancreatic, "net-pancreatic-cabozantinib"],
+      [cabinetExtrapancreatic, "net-extrapancreatic-cabozantinib"],
+      [oclurandom, "net-pancreatic-dotatate"],
+    ] as const) {
+      const patient: Situation = { ...branch, netGrade: ["grade-3"], cancer: "grade-3-net" };
+      expect(options(patient).get(id)?.eligibility, id).toBe("applies");
+      for (const o of options({ ...patient, cancer: "extrapulmonary-nec" }).values()) {
+        expect(o.eligibility, o.id).toBe("ineligible");
+      }
+    }
+    expect(reasoning.claims.get("net-digestive-nec-platinum")).toMatchObject({
+      situation: { cancer: "extrapulmonary-nec", netSetting: ["metastatic-first-line"] },
+      intervention: ["carboplatin", "etoposide"],
+    });
+  });
+
+  it("keeps the PROMID population and NETTER control limits visible", () => {
+    for (const id of ["promid-ttp", "netter1-pfs", "netter2-pfs"]) {
+      expect(reasoning.defeatersOn("net-" + id)).toContainEqual(expect.objectContaining({ status: "open" }));
+    }
   });
 
   it("keeps lower-proliferation and higher-grade eligibility distinct and requires known receptor status for dotatate", () => {

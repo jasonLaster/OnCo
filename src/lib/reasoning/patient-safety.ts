@@ -2,7 +2,8 @@ import type { ArgumentGraph } from "./argument";
 import {
   evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
 } from "./decision";
-import { DRUG_CLASSES, interventionDrugs, type PriorLine } from "./intervention";
+import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
+import { DRUG_CLASSES, interventionDrugs, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
 
 /**
@@ -80,9 +81,13 @@ export const REGIMEN_COMPONENTS: { readonly [regimen: string]: readonly string[]
   "cpx-351": ["daunorubicin", "cytarabine"],
 };
 
-/** An option's drugs with every regimen id expanded into its components; exact ids, never fragments of one. */
+/**
+ * An option's drugs with every regimen id expanded into its components, and the drugs of every strategy that names
+ * them (intervention.ts `STRATEGY_COMPONENTS`: BrECADD, escalated BEACOPP, ABVD, cabozantinib or vandetanib); exact
+ * ids, never fragments of one.
+ */
 export function optionDrugs(o: DecisionOption): string[] {
-  return [...new Set(interventionDrugs(o.intervention).flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])]))];
+  return [...new Set([...interventionDrugs(o.intervention), ...strategyDrugs(o.intervention)].flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])]))];
 }
 
 /** PD-1 and PD-L1 antibodies outside `DRUG_CLASSES`: tislelizumab (anti-PD-1, Tevimbra) and sugemalimab (anti-PD-L1, Cejemly). */
@@ -132,21 +137,73 @@ export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabi
 export const SN38_DRUGS: readonly string[] = ["irinotecan", "liposomal-irinotecan", "sacituzumab-govitecan"];
 /** Antibodies and other drugs that block VEGF signalling, with a labelled bleeding risk. */
 export const ANTI_VEGF: readonly string[] = ["bevacizumab", "bevacizumab-glioma", "ramucirumab", "aflibercept"];
+/**
+ * The interaction classes, derived from the corpus interaction table (src/data/interactions.ts, each agent citing its US
+ * prescribing information on DailyMed, CYP classes from the FDA interaction tables and QT risk from CredibleMeds where
+ * the label is silent) by `deriveInteractionClasses` (interaction-gates.ts). A drug added to that table with the
+ * property is gated here with no second list to keep in step.
+ */
+const INTERACTION_CLASSES = deriveInteractionClasses();
+/**
+ * Drugs this engine gated before the interaction table held them, kept so that no gate narrows: arsenic trioxide
+ * (Trisenox, boxed warning for QT prolongation) and mobocertinib (Exkivity, boxed warning for QTc prolongation) for QT,
+ * and futibatinib (Lytgobi, which avoids strong CYP3A inhibitors and inducers) for CYP3A4. No decision model gives one.
+ */
+const QT_OUTSIDE_TABLE: readonly string[] = ["arsenic-trioxide", "mobocertinib"];
+const CYP3A4_OUTSIDE_TABLE: readonly string[] = ["futibatinib"];
+
 /** Drugs whose label sets a baseline QTc below which treatment is not started. */
 export const QT_START_THRESHOLD: readonly string[] = ["ribociclib", "vandetanib"];
-/** Other drugs with a labelled QT-prolonging effect that is monitored rather than a bar to starting. */
-export const QT_MONITORED: readonly string[] = ["osimertinib", "lapatinib", "vemurafenib", "encorafenib", "arsenic-trioxide", "crizotinib", "sunitinib", "pazopanib", "lenvatinib", "mobocertinib"];
+/** Every drug the interaction table flags as QT-prolonging (label warning, or CredibleMeds known or possible risk). */
+export const QT_PROLONGING: readonly string[] = [...new Set([...INTERACTION_CLASSES.qt, ...QT_START_THRESHOLD, ...QT_OUTSIDE_TABLE])].sort();
+/** The other QT-prolonging drugs, whose effect is monitored rather than a bar to starting. */
+export const QT_MONITORED: readonly string[] = QT_PROLONGING.filter(d => !QT_START_THRESHOLD.includes(d));
 /** Anti-CD20 antibodies, which carry a boxed warning for hepatitis B reactivation. */
 export const ANTI_CD20: readonly string[] = ["rituximab", "obinutuzumab", "ofatumumab"];
-/**
- * Oral targeted drugs cleared mainly by CYP3A4, whose labels adjust or avoid a strong inhibitor or inducer. A list of
- * corpus ids, not a pharmacology: a drug not here is not thereby free of interactions.
- */
-export const CYP3A4_SUBSTRATES: readonly string[] = [
-  "venetoclax", "olaparib", "ibrutinib", "acalabrutinib", "zanubrutinib", "osimertinib", "lorlatinib", "alectinib", "brigatinib", "crizotinib",
-  "ribociclib", "palbociclib", "abemaciclib", "capivasertib", "lapatinib", "neratinib", "tucatinib", "cabozantinib", "axitinib", "sunitinib",
-  "pazopanib", "regorafenib", "ivosidenib", "pemigatinib", "futibatinib", "everolimus", "imatinib", "dasatinib", "nilotinib", "selpercatinib",
+/** CAR T-cell products, each of whose US labels warns of hepatitis B reactivation and asks for HBV screening before cell collection. */
+export const CAR_T: readonly string[] = [
+  "axicabtagene-ciloleucel", "lisocabtagene-maraleucel", "brexucabtagene-autoleucel", "tisagenlecleucel", "ciltacabtagene-autoleucel", "idecabtagene-vicleucel",
 ];
+/** CD20 by CD3 bispecific antibodies. Their US labels name no hepatitis B warning (DailyMed, read 2026-12-12). */
+export const CD20_BISPECIFICS: readonly string[] = ["epcoritamab", "glofitamab", "mosunetuzumab"];
+export const BTK_INHIBITORS: readonly string[] = ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib"];
+export const ANTI_CD38: readonly string[] = ["daratumumab", "isatuximab"];
+/**
+ * Drugs whose current US label names hepatitis B reactivation, other than the anti-CD20 antibodies. Read on DailyMed on
+ * 2026-12-12: the six CAR T-cell labels (Yescarta, Breyanzi, Tecartus, Kymriah, Carvykti, Abecma: "Hepatitis B virus
+ * (HBV) reactivation, in some cases resulting in fulminant hepatitis, hepatic failure, and death"); Calquence (5.1,
+ * opportunistic infections "have included ... hepatitis B virus reactivation"); Brukinsa (5.2, "Infections due to
+ * hepatitis B virus (HBV) reactivation have occurred"); Imbruvica (6.2, postmarketing "hepatitis B reactivation"); and
+ * Darzalex (adverse reactions: "Hepatitis B virus reactivation has been reported in less than 1% of patients
+ * (including fatal cases)"). Jaypirca, Sarclisa, Epkinly, Columvi, Lunsumio and Vidaza name none.
+ */
+export const HBV_LABELLED: readonly string[] = [...CAR_T, "ibrutinib", "acalabrutinib", "zanubrutinib", "daratumumab"];
+/**
+ * Hormonal treatment, which the ASCO provisional clinical opinion on hepatitis B (Hwang and colleagues, J Clin Oncol
+ * 2020) says "should not pose a substantial risk of HBV reactivation" on its own: endocrine therapy, androgen receptor
+ * pathway inhibitors, GnRH agonists and antagonists, somatostatin analogues, and recombinant thyrotropin.
+ */
+export const HORMONAL: readonly string[] = [
+  ...DRUG_CLASSES["endocrine-therapy"], "elacestrant", "abiraterone", "enzalutamide", "apalutamide", "darolutamide",
+  "goserelin", "leuprolide", "degarelix", "relugolix", "triptorelin", "octreotide", "lanreotide", "octreotide-lanreotide", "thyrotropin-alfa",
+];
+/**
+ * Drugs a strong CYP3A4 inhibitor or inducer acts on, from the interaction table: every CYP3A4 substrate, and a drug
+ * whose label gives guidance for that perpetrator alone (vandetanib and fruquintinib have inducer guidance only).
+ */
+export const CYP3A4_INHIBITOR_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InhibitorTargets, ...CYP3A4_OUTSIDE_TABLE])].sort();
+export const CYP3A4_INDUCER_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InducerTargets, ...CYP3A4_OUTSIDE_TABLE])].sort();
+/** The CYP3A4 substrates of the interaction table. A drug not here is not thereby free of interactions. */
+export const CYP3A4_SUBSTRATES: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4Substrates, ...CYP3A4_OUTSIDE_TABLE])].sort();
+
+/**
+ * The label guidance the interaction table gives for each drug an interaction gate acts on, with its source, for the
+ * alert's note. Venetoclax is left to the gate's own disease-specific note.
+ */
+function interactionNote(drugs: readonly string[], patient: Parameters<typeof evaluateInteractionGates>[1], gate: "qt-prolongation" | "drug-interaction-cyp3a4"): string | undefined {
+  const found = evaluateInteractionGates(drugs.filter(d => d !== "venetoclax"), patient).filter(f => f.gate === gate);
+  return found.length ? `label guidance: ${found.map(f => `${f.drug}: ${f.detail} (${f.source})`).join("; ")}` : undefined;
+}
 
 /** Drugs that modulate another rather than treat the cancer; not counted as an agent of a regimen. */
 const MODULATORS = ["leucovorin"];
@@ -238,7 +295,20 @@ type DrugGate = {
  * What a gate may know besides the drugs: the patient's cancer (or the model's), the corpus hierarchy, and the values
  * stated on the gate's dimension (each among its `when`). Without it, a gate assumes no cancer and the gravest value.
  */
-type GateSetting = { cancer: string; parents?: ReadonlyMap<string, string>; values?: readonly string[] };
+type GateSetting = {
+  cancer: string; parents?: ReadonlyMap<string, string>; values?: readonly string[];
+  /** Groups of drugs of which the option gives one (intervention.ts `strategyAlternatives`): cabozantinib or vandetanib. */
+  alternatives?: readonly (readonly string[])[];
+};
+
+/** Of `found`, the drugs the option may replace with another of its alternatives outside `barred`, and that alternative. */
+function replaceable(found: readonly string[], barred: readonly string[], setting?: GateSetting): { drug: string; by: string[] }[] {
+  return found.flatMap(drug => {
+    const group = setting?.alternatives?.find(g => g.includes(drug));
+    const by = group?.filter(d => !barred.includes(d)) ?? [];
+    return by.length ? [{ drug, by }] : [];
+  });
+}
 /** The cancer is the one named or a subtype of it. */
 const within = (s: GateSetting | undefined, cancer: string) => s !== undefined && ["match", "broader"].includes(cancerRelation(s.cancer, cancer, s.parents));
 
@@ -350,13 +420,25 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   },
   {
     id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
-    match: hit(QT_START_THRESHOLD, "hold"),
-    basis: "Ribociclib and vandetanib prolong the QT interval, and their labels set a baseline corrected QT, below 480 ms, above which they are not started. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before either is considered.",
+    match: (drugs, setting) => {
+      const found = among(QT_START_THRESHOLD)(drugs);
+      if (!found.length) return undefined;
+      const note = interactionNote(found, { baselineQtc: ["qtc-over-480"] }, "qt-prolongation");
+      // An option that lets the physician give another drug in its place (cabozantinib or vandetanib) is not held.
+      const swap = replaceable(found, QT_START_THRESHOLD, setting);
+      return swap.length === found.length
+        ? { drugs: found, severity: "warning", note: [`the option allows ${swap.map(s => `${s.by.join(" or ")} in place of ${s.drug}`).join(", ")}, and only that can be started`, note].filter(Boolean).join("; ") }
+        : { drugs: found, severity: "hold", note };
+    },
+    basis: "Ribociclib and vandetanib prolong the QT interval, and their US labels start treatment only when the baseline corrected QT (QTcF) is below 450 ms (Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; DailyMed, read 2026-12-12), so a QTc above 480 ms bars starting either. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before either is considered.",
   },
   {
     id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
-    match: hit(QT_MONITORED, "warning"),
-    basis: "These drugs carry a labelled QT-prolonging effect. With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting.",
+    match: drugs => {
+      const found = among(QT_MONITORED)(drugs);
+      return found.length ? { drugs: found, severity: "warning", note: interactionNote(found, { baselineQtc: ["qtc-over-480"] }, "qt-prolongation") } : undefined;
+    },
+    basis: "These drugs prolong the QT interval: a warning on their US label, or a known or possible risk on the CredibleMeds list (the interaction table, src/data/interactions.ts). With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting.",
   },
   {
     id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive", "resolved-anti-hbc-positive"],
@@ -364,12 +446,25 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     basis: "Anti-CD20 antibodies carry a boxed warning for hepatitis B reactivation, which can cause fulminant hepatitis, in people with current or resolved infection. Antiviral prophylaxis is started before the antibody, and the liver monitored; without it, the antibody is not started.",
   },
   {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    match: hit(HBV_LABELLED, "warning"),
+    basis: "The US labels of the CAR T-cell products, acalabrutinib, zanubrutinib, ibrutinib and daratumumab name hepatitis B reactivation, which can cause fulminant hepatitis, hepatic failure and death; the CAR T-cell labels ask for HBV screening before cells are collected. With current or past infection (surface antigen, or core antibody alone), a clinician experienced in hepatitis B plans antiviral prophylaxis or monitoring of HBV DNA and liver tests before treatment starts.",
+  },
+  {
     id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive"],
     match: drugs => {
-      const found = drugs.filter(d => CYTOTOXIC.includes(d) || CHECKPOINT_INHIBITORS.includes(d));
-      return found.length && !drugs.some(d => ANTI_CD20.includes(d)) ? { drugs: found, severity: "warning" } : undefined;
+      const found = systemic(drugs).filter(d => !HORMONAL.includes(d));
+      return found.length ? { drugs: found, severity: "warning" } : undefined;
     },
-    basis: "Hepatitis B can reactivate during chemotherapy and immunotherapy in a person with the surface antigen. Antiviral prophylaxis and liver monitoring are arranged before systemic treatment starts.",
+    basis: "With chronic hepatitis B (surface antigen positive), the ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) advises antiviral prophylaxis for anyone receiving any systemic anticancer therapy other than hormonal therapy alone, through treatment and for at least 12 months after it, with care coordinated with a clinician experienced in hepatitis B.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["resolved-anti-hbc-positive"],
+    match: drugs => {
+      const found = systemic(drugs).filter(d => !HORMONAL.includes(d));
+      return found.length ? { drugs: found, severity: "warning" } : undefined;
+    },
+    basis: "With past hepatitis B (surface antigen negative, core antibody positive), the ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) advises monitoring the surface antigen and alanine aminotransferase during systemic anticancer therapy not clearly associated with a high risk of reactivation, and starting antiviral therapy if HBV reactivates; anti-CD20 antibodies and stem-cell transplantation instead call for prophylaxis.",
   },
   {
     id: "transplant-autoimmune", kind: "contraindication", dimension: "immuneHistory", when: ["solid-organ-transplant", "active-autoimmune-disease"],
@@ -379,20 +474,22 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   {
     id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inducer"],
     match: drugs => {
-      const found = drugs.filter(d => CYP3A4_SUBSTRATES.includes(d));
+      const found = drugs.filter(d => CYP3A4_INDUCER_TARGETS.includes(d));
       if (!found.length) return undefined;
+      const guidance = interactionNote(found, { cyp3a4Comedication: ["strong-inducer"] }, "drug-interaction-cyp3a4");
       return found.includes("lorlatinib")
-        ? { drugs: found, severity: "contraindicated", note: "the lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity" }
-        : { drugs: found, severity: "warning" };
+        ? { drugs: found, severity: "contraindicated", note: ["the lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity", guidance].filter(Boolean).join("; ") }
+        : { drugs: found, severity: "warning", note: guidance };
     },
-    basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4, so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting.",
+    basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4 (the substrates and inducer guidance of the interaction table, src/data/interactions.ts), so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting.",
   },
   {
     id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
     match: (drugs, setting) => {
-      const found = drugs.filter(d => CYP3A4_SUBSTRATES.includes(d));
+      const found = drugs.filter(d => CYP3A4_INHIBITOR_TARGETS.includes(d));
       if (!found.length) return undefined;
-      if (!found.includes("venetoclax")) return { drugs: found, severity: "warning" };
+      const guidance = interactionNote(found, { cyp3a4Comedication: ["strong-inhibitor"], cancer: setting?.cancer }, "drug-interaction-cyp3a4");
+      if (!found.includes("venetoclax")) return { drugs: found, severity: "warning", note: guidance };
       if (within(setting, "aml")) {
         return { drugs: found, severity: "warning", note: "in AML the venetoclax label does not bar a strong CYP3A inhibitor such as an azole antifungal: it gives a reduced ramp-up and dose (10, 20 and 50 mg, then 70 mg with posaconazole or 100 mg with another strong inhibitor), and the full dose 2 to 3 days after the inhibitor stops" };
       }
@@ -400,7 +497,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
         ? { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during the dose ramp-up in CLL/SLL, for tumour lysis syndrome" }
         : { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL and gives a reduced ramp-up for AML; for this cancer it gives neither, so the interaction is reviewed before starting" };
     },
-    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4, and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead.",
+    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead.",
   },
   { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS },
   { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS },
@@ -409,16 +506,34 @@ export const SAFETY_GATES: readonly DrugGate[] = [
 ];
 
 /**
- * Biomarker dimensions a negative result is written on, and the value that says negative. A negative plasma result with
- * no tissue test cannot carry it.
+ * Driver dimensions a negative result is written on, and the value that says negative. A negative plasma result with
+ * no tissue test cannot carry it, whether stated as `specimenSource` or measured as the `plasmaDriver` atom.
  */
-export const ASSAY_NEGATIVE_VALUES: { readonly [D in Dimension]?: string } = {
+export const DRIVER_NEGATIVE_VALUES: { readonly [D in Dimension]?: string } = {
   driverAlteration: "no-egfr-alk",
   brafV600: "wild-type",
   esr1Mutation: "wild-type",
   pi3kAktPten: "unaltered",
   hrrAlteration: "none-detected",
   tumourBrca: "wild-type",
+};
+
+/**
+ * Every biomarker dimension a stated negative plasma ctDNA result (`specimenSource`) cannot carry: the drivers, and
+ * colorectal RAS and BRAF, mismatch repair (microsatellite status read from plasma) and FLT3 in AML. A tumour that
+ * sheds little DNA reads wild-type or stable whatever it carries. The `plasmaDriver` atom stays on the drivers alone.
+ */
+export const ASSAY_NEGATIVE_VALUES: { readonly [D in Dimension]?: string } = {
+  ...DRIVER_NEGATIVE_VALUES,
+  rasStatus: "wild-type",
+  brafStatus: "wild-type",
+  mismatchRepair: "proficient",
+  flt3Status: "wild-type",
+};
+
+/** Where the confirming test is done, when it is not the tumour tissue: FLT3 is tested on the leukaemic cells. */
+const REFLEX_SPECIMEN: { readonly [D in Dimension]?: string } = {
+  flt3Status: "in AML the confirming test is on the leukaemic cells of the bone marrow or blood, not on cell-free DNA",
 };
 
 export const PDL1_DIMENSIONS: readonly Dimension[] = ["pdl1TumourCells", "pdl1Cps", "javelinPdL1"];
@@ -526,7 +641,7 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
-  const setting: GateSetting = { cancer: patient.cancer ?? model.situation.cancer, parents };
+  const setting: GateSetting = { cancer: patient.cancer ?? model.situation.cancer, parents, alternatives: strategyAlternatives(o.intervention) };
 
   if (open && drugs.length) {
     const fired = new Set<string>();
@@ -575,9 +690,10 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       if (!restsOnNegative && !ruledOut) continue;
       out.push({
         option: o.id, gate: "plasma-ctdna-negative", kind: "assay-sensitivity", severity: "warning", dimension: "specimenSource", values: specimen!, drugs: [], deferredToModel: false,
-        detail: ruledOut
+        detail: (ruledOut
           ? `${o.id} was ruled out because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; test tissue before ruling it out`
-          : `${o.id} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`,
+          : `${o.id} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`)
+          + (REFLEX_SPECIMEN[d] ? `; ${REFLEX_SPECIMEN[d]}` : ""),
         basis: PLASMA_BASIS,
       });
     }
@@ -702,7 +818,7 @@ export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | u
     notes.push({ dimension: "mismatchRepair", detail: `MMR immunohistochemistry (${ihc}) and MSI testing (${msi}) disagree; mismatchRepair is unknown until the discordance is resolved (repeat testing, or germline and tumour sequencing)` });
   }
   if (text(atoms, "plasmaDriver") === "negative" && UNTESTED.includes(text(atoms, "tissueDriver") ?? "")) {
-    for (const [d, negative] of Object.entries(ASSAY_NEGATIVE_VALUES) as [Dimension, string][]) {
+    for (const [d, negative] of Object.entries(DRIVER_NEGATIVE_VALUES) as [Dimension, string][]) {
       const stated = valuesOf(patient, d);
       if (stated?.length && !allIn(stated, [negative])) continue;
       if (stated?.length) delete out[d];

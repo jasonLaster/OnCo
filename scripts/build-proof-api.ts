@@ -6,15 +6,18 @@
  *
  *   npx tsx scripts/build-proof-api.ts                    writes public/api/v1/reasoning/proofs/ (gitignored)
  *   npx tsx scripts/build-proof-api.ts --out <dir>        writes <dir>/manifest.json and <dir>/proofs/<root>.json
- *   npx tsx scripts/build-proof-api.ts --out <dir> --check   also reads the files back and verifies them from disk
+ *   npx tsx scripts/build-proof-api.ts --out <dir> --check   also reads the files back and verifies them from disk,
+ *                                                         and, when <dir>/../index.json exists (the reasoning API),
+ *                                                         holds its proof.graphSha256 and proof.claimsMerkleRoot equal
+ *                                                         to the manifest's
  *
  * Run it after scripts/build-reasoning-api.ts, which clears public/api/v1/reasoning/.
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { argumentGraph } from "../src/data/reasoning";
 import { corpusLineageContext } from "../src/lib/reasoning/lineage-export";
-import { buildAllProofBundles, buildProofManifest, merkleRoot, proofLeaves, verifyProofBundle, type ProofBundle, type ProofManifest } from "../src/lib/reasoning/proof";
+import { buildAllProofBundles, buildProofManifest, crossCheckManifest, merkleRoot, proofLeaves, verifyProofBundle, type ProofBundle, type ProofManifest } from "../src/lib/reasoning/proof";
 
 const args = process.argv.slice(2);
 const arg = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
@@ -62,9 +65,15 @@ if (check) {
     const v = verifyProofBundle(b, g, ctx);
     if (!v.valid) errors.push(`${root}.json: ${v.errors[0]}`);
   }
-  if (m.merkleRoot !== manifest.merkleRoot || m.graphSha256 !== manifest.graphSha256) errors.push("manifest read back differs");
+  if (m.merkleRoot !== manifest.merkleRoot || m.graphSha256 !== manifest.graphSha256 || m.claimsMerkleRoot !== manifest.claimsMerkleRoot) errors.push("manifest read back differs");
+  // The reasoning API's index.json, one folder up, prints the same graph hash and claims root on /reasoning/
+  // (ProvenanceHeader): the two must agree, or a reader checking one against the other is told the wrong thing.
+  const indexPath = join(out, "..", "index.json");
+  const index = existsSync(indexPath) ? (JSON.parse(readFileSync(indexPath, "utf8")) as { proof?: { graphSha256?: string; claimsMerkleRoot?: string } }) : undefined;
+  errors.push(...crossCheckManifest(m, index));
   if (errors.length) { console.error(`proof api check: ${errors.length} errors`); for (const e of errors.slice(0, 40)) console.error(`  ${e}`); process.exit(1); }
   console.log(`proof api check: ${roots.size} files read back, each folds to its name and verifies`);
+  console.log(index ? `proof api check: index.json graphSha256 and claimsMerkleRoot match the manifest (${indexPath})` : `proof api check: no index.json at ${indexPath}; cross-check skipped`);
 }
 
 const c = manifest.counts;
@@ -74,3 +83,4 @@ console.log(
 );
 console.log(`graphSha256 ${manifest.graphSha256}`);
 console.log(`merkleRoot  ${manifest.merkleRoot}`);
+console.log(`claimsMerkleRoot ${manifest.claimsMerkleRoot}`);

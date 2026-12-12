@@ -28,6 +28,7 @@ import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
 import melanomaIoPapers from "@/data/spikes/melanoma-io-papers";
 import metastaticHer2Papers from "@/data/spikes/metastatic-her2-papers";
 import metastaticHrposPapers from "@/data/spikes/metastatic-hrpos-papers";
+import mpnTreatmentPapers from "@/data/spikes/mpn-treatment-papers";
 import { metastaticNsclcPapers } from "@/data/spikes/metastatic-nsclc-papers";
 import { metastaticPilotPapers } from "@/data/spikes/metastatic-prostate-papers";
 import { metastaticTnbcPapers } from "@/data/spikes/metastatic-tnbc-papers";
@@ -92,6 +93,7 @@ const RECORDS = [
   metastaticNsclcPapers,
   metastaticPilotPapers,
   metastaticTnbcPapers,
+  mpnTreatmentPapers.entities,
   myelomaTreatmentPapers.entities,
   neuroendocrineTreatmentPapers.entities,
   nsclcResectedAdjuvantPapers,
@@ -113,7 +115,7 @@ const RECORDS = [
   urothelialTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 52;
+export const EVIDENCE_PAPER_FILES = 53;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

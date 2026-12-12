@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { FIRST_LINE_FAVORABLE, FIRST_LINE_INTERMEDIATE_POOR } from "./situations";
+import { FIRST_LINE, FIRST_LINE_FAVORABLE, FIRST_LINE_INTERMEDIATE_POOR } from "./situations";
 
 /**
  * What has not been tested, with the searches that looked. Run on 11 December 2026 against the ClinicalTrials.gov v2 API
@@ -13,6 +13,9 @@ const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encode
 
 const H2H_PUBMED = "(nivolumab[tiab] AND ipilimumab[tiab]) AND (axitinib[tiab] OR cabozantinib[tiab] OR lenvatinib[tiab]) AND (\"renal cell carcinoma\"[tiab] OR \"kidney cancer\"[tiab]) AND randomized controlled trial[pt]";
 const FAV_PUBMED = "(\"renal cell carcinoma\"[tiab]) AND (favorable[tiab] OR favourable[tiab]) AND (\"overall survival\"[tiab]) AND (pembrolizumab[tiab] OR nivolumab[tiab] OR lenvatinib[tiab] OR cabozantinib[tiab] OR axitinib[tiab] OR ipilimumab[tiab]) AND randomized controlled trial[pt]";
+
+const CN_CTGOV_DATE = "2026-12-12";
+const CN_PUBMED = "(\"cytoreductive nephrectomy\"[tiab]) AND (nivolumab[tiab] OR pembrolizumab[tiab] OR ipilimumab[tiab] OR \"immune checkpoint\"[tiab]) AND (randomized controlled trial[pt] OR randomized[tiab] OR randomised[tiab])";
 
 export const absenceClaims: ClaimInput[] = [
   {
@@ -44,6 +47,21 @@ export const absenceClaims: ClaimInput[] = [
         reading: "None restricts entry to favourable-risk disease with a survival comparison of a checkpoint combination against sunitinib. SOAR (NCT05863351) randomizes stereotactic radiotherapy for oligometastatic disease in favorable- or intermediate-risk patients; BioFront (NCT07383441) adds a live biotherapeutic to standard immunotherapy and requires favorable-risk patients to receive an immune checkpoint inhibitor with a TKI; the phase 3 bempegaldesleukin trial (NCT03729245) enrolled any IMDC risk against sunitinib or cabozantinib and was terminated; the others are a nephrectomy trial (NCT02535351), a non-clear-cell phase 2 (NCT03075423), a botensilimab phase 2 (NCT05928806), and two phase 1 studies (NCT03829111, NCT06049576)." },
       { registry: "pubmed", query: FAV_PUBMED, url: pubmed(FAV_PUBMED), on: ON, found: 21,
         reading: "The records are subgroup or extended-follow-up reports of CheckMate 214 (PMIDs 41786248, 39098455, 33246931, 32661118, 31427204), KEYNOTE-426 (PMID 30779529), CLEAR (PMIDs 38582713, 36720658) and JAVELIN Renal 101 (PMIDs 35397432, 31883418), or concern other questions: radium-223 with cabozantinib in bone metastases (PMID 42507969), a risk-score validation in the adjuvant PROSPER trial (PMID 41693026) and nivolumab switch maintenance after a TKI (PMID 37758574). None is a randomized trial restricted to favourable-risk disease." },
+    ],
+  },
+  {
+    id: "rcc-no-reported-randomized-cytoreductive-nephrectomy-with-immunotherapy",
+    statement: "The searches found no reported randomized trial of whether removing the primary kidney tumor adds to immunotherapy-based first-line treatment for metastatic clear-cell renal cell carcinoma; PROBE (NCT04510597), NORDIC-SUN (NCT03977571) and ITALIC-RCC (NCT06903312) are testing it and were still recruiting.",
+    kind: "absence",
+    situation: FIRST_LINE,
+    intervention: [{ kind: "procedure", id: "cytoreductive-nephrectomy" }],
+    searches: [
+      { registry: "clinicaltrials.gov", query: "condition: renal cell carcinoma; intervention: nephrectomy; terms: nivolumab OR pembrolizumab OR immunotherapy; randomized allocation",
+        url: ctgov([["query.cond", "renal cell carcinoma"], ["query.intr", "nephrectomy"], ["query.term", "nivolumab OR pembrolizumab OR immunotherapy"], ["pageSize", "100"], RANDOMIZED]),
+        on: CN_CTGOV_DATE, found: 19, ongoingTrials: ["NCT04510597", "NCT03977571", "NCT06903312", "NCT05753839"],
+        reading: "Four recruiting trials randomize people whose primary tumor is in place and have overall survival as a main outcome: PROBE (NCT04510597, systemic therapy with or without nephrectomy), NORDIC-SUN (NCT03977571, deferred nephrectomy or no surgery), ITALIC-RCC (NCT06903312, after early benefit: nephrectomy, radiotherapy or neither) and SEVURO-CN (NCT05753839, upfront, deferred or no surgery). NAMECAR (NCT06882486) asks the narrower question after a major response. PrimerX (NCT05941169) and a comparison of immediate with deferred surgery (NCT07233668) had not started recruiting. The rest concern adjuvant or neoadjuvant treatment, radiotherapy or ablation alone." },
+      { registry: "pubmed", query: CN_PUBMED, url: pubmed(CN_PUBMED), on: CN_CTGOV_DATE, found: 24,
+        reading: "None reports a randomized comparison of nephrectomy with no nephrectomy under immunotherapy. One randomized report (PMID 37401306) gave nephrectomy to both groups and compared its timing around nivolumab. The others are reviews and meta-analyses, trial protocols (PMIDs 38961439, 39483517, 42433301), observational series and other questions." },
     ],
   },
 ];

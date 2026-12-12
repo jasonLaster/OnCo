@@ -1,0 +1,1651 @@
+{
+  "22375971": [
+    {
+      "id": "mpn-comfort1-svr35-24w",
+      "cohort": "mpn-comfort-1-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 24",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 41.9
+        },
+        {
+          "group": "Placebo",
+          "percent": 0.7
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The primary end point was reached in 41.9% of patients in the ruxolitinib group as compared with 0.7% in the placebo group (P<0.001)."
+      },
+      "context": {
+        "text": "The primary end point was the proportion of patients with a reduction in spleen volume of 35% or more at 24 weeks"
+      }
+    },
+    {
+      "id": "mpn-comfort1-tss50-24w",
+      "cohort": "mpn-comfort-1-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% improvement in total symptom score at week 24",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 45.9
+        },
+        {
+          "group": "Placebo",
+          "percent": 5.3
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "There was an improvement of 50% or more in the total symptom score at 24 weeks in 45.9% of patients who received ruxolitinib as compared with 5.3% of patients who received placebo (P<0.001)."
+      }
+    },
+    {
+      "id": "mpn-comfort1-os-primary",
+      "cohort": "mpn-comfort-1-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.98
+      },
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Thirteen deaths occurred in the ruxolitinib group as compared with 24 deaths in the placebo group (hazard ratio, 0.50; 95% confidence interval, 0.25 to 0.98; P=0.04)."
+      }
+    },
+    {
+      "id": "mpn-comfort1-ae-discontinuation",
+      "cohort": "mpn-comfort-1-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of the study drug because of adverse events",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "primary analysis",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 11.0
+        },
+        {
+          "group": "Placebo",
+          "percent": 10.6
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The rate of discontinuation of the study drug because of adverse events was 11.0% in the ruxolitinib group and 10.6% in the placebo group."
+      }
+    },
+    {
+      "id": "mpn-comfort1-svr-durability-48w",
+      "cohort": "mpn-comfort-1-responders",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen response lasting 48 weeks or more",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "single-group",
+      "assessment": "48 weeks or more",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 67.0
+        }
+      ],
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "A reduction in spleen volume was maintained in patients who received ruxolitinib; 67.0% of the patients with a response had the response for 48 weeks or more."
+      }
+    }
+  ],
+  "28228106": [
+    {
+      "id": "mpn-comfort1-os-5y",
+      "cohort": "mpn-comfort-1-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.96
+      },
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "supersedes": "mpn-comfort1-os-primary",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Patients randomized to ruxolitinib had a median spleen response duration of 168.3 weeks and prolonged median overall survival versus placebo (ruxolitinib group, not reached; placebo group, 200 weeks; HR, 0.69; 95% CI, 0.50-0.96; P = 0.025) despite the crossover to ruxolitinib."
+      }
+    }
+  ],
+  "22375970": [
+    {
+      "id": "mpn-comfort2-svr35-48w",
+      "cohort": "mpn-comfort-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 48",
+      "population": "Intermediate-2 or high-risk primary, post-PV or post-ET myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 48",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 28
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 0
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A total of 28% of the patients in the ruxolitinib group had at least a 35% reduction in spleen volume at week 48, as compared with 0% in the group receiving the best available therapy (P<0.001); the corresponding percentages at week 24 were 32% and 0% (P<0.001)."
+      }
+    }
+  ],
+  "27211272": [
+    {
+      "id": "mpn-comfort2-os-5y",
+      "cohort": "mpn-comfort-2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Intermediate-2 or high-risk primary, post-PV or post-ET myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Best available therapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 1.02
+      },
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "There was a 33% reduction in risk of death with ruxolitinib compared with BAT by intent-to-treat analysis (hazard ratio (HR)=0.67; 95% CI, 0.44-1.02; P=0.06); the crossover-corrected HR was 0.44 (95% CI, 0.18-1.04; P=0.06)."
+      }
+    }
+  ],
+  "28962635": [
+    {
+      "id": "mpn-comfort-pooled-os",
+      "cohort": "mpn-comfort-pooled",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Pooled COMFORT-I and COMFORT-II, intermediate-2 or high-risk myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Placebo or best available therapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.91
+      },
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0065,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The risk of death was reduced by 30% among patients randomized to ruxolitinib compared with patients in the control group (median OS, 5.3 vs 3.8 years, respectively; hazard ratio [HR], 0.70 [95% CI, 0.54-0.91]; P = 0.0065)."
+      }
+    }
+  ],
+  "40065169": [
+    {
+      "id": "mpn-manifest2-svr35-24w",
+      "cohort": "mpn-manifest-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 24",
+      "population": "JAK inhibitor-naive myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pelabresib plus ruxolitinib",
+          "percent": 65.9
+        },
+        {
+          "group": "Placebo plus ruxolitinib",
+          "percent": 35.2
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "difference": {
+        "percentagePoints": 30.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 21.6,
+          "upper": 39.3
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The primary endpoint was met in 65.9% of patients randomized to pelabresib-ruxolitinib (n = 214) versus 35.2% to placebo-ruxolitinib (n = 216) (difference, 30.4%; 95% confidence interval (CI), 21.6, 39.3; P < 0.001)."
+      },
+      "context": {
+        "text": "Primary endpoint was reduction in spleen volume of ≥35% from baseline at week 24."
+      }
+    },
+    {
+      "id": "mpn-manifest2-tss50-24w",
+      "cohort": "mpn-manifest-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 24",
+      "population": "JAK inhibitor-naive myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pelabresib plus ruxolitinib",
+          "percent": 52.3
+        },
+        {
+          "group": "Placebo plus ruxolitinib",
+          "percent": 46.3
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "secondary",
+      "difference": {
+        "percentagePoints": 6.0,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -3.5,
+          "upper": 15.5
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Absolute change in TSS was -15.99 versus -14.05 (difference, -1.94; 95% CI, -3.92, 0.04; P = 0.0545) and TSS50 was achieved in 52.3% versus 46.3% (difference, 6.0%; 95 CI, -3.5, 15.5) with pelabresib-ruxolitinib versus placebo-ruxolitinib."
+      }
+    },
+    {
+      "id": "mpn-manifest2-thrombocytopenia-grade3",
+      "cohort": "mpn-manifest-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "population": "JAK inhibitor-naive myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Pelabresib plus ruxolitinib",
+          "percent": 13.2
+        },
+        {
+          "group": "Placebo plus ruxolitinib",
+          "percent": 6.1
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Thrombocytopenia and anemia were the most common treatment-emergent adverse events, occurring in 52.8% (13.2% grade ≥3) versus 37.4% (6.1% grade ≥3) and 44.8% (23.1% grade ≥3) versus 55.1% (36.5% grade ≥3), respectively."
+      }
+    },
+    {
+      "id": "mpn-manifest2-anaemia-grade3",
+      "cohort": "mpn-manifest-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher anaemia",
+      "population": "JAK inhibitor-naive myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Pelabresib plus ruxolitinib",
+          "percent": 23.1
+        },
+        {
+          "group": "Placebo plus ruxolitinib",
+          "percent": 36.5
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Thrombocytopenia and anemia were the most common treatment-emergent adverse events, occurring in 52.8% (13.2% grade ≥3) versus 37.4% (6.1% grade ≥3) and 44.8% (23.1% grade ≥3) versus 55.1% (36.5% grade ≥3), respectively."
+      }
+    },
+    {
+      "id": "mpn-manifest2-tss-change-24w",
+      "cohort": "mpn-manifest-2-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Absolute change in total symptom score at week 24",
+      "population": "JAK inhibitor-naive myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysis": "secondary",
+      "measure": "Absolute change in total symptom score",
+      "timepoint": "week 24",
+      "hypothesisTest": {
+        "pValue": 0.0545,
+        "relation": "equal"
+      },
+      "difference": {
+        "value": -1.94,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -3.92,
+          "upper": 0.04
+        }
+      },
+      "groups": [
+        {
+          "group": "Pelabresib plus ruxolitinib",
+          "summary": {
+            "value": -15.99,
+            "statistic": "observed"
+          }
+        },
+        {
+          "group": "Placebo plus ruxolitinib",
+          "summary": {
+            "value": -14.05,
+            "statistic": "observed"
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Absolute change in TSS was -15.99 versus -14.05 (difference, -1.94; 95% CI, -3.92, 0.04; P = 0.0545)"
+      }
+    }
+  ],
+  "36709073": [
+    {
+      "id": "mpn-momentum-tss50-24w",
+      "cohort": "mpn-momentum-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 24",
+      "population": "Symptomatic, anaemic myelofibrosis previously treated with a JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Momelotinib",
+          "percent": 25
+        },
+        {
+          "group": "Danazol",
+          "percent": 9
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0095,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": 16,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6,
+          "upper": 26
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A significantly greater proportion of patients in the momelotinib group reported a 50% or more reduction in TSS than in the danazol group (32 [25%] of 130 vs six [9%] of 65; proportion difference 16% [95% CI 6-26], p=0·0095)."
+      }
+    },
+    {
+      "id": "mpn-momentum-anaemia-grade3",
+      "cohort": "mpn-momentum-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher anaemia by laboratory values",
+      "population": "Symptomatic, anaemic myelofibrosis previously treated with a JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Momelotinib",
+          "percent": 61
+        },
+        {
+          "group": "Danazol",
+          "percent": 75
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most frequent grade 3 or higher treatment-emergent adverse events with momelotinib and danazol were haematological abnormalities by laboratory values: anaemia (79 [61%] of 130 vs 49 [75%] of 65) and thrombocytopenia (36 [28%] vs 17 [26%])."
+      }
+    },
+    {
+      "id": "mpn-momentum-thrombocytopenia-grade3",
+      "cohort": "mpn-momentum-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher thrombocytopenia by laboratory values",
+      "population": "Symptomatic, anaemic myelofibrosis previously treated with a JAK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Momelotinib",
+          "percent": 28
+        },
+        {
+          "group": "Danazol",
+          "percent": 26
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most frequent grade 3 or higher treatment-emergent adverse events with momelotinib and danazol were haematological abnormalities by laboratory values: anaemia (79 [61%] of 130 vs 49 [75%] of 65) and thrombocytopenia (36 [28%] vs 17 [26%])."
+      }
+    }
+  ],
+  "37517413": [
+    {
+      "id": "mpn-momentum-fatal-teae-48w",
+      "cohort": "mpn-momentum-momelotinib-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal treatment-emergent adverse events through week 48",
+      "population": "Patients given momelotinib at any time in MOMENTUM",
+      "groupBasis": "single-group",
+      "assessment": "week 48",
+      "groups": [
+        {
+          "group": "Momelotinib",
+          "percent": 18
+        }
+      ],
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Serious treatment-emergent adverse events were reported in 79 (46%) of 171 patients, and fatal treatment-emergent adverse events were reported in 30 (18%)"
+      },
+      "context": {
+        "text": "we report duration of week 24 responses and new responses with momelotinib through week 48."
+      }
+    }
+  ],
+  "29522138": [
+    {
+      "id": "mpn-persist2-svr35-24w",
+      "cohort": "mpn-persist-2-efficacy",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 24",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pacritinib, both doses",
+          "percent": 18
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 3
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "co-primary",
+      "analysisSet": "modified-intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Pacritinib (arms combined) was more effective than BAT for 35% or more SVR (27 patients [18%] vs 2 patients [3%]; P = .001) and had a nonsignificantly greater rate of 50% or more reduction in TSS (37 patients [25%] vs 10 patients [14%]; P = .08)."
+      },
+      "context": {
+        "text": "311 patients with myelofibrosis and platelet count 100 × 109/L or less were recruited for analysis."
+      }
+    },
+    {
+      "id": "mpn-persist2-tss50-24w",
+      "cohort": "mpn-persist-2-efficacy",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 24",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pacritinib, both doses",
+          "percent": 25
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 14
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "co-primary",
+      "analysisSet": "modified-intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Pacritinib (arms combined) was more effective than BAT for 35% or more SVR (27 patients [18%] vs 2 patients [3%]; P = .001) and had a nonsignificantly greater rate of 50% or more reduction in TSS (37 patients [25%] vs 10 patients [14%]; P = .08)."
+      }
+    },
+    {
+      "id": "mpn-persist2-bid-svr35-24w",
+      "cohort": "mpn-persist-2-efficacy",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 24, twice-daily arm",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pacritinib 200 mg twice daily",
+          "percent": 22
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 3
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Pacritinib twice daily led to significant improvements in both end points over BAT (≥35% SVR: 16 patients [22%] vs 2 patients [3%]; P = .001; ≥50% reduction in TSS: 24 patients [32%] vs 10 patients [14%]; P = .01)."
+      }
+    },
+    {
+      "id": "mpn-persist2-thrombocytopenia-grade3",
+      "cohort": "mpn-persist-2-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 thrombocytopenia",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Pacritinib 400 mg once daily",
+          "percent": 31
+        },
+        {
+          "group": "Pacritinib 200 mg twice daily",
+          "percent": 32
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 18
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "For pacritinib once daily, pacritinib twice daily, and BAT, the most common (>10%) grade 3 or 4 adverse events were thrombocytopenia (32 patients [31%], 34 patients [32%], 18 patients [18%]), and anemia (28 patients [27%], 23 patients [22%], 14 patients [14%])."
+      }
+    },
+    {
+      "id": "mpn-persist2-ae-discontinuation",
+      "cohort": "mpn-persist-2-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation owing to adverse events",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Pacritinib 400 mg once daily",
+          "percent": 14
+        },
+        {
+          "group": "Pacritinib 200 mg twice daily",
+          "percent": 9
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 4
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "In the pacritinib once daily, twice daily, and BAT arms, discontinuation owing to adverse events occurred in 15 patients (14%), 10 patients (9%), and 4 patients (4%)."
+      }
+    },
+    {
+      "id": "mpn-persist2-bid-tss50-24w",
+      "cohort": "mpn-persist-2-efficacy",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 24, twice-daily arm",
+      "population": "Myelofibrosis with platelets of 100 x 10^9 per litre or less",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Pacritinib 200 mg twice daily",
+          "percent": 32
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 14
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Pacritinib twice daily led to significant improvements in both end points over BAT (≥35% SVR: 16 patients [22%] vs 2 patients [3%]; P = .001; ≥50% reduction in TSS: 24 patients [32%] vs 10 patients [14%]; P = .01)."
+      }
+    }
+  ],
+  "26181658": [
+    {
+      "id": "mpn-jakarta-svr35-24w",
+      "cohort": "mpn-jakarta-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 24, confirmed 4 weeks later",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK2 inhibitor, platelets of 50 x 10^9 per litre or more",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Fedratinib 400 mg",
+          "percent": 36
+        },
+        {
+          "group": "Fedratinib 500 mg",
+          "percent": 40
+        },
+        {
+          "group": "Placebo",
+          "percent": 1
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The primary end point was achieved by 35 of 96 (36% [95% CI, 27%-46%]) and 39 of 97 (40% [95% CI, 30%-50%]) patients in the fedratinib 400-mg and 500-mg groups, vs 1 of 96 (1% [95% CI, 0%-3%]) in the placebo group (P < .001)."
+      }
+    },
+    {
+      "id": "mpn-jakarta-tss50-24w",
+      "cohort": "mpn-jakarta-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 24",
+      "population": "Intermediate-2 or high-risk myelofibrosis, no earlier JAK2 inhibitor, platelets of 50 x 10^9 per litre or more",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 24",
+      "groups": [
+        {
+          "group": "Fedratinib 400 mg",
+          "percent": 36
+        },
+        {
+          "group": "Fedratinib 500 mg",
+          "percent": 34
+        },
+        {
+          "group": "Placebo",
+          "percent": 7
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Symptom response rates at week 24 were 33 of 91 (36% [95% CI, 26%-46%]), 31 of 91 (34% [95% CI, 24%-44%]), and 6 of 85 (7% [95% CI, 2%-13%]) in the fedratinib 400-mg, 500-mg, and placebo groups, respectively (P < .001)."
+      }
+    }
+  ],
+  "32129512": [
+    {
+      "id": "mpn-jakarta2-svr35-itt",
+      "cohort": "mpn-jakarta2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at the end of cycle 6",
+      "population": "Myelofibrosis resistant to or intolerant of ruxolitinib",
+      "groupBasis": "single-group",
+      "assessment": "end of cycle 6",
+      "groups": [
+        {
+          "group": "Fedratinib",
+          "percent": 31
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "The SVRR was 31% in the ITT Population and 30% in the Stringent Criteria Cohort."
+      },
+      "context": {
+        "text": "The primary endpoint was spleen volume response rate (SVRR; ≥35% spleen volume decrease from baseline to end of cycle 6 [EOC6])."
+      }
+    },
+    {
+      "id": "mpn-jakarta2-tss50-itt",
+      "cohort": "mpn-jakarta2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at the end of cycle 6",
+      "population": "Myelofibrosis resistant to or intolerant of ruxolitinib",
+      "groupBasis": "single-group",
+      "assessment": "end of cycle 6",
+      "groups": [
+        {
+          "group": "Fedratinib",
+          "percent": 27
+        }
+      ],
+      "endpointType": "patient-reported",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Symptom response rate (≥50% reduction from baseline to EOC6 in total symptom score [TSS] on the modified Myelofibrosis Symptom Assessment Form [MFSAF]) was 27%."
+      }
+    },
+    {
+      "id": "mpn-jakarta2-anaemia-grade3",
+      "cohort": "mpn-jakarta2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 anaemia",
+      "population": "Myelofibrosis resistant to or intolerant of ruxolitinib",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Fedratinib",
+          "percent": 38
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 anemia and thrombocytopenia rates were 38% and 22%, respectively."
+      }
+    },
+    {
+      "id": "mpn-jakarta2-thrombocytopenia-grade3",
+      "cohort": "mpn-jakarta2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 thrombocytopenia",
+      "population": "Myelofibrosis resistant to or intolerant of ruxolitinib",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Fedratinib",
+          "percent": 22
+        }
+      ],
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 anemia and thrombocytopenia rates were 38% and 22%, respectively."
+      }
+    }
+  ],
+  "23216616": [
+    {
+      "id": "mpn-cytopv-primary-rate",
+      "cohort": "mpn-cyto-pv-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Death from cardiovascular causes or major thrombosis",
+      "population": "JAK2-positive polycythaemia vera treated with phlebotomy, hydroxyurea or both",
+      "groupBasis": "assigned-treatment",
+      "assessment": "median follow-up of 31 months",
+      "groups": [
+        {
+          "group": "Haematocrit target below 45%",
+          "percent": 2.7
+        },
+        {
+          "group": "Haematocrit target 45% to 50%",
+          "percent": 9.8
+        }
+      ],
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "text": "to receive either more intensive treatment (target hematocrit, <45%) (low-hematocrit group) or less intensive treatment (target hematocrit, 45 to 50%) (high-hematocrit group)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 31 months, the primary end point was recorded in 5 of 182 patients in the low-hematocrit group (2.7%) and 18 of 183 patients in the high-hematocrit group (9.8%) (hazard ratio in the high-hematocrit group, 3.91; 95% confidence interval [CI], 1.45 to 10.53; P=0.007)."
+      }
+    },
+    {
+      "id": "mpn-cytopv-primary-hr",
+      "cohort": "mpn-cyto-pv-itt",
+      "kind": "relative-effect",
+      "endpoint": "Death from cardiovascular causes or major thrombosis",
+      "population": "JAK2-positive polycythaemia vera treated with phlebotomy, hydroxyurea or both",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Haematocrit target 45% to 50%",
+      "referenceGroup": "Haematocrit target below 45%",
+      "estimate": 3.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.45,
+        "upper": 10.53
+      },
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "to receive either more intensive treatment (target hematocrit, <45%) (low-hematocrit group) or less intensive treatment (target hematocrit, 45 to 50%) (high-hematocrit group)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 31 months, the primary end point was recorded in 5 of 182 patients in the low-hematocrit group (2.7%) and 18 of 183 patients in the high-hematocrit group (9.8%) (hazard ratio in the high-hematocrit group, 3.91; 95% confidence interval [CI], 1.45 to 10.53; P=0.007)."
+      }
+    },
+    {
+      "id": "mpn-cytopv-superficial-hr",
+      "cohort": "mpn-cyto-pv-itt",
+      "kind": "relative-effect",
+      "endpoint": "Cardiovascular death, major thrombosis or superficial-vein thrombosis",
+      "population": "JAK2-positive polycythaemia vera treated with phlebotomy, hydroxyurea or both",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Haematocrit target 45% to 50%",
+      "referenceGroup": "Haematocrit target below 45%",
+      "estimate": 2.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.19,
+        "upper": 6.12
+      },
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "An intention-to-treat analysis was performed."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The primary end point plus superficial-vein thrombosis occurred in 4.4% of patients in the low-hematocrit group, as compared with 10.9% in the high-hematocrit group (hazard ratio, 2.69; 95% CI, 1.19 to 6.12; P=0.02)."
+      }
+    }
+  ],
+  "32014125": [
+    {
+      "id": "mpn-proud-chr-spleen-12m",
+      "cohort": "mpn-proud-pv-12m",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological response with normal spleen size at 12 months",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "12 months",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 21
+        },
+        {
+          "group": "Hydroxyurea",
+          "percent": 28
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "source": {
+        "section": "abstract",
+        "text": "In PROUD-PV, 26 (21%) of 122 patients in the ropeginterferon alfa-2b group and 34 (28%) of 123 patients in the standard therapy group met the composite primary endpoint of complete haematological response with normal spleen size."
+      }
+    },
+    {
+      "id": "mpn-continuation-chr-burden-36m",
+      "cohort": "mpn-continuation-pv",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological response with improved disease burden at 36 months",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "36 months",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 53
+        },
+        {
+          "group": "Hydroxyurea",
+          "percent": 38
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "hypothesisTest": {
+        "pValue": 0.044,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In CONTINUATION-PV, complete haematological response with improved disease burden was met in 50 (53%) of 95 patients in the ropeginterferon alfa-2b group versus 28 (38%) of 74 patients in the hydroxyurea group, p=0·044 at 36 months."
+      }
+    },
+    {
+      "id": "mpn-continuation-chr-36m",
+      "cohort": "mpn-continuation-pv",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological response without the spleen criterion at 36 months",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "36 months",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 71
+        },
+        {
+          "group": "Hydroxyurea",
+          "percent": 51
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysisSet": "per-protocol",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Complete haematological response without the spleen criterion in the ropeginterferon alfa-2b group versus standard therapy group were: 53 (43%) of 123 patients versus 57 (46%) of 125 patients, p=0·63 at 12 months (PROUD-PV), and 67 (71%) of 95 patients versus 38 (51%) of 74 patients, p=0·012 at 36 months (CONTINUATION-PV)."
+      }
+    },
+    {
+      "id": "mpn-proud-chr-12m",
+      "cohort": "mpn-proud-pv-12m",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological response without the spleen criterion at 12 months",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "12 months",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 43
+        },
+        {
+          "group": "Hydroxyurea",
+          "percent": 46
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysisSet": "per-protocol",
+      "hypothesisTest": {
+        "pValue": 0.63,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Complete haematological response without the spleen criterion in the ropeginterferon alfa-2b group versus standard therapy group were: 53 (43%) of 123 patients versus 57 (46%) of 125 patients, p=0·63 at 12 months (PROUD-PV), and 67 (71%) of 95 patients versus 38 (51%) of 74 patients, p=0·012 at 36 months (CONTINUATION-PV)."
+      }
+    }
+  ],
+  "35210530": [
+    {
+      "id": "mpn-continuation-chr-60m",
+      "cohort": "mpn-continuation-pv",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological response at 60 months",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "60 months",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 55.8
+        },
+        {
+          "group": "Hydroxyurea then best available treatment",
+          "percent": 44.0
+        }
+      ],
+      "endpointType": "surrogate",
+      "hypothesisTest": {
+        "pValue": 0.0974,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "After 5 years’ treatment, 53/95 patients (55.8%) in the ropeginterferon alfa-2b arm and 33/75 (44.0%) in the control arm achieved complete hematologic response (CHR) according to modified European LeukemiaNet (ELN) criteria [ 9 ] (RR: 1.30 [95% CI: 0.95 to 1.77]; p = 0.0974; discontinued patients were considered non-responders).",
+        "location": "Letter text, five-year results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061291/"
+      }
+    },
+    {
+      "id": "mpn-continuation-molecular-60m",
+      "cohort": "mpn-continuation-pv",
+      "kind": "reported-percentage",
+      "endpoint": "Molecular response by European LeukemiaNet criteria at 5 years",
+      "population": "Early-stage polycythaemia vera: no earlier cytoreduction or less than 3 years of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "5 years",
+      "groups": [
+        {
+          "group": "Ropeginterferon alfa-2b",
+          "percent": 69.1
+        },
+        {
+          "group": "Hydroxyurea then best available treatment",
+          "percent": 21.6
+        }
+      ],
+      "endpointType": "biomarker",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The molecular response rate at 5 years according to ELN criteria [ 9 ] was significantly higher in the ropeginterferon alfa-2b arm than in the control arm (65/94 [69.1%] versus 16/74 [21.6%], respectively; RR: 3.04 [95% CI: 1.96–4.71]; p < 0.0001).",
+        "location": "Letter text, five-year results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061291/"
+      }
+    }
+  ],
+  "25629741": [
+    {
+      "id": "mpn-response-composite-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Haematocrit control and at least 35% spleen volume reduction at week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 21
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 1
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The primary end point was achieved in 21% of the patients in the ruxolitinib group versus 1% of those in the standard-therapy group (P<0.001)."
+      }
+    },
+    {
+      "id": "mpn-response-hct-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Haematocrit control at week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 60
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 20
+        }
+      ],
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "Hematocrit control was achieved in 60% of patients receiving ruxolitinib and 20% of those receiving standard therapy; 38% and 1% of patients in the two groups, respectively, had at least a 35% reduction in spleen volume."
+      },
+      "context": {
+        "text": "The primary end point was both hematocrit control through week 32 and at least a 35% reduction in spleen volume at week 32"
+      }
+    },
+    {
+      "id": "mpn-response-tss50-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "At least 50% reduction in total symptom score at week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 49
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 5
+        }
+      ],
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "abstract",
+        "text": "A complete hematologic remission was achieved in 24% of patients in the ruxolitinib group and 9% of those in the standard-therapy group (P=0.003); 49% versus 5% had at least a 50% reduction in the total symptom score at week 32."
+      }
+    },
+    {
+      "id": "mpn-response-zoster-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Herpes zoster infection",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 6
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 0
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Herpes zoster infection was reported in 6% of patients in the ruxolitinib group and 0% of those in the standard-therapy group (grade 1 or 2 in all cases)."
+      }
+    },
+    {
+      "id": "mpn-response-svr35-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Spleen volume reduction of at least 35% at week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 38
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 1
+        }
+      ],
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "Hematocrit control was achieved in 60% of patients receiving ruxolitinib and 20% of those receiving standard therapy; 38% and 1% of patients in the two groups, respectively, had at least a 35% reduction in spleen volume."
+      }
+    },
+    {
+      "id": "mpn-response-chr-32w",
+      "cohort": "mpn-response-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Complete haematological remission at week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 24
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 9
+        }
+      ],
+      "endpointType": "surrogate",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A complete hematologic remission was achieved in 24% of patients in the ruxolitinib group and 9% of those in the standard-therapy group (P=0.003); 49% versus 5% had at least a 50% reduction in the total symptom score at week 32."
+      }
+    }
+  ],
+  "31982039": [
+    {
+      "id": "mpn-response-os-5y",
+      "cohort": "mpn-response-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 5 years",
+      "population": "Phlebotomy-dependent polycythaemia vera with splenomegaly, inadequate response to or intolerance of hydroxyurea",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 91.9,
+          "confidenceInterval": {
+            "lower": 84.4,
+            "upper": 95.9
+          }
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 91.0,
+          "confidenceInterval": {
+            "lower": 82.8,
+            "upper": 95.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat analysis not accounting for crossover, the probability of survival at 5 years was 91·9% (84·4-95·9) with ruxolitinib therapy and 91·0% (82·8-95·4) with best available therapy."
+      }
+    }
+  ],
+  "27916398": [
+    {
+      "id": "mpn-response2-hct-28w",
+      "cohort": "mpn-response-2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Haematocrit control at week 28",
+      "population": "Hydroxyurea-resistant or intolerant polycythaemia vera without palpable splenomegaly",
+      "groupBasis": "assigned-treatment",
+      "assessment": "week 28",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 62
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 19
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "text": "The primary endpoint was the proportion of patients achieving haematocrit control at week 28."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Haematocrit control was achieved in 46 (62%) of 74 ruxolitinib-treated patients versus 14 (19%) of 75 patients who received best available therapy (odds ratio 7·28 [95% CI 3·43-15·45]; p<0·0001)."
+      }
+    }
+  ],
+  "35597252": [
+    {
+      "id": "mpn-response2-os-5y",
+      "cohort": "mpn-response-2-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 5 years",
+      "population": "Hydroxyurea-resistant or intolerant polycythaemia vera without palpable splenomegaly",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "context": {
+        "text": "Analyses were based on the intention-to-treat principle."
+      },
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 96,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 87,
+            "upper": 99
+          }
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 91,
+          "confidenceInterval": {
+            "lower": 80,
+            "upper": 96
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "5-year overall survival was 96% (95% CI 87-99) in the ruxolitinib group and 91% (80-96) in the best available therapy group."
+      }
+    }
+  ],
+  "37126762": [
+    {
+      "id": "mpn-majic-cr-1y",
+      "cohort": "mpn-majic-pv-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response within 1 year",
+      "population": "Polycythaemia vera resistant to or intolerant of hydroxycarbamide",
+      "groupBasis": "assigned-treatment",
+      "assessment": "within 1 year",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 43
+        },
+        {
+          "group": "Best available therapy",
+          "percent": 26
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "CR was achieved in 40 (43%) patients on ruxolitinib versus 23 (26%) on BAT (odds ratio, 2.12; 90% CI, 1.25 to 3.60; P = .02)."
+      }
+    },
+    {
+      "id": "mpn-majic-efs",
+      "cohort": "mpn-majic-pv-itt",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival: major thrombosis, haemorrhage, transformation and death",
+      "population": "Polycythaemia vera resistant to or intolerant of hydroxycarbamide",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Best available therapy",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.94
+      },
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "EFS (major thrombosis, hemorrhage, transformation, and death) was superior for patients attaining CR within 1 year (HR, 0.41; 95% CI, 0.21 to 0.78; P = .01); and those on ruxolitinib (HR, 0.58; 95% CI, 0.35 to 0.94; P = .03)."
+      }
+    },
+    {
+      "id": "mpn-majic-cr-duration",
+      "cohort": "mpn-majic-pv-itt",
+      "kind": "relative-effect",
+      "endpoint": "Duration of complete response",
+      "population": "Polycythaemia vera resistant to or intolerant of hydroxycarbamide",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Best available therapy",
+      "estimate": 0.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.61
+      },
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Duration of CR was superior for ruxolitinib (hazard ratio [HR], 0.38; 95% CI, 0.24 to 0.61; P < .001)."
+      }
+    }
+  ],
+  "42868322": [
+    {
+      "id": "mpn-verify-response-20-32w",
+      "cohort": "mpn-verify-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical response: no phlebotomy eligibility, weeks 20 to 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with poorly controlled haematocrit",
+      "groupBasis": "assigned-treatment",
+      "assessment": "weeks 20 to 32",
+      "groups": [
+        {
+          "group": "Rusfertide",
+          "percent": 77
+        },
+        {
+          "group": "Placebo",
+          "percent": 33
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "text": "The primary efficacy end point was clinical response (absence of phlebotomy eligibility; weeks 20-32)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Significantly more patients (n = 113, 77%) achieved a clinical response with rusfertide versus placebo (n = 48; 33%; P < .0001)."
+      }
+    },
+    {
+      "id": "mpn-verify-phlebotomies-32w",
+      "cohort": "mpn-verify-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Number of phlebotomies to week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with poorly controlled haematocrit",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "measure": "Mean number of phlebotomies",
+      "timepoint": "to week 32",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "text": "Key secondary end points (baseline to week 32) included mean number of phlebotomies, proportion of patients who maintained hematocrit <45%"
+      },
+      "groups": [
+        {
+          "group": "Rusfertide",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.5,
+            "spread": {
+              "type": "sd",
+              "value": 1.2
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 1.8,
+            "spread": {
+              "type": "sd",
+              "value": 1.5
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Compared with placebo, rusfertide reduced mean ± standard deviation number of phlebotomies (0.5 ± 1.2 v 1.8 ± 1.5; P < .0001)"
+      }
+    },
+    {
+      "id": "mpn-verify-hct-below45-32w",
+      "cohort": "mpn-verify-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Haematocrit maintained below 45% to week 32",
+      "population": "Phlebotomy-dependent polycythaemia vera with poorly controlled haematocrit",
+      "groupBasis": "assigned-treatment",
+      "assessment": "to week 32",
+      "groups": [
+        {
+          "group": "Rusfertide",
+          "percent": 63
+        },
+        {
+          "group": "Placebo",
+          "percent": 14
+        }
+      ],
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "text": "Key secondary end points (baseline to week 32) included mean number of phlebotomies, proportion of patients who maintained hematocrit <45%"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "and was superior in maintaining hematocrit <45% (n = 92 [63%] v n = 21 [14%]; P < .0001)."
+      }
+    }
+  ]
+}

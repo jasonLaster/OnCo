@@ -94,16 +94,27 @@ describe("Real-world clinical questions", () => {
     const g = argumentGraph();
     const p = realWorldCases[0].claims[0];
     const c = [...g.claims.values()].find(c => matchesClaim(g, c, p))!;
-    const line = (result: string) => ({ ...c.evidence[0], result });
-    const stale = { ...c, evidence: [...c.evidence, line("brt-fast-5y")] };
+    const line = (result: string, note: Partial<(typeof c.evidence)[number]> = {}) =>
+      ({ ...c.evidence[0], overlapNote: undefined, applicability: {}, ...note, result });
+    const head = line("brt-fast-10y");
+    const stale = line("brt-fast-5y");
     expect(g.supersededBy("brt-fast-5y")).toBe("brt-fast-10y");
-    expect(matchesClaim(g, stale, p)).toBe(false);
-    expect(matchesClaim(g, { ...stale, evidence: [...stale.evidence, line("brt-fast-10y")] }, p)).toBe(true);
+    const holds = (...extra: (typeof c.evidence)) => matchesClaim(g, { ...c, evidence: [...c.evidence, ...extra] }, p);
+    expect(holds(stale)).toBe(false);
+    expect(holds(stale, head)).toBe(false);
+    expect(holds(line("brt-fast-5y", { overlapNote: "Earlier report of the same trial." }))).toBe(false);
+    expect(holds(line("brt-fast-5y", { overlapNote: "Earlier report of the same trial." }), head)).toBe(true);
+    expect(holds(line("brt-fast-5y", { applicability: { superseded: "Replaced by the ten-year report." } }), head)).toBe(true);
+    // CALGB-9343 is pinned to the hormone receptor: a claim that stops naming it no longer answers.
     const calgb = realWorldCases.flatMap(q => q.claims).find(x => x.label.endsWith("comparison 23690420"))!;
     const found = [...g.claims.values()].find(c => matchesClaim(g, c, calgb))!;
     expect(found.id).toBe("brt-calgb");
-    expect(matchesClaim(g, found, { ...calgb, stratumWithin: ["hr-positive-her2-negative"] })).toBe(false);
-    expect(matchesClaim(g, found, { ...calgb, stratumWithin: undefined })).toBe(false);
+    expect(calgb.stratum).toBe("hormoneReceptor");
+    expect(matchesClaim(g, { ...found, situation: { ...found.situation, hormoneReceptor: undefined } }, calgb)).toBe(false);
+    const wide = { ...calgb, stratum: "receptorStatus" as const };
+    expect(matchesClaim(g, found, { ...wide, stratumWithin: ["hr-positive-her2-negative", "her2-positive"] })).toBe(true);
+    expect(matchesClaim(g, found, { ...wide, stratumWithin: ["hr-positive-her2-negative"] })).toBe(false);
+    expect(matchesClaim(g, found, wide)).toBe(false);
   });
 
   it("returns parseable JSON and a failing strict exit while any gap remains", () => {

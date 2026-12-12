@@ -3,11 +3,14 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, evidenceEligibility, optionSituations, type EvaluationContext } from "./decision";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
+import { agents } from "@/data/interactions";
+import { STRATEGY_COMPONENTS_LITE } from "@/components/ReasoningWorkbenchSafety";
 import {
-  ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, FLUOROPYRIMIDINES, HER2_DIRECTED, ILD_LABELLED,
-  isIntensiveRegimen, optionDrugs, readDimensions, REGIMEN_COMPONENTS, SAFETY_DIMENSIONS, unreadFactsFor,
+  ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS,
+  CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HER2_DIRECTED, ILD_LABELLED, isIntensiveRegimen, optionDrugs, QT_MONITORED, QT_PROLONGING,
+  QT_START_THRESHOLD, readDimensions, REGIMEN_COMPONENTS, SAFETY_DIMENSIONS, unreadFactsFor,
 } from "./patient-safety";
-import { interventionDrugs } from "./intervention";
+import { interventionDrugs, STRATEGY_COMPONENTS } from "./intervention";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
 import { compareOptionsForBoard, tumorBoard, validateTrajectory } from "./tumor-board";
@@ -789,3 +792,112 @@ describe("regimens, classes and labels (Wave 14A)", () => {
 const rowOf = (m: string, p: Situation, id: string) => evaluateDecision(g, model(m), p).find(o => o.id === id)!;
 const specificDetails = (m: string, p: Situation, id: string, atoms: NonNullable<EvaluationContext["atoms"]>) =>
   validatePlan(g, model(m), p, [id], [], { atoms }).issues.filter(x => x.kind === "contraindication" || x.kind === "safety-warning").map(x => x.detail);
+
+/*
+ * Wave 15A. The QT and CYP3A4 gates read the interaction table instead of shorter lists of their own, the hepatitis B
+ * gates cover every drug whose label names reactivation and, by the ASCO opinion, any systemic therapy, the plasma
+ * tissue reflex covers colorectal RAS, BRAF and mismatch repair and FLT3 in AML, and a strategy that names its drugs
+ * (BrECADD, BEACOPP, ABVD, cabozantinib or vandetanib) shows them to the gates.
+ */
+describe("interaction table, hepatitis B, plasma reflex and strategies (Wave 15A)", () => {
+  const find = (option: string) => {
+    for (const m of decisionModels) {
+      const o = m.options.find(x => x.id === option);
+      if (o) return { m, o, patient: optionSituations(o)[0] };
+    }
+    throw new Error(`no option ${option}`);
+  };
+  const alerts = (option: string, fact: Record<string, string[]>) => {
+    const { m, patient } = find(option);
+    return contraindicationAlertsFor(g, m, P({ ...patient, ...fact })).filter(a => a.option === option);
+  };
+
+  it("derives the QT and CYP3A4 drug lists from the interaction table, keeping each direction a label gives", () => {
+    for (const a of agents) {
+      expect(QT_PROLONGING.includes(a.id), a.id).toBe(!!a.props.qt);
+      if (a.props.cyp3a4Substrate) {
+        expect(CYP3A4_SUBSTRATES, a.id).toContain(a.id);
+        expect(CYP3A4_INHIBITOR_TARGETS, a.id).toContain(a.id);
+        expect(CYP3A4_INDUCER_TARGETS, a.id).toContain(a.id);
+      }
+    }
+    for (const inducerOnly of ["vandetanib", "fruquintinib"]) {
+      expect(CYP3A4_INDUCER_TARGETS).toContain(inducerOnly);
+      expect(CYP3A4_INHIBITOR_TARGETS).not.toContain(inducerOnly);
+    }
+    for (const d of QT_START_THRESHOLD) expect(QT_MONITORED).not.toContain(d);
+    // Drugs gated before the table held them stay gated.
+    expect(QT_PROLONGING).toEqual(expect.arrayContaining(["arsenic-trioxide", "mobocertinib"]));
+    expect(CYP3A4_SUBSTRATES).toContain("futibatinib");
+  });
+
+  it("carries the table's label guidance and source into the alert", () => {
+    const [a] = alerts("opt-mnsclc-osimertinib", { cyp3a4Comedication: ["strong-inducer"] }).filter(x => x.gate === "drug-interaction-cyp3a4");
+    expect(a.detail).toMatch(/160 mg/);
+    expect(a.detail).toMatch(/dailymed/);
+  });
+
+  it("sees vandetanib in the cabozantinib-or-vandetanib strategy, and warns rather than holds because cabozantinib may be given", () => {
+    const option = "thy-cabozantinib-or-vandetanib";
+    expect(optionDrugs(find(option).o)).toEqual(expect.arrayContaining(["cabozantinib", "vandetanib"]));
+    const qt = alerts(option, { baselineQtc: ["qtc-over-480"] }).find(x => x.gate === "qt-prolongation")!;
+    expect(qt.drugs).toEqual(["vandetanib"]);
+    expect(qt.severity).toBe("warning");
+    expect(qt.detail).toMatch(/cabozantinib in place of vandetanib/);
+    expect(qt.detail).toMatch(/450 ms/);
+    expect(alerts(option, { cyp3a4Comedication: ["strong-inducer"] }).find(x => x.gate === "drug-interaction-cyp3a4")?.drugs.sort()).toEqual(["cabozantinib", "vandetanib"]);
+    expect(alerts(option, { cyp3a4Comedication: ["strong-inhibitor"] }).find(x => x.gate === "drug-interaction-cyp3a4")?.drugs).toEqual(["cabozantinib"]);
+  });
+
+  it("shows the gates the drugs of BrECADD, escalated BEACOPP and ABVD", () => {
+    for (const option of ["chl-brecadd", "chl-beacopp", "chl-short-combined"]) {
+      const drugs = optionDrugs(find(option).o);
+      expect(drugs, option).toContain("doxorubicin");
+      expect(alerts(option, { cardiacFunction: ["lvef-reduced"] }).find(x => x.gate === "cardiac-lvef")?.severity, option).toBe("hold");
+      expect(isIntensiveRegimen(drugs), option).toBe(true);
+    }
+    expect(optionDrugs(find("chl-brecadd").o)).toContain("brentuximab-vedotin");
+    expect(optionDrugs(find("chl-beacopp").o)).toContain("vincristine");
+    expect(alerts("chl-beacopp", { baselineNeuropathy: ["grade-2-or-higher"] }).find(x => x.gate === "neuropathy")?.drugs).toEqual(["vincristine"]);
+  });
+
+  it("lists each strategy's drugs as corpus drugs, word for word in the browser mirror", () => {
+    const corpus = graph();
+    expect(STRATEGY_COMPONENTS_LITE).toEqual(STRATEGY_COMPONENTS);
+    for (const [s, parts] of Object.entries(STRATEGY_COMPONENTS)) for (const d of parts) expect(corpus.get(d)?.kind, `${s}: ${d}`).toBe("drug");
+    expect(STRATEGY_COMPONENTS["two-cycles-abvd"]).toEqual(["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"]);
+  });
+
+  it("alerts on hepatitis B reactivation for every serology the labels and the ASCO opinion name", () => {
+    for (const option of ["dlbcl-axi-cel-second-line", "dlbcl-epcoritamab-third-line", "cll-acalabrutinib-alone", "mm-d-rd", "hcc-atezo-bev", "hcc-lenvatinib"]) {
+      for (const value of ["hbsag-positive", "resolved-anti-hbc-positive"]) {
+        const hbv = alerts(option, { hbvStatus: [value] }).filter(x => x.gate === "hbv-reactivation");
+        expect(hbv, `${option} ${value}`).toHaveLength(1);
+        expect(hbv[0].severity, `${option} ${value}`).toBe("warning");
+      }
+      for (const value of ["not-infected", "on-antiviral-prophylaxis"]) {
+        expect(alerts(option, { hbvStatus: [value] }).filter(x => x.gate === "hbv-reactivation"), `${option} ${value}`).toEqual([]);
+      }
+    }
+    expect(alerts("dlbcl-axi-cel-second-line", { hbvStatus: ["resolved-anti-hbc-positive"] }).find(x => x.gate === "hbv-reactivation")?.basis).toMatch(/CAR T-cell/);
+    expect(alerts("hcc-lenvatinib", { hbvStatus: ["resolved-anti-hbc-positive"] }).find(x => x.gate === "hbv-reactivation")?.basis).toMatch(/alanine aminotransferase/);
+    expect(alerts("hcc-lenvatinib", { hbvStatus: ["hbsag-positive"] }).find(x => x.gate === "hbv-reactivation")?.basis).toMatch(/prophylaxis/);
+    // Hormonal treatment alone is not a reactivation risk; an anti-CD20 antibody keeps its hold.
+    expect(alerts("bsurv-tamoxifen", { hbvStatus: ["hbsag-positive"] }).filter(x => x.gate === "hbv-reactivation")).toEqual([]);
+    expect(alerts("dlbcl-r-chop", { hbvStatus: ["resolved-anti-hbc-positive"] }).filter(x => x.gate === "hbv-reactivation").map(x => [x.severity, x.drugs])).toEqual([["hold", ["rituximab"]]]);
+  });
+
+  it("asks for tissue behind a plasma-negative RAS, BRAF, mismatch repair or FLT3 result, and not behind a tissue result", () => {
+    const plasma = { specimenSource: ["plasma-ctdna-negative-tissue-untested"] };
+    for (const [option, dimension] of [["mcrc-panitumumab", "rasStatus"], ["mcrc-panitumumab", "brafStatus"], ["mcrc-panitumumab", "mismatchRepair"], ["aml-venetoclax-azacitidine-fit", "flt3Status"]] as const) {
+      const reflex = alerts(option, plasma).filter(a => a.gate === "plasma-ctdna-negative" && a.detail.includes(dimension));
+      expect(reflex, `${option} ${dimension}`).toHaveLength(1);
+      expect(reflex[0].basis).toMatch(/tissue/);
+      expect(alerts(option, { specimenSource: ["tissue"] }).filter(a => a.gate === "plasma-ctdna-negative"), option).toEqual([]);
+    }
+    expect(alerts("aml-venetoclax-azacitidine-fit", plasma).find(a => a.detail.includes("flt3Status"))?.detail).toMatch(/bone marrow or blood/);
+    // The measured plasmaDriver atom still withdraws only the driver dimensions.
+    const crc = find("mcrc-panitumumab").patient;
+    expect(assayResolvedPatient(crc, { plasmaDriver: "negative", tissueDriver: "untested" }).patient.rasStatus).toEqual(["wild-type"]);
+  });
+});

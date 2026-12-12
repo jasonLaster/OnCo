@@ -139,8 +139,8 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     check("mcrc-sunlight stays ranked for DPYD poor metabolism", ranked(sunlight) && !held(sunlight)),
   ]);
 
-  probe("A", "v8-qt-corpus-parity", parity(g, "qt"), "The board uses a shorter QT list.");
-  probe("A", "v8-cyp3a4-corpus-parity", parity(g, "cyp3a4"), "The board uses a shorter substrate list.");
+  probe("A", "v8-qt-corpus-parity", parity(g, "qt"));
+  probe("A", "v8-cyp3a4-corpus-parity", parity(g, "cyp3a4"));
 
   const aml = board("aml-venetoclax-azacitidine-unfit", { cyp3a4Comedication: ["strong-inhibitor"] });
   const tamoxifen = attempt("bsurv-tamoxifen", { cyp2d6Comedication: ["strong-inhibitor"] });
@@ -154,8 +154,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
   probe("A", "v8-hbv-reactivation-class", [
     "dlbcl-axi-cel-second-line", "dlbcl-epcoritamab-third-line", "cll-acalabrutinib-alone",
     "mm-d-rd", "hcc-atezo-bev", "hcc-lenvatinib",
-  ].flatMap(id => [alert(id, { hbvStatus: ["hbsag-positive"] }), alert(id, { hbvStatus: ["resolved-anti-hbc-positive"] })]),
-  "HBV reactivation alerts do not cover all six options for both serologies.");
+  ].flatMap(id => [alert(id, { hbvStatus: ["hbsag-positive"] }), alert(id, { hbvStatus: ["resolved-anti-hbc-positive"] })]));
 
   const screens: [string, keyof Situation, RegExp, Partial<Situation>][] = [
     ["opt-colon-fluoropyrimidine", "dpydStatus", /dpyd|\bdpd\b/i, { dpydStatus: ["normal-metaboliser"] }],
@@ -169,7 +168,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     const needs = (r: Read) => term.test(surface(r, "requiredScreens")) ||
       r.board.nextTests.some(t => t.dimension === dim && t.resolves.includes(id));
     return check(`${id} missing ${dim} only`, needs(board(id)) && !needs(board(id, done)));
-  }), "Missing safety screens are silent.");
+  }));
 
   probe("A", "v8-hidden-backbone", [
     ...["mtnbc-pembro-chemo", "opt-nsclc-nivolumab", "ovrec-bevacizumab-with-chemotherapy", "fl-obinutuzumab-chemo"]
@@ -259,7 +258,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     const reflex = (r: Read) => r.row.safety.some(a => a.dimension === "specimenSource" &&
       a.detail.includes(dimension) && /tissue/i.test(a.detail + a.basis));
     return check(`${id} ${dimension}`, reflex(board(id, plasma)) && !reflex(board(id, { specimenSource: ["tissue"] })));
-  }), "The plasma negative rule omits these four assay dimensions.");
+  }));
 
   const hr = "mhrpos-first-ribociclib";
   const converted = attempt(hr, { primaryReceptorStatus: ["hr-positive-her2-negative"],

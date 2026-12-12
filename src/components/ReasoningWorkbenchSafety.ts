@@ -33,6 +33,16 @@ export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly str
   "cpx-351": ["daunorubicin", "cytarabine"],
 };
 
+/** intervention.ts `STRATEGY_COMPONENTS`: the drugs a strategy that names them gives, by its id. */
+export const STRATEGY_COMPONENTS_LITE: { readonly [strategy: string]: readonly string[] } = {
+  "physician-choice-cabozantinib-or-vandetanib": ["cabozantinib", "vandetanib"],
+  "pet-guided-brecadd": ["brentuximab-vedotin", "etoposide", "cyclophosphamide", "doxorubicin", "dacarbazine", "dexamethasone"],
+  "pet-guided-escalated-beacopp": ["bleomycin", "etoposide", "doxorubicin", "cyclophosphamide", "vincristine", "procarbazine", "prednisone"],
+  "switch-to-escalated-beacopp": ["bleomycin", "etoposide", "doxorubicin", "cyclophosphamide", "vincristine", "procarbazine", "prednisone"],
+  "two-cycles-abvd": ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"],
+  "four-cycles-abvd": ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"],
+};
+
 /** patient-safety.ts `CHECKPOINT_INHIBITORS`, `ANTHRACYCLINES`, `HER2_DIRECTED`, `NEUROTOXIC`, `ILD_HIGH_RISK_ADCS`, `ILD_LABELLED`. */
 export const DRUG_LISTS_LITE = {
   checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab"],
@@ -138,10 +148,14 @@ export type SafetyOptionLite = { id: string; intervention: readonly string[]; br
 type Lite = Parameters<typeof evaluateEligibilityLite>[0][number];
 type Patient = Lite;
 
-/** An option's corpus drugs from its intervention keys (`interventionKey`), with every regimen id expanded. */
+/**
+ * An option's corpus drugs from its intervention keys (`interventionKey`), with every regimen id expanded and the drugs
+ * of every strategy that names them (`strategy:<id>`, `STRATEGY_COMPONENTS_LITE`) added after the drugs.
+ */
 export function optionDrugsLite(intervention: readonly string[]): string[] {
   const drugs = intervention.filter((k) => !k.includes(":")).map((k) => k.replace(/\(.*\)$/, ""));
-  return [...new Set(drugs.flatMap((d) => [d, ...(REGIMEN_COMPONENTS_LITE[d] ?? [])]))];
+  const strategies = intervention.filter((k) => k.startsWith("strategy:")).flatMap((k) => STRATEGY_COMPONENTS_LITE[k.slice("strategy:".length).replace(/\(.*\)$/, "")] ?? []);
+  return [...new Set([...drugs, ...strategies].flatMap((d) => [d, ...(REGIMEN_COMPONENTS_LITE[d] ?? [])]))];
 }
 
 /** Whether these branches (and the model's situation, when given) are written on a dimension, implications included. */

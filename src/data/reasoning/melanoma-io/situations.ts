@@ -1,15 +1,22 @@
 import type { Situation } from "@/lib/reasoning/situation";
 
 /**
- * The people this slice speaks for: cutaneous melanoma (or melanoma of unknown primary), either stage III with
- * clinically detectable nodes that can be removed, or unresectable stage III or stage IV disease before any treatment
- * for advanced melanoma. `phase` marks where the decision sits: before surgery, after it, or first or later line.
+ * Stage IIB or IIC after surgery is restricted to cutaneous melanoma. The stage III and IV options also cover
+ * melanoma of unknown primary. `phase` separates treatment before surgery, after it and for advanced disease.
  *
  * The neoadjuvant trials and the adjuvant trials enrolled different people. NADINA and S1801 required nodes found
  * clinically; KEYNOTE-054, CheckMate 238 and COMBI-AD also admitted nodes found only in a sentinel biopsy, and they
  * randomized after surgery. The dimensions keep both differences visible.
  */
 const PRIMARY: Situation["melanomaPrimary"] = ["cutaneous", "unknown-primary"];
+
+/** The stage vocabulary has a single II band. The aid explicitly asks for completely resected IIB or IIC. */
+export const MEL_II_RESECTED: Situation = {
+  cancer: "melanoma",
+  clinicalStage: ["II"],
+  melanomaPrimary: ["cutaneous"],
+  phase: ["adjuvant-after-primary-surgery"],
+};
 
 /** Macroscopic, resectable stage III before surgery: the decision between neoadjuvant and adjuvant treatment. */
 export const MEL_III_MACRO: Situation = {

@@ -3,6 +3,7 @@ import {
   MEL_ADVANCED_FIRST,
   MEL_ADVANCED_FIRST_BRAF,
   MEL_ADVANCED_LATER_BRAF,
+  MEL_II_RESECTED,
   MEL_III_MACRO,
   MEL_III_RESECTED,
   MEL_III_RESECTED_BRAF,
@@ -11,7 +12,7 @@ import {
 /**
  * Two structured decisions. The first is treatment around surgery for resectable stage III melanoma, where the
  * neoadjuvant options apply only to nodes found clinically and adjuvant dabrafenib plus trametinib only to BRAF
- * V600-mutant disease. The second is treatment for advanced melanoma, where DREAMseq's order is written out: each
+ * V600-mutant disease. The second separates resected stage IIB/IIC from advanced melanoma. In DREAMseq's sequence each
  * first treatment conflicts with the others, and each second treatment requires the drugs of the opposite first one.
  */
 export const decisions: DecisionModelInput[] = [
@@ -96,9 +97,36 @@ export const decisions: DecisionModelInput[] = [
   },
   {
     id: "melanoma-io-decision",
-    title: "First and second treatment for unresectable or metastatic melanoma, including the order of immunotherapy and BRAF/MEK inhibitors",
-    situation: { cancer: "melanoma", clinicalStage: ["III", "IV"] },
+    title: "Treatment after surgery for stage IIB or IIC melanoma and treatment order for advanced melanoma",
+    situation: { cancer: "melanoma", clinicalStage: ["II", "III", "IV"] },
     options: [
+      {
+        id: "opt-mel-ii-pembrolizumab",
+        label: "Pembrolizumab after surgery for stage IIB or IIC skin melanoma (KEYNOTE-716)",
+        appliesTo: MEL_II_RESECTED,
+        intervention: ["pembrolizumab"],
+        argumentsFor: [
+          { claim: "melanoma-kn716-rfs", summary: "Pembrolizumab lowered the risk of the melanoma coming back or of death compared with placebo." },
+        ],
+        argumentsAgainst: [
+          { claim: "melanoma-kn716-safety", summary: "Severe side effects were more common and more people stopped treatment because of side effects." },
+          { claim: "mel-ii-survival-limit", summary: "At the time of the guideline review, neither trial had reported whether treatment helped people live longer overall." },
+        ],
+        conflictsWith: ["opt-mel-ii-nivolumab"],
+      },
+      {
+        id: "opt-mel-ii-nivolumab",
+        label: "Nivolumab after surgery for stage IIB or IIC skin melanoma (CheckMate 76K)",
+        appliesTo: MEL_II_RESECTED,
+        intervention: ["nivolumab"],
+        argumentsFor: [
+          { claim: "mel-ii-nivolumab-guidance", summary: "The European Society for Medical Oncology (ESMO) reports a lower risk of the melanoma coming back or of death with nivolumab than with placebo." },
+        ],
+        argumentsAgainst: [
+          { claim: "mel-ii-survival-limit", summary: "At the time of the guideline review, neither trial had reported whether treatment helped people live longer overall." },
+        ],
+        conflictsWith: ["opt-mel-ii-pembrolizumab"],
+      },
       {
         id: "opt-mel-first-nivo-ipi",
         label: "Nivolumab plus ipilimumab first",

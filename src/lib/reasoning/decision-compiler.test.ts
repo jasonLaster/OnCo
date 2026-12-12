@@ -11,6 +11,7 @@ import {
 } from "./decision-compiler";
 import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
 import { DIMENSIONS } from "./situation";
+import { TOOL_ADAPTERS } from "./tool-differential";
 
 /**
  * The decision compiler (decision-compiler.ts) is held to three promises.
@@ -99,26 +100,26 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers thirty-eight compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers forty-one compiled aids beside the nine hand-written ones, each at its own route", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
+      "all-treatment-decision", "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gastric-gej-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision",
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision",
-      "myeloma-treatment-decision", "neuroendocrine-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pleural-mesothelioma-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "sclc-treatment-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(47);
-    // - nsclc-stage3-decision: ALK option arguments added in Wave 14E; queued for /tools/ compilation in Wave 15.
-    // - pleural-mesothelioma-decision, all-treatment-decision: added in Wave 14; queued for /tools/ compilation in Wave 15.
-    const notYet = [
-      "nsclc-stage3-decision",
-      "pleural-mesothelioma-decision",
-      "all-treatment-decision",
-    ];
-    expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
-    for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);
+    expect(DECISION_TOOLS).toHaveLength(50);
+    // A count alone could hide a missing model. The classic colorectal aid maps to different models by answer.
+    const covered = new Set(COMPILED_MODEL_IDS);
+    for (const t of CLASSIC_DECISION_TOOLS) {
+      for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
+    }
+    // The two new Wave 15 slices (GIST and MPN) are queued for /tools/ compilation in Wave 16.
+    const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
+    expect(notYet).toEqual(["gist-treatment-decision", "mpn-treatment-decision"]);
+    expect(covered.size).toBe(50);
     for (const id of COMPILED_MODEL_IDS) {
       const t = toolById(id)!;
       expect(t.compiled?.model).toBe(id);
@@ -198,15 +199,54 @@ describe("decision compiler: compiled aids", () => {
     });
   });
 
+  it("separates a stage III lung cancer review from treatment after chemoradiotherapy", () => {
+    const t = toolById("nsclc-stage3-decision")!;
+    const a = { surgery: "no", treatment: "together", driver: "neither", pdl1: "mid" };
+    expect(t.decide(a)).toContain("siii-pacific");
+    expect(t.decide({ ...a, pdl1: "negative" })).toContain("siii-low");
+    expect(t.decide({ ...a, driver: "alk" })).toEqual(["siii-review-pathway", "siii-alk"]);
+    expect(t.decide({ ...a, driver: "egfr", treatment: "separate" })).toContain("siii-laura");
+    expect(t.decide({ ...a, treatment: "progressed" })).toEqual(["siii-review-pathway"]);
+    expect(t.decide({ ...a, surgery: "yes" })).toEqual(["siii-review-pathway"]);
+  });
+
+  it("checks surgical fitness and prior checkpoint treatment at distinct mesothelioma visits", () => {
+    const t = toolById("pleural-mesothelioma-decision")!;
+    const a = { setting: "surgery", type: "epithelioid", ecog: "0-1", bevacizumab: "no", fitness: "fit", checkpoint: "none" };
+    expect(t.decide(a)).toEqual(["meso-surgery", "meso-no-surgery"]);
+    expect(t.decide({ ...a, fitness: "unfit" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, setting: "progression" })).toEqual(["meso-salvage"]);
+    expect(t.decide({ ...a, setting: "progression", checkpoint: "prior" })).toEqual([GAP_CARD_ID]);
+  });
+
+  it("keeps the age limits and negative residual disease test in the ALL comparisons", () => {
+    const t = toolById("all-treatment-decision")!;
+    const a = { setting: "consolidation", age: "30-31", lineage: "b", ph: "negative", mrd: "negative" };
+    expect(t.decide(a)).toEqual(["all-blina-consolidation", "all-chemo-consolidation"]);
+    expect(t.decide({ ...a, mrd: "positive" })).toEqual([GAP_CARD_ID]);
+    expect(t.compiled!.status({ ...a, mrd: "unknown" })["all-blina-consolidation"].eligibility).toBe("undetermined");
+    expect(t.decide({ ...a, age: "26-29" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, setting: "relapse", age: "25" })).toContain("all-tisa");
+    expect(t.decide({ ...a, setting: "relapse", age: "26-29" })).not.toContain("all-tisa");
+  });
+
   it("keeps resected stage IIB or IIC separate from advanced melanoma", () => {
     const t = toolById("melanoma-io-decision")!;
     const a = { stage: "ii", line: "adjuvant", primary: "cutaneous", braf: "unknown", prior: "none" };
     expect(situationFor(modelOf(t)!, compiledToolConfig(t.id)!.questions, a)).toMatchObject({
       clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"], melanomaPrimary: ["cutaneous"],
     });
-    expect(t.decide(a)).toEqual([GAP_CARD_ID]);
-    expect(t.decide({ ...a, line: "first" })).toEqual([GAP_CARD_ID]);
+    const pair = ["opt-mel-ii-pembrolizumab", "opt-mel-ii-nivolumab"];
+    expect(t.decide(a)).toEqual(pair);
+    for (const id of pair) expect(t.compiled!.status(a)[id].eligibility).toBe("applies");
+    const meta = metaFor(t);
+    expect(meta[pair[0]].papers.map(p => p.pmid)).toContain("38452313");
+    expect(meta[pair[1]].claims.map(c => c.id)).toContain("mel-ii-nivolumab-guidance");
+    expect(t.compiled!.incomparable).toContainEqual(pair);
+    for (const primary of ["unknown-primary", "mucosal", "uveal"]) expect(t.decide({ ...a, primary })).toEqual([GAP_CARD_ID]);
+    for (const line of ["first", "later"]) expect(t.decide({ ...a, line })).toEqual([GAP_CARD_ID]);
     for (const stage of ["iii", "iv"]) {
+      expect(t.decide({ ...a, stage })).toEqual([GAP_CARD_ID]);
       expect(t.decide({ ...a, stage, line: "first" })).toContain("opt-mel-first-nivo-ipi");
     }
   });

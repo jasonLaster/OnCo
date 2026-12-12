@@ -1,8 +1,8 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { MEL_III_RESECTED, MEL_III_RESECTED_BRAF } from "./situations";
+import { MEL_II_RESECTED, MEL_III_RESECTED, MEL_III_RESECTED_BRAF } from "./situations";
 
 /**
- * Adjuvant treatment after complete resection of stage III melanoma: KEYNOTE-054 (pembrolizumab against placebo),
+ * The stage III trials after complete resection are KEYNOTE-054 (pembrolizumab against placebo),
  * CheckMate 238 (nivolumab against ipilimumab, stage IIIB to IV) and COMBI-AD (dabrafenib plus trametinib against
  * placebo, BRAF V600). These trials randomized after surgery and admitted nodes found only in a sentinel biopsy, so
  * they speak for MEL_III_RESECTED, not for the macroscopic stage III that NADINA and S1801 enrolled. Each claim cites
@@ -14,6 +14,26 @@ const CM238_PRIMARY = "Only ocular or uveal melanoma was excluded (registry NCT0
 const SAME_TRIAL = "Another estimate from the same randomized patients: a later cut or a landmark rate, not a second trial.";
 
 export const adjuvantClaims: ClaimInput[] = [
+  // KEYNOTE-716 has graded results in the Wave 9 backfill. CheckMate 76K has a paper record only.
+  // Keep the guideline evidence separate from graded estimates and from the stage III CheckMate 238 trial.
+  {
+    id: "mel-ii-nivolumab-guidance", kind: "practice", situation: MEL_II_RESECTED, intervention: ["nivolumab"],
+    statement: "The ESMO guideline reports better recurrence-free survival with adjuvant nivolumab than with placebo in CheckMate 76K after complete resection of stage IIB or IIC melanoma.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "ESMO cutaneous melanoma guideline, CheckMate 76K follow-up",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/", checkedOn: "2026-12-12",
+      text: "At a median follow-up of ~23 months, adjuvant nivolumab improved RFS versus placebo (HR 0.53, 95% CI 0.40-0.71).",
+    } }],
+  },
+  {
+    id: "mel-ii-survival-limit", kind: "practice", situation: MEL_II_RESECTED,
+    statement: "The ESMO guideline reported that overall survival data were unavailable for both KEYNOTE-716 and CheckMate 76K at the time of its review.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "ESMO cutaneous melanoma guideline, adjuvant therapy in stage IIB and IIC",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/", checkedOn: "2026-12-12",
+      text: "Currently, no overall survival (OS) data are available from the KEYNOTE-716 and CheckMate 76K trials.",
+    } }],
+  },
   {
     id: "mel-adjuvant-pembrolizumab-rfs",
     statement: "After complete resection of stage III melanoma, a year of pembrolizumab lengthened recurrence-free survival against placebo (KEYNOTE-054 hazard ratio 0.63, 95% CI 0.53 to 0.74 at a median follow-up of 6.9 years; 7-year recurrence-free survival 50% against 36%), as the first analysis had shown (0.57, 98.4% CI 0.43 to 0.74).",

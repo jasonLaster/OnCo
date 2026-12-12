@@ -8,7 +8,7 @@ import { prostateLocalisedTool } from "@/data/decision-tools/prostate-localised"
 import { breastSurgeryChoiceTool } from "@/data/decision-tools/breast-surgery-choice";
 import { bccLowRiskTreatmentTool } from "@/data/decision-tools/bcc-low-risk-treatment";
 
-import { COMPILED_DECISION_TOOLS } from "@/lib/compiled-decision-tools";
+import { COMPILED_DECISION_TOOLS, COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { answerIndex, enumerateAnswers, type Answers, type ClientTool, type DecisionTool } from "@/lib/decision-tool-core";
 
 export * from "@/lib/decision-tool-core";
@@ -30,12 +30,30 @@ export * from "@/lib/decision-tool-core";
  * an https URL and every card is reachable.
  */
 
-/** The hand-written aids. */
-export const CLASSIC_DECISION_TOOLS: DecisionTool[] = [gallbladderPolypTool, incidentalGallbladderCancerTool, tnbcAfterChemotherapyTool, pancreaticFirstTreatmentTool, colorectalAdjuvantChemotherapyTool, lungEarlyStageTool, prostateLocalisedTool, breastSurgeryChoiceTool, bccLowRiskTreatmentTool];
+/** Every hand-written aid, served or superseded. */
+export const HAND_WRITTEN_DECISION_TOOLS: DecisionTool[] = [gallbladderPolypTool, incidentalGallbladderCancerTool, tnbcAfterChemotherapyTool, pancreaticFirstTreatmentTool, colorectalAdjuvantChemotherapyTool, lungEarlyStageTool, prostateLocalisedTool, breastSurgeryChoiceTool, bccLowRiskTreatmentTool];
 
 export { COMPILED_DECISION_TOOLS };
 
-export const DECISION_TOOLS: DecisionTool[] = [...CLASSIC_DECISION_TOOLS, ...COMPILED_DECISION_TOOLS];
+/**
+ * The compiled aids that are served. A config marked `status: "shadow"` is compiled and tested against the hand-written
+ * aid of the same id but never served in its place. Read from the configs, so listing the aids never builds the graph.
+ */
+const compiledConfigs = COMPILED_MODEL_IDS.map((id) => compiledToolConfig(id));
+const served = (i: number) => compiledConfigs[i]?.status !== "shadow";
+const SERVED_COMPILED_DECISION_TOOLS: DecisionTool[] = COMPILED_DECISION_TOOLS.filter((_, i) => served(i));
+const servedCompiledIds = new Set(COMPILED_DECISION_TOOLS.flatMap((t, i) => (served(i) ? [compiledConfigs[i]?.toolId ?? t.id] : [])));
+
+/**
+ * Hand-written aids superseded by a served compiled aid of the same id. They are kept as the reference the compiled aid
+ * was proved equal to (src/lib/reasoning/decision-compiler-batch2.test.ts), and are not served.
+ */
+export const REFERENCE_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => servedCompiledIds.has(t.id));
+
+/** The hand-written aids still served: those no compiled aid has replaced. */
+export const CLASSIC_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => !servedCompiledIds.has(t.id));
+
+export const DECISION_TOOLS: DecisionTool[] = [...CLASSIC_DECISION_TOOLS, ...SERVED_COMPILED_DECISION_TOOLS];
 
 export const isCompiledTool = (t: Pick<DecisionTool, "id">) => COMPILED_DECISION_TOOLS.some((c) => c.id === t.id);
 

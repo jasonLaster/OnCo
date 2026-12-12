@@ -55,7 +55,8 @@ export const absenceClaims: ClaimInput[] = [
     searches: [
       { registry: "pubmed", query: "(alectinib[tiab]) AND (resected[tiab] OR adjuvant[tiab]) AND \"overall survival\"[tiab] AND randomized controlled trial[pt]",
         url: pubmed("(alectinib[tiab]) AND (resected[tiab] OR adjuvant[tiab]) AND \"overall survival\"[tiab] AND randomized controlled trial[pt]"), on: ON, found: 1,
-        reading: "The 2024 ALINA report (PMID 38598794), whose abstract says 'Data for overall survival were immature.' A 2026 ALINA quality-of-life and safety report (PMID 42636834), found by a title search, does not mention overall survival in its abstract." },
+        ongoingTrials: ["NCT03456076"],
+        reading: "The 2024 ALINA report (PMID 38598794), whose abstract says 'Data for overall survival were immature.' A 2026 ALINA quality-of-life and safety report (PMID 42636834), found by a title search, does not mention overall survival in its abstract. ALINA (NCT03456076) remains active, not recruiting, with overall survival as a secondary endpoint." },
     ],
   },
   {

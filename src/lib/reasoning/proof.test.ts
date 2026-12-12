@@ -7,8 +7,8 @@ import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import { buildLineageContext } from "./lineage";
 import { corpusLineageContext, lineageCorpus } from "./lineage-export";
 import {
-  buildAllProofBundles, buildProofManifest, canonicalJson, claimProofRoots, computeGraphSha256, merkleRoot, proofLeaves, proofOutputId, proofTargetOf,
-  sha256Hex, verifyProofBundle, type ProofBundle,
+  buildAllProofBundles, buildProofManifest, canonicalJson, claimProofRoots, computeGraphSha256, crossCheckManifest, merkleRoot, proofLeaves, proofOutputId,
+  proofTargetOf, sha256Hex, verifyProofBundle, type ProofBundle,
 } from "./proof";
 import { hashStatement } from "./statements";
 import { checkLedger, findSpan, LEDGER_PATH, parsePubmedXml, pilotPmids, type Ledger } from "../../../scripts/reasoning/verify-spans";
@@ -144,6 +144,28 @@ describe("proof: every output of the corpus carries a verified proof", () => {
   });
 });
 
+describe("proof: the manifest and the reasoning API's index name the same claims root", () => {
+  const m = buildProofManifest(g, ctx, all);
+  const proof = { graphSha256: computeGraphSha256(g), claimsMerkleRoot: claimProofRoots(g, ctx).merkleRoot };
+
+  it("writes claimsMerkleRoot beside merkleRoot, equal to the root index.json carries", () => {
+    expect(m.claimsMerkleRoot).toMatch(/^[0-9a-f]{64}$/);
+    expect(m.claimsMerkleRoot).toBe(proof.claimsMerkleRoot);
+    expect(m.claimsMerkleRoot).not.toBe(m.merkleRoot);
+    expect(crossCheckManifest(m, { proof })).toEqual([]);
+    expect(crossCheckManifest(m)).toEqual([]);
+  }, SLOW_MS);
+
+  it("names each drift: a graph hash, a claims root, a claim root under it, or an index with no proof block", () => {
+    expect(crossCheckManifest(m, { proof: { ...proof, graphSha256: flip(proof.graphSha256, 5) } })).toEqual([expect.stringMatching(/^index\.json graphSha256 .* differs from manifest/)]);
+    expect(crossCheckManifest(m, { proof: { ...proof, claimsMerkleRoot: flip(proof.claimsMerkleRoot, 5) } })).toEqual([expect.stringMatching(/^index\.json claimsMerkleRoot .* differs from manifest/)]);
+    const [first] = Object.keys(m.index.claims);
+    const moved = { ...m, index: { ...m.index, claims: { ...m.index.claims, [first!]: flip(m.index.claims[first!]!) } } };
+    expect(crossCheckManifest(moved, { proof })).toEqual([expect.stringMatching(/is not the root of its own claim index/)]);
+    expect(crossCheckManifest(m, {})).toEqual(["index.json has no proof block"]);
+  }, SLOW_MS);
+});
+
 /** A statement a claim's evidence line quotes, so that editing the claims edits it. */
 const claimQuoted = (b: ProofBundle) => b.statements.find(s => ctx.registry.links.get(s.id)?.citedByClaims.length);
 // The smallest bundle with a claim carrying an open defeater, a result span and a statement a claim quotes.
@@ -227,6 +249,34 @@ describe("proof: a change to the graph's raw text breaks the proofs that rest on
     // The claim now quotes other words: a new statement is in its lineage. (A tool card quoting the old words keeps the
     // old record in the registry, so the old one need not dangle.)
     expect(codes(verifyProofBundle(rich, eg, ectx).errors)).toEqual(expect.arrayContaining(["graph-mismatch", "rebuild-mismatch"]));
+  }, SLOW_MS);
+
+  it("treats whitespace and Unicode composition as the same span, and one changed digit as a different one", () => {
+    // The identity of a verbatim span is its NFC text with whitespace collapsed (normalizeStatement): a copy re-flowed
+    // or recomposed by another system is the same span; a single digit is not.
+    expect(hashStatement("Café: 5 mg/kg, n = 12")).toBe(hashStatement("\tCafe\u0301:  5 mg/kg,\nn =   12 "));
+    expect(hashStatement("Café: 5 mg/kg, n = 12")).not.toBe(hashStatement("Café: 6 mg/kg, n = 12"));
+    const withDigit = every
+      .filter(b => b.results.some(r => /\d/.test(g.results.get(r.id)!.result.source.text) && / /.test(g.results.get(r.id)!.result.source.text)))
+      .sort((a, b) => proofLeaves(a).length - proofLeaves(b).length)[0]!;
+    expect(withDigit).toBeDefined();
+    const r = withDigit.results.find(x => /\d/.test(g.results.get(x.id)!.result.source.text) && / /.test(g.results.get(x.id)!.result.source.text))!;
+    const cited = g.results.get(r.id)!;
+    const text = cited.result.source.text;
+    const respan = (t: string) => edited((_, results) => { results.set(r.id, { ...cited, result: { ...cited.result, source: { ...cited.result.source, text: t } } as CitedResult["result"] }); });
+
+    const reflowed = `\n ${text.normalize("NFD").replace(/ /g, "  ").replace(/, /, ",\n\t")}\t `;
+    expect(reflowed).not.toBe(text);
+    expect(hashStatement(reflowed)).toBe(r.spanSha256);
+    const same = respan(reflowed);
+    // Only the graph hash moves: it is of the stored text as stored, so the edit is visible, but no proof breaks.
+    expect(codes(verifyProofBundle(withDigit, same.eg, same.ectx).errors)).toEqual(["graph-mismatch"]);
+
+    const i = text.search(/\d/);
+    const tampered = `${text.slice(0, i)}${(Number(text[i]) + 1) % 10}${text.slice(i + 1)}`;
+    expect(hashStatement(tampered)).not.toBe(r.spanSha256);
+    const other = respan(tampered);
+    expect(codes(verifyProofBundle(withDigit, other.eg, other.ectx).errors)).toEqual(expect.arrayContaining(["graph-mismatch", "result-span-mismatch", "rebuild-mismatch"]));
   }, SLOW_MS);
 
   it("fails when an open defeater is withdrawn", () => {

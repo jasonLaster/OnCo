@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { InterventionSchema, PRIOR_OUTCOMES, lineInClass, type PriorLine } from "./intervention";
+import { excludesSubtype } from "./subtype-exclusions";
 import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
@@ -218,6 +219,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
   for (const b of situationBranches(appliesTo as Situation | Situation[])) {
     const cancer = cancerRelation(b.cancer, patient.cancer, cancerParents);
     if (cancer !== "match" && cancer !== "narrower") continue;
+    if (excludesSubtype(b, patient.cancer, cancerParents)) continue;
     const open: Dimension[] = [];
     let contradicted = false;
     // A branch binds on what it writes and on what that implies (`normalizeSituation`).
@@ -319,7 +321,9 @@ export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, raw
     // A patient narrower than a branch is inside it on that dimension; only the other gaps stand in the way.
     const eligibilityGaps = situational.eligibility === "applies"
       ? []
-      : branches.map(b => situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
+      : branches.map(b => excludesSubtype(b, patient.cancer, graph.cancerParents)
+        ? [{ dimension: "cancer", kind: "differs", claim: [b.cancer], result: [patient.cancer] } satisfies DimensionGap]
+        : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
     const summarize = (args: { claim: string; summary: string }[]) =>
       args.map(a => {

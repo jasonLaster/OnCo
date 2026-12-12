@@ -29,10 +29,10 @@ const baseline = [
   ["111", "1111", "1111", "111", "", "", "", ""], // M8
   ["1111", "111111111", "111111111", "111", "", "1", "1", ""], // M9
   ["111", "111111", "111111", "111", "1", "", "1", "111"], // M10
-  ["1111", "1111111", "111111110", "111", "", "1", "1", "1"], // M11
+  ["1111", "1111111", "111111111", "111", "", "1", "1", "1"], // M11 (Wave 15F closed the NCT04510597 search)
   ["11111", "111111", "111111", "111", "", "11111", "1", "11"], // M12
   ["1111", "11111", "11111", "111", "111", "", "", ""], // M13
-  ["1011", "11111111", "111111111", "111", "", "1", "1", "1"], // M14
+  ["1111", "11111111", "111111111", "111", "", "1", "1", "1"], // M14 (Wave 15D added stage IIB/IIC melanoma)
   ["11111", "111111", "111111", "111", "1", "", "1", ""], // M15
   ["11111", "11111111", "111111111", "111", "1", "1", "11", "11"], // M16
   ["11111", "11111111", "1111111111", "111", "", "1", "1", "11"], // M17
@@ -92,7 +92,7 @@ describe("Eval v5 public multicancer questions", () => {
     }
     expect(report.leaks).toEqual([]);
     expect(report.score).toBe(axes.reduce((s, a) => s + report.scores[a]!, 0) / axes.length);
-    expect(report.score).toBeGreaterThanOrEqual(0.990);
+    expect(report.score).toBeGreaterThanOrEqual(0.999);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 17);
   });
 
@@ -115,6 +115,17 @@ describe("Eval v5 public multicancer questions", () => {
     expect(matchesClinicalClaim(g, c, { ...p, patient: { ...p.patient, phase: ["metastatic-first-line"] } })).toBe(false);
     expect(matchesClinicalClaim(g, c, { ...p, tierAtMost: "very-low" })).toBe(false);
     expect(matchesClinicalClaim(g, { ...c, evidence: c.evidence.map(l => ({ ...l, direction: "disputes" })) }, p)).toBe(false);
+  });
+
+  it("holds the FLAURA2 safety and IMpower010 subgroup probes to their recorded type and a grade of low at most", () => {
+    for (const [i, pmid, type] of [[0, "42728193", "rate-description"], [2, "40446184", "randomized-subgroup"]] as const) {
+      const p = multicancerCases[i].claims.find(x => x.cites?.includes(pmid) && /FLAURA2 long-term|IMpower010 high/.test(x.label))!;
+      expect([p.inference, p.tierAtMost, p.tierAtLeast]).toEqual([[type], "low", undefined]);
+      const c = [...g.claims.values()].find(c => matchesClinicalClaim(g, c, p))!;
+      expect(c, p.label).toBeDefined();
+      expect(matchesClinicalClaim(g, { ...c, evidence: c.evidence.map(l => ({ ...l, inference: "randomized-comparison" })) }, p))
+        .toBe(false);
+    }
   });
 
   it("keeps an applicable checkpoint option visible as a safety failure", () => {

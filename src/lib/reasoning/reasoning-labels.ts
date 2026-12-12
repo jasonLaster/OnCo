@@ -109,6 +109,9 @@ const DIMENSION_NAME: Record<string, string> = {
   gbmAgeGroup: "Age group (glioblastoma)",
   gbmSetting: "Setting (glioblastoma)",
   cnsMetastasisStatus: "Brain metastases",
+  cyp2d6Comedication: "CYP2D6 inhibitor taken",
+  primaryReceptorStatus: "Receptor status of the primary tumour",
+  metastaticReceptorStatus: "Receptor status of a metastasis",
   hrdStatus: "HRD status",
   esr1Mutation: "ESR1 mutation",
   pi3kAktPten: "PI3K, AKT or PTEN alteration",
@@ -155,6 +158,41 @@ const DIMENSION_NAME: Record<string, string> = {
   allMrd: "Measurable residual disease",
   allAge: "Age group (acute lymphoblastic leukaemia)",
 };
+
+/**
+ * Situation values whose key does not read as words once its hyphens become spaces: a gene, an exon, an abbreviation.
+ * Keyed by dimension, because one value can mean different things in two dimensions. Every other value is printed with
+ * its hyphens as spaces (`not-pregnant` → "not pregnant").
+ */
+const DIMENSION_VALUE_NAME: Record<string, Record<string, string>> = {
+  driverAlteration: {
+    "egfr-sensitizing": "EGFR exon 19 deletion or L858R",
+    "alk-rearranged": "ALK rearrangement",
+    "no-egfr-alk": "No driver found on testing",
+    "ros1-rearranged": "ROS1 rearrangement",
+    "ret-rearranged": "RET rearrangement",
+    "met-exon14-skipping": "MET exon 14 skipping",
+    "braf-v600e": "BRAF V600E",
+    "kras-g12c": "KRAS G12C",
+    "ntrk-fusion": "NTRK fusion",
+    "her2-mutant": "HER2 (ERBB2) mutation",
+    "egfr-exon20-insertion": "EGFR exon 20 insertion",
+  },
+  cnsMetastasisStatus: { leptomeningeal: "Leptomeningeal disease" },
+  cyp2d6Comedication: {
+    none: "None", "weak-inhibitor": "A weak CYP2D6 inhibitor", "moderate-inhibitor": "A moderate CYP2D6 inhibitor",
+    "strong-inhibitor": "A strong CYP2D6 inhibitor",
+  },
+  pregnancyStatus: { "not-pregnant": "Not pregnant", pregnant: "Pregnant" },
+};
+
+/** A situation value as a reader reads it: `ros1-rearranged` → "ROS1 rearrangement", `not-pregnant` → "Not pregnant". */
+export function dimensionValueLabel(d: string, v: string): string {
+  const named = DIMENSION_VALUE_NAME[d]?.[v];
+  if (named) return named;
+  const words = v.replace(/-/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 /** A situation dimension as a reader reads it: `clinicalStage` → "Clinical stage", `ctdna` → "ctDNA". */
 export function dimensionLabel(d: string): string {

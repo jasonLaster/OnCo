@@ -448,17 +448,21 @@ function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) 
   const [tier, setTier] = useState("");
   const [open, setOpen] = useState("");
   // How many rows are shown, for the current filters: changing a filter starts again at one page.
-  const sig = `${q}|${cancer}|${tier}|${open}`;
-  const [paging, setPaging] = useState({ sig, n: PAGE });
-  const shown = paging.sig === sig ? paging.n : PAGE;
   const claims = state.data?.claims;
   const cancers = useMemo(() => [...new Set((claims ?? []).map((c) => c.cancer))].sort(), [claims]);
+  // A cancer from a link that no claim names is dropped, not applied: the select has no such option and would read
+  // "Any" over an empty list. The reader is told which one was set aside.
+  const dropped = claims && cancer && !cancers.includes(cancer) ? cancer : undefined;
+  const active = dropped ? "" : cancer;
+  const sig = `${q}|${active}|${tier}|${open}`;
+  const [paging, setPaging] = useState({ sig, n: PAGE });
+  const shown = paging.sig === sig ? paging.n : PAGE;
   const hits = useMemo(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return (claims ?? []).filter((c) => (!cancer || c.cancer === cancer) && (!tier || c.tier === tier)
+    return (claims ?? []).filter((c) => (!active || c.cancer === active) && (!tier || c.tier === tier)
       && (!open || (c.openDefeaters.length > 0) === (open === "yes"))
       && terms.every((t) => `${c.id} ${c.statement}`.toLowerCase().includes(t)));
-  }, [claims, q, cancer, tier, open]);
+  }, [claims, q, active, tier, open]);
   if (!claims) {
     return (
       <div className="mt-3">
@@ -471,10 +475,11 @@ function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) 
     <div className="mt-3">
       <div className="flex flex-wrap gap-2 items-end">
         <label className="text-xs text-muted flex flex-col gap-1">Words in the claim<input type="search" value={q} onChange={(e) => setQ(e.target.value)} className={`${FIELD} w-64`} /></label>
-        <label className="text-xs text-muted flex flex-col gap-1">Cancer<select value={cancer} onChange={(e) => setCancer(e.target.value)} className={FIELD}><option value="">Any</option>{cancers.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
+        <label className="text-xs text-muted flex flex-col gap-1">Cancer<select value={active} onChange={(e) => setCancer(e.target.value)} className={FIELD}><option value="">Any</option>{cancers.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
         <label className="text-xs text-muted flex flex-col gap-1">Certainty<select value={tier} onChange={(e) => setTier(e.target.value)} className={FIELD}><option value="">Any</option>{TIERS.map((t) => <option key={t} value={t}>{TIER_LABEL[t]}</option>)}</select></label>
         <label className="text-xs text-muted flex flex-col gap-1">Open objections<select value={open} onChange={(e) => setOpen(e.target.value)} className={FIELD}><option value="">Any</option><option value="yes">Some</option><option value="no">None</option></select></label>
       </div>
+      {dropped && <p className="text-sm text-muted mt-2" role="status">No claim is recorded for the cancer “{dropped}” in the link, so claims for every cancer are shown.</p>}
       <p className="text-sm text-muted mt-2" aria-live="polite">{hits.length} of {claims.length} claims</p>
       <ul className="divide-y divide-border">{hits.slice(0, shown).map((c) => <ClaimRow key={c.id} c={c} trace={trace} />)}</ul>
       {hits.length > shown && <button type="button" className="ctl mt-2" onClick={() => setPaging({ sig, n: shown + PAGE })}>Show {Math.min(PAGE, hits.length - shown)} more</button>}
@@ -708,7 +713,7 @@ function ProvenanceHeader({ proof }: { proof: ApiProof }) {
         <dt className="text-muted">Merkle root of {plural(proof.claims, "claim proof")}</dt><dd><code className="break-all">{proof.claimsMerkleRoot}</code></dd>
       </dl>
       <p className="mt-1.5 text-muted">
-        Every claim, decision option, model input and decision-aid card has a proof bundle: the hashes of the statements, results and sources it rests on, folded into one Merkle root. Each is checked against the graph before it is published, and the build stops if one does not verify. The <a className="underline" href={`${BASE}/proofs/manifest.json`}>proof manifest</a> lists every root with one root over all of them; any claim opens its sources.
+        Every claim, decision option, model input and decision-aid card has a proof bundle: the hashes of the statements, results and sources it rests on, folded into one Merkle root. Each is checked against the graph before it is published, and the build stops if one does not verify. The <a className="underline" href={`${BASE}/proofs/manifest.json`} type="application/json" aria-label="proof manifest (JSON file): every proof bundle's Merkle root and the claims root shown above">proof manifest</a> <span className="text-muted">(JSON)</span> lists every root with one root over all of them; any claim opens its sources.
       </p>
     </div>
   );

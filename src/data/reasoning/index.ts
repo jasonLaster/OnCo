@@ -24,6 +24,8 @@ import { thyroidTreatment } from "./thyroid-treatment";
 import { neuroendocrineTreatment } from "./neuroendocrine-treatment";
 import { pleuralMesothelioma } from "./pleural-mesothelioma";
 import { allTreatment } from "./all-treatment";
+import { gistTreatment } from "./gist-treatment";
+import { mpnTreatment } from "./mpn-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -111,6 +113,8 @@ const rawSlices = [
   ["neuroendocrine-treatment", neuroendocrineTreatment],
   ["pleural-mesothelioma", pleuralMesothelioma],
   ["all-treatment", allTreatment],
+  ["gist-treatment", gistTreatment],
+  ["mpn-treatment", mpnTreatment],
 ] as const;
 
 /**

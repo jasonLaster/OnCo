@@ -1,3 +1,5 @@
+import { excludesSubtype } from "./subtype-exclusions";
+
 /** Only pass validated branches and the small parent map needed by this decision. */
 type SituationLite = {
   readonly cancer: string;
@@ -62,6 +64,9 @@ const dimensions = [
   "netSetting", "netPrimary", "netGrade", "netKi67", "netSstr", "netFunctional", "netPriorOctreotide", "netCabinetPrior", "netPriorPrrt",
   "mesoSetting", "mesoHistology", "mesoSurgicalFitness", "mesoBevacizumab", "mesoCheckpointHistory",
   "allSetting", "allLineage", "allPhStatus", "allMrd", "allAge",
+  "cyp2d6Comedication", "pregnancyStatus", "primaryReceptorStatus", "metastaticReceptorStatus",
+  "gistGenotype", "gistSetting", "gistResistance",
+  "mfRisk", "mfPlatelets", "mfAnaemia", "mfPriorJak", "pvRisk", "pvHydroxyurea", "pvSpleen", "pvPhlebotomy",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */
@@ -182,6 +187,7 @@ function branchEligibilityLite(
   branch: for (const rule of optionBranches) {
     if (patient.cancer !== rule.cancer && (hasAncestor(rule.cancer, patient.cancer, cancerParents)
       || !hasAncestor(patient.cancer, rule.cancer, cancerParents))) continue;
+    if (excludesSubtype(rule, patient.cancer, cancerParents)) continue;
 
     const implied = normalizeLite(rule, cancerParents);
     const open: string[] = [];

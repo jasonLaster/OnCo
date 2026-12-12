@@ -30,6 +30,20 @@ const ECOG: CompiledQuestion = {
     NOT_KNOWN,
   ],
 };
+const NSCLC_MARKERS: CompiledQuestion[] = [
+  { id: "driver", label: "EGFR or ALK result", hint: "EGFR here means exon 19 deletion or L858R. Other drivers such as ROS1 or KRAS are not asked.", icon: "flag", options: [
+    { value: "egfr", label: "EGFR exon 19 deletion or L858R", set: { driverAlteration: ["egfr-sensitizing"] } },
+    { value: "alk", label: "ALK rearrangement", set: { driverAlteration: ["alk-rearranged"] } },
+    { value: "neither", label: "Tested, neither found", set: { driverAlteration: ["no-egfr-alk"] } },
+    { value: "unknown", label: "Not tested or not known" },
+  ] },
+  { id: "pdl1", label: "PD-L1 tumour proportion score", icon: "scan", options: [
+    { value: "high", label: "50% or more", set: { pdl1TumourCells: ["50-or-more"] } },
+    { value: "mid", label: "1% to 49%", set: { pdl1TumourCells: ["1-to-49"] } },
+    { value: "negative", label: "Below 1%", set: { pdl1TumourCells: ["below-1"] } },
+    NOT_KNOWN,
+  ] },
+];
 const LEDE_END = "Educational aid to prepare for a conversation with your team, not advice.";
 
 const CONFIGS: Record<string, CompileConfig> = {
@@ -343,18 +357,7 @@ const CONFIGS: Record<string, CompileConfig> = {
     icon: "compass",
     guideline: model("metastatic-nsclc", "metastatic-nsclc-1l-decision"),
     questions: [
-      { id: "driver", label: "EGFR or ALK result", hint: "EGFR here means exon 19 deletion or L858R. Other drivers such as ROS1 or KRAS are not asked.", icon: "flag", options: [
-        { value: "egfr", label: "EGFR exon 19 deletion or L858R", set: { driverAlteration: ["egfr-sensitizing"] } },
-        { value: "alk", label: "ALK rearrangement", set: { driverAlteration: ["alk-rearranged"] } },
-        { value: "neither", label: "Tested, neither found", set: { driverAlteration: ["no-egfr-alk"] } },
-        { value: "unknown", label: "Not tested or not known" },
-      ] },
-      { id: "pdl1", label: "PD-L1 tumour proportion score", icon: "scan", options: [
-        { value: "high", label: "50% or more", set: { pdl1TumourCells: ["50-or-more"] } },
-        { value: "mid", label: "1% to 49%", set: { pdl1TumourCells: ["1-to-49"] } },
-        { value: "negative", label: "Below 1%", set: { pdl1TumourCells: ["below-1"] } },
-        NOT_KNOWN,
-      ] },
+      ...NSCLC_MARKERS,
       { id: "histology", label: "Histology", icon: "shape", options: [
         { value: "non-squamous", label: "Non-squamous (such as adenocarcinoma)", set: { nsclcHistology: ["non-squamous"] } },
         { value: "squamous", label: "Squamous", set: { nsclcHistology: ["squamous"] } },
@@ -876,14 +879,14 @@ const CONFIGS: Record<string, CompileConfig> = {
 
   "melanoma-io-decision": {
     cancerId: "melanoma",
-    entityIds: ["melanoma", "advanced-melanoma", "braf-v600-melanoma"],
-    title: "Advanced melanoma: first immunotherapy or BRAF and MEK inhibitors, and what to give second",
-    short: "Advanced melanoma first and second treatment",
-    lede: `For unresectable or metastatic melanoma: the immunotherapy and BRAF and MEK inhibitor options trials studied first, by BRAF result and where the melanoma started, and the order DREAMseq compared. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    entityIds: ["melanoma", "stage-ii-melanoma", "advanced-melanoma", "braf-v600-melanoma"],
+    title: "Melanoma treatment after surgery for stage IIB or IIC and for advanced disease",
+    short: "Melanoma after surgery or at an advanced stage",
+    lede: `Explore immunotherapy after surgery for stage IIB or IIC skin melanoma. For melanoma that cannot be removed or has spread to distant sites, see how the BRAF result affects the choice and order of treatments. ${LEDE_END}`,
     icon: "trend",
     guideline: model("melanoma-io", "melanoma-io-decision"),
     questions: [
-      { id: "stage", label: "Stage of melanoma", hint: "For stage IIB or IIC after surgery, see the KEYNOTE-716 trial linked below. This aid covers advanced melanoma.", icon: "layers", options: [
+      { id: "stage", label: "Stage of melanoma", hint: "For stage II, check that your report says IIB or IIC. This aid does not cover stage IIA.", icon: "layers", options: [
         { value: "ii", label: "Stage IIB or IIC, completely removed by surgery", set: { clinicalStage: ["II"] } },
         { value: "iii", label: "Stage III that cannot be removed by surgery", set: { clinicalStage: ["III"] } },
         { value: "iv", label: "Stage IV", set: { clinicalStage: ["IV"] } },
@@ -916,23 +919,25 @@ const CONFIGS: Record<string, CompileConfig> = {
     ],
     unasked: [],
     toolQuestions: [
+      "After surgery, how likely is my melanoma to come back with and without treatment? Which side effects could last?",
       "Has my melanoma been tested for a BRAF V600 mutation?",
       "Which first treatment would you suggest for me, and what would come second if it stops working?",
       "Which of these options have been compared directly with each other?",
     ],
     notes: [
-      "The options in this model are for melanoma of the skin or of unknown primary; melanoma of the eye or of a mucous membrane is outside it.",
-      "Brain metastases, fitness and other illnesses change which options are suitable; the aid does not ask them.",
+      "The stage IIB and IIC trials compared each drug with placebo. They did not compare the drugs with each other.",
+      "For advanced melanoma, this aid covers melanoma of the skin or of unknown origin. Ask your team how your general health and any spread to the brain affect your options.",
     ],
     links: [
       { label: "Melanoma", href: "/cancers/melanoma/" },
       { label: "Melanoma decisions", href: "/cancers/melanoma/decisions/" },
       { label: "KEYNOTE-716 for stage IIB or IIC after surgery", href: "/trials/keynote-716/" },
+      { label: "CheckMate 76K for stage IIB or IIC after surgery", href: "/trials/nct04099251/" },
       { label: "Nivolumab", href: "/drugs/nivolumab/" },
       { label: "Ipilimumab", href: "/drugs/ipilimumab/" },
       { label: "Dabrafenib", href: "/drugs/dabrafenib/" },
     ],
-    asOf: ASOF,
+    asOf: "2026-12-12",
   },
 
   "metastatic-prostate-decision": {
@@ -2403,6 +2408,168 @@ const CONFIGS: Record<string, CompileConfig> = {
     links: [
       { label: "Neuroendocrine tumours", href: "/cancers/neuroendocrine/" },
       { label: "Neuroendocrine tumour decisions", href: "/cancers/neuroendocrine/decisions/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "nsclc-stage3-decision": {
+    cancerId: "nsclc",
+    entityIds: ["nsclc", "egfr-mutant-nsclc", "alk-positive-nsclc"],
+    title: "Chemotherapy and radiotherapy for stage III non-small-cell lung cancer and what comes next",
+    short: "Stage III lung cancer and chemoradiotherapy",
+    lede: `For stage III non-small-cell lung cancer, see what your team may need to check before treatment and which treatments were studied after chemotherapy and radiotherapy. ${LEDE_END}`,
+    icon: "compass",
+    guideline: model("nsclc-stage3", "nsclc-stage3-decision"),
+    questions: [
+      { id: "surgery", label: "Can surgery remove the cancer?", icon: "layers", options: [
+        { value: "no", label: "No, the team says it is locally advanced and cannot be removed", set: { resectability: ["locally-advanced"] } },
+        { value: "yes", label: "Yes, it can be removed", set: { resectability: ["resectable"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "treatment", label: "Where are you with chemotherapy and radiotherapy?", icon: "clock",
+        hint: "For the options after treatment, check with your team that chemotherapy included a platinum drug and the scans showed no growth or spread.",
+        options: [
+          { value: "planning", label: "Planning to have them together", set: { nsclcCrt: ["planning-concurrent"] } },
+          { value: "together", label: "Finished both together, with no growth or spread", set: { nsclcCrt: ["after-concurrent-stable"] } },
+          { value: "separate", label: "Finished one after the other, with no growth or spread", set: { nsclcCrt: ["after-sequential-stable"] } },
+          { value: "progressed", label: "The cancer grew or spread", set: { nsclcCrt: ["progressed"] } },
+          NOT_KNOWN,
+        ] },
+      ...NSCLC_MARKERS,
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Can surgery remove my cancer? Who has reviewed my scans?",
+      "How do my EGFR, ALK and PD-L1 results affect treatment after radiotherapy?",
+      "What symptoms of lung inflammation should I report, and whom should I call?",
+    ],
+    notes: [
+      "A card asking your team to review a treatment can appear even if surgery is possible or the cancer has grown. It lists checks to make before considering that treatment.",
+      "Some cards describe treatments still being studied. Ask which are available where you live.",
+    ],
+    links: [
+      { label: "Non-small-cell lung cancer", href: "/cancers/nsclc/" },
+      { label: "Lung cancer decisions", href: "/cancers/nsclc/decisions/" },
+      { label: "Durvalumab", href: "/drugs/durvalumab/" },
+      { label: "Osimertinib", href: "/drugs/osimertinib/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "pleural-mesothelioma-decision": {
+    cancerId: "pleural-mesothelioma",
+    entityIds: ["pleural-mesothelioma", "mesothelioma"],
+    title: "Treatment for pleural mesothelioma by cell type and stage of care",
+    short: "Pleural mesothelioma treatment",
+    lede: `For mesothelioma in the lining around the lungs, explore the evidence for first treatment, surgery after chemotherapy or treatment when the cancer grows again. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("pleural-mesothelioma", "pleural-mesothelioma-decision"),
+    questions: [
+      { id: "setting", label: "Which decision are you facing?", icon: "clock", options: [
+        { value: "first", label: "First treatment when surgery cannot remove the cancer", set: { mesoSetting: ["unresectable-first-line"] } },
+        { value: "surgery", label: "Whether to have surgery after initial chemotherapy for cancer that can be removed", set: { mesoSetting: ["resectable-after-induction"] } },
+        { value: "progression", label: "Treatment after the cancer grew despite platinum chemotherapy", set: { mesoSetting: ["progressing-after-platinum"] } },
+        { value: "other", label: "Another situation", set: { mesoSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "type", label: "Cell type on the biopsy report", icon: "shape", options: [
+        { value: "epithelioid", label: "Epithelioid", set: { mesoHistology: ["epithelioid"] } },
+        { value: "non-epithelioid", label: "Sarcomatoid or biphasic (mixed)", set: { mesoHistology: ["non-epithelioid"] } },
+        NOT_KNOWN,
+      ] },
+      ECOG,
+      { id: "bevacizumab", label: "Does your team think bevacizumab is suitable for you?", icon: "flag", options: [
+        { value: "yes", label: "Yes", set: { mesoBevacizumab: ["eligible"] } },
+        { value: "no", label: "No", set: { mesoBevacizumab: ["unsuitable"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "fitness", label: "Does your surgical team think you are well enough for the operation?", icon: "flag", options: [
+        { value: "fit", label: "Yes", set: { mesoSurgicalFitness: ["fit"] } },
+        { value: "unfit", label: "No", set: { mesoSurgicalFitness: ["unfit"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "checkpoint", label: "Have you had checkpoint immunotherapy before?", hint: "Examples include nivolumab, ipilimumab and pembrolizumab.", icon: "layers", options: [
+        { value: "none", label: "No", set: { mesoCheckpointHistory: ["naive"] } },
+        { value: "prior", label: "Yes", set: { mesoCheckpointHistory: ["previously-treated"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "How certain are the results for my cell type?",
+      "What did the surgery trial find about survival, complications and quality of life?",
+      "How does the treatment I have already had affect my options now?",
+    ],
+    notes: [
+      "A trial can find a benefit overall while the result for one cell type remains uncertain.",
+      "Being fit enough for an operation does not tell you whether it will help. The surgery cards show both groups in the comparison.",
+    ],
+    links: [
+      { label: "Pleural mesothelioma", href: "/cancers/pleural-mesothelioma/" },
+      { label: "Mesothelioma", href: "/cancers/mesothelioma/" },
+      { label: "Nivolumab", href: "/drugs/nivolumab/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "all-treatment-decision": {
+    cancerId: "all-leukemia",
+    entityIds: ["all-leukemia"],
+    title: "Treatment for acute lymphoblastic leukaemia (ALL) by age, cell type and test results",
+    short: "Acute lymphoblastic leukaemia treatment",
+    lede: `Explore treatments studied when ALL is first diagnosed, during treatment to keep it in remission or if it returns or does not respond. The questions use the age and test results of the person with ALL. ${LEDE_END}`,
+    icon: "compass",
+    guideline: model("all-treatment", "all-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Where are you in treatment?", icon: "clock", options: [
+        { value: "new", label: "Newly diagnosed, before first treatment", set: { allSetting: ["newly-diagnosed"] } },
+        { value: "consolidation", label: "In remission, choosing treatment to keep it that way (consolidation)", set: { allSetting: ["consolidation"] } },
+        { value: "relapse", label: "The leukaemia came back or did not respond to treatment", set: { allSetting: ["relapsed-refractory"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "age", label: "Age in years", hint: "The age groups follow the different age limits in the trials.", icon: "watch", options: [
+        { value: "infant", label: "Under 1", set: { allAge: ["under-1"] } },
+        { value: "1-2", label: "1 to 2", set: { allAge: ["1-to-2"] } },
+        { value: "3-17", label: "3 to 17", set: { allAge: ["3-to-17"] } },
+        { value: "18-24", label: "18 to 24", set: { allAge: ["18-to-24"] } },
+        { value: "25", label: "25", set: { allAge: ["25"] } },
+        { value: "26-29", label: "26 to 29", set: { allAge: ["26-to-29"] } },
+        { value: "30-31", label: "30 to 31", set: { allAge: ["30-to-31"] } },
+        { value: "32-65", label: "32 to 65", set: { allAge: ["32-to-65"] } },
+        { value: "66-70", label: "66 to 70", set: { allAge: ["66-to-70"] } },
+        { value: "over-70", label: "Over 70", set: { allAge: ["over-70"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "lineage", label: "Which cells did the leukaemia start in?", icon: "shape", options: [
+        { value: "b", label: "B cells (B-ALL)", set: { allLineage: ["b-cell"] } },
+        { value: "t", label: "T cells (T-ALL)", set: { allLineage: ["t-cell"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "ph", label: "Philadelphia chromosome or BCR::ABL1 test result", icon: "scan", options: [
+        { value: "positive", label: "Found (Ph-positive)", set: { allPhStatus: ["ph-positive"] } },
+        { value: "negative", label: "Tested and not found (Ph-negative)", set: { allPhStatus: ["ph-negative"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "mrd", label: "Measurable residual disease (MRD) before consolidation", hint: "This test looks for small amounts of leukaemia after initial treatment.", icon: "scan", options: [
+        { value: "negative", label: "Tested and none detected", set: { allMrd: ["negative"] } },
+        { value: "positive", label: "Detected", set: { allMrd: ["positive"] } },
+        { value: "unknown", label: "Not tested, not known or not at this step" },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which trials included people my age with this type of ALL?",
+      "What does my MRD result mean for the next step?",
+      "How might these options affect plans for a stem cell transplant?",
+    ],
+    notes: [
+      "Age ranges can overlap. Two trials may have included people the same age but used different treatment plans.",
+      "Some cards describe a comparison group. Ask your team which treatments fit your situation and what side effects to watch for.",
+    ],
+    links: [
+      { label: "Acute lymphoblastic leukaemia", href: "/cancers/all-leukemia/" },
+      { label: "Blinatumomab", href: "/drugs/blinatumomab/" },
+      { label: "Ponatinib", href: "/drugs/ponatinib/" },
     ],
     asOf: ASOF,
   },

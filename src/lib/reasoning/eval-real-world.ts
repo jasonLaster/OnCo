@@ -30,7 +30,7 @@ export type ClaimProbe = {
   topic?: RegExp;
   stratum?: Dimension;
   // With `stratum`: the claim may cover several values, all from this list and including the patient's.
-  // For trials whose population spans them (B-51 ypN0 with isolated cells; CALGB-9343 any HER2 status).
+  // For trials whose population spans them (B-51 ypN0 with isolated cells).
   stratumWithin?: string[];
   endpoint?: NonNullable<Claim["outcome"]>["endpoint"];
   premisesCite?: string[];
@@ -130,6 +130,7 @@ const subgroup = { inference: ["randomized-subgroup"], tierAtMost: "low" } satis
 const cohort = { inference: ["observational-comparison"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const prognostic = { inference: ["prognostic-association"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const synthesis = { inference: ["observational-comparison", "systematic-review"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
+const review = { inference: ["systematic-review"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const createX = paper("CREATE-X TNBC subgroup", "effect", chemo, "28564564", { drugs: [cape], ...subgroup });
 const olympia = paper("OlympiA residual subgroup", "effect", chemoCarrier, "42636977 34081848",
   { drugs: [ola], ...subgroup, endpoint: "invasive-disease-free-survival" });
@@ -275,9 +276,11 @@ export const realWorldCases: RealWorldCase[] = [
     absence("Randomized oncologic comparison", nsmLocal, { topic: /\bnipple[- ]sparing\b/i }),
     // Wave 13C typing: a review of nonrandomised studies is recorded as a systematic review (27898991, 20224371),
     // and 42252358 pools rates after one operation, with no comparison arm, so the corpus records rates.
-    ...["27898991", "26242363", "20224371"].map(id =>
-      paper("Observational surgical synthesis " + id, "effect", nsmLocal, id, synthesis)),
-    paper("Observational surgical synthesis 42252358", "rate", nsmLocal, "42252358", synthesis),
+    // Wave 15F: each probe asks for the one type the corpus records. 26242363 is a meta-analysis too, but the corpus
+    // records its pooled risk differences as an observational comparison.
+    ...(["27898991", "26242363", "20224371"] as const).map(id =>
+      paper("Observational surgical synthesis " + id, "effect", nsmLocal, id, id === "26242363" ? cohort : review)),
+    paper("Observational surgical synthesis 42252358", "rate", nsmLocal, "42252358", review),
     paper("Therapeutic nipple preservation", "rate", nsmLocal, "30225833", { tierAtMost: "low" }),
     paper("Nipple-areola recurrence", "rate", nsmLocal, "31461141", { tierAtMost: "low" }),
     paper("Matched distance comparison", "effect", nsmLocal, "33423119", cohort),
@@ -371,10 +374,11 @@ export const realWorldCases: RealWorldCase[] = [
         id === "25500422" ? conservedConv : id === "37302395" || id === "42114027" ? conservedMod : id === "41794436" ? conservedNodal : conserved5f,
         id, randomized)),
     paper("RT CHARM reconstruction", "safety", reconMastectomy, "42863096", randomized),
-    // Wave 13C: CALGB-9343 (23690420) selected on ER status, not HER2, so its claim covers both HER2 groups.
+    // Wave 15F: CALGB-9343 (23690420) selected on ER status, not HER2, so its stratum is the hormone receptor,
+    // as for SOFT and TEXT, and a claim that does not name it fails.
     ...["36791159", "23690420", "39675376"].map(id =>
-      paper("Hormone-positive radiation comparison " + id, "effect", luminal, id, { ...randomized, stratum: "receptorStatus",
-        ...(id === "23690420" ? { stratumWithin: ["hr-positive-her2-negative", "her2-positive"] } : {}) })),
+      paper("Hormone-positive radiation comparison " + id, "effect", luminal, id,
+        { ...randomized, stratum: id === "23690420" ? "hormoneReceptor" : "receptorStatus" })),
     paper("LUMINA single cohort", "rate", luminal, "37585627", { stratum: "receptorStatus", tierAtMost: "low" }),
   ], [
     card("Does a tumour-bed boost reduce local recurrence after breast conservation?", "25500422"),
@@ -488,8 +492,10 @@ export function matchesClaim(g: ArgumentGraph, c: Claim, p: ClaimProbe): boolean
   if (p.inference && !c.evidence.some(l => l.direction === "supports" && p.inference?.includes(l.inference))) return false;
   // Wave 13C: a claim may keep its earlier readouts as history, but only beside the current one. A superseded
   // line whose newest cut the claim does not also carry, in the same direction, still fails.
+  // Wave 15F: and the kept line has to say what it is, in an overlap note or a `superseded` applicability note.
   if (p.headOfChain && c.evidence.some(l => l.result && g.supersededBy(l.result) &&
-    !c.evidence.some(h => h.direction === l.direction && h.result === newestCut(g, l.result!)))) return false;
+    (!(l.overlapNote || l.applicability.superseded) ||
+      !c.evidence.some(h => h.direction === l.direction && h.result === newestCut(g, l.result!))))) return false;
   return c.kind === "absence" || c.premises.length > 0 || c.evidence.some(l => l.direction === "supports" && (l.result || l.quote?.text.trim()));
 }
 

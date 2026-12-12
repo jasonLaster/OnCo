@@ -2,8 +2,8 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 const on = "2026-12-11";
 const pubmed = (label: string, pmid: string, text: string) => ({ quote: { label, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: on, text } });
-const doubt = (id: string, claim: string, statement: string, basis: Defeater["basis"]): Defeater =>
-  ({ id: "thy-" + id, kind: "undercutting", status: "residual", target: { claim: "thy-" + claim }, statement, basis });
+const doubt = (id: string, claim: string, statement: string, basis: Defeater["basis"], status: Defeater["status"] = "residual"): Defeater =>
+  ({ id: "thy-" + id, kind: "undercutting", status, target: { claim: "thy-" + claim }, statement, basis });
 
 export const defeaters: Defeater[] = [
   doubt("estimabl2-scope", "estimabl2-noninferior",
@@ -21,6 +21,9 @@ export const defeaters: Defeater[] = [
   doubt("select-os-crossover", "select-os",
     "Most people on placebo went on to lenvatinib at progression, which can hide a survival difference.",
     { result: "thy-select-crossover" }),
+  doubt("select-death-attribution", "select-drug-deaths",
+    "Investigators judged which deaths during treatment were related to lenvatinib. The denominator includes only people who died, so this fraction cannot estimate the risk of death among everyone treated or the excess over placebo.",
+    { result: "thy-select-drug-deaths" }, "open"),
   doubt("select-older-subgroup", "select-older-os",
     "Overall survival in the whole trial did not differ significantly. The older group is a subgroup of it.",
     { claim: "thy-select-os" }),
@@ -36,12 +39,28 @@ export const defeaters: Defeater[] = [
   doubt("l001-no-control", "l001-orr-pretreated",
     "A response rate without a control group cannot show that selpercatinib lengthens life after earlier multikinase inhibitors.",
     { result: "thy-l001-orr-pretreated" }),
+  doubt("l001-orr-naive-no-control", "l001-orr-naive",
+    "Without a control group, this response rate cannot show how selpercatinib compares with a multikinase inhibitor as first treatment.",
+    { result: "thy-l001-orr-naive" }, "open"),
+  doubt("l001-pfs-pretreated-no-control", "l001-pfs-pretreated",
+    "Without a control group, the time before progression or death cannot tell us how much longer patients lived without progression than with another treatment.",
+    { result: "thy-l001-pfs-pretreated" }, "open"),
+  doubt("l001-hypertension-no-control", "l001-hypertension",
+    "Without a control group, the observed rate of high blood pressure cannot establish the excess risk from selpercatinib.",
+    { result: "thy-l001-hypertension" }, "open"),
+  doubt("l001-qt-no-control", "l001-qt",
+    "Without a control group, the observed rate of QT prolongation cannot establish the excess risk from selpercatinib.",
+    { result: "thy-l001-qt" }, "open"),
   doubt("exam-pfs-no-os", "exam-pfs",
     "The progression-free survival gain did not carry through to a significant overall survival difference in the same trial.",
     { claim: "thy-exam-os" }),
   doubt("exam-m918t-exploratory", "exam-os-m918t",
     "The difference by mutation was found in an exploratory analysis; tumours without the mutation showed no survival advantage.",
     { result: "thy-exam-os-m918t-negative" }),
+  doubt("zeta-progression-not-required", "zeta-pfs",
+    "ZETA did not require documented progression before entry. The overall estimate includes people with stable disease and cannot isolate the effect in those with recent progression.",
+    { quote: { label: "ZETA post hoc analysis, baseline disease groups", url: "https://pubmed.ncbi.nlm.nih.gov/32584630/", checkedOn: "2026-12-12",
+      text: "Eligible patients from the ZETA trial were divided into 4 disease severity subgroups: progression and symptoms, symptoms only, progression only, and no progression and no symptoms assessed at baseline." } }),
   doubt("zeta-os-crossover", "zeta-os",
     "Placebo participants could take vandetanib after progression, which can hide a survival difference.",
     pubmed("ZETA abstract", "22025146", "On objective disease progression, patients could elect to receive open-label vandetanib.")),

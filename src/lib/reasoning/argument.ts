@@ -116,6 +116,58 @@ export const ResultBindingSchema = z.strictObject({
 export type ResultBinding = z.infer<typeof ResultBindingSchema>;
 export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
 
+/** A quoted passage of a guideline, label, protocol or paper, with where and when it was read. */
+export const QuoteSchema = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
+export type SourceQuote = z.infer<typeof QuoteSchema>;
+
+/**
+ * How a cohort's protocol bounded brain metastases, from strictest to most permissive, and `required` for a cohort that
+ * enrolled only people with them. A boolean cannot carry it: "treated and stable allowed" and "active allowed" admit
+ * different patients.
+ */
+export const CNS_ENVELOPES = ["excluded", "treated-stable-only", "asymptomatic-allowed", "active-allowed", "required"] as const;
+export type CnsEnvelope = (typeof CNS_ENVELOPES)[number];
+
+const percent = z.number().min(0).max(100);
+
+/**
+ * A TRIAL ENROLMENT ENVELOPE: the bounds a cohort's protocol set on who could enter it, on the dimensions where a
+ * patient most often falls outside a trial without the evidence saying so (performance status, age, brain metastases,
+ * kidney and heart function), and how many such people were in fact enrolled.
+ *
+ * It is a side channel, not a situation. A cohort's population situation says whom a result is about; the envelope says
+ * whom the protocol would have admitted, and `enrolled` says who came. A protocol that admitted ECOG 2 and enrolled few
+ * such people admitted the patient and learned little about them. enrolment-envelope.ts reads it; no eligibility depends on it.
+ *
+ * Every number is quoted: `sources` must contain each bound and each enrolled figure (`envelopeNumberGrounding`).
+ * Bounds are inclusive: `ecogMax: 1` admits 0 and 1, `ageMax: 75` admits a 75-year-old, `renalMinCrCl: 30` admits 30.
+ */
+export const EnrolmentEnvelopeSchema = z.strictObject({
+  /** The highest ECOG/WHO performance status the protocol admitted. */
+  ecogMax: z.number().int().min(0).max(4).optional(),
+  /** Age bounds in completed years, inclusive. */
+  ageMin: z.number().nonnegative().optional(),
+  ageMax: z.number().positive().optional(),
+  cns: z.enum(CNS_ENVELOPES).optional(),
+  /** Whether leptomeningeal disease was admitted, when the protocol says so separately from brain metastases. */
+  leptomeningeal: z.enum(["excluded", "allowed"]).optional(),
+  /** The lowest creatinine clearance admitted, in mL/min. */
+  renalMinCrCl: z.number().positive().optional(),
+  /** The lowest left ventricular ejection fraction admitted, in percent. */
+  lvefMin: percent.optional(),
+  /** Other organ-function criteria in the protocol's words. Printed, never evaluated. */
+  organNotes: z.string().min(1).optional(),
+  /** Who was in fact enrolled, as the report gives it: allowed by protocol is not represented in the data. */
+  enrolled: z.strictObject({
+    ecog2Percent: percent.optional(),
+    age75PlusPercent: percent.optional(),
+    medianAge: z.number().positive().optional(),
+    cnsPercent: percent.optional(),
+  }).optional(),
+  sources: z.array(QuoteSchema).min(1),
+}).refine(e => e.ageMin === undefined || e.ageMax === undefined || e.ageMin <= e.ageMax, "ageMin is above ageMax");
+export type EnrolmentEnvelope = z.infer<typeof EnrolmentEnvelopeSchema>;
+
 /** A named group of patients and the group(s) it lies inside or overlaps. Results from nested or overlapping cohorts share people. */
 export const CohortSchema = z.strictObject({
   id,
@@ -127,6 +179,11 @@ export const CohortSchema = z.strictObject({
   overlapsWith: z.array(id).min(1).optional(),
   /** Corpus trial id when the cohort is a trial's population or part of it. */
   trial: id.optional(),
+  /**
+   * Whom the cohort's protocol admitted and who was enrolled (`EnrolmentEnvelopeSchema`). A sub-cohort without one
+   * inherits its single parent's (`resolveCohortEnvelope`).
+   */
+  envelope: EnrolmentEnvelopeSchema.optional(),
 });
 export type Cohort = z.infer<typeof CohortSchema>;
 
@@ -146,7 +203,7 @@ export const INFERENCES = [
   "cross-trial", "surrogate", "rate-description", "guideline", "regulatory",
 ] as const;
 
-const Quote = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
+const Quote = QuoteSchema;
 
 /** A dimension of a population, or of what was compared or measured, on which an evidence line departs from its claim. */
 export const GAP_KEYS = ["cancer", "intervention", "comparator", "regimen", "endpoint", "timeOrigin", "assay"] as const;

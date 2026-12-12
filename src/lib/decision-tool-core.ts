@@ -60,21 +60,52 @@ export type Answers = Record<string, string>;
 export type CardStatus = { eligibility: "applies" | "undetermined"; /** What would decide it, in the reader's words. */ dependsOn: string[] };
 
 /**
+ * Which answers a companion card or a lead condition matches: per question id, the answer values that match. A
+ * question not named matches every answer.
+ */
+export type AnswerMatch = Readonly<Record<string, readonly string[]>>;
+
+/**
+ * Where a compiled card comes from. `option`: a decision-model option, or a facet of one (`branches`: indices into
+ * the option's `appliesTo` branches, when the card shows only some of them). `companion`: a card shown beside the
+ * options when the answers match, leading them when they match `lead`; it is not an option and never stands in for
+ * the gap card. `gap`: the card that says no option in the model matches.
+ */
+export type CardBinding =
+  | { option: string; branches?: number[] }
+  | { companion: AnswerMatch; lead?: AnswerMatch }
+  | { gap: true };
+
+/**
  * A compiled tool's eligibility rule, factorised so the browser can run it without the graph. For each option, each
  * of its branches (`appliesTo`) holds one character per answer of every question, in order: `m` the answer places the
  * reader inside the branch, `d` it contradicts the branch, `o` it leaves the branch's dimension open (the option then
  * depends on that question). `fixed` lists what the branch turns on that no question asks (indices into `labels`).
  * This is `eligibilityOf` evaluated one question at a time, which is exact because no two questions set the same
  * dimension; src/lib/reasoning/decision-compiler.test.ts checks it against the server's `decide` on every answer.
+ *
+ * Batch-2 additions, all optional, so a program without them runs exactly as before:
+ *
+ *  - `derived`: virtual questions the reader is never asked, whose answer is read from the answers to real ones (a
+ *    polyp's risk factors from age, PSC, ethnicity and shape). Each takes the real questions `from` as the digits of a
+ *    mixed-radix number, the first most significant, and `table` maps that number to one of its `size` answers. Their
+ *    answers follow the real questions' in every branch's `rel`, and their labels follow the questions' in `labels`.
+ *  - `companion` on an option entry: a card shown when one of its branches matches (no `d`; companions never hold `o`),
+ *    always as applying. It is not an option: it never decides whether the gap card shows. When one of its `lead`
+ *    patterns matches it leads the cards; otherwise it keeps its place.
+ *  - `inOrder`: cards keep the order the program lists them, each with its own status, instead of those that apply
+ *    first. A tool whose cards were designed in reading order (a guideline's sequence) sets it.
  */
 export type EligibilityProgram = {
-  /** What an option may depend on: every question's label, then each unasked criterion. */
+  /** What an option may depend on: every question's label, then each derived question's, then each unasked criterion. */
   labels: string[];
   /** Per question, per answer: the drugs it says were given, and whether it leaves the history unknown. */
   answers: { drugs: string[]; priorUnknown: boolean }[][];
-  options: { card: number; requiresPrior: string[]; branches: { rel: string; fixed: number[] }[] }[];
+  options: { card: number; requiresPrior: string[]; branches: { rel: string; fixed: number[] }[]; companion?: true; lead?: { rel: string }[] }[];
   /** The card shown when no option applies or may apply, if any combination of answers reaches it. */
   gapCard?: number;
+  derived?: { from: number[]; size: number; table: number[] }[];
+  inOrder?: true;
 };
 
 /** What a compiled tool carries besides the fields every tool has. */
@@ -101,6 +132,13 @@ export type CompiledToolInfo = {
    * against `decide`. This is how a card is known to be reachable when the answers are too many to enumerate.
    */
   witnesses: Record<string, Answers>;
+  /** For a tool compiled with card specs: where each card comes from. Absent when every card is one whole option. */
+  cards?: Record<string, CardBinding>;
+  /**
+   * A shadow compile: built and checked against the hand-written tool of the same id, never served in its place.
+   * `src/lib/decision-tools.ts` serves a compiled tool only when this is absent.
+   */
+  shadow?: true;
 };
 
 export type DecisionTool = {
@@ -210,22 +248,47 @@ const APPLIES: CardStatus = { eligibility: "applies", dependsOn: [] };
 /** Whether the drugs given meet a prerequisite list: each drug given, or a drug given that carries it (`validatePlan`). */
 export const priorMet = (req: string, prior: readonly string[]) => prior.includes(req) || prior.some((p) => p.startsWith(`${req}-`));
 
+/** The answer index of every question, real and derived, for a complete set of answers; undefined if incomplete. */
+export function programAnswers(program: Pick<EligibilityProgram, "derived">, inputs: ToolInput[], a: Answers): number[] | undefined {
+  const picked = inputs.map((q) => q.options.findIndex((o) => o.value === a[q.id]));
+  if (picked.some((k) => k < 0)) return undefined;
+  for (const d of program.derived ?? []) picked.push(d.table[d.from.reduce((n, q) => n * inputs[q].options.length + picked[q], 0)]);
+  return picked;
+}
+
+/** How many answers each question has, real then derived: the widths of the blocks of a branch's `rel`. */
+export const programWidths = (program: Pick<EligibilityProgram, "derived">, inputs: ToolInput[]): number[] =>
+  [...inputs.map((q) => q.options.length), ...(program.derived ?? []).map((d) => d.size)];
+
+/** Whether a `rel` string has no contradiction at the given answers (`o` counts as open, not as a contradiction). */
+const relMatches = (rel: string, offsets: readonly number[], picked: readonly number[]) => picked.every((k, q) => rel[offsets[q] + k] !== "d");
+
 /** Run a compiled tool's eligibility program for a complete set of answers: card index and status, in order. */
 export function runProgram(program: EligibilityProgram, inputs: ToolInput[], a: Answers): { card: number; status: CardStatus }[] {
-  const picked = inputs.map((q) => q.options.findIndex((o) => o.value === a[q.id]));
-  if (picked.some((k) => k < 0)) return [];
-  const offsets = inputs.map((_, i) => inputs.slice(0, i).reduce((n, q) => n + q.options.length, 0));
-  const prior = [...new Set(picked.flatMap((k, q) => program.answers[q][k].drugs))];
-  const unknownPrior = picked.map((k, q) => (program.answers[q][k].priorUnknown ? q : -1)).filter((q) => q >= 0);
-  const applies: { card: number; status: CardStatus }[] = [];
-  const maybe: { card: number; status: CardStatus }[] = [];
-  for (const o of program.options) {
+  const picked = programAnswers(program, inputs, a);
+  if (!picked) return [];
+  const widths = programWidths(program, inputs);
+  const offsets = widths.map((_, i) => widths.slice(0, i).reduce((n, w) => n + w, 0));
+  const real = picked.slice(0, inputs.length);
+  const prior = [...new Set(real.flatMap((k, q) => program.answers[q][k].drugs))];
+  const unknownPrior = real.map((k, q) => (program.answers[q][k].priorUnknown ? q : -1)).filter((q) => q >= 0);
+  type Shown = { card: number; status: CardStatus; at: number };
+  const applies: Shown[] = [];
+  const maybe: Shown[] = [];
+  const leads: Shown[] = [];
+  const trailing: Shown[] = [];
+  for (const [at, o] of program.options.entries()) {
+    if (o.companion) {
+      if (!o.branches.some((b) => relMatches(b.rel, offsets, picked))) continue;
+      (o.lead?.some((l) => relMatches(l.rel, offsets, picked)) ? leads : trailing).push({ card: o.card, status: APPLIES, at });
+      continue;
+    }
     let state: "ineligible" | "undetermined" | "applies" = "ineligible";
     const missing = new Set<number>();
     for (const b of o.branches) {
       let contradicted = false;
       const open: number[] = [];
-      for (let q = 0; q < inputs.length; q++) {
+      for (let q = 0; q < picked.length; q++) {
         const r = b.rel[offsets[q] + picked[q]];
         if (r === "d") { contradicted = true; break; }
         if (r === "o") open.push(q);
@@ -246,10 +309,16 @@ export function runProgram(program: EligibilityProgram, inputs: ToolInput[], a: 
       could.forEach((q) => missing.add(q!));
     }
     const dependsOn = [...missing].sort((x, y) => x - y).map((i) => program.labels[i]);
-    (state === "applies" ? applies : maybe).push({ card: o.card, status: state === "applies" ? APPLIES : { eligibility: "undetermined", dependsOn } });
+    (state === "applies" ? applies : maybe).push({ card: o.card, status: state === "applies" ? APPLIES : { eligibility: "undetermined", dependsOn }, at });
   }
-  const out = [...applies, ...maybe];
-  return out.length || program.gapCard === undefined ? out : [{ card: program.gapCard, status: APPLIES }];
+  const strip = (xs: Shown[]) => xs.map(({ card, status }) => ({ card, status }));
+  if (!applies.length && !maybe.length) {
+    // Companions say something about the answers, not about the options: they never stand in for the gap card.
+    const gap = program.gapCard === undefined ? [] : [{ card: program.gapCard, status: APPLIES, at: -1 }];
+    return strip([...leads, ...gap, ...trailing]);
+  }
+  const body = program.inOrder ? [...applies, ...maybe, ...trailing].sort((x, y) => x.at - y.at) : [...applies, ...maybe, ...trailing];
+  return strip([...leads, ...body]);
 }
 
 /** The cards for a complete set of answers, from the table or the program the server sent. */

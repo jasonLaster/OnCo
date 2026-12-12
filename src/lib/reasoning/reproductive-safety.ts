@@ -1,0 +1,322 @@
+import type { Dimension, Situation } from "./situation";
+
+/**
+ * REPRODUCTIVE AND CYP2D6 SAFETY: PREGNANCY, FERTILITY AND TAMOXIFEN WITH A CYP2D6 INHIBITOR.
+ *
+ * Three questions a decision model's options are never written on, answered from the drugs an option gives and the
+ * facts the patient states, in the shape of patient-safety.ts so that its board can carry them:
+ *
+ *   pregnancyAlerts        a pregnant patient and an option giving a drug whose US label lists pregnancy as a
+ *                          contraindication (contraindicated) or says it can cause fetal harm (hold: not started until
+ *                          the pregnancy has been reviewed by the treating and obstetric teams).
+ *   cyp2d6Alerts           tamoxifen with a strong or moderate CYP2D6 inhibitor (warning).
+ *   fertilityCounselling   a prompt to discuss fertility preservation before an option that gives a drug whose label
+ *                          reports impaired fertility in treated people, unless the patient has said it does not apply.
+ *
+ * Every drug list here was read from its US label on DailyMed on 2026-12-12 (`DAILYMED_SETIDS` names the label read),
+ * by the label's own words, not by class: "can cause fetal harm" or "may cause fetal harm" for the pregnancy list,
+ * pregnancy under CONTRAINDICATIONS for the contraindicated list, and a statement about people (not only animals) for
+ * the fertility list. A drug not listed is not thereby safe: dacarbazine, erlotinib and sotorasib were read and their
+ * labels do not use that phrase, and drugs not read are not listed. Radiotherapy is not covered: no source was read.
+ *
+ * It imports no engine module, so patient-safety.ts may import it without a cycle. Callers pass an option's drugs with
+ * every regimen id already expanded into its components (`optionDrugs` in patient-safety.ts).
+ */
+
+export type ReproductiveSeverity = "contraindicated" | "hold" | "warning";
+export type ReproductiveGateId = "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "cyp2d6-tamoxifen";
+
+export type Source = { label: string; url: string; text: string; checkedOn: string };
+
+export type ReproductiveAlert = {
+  gate: ReproductiveGateId;
+  severity: ReproductiveSeverity;
+  /** The patient fact that set the gate off. */
+  dimension: Dimension;
+  values: readonly string[];
+  /** The option's drugs that trip the gate. */
+  drugs: string[];
+  detail: string;
+  basis: string;
+  sources: Source[];
+};
+
+export type FertilityPrompt = {
+  kind: "fertility-counselling";
+  /** `referral` when the patient has stated a fertility goal; `discuss` when the goal is not yet known. */
+  urgency: "referral" | "discuss";
+  drugs: string[];
+  detail: string;
+  basis: string;
+  sources: Source[];
+};
+
+const CHECKED = "2026-12-12";
+const dailymed = (setid: string) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${setid}`;
+
+/** The DailyMed label read for each drug id listed here, by set id. */
+export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
+  "cyclophosphamide": "b75d72ab-861c-4463-884b-d499d306bbd2", "doxorubicin": "00634b2b-4e48-4178-8877-28582af894ad",
+  "vincristine": "b22e4c8e-dbe1-4d4b-a026-e1812974071c", "epirubicin": "0a03c798-a652-4895-b29c-3b521a89ba42",
+  "docetaxel": "3538b979-8cac-49ed-b8dc-50f73ce38c72", "paclitaxel": "e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+  "nab-paclitaxel": "24d10449-2936-4cd3-b7db-a7683db721e4", "carboplatin": "f91c48da-68d1-4aa7-89b8-d84a3e8b629b",
+  "cisplatin": "93edf309-993c-48ec-be90-27d89c86b62b", "oxaliplatin": "a6f89dc3-a594-4b5b-8728-272e20c1ecb5",
+  "capecitabine": "e702d84d-7162-4751-bf37-d724cc7e45a5", "fluorouracil": "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+  "gemcitabine": "e18ed1cb-7dd0-4001-bfda-17d1f4587fb8", "irinotecan": "e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+  "etoposide": "157d4e0f-806d-4011-9dec-97e2449e507b", "cytarabine": "e3a8c0e9-19ed-49b7-8464-11e8806f47fd",
+  "temozolomide": "046a9011-3911-4d3f-a15f-fbb56d5aad56", "lomustine": "3529fe2f-3c23-4862-bb20-b48026957082",
+  "daunorubicin": "9705fa12-499e-41a3-8fb4-f6df0858b851", "idarubicin": "d31254be-6bd2-4ac1-acab-bc00e2209d28",
+  "cabazitaxel": "de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa", "bleomycin": "640602f9-a7df-46f0-a9b1-19c471008bee",
+  "vinblastine": "f073b58e-56d6-4c8d-a2ce-b37719402d77", "bendamustine": "ace9a43b-f9bd-4896-abfe-0ef4fec67ddf",
+  "fludarabine": "291f6ee2-f5d2-ae6c-e063-6294a90a5951", "azacitidine": "3495a71a-cc04-4776-851f-f185956f32af",
+  "trifluridine-tipiracil": "f5beed22-d71d-4c0d-8dca-2c7317d65d85", "lurbinectedin": "632bb50c-3bcb-4c85-9056-fc33410550ae",
+  "topotecan": "b23b46f5-c276-47f5-8bbd-940680b3f579", "liposomal-irinotecan": "c8b58efa-1820-48a4-b70d-62918fc4abfc",
+  "cpx-351": "7ea701ce-e7d3-4349-a9c2-642a501d45c8", "lenalidomide": "5fa97bf5-28a2-48f1-8955-f56012d296be",
+  "pomalidomide": "2b25ef01-5c9e-11e1-b86c-0800200c9a66", "thalidomide": "2eda833b-1357-4ed4-a093-194524fcb061",
+  "olaparib": "741ff3e3-dc1a-45a6-84e5-2481b27131aa", "niraparib": "b7f675e2-159c-490c-b6f4-3f16d9492b7d",
+  "rucaparib": "0295d202-1cfe-7659-e063-6294a90a476e", "talazoparib": "13839d4f-6acf-4ffb-a128-79df59319273",
+  "tamoxifen": "1e6ff055-590c-41e6-9530-1fdf04cdbd02", "letrozole": "82b77d74-085f-45ac-a7dd-1f5c038bf406",
+  "anastrozole": "acbfaaa9-503c-4691-9828-76a7146ed6de", "exemestane": "cf066b7a-032a-416c-8d40-15ba581423e3",
+  "fulvestrant": "83d7a440-e904-4e36-afb5-cb02b1c919f7", "elacestrant": "aa66ae5c-2bd2-4444-8178-b55651e054ef",
+  "palbociclib": "89a142d5-7e61-48bf-9e77-e2cd124c4792", "ribociclib": "aaeaef94-f3f5-4367-8ea2-b181d7be2da8",
+  "abemaciclib": "be4bc0de-0fdc-4d46-8d25-be43c79e6a06", "osimertinib": "5e81b4a7-b971-45e1-9c31-29cea8c87ce7",
+  "alectinib": "42c49deb-713b-427a-9670-08af08adcffb", "lorlatinib": "2b34d62d-e02a-4af3-bc0d-1571dd4ee76d",
+  "crizotinib": "2a51b0de-47d6-455e-a94c-d2c737b04ff7", "lenvatinib": "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
+  "sunitinib": "43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c", "cabozantinib": "3850cce2-6137-42e5-a792-d318c4a4b3b5",
+  "axitinib": "8a903e31-936e-4ed7-8a59-59f32374f338", "sorafenib": "b50667e4-5ebc-4968-a646-d605058dbef0",
+  "gefitinib": "827d60e8-7e07-41b7-c28b-49ef1c4a5a41", "selpercatinib": "7fa848ba-a59c-4144-9f52-64d090f4d828",
+  "dabrafenib": "fee1e6b1-e1a5-4254-9f2e-a70e0f8dbdea", "trametinib": "0002ad27-779d-42ab-83b5-bc65453412a1",
+  "encorafenib": "235dfc38-0f0b-4037-b501-7a9f4294740c", "ibrutinib": "0dfd0279-ff17-4ea9-89be-9803c71bab44",
+  "acalabrutinib": "b1409184-3267-4d8c-8f17-4e01f69828b1", "zanubrutinib": "3e08fe23-d70e-424c-bc51-1222e320f902",
+  "venetoclax": "b118a40d-6b56-cee3-10f6-ded821a97018", "quizartinib": "29cdbcfe-497d-4e78-bb7b-2d4acafe8e86",
+  "gilteritinib": "b5ff59aa-9c0d-49a8-9053-1f179b482383", "midostaurin": "11fa3fc9-6776-49a6-b1c1-653f627c3e58",
+  "capivasertib": "d698c106-2322-401e-b738-cbd83c843ecf", "alpelisib": "b20b4e18-7a4b-4500-a08f-06c6dab0ee5b",
+  "neratinib": "d1e41dcf-e82a-47c2-a0ad-6c6eef621834", "tucatinib": "f27eb1b9-b7fc-424e-988f-84dd7bb195a3",
+  "ivosidenib": "65d254c0-67ad-42c4-b972-ad463b755b2d", "everolimus": "2150f73a-179b-4afc-b8ce-67c85cc72f04",
+  "fruquintinib": "186d786e-dc8a-45f2-b5e1-01ac0201879f", "regorafenib": "824f19c9-0546-4a8a-8d8f-c4055c04f7c7",
+  "trastuzumab-deruxtecan": "7e67e73e-ddf4-4e4d-8b50-09d7514910b6", "trastuzumab-emtansine": "23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
+  "sacituzumab-govitecan": "57a597d2-03f0-472e-b148-016d7169169d", "datopotamab-deruxtecan": "2950227c-6230-4ca4-a135-46e44d9424a0",
+  "trastuzumab": "492dbdb2-077e-4064-bff3-372d6af0a7a2", "pertuzumab": "17f85d17-ab71-4f5b-9fe3-0b8c822f69ff",
+  "bevacizumab": "939b5d1f-9fb2-4499-80ef-0607aa6b114e", "enfortumab-vedotin": "b5631d3e-4604-4363-8f20-11dfc5a4a8ed",
+  "polatuzumab-vedotin": "20a16ab2-f338-4abb-9dcd-254bd949a2bc", "brentuximab-vedotin": "3904f8dd-1aef-3490-e48f-bd55f32ed67f",
+  "mirvetuximab-soravtansine": "00c424b5-6ccd-48ab-9e88-1986451120e2", "pembrolizumab": "9333c79b-d487-4538-a9f0-71b91a02b287",
+  "nivolumab": "f570b9c4-6846-4de2-abfa-4d0a4ae4e394", "ipilimumab": "2265ef30-253e-11df-8a39-0800200c9a66",
+  "atezolizumab": "6fa682c9-a312-4932-9831-f286908660ee", "durvalumab": "8baba4ea-2855-42fa-9bd9-5a7548d4cec3",
+  "rituximab": "b172773b-3905-4a1c-ad95-bab4b6126563", "daratumumab": "a4d0efe9-5e54-467e-9eb4-56fa7d53b60b",
+};
+
+/** The sentence of each label that says the drug can, or may, cause fetal harm, in the label's words. */
+export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
+  "cyclophosphamide": "Embryo-Fetal Toxicity Based on its mechanism of action and published reports of effects in pregnant patients or animals, cyclophosphamide capsules can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations (8.1) , Clinical Pharmacology (12.1) and Nonclinical Toxicology (13.1) ] .",
+  "doxorubicin": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, Doxorubicin Hydrochloride Injection can cause fetal harm when administered to a pregnant woman; avoid the use of Doxorubicin Hydrochloride Injection during the 1 st trimester.",
+  "vincristine": "Pregnancy Vincristine sulfate can cause fetal harm when administered to a pregnant woman.",
+  "epirubicin": "Embryo-Fetal Toxicity Based on findings from animals and its mechanism of action, ELLENCE can cause fetal harm when administered to a pregnant woman; avoid the use of ELLENCE during the 1 st trimester.",
+  "docetaxel": "Embryo-Fetal Toxicity Based on findings from animal reproduction studies and its mechanism of action, BEIZRAY can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology ( 12.1 )] .",
+  "paclitaxel": "Pregnancy Paclitaxel injection can cause fetal harm when administered to a pregnant woman.",
+  "nab-paclitaxel": "Embryo-Fetal Toxicity Based on mechanism of action and findings in animals, ABRAXANE can cause fetal harm when administered to a pregnant woman.",
+  "carboplatin": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, KYXATA can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology (12.1) ] .",
+  "cisplatin": "Embryo-Fetal Toxicity Based on human data, AXYCIS can cause fetal harm when administered to a pregnant woman.",
+  "oxaliplatin": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, oxaliplatin can cause fetal harm when administered to a pregnant woman.",
+  "capecitabine": "Embryo-Fetal Toxicity Based on findings from animal reproduction studies and its mechanism of action, XELODA can cause fetal harm when administered to a pregnant woman.",
+  "fluorouracil": "Embryofetal Toxicity Based on its mechanism of action and animal reproduction studies, FAVLYXA can cause fetal harm when administered during pregnancy [see Use in Specific Populations (8.1) , and Clinical Pharmacology (12.1) ] .",
+  "gemcitabine": "Embryo-Fetal Toxicity Based on animal data and its mechanism of action, Gemcitabine Injection can cause fetal harm when administered to a pregnant woman.",
+  "irinotecan": "Embryo-Fetal Toxicity Based on its mechanism of action and findings in animals, CAMPTOSAR can cause fetal harm when administered to a pregnant woman.",
+  "etoposide": "Pregnancy Teratogenic Effects: Pregnancy Category D Etoposide Injection USP can cause fetal harm when administered to a pregnant woman.",
+  "cytarabine": "Use in Pregnancy Cytarabine Injection can cause fetal harm when administered to a pregnant woman.",
+  "temozolomide": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, TEMODAR can cause fetal harm when administered to a pregnant woman.",
+  "lomustine": "Embryo-Fetal Toxicity Based on animal data and its mechanism of action, Gleostine can cause fetal harm when administered to a pregnant woman.",
+  "daunorubicin": "Pregnancy Daunorubicin hydrochloride may cause fetal harm when administered to a pregnant woman.",
+  "idarubicin": "Embryo-Fetal Toxicity Based on findings from animal reproductive studies and its mechanism of action [see Clinical Pharmacology (12.1) ] , idarubicin hydrochloride injection can cause fetal harm when administered to pregnant women.",
+  "cabazitaxel": "Embryo-Fetal Toxicity Based on findings in animal reproduction studies and its mechanism of action, JEVTANA can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology (12.1) ] .",
+  "bleomycin": "Usage in Pregnancy Pregnancy “Category D” Bleomycin can cause fetal harm when administered to a pregnant woman.",
+  "vinblastine": "Vinblastine sulfate can cause fetal harm when administered to a pregnant woman.",
+  "bendamustine": "Embryo-Fetal Toxicity Based on findings from animal reproduction studies and the drug’s mechanism of action, BENDEKA can cause fetal harm when administered to a pregnant woman.",
+  "fludarabine": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, Fludarabine Phosphate Injection can cause fetal harm when administered to a pregnant woman.",
+  "azacitidine": "Embryo-Fetal Toxicity Based on the mechanism of action and findings in animals, VIDAZA can cause fetal harm when administered to a pregnant woman.",
+  "trifluridine-tipiracil": "Embryo-Fetal Toxicity Based on animal studies and its mechanism of action, LONSURF can cause fetal harm when administered to a pregnant woman.",
+  "lurbinectedin": "Embryo-Fetal Toxicity Based on animal data and its mechanism of action [see Clinical Pharmacology (12.1) ] ZEPZELCA can cause fetal harm when administered to a pregnant woman.",
+  "topotecan": "Embryo-Fetal Toxicity Based on animal data, HYCAMTIN can cause fetal harm when administered to a pregnant woman.",
+  "liposomal-irinotecan": "Embryo-Fetal Toxicity Based on animal data with irinotecan HCl and the mechanism of action of ONIVYDE, ONIVYDE can cause fetal harm when administered to a pregnant woman.",
+  "cpx-351": "Females and Males of Reproductive Potential VYXEOS can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations ( 8.1 )] .",
+  "lenalidomide": "Pregnancy REVLIMID can cause fetal harm when administered to a pregnant female.",
+  "pomalidomide": "POMALYST can cause fetal harm when administered to a pregnant female [see Warnings and Precautions (5.1) and Use in Specific Populations (8.1) ].",
+  "thalidomide": "THALOMID can cause fetal harm when administered to a pregnant female [see Boxed Warning , Warnings and Precautions (5.1) and Use in Specific Populations (8.1) ] .",
+  "olaparib": "Embryo-Fetal Toxicity Lynparza can cause fetal harm when administered to a pregnant woman based on its mechanism of action and findings in animals.",
+  "niraparib": "Embryo-Fetal Toxicity Based on its mechanism of action, ZEJULA can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology ( 12.1 )] .",
+  "rucaparib": "Embryo-Fetal Toxicity Rubraca can cause fetal harm when administered to a pregnant woman based on its mechanism of action and findings from animal studies.",
+  "talazoparib": "Embryo-Fetal Toxicity Based on its mechanism of action and findings from animal data, TALZENNA can cause fetal harm when administered to a pregnant woman.",
+  "tamoxifen": "Embryo-Fetal Toxicity Tamoxifen can cause fetal harm when administered to a pregnant woman.",
+  "letrozole": "Females and Males of Reproductive Potential Pregnancy Testing Based on animal studies, Femara can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations (8.1)] .",
+  "anastrozole": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, ARIMIDEX can cause fetal harm when administered to a pregnant woman.",
+  "exemestane": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, AROMASIN can cause fetal harm when administered to a pregnant woman.",
+  "fulvestrant": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, FASLODEX can cause fetal harm when administered to a pregnant woman.",
+  "elacestrant": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, ORSERDU can cause fetal harm when administered to a pregnant woman.",
+  "palbociclib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, IBRANCE can cause fetal harm when administered to a pregnant woman.",
+  "ribociclib": "Embryo-Fetal Toxicity Based on findings from animal studies and the mechanism of action, KISQALI can cause fetal harm when administered to a pregnant woman.",
+  "abemaciclib": "Embryo-Fetal Toxicity Based on findings from animal studies and the mechanism of action, VERZENIO can cause fetal harm when administered to a pregnant woman.",
+  "osimertinib": "Embryo-Fetal Toxicity Based on data from animal studies and its mechanism of action, TAGRISSO can cause fetal harm when administered to a pregnant woman.",
+  "alectinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, ALECENSA can cause fetal harm when administered to pregnant women.",
+  "lorlatinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, LORBRENA can cause fetal harm when administered to a pregnant woman.",
+  "crizotinib": "Embryo-Fetal Toxicity Based on its mechanism of action, XALKORI can cause fetal harm when administered to a pregnant woman.",
+  "lenvatinib": "6 Embryo -F etal Toxicity Based on its mechanism of action and data from animal reproduction studies, LENVIMA can cause fetal harm when administered to a pregnant woman.",
+  "sunitinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, SUTENT can cause fetal harm when administered to pregnant woman.",
+  "cabozantinib": "Embryo-Fetal Toxicity Based on data from animal studies and its mechanism of action, CABOMETYX can cause fetal harm when administered to a pregnant woman.",
+  "axitinib": "Embryo-Fetal Toxicity Based on its mechanism of action and findings from animal studies, INLYTA can cause fetal harm when administered to a pregnant woman.",
+  "sorafenib": "Embryo-Fetal Toxicity Based on its mechanism of action and findings in animals, NEXAVAR may cause fetal harm when administered to a pregnant woman.",
+  "gefitinib": "Embryo-fetal Toxicity Based on its mechanism of action and data from animal reproduction studies IRESSA can cause fetal harm when administered to a pregnant woman.",
+  "selpercatinib": "Embryo-Fetal Toxicity Based on data from animal reproduction studies and its mechanism of action, RETEVMO can cause fetal harm when administered to a pregnant woman.",
+  "dabrafenib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, TAFINLAR can cause fetal harm when administered to a pregnant woman.",
+  "trametinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, MEKINIST can cause fetal harm when administered to a pregnant woman.",
+  "encorafenib": "Embryo-Fetal Toxicity Based on its mechanism of action, BRAFTOVI can cause fetal harm when administered to a pregnant woman.",
+  "ibrutinib": "Embryo-Fetal Toxicity Based on findings in animals, IMBRUVICA can cause fetal harm when administered to a pregnant woman.",
+  "acalabrutinib": "( 8.6 ) 8.1 Pregnancy Risk Summary Based on findings in animals, CALQUENCE may cause fetal harm and dystocia when administered to a pregnant woman.",
+  "zanubrutinib": "Embryo-Fetal Toxicity Based on findings in animals, BRUKINSA can cause fetal harm when administered to a pregnant woman.",
+  "venetoclax": "Females and Males of Reproductive Potential VENCLEXTA may cause fetal harm when administered to pregnant women [see Use in Specific Populations ( 8.1 )] .",
+  "quizartinib": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, VANFLYTA can cause fetal harm when administered to a pregnant woman.",
+  "gilteritinib": "Females and Males of Reproductive Potential XOSPATA can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations ( 8.1 )] .",
+  "midostaurin": "Risk Summary Based on mechanism of action and findings in animal reproduction studies, RYDAPT may cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology (12.1)] .",
+  "capivasertib": "Embryo-Fetal Toxicity Based on findings from animals and mechanism of action, TRUQAP can cause fetal harm when administered to a pregnant woman [see Clinical Pharmacology (12.1) ] .",
+  "alpelisib": "Embryo-Fetal Toxicity Based on findings in animals and its mechanism of action, PIQRAY can cause fetal harm when administered to a pregnant woman.",
+  "neratinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, NERLYNX can cause fetal harm when administered to a pregnant woman.",
+  "tucatinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, TUKYSA can cause fetal harm when administered to a pregnant woman.",
+  "ivosidenib": "Pregnancy Risk Summary Based on animal embryo-fetal toxicity studies, TIBSOVO may cause fetal harm when administered to a pregnant woman.",
+  "everolimus": "Embryo-Fetal Toxicity Based on animal studies and the mechanism of action, AFINITOR/AFINITOR DISPERZ can cause fetal harm when administered to a pregnant woman.",
+  "fruquintinib": "Embryo-Fetal Toxicity Based on findings in animal studies and its mechanism of action, FRUZAQLA can cause fetal harm when administered to pregnant women.",
+  "regorafenib": "Embryo-Fetal Toxicity Based on animal studies and its mechanism of action, STIVARGA can cause fetal harm when administered to a pregnant woman.",
+  "trastuzumab-deruxtecan": "Embryo-Fetal Toxicity Based on its mechanism of action, ENHERTU can cause fetal harm when administered to a pregnant woman.",
+  "trastuzumab-emtansine": "Embryo-Fetal Toxicity KADCYLA can cause fetal harm when administered to a pregnant woman.",
+  "sacituzumab-govitecan": "Contraception Females TRODELVY can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations (8.1) ] .",
+  "datopotamab-deruxtecan": "( 2.3 , 2.4 , 5.3 ) Embryo-Fetal Toxicity : DATROWAY can cause fetal harm.",
+  "trastuzumab": "Embryo-Fetal Toxicity Herceptin can cause fetal harm when administered to a pregnant woman.",
+  "pertuzumab": "Embryo-Fetal Toxicity Based on its mechanism of action and findings in animal studies, PERJETA can cause fetal harm when administered to a pregnant woman.",
+  "bevacizumab": "Embryo-Fetal Toxicity Based on its mechanism of action and findings from animal studies, Avastin may cause fetal harm when administered to pregnant women.",
+  "enfortumab-vedotin": "Embryo-Fetal Toxicity Based on the mechanism of action and findings in animals, PADCEV can cause fetal harm when administered to a pregnant woman.",
+  "polatuzumab-vedotin": "Embryo-Fetal Toxicity Based on the mechanism of action and findings from animal studies, POLIVY can cause fetal harm when administered to a pregnant woman.",
+  "brentuximab-vedotin": "Embryo-Fetal Toxicity Based on the mechanism of action and findings in animals, ADCETRIS can cause fetal harm when administered to a pregnant woman.",
+  "mirvetuximab-soravtansine": "( 2.5 , 5.4 ) Embryo-Fetal Toxicity: ELAHERE can cause fetal harm.",
+  "pembrolizumab": "Embryo-Fetal Toxicity Based on its mechanism of action, KEYTRUDA can cause fetal harm when administered to a pregnant woman.",
+  "nivolumab": "Embryo-Fetal Toxicity Based on its mechanism of action and data from animal studies, OPDIVO can cause fetal harm when administered to a pregnant woman.",
+  "ipilimumab": "Embryo-Fetal Toxicity Based on its mechanism of action and findings from animal studies, YERVOY can cause fetal harm when administered to a pregnant woman.",
+  "atezolizumab": "Embryo-Fetal Toxicity Based on its mechanism of action, TECENTRIQ can cause fetal harm when administered to a pregnant woman.",
+  "durvalumab": "Embryo-Fetal Toxicity Based on its mechanism of action and data from animal studies, IMFINZI can cause fetal harm when administered to a pregnant woman.",
+  "rituximab": "Females and Males of Reproductive Potential RITUXAN can cause fetal harm when administered to a pregnant woman [see Use in Specific Populations (8.1) ] .",
+  "daratumumab": "Embryo-Fetal Toxicity Based on the mechanism of action, DARZALEX can cause fetal harm when administered to a pregnant woman.",
+};
+
+/** Drugs whose label says the drug can, or may, cause fetal harm when given in pregnancy. */
+export const EMBRYO_FETAL_TOXIC: readonly string[] = Object.keys(FETAL_HARM_TEXT);
+
+/** Drugs whose label lists pregnancy under CONTRAINDICATIONS (section 4), with the label's words. */
+export const PREGNANCY_CONTRAINDICATION_TEXT: Readonly<Record<string, string>> = {
+  lenalidomide: "Embryo-Fetal Toxicity Do not use REVLIMID during pregnancy.",
+  pomalidomide: "4.1 Pregnancy POMALYST is contraindicated in females who are pregnant.",
+  thalidomide: "4.1 Pregnancy THALOMID is contraindicated in females who are pregnant.",
+  letrozole: "4 CONTRAINDICATIONS Pregnancy: Letrozole can cause fetal harm",
+};
+export const PREGNANCY_CONTRAINDICATED: readonly string[] = Object.keys(PREGNANCY_CONTRAINDICATION_TEXT);
+
+/**
+ * Drugs whose label reports impaired fertility in treated people, with the label's words. A label that infers it from
+ * animal studies alone ("based on findings in animals ... may impair fertility") is not listed here: NICE NG257 asks
+ * for the discussion before treatment "likely to impair" fertility.
+ */
+export const FERTILITY_IMPAIRING: Readonly<Record<string, string>> = {
+  cyclophosphamide: "Male and female reproductive function and fertility may be impaired in patients being treated with cyclophosphamide capsules.",
+  doxorubicin: "In females of reproductive potential, Doxorubicin hydrochloride may cause infertility and result in amenorrhea. Premature menopause can occur.",
+  epirubicin: "Based on clinical findings and animal studies, ELLENCE may impair female fertility and result in amenorrhea.",
+  cisplatin: "The use of cisplatin has been associated with cumulative dose-dependent ovarian failure, premature menopause, and reduced fertility.",
+  vincristine: "Clinical reports of both male and female patients who received multiple–agent chemotherapy that included vincristine sulfate indicate that azoospermia and amenorrhea can occur in postpubertal patients.",
+  vinblastine: "Aspermia has been reported in man.",
+  bendamustine: "Based on findings from clinical studies, BENDEKA may impair male fertility.",
+  irinotecan: "Based on postmarketing reports, female fertility may be impaired by treatment with CAMPTOSAR.",
+  bevacizumab: "Avastin increases the risk of ovarian failure and may impair fertility.",
+  everolimus: "Menstrual irregularities, secondary amenorrhea, and increases in luteinizing hormone (LH) and follicle stimulating hormone (FSH) occurred in female patients taking AFINITOR/AFINITOR DISPERZ.",
+};
+
+const labelSource = (drug: string, text: string): Source => ({ label: `US label for ${drug} (DailyMed)`, url: dailymed(DAILYMED_SETIDS[drug]), text, checkedOn: CHECKED });
+
+const TAMOXIFEN_CYP2D6 = labelSource("tamoxifen",
+  "7.4 Strong Inhibitors of CYP2D6 The impact on the efficacy of tamoxifen with co-administration of strong CYP2D6 inhibitors (e.g., paroxetine) is not well established. Some studies have shown that the efficacy of tamoxifen may be reduced when the drugs are co-administered as a result of reduced levels of potent active metabolites of tamoxifen . However, other studies have failed to demonstrate such an effect");
+const CPIC_TAMOXIFEN: Source = {
+  label: "CPIC guideline for CYP2D6 and tamoxifen therapy (Goetz and colleagues, Clin Pharmacol Ther 2018; doi:10.1002/cpt.1007; PMID 29385237)",
+  url: "https://doi.org/10.1002/cpt.1007",
+  text: "In general, prolonged overlap of tamoxifen with strong and moderate CYP2D6 inhibitors should be avoided in tamoxifen-treated patients, whereas weak inhibitors are also contraindicated in CYP2D6 IMs.",
+  checkedOn: CHECKED,
+};
+const NICE_NG257: Source = {
+  label: "NICE NG257: fertility problems, fertility preservation for medical indications (2026), recommendation 1.53.1",
+  url: "https://www.nice.org.uk/guidance/ng257/chapter/Fertility-preservation-for-medical-indications",
+  text: "1.53.1 Discuss fertility preservation as an option with people who are preparing for medical treatment, or who have a medical condition, that is likely to impair their fertility. For people who need urgent treatment, this discussion should take place at the earliest possible opportunity.",
+  checkedOn: CHECKED,
+};
+
+type Patient = Partial<Situation>;
+const stated = (patient: Patient, d: Dimension): readonly string[] | undefined => {
+  const v = patient[d] as readonly string[] | undefined;
+  return v?.length ? v : undefined;
+};
+/** A gate acts only when every value the patient states on its dimension is one it acts on. */
+const allAmong = (values: readonly string[] | undefined, when: readonly string[]) => !!values && values.every(v => when.includes(v));
+const among = (drugs: readonly string[], list: readonly string[]) => [...new Set(drugs.filter(d => list.includes(d)))];
+
+/** A pregnant patient and an option that gives a drug the label contraindicates in pregnancy or says can harm a fetus. */
+export function pregnancyAlerts(drugs: readonly string[], patient: Patient): ReproductiveAlert[] {
+  const values = stated(patient, "pregnancyStatus");
+  if (!allAmong(values, ["pregnant"])) return [];
+  const contraindicated = among(drugs, PREGNANCY_CONTRAINDICATED);
+  if (contraindicated.length) {
+    return [{
+      gate: "pregnancy-contraindicated", severity: "contraindicated", dimension: "pregnancyStatus", values: values!, drugs: contraindicated,
+      detail: `the patient is pregnant and this option gives ${contraindicated.join(", ")}, which the US label contraindicates in pregnancy`,
+      basis: "The US labels of lenalidomide, pomalidomide, thalidomide and letrozole list pregnancy as a contraindication (section 4); lenalidomide, pomalidomide and thalidomide carry it in a boxed warning.",
+      sources: contraindicated.map(d => labelSource(d, PREGNANCY_CONTRAINDICATION_TEXT[d])),
+    }];
+  }
+  const harmful = among(drugs, EMBRYO_FETAL_TOXIC);
+  if (!harmful.length) return [];
+  return [{
+    gate: "pregnancy-fetal-harm", severity: "hold", dimension: "pregnancyStatus", values: values!, drugs: harmful,
+    detail: `the patient is pregnant and this option gives ${harmful.join(", ")}, which the US label says can cause fetal harm: not started until the pregnancy has been reviewed by the treating and obstetric teams`,
+    basis: "Each of these drugs' US labels states that it can, or may, cause fetal harm when given to a pregnant woman. Whether, when and how to treat during pregnancy is a specialist decision the board cannot make from the evidence it holds.",
+    sources: harmful.map(d => labelSource(d, FETAL_HARM_TEXT[d])),
+  }];
+}
+
+/** Tamoxifen with a strong or moderate CYP2D6 inhibitor: lower endoxifen, and possibly less benefit. A warning, never a hold. */
+export function cyp2d6Alerts(drugs: readonly string[], patient: Patient): ReproductiveAlert[] {
+  const values = stated(patient, "cyp2d6Comedication");
+  if (!allAmong(values, ["strong-inhibitor", "moderate-inhibitor"]) || !drugs.includes("tamoxifen")) return [];
+  return [{
+    gate: "cyp2d6-tamoxifen", severity: "warning", dimension: "cyp2d6Comedication", values: values!, drugs: ["tamoxifen"],
+    detail: "the patient takes a strong or moderate CYP2D6 inhibitor, which lowers endoxifen, tamoxifen's most active metabolite: review whether the other medicine can be changed",
+    basis: "The tamoxifen label (7.4) says the effect of strong CYP2D6 inhibitors on tamoxifen's efficacy is not well established: some studies found it reduced and others did not. The CPIC guideline advises avoiding prolonged overlap of tamoxifen with strong and moderate CYP2D6 inhibitors. A warning, not a hold: the evidence does not establish harm.",
+    sources: [TAMOXIFEN_CYP2D6, CPIC_TAMOXIFEN],
+  }];
+}
+
+/**
+ * A prompt to discuss fertility preservation before an option giving a drug whose label reports impaired fertility in
+ * treated people. Raised whatever the cancer, and whether or not a goal is stated, because the discussion is what
+ * finds the goal; silent only when the patient has said fertility does not apply.
+ */
+export function fertilityCounselling(drugs: readonly string[], patient: Patient): FertilityPrompt | undefined {
+  const goal = stated(patient, "fertilityGoal");
+  if (allAmong(goal, ["not-applicable"])) return undefined;
+  const impairing = among(drugs, Object.keys(FERTILITY_IMPAIRING));
+  if (!impairing.length) return undefined;
+  const urgency = goal && goal.some(v => v !== "not-applicable") ? "referral" : "discuss";
+  return {
+    kind: "fertility-counselling", urgency, drugs: impairing,
+    detail: urgency === "referral"
+      ? `this option gives ${impairing.join(", ")}, which can impair fertility, and the patient has a fertility goal: refer for fertility preservation before treatment starts`
+      : `this option gives ${impairing.join(", ")}, which can impair fertility: discuss fertility preservation before treatment starts`,
+    basis: "NICE NG257 (1.53.1) says to discuss fertility preservation with people preparing for treatment likely to impair their fertility, at the earliest opportunity when treatment is urgent. The US label of each drug named reports impaired fertility in treated people.",
+    sources: [NICE_NG257, ...impairing.map(d => labelSource(d, FERTILITY_IMPAIRING[d]))],
+  };
+}
+
+/** Every reproductive and CYP2D6 finding for one option's drugs and one patient. */
+export function reproductiveSafetyFindings(drugs: readonly string[], patient: Patient): { alerts: ReproductiveAlert[]; counselling: FertilityPrompt[] } {
+  const prompt = fertilityCounselling(drugs, patient);
+  return { alerts: [...pregnancyAlerts(drugs, patient), ...cyp2d6Alerts(drugs, patient)], counselling: prompt ? [prompt] : [] };
+}

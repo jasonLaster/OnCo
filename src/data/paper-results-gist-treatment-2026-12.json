@@ -1,0 +1,1682 @@
+{
+ "19303137": [
+  {
+   "id": "gist-z9001-rfs",
+   "kind": "relative-effect",
+   "cohort": "gist-z9001",
+   "population": "Resected KIT-positive primary GIST at least three centimetres across",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "registration",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19303137/",
+    "text": "Imatinib significantly improved recurrence-free survival compared with placebo (98% [95% CI 96-100] vs 83% [78-88] at 1 year; hazard ratio [HR] 0.35 [0.22-0.53]; one-sided p<0.0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.35,
+   "group": "Adjuvant imatinib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.22,
+    "upper": 0.53,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-z9001-os",
+   "kind": "relative-effect",
+   "cohort": "gist-z9001",
+   "population": "Resected KIT-positive primary GIST at least three centimetres across",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "registration",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "location": "Abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915459/",
+    "text": "Overall survival (OS) was similar (99.2% vs. 99.7% at 1 year; hazard ratio 0.66; p=0.47)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.47
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.66,
+   "group": "Adjuvant imatinib",
+   "referenceGroup": "Placebo",
+   "maturity": {
+    "final": false
+   }
+  },
+  {
+   "id": "gist-z9001-ae",
+   "kind": "reported-percentage",
+   "cohort": "gist-z9001-safety",
+   "population": "Resected KIT-positive primary GIST at least three centimetres across",
+   "endpoint": "Grade 3 or 4 events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915459/",
+    "text": "Grade 3 or 4 events occurred in 63 (18.3%) patients on the placebo arm and 104 (30.9%) patients on the imatinib arm."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Adjuvant imatinib",
+     "percent": 30.9
+    },
+    {
+     "group": "Placebo",
+     "percent": 18.3
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "22453568": [
+  {
+   "id": "gist-ssg-rfs-early",
+   "kind": "relative-effect",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22453568/",
+    "text": "Patients assigned for 36 months of imatinib had longer RFS compared with those assigned for 12 months (hazard ratio [HR], 0.46; 95% CI, 0.32-0.65; P < .001; 5-year RFS, 65.6% vs 47.9%, respectively) and longer overall survival (HR, 0.45; 95% CI, 0.22-0.89; P = .02; 5-year survival, 92.0% vs 81.7%)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.46,
+   "group": "Three years of imatinib",
+   "referenceGroup": "One year of imatinib",
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 0.65,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-ssg-os-early",
+   "kind": "relative-effect",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22453568/",
+    "text": "Patients assigned for 36 months of imatinib had longer RFS compared with those assigned for 12 months (hazard ratio [HR], 0.46; 95% CI, 0.32-0.65; P < .001; 5-year RFS, 65.6% vs 47.9%, respectively) and longer overall survival (HR, 0.45; 95% CI, 0.22-0.89; P = .02; 5-year survival, 92.0% vs 81.7%)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.45,
+   "group": "Three years of imatinib",
+   "referenceGroup": "One year of imatinib",
+   "confidenceInterval": {
+    "lower": 0.22,
+    "upper": 0.89,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-ssg-stop",
+   "kind": "reported-percentage",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Stopped imatinib for reasons other than recurrence",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22453568/",
+    "text": "Imatinib was generally well tolerated, but 12.6% and 25.8% of patients assigned to the 12- and 36-month groups, respectively, discontinued imatinib for a reason other than GIST recurrence."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Three years of imatinib",
+     "percent": 25.8
+    },
+    {
+     "group": "One year of imatinib",
+     "percent": 12.6
+    }
+   ]
+  }
+ ],
+ "32469385": [
+  {
+   "id": "gist-ssg-rfs",
+   "kind": "relative-effect",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32469385/",
+    "text": "Five-year and 10-year RFS was 71.4% and 52.5%, respectively, in the 36-month group and 53.0% and 41.8% in the 12-month group (hazard ratio [HR], 0.66; 95% CI, 0.49-0.87; P = .003)."
+   },
+   "supersedes": "gist-ssg-rfs-early",
+   "hypothesisTest": {
+    "pValue": 0.003
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.66,
+   "group": "Three years of imatinib",
+   "referenceGroup": "One year of imatinib",
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.87,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-ssg-os",
+   "kind": "relative-effect",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32469385/",
+    "text": "In the 36-month group, 5-year OS and 10-year OS rates were 92.0% and 79.0%, respectively, and in the 12-month group 85.5% and 65.3% (HR, 0.55; 95% CI, 0.37-0.83; P = .004)."
+   },
+   "supersedes": "gist-ssg-os-early",
+   "hypothesisTest": {
+    "pValue": 0.004
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.55,
+   "group": "Three years of imatinib",
+   "referenceGroup": "One year of imatinib",
+   "maturity": {
+    "eventsObserved": 96,
+    "note": "Ten-year follow-up"
+   },
+   "context": {
+    "text": "during a median follow-up time of 119 months after the date of randomization, 194 RFS events and 96 OS events were recorded in the intention-to-treat population."
+   },
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 0.83,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-ssg-os-rates",
+   "kind": "landmark-rate",
+   "cohort": "gist-ssg",
+   "population": "High-risk GIST after macroscopically complete surgery",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32469385/",
+    "text": "In the 36-month group, 5-year OS and 10-year OS rates were 92.0% and 79.0%, respectively, and in the 12-month group 85.5% and 65.3% (HR, 0.55; 95% CI, 0.37-0.83; P = .004)."
+   },
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Three years of imatinib",
+     "percent": 79
+    },
+    {
+     "group": "One year of imatinib",
+     "percent": 65.3
+    }
+   ]
+  }
+ ],
+ "39241959": [
+  {
+   "id": "gist-imadgist-dfs",
+   "kind": "relative-effect",
+   "cohort": "gist-imadgist",
+   "population": "High-risk GIST after surgery and three years of adjuvant imatinib",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39241959/",
+    "text": "With a median follow-up of 55 months (interquartile range 46-59 months) after randomization, disease-free survival was significantly superior in the 6-year arm [hazard ratio: 0.40 (0.20-0.69), P = 0.0008]."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0008
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.4,
+   "group": "Six years of imatinib",
+   "referenceGroup": "Three years of imatinib",
+   "followUp": {
+    "statistic": "median",
+    "value": 55,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "lower": 0.2,
+    "upper": 0.69
+   }
+  },
+  {
+   "id": "gist-imadgist-os",
+   "kind": "stated-comparison",
+   "cohort": "gist-imadgist",
+   "population": "High-risk GIST after surgery and three years of adjuvant imatinib",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39241959/",
+    "text": "Time to imatinib resistance, survival, adverse events, and quality of life were not different in the two arms."
+   },
+   "direction": "Survival did not differ.",
+   "groups": [
+    {
+     "group": "Six years of imatinib"
+    },
+    {
+     "group": "Three years of imatinib"
+    }
+   ],
+   "maturity": {
+    "note": "Reported with the disease-free survival analysis."
+   }
+  }
+ ],
+ "12181401": [
+  {
+   "id": "gist-b2222-response",
+   "kind": "reported-percentage",
+   "cohort": "gist-b2222",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12181401/",
+    "text": "A total of 147 patients were randomly assigned to receive 400 mg or 600 mg of imatinib daily. Overall, 79 patients (53.7 percent) had a partial response, 41 patients (27.9 percent) had stable disease"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Imatinib across both dose groups",
+     "percent": 53.7,
+     "numerator": 79,
+     "denominator": 147
+    }
+   ]
+  }
+ ],
+ "15451219": [
+  {
+   "id": "gist-eortc-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-eortc",
+   "population": "Metastatic GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15451219/",
+    "text": "At median follow-up of 760 days (IQR 644-859), 263 (56%) of 473 patients allocated imatinib once a day had progressed compared with 235 (50%) of 473 who were assigned treatment twice a day (estimated hazard ratio 0.82 [95% CI 0.69-0.98]; p=0.026)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.026
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.82,
+   "group": "Imatinib twice daily",
+   "referenceGroup": "Imatinib once daily",
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 0.98,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-eortc-reduce",
+   "kind": "reported-percentage",
+   "cohort": "gist-eortc",
+   "population": "Metastatic GIST",
+   "endpoint": "Dose reductions",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15451219/",
+    "text": "By comparison with the group treated once a day, more dose reductions (77 [16%] vs 282 [60%]) and treatment interruptions (189 [40%] vs 302 [64%]) were recorded in patients allocated the twice daily regimen,"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Imatinib twice daily",
+     "percent": 60
+    },
+    {
+     "group": "Imatinib once daily",
+     "percent": 16
+    }
+   ]
+  }
+ ],
+ "18235122": [
+  {
+   "id": "gist-s0033-pfs",
+   "kind": "median-time-to-event",
+   "cohort": "gist-s0033",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18235122/",
+    "text": "With a median follow-up of 4.5 years, median progression-free survival was 18 months for patients on the standard-dose arm, and 20 months for those receiving high-dose imatinib. Median overall survival was 55 and 51 months, respectively. There were no statistically significant differences in objective response rates, progression-free survival, or overall survival."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Imatinib twice daily",
+     "median": 20
+    },
+    {
+     "group": "Imatinib once daily",
+     "median": 18
+    }
+   ],
+   "statedSignificance": "not-significant"
+  },
+  {
+   "id": "gist-s0033-os",
+   "kind": "median-time-to-event",
+   "cohort": "gist-s0033",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18235122/",
+    "text": "With a median follow-up of 4.5 years, median progression-free survival was 18 months for patients on the standard-dose arm, and 20 months for those receiving high-dose imatinib. Median overall survival was 55 and 51 months, respectively. There were no statistically significant differences in objective response rates, progression-free survival, or overall survival."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Imatinib twice daily",
+     "median": 51
+    },
+    {
+     "group": "Imatinib once daily",
+     "median": 55
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "maturity": {
+    "note": "Median follow-up of four and a half years."
+   }
+  },
+  {
+   "id": "gist-s0033-ae",
+   "kind": "stated-comparison",
+   "cohort": "gist-s0033",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Grade 3 to 5 toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18235122/",
+    "text": "There were more grade 3, 4, and 5 toxicities noted on the high-dose imatinib arm."
+   },
+   "direction": "More frequent with the higher dose.",
+   "groups": [
+    {
+     "group": "Imatinib twice daily"
+    },
+    {
+     "group": "Imatinib once daily"
+    }
+   ]
+  }
+ ],
+ "20124181": [
+  {
+   "id": "gist-meta-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-meta",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "location": "Overall Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2834472/",
+    "text": "In the pooled data set, a small (estimated hazard ratio [HR], 0.89; 95% CI, 0.79 to 1.00) but significant (P = .04, Wald test) PFS advantage was observed for the high-dose arm (Fig 1)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.04
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.89,
+   "group": "Imatinib twice daily",
+   "referenceGroup": "Imatinib once daily",
+   "confidenceInterval": {
+    "lower": 0.79,
+    "upper": 1,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-meta-os",
+   "kind": "relative-effect",
+   "cohort": "gist-meta",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "location": "Overall Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2834472/",
+    "text": "No difference was observed between the two arms in terms of OS (HR, 1.00; P = .97; Fig 1)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.97
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1,
+   "group": "Imatinib twice daily",
+   "referenceGroup": "Imatinib once daily",
+   "maturity": {
+    "note": "Pooled analysis at median follow-up of forty-five months."
+   }
+  },
+  {
+   "id": "gist-meta-interaction",
+   "kind": "interaction-test",
+   "cohort": "gist-meta-typed",
+   "population": "Unresectable or metastatic GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "Predictive factors",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2834472/",
+    "text": "For PFS, the presence of KIT exon 9 mutation was the only significant predictive factor for the benefit of high-dose therapy (P = .012, interaction test; Appendix Table A3, online only)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.012
+   },
+   "contrast": "Imatinib twice daily versus Imatinib once daily",
+   "modifier": "KIT exon 9 mutation"
+  },
+  {
+   "id": "gist-meta-exon9",
+   "kind": "relative-effect",
+   "cohort": "gist-meta-exon9",
+   "population": "Advanced GIST with KIT exon 9 mutation",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "Appendix Table A3, adjusted hazard ratio",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2834472/",
+    "text": "Patients with KIT exon 9 mutations\nImatinib 400 mg\n42\n40\n.0171\n.0115\n.0030\n0.58\n0.38 to 0.91\n0.57\n0.37 to 0.89\nImatinib 800 mg\n49\n42"
+   },
+   "subgroup": {
+    "definition": "KIT exon 9 mutation",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0171
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.58,
+   "group": "Imatinib twice daily",
+   "referenceGroup": "Imatinib once daily",
+   "context": {
+    "text": "For PFS, the presence of KIT exon 9 mutation was the only significant predictive factor for the benefit of high-dose therapy (P = .012, interaction test; Appendix Table A3, online only). Within patients with KIT exon 9 mutations, PFS was significantly longer for patients treated with the high-dose arm (P = .017, Wald test)."
+   },
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 0.91,
+    "levelPercent": 95
+   }
+  }
+ ],
+ "32615108": [
+  {
+   "id": "gist-navigator-early",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32615108/",
+    "text": "In the PDGFRA D842V-mutant population, 49 (88%; 95% CI 76-95) of 56 patients had an overall response,"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 88,
+     "numerator": 49,
+     "denominator": 56,
+     "confidenceInterval": {
+      "lower": 76,
+      "upper": 95,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "gist-navigator-severe",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator-early-safety",
+   "population": "Dose escalation across genotypes plus the D842V dose expansion",
+   "endpoint": "Grade 3 or 4 treatment-related events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32615108/",
+    "text": "treatment-related grade 3-4 events occurred in 47 (57%) of 82 patients, the most common being anaemia (14 [17%]); there were no treatment-related deaths."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 57,
+     "numerator": 47,
+     "denominator": 82
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "33465704": [
+  {
+   "id": "gist-navigator-response",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33465704/",
+    "text": "The ORR was 91% (51/56 patients)."
+   },
+   "supersedes": "gist-navigator-early",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 91,
+     "numerator": 51,
+     "denominator": 56,
+     "confidenceInterval": {
+      "lower": 80,
+      "upper": 97,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "context": {
+    "text": "ORR,b\nn (%)\n27 (96)\n9 (90)\n36 (95)\n51 (91)\n95% CI\n82–100\n56–100\n82–99\n80–97",
+    "location": "Table 3, all doses"
+   }
+  },
+  {
+   "id": "gist-navigator-cognitive",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Cognitive effects of any cause",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9518931/",
+    "text": "In the PDGFRA D842V population, any-grade cognitive effects occurred in 32 (57%) patients, while any-grade intracranial bleeding occurred in 3 (5%) patients (Table A4)."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 57,
+     "numerator": 32
+    }
+   ]
+  },
+  {
+   "id": "gist-navigator-bleeding",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Intracranial bleeding of any cause",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9518931/",
+    "text": "In the PDGFRA D842V population, any-grade cognitive effects occurred in 32 (57%) patients, while any-grade intracranial bleeding occurred in 3 (5%) patients (Table A4)."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 5,
+     "numerator": 3
+    }
+   ]
+  },
+  {
+   "id": "gist-navigator-pfs",
+   "kind": "median-time-to-event",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33465704/",
+    "text": "median PFS was 34.0 months (95% CI: 22.9-NR)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "median": 34,
+     "confidenceInterval": {
+      "lower": 22.9,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "gist-navigator-os",
+   "kind": "median-time-to-event",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33465704/",
+    "text": "Median OS was not reached."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "median": "not-reached"
+    }
+   ],
+   "maturity": {
+    "final": false
+   }
+  },
+  {
+   "id": "gist-navigator-stop",
+   "kind": "reported-percentage",
+   "cohort": "gist-navigator",
+   "population": "Unresectable PDGFRA D842V-mutant GIST",
+   "endpoint": "Discontinuation for treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9518931/",
+    "text": "The most common reasons for treatment discontinuation were AEs (19 [34%] patients), deemed treatment-related in 13 (23%) patients and disease progression in 5 (9%) patients."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 23,
+     "numerator": 13
+    }
+   ]
+  }
+ ],
+ "34343033": [
+  {
+   "id": "gist-voyager-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-voyager",
+   "population": "Molecularly unselected third-line or fourth-line advanced GIST",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34343033/",
+    "text": "Median PFS was not statistically different between avapritinib and regorafenib (hazard ratio, 1.25; 95% CI, 0.99 to 1.57; 4.2 v 5.6 months; P = .055)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.055
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1.25,
+   "group": "Avapritinib",
+   "referenceGroup": "Regorafenib",
+   "confidenceInterval": {
+    "lower": 0.99,
+    "upper": 1.57,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-voyager-ae",
+   "kind": "reported-percentage",
+   "cohort": "gist-voyager",
+   "population": "Molecularly unselected third-line or fourth-line advanced GIST",
+   "endpoint": "Grade 3 or higher treatment-related events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34343033/",
+    "text": "Treatment-related adverse events (any grade, grade ≥ 3) were similar for avapritinib (92.5% and 55.2%) and regorafenib (96.2% and 57.7%)."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 55.2
+    },
+    {
+     "group": "Regorafenib",
+     "percent": 57.7
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "gist-voyager-os",
+   "kind": "landmark-rate",
+   "cohort": "gist-voyager",
+   "population": "Molecularly unselected third-line or fourth-line advanced GIST",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "location": "Overall survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+    "text": "At the cutoff date, OS data were immature with the median follow-up of 8.5 months for avapritinib and 9.6 months for regorafenib. OS estimates at 12 months were similar for avapritinib and regorafenib in the ITT population (68.2% v 67.4%, respectively)"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Avapritinib",
+     "percent": 68.2
+    },
+    {
+     "group": "Regorafenib",
+     "percent": 67.4
+    }
+   ],
+   "maturity": {
+    "final": false
+   }
+  }
+ ],
+ "17046465": [
+  {
+   "id": "gist-sunitinib-early",
+   "kind": "relative-effect",
+   "cohort": "gist-sunitinib-interim",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Time to tumour progression",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17046465/",
+    "text": "Median time to tumour progression was 27.3 weeks (95% CI 16.0-32.1) in patients receiving sunitinib and 6.4 weeks (4.4-10.0) in those on placebo (hazard ratio 0.33; p<0.0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.33,
+   "group": "Sunitinib",
+   "referenceGroup": "Placebo"
+  },
+  {
+   "id": "gist-sunitinib-median-early",
+   "kind": "median-time-to-event",
+   "cohort": "gist-sunitinib-interim",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Time to tumour progression",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17046465/",
+    "text": "Median time to tumour progression was 27.3 weeks (95% CI 16.0-32.1) in patients receiving sunitinib and 6.4 weeks (4.4-10.0) in those on placebo (hazard ratio 0.33; p<0.0001)."
+   },
+   "unit": "weeks",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": 27.3
+    },
+    {
+     "group": "Placebo",
+     "median": 6.4
+    }
+   ]
+  },
+  {
+   "id": "gist-sunitinib-os-early",
+   "kind": "stated-comparison",
+   "cohort": "gist-sunitinib-interim",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17046465/",
+    "text": "We noted significant clinical benefit, including disease control and superior survival, with sunitinib compared with placebo in patients with advanced gastrointestinal stromal tumour after failure and discontinuation of imatinab."
+   },
+   "direction": "Interim survival favoured sunitinib.",
+   "groups": [
+    {
+     "group": "Sunitinib"
+    },
+    {
+     "group": "Placebo"
+    }
+   ],
+   "maturity": {
+    "final": false
+   }
+  }
+ ],
+ "22661587": [
+  {
+   "id": "gist-sunitinib-ttp",
+   "kind": "relative-effect",
+   "cohort": "gist-sunitinib",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Time to tumour progression",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+    "text": "Endpoint\nMedian (95% CI)\nHR (95% CI)\nP\nSunitinib (n = 243)\nPlacebo (n = 118)\nTTP, weeks\n26.6 (16.0–32.1)\n6.4 (4.4–10.0)\n0.339 (0.244–0.472)\n<0.001"
+   },
+   "supersedes": "gist-sunitinib-early",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.339,
+   "group": "Sunitinib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.244,
+    "upper": 0.472,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-sunitinib-median",
+   "kind": "median-time-to-event",
+   "cohort": "gist-sunitinib",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Time to tumour progression",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+    "text": "The median TTP among all patients in the final ITT population was 26.6 weeks (95% CI, 16.0–32.1) versus 6.4 weeks (95% CI: 4.4–10.0) in the sunitinib versus placebo arms, respectively (Table 3)."
+   },
+   "supersedes": "gist-sunitinib-median-early",
+   "unit": "weeks",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": 26.6
+    },
+    {
+     "group": "Placebo",
+     "median": 6.4
+    }
+   ]
+  },
+  {
+   "id": "gist-sunitinib-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-sunitinib",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+    "text": "PFS, weeks\n22.9 (10.9–28.0)\n6.0 (4.4–9.7)\n0.347 (0.253–0.475)\n<0.001"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.347,
+   "group": "Sunitinib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.253,
+    "upper": 0.475,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-sunitinib-os",
+   "kind": "relative-effect",
+   "cohort": "gist-sunitinib",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Overall survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+    "text": "It is important to note that the “placebo arm” results in this analysis included survival data for patients who received open-label sunitinib (i.e., 103 of 118 patients randomized [87%]; Supplementary Figs. S2 and S3), and this difference was not statistically significant (P = 0.306; HR, 0.876; 95% CI, 0.679–1.129; Table 3)."
+   },
+   "supersedes": "gist-sunitinib-os-early",
+   "hypothesisTest": {
+    "pValue": 0.306
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.876,
+   "group": "Sunitinib",
+   "referenceGroup": "Placebo",
+   "maturity": {
+    "final": true
+   },
+   "confidenceInterval": {
+    "lower": 0.679,
+    "upper": 1.129,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-sunitinib-fatigue",
+   "kind": "reported-percentage",
+   "cohort": "gist-sunitinib-treated",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Grade 3 or 4 treatment-related fatigue",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+    "text": "The most frequent treatment-related non-hematologic grade 3/4 AEs among these patients were fatigue (10%), hypertension (8%),"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 10
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "35947817": [
+  {
+   "id": "gist-intrigue-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-intrigue",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35947817/",
+    "text": "median PFS (ITT) was 8.0 and 8.3 months, respectively (hazard ratio, 1.05; 95% CI, 0.82 to 1.33; nominal P = .72)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.72
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1.05,
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "confidenceInterval": {
+    "lower": 0.82,
+    "upper": 1.33,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-intrigue-eleven",
+   "kind": "relative-effect",
+   "cohort": "gist-intrigue-eleven",
+   "population": "Advanced KIT exon 11-mutant GIST after imatinib",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35947817/",
+    "text": "Median PFS for ripretinib and sunitinib (KIT exon 11 ITT) was 8.3 and 7.0 months, respectively (hazard ratio, 0.88; 95% CI, 0.66 to 1.16; P = .36)"
+   },
+   "subgroup": {
+    "definition": "KIT exon 11",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.36
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.88,
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "confidenceInterval": {
+    "lower": 0.66,
+    "upper": 1.16,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-intrigue-ae-early",
+   "kind": "reported-percentage",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Grade 3 or 4 treatment-emergent events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35947817/",
+    "text": "Ripretinib was associated with a more favorable safety profile, fewer grade 3/4 treatment-emergent adverse events (41.3% v 65.6%, nominal P < .0001)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 41.3
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 65.6
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "gist-intrigue-os-early",
+   "kind": "median-time-to-event",
+   "cohort": "gist-intrigue",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9746771/",
+    "text": "OS data were highly immature with event rates of 21.1% and 22.3% in the KIT exon 11 ITT and overall ITT populations, respectively. The median OS was not reached for either arm."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "median": "not-reached"
+    },
+    {
+     "group": "Sunitinib",
+     "median": "not-reached"
+    }
+   ],
+   "maturity": {
+    "final": false
+   }
+  }
+ ],
+ "38182785": [
+  {
+   "id": "gist-intrigue-interaction",
+   "kind": "interaction-test",
+   "cohort": "gist-intrigue-ctdna",
+   "population": "Advanced GIST after imatinib with baseline blood analysed",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "PFS by mutation subgroup",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "text": "These results remained robust when accounting for multiple treatment comparisons across mutational subgroups, with a significant interaction between treatment and mutational subgroup (nominal P < 0.0001; Extended Data Table 1)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "contrast": "Ripretinib versus Sunitinib",
+   "modifier": "KIT mutational subgroup"
+  },
+  {
+   "id": "gist-intrigue-loop",
+   "kind": "relative-effect",
+   "cohort": "gist-intrigue-loop",
+   "population": "KIT exon 11 with only additional exon 17 or 18 mutations in circulating tumour DNA",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "PFS by mutation subgroup",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "text": "Conversely, ripretinib demonstrated improved PFS compared with sunitinib in patients with KIT exon 11 + 17/18 mutations (median, 14.2 versus 1.5 months; HR, 0.22; 95% CI, 0.11–0.44; nominal P < 0.0001; Figs. 3 and 4b)."
+   },
+   "subgroup": {
+    "definition": "KIT exon 11 + 17/18 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.22,
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "confidenceInterval": {
+    "lower": 0.11,
+    "upper": 0.44,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-intrigue-pocket",
+   "kind": "relative-effect",
+   "cohort": "gist-intrigue-pocket",
+   "population": "KIT exon 11 with only additional exon 13 or 14 mutations in circulating tumour DNA",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "location": "PFS by mutation subgroup",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878977/",
+    "text": "In the KIT exon 11 + 13/14 population, sunitinib demonstrated improved PFS compared with ripretinib (median, 15.0 versus 4.0 months; HR, 3.94; 95% CI, 1.71–9.11; nominal P = 0.0005; Figs. 3 and 4a)."
+   },
+   "subgroup": {
+    "definition": "KIT exon 11 + 13/14 only",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0005
+   },
+   "measure": "hazard-ratio",
+   "estimate": 3.94,
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "confidenceInterval": {
+    "lower": 1.71,
+    "upper": 9.11,
+    "levelPercent": 95
+   }
+  }
+ ],
+ "40408605": [
+  {
+   "id": "gist-intrigue-os",
+   "kind": "relative-effect",
+   "cohort": "gist-intrigue",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Final overall survival",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "text": "There were 211 OS events (47%) in the overall ITT population; median OS was 35.5 months with ripretinib versus 31.5 months with sunitinib (hazard ratio [HR], 0.86 [95% CI, 0.65 to 1.13]; Fig 1A)."
+   },
+   "supersedes": "gist-intrigue-os-early",
+   "measure": "hazard-ratio",
+   "estimate": 0.86,
+   "group": "Ripretinib",
+   "referenceGroup": "Sunitinib",
+   "maturity": {
+    "final": true,
+    "eventsObserved": 211
+   },
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 1.13,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-intrigue-ae",
+   "kind": "reported-percentage",
+   "cohort": "gist-intrigue-safety",
+   "population": "Advanced GIST after imatinib resistance or intolerance",
+   "endpoint": "Grade 3 or 4 treatment-emergent events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Long-term safety",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225728/",
+    "text": "Consistent with the primary analysis, fewer patients experienced grade 3/4 treatment-emergent adverse events (TEAEs; 43% v 67%) and grade 3/4 drug-related TEAEs (27% v 58%) with ripretinib versus sunitinib, respectively (Table 2)."
+   },
+   "supersedes": "gist-intrigue-ae-early",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 43
+    },
+    {
+     "group": "Sunitinib",
+     "percent": 67
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ],
+ "23177515": [
+  {
+   "id": "gist-grid-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-grid",
+   "population": "Advanced GIST after at least imatinib and sunitinib",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23177515/",
+    "text": "Median PFS per independent blinded central review was 4·8 months (IQR 1·4-9·2) for regorafenib and 0·9 months (0·9-1·8) for placebo (hazard ratio [HR] 0·27, 95% CI 0·19-0·39; p<0·0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.27,
+   "group": "Regorafenib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.19,
+    "upper": 0.39,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-grid-os",
+   "kind": "relative-effect",
+   "cohort": "gist-grid",
+   "population": "Advanced GIST after at least imatinib and sunitinib",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+    "text": "There was no statistically significant difference in OS between the regorafenib and placebo groups (HR 0·77, 95% CI 0·42–1·41; p=0·199; Figure 2B)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.199
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.77,
+   "group": "Regorafenib",
+   "referenceGroup": "Placebo",
+   "maturity": {
+    "final": false
+   },
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 1.41,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-grid-ae",
+   "kind": "reported-percentage",
+   "cohort": "gist-grid-safety",
+   "population": "Advanced GIST after at least imatinib and sunitinib",
+   "endpoint": "Grade 3 or higher drug-related events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+    "text": "Drug-related adverse events of grade 3 or higher were reported in 81 (61·4%) of the regorafenib-treated patients and nine (13·6%) of the placebo patients."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Regorafenib",
+     "percent": 61.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 13.6
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  }
+ ],
+ "32511981": [
+  {
+   "id": "gist-invictus-pfs",
+   "kind": "relative-effect",
+   "cohort": "gist-invictus",
+   "population": "Advanced GIST after at least imatinib, sunitinib and regorafenib",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32511981/",
+    "text": "In the double-blind period, median progression-free survival was 6·3 months (95% CI 4·6-6·9) with ripretinib compared with 1·0 months (0·9-1·7) with placebo (hazard ratio 0·15, 95% CI 0·09-0·25; p<0·0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.15,
+   "group": "Ripretinib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.09,
+    "upper": 0.25,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-invictus-os",
+   "kind": "relative-effect",
+   "cohort": "gist-invictus",
+   "population": "Advanced GIST after at least imatinib, sunitinib and regorafenib",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "location": "Results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8383051/",
+    "text": "Median overall survival was 15·1 months (95% CI 12·3–15·1) in the ripretinib group and 6·6 months (4·1–11·6) in the placebo group (HR 0·36, 95% CI 0·21–0·62; figure 2B), inclusive of the double-blind and open-label periods."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.36,
+   "group": "Ripretinib",
+   "referenceGroup": "Placebo",
+   "maturity": {
+    "note": "Primary analysis. Formal testing was precluded by the testing hierarchy."
+   },
+   "confidenceInterval": {
+    "lower": 0.21,
+    "upper": 0.62,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "gist-invictus-ae",
+   "kind": "reported-percentage",
+   "cohort": "gist-invictus-safety",
+   "population": "Advanced GIST after at least imatinib, sunitinib and regorafenib",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32511981/",
+    "text": "Treatment-related serious adverse events were reported in eight (9%) of 85 patients who received ripretinib and three (7%) of 43 patients who received placebo."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 9
+    },
+    {
+     "group": "Placebo",
+     "percent": 7
+    }
+   ]
+  },
+  {
+   "id": "gist-invictus-fatigue",
+   "kind": "reported-percentage",
+   "cohort": "gist-invictus-safety",
+   "population": "Advanced GIST after at least imatinib, sunitinib and regorafenib",
+   "endpoint": "Grade 3 or 4 treatment-related fatigue",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32511981/",
+    "text": "The most common (>2%) grade 3 or 4 treatment-related treatment-emergent adverse events in the ripretinib group (n=85) included lipase increase (four [5%]), hypertension (three [4%]), fatigue (two [2%]), and hypophosphataemia (two (2%]); in the placebo group (n=43), the most common (>2%) grade 3 or 4 treatment-related treatment-emergent adverse events were anaemia (three [7%]), fatigue (one [2%]), diarrhoea (one [2%]), decreased appetite (one [2%]), dehydration (one [2%]), hyperkalaemia (one [2%]), acute kidney injury (one [2%]), and pulmonary oedema (one [2%])."
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ripretinib",
+     "percent": 2
+    },
+    {
+     "group": "Placebo",
+     "percent": 2
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  }
+ ]
+}

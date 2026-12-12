@@ -88,6 +88,26 @@ describe("Differentiated and medullary thyroid cancer", () => {
     expect(option(retMutant, "selpercatinib")?.uncertainties.map(u => u.claim)).toContain("thy-no-after-selpercatinib");
   });
 
+  it("keeps uncontrolled estimates, attribution and the broader ZETA population explicit", () => {
+    for (const name of ["orr-naive", "pfs-pretreated", "hypertension", "qt"]) {
+      const id = "thy-l001-" + name;
+      expect(g.defeatersOn(id), id).toContainEqual(expect.objectContaining({
+        status: "open", id: id + "-no-control", basis: { result: id },
+      }));
+    }
+    expect(g.defeatersOn("thy-select-drug-deaths")).toContainEqual(expect.objectContaining({ id: "thy-select-death-attribution" }));
+    expect(g.defeatersOn("thy-zeta-pfs")).toContainEqual(expect.objectContaining({ id: "thy-zeta-progression-not-required" }));
+  });
+
+  it("keeps the anaplastic label separate from differentiated and medullary options", () => {
+    const patient = { cancer: "anaplastic-thyroid-cancer" };
+    expect(evaluateDecision(g, model, patient).every(o => o.eligibility === "ineligible")).toBe(true);
+    expect(g.claims.get("thy-anaplastic-braf-v600e")).toMatchObject({
+      situation: patient, intervention: ["dabrafenib", "trametinib"],
+      evidence: [{ inference: "regulatory", quote: { text: expect.stringContaining("BRAF V600E") } }],
+    });
+  });
+
   it("keeps single-arm and label-only evidence marked as such", () => {
     for (const id of ["thy-l001-orr-naive", "thy-l001-orr-pretreated", "thy-l001-pfs-pretreated"]) {
       expect(g.claims.get(id)?.evidence[0].inference, id).toBe("single-arm");

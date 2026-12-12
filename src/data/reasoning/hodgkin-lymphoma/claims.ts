@@ -51,6 +51,15 @@ export const claims: ClaimInput[] = [
     [line("h10-u", { imprecise: "The interval includes no difference. The size and direction of the effect remain uncertain." }), landmark("h10-u-rates")]),
   claim("h10-pos", "After a positive interim PET, switching to escalated BEACOPP improved five-year progression-free survival from 77.4% to 90.6%. Both groups received involved-node radiotherapy.",
     [line("h10-pos"), landmark("h10-pos-rates")]),
+  {
+    id: chl("nivo-avd-fda"), kind: "practice", situation: arms.swog.population, intervention: arms.swog.intervention,
+    statement: "The FDA approved nivolumab with AVD for previously untreated stage III or IV classical Hodgkin lymphoma from age twelve.",
+    evidence: [{ direction: "supports", inference: "regulatory", quote: {
+      label: "FDA approval of nivolumab with AVD (20 March 2026)", checkedOn: "2026-12-12",
+      url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-nivolumab-chemotherapy-previously-untreated-hodgkin-lymphoma",
+      text: "On March 20, 2026, the Food and Drug Administration approved nivolumab (Opdivo, Bristol Myers Squibb Company) with doxorubicin, vinblastine, and dacarbazine (AVD) for adult and pediatric patients 12 years and older with previously untreated, Stage III or IV classical Hodgkin lymphoma (cHL).",
+    } }],
+  },
   claim("swog-pfs", "Two-year progression-free survival was 92% with nivolumab plus AVD and 83% with brentuximab vedotin plus AVD.",
     [line("swog-pfs"), landmark("swog-rates")]),
   claim("swog-os", "Two-year survival was 99% with nivolumab and 98% with brentuximab vedotin, each with AVD."),

@@ -391,7 +391,7 @@ describe("probe 10: the regulatory chain", () => {
     const revised = [
       "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
       "fda-avastin-label-2026-10-06", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-jemperli-label-2026-10-19",
-      "fda-lumakras-label-2026-11-03", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18",
+      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[1]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });

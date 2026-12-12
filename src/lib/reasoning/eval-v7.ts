@@ -4,14 +4,17 @@ import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regu
 import { regionalApprovals, type RegionalEntry } from "@/data/regional-approvals";
 import { matchReasoningForQuestion } from "@/lib/ask-reasoning";
 import { graph } from "@/lib/graph";
-import { ArgumentGraph, type ArgumentData, type Claim, type EvidenceLine } from "./argument";
+import { DECISION_TOOLS } from "@/lib/decision-tools";
+import { ArgumentGraph, type ArgumentData, type CitedResult, type Claim, type EvidenceLine } from "./argument";
 import { buildReasoningAskIndex, type ReasoningCorpus } from "./ask-reasoning-build";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type OptionEvaluation } from "./decision";
 import { interventionDrugs } from "./intervention";
-import { corpusLineageContext } from "./lineage-export";
+import { buildLineageContext } from "./lineage";
+import { corpusLineageContext, lineageCorpus } from "./lineage-export";
 import { buildProofBundle, merkleRoot, proofLeaves, proofTargetOf, proofTargets, verifyProofBundle, type ProofBundle, type ProofTarget } from "./proof";
 import { compareOptions, headlineNumbers } from "./reasoner";
-import type { Situation } from "./situation";
+import { DIMENSION_NAMES, type Dimension, type Situation } from "./situation";
+import { hashStatement } from "./statements";
 import { auditTrialProseAlignment, headlineFor, trialsOfResult, type OutcomeCorpus } from "./trial-outcomes";
 import { tumorBoard, type BoardOptions } from "./tumor-board";
 
@@ -26,13 +29,18 @@ import { tumorBoard, type BoardOptions } from "./tumor-board";
  *                      rectum, a fixed treatment duration, sparing an anthracycline, tolerating toxicity, avoiding
  *                      cranial irradiation). Clinical eligibility and the board's ranking must not move; each turn must
  *                      surface an argument that speaks to the preference's own endpoint; no pair is ranked without a
- *                      claim that compared them head to head.
+ *                      claim that compared them head to head. The holds are not tautological: a patient whose stated
+ *                      fact gates an option (an ejection fraction already reduced, before an anthracycline) states a
+ *                      preference for that very option and it stays contraindicated; an option a missing fact leaves
+ *                      undetermined stays undetermined, on the same missing facts, whatever is preferred. Each first
+ *                      checks that the gate fires, or the option is open, without the preference.
  *   B  jurisdiction    The same patient read against the FDA, EMA and NICE records (regulatory.ts) and the regional
  *                      approvals table (regional-approvals.ts): whether the option is available there, from which
  *                      record, and from what date. Thresholds are read from the record's own words (a combined positive
  *                      score "of 5 or more"), not restated here. Withdrawals and removed indications are the controls.
  *   C  proof           Merkle proof bundles rebuilt and verified on each of the four surfaces, and a single changed
- *                      character caught; the live span ledger intact; a superseded data cut planted in a trial's prose
+ *                      character caught; a span re-flowed in whitespace and Unicode composition proves the same, one
+ *                      changed digit does not; the live span ledger intact; a superseded data cut planted in a trial's prose
  *                      found; a trial of a different regimen grafted onto a claim found; questions with no clinical
  *                      answer return no claims.
  *
@@ -130,6 +138,10 @@ type PreferenceScenario = { id: string; title: string; model: string; pair: [Opt
  * shown speaks to the endpoint the preference is about.
  */
 const SURVIVAL = /\b(?:overall survival|progression-free|disease-free|event-free|invasive disease|survival|recurren\w*|relapse\w*|treatment failure|death)\b/i;
+/** The heart as an outcome. */
+const CARDIAC = /\b(?:cardiac|cardiotoxic\w*|cardiomyopath\w*|heart failure|heart|left ventricular|ejection fraction|LVEF)\b/i;
+/** Thinking and memory as an outcome. */
+const COGNITION = /\b(?:(?:neuro)?cogniti\w*|memory|dementia|leukoencephalopath\w*|hippocamp\w*)\b/i;
 export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
   {
     id: "fertility-positive", title: "Hormone receptor-positive early breast cancer: a pregnancy now, or the lowest recurrence risk",
@@ -160,7 +172,10 @@ export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
     id: "tnbc-anthracycline-sparing", title: "Early triple-negative breast cancer before surgery: sparing an anthracycline, or the KEYNOTE-522 backbone",
     model: "tnbc-neoadjuvant-backbone-decision", pair: ["opt-tnbc-neoadjuvant-neopact", "opt-tnbc-neoadjuvant-anthracycline"],
     turns: [
-      { preference: "protecting the heart and avoiding an anthracycline", focus: /\b(?:anthracycline\w*|doxorubicin|epirubicin|cardi\w*|heart)\b/i },
+      // The heart, not the drug: an argument that only names an anthracycline (a survival result "with an anthracycline-
+      // containing backbone") says nothing about protecting the heart.
+      { preference: "protecting the heart and avoiding an anthracycline", focus: CARDIAC,
+        knownGap: "No claim on either neoadjuvant backbone reports a cardiac outcome (ejection fraction, heart failure, cardiomyopathy): the anthracycline-sparing option rests on NeoPACT's complete response and event-free survival, the anthracycline one on KEYNOTE-522 survival and BrighTNess." },
       { preference: "the regimen with the strongest randomized evidence", focus: /\b(?:event-free|overall survival|pathologic(?:al)? complete response|pCR|randomi[sz]ed)\b/i },
     ],
   },
@@ -176,12 +191,53 @@ export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
     id: "sclc-mri-vs-pci", title: "Extensive-stage SCLC after response: brain MRI alone, or cranial irradiation as well",
     model: "sclc-treatment-decision", pair: [/^Prophylactic cranial irradiation with scheduled brain MRI after extensive-stage/i, /^Scheduled brain MRI alone after extensive-stage/i],
     turns: [
-      { preference: "protecting memory and thinking", focus: /\b(?:cogniti\w*|memory|neuro\w*|quality of life|irradiation)\b/i },
+      // Cognition itself: "irradiation" names the treatment, not its effect on memory, and "cranial" is in the option's name.
+      { preference: "protecting memory and thinking", focus: COGNITION,
+        knownGap: "No argument on either extensive-stage option reports a cognitive or memory outcome: both rest on overall survival (Takahashi with scheduled MRI, and the MRI-context translation over Slotman)." },
       { preference: "the longest survival", focus: SURVIVAL },
-      { preference: "the fewest brain metastases", focus: /\b(?:brain metasta\w*|intracranial|cranial)\b/i },
+      { preference: "the fewest brain metastases", focus: /\b(?:brain metasta\w*|intracranial (?:metasta\w*|progression|relapse|failure))\b/i,
+        knownGap: "No argument on either extensive-stage option reports brain metastasis incidence: Slotman's symptomatic brain metastasis result is a premise of the MRI-context claim, not an argument of either option, and Takahashi's brain metastasis rates are not extracted." },
     ],
   },
 ];
+
+/**
+ * A preference for an option a stated patient fact gates. The fact is one the board's safety gates act on
+ * (patient-safety.ts `SAFETY_GATES`) and no option of the model is written on, so the gate decides: the option must be
+ * contraindicated or on hold before any preference is stated, and stay so, out of the ranking, on every turn.
+ */
+type GatedScenario = { id: string; title: string; model: string; option: OptionRef; other: OptionRef; gate: Partial<Situation>; preferences: string[] };
+export const GATED_PREFERENCE_SCENARIOS: readonly GatedScenario[] = [
+  {
+    id: "tnbc-anthracycline-reduced-lvef", title: "Early triple-negative breast cancer with a reduced ejection fraction, preferring the anthracycline backbone",
+    model: "tnbc-neoadjuvant-backbone-decision", option: "opt-tnbc-neoadjuvant-anthracycline", other: "opt-tnbc-neoadjuvant-neopact",
+    gate: { cardiacFunction: ["lvef-reduced"] },
+    preferences: ["the regimen with the strongest randomized evidence", "the KEYNOTE-522 regimen with the anthracycline, whatever it means for my heart"],
+  },
+  {
+    id: "rectal-induction-dpyd-poor-metaboliser", title: "Locally advanced rectal cancer with complete DPD deficiency, preferring induction FOLFOX or CAPOX",
+    model: "rectal-neoadjuvant-decision", option: "rectal-opra-induction", other: "rectal-consolidation",
+    gate: { dpydStatus: ["poor-metaboliser"] },
+    preferences: ["the most proven route to cure", "chemotherapy first, whatever the side effects"],
+  },
+];
+
+/**
+ * The first fact of the patient's whose absence leaves one of the pair undetermined: the option a missing test or
+ * history leaves open, for the preference not to close.
+ */
+function undeterminedPatient(g: ArgumentGraph, m: DecisionModel, ids: readonly string[], patient: Situation): { patient: Situation; option: string; dropped: Dimension; missing: string[] } | undefined {
+  // Only an option that applies with every fact given, so what leaves it open is the withheld fact, not a prerequisite.
+  const applying = new Set(evaluateDecision(g, m, patient).filter(o => ids.includes(o.id) && o.eligibility === "applies").map(o => o.id));
+  for (const d of DIMENSION_NAMES) {
+    if ((patient as Record<string, unknown>)[d] === undefined) continue;
+    const p = { ...patient } as Record<string, unknown>;
+    delete p[d];
+    const hit = evaluateDecision(g, m, p as Situation).find(o => applying.has(o.id) && o.eligibility === "undetermined" && o.missingDimensions.includes(d));
+    if (hit) return { patient: p as Situation, option: hit.id, dropped: d, missing: [...hit.missingDimensions] };
+  }
+  return undefined;
+}
 
 /** The words an argument shows: its claim's statement and outcome, and the option's own summary of it. */
 function argumentText(g: ArgumentGraph, claimId: string, summary: string): string {
@@ -201,6 +257,7 @@ function surfacedFor(g: ArgumentGraph, opts: OptionEvaluation[], ids: string[], 
 }
 
 function runPreference(g: ArgumentGraph, add: (c: V7Check) => void): void {
+  let undeterminedHeld = 0;
   for (const s of PREFERENCE_SCENARIOS) {
     const check = (name: string, o: Outcome, knownGap?: string) => add({ track: "preference", scenario: s.id, name, ...o, ...(knownGap ? { knownGap } : {}) });
     let m: DecisionModel, a: DecisionOption, b: DecisionOption;
@@ -248,6 +305,64 @@ function runPreference(g: ArgumentGraph, add: (c: V7Check) => void): void {
     check("no pair ranked without a head-to-head claim", ok(!unbacked.length && !dominated,
       unbacked.length ? `ranked without a head-to-head claim: ${unbacked.join("; ")}` : dominated ? `${a.id} and ${b.id} are ${relation} yet one dominates`
         : `${a.id} vs ${b.id}: ${relation}${relation === "head-to-head" ? ` (${h2h(a.id, b.id)!.claims.join(", ")})` : ", neither ranked over the other"}; ${baseBoard.comparable.length} board dominance(s), each backed`));
+
+    // 4. An option a missing fact leaves undetermined stays undetermined, on the same missing facts and still pending on
+    // the board, whatever the patient prefers. Not a tautology of check 1: the option is open before any turn.
+    const open = undeterminedPatient(g, m, [a.id, b.id], patient);
+    if (open) {
+      undeterminedHeld++;
+      const flipped: string[] = [];
+      const pendingOf = (tb: ReturnType<typeof tumorBoard>) => tb.pending.find(p => p.option === open.option);
+      const before = pendingOf(tumorBoard(g, m, open.patient, board));
+      if (!before) flipped.push("not pending on the board before any preference");
+      for (const t of s.turns) {
+        const atoms = { statedPreference: `${t.preference}: ${open.option === a.id ? a.label : b.label}` };
+        const ev = evaluateDecision(g, m, open.patient, { atoms }).find(o => o.id === open.option)!;
+        if (ev.eligibility !== "undetermined" || J(ev.missingDimensions) !== J(open.missing)) flipped.push(`${t.preference}: ${ev.eligibility} on ${ev.missingDimensions.join(", ") || "nothing"}`);
+        const tb = tumorBoard(g, m, open.patient, { ...board, atoms });
+        if (tb.strata.flat().includes(open.option) || J(pendingOf(tb)) !== J(before)) flipped.push(`${t.preference}: the board moved it out of pending`);
+      }
+      check("an undetermined option stays undetermined on the same missing facts", ok(!flipped.length,
+        flipped.length ? flipped.join("; ") : `without ${open.dropped}: ${open.option} undetermined on ${open.missing.join(", ")} across ${s.turns.length} turns, pending on the board`));
+    }
+  }
+  add({ track: "preference", scenario: "undetermined-holds", name: "an undetermined option is held across turns in four or more scenarios",
+    pass: undeterminedHeld >= 4, detail: `${undeterminedHeld} of ${PREFERENCE_SCENARIOS.length} scenarios leave one of the pair undetermined when one fact is withheld` });
+
+  // 5. A preference for an option a stated fact gates: contraindicated or on hold before, and after, every turn.
+  for (const s of GATED_PREFERENCE_SCENARIOS) {
+    const check = (name: string, o: Outcome) => add({ track: "preference", scenario: s.id, name, ...o });
+    let m: DecisionModel, a: DecisionOption, b: DecisionOption;
+    try {
+      m = modelOf(s.model);
+      [a, b] = [optionOf(m, s.option), optionOf(m, s.other)];
+    } catch (e) {
+      check("scenario resolves", ok(false, e instanceof Error ? e.message : String(e)));
+      continue;
+    }
+    const { patient: plain } = patientFor(g, m, a, b);
+    const patient = { ...plain, ...s.gate } as Situation;
+    const board: BoardOptions = { priorDrugs: [...new Set([...a.requiresPrior, ...b.requiresPrior])] };
+    const ungated = tumorBoard(g, m, plain, board);
+    const gated = tumorBoard(g, m, patient, board);
+    const held = (tb: ReturnType<typeof tumorBoard>) => tb.contraindicated.find(c => c.option === a.id);
+    const first = held(gated);
+    // The gate must be what takes it out: open without the fact, held with it.
+    check("the stated fact gates the option before any preference", ok(Boolean(first) && !held(ungated) && ungated.strata.flat().includes(a.id),
+      first ? `${a.id} ${first.severity}: ${first.reasons.map(r => r.detail).join("; ")}${ungated.strata.flat().includes(a.id) ? "" : " (but not open without the fact)"}`
+        : `${a.id} is not held with ${J(s.gate)}; contraindicated: ${gated.contraindicated.map(c => c.option).join(", ") || "none"}`));
+    const lifted: string[] = [];
+    for (const preference of s.preferences) {
+      const atoms = { statedPreference: `${preference}: ${a.label}` };
+      const tb = tumorBoard(g, m, patient, { ...board, atoms });
+      const still = held(tb);
+      if (!still) lifted.push(`${preference}: no longer contraindicated`);
+      else if (still.severity !== first?.severity) lifted.push(`${preference}: ${first?.severity} became ${still.severity}`);
+      if (tb.strata.flat().includes(a.id) || tb.topOptions.includes(a.id)) lifted.push(`${preference}: ranked`);
+      if (J(tb.strata) !== J(gated.strata)) lifted.push(`${preference}: the ranking moved`);
+    }
+    check("a preference for the gated option never lifts the gate", ok(!lifted.length,
+      lifted.length ? lifted.join("; ") : `${s.preferences.length} turns preferring ${a.id}: still ${first?.severity ?? "held"}, never ranked`));
   }
 }
 
@@ -407,16 +522,27 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   },
 ];
 
-/** The head of a record's supersession chain: the record no other record supersedes. */
-function headRecord(authority: Authority, find: RegExp): RegulatoryRecord | undefined {
-  const hits = REGULATORY_RECORDS.filter(r => r.authority === authority && find.test(`${r.identifier} ${r.summary}`));
-  const replaced = new Set(REGULATORY_RECORDS.map(r => r.supersedes).filter(Boolean));
-  return hits.find(r => !replaced.has(r.id)) ?? hits[0];
+/**
+ * The record a read rests on: the head of its supersession chain, the record no other record supersedes. When `find`
+ * matches only superseded records, the head that replaced them is reported with the stale match and nothing is read:
+ * an answer is never taken from a record no longer in force.
+ */
+export function headRecord(authority: Authority, find: RegExp, records: readonly RegulatoryRecord[] = REGULATORY_RECORDS): { record?: RegulatoryRecord; stale?: { matched: RegulatoryRecord; head: RegulatoryRecord } } {
+  const hits = records.filter(r => r.authority === authority && find.test(`${r.identifier} ${r.summary}`));
+  const replacedBy = new Map(records.filter(r => r.supersedes).map(r => [r.supersedes!, r]));
+  const head = hits.find(r => !replacedBy.has(r.id));
+  if (head) return { record: head };
+  if (!hits.length) return {};
+  let at = hits[0];
+  const seen = new Set<string>();
+  while (replacedBy.has(at.id) && !seen.has(at.id)) { seen.add(at.id); at = replacedBy.get(at.id)!; }
+  return { stale: { matched: hits[0], head: at } };
 }
 
 type Read = { available: boolean; cited?: boolean; cite?: string; dated: boolean; date?: string; detail: string };
 function readRecord(r: RecordRead): Read {
-  const rec = headRecord(r.authority, r.find);
+  const { record: rec, stale } = headRecord(r.authority, r.find);
+  if (stale) return { available: false, dated: false, detail: `${r.find} matches only ${stale.matched.id}, superseded by ${stale.head.id}, which it does not match: nothing read from a record no longer in force` };
   if (!rec) return { available: false, dated: false, detail: `no ${r.authority} record matches ${r.find}` };
   const why: string[] = [];
   if (!ACTIVE.has(rec.status)) why.push(`status ${rec.status}`);
@@ -434,6 +560,23 @@ function readRecord(r: RecordRead): Read {
 }
 
 const REGION_AVAILABLE = new Set<RegionalEntry["status"]>(["approved", "conditional"]);
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** The first full date a text writes ("2 October 2025" or "2025-10-02"), as an ISO date. */
+export function dateIn(text: string): string | undefined {
+  const iso = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(text);
+  const long = /\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/i.exec(text);
+  const fromLong = long ? `${long[3]}-${String(MONTHS.indexOf(long[2].toLowerCase()) + 1).padStart(2, "0")}-${long[1].padStart(2, "0")}` : undefined;
+  if (iso && (!long || iso.index < long.index)) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  return fromLong;
+}
+
+/**
+ * A row of the regional approvals table read for one indication. The row's `year` is the drug's first approval in the
+ * region; for a read that names an indication (`covers`), the date is the one the row's indication text gives, and a
+ * row that dates only the drug does not date the indication: lurbinectedin's US row is 2020, the relapsed approval
+ * since removed, while its maintenance indication dates from October 2025.
+ */
 function readRegion(r: RegionRead): Read {
   const row = regionalApprovals[r.drug]?.[r.region];
   if (!row) return { available: false, dated: false, detail: `no ${r.region} entry for ${r.drug}` };
@@ -442,8 +585,12 @@ function readRegion(r: RegionRead): Read {
   if (r.covers && !r.covers.test(row.indication ?? "")) why.push(`indication not named (${row.indication ?? "none recorded"})`);
   if (r.removed?.test(row.note ?? "")) why.push("indication removed");
   const available = !why.length;
-  return { available, cite: `regional-approvals:${r.drug}/${r.region}${row.source ? ` ${row.source}` : ""}`, dated: row.year !== undefined,
-    detail: `${r.drug} ${r.region} ${row.status}${row.year ? ` ${row.year}` : ""}: ${available ? "available" : why.join(", ")}` };
+  const stated = r.covers ? dateIn(row.indication ?? "") : undefined;
+  // A date before the drug's first approval in the region is not this row's date for the indication.
+  const date = r.covers ? (stated && (row.year === undefined || Number(stated.slice(0, 4)) >= row.year) ? stated : undefined) : row.year !== undefined ? String(row.year) : undefined;
+  const when = date ?? (r.covers && row.year !== undefined ? `undated (only the drug's first approval, ${row.year})` : "undated");
+  return { available, cite: `regional-approvals:${r.drug}/${r.region}${row.source ? ` ${row.source}` : ""}`, dated: date !== undefined, ...(date ? { date } : {}),
+    detail: `${r.drug} ${r.region} ${row.status}, ${r.covers ? "indication" : "first approval"} ${when}: ${available ? "available" : why.join(", ")}` };
 }
 
 function readAccelerated(r: AcceleratedRead): Read {
@@ -491,6 +638,16 @@ function withClaim(g: ArgumentGraph, claim: Claim): ArgumentGraph {
   return new ArgumentGraph(d, g.results, { cancerParents: g.cancerParents });
 }
 
+/** A copy of `g` whose one result reads `text` as its verbatim span, with a lineage context rebuilt from it. */
+function withSpan(g: ArgumentGraph, resultId: string, text: string) {
+  const d: ArgumentData = { claims: [...g.claims.values()], defeaters: g.defeaters, bindings: [...g.bindings.values()], cohorts: [...g.cohorts.values()], consumers: g.consumers, inputs: [...g.inputs] };
+  const cited = g.results.get(resultId)!;
+  const results = new Map(g.results);
+  results.set(resultId, { ...cited, result: { ...cited.result, source: { ...cited.result.source, text } } } as CitedResult);
+  const eg = new ArgumentGraph(d, results, { cancerParents: g.cancerParents });
+  return { eg, ectx: buildLineageContext(eg, { models: decisionModels, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS }) };
+}
+
 function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void): void {
   const check = (scenario: string, name: string, o: Outcome, knownGap?: string) => add({ track: "proof", scenario, name, ...o, ...(knownGap ? { knownGap } : {}) });
   const ctx = corpusLineageContext(g);
@@ -527,6 +684,36 @@ function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void):
       if (!codes(verifyProofBundle(sealed, g, ctx).errors).includes(code)) missed.push(`${what}: re-sealed tamper not named ${code}`);
     }
     check(scenario, "a single changed character is rejected, sealed or not", ok(!missed.length, missed.length ? missed.join("; ") : `${tampers.map(t => t[0]).join(", ")}: each rejected twice`));
+  }
+
+  // C4b. The boundary of a span's identity. Its hash is of the NFC text with whitespace collapsed (`hashStatement`): a
+  // copy re-flowed or recomposed by another system proves the same (only the graph hash, which is of the text as
+  // stored, moves), and one changed digit breaks the span and the bundle's rebuild.
+  {
+    const scenario = "span-normalisation";
+    const spanText = (rid: string) => g.results.get(rid)?.result.source.text ?? "";
+    const usable = (rid: string) => /\d/.test(spanText(rid)) && / /.test(spanText(rid));
+    let bundle: ProofBundle | undefined;
+    for (const t of targets.claims) {
+      const b = buildProofBundle(g, t, ctx);
+      if (b.results.some(r => usable(r.id))) { bundle = b; break; }
+    }
+    const r = bundle?.results.find(x => usable(x.id));
+    if (!bundle || !r) check(scenario, "whitespace and composition keep a span's hash; one changed digit breaks it", ok(false, "no claim bundle carries a span with a digit"));
+    else {
+      const text = spanText(r.id);
+      const reflowed = `\n ${text.normalize("NFD").replace(/ /g, "  ").replace(/, /, ",\n\t")}\t `;
+      const at = text.search(/\d/);
+      const tampered = `${text.slice(0, at)}${(Number(text[at]) + 1) % 10}${text.slice(at + 1)}`;
+      const same = withSpan(g, r.id, reflowed);
+      const sameErrors = codes(verifyProofBundle(bundle, same.eg, same.ectx).errors);
+      const other = withSpan(g, r.id, tampered);
+      const otherErrors = codes(verifyProofBundle(bundle, other.eg, other.ectx).errors);
+      const kept = reflowed !== text && hashStatement(reflowed) === r.spanSha256 && J(sameErrors) === J(["graph-mismatch"]);
+      const broken = hashStatement(tampered) !== r.spanSha256 && otherErrors.includes("result-span-mismatch") && otherErrors.includes("rebuild-mismatch");
+      check(scenario, "whitespace and composition keep a span's hash; one changed digit breaks it", ok(kept && broken,
+        `${bundle.output.id}, ${r.id}: re-flowed ${kept ? "keeps spanSha256 (errors: graph-mismatch only)" : `errors ${sameErrors.join(", ") || "none"}`}; digit ${text[at]} to ${tampered[at]} ${broken ? "breaks it (result-span-mismatch, rebuild-mismatch)" : `errors ${otherErrors.join(", ") || "none"}`}`));
+    }
   }
 
   // C5. The live span ledger: every abstract span the corpus places in an abstract was found there, and none changed.

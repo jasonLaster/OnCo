@@ -422,6 +422,12 @@ export type ProofManifest = {
   graphSha256: string;
   /** Merkle root over `<surface>|<id>|<root>` of every bundle: one hash for every proof in the corpus. */
   merkleRoot: string;
+  /**
+   * Merkle root over `claim|<id>|<root>` of the claim bundles alone (`claimProofRoots`): the root the reasoning API's
+   * index.json carries as `proof.claimsMerkleRoot` and the /reasoning/ page prints. `build-proof-api.ts --check` holds
+   * the two equal, with `graphSha256`, so the page and the manifest cannot drift apart unnoticed.
+   */
+  claimsMerkleRoot: string;
   /** The section hashes the graph hash is made of, so a verifier can say which part of the graph changed. */
   graphSections: Record<string, string>;
   counts: { claims: number; options: number; inputs: number; toolCards: number; total: number; distinctRoots: number; judgmentInputs: number };
@@ -437,6 +443,7 @@ export function buildProofManifest(g: ArgumentGraph, ctx: LineageContext, bundle
     version: 1,
     graphSha256: computeGraphSha256(g),
     merkleRoot: merkleRoot(all.map(b => sha256Hex(`${b.output.surface}|${b.output.id}|${b.merkleRoot}`))),
+    claimsMerkleRoot: claimsRootOf(bundles.claims.map(b => [b.output.id, b.merkleRoot])),
     graphSections: graphSectionHashes(g),
     counts: {
       claims: bundles.claims.length, options: bundles.options.length, inputs: bundles.inputs.length, toolCards: bundles.toolCards.length,
@@ -446,9 +453,29 @@ export function buildProofManifest(g: ArgumentGraph, ctx: LineageContext, bundle
   };
 }
 
+/** The Merkle root over `claim|<claimId>|<root>` of a set of claim bundle roots; the order they come in does not matter. */
+export const claimsRootOf = (roots: Iterable<readonly [string, string]>): string => merkleRoot([...roots].map(([id, r]) => sha256Hex(`claim|${id}|${r}`)));
+
 /** The root of the claim bundles alone, for claims.json: a Merkle root over `<claimId>|<root>`. */
 export function claimProofRoots(g: ArgumentGraph, ctx: LineageContext): { roots: Map<string, string>; merkleRoot: string } {
   const roots = new Map<string, string>();
   for (const id of [...g.claims.keys()].sort(cmp)) roots.set(id, buildProofBundle(g, { kind: "claim", claimId: id }, ctx).merkleRoot);
-  return { roots, merkleRoot: merkleRoot([...roots].map(([id, r]) => sha256Hex(`claim|${id}|${r}`))) };
+  return { roots, merkleRoot: claimsRootOf(roots) };
+}
+
+/**
+ * Whether a proof manifest and the reasoning API's index.json describe the same graph and the same claim proofs: the
+ * index's `proof.graphSha256` and `proof.claimsMerkleRoot` against the manifest's, and the manifest's own claims root
+ * against the claim roots in its index. Each difference is one line naming both values; an empty list means they agree.
+ * An index with no `proof` block is itself an error: the page would print nothing to check against.
+ */
+export function crossCheckManifest(manifest: Pick<ProofManifest, "graphSha256" | "claimsMerkleRoot" | "index">, index?: { proof?: { graphSha256?: string; claimsMerkleRoot?: string } }): string[] {
+  const errors: string[] = [];
+  const fromIndex = claimsRootOf(Object.entries(manifest.index.claims));
+  if (manifest.claimsMerkleRoot !== fromIndex) errors.push(`manifest claimsMerkleRoot ${manifest.claimsMerkleRoot} is not the root of its own claim index (${fromIndex})`);
+  if (!index) return errors;
+  if (!index.proof) return [...errors, "index.json has no proof block"];
+  if (index.proof.graphSha256 !== manifest.graphSha256) errors.push(`index.json graphSha256 ${index.proof.graphSha256} differs from manifest ${manifest.graphSha256}`);
+  if (index.proof.claimsMerkleRoot !== manifest.claimsMerkleRoot) errors.push(`index.json claimsMerkleRoot ${index.proof.claimsMerkleRoot} differs from manifest ${manifest.claimsMerkleRoot}`);
+  return errors;
 }

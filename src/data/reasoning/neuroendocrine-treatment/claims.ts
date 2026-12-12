@@ -71,6 +71,27 @@ function pancreaticAbsence(drug: "everolimus" | "cabozantinib"): ClaimInput {
 }
 
 export const claims: ClaimInput[] = [
+  {
+    id: net("digestive-nec-platinum"), kind: "practice", intervention: ["carboplatin", "etoposide"],
+    situation: { cancer: "extrapulmonary-nec", netSetting: ["metastatic-first-line"],
+      netPrimary: ["pancreas", "midgut", "hindgut", "other-gastrointestinal"] },
+    statement: "For metastatic poorly differentiated neuroendocrine carcinoma of the digestive system, ENETS recommends carboplatin and etoposide as first treatment. The trials of well-differentiated tumours address a different diagnosis.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "ENETS guidance for digestive neuroendocrine carcinoma (2023)", checkedOn: "2026-12-12",
+      url: "https://pubmed.ncbi.nlm.nih.gov/36924180/",
+      text: "Carboplatin in combination with etoposide is recommended as first-line treatment for metastatic disease.",
+    } }],
+  },
+  {
+    id: net("dotatate-nice"), kind: "practice", intervention: ["lutathera"],
+    situation: compete,
+    statement: "Under the commercial arrangement, NICE recommends lutetium dotatate for adults with progressive, unresectable or metastatic, receptor-positive, well-differentiated gastroenteropancreatic tumours of grade one or two.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "NICE TA539, recommendation 1.1 (29 August 2018)", checkedOn: "2026-12-12",
+      url: "https://www.nice.org.uk/guidance/ta539/chapter/1-Recommendations",
+      text: "Lutetium (177Lu) oxodotreotide is recommended, within its marketing authorisation, as an option for treating unresectable or metastatic, progressive, well-differentiated (grade 1 or grade 2), somatostatin receptor-positive gastroenteropancreatic neuroendocrine tumours (NETs) in adults. It is recommended only if the company provides it according to the commercial arrangement.",
+    } }],
+  },
   effect("clarinet-pfs", "clarinet", clarinet, pfs,
     "Lanreotide delayed progression or death compared with placebo in advanced nonfunctioning, receptor-positive enteropancreatic tumours.",
     [randomised("clarinet-pfs"), sameCurve("clarinet-landmark")]),

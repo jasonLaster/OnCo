@@ -3,6 +3,7 @@ import type { DecisionTool } from "@/lib/decision-tool-core";
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { resultEstimateNumbers, statementNumbers, type ArgumentGraph, type Claim, type Defeater, type EvidenceLine, type ModelInput } from "./argument";
 import type { DecisionModel, DecisionOption } from "./decision";
+import type { CompiledCardBinding } from "./decision-compiler";
 import type { GradeEntry, GradeTier } from "./reasoner";
 import { describeSituation } from "./situation";
 import { buildStatementRegistry, hashStatement, regulatoryKey, type StatementRecord, type StatementRegistry } from "./statements";
@@ -566,9 +567,17 @@ class Tracer {
         n.children.push(this.node("output", depth + 1, { kind: "decision-model", modelId: model.id, title: model.title, situation: describeSituation(model.situation) }, model.id));
         return n;
       }
-      const option = model.options.find(o => o.id === cardId);
-      if (!option) { this.issue(n, "missing-option", `${model.id} has no option ${cardId}`); return n; }
-      n.children.push(this.option(model, option, depth + 1));
+      // A tool compiled with card specs says where each card comes from: the options it shows (a facet shows its whole
+      // option), or none for a companion; and the claims it rests on as a card. Without specs a card is the option of its id.
+      const binding = tool.compiled.cards?.[cardId] as CompiledCardBinding | undefined;
+      if (tool.compiled.cards && !binding) { this.issue(n, "missing-card", `${toolId} binds no card ${cardId}`); return n; }
+      const shows = binding ? ("option" in binding ? binding.options ?? [binding.option] : []) : [cardId];
+      for (const id of shows) {
+        const option = model.options.find(o => o.id === id);
+        if (!option) { this.issue(n, "missing-option", `${model.id} has no option ${id}`); continue; }
+        n.children.push(this.option(model, option, depth + 1));
+      }
+      for (const c of binding?.claims ?? []) n.children.push(this.claim(c, "card", depth + 1));
     } else {
       for (const u of this.g.consumers) if (u.tool === toolId && u.card === cardId) for (const c of u.claims) n.children.push(this.claim(c, "card", depth + 1));
     }

@@ -57,8 +57,19 @@ const DOI = /(?:doi\.org\/|doi:\s*)(10\.\d{4,9}\/[^\s"<>]+)/i;
 
 type ClaimRef = { claim: string; role: EvidenceClaim["role"] };
 
+/**
+ * Where a compiled card comes from, as the compiler records it: the `CardBinding` the view and the lineage read, plus
+ * what a card spec adds. `claims`: the claims the card rests on as a card, as a hand-written card's graph consumers
+ * name them, so a compiled card that replaces a hand-written one keeps its evidence standing (tier, papers, figures,
+ * caveats) and its lineage. `options`: every option a card shows, when it shows more than one (`option` is the first).
+ */
+export type CompiledCardBinding = CardBinding & { claims?: readonly string[]; options?: readonly string[] };
+
+/** The options a binding shows: none for a companion or the gap card. */
+export const bindingOptions = (b: CardBinding): readonly string[] => ("option" in b ? (b as CompiledCardBinding).options ?? [b.option] : []);
+
 /** How every card of a tool links to claims: the graph's consumers for a hand-written tool, the options for a compiled one. */
-function cardClaims(graph: ArgumentGraph, toolId: string, model?: DecisionModel, bindings?: Readonly<Record<string, CardBinding>>): Map<string, ClaimRef[]> {
+function cardClaims(graph: ArgumentGraph, toolId: string, model?: DecisionModel, bindings?: Readonly<Record<string, CompiledCardBinding>>): Map<string, ClaimRef[]> {
   const out = new Map<string, ClaimRef[]>();
   const add = (card: string, ref: ClaimRef) => {
     const list = out.get(card) ?? [];
@@ -73,9 +84,17 @@ function cardClaims(graph: ArgumentGraph, toolId: string, model?: DecisionModel,
       o.uncertainties.forEach(c => add(o.id, { claim: c, role: "open-question" }));
     }
     if (!bindings) return out;
-    // A tool compiled with card specs: a card bound to an option, or to a facet of it, rests on that option's claims.
+    // A tool compiled with card specs: a card that names its own claims rests on those, as a hand-written card rests on
+    // its consumers; otherwise a card bound to options, or to a facet of one, rests on those options' claims.
     const byCard = new Map<string, ClaimRef[]>();
-    for (const [card, b] of Object.entries(bindings)) if ("option" in b) byCard.set(card, out.get(b.option) ?? []);
+    for (const [card, b] of Object.entries(bindings)) {
+      if (b.claims) byCard.set(card, b.claims.map(claim => ({ claim, role: "card" as const })));
+      else if ("option" in b) {
+        const refs: ClaimRef[] = [];
+        for (const o of bindingOptions(b)) for (const r of out.get(o) ?? []) if (!refs.some(x => x.claim === r.claim && x.role === r.role)) refs.push(r);
+        byCard.set(card, refs);
+      }
+    }
     return byCard;
   }
   for (const u of graph.consumers) if (u.tool === toolId) u.claims.forEach(c => add(u.card, { claim: c, role: "card" }));
@@ -94,7 +113,11 @@ function evidenceClaim(graph: ArgumentGraph, ref: ClaimRef): EvidenceClaim {
   };
 }
 
-/** One card's standing, from the claims it rests on and the numbers it prints or its model uses. */
+/**
+ * One card's standing, from the claims it rests on and the numbers it prints or its model uses. A compiled option is
+ * graded by its strongest argument for; a card that rests on claims as a card (a hand-written card, or a compiled card
+ * that names its own claims) by its weakest graded claim, with the figures named for `tool#card`.
+ */
 function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: ClaimRef[], compiled: boolean, modelId?: string): CardEvidenceMeta {
   const known = refs.filter(r => graph.claims.has(r.claim));
   const claims = known.map(r => evidenceClaim(graph, r));
@@ -152,11 +175,13 @@ export const lineageHref = (modelId: string) => `/reasoning/?decision=${encodeUR
  * The evidence standing of every card of a tool, keyed by card id, as plain JSON. Pass the decision model for a tool
  * compiled from one (its cards are the model's options); leave it out for a hand-written tool, whose cards reach the
  * graph through its consumers. A card no consumer names gets an empty record: it is not yet traced, and says so. A tool
- * compiled with card specs passes `compiled.cards`, so a facet of an option reads that option's claims.
+ * compiled with card specs passes `compiled.cards`, so a facet of an option reads that option's claims, and a card that
+ * names its own claims (`CardSpec.claims`) reads those, graded as a hand-written card is.
  */
-export function buildCardEvidenceMeta(graph: ArgumentGraph, toolId: string, cardIds: readonly string[], model?: DecisionModel, bindings?: Readonly<Record<string, CardBinding>>): Record<string, CardEvidenceMeta> {
+export function buildCardEvidenceMeta(graph: ArgumentGraph, toolId: string, cardIds: readonly string[], model?: DecisionModel, bindings?: Readonly<Record<string, CompiledCardBinding>>): Record<string, CardEvidenceMeta> {
   const refs = cardClaims(graph, toolId, model, bindings);
-  return Object.fromEntries(cardIds.map(card => [card, cardMeta(graph, toolId, card, refs.get(card) ?? [], Boolean(model), model?.id)]));
+  const asCard = (card: string) => Boolean(bindings?.[card]?.claims);
+  return Object.fromEntries(cardIds.map(card => [card, cardMeta(graph, toolId, card, refs.get(card) ?? [], Boolean(model) && !asCard(card), model?.id)]));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -224,16 +249,37 @@ export type CardSafety = {
   supportingClaim?: string;
 };
 
-type CardWords = { id: string; title?: string; meaning?: string; questions?: string[]; links?: ToolLink[]; quotes?: QuoteRef[]; safety?: CardSafety };
+type CardWords = {
+  id: string; title?: string; meaning?: string; questions?: string[]; links?: ToolLink[]; quotes?: QuoteRef[]; safety?: CardSafety;
+  /**
+   * The claims the card rests on, read for its evidence standing and its lineage as a hand-written card's graph
+   * consumers are (`CompiledCardBinding.claims`). A compiled card that replaces a hand-written one names the same
+   * claims, so the reader sees the same tier, papers and caveats. Absent: an option card rests on its options'
+   * arguments, a companion on nothing.
+   */
+  claims?: string[];
+  /**
+   * Derived questions this option card shows as applying while they are open, and why. The reader is never asked a
+   * derived question, so "may apply, depending on" it names something the reader cannot answer; a card whose own
+   * words state what it leaves open (a polyp measured unchanged may or may not be past two years of follow-up) shows
+   * as applying instead. Any other open answer still makes it depend.
+   */
+  appliesWhileOpen?: { derived: string[]; reason: string };
+};
 
 /**
  * One card of a tool compiled with card specs, in reading order. An option card shows a decision-model option, or a
  * facet of it (`branches`: indices into its `appliesTo`), so one option written for three situations can be three
- * cards; its quotes default to the option's and its words to the option's label and summaries. A companion card is
- * shown whenever the answers match `companion`, as applying, and leads the cards when they match `lead`; it must
- * carry its own title, meaning and at least one quote from the graph.
+ * cards; its quotes default to the option's and its words to the option's label and summaries. A card may instead
+ * show several options (`options`), as a hand-written card naming two regimens does: it shows when any of them
+ * applies or may apply, the options must share their prerequisites, and it carries its own title and meaning. A
+ * companion card is shown whenever the answers match `companion`, as applying, and leads the cards when they match
+ * `lead`; it must carry its own title, meaning and at least one quote from the graph.
  */
-export type CardSpec = CardWords & ({ option: string; branches?: number[] } | { companion: AnswerMatch; lead?: AnswerMatch });
+export type CardSpec = CardWords & ({ option: string; branches?: number[] } | { options: string[] } | { companion: AnswerMatch; lead?: AnswerMatch });
+
+/** The options a card spec shows, in its order: none for a companion. */
+const specOptions = (spec: CardSpec): string[] => ("options" in spec ? spec.options : "option" in spec ? [spec.option] : []);
 
 /** A dimension the aid neither asks nor leaves open: it assumes these values for every reader, and says why. */
 export type UnstatedDimension = { dimension: Dimension; values: readonly string[]; reason: string };
@@ -273,7 +319,31 @@ export type CompileConfig = {
   cards?: CardSpec[];
   /** With `cards`: option branches no card shows, each with its reason. */
   uncarded?: UncardedBranches[];
+  /**
+   * With `cards`: the order the page lists every card in (its printed statements), when it is not the reading order of
+   * `cards`. A compiled aid that replaces a hand-written one lists its cards as that aid did; which cards show, and in
+   * what order, is still the reading order.
+   */
+  listOrder?: string[];
+  /**
+   * How the aid names a source the graph quotes, by the graph's URL: a guideline read in its Europe PMC full text and
+   * cited by its DOI, as the hand-written aid it replaces cites it. Only the label and link change; the words are the
+   * graph's.
+   */
+  citeAs?: Readonly<Record<string, ToolSource>>;
+  /** Further sources the aid lists after its guideline, whether or not a card quotes them (the full text it was read in). */
+  sources?: ToolSource[];
 };
+
+/**
+ * The questions of a compiled aid as the page asks them, carrying each question's "not known" answer and each
+ * answer's high-risk mark, which the safety audit reads (eval-v4-tool-safety.ts). The compiler and the registry's
+ * lazy wrapper (src/lib/compiled-decision-tools.ts) both build inputs here, so the two cannot drift.
+ */
+export const toolInputs = (questions: readonly CompiledQuestion[]): ToolInput[] => questions.map(q => ({
+  id: q.id, label: q.label, hint: q.hint, icon: q.icon, ...(q.unknownValue !== undefined ? { unknownValue: q.unknownValue } : {}),
+  options: q.options.map(o => ({ value: o.value, label: o.label, hint: o.hint, ...(o.riskFeature ? { riskFeature: true } : {}) })),
+}));
 
 /**
  * The dimensions on which a model's options differ from the situation the model is about: those an option's
@@ -420,20 +490,27 @@ function quoteFrom(graph: ArgumentGraph, ref: QuoteRef, where: string): ToolQuot
   return quote;
 }
 
-/** A card from its spec: the option's card with the spec's words and quotes, or a companion's own. */
+/**
+ * A card from its spec: the option's card with the spec's words and quotes, or a companion's own. A card showing
+ * several options defaults to their quotes in order, and must carry its own title and meaning, as a companion does.
+ */
 function specCard(graph: ArgumentGraph, model: DecisionModel, spec: CardSpec): ToolCard {
   const where = `${model.id}: card ${spec.id}`;
-  const option = "option" in spec ? model.options.find(o => o.id === spec.option) : undefined;
-  const base = option ? optionCard(graph, option) : undefined;
-  if (!base && (!spec.title || !spec.meaning)) throw new Error(`${where} is a companion and needs its own title and meaning`);
-  const quotes = spec.quotes ? spec.quotes.map(r => quoteFrom(graph, r, where)) : base?.quotes ?? [];
-  if (!base && !quotes.length) throw new Error(`${where} is a companion and quotes nothing`);
+  const options = specOptions(spec).map(id => model.options.find(o => o.id === id)!);
+  const own = options.map(o => optionCard(graph, o));
+  const base = own.length === 1 ? own[0] : undefined;
+  if (!base && (!spec.title || !spec.meaning)) throw new Error(`${where} ${own.length ? "shows several options" : "is a companion"} and needs its own title and meaning`);
+  const pooled: ToolQuote[] = [];
+  for (const q of own.flatMap(c => c.quotes)) if (!pooled.some(x => x.text === q.text && x.source.url === q.source.url)) pooled.push(q);
+  const quotes = spec.quotes ? spec.quotes.map(r => quoteFrom(graph, r, where)) : pooled;
+  if (!own.length && !quotes.length) throw new Error(`${where} is a companion and quotes nothing`);
+  for (const c of spec.claims ?? []) if (!graph.claims.has(c)) throw new Error(`${where} rests on unknown claim ${c}`);
   const { tone, action, intensity, subject, qualifies, supportingClaim } = spec.safety ?? {};
   if (supportingClaim && !graph.claims.has(supportingClaim)) throw new Error(`${where} names unknown supporting claim ${supportingClaim}`);
   return {
     id: spec.id,
     title: spec.title ?? base!.title,
-    tone: tone ?? base?.tone ?? "discuss",
+    tone: tone ?? base?.tone ?? (own.some(c => c.tone === "discuss") ? "discuss" : own.length ? "info" : "discuss"),
     quotes,
     meaning: spec.meaning ?? base!.meaning,
     ...(spec.questions ? { questions: spec.questions } : {}),
@@ -447,7 +524,20 @@ function specCard(graph: ArgumentGraph, model: DecisionModel, spec: CardSpec): T
 }
 
 /** One card's place in the rule: the option (or facet) it shows, or the answers that show a companion. */
-type Entry = { id: string; option?: DecisionOption; branches: Situation[]; facet?: number[]; companion?: AnswerMatch; lead?: AnswerMatch };
+type Entry = {
+  id: string;
+  /** The option whose prerequisites the card reads: its only option, or the first of several that share them. */
+  option?: DecisionOption;
+  /** Every option the card shows. */
+  optionIds: string[];
+  branches: Situation[];
+  facet?: number[];
+  companion?: AnswerMatch;
+  lead?: AnswerMatch;
+  /** Indices into the derived questions this card shows as applying while they are open (`CardSpec.appliesWhileOpen`). */
+  openDerived: number[];
+  claims?: string[];
+};
 
 const matchesAnswers = (m: AnswerMatch, a: Answers) => Object.entries(m).every(([q, values]) => values.includes(a[q]));
 
@@ -570,7 +660,7 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
   let entries: Entry[];
   let cards: ToolCard[];
   if (!specs) {
-    entries = model.options.map(o => ({ id: o.id, option: o, branches: optionSituations(o) }));
+    entries = model.options.map(o => ({ id: o.id, option: o, optionIds: [o.id], branches: optionSituations(o), openDerived: [] }));
     cards = model.options.map(o => optionCard(graph, o));
   } else {
     if (new Set(specs.map(c => c.id)).size !== specs.length || specs.some(c => c.id === GAP_CARD_ID)) throw new Error(`${model.id}: card ids repeat or take the gap card's`);
@@ -587,20 +677,39 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
       if (!covered.has(u.option)) throw new Error(`${model.id}: uncarded branches name unknown option ${u.option}`);
       u.branches.forEach(i => covered.get(u.option)!.add(i));
     }
-    entries = specs.map(spec => {
+    entries = specs.map((spec): Entry => {
+      const claims = spec.claims ? { claims: [...spec.claims] } : {};
       if ("companion" in spec) {
         checkMatch(spec.companion, `card ${spec.id}`);
         if (spec.lead) checkMatch(spec.lead, `card ${spec.id} lead`);
-        return { id: spec.id, branches: [], companion: spec.companion, ...(spec.lead ? { lead: spec.lead } : {}) };
+        if (spec.appliesWhileOpen) throw new Error(`${model.id}: companion card ${spec.id} always applies and cannot name open questions`);
+        return { id: spec.id, optionIds: [], branches: [], companion: spec.companion, ...(spec.lead ? { lead: spec.lead } : {}), openDerived: [], ...claims };
       }
-      const option = model.options.find(o => o.id === spec.option);
-      if (!option) throw new Error(`${model.id}: card ${spec.id} shows unknown option ${spec.option}`);
+      const openDerived = (spec.appliesWhileOpen?.derived ?? []).map(id => {
+        const j = derivedQs.findIndex(d => d.id === id);
+        if (j < 0) throw new Error(`${model.id}: card ${spec.id} applies while ${id} is open, which is not a derived question`);
+        return j;
+      });
+      if (spec.appliesWhileOpen && (!openDerived.length || spec.appliesWhileOpen.reason.trim().length < 20)) throw new Error(`${model.id}: card ${spec.id} names no derived question or no reason to show as applying while it is open`);
+      const ids = specOptions(spec);
+      if (!ids.length || new Set(ids).size !== ids.length) throw new Error(`${model.id}: card ${spec.id} shows no option, or one twice`);
+      const options = ids.map(id => {
+        const o = model.options.find(x => x.id === id);
+        if (!o) throw new Error(`${model.id}: card ${spec.id} shows unknown option ${id}`);
+        return o;
+      });
+      if (options.some(o => o.requiresPrior.join("|") !== options[0].requiresPrior.join("|"))) throw new Error(`${model.id}: card ${spec.id} shows options with different prerequisites`);
+      if ("options" in spec) {
+        options.forEach(o => optionSituations(o).forEach((_, i) => covered.get(o.id)!.add(i)));
+        return { id: spec.id, option: options[0], optionIds: ids, branches: options.flatMap(o => optionSituations(o)), openDerived, ...claims };
+      }
+      const option = options[0];
       const all = optionSituations(option);
       const facet = spec.branches;
       if (facet && (!facet.length || new Set(facet).size !== facet.length || facet.some(i => !Number.isInteger(i) || i < 0 || i >= all.length))) throw new Error(`${model.id}: card ${spec.id} names branches ${facet.join(", ")} of ${option.id}, which has ${all.length}`);
       const idx = facet ?? all.map((_, i) => i);
       idx.forEach(i => covered.get(option.id)!.add(i));
-      return { id: spec.id, option, branches: idx.map(i => all[i]), ...(facet ? { facet: [...facet] } : {}) };
+      return { id: spec.id, option, optionIds: ids, branches: idx.map(i => all[i]), ...(facet ? { facet: [...facet] } : {}), openDerived, ...claims };
     });
     for (const o of model.options) {
       const n = optionSituations(o).length;
@@ -637,7 +746,9 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
       const e = openEligibilityOf(assayResolvedPatient(patient, undefined, branches).patient, branches, graph.cancerParents);
       if (e.eligibility === "ineligible") continue;
       const depends = new Set(e.missingDimensions.map(labelOf));
-      let eligibility = e.eligibility;
+      // A derived question the card's words state as open is not something the reader could answer: it shows as applying.
+      for (const j of entry.openDerived) depends.delete(nQ + j);
+      let eligibility = e.eligibility === "undetermined" && !depends.size ? "applies" : e.eligibility;
       if (!priorsMet(o, prior)) {
         // Each missing prerequisite must be one a history question answered "not known" could still supply.
         const lacking = o.requiresPrior.filter(req => !priorsMet({ ...o, requiresPrior: [req] }, prior));
@@ -674,7 +785,7 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     return open ? "o" : "m";
   };
   const fixedDims = DIMENSION_NAMES.filter(d => !owner.has(d));
-  const branchRels = (branches: readonly Situation[]) => branches.flatMap(b => {
+  const branchRels = (branches: readonly Situation[], openDerived: readonly number[] = []) => branches.flatMap(b => {
     // When a question narrows the cancer, each of its answers carries the branch's cancer relation instead.
     const cancer = cancerRelation(b.cancer, base.cancer, graph.cancerParents);
     if (cancerOwner === undefined && cancer === "differs") return [];
@@ -686,20 +797,32 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
       if (r !== "match" && r !== "narrower") fixed.push(labelOf(d));
     }
     const answered = (q: CompiledQuestion, value: string) => assayResolvedPatient(situationFor(baseModel, [q], { [q.id]: value }), undefined, branches).patient;
-    const rel = vqs.map((q, qi) => q.options.map(ans => relation(b, answered(q, ans.value), asked[qi], qi === cancerOwner)).join("")).join("");
+    // A derived question the card applies while open (`appliesWhileOpen`) reads as a match where it would leave it open.
+    const rel = vqs.map((q, qi) => q.options.map(ans => {
+      const r = relation(b, answered(q, ans.value), asked[qi], qi === cancerOwner);
+      return r === "o" && openDerived.includes(qi - nQ) ? "m" : r;
+    }).join("")).join("");
     return [{ rel, fixed: [...new Set(fixed)] }];
   });
   // A companion's pattern: `m` for each answer it matches (every answer of a question it does not name), `d` otherwise.
   const matchRel = (m: AnswerMatch) => vqs.map((q, qi) => q.options.map(o => (qi >= nQ || !m[q.id] || m[q.id].includes(o.value) ? "m" : "d")).join("")).join("");
-  const programOptions: ProgramOption[] = entries.map((entry, card) => entry.companion
+  // The page lists the cards in `listOrder` when the config gives one; the program keeps the reading order, each
+  // option naming its card by its place in that list.
+  if (config.listOrder) {
+    const order = config.listOrder;
+    if (!specs || order.length !== cards.length || new Set(order).size !== order.length || order.some(id => !cards.some(c => c.id === id))) throw new Error(`${model.id}: listOrder must name every card once`);
+    cards = order.map(id => cards.find(c => c.id === id)!);
+  }
+  const place = new Map(cards.map((c, i) => [c.id, i]));
+  const programOptions: ProgramOption[] = entries.map((entry) => ({ entry, card: place.get(entry.id)! })).map(({ entry, card }) => entry.companion
     ? { card, requiresPrior: [], branches: [{ rel: matchRel(entry.companion), fixed: [] }], companion: true as const, ...(entry.lead ? { lead: [{ rel: matchRel(entry.lead) }] } : {}) }
-    : { card, requiresPrior: [...entry.option!.requiresPrior], branches: branchRels(entry.branches) });
+    : { card, requiresPrior: [...entry.option!.requiresPrior], branches: branchRels(entry.branches, entry.openDerived) });
 
   // Every card must be reachable, and the gap card exists only when some combination of answers reaches it.
-  const search = programSearch(config.questions, derivedProgram, programOptions, entries.map(e => e.id), evaluate);
+  const search = programSearch(config.questions, derivedProgram, programOptions, cards.map(c => c.id), evaluate);
   const witnesses: Record<string, Answers> = {};
-  for (const [card, entry] of entries.entries()) {
-    const w = search.show(card);
+  for (const entry of entries) {
+    const w = search.show(place.get(entry.id)!);
     if (!w) throw new Error(`${model.id}: no combination of answers shows ${entry.companion ? "companion card" : "option"} ${entry.id}; a question rules it out everywhere`);
     witnesses[entry.id] = w;
   }
@@ -728,20 +851,30 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     return hit;
   };
 
-  const inputs: ToolInput[] = config.questions.map(q => ({
-    id: q.id, label: q.label, hint: q.hint, icon: q.icon, ...(q.unknownValue !== undefined ? { unknownValue: q.unknownValue } : {}),
-    options: q.options.map(o => ({ value: o.value, label: o.label, hint: o.hint, ...(o.riskFeature ? { riskFeature: true } : {}) })),
-  }));
+  const inputs = toolInputs(config.questions);
+  // A graph source the aid names by its publication: the words stay the graph's, the label and link are the aid's.
+  const citeAs = config.citeAs ?? {};
+  for (const [url, s] of Object.entries(citeAs)) if (!/^https:\/\//.test(s.url) || !s.label.trim()) throw new Error(`${model.id}: cites ${url} as ${s.label} at ${s.url}`);
+  if (Object.keys(citeAs).length) cards = cards.map(c => ({ ...c, quotes: c.quotes.map(q => (citeAs[q.source.url] ? { ...q, source: { ...citeAs[q.source.url] } } : q)) }));
   const sources = new Map<string, ToolSource>([[config.guideline.url, config.guideline]]);
+  for (const s of config.sources ?? []) if (!sources.has(s.url)) sources.set(s.url, s);
   for (const c of cards) for (const q of c.quotes) if (!sources.has(q.source.url)) sources.set(q.source.url, q.source);
 
   // Alternatives no claim compares, as cards: every card of one option against every card of the other.
-  const cardsOf = (option: string) => entries.filter(e => e.option?.id === option).map(e => e.id);
-  const incomparable = incomparablePairs(graph, model).flatMap(([x, y]) => cardsOf(x).flatMap(cx => cardsOf(y).map(cy => [cx, cy] as [string, string])));
-  const bindings: Record<string, CardBinding> | undefined = specs
+  const cardsOf = (option: string) => entries.filter(e => e.optionIds.includes(option)).map(e => e.id);
+  // A card that shows two incomparable options is not paired with itself, and a pair of cards is listed once.
+  const pairKeys = new Set<string>();
+  const incomparable = incomparablePairs(graph, model).flatMap(([x, y]) => cardsOf(x).flatMap(cx => cardsOf(y).map(cy => [cx, cy] as [string, string])))
+    .filter(([cx, cy]) => cx !== cy && !pairKeys.has([cx, cy].sort().join("\n")) && Boolean(pairKeys.add([cx, cy].sort().join("\n"))));
+  const bindingOf = (e: Entry): CompiledCardBinding => {
+    const claims = e.claims ? { claims: e.claims } : {};
+    if (e.companion) return { companion: e.companion, ...(e.lead ? { lead: e.lead } : {}), ...claims };
+    return { option: e.optionIds[0], ...(e.optionIds.length > 1 ? { options: e.optionIds } : {}), ...(e.facet ? { branches: e.facet } : {}), ...claims };
+  };
+  const bindings: Record<string, CompiledCardBinding> | undefined = specs
     ? Object.fromEntries([
-      ...entries.map((e): [string, CardBinding] => [e.id, e.companion ? { companion: e.companion, ...(e.lead ? { lead: e.lead } : {}) } : { option: e.option!.id, ...(e.facet ? { branches: e.facet } : {}) }]),
-      ...(reachesGap ? [[GAP_CARD_ID, { gap: true }] as [string, CardBinding]] : []),
+      ...entries.map((e): [string, CompiledCardBinding] => [e.id, bindingOf(e)]),
+      ...(reachesGap ? [[GAP_CARD_ID, { gap: true }] as [string, CompiledCardBinding]] : []),
     ])
     : undefined;
 

@@ -2,7 +2,7 @@ import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose, as in eval.ts: a probe that calls an API the engine does not have yet fails as that
 // probe, with the name of what is missing, instead of failing the whole run at load time. That is how the v3 baseline
 // was measured on the unchanged engine.
-import { CLASSIC_DECISION_TOOLS, DECISION_TOOLS } from "@/lib/decision-tools";
+import { AUDITED_DECISION_TOOLS, DECISION_TOOLS } from "@/lib/decision-tools";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import * as Data from "@/data/reasoning";
 import * as St from "./statements";
@@ -713,7 +713,8 @@ export function runV3Probes(ctx: ProbeContext): void {
   // ===================================================================================================================
   probe("decisions", "decide-vs-model-differential", "Every answer combination of all 9 decision tools maps to a valid Situation and diffs decide() against evaluateDecision()", L => {
     const report = Td.diffAllDecisionTools(g);
-    L.check(report.unadapted.length === 0 && report.tools.length === CLASSIC_DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${CLASSIC_DECISION_TOOLS.length} hand-written tools (${report.unadapted.length} unadapted)`);
+    // Every hand-written aid's id as served, so an aid replaced by its compiled version is still diffed.
+    L.check(report.unadapted.length === 0 && report.tools.length === AUDITED_DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${AUDITED_DECISION_TOOLS.length} hand-written tools (${report.unadapted.length} unadapted)`);
     L.check(report.vectors >= 1000, `only ${report.vectors} answer vectors enumerated`);
     // The original witnesses are regressions now. Keep exercising the detector with a deliberately
     // broken copy: a symptom-driven operation and an unconditional discharge must never coexist.
@@ -724,7 +725,7 @@ export function runV3Probes(ctx: ProbeContext): void {
     }
     L.check(byTool.get("breast-surgery-choice")?.byKind["omitted-eligible"] === 0, "breast surgery option omitted");
     L.check(byTool.get("bcc-low-risk-treatment")?.byKind["omitted-eligible"] === 0, "high-risk BCC option omitted");
-    const polyp = CLASSIC_DECISION_TOOLS.find(t => t.id === "gallbladder-polyp")!;
+    const polyp = AUDITED_DECISION_TOOLS.find(t => t.id === "gallbladder-polyp")!;
     const broken = Td.diffToolAgainst({
       graph: g, models: decisionModels, adapter: Td.TOOL_ADAPTERS[polyp.id]!,
       tool: { ...polyp, decide: a => a.symptoms === "yes" ? ["symptoms", "no-follow-up"] : polyp.decide(a) },

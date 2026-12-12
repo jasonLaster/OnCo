@@ -41,7 +41,9 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
   if (!tool) notFound();
   const c = graph().must(tool.cancerId);
   const model = tool.compiled ? decisionModels.find((m) => m.id === tool.compiled!.model) : undefined;
-  const evidence = buildCardEvidenceMeta(argumentGraph(), tool.id, tool.cards.map((card) => card.id), model);
+  // A compiled aid with card specs passes its bindings, so a card that is a facet of an option, a companion, or a card
+  // that names its own claims reads the claims it rests on rather than only a card whose id is an option's.
+  const evidence = buildCardEvidenceMeta(argumentGraph(), tool.id, tool.cards.map((card) => card.id), model, tool.compiled?.cards);
   // Server-only: each card's verified proof root. Passed to the printed statements below, never to DecisionToolView.
   const proofs = toolProofHandles(tool.id, tool.cards.map((card) => card.id));
   return (
@@ -87,7 +89,7 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
           <div className="card p-4 space-y-1.5">
             <h2 className="font-semibold inline-flex items-center gap-1.5"><ToolGlyph name="info" className="h-4 w-4 text-accent" />How this aid works</h2>
             {tool.compiled
-              ? <p className="text-muted">This aid is compiled from a decision model in OnCo&rsquo;s argument graph. Each card is one option the model weighs, quoting the published results its arguments cite; the questions are the patient features on which the options differ, and a card shows when your answers fall inside the population the option was studied in, or may apply when that turns on something not yet known. Nothing is scored or ranked. Compiled {tool.asOf}.</p>
+              ? <p className="text-muted">This aid is compiled from a decision model in OnCo&rsquo;s argument graph. {tool.compiled.cards ? <>Each card states one of the options the model weighs, or one situation an option covers, quoting the source it rests on word for word</> : <>Each card is one option the model weighs, quoting the published results its arguments cite</>}; the questions are the patient features on which the options differ, and a card shows when your answers fall inside the population the option was studied in, or may apply when that turns on something not yet known. Nothing is scored or ranked. Compiled {tool.asOf}.</p>
               : <p className="text-muted">Each combination of answers maps to a fixed set of cards, and every card quotes the statement it implements with the page it was read from; nothing is scored or inferred. Where the sources disagree, both are quoted. The mapping is data in the OnCo repository and is tested against every combination of answers. Checked {tool.asOf}.</p>}
             {tool.compiled && tool.compiled.unasked.length > 0 && <p className="text-muted">Not asked, left to your team: {tool.compiled.unasked.map((u) => u.label).join("; ")}.</p>}
             <ul className="text-muted list-disc ps-5 space-y-0.5">{tool.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>

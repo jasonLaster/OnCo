@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, answerAt, answerSpace, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
+import { AUDITED_DECISION_TOOLS, CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, answerAt, answerSpace, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { allowedNumbers, statementNumbers } from "./argument";
 import { evaluateDecision, optionSituations } from "./decision";
 import {
-  EXHAUSTIVE_LIMIT, GAP_CARD_ID, buildCardEvidenceMeta, compileDecisionModelToTool, distinguishingDimensions, incomparablePairs, lineageHref, priorDrugsFor, priorsMet,
-  situationFor, type CompileConfig, type CompiledQuestion,
+  EXHAUSTIVE_LIMIT, GAP_CARD_ID, bindingOptions, buildCardEvidenceMeta, compileDecisionModelToTool, distinguishingDimensions, incomparablePairs, lineageHref, priorDrugsFor, priorsMet,
+  situationFor, toolInputs, type CompiledCardBinding, type CompileConfig, type CompiledQuestion,
 } from "./decision-compiler";
 import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
 import { DIMENSIONS } from "./situation";
@@ -28,7 +28,14 @@ import { TOOL_ADAPTERS } from "./tool-differential";
 
 const g = argumentGraph();
 const modelOf = (t: DecisionTool) => decisionModels.find((m) => m.id === t.compiled?.model);
-const metaFor = (t: DecisionTool) => buildCardEvidenceMeta(g, t.id, t.cards.map((c) => c.id), modelOf(t));
+// As the page reads it: a tool compiled with card specs passes its bindings.
+const metaFor = (t: DecisionTool) => buildCardEvidenceMeta(g, t.id, t.cards.map((c) => c.id), modelOf(t), t.compiled?.cards);
+/**
+ * The compiled aids whose cards are the model's options, one each. An aid compiled with card specs (facets, companions,
+ * cards naming their own claims) is held to the same rule card by card in decision-compiler-batch2.test.ts and to the
+ * hand-written aid it replaced in src/data/decision-tools/<id>.test.ts.
+ */
+const OPTION_TOOLS = COMPILED_DECISION_TOOLS.filter((t) => !compiledToolConfig(t.id)!.cards);
 const pmids = new Set([...g.results.values()].map((r) => r.pmid));
 const tierRank = (t: string) => ["high", "moderate", "low", "very-low", "untested"].indexOf(t);
 
@@ -49,9 +56,9 @@ function answersOf(t: DecisionTool): Answers[] {
 
 describe("decision compiler: card evidence", () => {
   it("covers every card of all nine hand-written aids with no dangling claim, paper, defeater or trial", () => {
-    expect(CLASSIC_DECISION_TOOLS).toHaveLength(9);
+    expect(HAND_WRITTEN_DECISION_TOOLS).toHaveLength(9);
     let traced = 0, papers = 0, caveats = 0;
-    for (const t of CLASSIC_DECISION_TOOLS) {
+    for (const t of HAND_WRITTEN_DECISION_TOOLS) {
       const meta = metaFor(t);
       expect(Object.keys(meta).sort(), t.id).toEqual(t.cards.map((c) => c.id).sort());
       for (const u of g.consumers.filter((x) => x.tool === t.id)) {
@@ -82,7 +89,7 @@ describe("decision compiler: card evidence", () => {
   });
 
   it("grades a compiled option by its strongest argument for, and lists its open questions' running trials", () => {
-    for (const t of COMPILED_DECISION_TOOLS) {
+    for (const t of OPTION_TOOLS) {
       const model = modelOf(t)!;
       const meta = metaFor(t);
       for (const o of model.options) {
@@ -100,29 +107,37 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers forty-three compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers forty-four compiled aids beside the nine hand-written ones, one of them served in a hand-written aid's place", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "all-treatment-decision", "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "cll-treatment-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision",
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
       "myeloma-treatment-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pleural-mesothelioma-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "sclc-treatment-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
+    // Fifty-two served: the gallbladder polyp aid is compiled and served under the hand-written aid's id, in its slot.
     expect(DECISION_TOOLS).toHaveLength(52);
+    expect(CLASSIC_DECISION_TOOLS).toHaveLength(8);
+    expect(DECISION_TOOLS.slice(0, 9).map((t) => t.id)).toEqual(HAND_WRITTEN_DECISION_TOOLS.map((t) => t.id));
     // A count alone could hide a missing model. The classic colorectal aid maps to different models by answer.
     const covered = new Set(COMPILED_MODEL_IDS);
-    for (const t of CLASSIC_DECISION_TOOLS) {
+    for (const t of AUDITED_DECISION_TOOLS) {
       for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual(["cutaneous-scc-decision", "merkel-cell-decision", "soft-tissue-sarcoma-decision"]);
     expect(covered.size).toBe(52);
     for (const id of COMPILED_MODEL_IDS) {
-      const t = toolById(id)!;
+      const config = compiledToolConfig(id)!;
+      const t = toolById(config.toolId ?? id)!;
       expect(t.compiled?.model).toBe(id);
       expect(modelOf(t), id).toBeTruthy();
+      // The registry's lazy wrapper is the compiled tool: its id is the one it is served under (a replaced aid keeps its
+      // address, and the model's id is no route), and its questions carry "not known" and high-risk answers.
+      if (config.toolId) expect(toolById(id), id).toBeUndefined();
+      expect(t.inputs, id).toEqual(toolInputs(config.questions));
     }
     for (const t of CLASSIC_DECISION_TOOLS) expect(t.compiled).toBeUndefined();
   });
@@ -131,7 +146,10 @@ describe("decision compiler: compiled aids", () => {
     for (const t of COMPILED_DECISION_TOOLS) {
       const config = compiledToolConfig(t.id)!;
       const asked = config.questions.flatMap((q) => q.options.flatMap((o) => Object.keys(o.set ?? {})));
-      const covered = new Set([...asked, ...config.unasked.map((u) => u.dimension)]);
+      // A derived question asks its dimensions through the real questions it reads; an unstated one is assumed, with its reason.
+      const derived = (config.derived ?? []).flatMap((d) => d.answers.flatMap((x) => Object.keys(x.set)));
+      for (const u of config.unstated ?? []) expect(u.reason.length, `${t.id}: ${u.dimension}`).toBeGreaterThan(20);
+      const covered = new Set([...asked, ...derived, ...(config.unstated ?? []).map((u) => u.dimension), ...config.unasked.map((u) => u.dimension)]);
       expect(distinguishingDimensions(modelOf(t)!).filter((d) => !covered.has(d)), t.id).toEqual([]);
       for (const u of config.unasked) expect(u.reason.length, `${t.id}: ${u.dimension}`).toBeGreaterThan(20);
     }
@@ -276,7 +294,7 @@ describe("decision compiler: compiled aids", () => {
   });
 
   it("makes each option a card that quotes its cited results word for word", () => {
-    for (const t of COMPILED_DECISION_TOOLS) {
+    for (const t of OPTION_TOOLS) {
       const model = modelOf(t)!;
       for (const o of model.options) {
         const card = t.cards.find((c) => c.id === o.id)!;
@@ -300,18 +318,23 @@ describe("decision compiler: compiled aids", () => {
     for (const t of COMPILED_DECISION_TOOLS) {
       const model = modelOf(t)!;
       for (const card of t.cards) {
-        const o = model.options.find((x) => x.id === card.id);
+        // The options a card shows: by its binding when compiled with card specs, else the option of its id.
+        const binding = t.compiled!.cards?.[card.id] as CompiledCardBinding | undefined;
+        const os = (binding ? bindingOptions(binding) : [card.id]).flatMap((id) => model.options.filter((x) => x.id === id));
         const allowed = new Set<string>();
         const put = (n: number) => [String(n), n.toFixed(1), n.toFixed(2)].forEach((f) => allowed.add(f));
-        if (o) {
-          for (const id of [...o.argumentsFor, ...o.argumentsAgainst].map((a) => a.claim).concat(o.uncertainties)) {
-            const c = g.claims.get(id)!;
-            allowedNumbers(g, c).forEach((f) => allowed.add(f));
-            statementNumbers(c.statement).forEach(put);
-          }
+        const allow = (id: string) => {
+          const c = g.claims.get(id)!;
+          allowedNumbers(g, c).forEach((f) => allowed.add(f));
+          statementNumbers(c.statement).forEach(put);
+        };
+        for (const id of binding?.claims ?? []) allow(id);
+        for (const o of os) {
+          for (const id of [...o.argumentsFor, ...o.argumentsAgainst].map((a) => a.claim).concat(o.uncertainties)) allow(id);
           // The bands that define who the option is for ("PD-L1 of at least 50%") are its own eligibility values.
           for (const b of optionSituations(o)) for (const v of Object.values(b).flat()) for (const m of String(v).matchAll(/\d+/g)) put(Number(m[0]));
-        } else statementNumbers(model.title).forEach(put);
+        }
+        if (!os.length) statementNumbers(model.title).forEach(put);
         for (const q of card.quotes) statementNumbers(q.text).forEach(put);
         const printed = statementNumbers(`${card.title} ${card.meaning}`);
         expect(printed.filter((n) => !allowed.has(String(n))), `${t.id}#${card.id}`).toEqual([]);
@@ -320,7 +343,7 @@ describe("decision compiler: compiled aids", () => {
   });
 
   // One test per aid: each walks up to EXHAUSTIVE_LIMIT combinations against the engine, and each keeps its own guard.
-  for (const t of COMPILED_DECISION_TOOLS) it(`shows an option exactly when evaluateDecision does not rule it out and its prerequisites can be met: ${t.id}`, () => {
+  for (const t of OPTION_TOOLS) it(`shows an option exactly when evaluateDecision does not rule it out and its prerequisites can be met: ${t.id}`, () => {
     const model = modelOf(t)!;
     const config = compiledToolConfig(t.id)!;
     const reached = new Set<string>();
@@ -353,7 +376,7 @@ describe("decision compiler: compiled aids", () => {
   }, 120_000);
 
   it("reads prerequisites as validatePlan does", () => {
-    for (const t of COMPILED_DECISION_TOOLS) {
+    for (const t of OPTION_TOOLS) {
       const model = modelOf(t)!;
       const config = compiledToolConfig(t.id)!;
       for (const a of answersOf(t).filter((_, i) => i % 7 === 0)) {
@@ -437,7 +460,7 @@ describe("decision compiler v2: large answer spaces, incomparable pairs, the nar
 
   it("lists as incomparable only alternatives that no claim compares head to head, for any answers", () => {
     let pairs = 0;
-    for (const t of COMPILED_DECISION_TOOLS) {
+    for (const t of OPTION_TOOLS) {
       const model = modelOf(t)!;
       const config = compiledToolConfig(t.id)!;
       const listed = t.compiled!.incomparable;

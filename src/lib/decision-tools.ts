@@ -37,25 +37,38 @@ export { COMPILED_DECISION_TOOLS };
 
 /**
  * The compiled aids that are served. A config marked `status: "shadow"` is compiled and tested against the hand-written
- * aid of the same id but never served in its place. Read from the configs, so listing the aids never builds the graph.
+ * aid of the same id but never served in its place. Read from the configs, so listing the aids never builds the graph;
+ * a compiled aid's id is already its config's `toolId` when it has one (src/lib/compiled-decision-tools.ts).
  */
-const compiledConfigs = COMPILED_MODEL_IDS.map((id) => compiledToolConfig(id));
-const served = (i: number) => compiledConfigs[i]?.status !== "shadow";
-const SERVED_COMPILED_DECISION_TOOLS: DecisionTool[] = COMPILED_DECISION_TOOLS.filter((_, i) => served(i));
-const servedCompiledIds = new Set(COMPILED_DECISION_TOOLS.flatMap((t, i) => (served(i) ? [compiledConfigs[i]?.toolId ?? t.id] : [])));
+const SERVED_COMPILED_DECISION_TOOLS: DecisionTool[] = COMPILED_DECISION_TOOLS.filter((_, i) => compiledToolConfig(COMPILED_MODEL_IDS[i])?.status !== "shadow");
+const servedCompiled = new Map(SERVED_COMPILED_DECISION_TOOLS.map((t) => [t.id, t]));
+const handWrittenIds = new Set(HAND_WRITTEN_DECISION_TOOLS.map((t) => t.id));
 
 /**
  * Hand-written aids superseded by a served compiled aid of the same id. They are kept as the reference the compiled aid
- * was proved equal to (src/lib/reasoning/decision-compiler-batch2.test.ts), and are not served.
+ * was proved equal to (src/data/decision-tools/<id>.test.ts and src/lib/reasoning/decision-compiler-batch2.test.ts),
+ * and are not served.
  */
-export const REFERENCE_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => servedCompiledIds.has(t.id));
+export const REFERENCE_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => servedCompiled.has(t.id));
 
 /** The hand-written aids still served: those no compiled aid has replaced. */
-export const CLASSIC_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => !servedCompiledIds.has(t.id));
+export const CLASSIC_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.filter((t) => !servedCompiled.has(t.id));
 
-export const DECISION_TOOLS: DecisionTool[] = [...CLASSIC_DECISION_TOOLS, ...SERVED_COMPILED_DECISION_TOOLS];
+/**
+ * Every hand-written aid's id, each as a reader gets it now: the hand-written aid, or the compiled aid served in its
+ * place, in the hand-written order. The safety audit, the model differential and Eval v3 walk these, so replacing an
+ * aid never drops its answer vectors from them (src/lib/reasoning/eval-v4-tool-safety.ts, tool-differential.ts).
+ */
+export const AUDITED_DECISION_TOOLS: DecisionTool[] = HAND_WRITTEN_DECISION_TOOLS.map((t) => servedCompiled.get(t.id) ?? t);
 
-export const isCompiledTool = (t: Pick<DecisionTool, "id">) => COMPILED_DECISION_TOOLS.some((c) => c.id === t.id);
+/**
+ * Every aid served, in the order /tools/ lists them: the hand-written aids, each in its own place whether served as
+ * written or replaced by its compiled aid, then the compiled aids that replace none.
+ */
+export const DECISION_TOOLS: DecisionTool[] = [...AUDITED_DECISION_TOOLS, ...SERVED_COMPILED_DECISION_TOOLS.filter((t) => !handWrittenIds.has(t.id))];
+
+/** Whether the aid served under this id is compiled from a decision model. Read from the registry, never the graph. */
+export const isCompiledTool = (t: Pick<DecisionTool, "id">) => servedCompiled.has(t.id);
 
 export function toolById(id: string): DecisionTool | undefined {
   return DECISION_TOOLS.find((t) => t.id === id);

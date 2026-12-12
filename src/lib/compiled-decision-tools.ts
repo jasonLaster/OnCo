@@ -1,6 +1,7 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { COMPILED_TOOL_CONFIGS } from "@/data/compiled-tools";
 import type { DecisionTool, ToolCard, ToolSource } from "@/lib/decision-tool-core";
-import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, type CompiledQuestion } from "@/lib/reasoning/decision-compiler";
+import { compileDecisionModelToTool, toolInputs, type CompileConfig, type CompiledAnswer, type CompiledQuestion } from "@/lib/reasoning/decision-compiler";
 
 /**
  * DECISION AIDS COMPILED FROM THE ARGUMENT GRAPH.
@@ -9,6 +10,10 @@ import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, ty
  * from the model and the graph: the cards are the model's options, their quotes are the cited papers' own sentences,
  * and which cards show is the model's eligibility rule (src/lib/reasoning/decision-compiler.ts). When a slice adds an
  * option on a new dimension, compiling fails until a question here asks for it or names it as left to the team.
+ *
+ * Configs that replace a hand-written aid live in their own files under src/data/compiled-tools/ and are merged here
+ * (`COMPILED_TOOL_CONFIGS`); the hand-written aid stays in src/data/decision-tools/ as the reference it was proved
+ * equal to (src/data/decision-tools/gallbladder-polyp.test.ts).
  *
  * Server-only: this module reaches the graph. The interactive view gets the compiled tool as JSON.
  */
@@ -47,7 +52,7 @@ const NSCLC_MARKERS: CompiledQuestion[] = [
 ];
 const LEDE_END = "Educational aid to prepare for a conversation with your team, not advice.";
 
-const CONFIGS: Record<string, CompileConfig> = {
+const INLINE_CONFIGS: Record<string, CompileConfig> = {
   "hr-positive-cdk46-adjuvant-decision": {
     cancerId: "breast-cancer",
     entityIds: ["breast-cancer", "breast-hr-positive"],
@@ -2684,23 +2689,32 @@ const CONFIGS: Record<string, CompileConfig> = {
   },
 };
 
+const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };
+for (const id of Object.keys(COMPILED_TOOL_CONFIGS)) if (INLINE_CONFIGS[id]) throw new Error(`${id} is configured twice`);
+
 /** The model ids compiled into aids, in the order the tools index lists them. */
 export const COMPILED_MODEL_IDS = Object.keys(CONFIGS);
 
-/** The config each compiled aid was built from, for tests. */
-export const compiledToolConfig = (id: string): CompileConfig | undefined => CONFIGS[id];
+/** The config each compiled aid was built from, for tests: by decision-model id, or by the tool id it is served under. */
+export const compiledToolConfig = (id: string): CompileConfig | undefined => CONFIGS[id] ?? Object.values(CONFIGS).find(c => c.toolId === id);
 
 function compile(id: string): DecisionTool {
   const m = decisionModels.find(x => x.id === id);
   if (!m) throw new Error(`No decision model ${id}`);
-  const t = compileDecisionModelToTool(argumentGraph(), m, CONFIGS[id]);
+  const config = CONFIGS[id];
+  const t = compileDecisionModelToTool(argumentGraph(), m, config);
   // A card quotes full source sentences (>20 characters, src/lib/decision-tools.test.ts), not a short registry bullet
-  // cited only to anchor an eligibility threshold when full-sentence trial quotes already stand on the card.
+  // cited only to anchor an eligibility threshold when full-sentence trial quotes already stand on the card. A card
+  // spec that names its quotes is exempt: it quotes a guideline's list line by line ("Asian ethnicity" is one of the
+  // four risk factors), and dropping a line would drop a criterion.
+  const specQuoted = new Set((config.cards ?? []).filter(s => s.quotes).map(s => s.id));
   const cards = t.cards.map(c => {
+    if (specQuoted.has(c.id)) return c;
     const full = c.quotes.filter(q => q.text.trim().length > 20);
     return full.length && full.length !== c.quotes.length ? { ...c, quotes: full } : c;
   });
   const sources = new Map<string, ToolSource>([[t.guideline.url, t.guideline]]);
+  for (const s of config.sources ?? []) if (!sources.has(s.url)) sources.set(s.url, s);
   for (const c of cards) for (const q of c.quotes) if (!sources.has(q.source.url)) sources.set(q.source.url, q.source);
   return { ...t, cards, sources: [...sources.values()] };
 }
@@ -2708,14 +2722,17 @@ function compile(id: string): DecisionTool {
 /**
  * The compiled aids. Fields that do not need the graph are read from the config; `cards`, `sources`, `decide` and
  * `compiled` compile the model on first use, so a page that only lists or links the aids never builds the graph.
+ * Those fields are exactly what the compiled tool holds: its id is the config's `toolId` when it replaces a
+ * hand-written aid (so /tools/<id>/ keeps its address), and its inputs carry each question's "not known" answer and
+ * each high-risk answer (`toolInputs`), which the safety audit reads.
  */
 export const COMPILED_DECISION_TOOLS: DecisionTool[] = COMPILED_MODEL_IDS.map((id) => {
   const c = CONFIGS[id];
   let built: DecisionTool | undefined;
   const get = () => (built ??= compile(id));
   const tool = {
-    id, cancerId: c.cancerId, entityIds: c.entityIds, title: c.title, short: c.short, lede: c.lede, icon: c.icon, guideline: c.guideline,
-    inputs: c.questions.map((q) => ({ id: q.id, label: q.label, hint: q.hint, icon: q.icon, options: q.options.map((o) => ({ value: o.value, label: o.label, hint: o.hint })) })),
+    id: c.toolId ?? id, cancerId: c.cancerId, entityIds: c.entityIds, title: c.title, short: c.short, lede: c.lede, icon: c.icon, guideline: c.guideline,
+    inputs: toolInputs(c.questions),
     questions: c.toolQuestions, notes: c.notes, links: c.links, asOf: c.asOf,
     decide: (a: Record<string, string>) => get().decide(a),
   } as DecisionTool;

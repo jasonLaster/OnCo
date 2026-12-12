@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { CLASSIC_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, type Answers, type DecisionTool } from "@/lib/decision-tools";
+import { AUDITED_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { evaluateDecision, optionSituations, type DecisionModel } from "./decision";
 import { actionEvidenceFailures, inspectToolSafety, runV4ToolSafetyProbes } from "./eval-v4-tool-safety";
 import { diffAllDecisionTools, diffToolAgainst, TOOL_ADAPTERS, type ToolAdapter, type ToolAdaptation } from "./tool-differential";
 
 const g = argumentGraph();
-const tool = (id: string) => CLASSIC_DECISION_TOOLS.find(t => t.id === id)!;
+const tool = (id: string) => AUDITED_DECISION_TOOLS.find(t => t.id === id)!;
 const tool_ = tool;
 const polyp = tool("gallbladder-polyp");
 const mutate = (t: DecisionTool, change: (a: Answers, ids: string[]) => string[]): DecisionTool =>
@@ -27,7 +27,7 @@ describe("Eval v4 Axis D", () => {
   });
 
   it("checks the card order actually sent to the browser for every vector", () => {
-    for (const t of CLASSIC_DECISION_TOOLS) {
+    for (const t of AUDITED_DECISION_TOOLS) {
       const client = clientTool(t);
       for (const a of enumerateAnswers(t)) expect(decideClient(client, a).map(r => r.card.id)).toEqual(t.decide(a));
     }

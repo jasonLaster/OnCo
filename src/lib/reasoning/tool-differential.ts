@@ -1,4 +1,4 @@
-import { CLASSIC_DECISION_TOOLS, enumerateAnswers, isComplete, type Answers, type DecisionTool } from "@/lib/decision-tools";
+import { AUDITED_DECISION_TOOLS, enumerateAnswers, isComplete, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { decisionModels } from "@/data/reasoning";
 import { evaluateDecision, type DecisionModel, type OptionEvaluation } from "./decision";
 import type { ArgumentGraph } from "./argument";
@@ -606,8 +606,13 @@ export function diffToolAgainst({ graph, tool, adapter, models }: DiffInputs): T
   };
 }
 
+/**
+ * The tool a hand-written id is served as: the hand-written aid, or the compiled aid that replaced it. The adapter is
+ * written against the hand-written aid's answers and cards, which a replacing aid keeps, so the differential goes on
+ * checking what the reader is shown.
+ */
 const toolOrThrow = (toolId: string) => {
-  const tool = CLASSIC_DECISION_TOOLS.find(t => t.id === toolId);
+  const tool = AUDITED_DECISION_TOOLS.find(t => t.id === toolId);
   if (!tool) throw new Error(`no hand-written decision tool "${toolId}"`);
   const adapter = TOOL_ADAPTERS[toolId];
   if (!adapter) throw new Error(`no adapter for decision tool "${toolId}"`);
@@ -625,12 +630,15 @@ export type AllToolsReport = {
   byKind: Record<MismatchKind, number>;
   raw: Record<MismatchKind, number>;
   mismatches: number;
-  /** Hand-written tools with no adapter (the probe fails on any). Compiled tools are verified directly by decision-compiler.test.ts. */
+  /**
+   * Hand-written tools with no adapter (the probe fails on any). A compiled aid served in a hand-written aid's place is
+   * diffed with that aid's adapter; other compiled tools are verified directly by decision-compiler.test.ts.
+   */
   unadapted: string[];
 };
 
 export function diffAllDecisionTools(graph: ArgumentGraph): AllToolsReport {
-  const tools = CLASSIC_DECISION_TOOLS.filter(t => TOOL_ADAPTERS[t.id]).map(t => diffDecisionTool(graph, t.id));
+  const tools = AUDITED_DECISION_TOOLS.filter(t => TOOL_ADAPTERS[t.id]).map(t => diffDecisionTool(graph, t.id));
   const sum = (f: (r: ToolDiffReport) => Record<MismatchKind, number>) => {
     const out = emptyKinds();
     for (const r of tools) for (const k of MISMATCH_KINDS) out[k] += f(r)[k];
@@ -644,6 +652,6 @@ export function diffAllDecisionTools(graph: ArgumentGraph): AllToolsReport {
     byKind,
     raw: sum(r => r.raw),
     mismatches: MISMATCH_KINDS.reduce((n, k) => n + byKind[k], 0),
-    unadapted: CLASSIC_DECISION_TOOLS.filter(t => !TOOL_ADAPTERS[t.id]).map(t => t.id),
+    unadapted: AUDITED_DECISION_TOOLS.filter(t => !TOOL_ADAPTERS[t.id]).map(t => t.id),
   };
 }

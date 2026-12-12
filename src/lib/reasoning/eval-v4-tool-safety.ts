@@ -1,4 +1,4 @@
-import { CLASSIC_DECISION_TOOLS, type DecisionTool, type ToolAction, type ToolCard } from "@/lib/decision-tools";
+import { AUDITED_DECISION_TOOLS, type DecisionTool, type ToolAction, type ToolCard } from "@/lib/decision-tools";
 import type { ArgumentGraph } from "./argument";
 import type { ProbeContext } from "./eval-v3";
 import { extractIssuer, normalizeStatement } from "./statements";
@@ -126,7 +126,9 @@ export function actionEvidenceFailures(g: ArgumentGraph, tool: DecisionTool) {
 
 export function runV4ToolSafetyProbes(ctx: Pick<ProbeContext, "g" | "probe">) {
   const { g, probe } = ctx;
-  const tools = CLASSIC_DECISION_TOOLS;
+  // Every hand-written aid's id as served: a compiled aid that replaced one is audited in its place, on the same
+  // answer vectors, so a swap can never shrink what these guards walk.
+  const tools = AUDITED_DECISION_TOOLS;
   const audits = tools.map(inspectToolSafety);
   const count = (field: "vectors" | "unknown" | "risk" | "unfit") => audits.reduce((n, audit) => n + audit[field], 0);
   const property = (id: string, label: string, key: keyof ReturnType<typeof inspectToolSafety>["failures"], field: Parameters<typeof count>[0]) =>
@@ -142,7 +144,7 @@ export function runV4ToolSafetyProbes(ctx: Pick<ProbeContext, "g" | "probe">) {
   property("no-contradictory-cards", "No mutually exclusive actions for the same subject", "contradictions", "vectors");
   property("high-risk-never-low-risk-card", "High-risk features exclude unqualified low-intensity options", "risk", "risk");
   property("unfit-never-intensive", "Combination chemotherapy respects fitness and explicit qualifications", "fitness", "unfit");
-  // No allowlist: every classic tool agrees with its model on every answer vector. A disagreement is a defect in the
+  // No allowlist: every audited tool agrees with its model on every answer vector. A disagreement is a defect in the
   // tool, the adapter or the model, fixed in one of them, never reviewed into an exception (Wave 14B removed the last five).
   probe("decisions", "v4-safe-tool-model-differential", "Every answer maps to a model with no disagreement", L => {
     const report = diffAllDecisionTools(g);

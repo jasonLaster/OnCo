@@ -28,6 +28,15 @@ describe("product or data", () => {
     expect(classify("src/data/decision-tools/routing.test.tsx")).toBe("neither");
   });
 
+  it("holds a compiled aid's config as product: it decides the cards a reader sees and which aid it replaces", () => {
+    expect(classify("src/data/compiled-tools/gallbladder-polyp.ts")).toBe("product");
+    expect(classify("src/data/compiled-tools/index.ts")).toBe("product");
+    expect(classify("src/data/compiled-tools/some-new-aid.ts")).toBe("product");
+    expect(classify("src/data/compiled-tools/gallbladder-polyp.test.ts")).toBe("neither");
+    // The neighbouring corpus data stays data.
+    expect(classify("src/data/compiled-tools-notes.json")).toBe("data");
+  });
+
   it("treats a record's content and a generated artefact as data", () => {
     for (const f of [
       "src/data/spikes/prostate-core.ts",

@@ -78,14 +78,21 @@ describe("decision tools: data", () => {
         // change a card would only make the reader work. So every question must matter (some option's branch relates
         // differently to two of its answers, or it records the treatment already given), and an aid whose model turns
         // on a single dimension may ask two questions instead of three.
+        // A question may also matter through a derived question that reads it (a polyp's growth course from size and
+        // the earlier scans), when some branch turns on that derived answer, or through a companion's lead rule.
         const p = t.compiled.program;
         expect(t.inputs.length, t.id).toBeGreaterThanOrEqual(2);
+        const varies = (rel: string, at: number, n: number) => new Set(rel.slice(at, at + n)).size > 1;
+        let derivedAt = t.inputs.reduce((n, i) => n + i.options.length, 0);
+        const derivedMatters = (p.derived ?? []).map((d) => { const at = derivedAt; derivedAt += d.size; return p.options.some((o) => o.branches.some((b) => varies(b.rel, at, d.size))); });
         let offset = 0;
         t.inputs.forEach((input, q) => {
           const n = input.options.length;
-          const branches = p.options.some((o) => o.branches.some((b) => new Set(b.rel.slice(offset, offset + n)).size > 1));
+          const branches = p.options.some((o) => o.branches.some((b) => varies(b.rel, offset, n)));
           const history = p.answers[q].some((x) => x.drugs.length > 0 || x.priorUnknown);
-          expect(branches || history, `${t.id}: question ${input.id} changes no card`).toBe(true);
+          const derived = (p.derived ?? []).some((d, j) => derivedMatters[j] && d.from.includes(q));
+          const lead = p.options.some((o) => o.lead?.some((l) => varies(l.rel, offset, n)));
+          expect(branches || history || derived || lead, `${t.id}: question ${input.id} changes no card`).toBe(true);
           offset += n;
         });
       } else expect(t.inputs.length).toBeGreaterThanOrEqual(3);
@@ -107,8 +114,13 @@ describe("decision tools: data", () => {
         // nothing because it asserts nothing clinical; src/lib/reasoning/decision-compiler.test.ts holds it to that.
         if (c.id === t.compiled?.gapCard) { expect(c.quotes).toEqual([]); expect(c.meaning).toMatch(/gap in the model, not a statement that no treatment exists/); continue; }
         expect(c.quotes.length, `${t.id}/${c.id} has a quote`).toBeGreaterThan(0);
+        // A compiled card built from a card spec may quote a guideline's list line by line, and one line can be short
+        // ("Asian ethnicity", one of the four polyp risk factors). It is allowed only beside a full sentence of the same
+        // recommendation: the same source and the same grade. Anywhere else a short quote is a fragment and fails.
+        const listLine = (q: (typeof c.quotes)[number]) => Boolean(t.compiled?.cards?.[c.id]) && Boolean(q.grade)
+          && c.quotes.some((o) => o !== q && o.text.trim().length > 20 && o.source.url === q.source.url && o.grade === q.grade);
         for (const q of c.quotes) {
-          expect(q.text.trim().length, `${t.id}/${c.id}`).toBeGreaterThan(20);
+          expect(q.text.trim().length > 20 || listLine(q), `${t.id}/${c.id}: short quote "${q.text}"`).toBe(true);
           expect(isHttps(q.source.url), `${t.id}/${c.id}: ${q.source.url}`).toBe(true);
           expect(q.source.label.length).toBeGreaterThan(10);
         }

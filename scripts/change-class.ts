@@ -37,6 +37,8 @@ const RULES: Array<[RegExp, ChangeClass]> = [
   [/^src\/lib\//, "product"],                 // the rest of lib decides what renders
   // Tool routing and option eligibility decide which clinical cards a reader sees.
   [/^src\/data\/decision-tools\//, "product"],
+  // A compiled aid's config words its questions and decides which cards it shows, and which aid it replaces.
+  [/^src\/data\/compiled-tools\//, "product"],
   [/^src\/data\/reasoning\/[^/]+\/decision\.ts$/, "product"],
   [/^src\/data\//, "data"],
   [/^public\//, "data"],

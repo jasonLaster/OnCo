@@ -1,0 +1,12 @@
+import type { CompileConfig } from "@/lib/reasoning/decision-compiler";
+import { gallbladderPolypConfig } from "./gallbladder-polyp";
+
+/**
+ * Compiled decision aids configured in their own files, keyed by decision-model id: those that replace a hand-written
+ * aid under its id. src/lib/compiled-decision-tools.ts merges them with its own configs; a model configured in both
+ * places fails at load. Every file here decides what a reader sees on an aid, so scripts/change-class.ts holds the
+ * folder as product.
+ */
+export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
+  "gallbladder-polyp-decision": gallbladderPolypConfig,
+};

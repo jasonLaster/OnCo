@@ -58,7 +58,9 @@ describe("lineage: one target of each kind, in every slice", () => {
       // Every quote on a card is a statement node whose hash is the hash of the words on the card.
       const statements = nodesOf(t.root, "statement").filter(s => card.quotes.some(q => hashStatement(q.text) === s.sha256));
       expect(new Set(statements.map(s => s.sha256)).size, `${tool.id}#${card.id} quotes`).toBe(new Set(card.quotes.map(q => hashStatement(q.text))).size);
-      if (tool.compiled && !gap) expect(kinds(t.root).has("decision-option")).toBe(true);
+      // A companion card (src/lib/reasoning/decision-compiler.ts, CardSpec) is not an option: it reaches its source through its quotes and claims.
+      const companion = Boolean(tool.compiled?.cards?.[card.id] && "companion" in tool.compiled.cards[card.id]);
+      if (tool.compiled && !gap && !companion) expect(kinds(t.root).has("decision-option")).toBe(true);
     }
   });
 

@@ -927,6 +927,38 @@ boundaries.push(
       { applies: ["tgct-bep-four-cycles"], excludes: ["tgct-dose-dense"] })],
 );
 
+const boneModel = "bone-sarcoma-decision";
+const osteoOptions = ["map-poor", "mapie", "map-good", "mtp", "regorafenib", "cabo-osteo"].map(k => "bone-sarcoma-" + k);
+const ewingOptions = ["vdc-ie", "three-week", "vide", "metastatic-vdc-ie", "bumel", "vai-lung", "cabo-ewing"].map(k => "bone-sarcoma-" + k);
+const localEwing: Situation = { cancer: "ewing-sarcoma", boneSarcomaSetting: ["localised-at-diagnosis"] };
+const progressiveOsteo: Situation = { cancer: "osteosarcoma", boneSarcomaSetting: ["progressive-metastatic-after-chemotherapy"],
+  performanceStatus: ["0-1"], boneSarcomaAge: ["adult"] };
+
+boundaries.push(
+  ["bone-sarcoma-poor-response", "After a poor response to MAP in localised osteosarcoma, did adding ifosfamide and etoposide justify the extra toxicity?",
+    single(boneModel, { cancer: "osteosarcoma", boneSarcomaSetting: ["localised-after-map-and-surgery"], osteosarcomaResponse: ["at-least-10-percent-viable"] },
+      { select: ["bone-sarcoma-map-poor"], pair: ["bone-sarcoma-map-poor", "bone-sarcoma-mapie", "bone-sarcoma-mapie-efs"],
+        open: [["bone-sarcoma-map-poor", "bone-sarcoma-mapie-efs-os"]], excludes: [...ewingOptions, "bone-sarcoma-map-good"] }),
+    single(boneModel, { cancer: "osteosarcoma", boneSarcomaSetting: ["localised-after-map-and-surgery"] },
+      { unknown: { "bone-sarcoma-map-poor": ["osteosarcomaResponse"], "bone-sarcoma-map-good": ["osteosarcomaResponse"] } })],
+  ["bone-sarcoma-local-ewing", "Which trials favour interval-compressed VDC/IE over VIDE or a three-week schedule for localised Ewing sarcoma?",
+    single(boneModel, localEwing, { select: ["bone-sarcoma-vdc-ie"], pair: ["bone-sarcoma-vdc-ie", "bone-sarcoma-vide", "bone-sarcoma-euro-efs"],
+      excludes: [...osteoOptions, "bone-sarcoma-metastatic-vdc-ie", "bone-sarcoma-bumel", "bone-sarcoma-vai-lung"] }),
+    single(boneModel, localEwing, { pair: ["bone-sarcoma-vdc-ie", "bone-sarcoma-three-week", "bone-sarcoma-interval-efs"] })],
+  ["bone-sarcoma-progressive-osteo", "Can we rank regorafenib and cabozantinib for metastatic osteosarcoma progressing after chemotherapy?",
+    single(boneModel, progressiveOsteo, { pair: ["bone-sarcoma-regorafenib", "bone-sarcoma-cabo-osteo"],
+      open: [["bone-sarcoma-regorafenib", "bone-sarcoma-rego-control-os"], ["bone-sarcoma-regorafenib", "bone-sarcoma-sarc-pfs-os"],
+        ["bone-sarcoma-cabo-osteo", "bone-sarcoma-cabo-osteo-orr-no-control"]],
+      excludes: [...ewingOptions, "bone-sarcoma-map-poor", "bone-sarcoma-map-good", "bone-sarcoma-mapie"] }),
+    single(boneModel, { ...progressiveOsteo, boneSarcomaAge: ["under-12"] }, { excludes: ["bone-sarcoma-regorafenib", "bone-sarcoma-cabo-osteo"] })],
+  ["bone-sarcoma-subtypes", "Does changing only the diagnosis exclude the other subtype’s options and keep soft-tissue sarcoma separate?",
+    single(boneModel, { cancer: "osteosarcoma" }, { excludes: ewingOptions }),
+    single(boneModel, { cancer: "ewing-sarcoma" }, { excludes: osteoOptions }),
+    single(boneModel, { ...progressiveOsteo, cancer: "ewing-sarcoma" }, { applies: ["bone-sarcoma-cabo-ewing"],
+      open: [["bone-sarcoma-cabo-ewing", "bone-sarcoma-cabo-ewing-orr-no-control"]], excludes: osteoOptions }),
+    single(boneModel, { cancer: "synovial-sarcoma" }, { excludes: [...osteoOptions, ...ewingOptions] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

@@ -40,6 +40,7 @@ import { hccTreatment } from "./hcc-treatment";
 import { ingestionBackfill } from "./ingestion-backfill-2026-12";
 import { ingestionBackfillWave8 } from "./ingestion-backfill-wave8-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
+import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
@@ -86,7 +87,7 @@ const rawSlices = [
  * own files so that a backfill never rewrites a slice's hand-built claims.
  */
 function extend<S extends { claims: readonly unknown[]; defeaters: readonly unknown[]; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
-  const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
   if (!adds.length) return slice;
   return {
     ...slice,

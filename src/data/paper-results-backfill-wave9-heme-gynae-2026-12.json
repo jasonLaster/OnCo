@@ -1,0 +1,2593 @@
+{
+ "35658487": [
+  {
+   "id": "athena-mono-os-maturity",
+   "cohort": "athena-mono-itt",
+   "endpoint": "Overall survival, share of death events that had occurred",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the March 2022 data cutoff",
+   "groups": [
+    {
+     "group": "ITT population, rucaparib and placebo groups together",
+     "percent": 24.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "As of the data cutoff, OS results were immature; in the ITT population, 24.7% of death events had occurred.",
+    "location": "Results, Efficacy"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Overall survival results were immature at the data cutoff; the step-down procedure stopped there"
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "athena-mono-grade3plus-teae",
+   "cohort": "athena-mono-safety",
+   "endpoint": "Any grade 3 or higher treatment-emergent adverse event",
+   "endpointType": "safety",
+   "population": "Safety population of the ATHENA-MONO comparison",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Rucaparib",
+     "percent": 60.5,
+     "numerator": 257,
+     "denominator": 425
+    },
+    {
+     "group": "Placebo",
+     "percent": 22.7,
+     "numerator": 25,
+     "denominator": 110
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "TEAEs of grade ≥ 3 were reported in 257 (60.5%) patients in the rucaparib group and 25 (22.7%) in the placebo group",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "text": "The safety population for the ATHENA–MONO comparison included 425 patients and 110 patients who received at least one dose of oral rucaparib or oral placebo, respectively.",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "athena-mono-myeloid-malignancy",
+   "cohort": "athena-mono-safety",
+   "endpoint": "Myelodysplastic syndrome or acute myeloid leukaemia",
+   "endpointType": "safety",
+   "population": "Safety population of the ATHENA-MONO comparison",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and long-term follow-up",
+   "groups": [
+    {
+     "group": "Rucaparib",
+     "numerator": 2,
+     "denominator": 425
+    },
+    {
+     "group": "Placebo",
+     "numerator": 0,
+     "denominator": 110
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "MDS and AML were reported in two patients in the rucaparib group (one MDS during treatment [0.2%] and one AML during long-term follow-up [0.2%]; additional details in the Data Supplement) and no patients in the placebo group.",
+    "location": "Results, Safety"
+   },
+   "context": {
+    "text": "The safety population for the ATHENA–MONO comparison included 425 patients and 110 patients who received at least one dose of oral rucaparib or oral placebo, respectively.",
+    "location": "Results, Safety"
+   }
+  }
+ ],
+ "41380962": [
+  {
+   "id": "duo-o-pfs-hr-hrd",
+   "cohort": "duo-o-hrd-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, homologous recombination deficiency-positive (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Durvalumab + olaparib",
+   "referenceGroup": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 0.69,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "PFS hazard ratio (HR) for the durvalumab + olaparib arm versus control was 0.49 [95% confidence interval (CI) 0.34-0.69, P < 0.0001; median (m) PFS 37.3 versus 23.0 months] in the non-tBRCAm HRD-positive and 0.63 (95% CI 0.52-0.76, P < 0.0001; mPFS 24.2 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "subgroup": {
+    "definition": "Non-tBRCAm tumours that were homologous recombination deficiency-positive",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Prespecified interim analysis that qualified as the primary analysis"
+   }
+  },
+  {
+   "id": "duo-o-pfs-median-hrd",
+   "cohort": "duo-o-hrd-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, homologous recombination deficiency-positive (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Durvalumab + olaparib",
+     "median": 37.3
+    },
+    {
+     "group": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+     "median": 23.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "PFS hazard ratio (HR) for the durvalumab + olaparib arm versus control was 0.49 [95% confidence interval (CI) 0.34-0.69, P < 0.0001; median (m) PFS 37.3 versus 23.0 months] in the non-tBRCAm HRD-positive and 0.63 (95% CI 0.52-0.76, P < 0.0001; mPFS 24.2 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "subgroup": {
+    "definition": "Non-tBRCAm tumours that were homologous recombination deficiency-positive",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)"
+   }
+  },
+  {
+   "id": "duo-o-pfs-hr-itt",
+   "cohort": "duo-o-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Durvalumab + olaparib",
+   "referenceGroup": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 0.76,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "PFS hazard ratio (HR) for the durvalumab + olaparib arm versus control was 0.49 [95% confidence interval (CI) 0.34-0.69, P < 0.0001; median (m) PFS 37.3 versus 23.0 months] in the non-tBRCAm HRD-positive and 0.63 (95% CI 0.52-0.76, P < 0.0001; mPFS 24.2 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Prespecified interim analysis that qualified as the primary analysis"
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "duo-o-pfs-median-itt",
+   "cohort": "duo-o-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Durvalumab + olaparib",
+     "median": 24.2
+    },
+    {
+     "group": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+     "median": 19.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "PFS hazard ratio (HR) for the durvalumab + olaparib arm versus control was 0.49 [95% confidence interval (CI) 0.34-0.69, P < 0.0001; median (m) PFS 37.3 versus 23.0 months] in the non-tBRCAm HRD-positive and 0.63 (95% CI 0.52-0.76, P < 0.0001; mPFS 24.2 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "duo-o-pfs-hr-durvalumab-itt",
+   "cohort": "duo-o-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Durvalumab",
+   "referenceGroup": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "lower": 0.73,
+    "upper": 1.04,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For the durvalumab arm versus control, PFS HR was 0.87 (95% CI 0.73-1.04, P = 0.13; mPFS 20.6 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "duo-o-pfs-median-durvalumab-itt",
+   "cohort": "duo-o-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "median": 20.6
+    },
+    {
+     "group": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+     "median": 19.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "For the durvalumab arm versus control, PFS HR was 0.87 (95% CI 0.73-1.04, P = 0.13; mPFS 20.6 versus 19.3 months) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "context": {
+    "text": "The prespecified interim PFS analysis [data cut-off (DCO): 5 December 2022] qualified as the primary analysis",
+    "location": "Abstract, Results"
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "duo-o-os-hr-itt",
+   "cohort": "duo-o-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Newly diagnosed advanced ovarian cancer without a tumour BRCA mutation, randomly allocated (DUO-O)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Durvalumab + olaparib",
+   "referenceGroup": "Control (carboplatin/paclitaxel with bevacizumab, then bevacizumab)",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.2,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "interim OS HR for the durvalumab + olaparib arm versus control was 0.95 (95% CI 0.76-1.20, P = 0.68; 39.0% maturity) in the non-tBRCAm ITT population.",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.68,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "At final PFS and interim overall survival (OS) analysis (DCO: 18 September 2023)",
+    "location": "Abstract, Results"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Interim overall survival analysis at 39.0% maturity"
+   },
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "35367007": [
+  {
+   "id": "kn716-rfs-hr-ia1",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.92,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis (data cutoff on Dec 4, 2020; median follow-up of 14·4 months [IQR 10·2-18·7] in the pembrolizumab group and 14·3 months [10·1-18·7] in the placebo group), 54 (11%) of 487 patients in the pembrolizumab group and 82 (17%) of 489 in the placebo group had a first recurrence of disease or died (hazard ratio [HR] 0·65 [95% CI 0·46-0·92]; p=0·0066)",
+    "location": "Abstract, Findings"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0066,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "interim",
+   "context": {
+    "text": "Between Sept 23, 2018, and Nov 4, 2020, 1182 patients were screened, of whom 976 were randomly assigned to pembrolizumab (n=487) or placebo (n=489; ITT population)",
+    "location": "Abstract, Findings"
+   },
+   "maturity": {
+    "final": false,
+    "note": "First planned interim analysis; the primary endpoint was met here"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.4,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 10.2,
+     "upper": 18.7
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-rfs-hr-ia2",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis (data cutoff on June 21, 2021; median follow-up of 20·9 months [16·7-25·3] in the pembrolizumab group and 20·9 months [16·6-25·3] in the placebo group), 72 (15%) patients in the pembrolizumab group and 115 (24%) in the placebo group had a first recurrence or died (HR 0·61 [95% CI 0·45-0·82])",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "interim",
+   "context": {
+    "text": "Between Sept 23, 2018, and Nov 4, 2020, 1182 patients were screened, of whom 976 were randomly assigned to pembrolizumab (n=487) or placebo (n=489; ITT population)",
+    "location": "Abstract, Findings"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Second planned interim analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 20.9,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 16.7,
+     "upper": 25.3
+    }
+   },
+   "supersedes": "kn716-rfs-hr-ia1",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-grade3-4-trae-ia1",
+   "cohort": "keynote-716-safety",
+   "endpoint": "Grade 3-4 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), first interim analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "At the first interim analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 78,
+     "denominator": 483
+    },
+    {
+     "group": "Placebo",
+     "numerator": 21,
+     "denominator": 486
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, grade 3-4 treatment-related adverse events occurred in 78 (16%) of 483 patients in the pembrolizumab groups versus 21 (4%) of 486 in the placebo group",
+    "location": "Abstract, Findings"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "interim"
+  }
+ ],
+ "36265502": [
+  {
+   "id": "kn716-dmfs-hr-ia3",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed distant metastasis-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.47,
+    "upper": 0.88,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab significantly improved distant metastasis-free survival (hazard ratio [HR] 0·64, 95% CI 0·47-0·88, p=0·0029) versus placebo.",
+    "location": "Abstract, Findings"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0029,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "At a median follow-up of 27·4 months (IQR 23·1-31·7)",
+    "location": "Abstract, Findings"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Prespecified third interim analysis of the secondary end point"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 27.4,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.1,
+     "upper": 31.7
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-rfs-hr-ia3",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The risk of recurrence remained lower with pembrolizumab versus placebo (HR 0·64, 95% CI 0·50-0·84).",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "At a median follow-up of 27·4 months (IQR 23·1-31·7)",
+    "location": "Abstract, Findings"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Recurrence-free survival with longer follow-up, reported with the third interim analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 27.4,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.1,
+     "upper": 31.7
+    }
+   },
+   "supersedes": "kn716-rfs-hr-ia2",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-grade3plus-serious-ia3",
+   "cohort": "keynote-716-safety",
+   "endpoint": "Treatment-related serious adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), third interim analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment and follow-up",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 10,
+     "numerator": 49
+    },
+    {
+     "group": "Placebo",
+     "percent": 2,
+     "numerator": 11
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related serious adverse events occurred in 49 (10%) patients in the pembrolizumab group and 11 (2%) patients in the placebo group.",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "secondary"
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), third interim analysis",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "denominator": 483
+    },
+    {
+     "group": "Placebo",
+     "denominator": 486
+    }
+   ],
+   "events": [
+    {
+     "term": "Hypertension",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 16,
+       "percent": 3
+      },
+      {
+       "group": "Placebo",
+       "n": 17,
+       "percent": 4
+      }
+     ]
+    },
+    {
+     "term": "Diarrhoea",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 8,
+       "percent": 2
+      },
+      {
+       "group": "Placebo",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "term": "Rash",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 7,
+       "percent": 1
+      },
+      {
+       "group": "Placebo",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "term": "Autoimmune hepatitis",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 7,
+       "percent": 1
+      },
+      {
+       "group": "Placebo",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "term": "Increased lipase",
+     "adverseEventGrade": {
+      "minimum": 3
+     },
+     "counts": [
+      {
+       "group": "Pembrolizumab",
+       "n": 6,
+       "percent": 1
+      },
+      {
+       "group": "Placebo",
+       "n": 8,
+       "percent": 2
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3 or worse adverse events were hypertension (16 [3%] of 483 patients in the pembrolizumab group vs 17 [4%] of 486 patients in the placebo group), diarrhoea (eight [2%] vs one [&lt;1%]), rash (seven [1%] vs two [&lt;1%]), autoimmune hepatitis (seven [1%] vs two [&lt;1%]), and increased lipase (six [1%] vs eight [2%])",
+    "location": "Abstract, Findings"
+   }
+  }
+ ],
+ "38452313": [
+  {
+   "id": "kn716-dmfs-hr-final",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed distant metastasis-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The median DMFS in the ITT population was not reached (NR) in either group (HR, 0.59 [95% CI, 0.44 to 0.79]; Fig 1A).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   },
+   "supersedes": "kn716-dmfs-hr-ia3",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-dmfs-36m-itt",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Distant metastasis-free survival at 36 months",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 84.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 74.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The estimated 36-month DMFS rate was 84.4% for pembrolizumab and 74.7% for placebo.",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-rfs-hr-final",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The median RFS in the ITT population was NR in both groups (Fig 2A). The estimated 36-month RFS rate was 76.2% for pembrolizumab and 63.4% for placebo (HR, 0.62 [95% CI, 0.49 to 0.79]).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   },
+   "supersedes": "kn716-rfs-hr-ia3",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "kn716-rfs-36m-itt",
+   "cohort": "keynote-716-itt",
+   "timeOrigin": "randomization",
+   "endpoint": "Recurrence-free survival at 36 months",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 76.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 63.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The estimated 36-month RFS rate was 76.2% for pembrolizumab and 63.4% for placebo",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-dmfs-hr-stage-iib",
+   "cohort": "keynote-716-stage-iib",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed distant metastasis-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716), stage IIB",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 0.92,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with stage IIB disease, the median DMFS was NR in both groups and the 36-month DMFS rate was 86.7% for pembrolizumab and 78.9% for placebo (HR, 0.62 [95% CI, 0.42 to 0.92]; Fig 1B).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "post-hoc",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "subgroup": {
+    "definition": "Stage IIB disease at randomization (post hoc analysis by disease stage)",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-dmfs-hr-stage-iic",
+   "cohort": "keynote-716-stage-iic",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed distant metastasis-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716), stage IIC",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "lower": 0.36,
+    "upper": 0.88,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with stage IIC disease, the median DMFS was NR in both groups and the 36-month DMFS rate was 80.9% for pembrolizumab and 68.1% for placebo groups, respectively (HR, 0.57 [95% CI, 0.36 to 0.88]; Fig 1C).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "post-hoc",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "subgroup": {
+    "definition": "Stage IIC disease at randomization (post hoc analysis by disease stage)",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-rfs-hr-stage-iib",
+   "cohort": "keynote-716-stage-iib",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716), stage IIB",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with stage IIB disease, the median RFS was NR in both groups and the 36-month RFS rate was 79.7% for pembrolizumab and 66.5% for placebo (HR, 0.58 [95% CI, 0.43 to 0.79]; Fig 2B).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "post-hoc",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "subgroup": {
+    "definition": "Stage IIB disease at randomization (post hoc analysis by disease stage)",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-rfs-hr-stage-iic",
+   "cohort": "keynote-716-stage-iic",
+   "timeOrigin": "randomization",
+   "endpoint": "Investigator-assessed recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716), stage IIC",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.94,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In patients with stage IIC disease, the median RFS was NR in both groups and the 36-month RFS rate was 71.4% for pembrolizumab and 58.0% for placebo (HR, 0.65 [95% CI, 0.45 to 0.94]; Fig 2C).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "post-hoc",
+   "context": {
+    "text": "A total of 976 patients were randomly allocated to pembrolizumab (n = 487) or placebo (n = 489). Baseline characteristics were generally balanced between treatment groups (Table 1). The median time from random assignment to data cutoff (January 4, 2023) was 39.4 months (range, 26.0-51.4).",
+    "location": "Results, Patients"
+   },
+   "subgroup": {
+    "definition": "Stage IIC disease at randomization (post hoc analysis by disease stage)",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Protocol-specified fourth interim analysis, the final analysis of distant metastasis-free survival, with updated recurrence-free survival"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 26.0,
+     "upper": 51.4
+    }
+   }
+  },
+  {
+   "id": "kn716-subgroup-consistency",
+   "cohort": "keynote-716-itt",
+   "endpoint": "Distant metastasis-free survival and recurrence-free survival across subgroups",
+   "endpointType": "clinical",
+   "population": "Completely resected stage IIB or IIC cutaneous melanoma with a negative sentinel lymph node biopsy, all randomly assigned patients (KEYNOTE-716)",
+   "groupBasis": "assigned-treatment",
+   "kind": "effect-modification-claim",
+   "contrast": "Pembrolizumab versus placebo",
+   "modifier": "Stage IIB versus stage IIC melanoma and the other prespecified subgroups",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Stage IIB",
+    "Stage IIC"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "numbersIn": "Figures 1D and 2D",
+   "source": {
+    "section": "abstract",
+    "text": "DMFS and RFS results were consistent across most prespecified subgroups, including stage IIB and stage IIC melanoma.",
+    "location": "Abstract"
+   },
+   "analysis": "post-hoc"
+  },
+  {
+   "id": "kn716-trae-final",
+   "cohort": "keynote-716-safety",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), final analysis of distant metastasis-free survival",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment, to the January 2023 data cutoff",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 17.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 5.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Treatment-related adverse events (TRAEs) occurred in 82.6% of patients in the pembrolizumab group (grade 3/4, 17.2%) and 63.6% in the placebo group (grade 3/4, 5.1%",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Overall, 483 patients in the pembrolizumab group and 486 in the placebo group received ≥1 dose of study treatment.",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "kn716-trae-discontinuation-final",
+   "cohort": "keynote-716-safety",
+   "endpoint": "Discontinuation because of treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), final analysis of distant metastasis-free survival",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment, to the January 2023 data cutoff",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 15.9
+    },
+    {
+     "group": "Placebo",
+     "percent": 2.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "TRAEs led to treatment discontinuation in 15.9% and 2.5% of patients in the pembrolizumab and placebo groups, respectively.",
+    "location": "Results, Safety"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Overall, 483 patients in the pembrolizumab group and 486 in the placebo group received ≥1 dose of study treatment.",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "kn716-immune-mediated-final",
+   "cohort": "keynote-716-safety",
+   "endpoint": "Grade 3 or 4 immune-mediated adverse events and infusion reactions",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study treatment (KEYNOTE-716), final analysis of distant metastasis-free survival",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment, to the January 2023 data cutoff",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 11.0
+    },
+    {
+     "group": "Placebo",
+     "percent": 1.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Immune-mediated AEs and infusion reactions occurred in 37.9% of patients in the pembrolizumab group (grade 3/4, 11.0%) and 9.5% in the placebo group (grade 3/4, 1.2%",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "Overall, 483 patients in the pembrolizumab group and 486 in the placebo group received ≥1 dose of study treatment.",
+    "location": "Results, Safety"
+   }
+  }
+ ],
+ "42407012": [
+  {
+   "id": "polargo-os-hr-itt",
+   "cohort": "polargo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Polatuzumab vedotin + R-GemOx",
+   "referenceGroup": "R-GemOx",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The primary end point was met with a statistically significant 40% reduction in the risk of death in the Pola-R-GemOx arm versus the R-GemOx arm (hazard ratio [HR], 0.60 [95% CI, 0.43 to 0.83]; P value = .0017; Fig 2A)",
+    "location": "Results, Efficacy"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0017,
+    "relation": "equal",
+    "sidedness": "two-sided",
+    "test": "log-rank"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "with a median follow-up duration of 24.6 months (range, 0-34) for OS.",
+    "location": "Results, Efficacy"
+   },
+   "maturity": {
+    "final": true,
+    "note": "No interim analysis was planned; this is the primary and final analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 34
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "polargo-os-median-itt",
+   "cohort": "polargo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "median": 19.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.3,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "R-GemOx",
+     "median": 12.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.9,
+      "upper": 15.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "leading to a median OS of 19.5 months (95% CI, 13.3 to not estimable) versus 12.5 months (95% CI, 8.9 to 15.8)",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "with a median follow-up duration of 24.6 months (range, 0-34) for OS.",
+    "location": "Results, Efficacy"
+   },
+   "maturity": {
+    "final": true,
+    "note": "No interim analysis was planned; this is the primary and final analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 34
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "polargo-pfs-hr-itt",
+   "cohort": "polargo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Polatuzumab vedotin + R-GemOx",
+   "referenceGroup": "R-GemOx",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "lower": 0.27,
+    "upper": 0.51,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The risk of INV-assessed PD or death was reduced by 63% with Pola-R-GemOx compared with R-GemOx (HR, 0.37 [95% CI, 0.27 to 0.51]; P < .0001; Fig 2B), leading to a median PFS of 7.4 months (95% CI, 6.2 to 11.7) and 2.7 months (95% CI, 2.4 to 3.3), respectively.",
+    "location": "Results, Efficacy"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "two-sided",
+    "test": "log-rank"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "with a median follow-up duration of 24.6 months (range, 0-34) for OS.",
+    "location": "Results, Efficacy"
+   },
+   "maturity": {
+    "final": true,
+    "note": "No interim analysis was planned; this is the primary and final analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 34
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "polargo-pfs-median-itt",
+   "cohort": "polargo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Investigator-assessed progression-free survival",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "median": 7.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.2,
+      "upper": 11.7
+     }
+    },
+    {
+     "group": "R-GemOx",
+     "median": 2.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.4,
+      "upper": 3.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "leading to a median PFS of 7.4 months (95% CI, 6.2 to 11.7) and 2.7 months (95% CI, 2.4 to 3.3), respectively.",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "with a median follow-up duration of 24.6 months (range, 0-34) for OS.",
+    "location": "Results, Efficacy"
+   },
+   "maturity": {
+    "final": true,
+    "note": "No interim analysis was planned; this is the primary and final analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 24.6,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 34
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "polargo-cr-rate-eot",
+   "cohort": "polargo-itt",
+   "endpoint": "Complete response at end of treatment, independent review committee",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "End of treatment, PET-CT by Lugano criteria",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 52,
+     "denominator": 129,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.8,
+      "upper": 49.3
+     }
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 24,
+     "denominator": 126,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.6,
+      "upper": 27.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The IRC-assessed CR rate at EOT was 40.3% (95% CI, 31.8 to 49.3) with Pola-R-GemOx versus 19.0% (95% CI, 12.6 to 27.0) with R-GemOx (52 v 24 responders; P < .0001).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 255 patients were randomly assigned to receive Pola-R-GemOx (n = 129) or R-GemOx (n = 126).",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "Cochran-Mantel-Haenszel"
+   }
+  },
+  {
+   "id": "polargo-orr-eot",
+   "cohort": "polargo-itt",
+   "endpoint": "Overall response at end of treatment, independent review committee",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "End of treatment, PET-CT by Lugano criteria",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 68,
+     "denominator": 129,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 43.7,
+      "upper": 61.6
+     }
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 31,
+     "denominator": 126,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.4,
+      "upper": 33.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "IRC-assessed ORR at EOT was 52.7% (95% CI, 43.7 to 61.6) and 24.6% (95% CI, 17.4 to 33.1) with Pola-R-GemOx and R-GemOx, respectively (68 v 31 responders; P < .0001).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 255 patients were randomly assigned to receive Pola-R-GemOx (n = 129) or R-GemOx (n = 126).",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "Cochran-Mantel-Haenszel"
+   }
+  },
+  {
+   "id": "polargo-os-subgroup-consistency",
+   "cohort": "polargo-itt",
+   "endpoint": "Overall survival across prespecified subgroups",
+   "endpointType": "clinical",
+   "population": "Transplant-ineligible relapsed or refractory diffuse large B-cell lymphoma (not otherwise specified, or transformed indolent lymphoma) after at least one prior line, all randomly assigned patients (POLARGO)",
+   "groupBasis": "assigned-treatment",
+   "kind": "effect-modification-claim",
+   "contrast": "Pola-R-GemOx versus R-GemOx",
+   "modifier": "Cell of origin, refractory status, line of treatment and double-expressor status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Activated B-cell-like (ABC)",
+    "Germinal-centre B-cell-like (GCB)"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "numbersIn": "Figure 3",
+   "source": {
+    "section": "full-text",
+    "text": "The HR for OS favored Pola-R-GemOx across most prespecified subgroups including patients with primary refractory disease, patients receiving second-line treatment for DLBCL, patients with activated B-cell–like (ABC) and germinal center B-cell–like (GCB) cell-of-origin (COO) subtypes, and patients with double-expressor DLBCL (assessed by central immunohistochemistry; Fig 3).",
+    "location": "Results, Efficacy"
+   },
+   "analysis": "exploratory"
+  },
+  {
+   "id": "polargo-ae-grade3-4-any",
+   "cohort": "polargo-safety",
+   "endpoint": "Any grade 3 or 4 adverse event",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 73,
+     "denominator": 128
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 73,
+     "denominator": 125
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "All-causality treatment-emergent AEs of any grade and grade 3/4 occurred in 125 (97.7%) and 73 (57.0%) patients, respectively, receiving Pola-R-GemOx and R-GemOx in 117 (93.6%) and 73 (58.4%) patients, respectively.",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "polargo-ae-grade3-4-thrombocytopenia",
+   "cohort": "polargo-safety",
+   "endpoint": "Grade 3 or 4 thrombocytopenia",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 44,
+     "denominator": 128
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 33,
+     "denominator": 125
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Thrombocytopenia (any grade) was observed in 68 (53.1%) patients in the Pola-R-GemOx arm versus 51 (40.8%) patients in the R-GemOx arm (grade 3/4: n = 44 [34.4%] v n = 33 [26.4%]).",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "polargo-ae-grade3-4-neutropenia",
+   "cohort": "polargo-safety",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 43,
+     "denominator": 128
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 38,
+     "denominator": 125
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Rates of neutropenia (any grade) were similar in both arms (Pola-R-GemOx, n = 53 [41.4%] v R-GemOx, n = 52 [41.6%] patients; grade 3/4: n = 43 [33.6%] v n = 38 [30.4%])",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "polargo-ae-peripheral-neuropathy",
+   "cohort": "polargo-safety",
+   "endpoint": "Peripheral neuropathy, any grade",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 73,
+     "denominator": 128
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 36,
+     "denominator": 125
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Peripheral neuropathy was more commonly reported in patients receiving Pola-R-GemOx, occurring in 73 (57.0%) patients versus 36 (28.8%) patients with R-GemOx.",
+    "location": "Results, Safety"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "polargo-grade5-aes",
+   "cohort": "polargo-safety",
+   "endpoint": "Grade 5 adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During the adverse-event reporting period",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 15,
+     "percent": 11.7
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 5,
+     "percent": 4.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "Grade 5 AEs were more frequent in patients receiving Pola-R-GemOx, occurring in 15 (11.7%) patients compared with five (4.0%) patients receiving R-GemOx",
+    "location": "Results, Safety"
+   },
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  },
+  {
+   "id": "polargo-ae-discontinuation",
+   "cohort": "polargo-safety",
+   "endpoint": "Discontinuation of at least one study drug because of adverse events",
+   "endpointType": "safety",
+   "population": "Patients who received at least one dose of study medication (POLARGO safety population)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Polatuzumab vedotin + R-GemOx",
+     "numerator": 30,
+     "percent": 23.4
+    },
+    {
+     "group": "R-GemOx",
+     "numerator": 10,
+     "percent": 8.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "In the R-GemOx arm, AEs led to the discontinuation of at least one study drug in 10 (8.0%) patients; conversely, in the Pola-R-GemOx arm, 30 (23.4%) patients discontinued a study drug due to toxicity.",
+    "location": "Results, Safety"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In the safety population (Pola-R-GemOx: n = 128; R-GemOx: n = 125)",
+    "location": "Results, Safety"
+   }
+  }
+ ],
+ "21482186": [
+  {
+   "id": "r-minichop-os-median",
+   "cohort": "r-minichop-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "median": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 29 months (95% CI 21 to upper limit not reached)",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 20,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 45
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "r-minichop-os-2y",
+   "cohort": "r-minichop-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival at 2 years",
+   "endpointType": "clinical",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "percent": 59,
+     "confidenceInterval": {
+      "lower": 49,
+      "upper": 67
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "2-year overall survival was 59% (49-67%)",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 20,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 45
+    }
+   }
+  },
+  {
+   "id": "r-minichop-pfs-median",
+   "cohort": "r-minichop-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "median": 21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 21 months (95% CI 13 to upper limit not reached)",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 20,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 45
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "r-minichop-pfs-2y",
+   "cohort": "r-minichop-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival at 2 years",
+   "endpointType": "clinical",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "percent": 47,
+     "confidenceInterval": {
+      "lower": 38,
+      "upper": 56
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "with a 2-year progression free survival of 47% (38-56)",
+    "location": "Abstract, Findings"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 20,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0,
+     "upper": 45
+    }
+   }
+  },
+  {
+   "id": "r-minichop-os-albumin-hr",
+   "cohort": "r-minichop-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival, serum albumin 35 g/L or less",
+   "endpointType": "clinical",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Serum albumin concentration of 35 g/L or less",
+   "referenceGroup": "not-stated",
+   "estimate": 3.2,
+   "confidenceInterval": {
+    "lower": 1.4,
+    "upper": 7.1,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "overall survival was only affected by a serum albumin concentration of 35 g/L or less (hazard ratio 3·2, 95% CI 1·4-7·1; p=0·0053)",
+    "location": "Abstract, Findings"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0053,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Serum albumin 35 g/L or less at baseline",
+    "basis": "measured-characteristic"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "multivariate analysis, model not named in the abstract"
+   },
+   "direction": "Shorter overall survival with low albumin"
+  },
+  {
+   "id": "r-minichop-deaths-toxicity",
+   "cohort": "r-minichop-itt",
+   "endpoint": "Deaths attributed to treatment toxicity",
+   "endpointType": "safety",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "events": 12
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "12 deaths were attributed to toxicity of the treatment.",
+    "location": "Abstract, Findings"
+   },
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   }
+  },
+  {
+   "id": "r-minichop-grade3-neutropenia",
+   "cohort": "r-minichop-itt",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "events": 59
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "grade ≥3 neutropenia in 59 patients",
+    "location": "Abstract, Findings"
+   },
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   }
+  },
+  {
+   "id": "r-minichop-febrile-neutropenia",
+   "cohort": "r-minichop-itt",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "population": "Patients over 80 years old with diffuse large B-cell lymphoma, intention-to-treat analysis (R-miniCHOP, GELA)",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "R-miniCHOP",
+     "events": 11
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "febrile neutropenia in 11 patients",
+    "location": "Abstract, Findings"
+   },
+   "context": {
+    "text": "After a median follow-up of 20 months (range 0-45)",
+    "location": "Abstract, Findings"
+   }
+  }
+ ],
+ "38828933": [
+  {
+   "id": "dreamm-7-pfs-hr",
+   "cohort": "dreamm-7-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+   "referenceGroup": "Daratumumab, bortezomib, dexamethasone (DVd)",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "lower": 0.31,
+    "upper": 0.53,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "median progression-free survival was 36.6 months (95% confidence interval [CI], 28.4 to not reached) in the BVd group and 13.4 months (95% CI, 11.1 to 17.5) in the DVd group (hazard ratio for disease progression or death, 0.41; 95% CI, 0.31 to 0.53; P<0.001)",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients). At a median follow-up of 28.2 months (range, 0.1 to 40.0)",
+    "location": "Abstract, Results"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 28.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.1,
+     "upper": 40.0
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "dreamm-7-pfs-median",
+   "cohort": "dreamm-7-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+     "n": 243,
+     "median": 36.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.4,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Daratumumab, bortezomib, dexamethasone (DVd)",
+     "n": 251,
+     "median": 13.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.1,
+      "upper": 17.5
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "median progression-free survival was 36.6 months (95% confidence interval [CI], 28.4 to not reached) in the BVd group and 13.4 months (95% CI, 11.1 to 17.5) in the DVd group (hazard ratio for disease progression or death, 0.41; 95% CI, 0.31 to 0.53; P<0.001)",
+    "location": "Abstract, Results"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients). At a median follow-up of 28.2 months (range, 0.1 to 40.0)",
+    "location": "Abstract, Results"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 28.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.1,
+     "upper": 40.0
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "dreamm-7-os-18m",
+   "cohort": "dreamm-7-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival at 18 months",
+   "endpointType": "clinical",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+     "percent": 84
+    },
+    {
+     "group": "Daratumumab, bortezomib, dexamethasone (DVd)",
+     "percent": 73
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival at 18 months was 84% in the BVd group and 73% in the DVd group.",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients). At a median follow-up of 28.2 months (range, 0.1 to 40.0)",
+    "location": "Abstract, Results"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Overall survival was a key secondary end point; the abstract reports the 18-month rates only"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 28.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.1,
+     "upper": 40.0
+    }
+   }
+  },
+  {
+   "id": "dreamm-7-mrd-negative-cr",
+   "cohort": "dreamm-7-itt",
+   "endpoint": "Complete response or better with minimal residual disease-negative status",
+   "endpointType": "clinical",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the analysis cut-off",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+     "percent": 25
+    },
+    {
+     "group": "Daratumumab, bortezomib, dexamethasone (DVd)",
+     "percent": 10
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A complete response or better plus MRD-negative status occurred in 25% of the patients in the BVd group and 10% of those in the DVd group.",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients).",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-7-grade3plus-aes",
+   "cohort": "dreamm-7-itt",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+     "percent": 95
+    },
+    {
+     "group": "Daratumumab, bortezomib, dexamethasone (DVd)",
+     "percent": 78
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or higher adverse events occurred in 95% of the patients in the BVd group and 78% of those in the DVd group.",
+    "location": "Abstract, Results"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients).",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-7-ocular-events",
+   "cohort": "dreamm-7-itt",
+   "endpoint": "Ocular events, any grade",
+   "endpointType": "safety",
+   "population": "Multiple myeloma that progressed after at least one line of therapy, all randomly assigned patients (DREAMM-7)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, bortezomib, dexamethasone (BVd)",
+     "percent": 79
+    },
+    {
+     "group": "Daratumumab, bortezomib, dexamethasone (DVd)",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ocular events were more common in the BVd group than in the DVd group (79% vs. 29%)",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "In total, 494 patients were randomly assigned to receive BVd (243 patients) or DVd (251 patients).",
+    "location": "Abstract, Results"
+   }
+  }
+ ],
+ "38828951": [
+  {
+   "id": "dreamm-8-pfs-hr",
+   "cohort": "dreamm-8-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+   "referenceGroup": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 0.73,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the 12-month estimated progression-free survival with BPd was 71% (95% confidence interval [CI], 63 to 78), as compared with 51% (95% CI, 42 to 60) with PVd (hazard ratio for disease progression or death, 0.52; 95% CI, 0.37 to 0.73; P<0.001)",
+    "location": "Abstract, Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group. At a median follow-up of 21.8 months (range, <0.1 to 39.2)",
+    "location": "Abstract, Results"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Data on overall survival were immature at this analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 21.8,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.1,
+     "upper": 39.2
+    }
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "dreamm-8-pfs-12m",
+   "cohort": "dreamm-8-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Progression-free survival at 12 months",
+   "endpointType": "clinical",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 71,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 63,
+      "upper": 78
+     }
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 51,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42,
+      "upper": 60
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "the 12-month estimated progression-free survival with BPd was 71% (95% confidence interval [CI], 63 to 78), as compared with 51% (95% CI, 42 to 60) with PVd (hazard ratio for disease progression or death, 0.52; 95% CI, 0.37 to 0.73; P<0.001)",
+    "location": "Abstract, Results"
+   },
+   "analysis": "primary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group. At a median follow-up of 21.8 months (range, <0.1 to 39.2)",
+    "location": "Abstract, Results"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Data on overall survival were immature at this analysis"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 21.8,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.1,
+     "upper": 39.2
+    }
+   }
+  },
+  {
+   "id": "dreamm-8-response-pr-or-better",
+   "cohort": "dreamm-8-itt",
+   "endpoint": "Partial response or better",
+   "endpointType": "clinical",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the analysis cut-off",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 77,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70,
+      "upper": 84
+     }
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 72,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64,
+      "upper": 79
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with a response to treatment (partial response or better) was 77% (95% CI, 70 to 84) in the BPd group and 72% (95% CI, 64 to 79) in the PVd group",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group.",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-8-response-cr-or-better",
+   "cohort": "dreamm-8-itt",
+   "endpoint": "Complete response or better",
+   "endpointType": "clinical",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the analysis cut-off",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 48
+     }
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11,
+      "upper": 23
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "40% (95% CI, 32 to 48) and 16% (95% CI, 11 to 23), respectively, had a complete response or better",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group.",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-8-grade3plus-aes",
+   "cohort": "dreamm-8-itt",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 94
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 76
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or higher adverse events occurred in 94% of the patients in the BPd group and 76% of those in the PVd group.",
+    "location": "Abstract, Results"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group.",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-8-ocular-events",
+   "cohort": "dreamm-8-itt",
+   "endpoint": "Ocular events, any grade",
+   "endpointType": "safety",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 89
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 30
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ocular events occurred in 89% of the patients who received BPd (grade 3 or 4 in 43%) and 30% of those who received PVd (grade 3 or 4 in 2%)",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group.",
+    "location": "Abstract, Results"
+   }
+  },
+  {
+   "id": "dreamm-8-ocular-discontinuation",
+   "cohort": "dreamm-8-itt",
+   "endpoint": "Treatment discontinuation because of ocular events",
+   "endpointType": "safety",
+   "population": "Lenalidomide-exposed relapsed or refractory myeloma after at least one line of therapy, all randomly assigned patients (DREAMM-8)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belantamab mafodotin, pomalidomide, dexamethasone (BPd)",
+     "percent": 9
+    },
+    {
+     "group": "Pomalidomide, bortezomib, dexamethasone (PVd)",
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Ocular events led to treatment discontinuation in 9% of the patients in the BPd group and in no patients in the PVd group.",
+    "location": "Abstract, Results"
+   },
+   "analysis": "secondary",
+   "context": {
+    "text": "A total of 302 patients underwent randomization; 155 were assigned to the BPd group, and 147 to the PVd group.",
+    "location": "Abstract, Results"
+   }
+  }
+ ]
+}

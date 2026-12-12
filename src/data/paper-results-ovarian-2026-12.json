@@ -5140,6 +5140,9 @@
  ],
  "35658487": [
   {
+   "id": "athena-mono-pfs-median-hrd",
+   "cohort": "athena-mono-hrd",
+   "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
    "endpoint": "Investigator-assessed progression-free survival",
    "population": "ATHENA-MONO homologous recombination deficient population (BRCA mutation, or BRCA wild-type with LOH 16% or higher)",
@@ -5179,6 +5182,9 @@
    }
   },
   {
+   "id": "athena-mono-pfs-hr-hrd",
+   "cohort": "athena-mono-hrd",
+   "timeOrigin": "not-stated",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Investigator-assessed progression-free survival",
@@ -5217,6 +5223,9 @@
    }
   },
   {
+   "id": "athena-mono-pfs-median-itt",
+   "cohort": "athena-mono-itt",
+   "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
    "endpoint": "Investigator-assessed progression-free survival",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT)",
@@ -5251,6 +5260,9 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "athena-mono-pfs-hr-itt",
+   "cohort": "athena-mono-itt",
+   "timeOrigin": "not-stated",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Investigator-assessed progression-free survival",
@@ -5294,6 +5306,9 @@
    }
   },
   {
+   "id": "athena-mono-pfs-24m-itt",
+   "cohort": "athena-mono-itt",
+   "timeOrigin": "not-stated",
    "kind": "landmark-rate",
    "endpoint": "Progression-free at 24 months",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT)",
@@ -5319,6 +5334,9 @@
    }
   },
   {
+   "id": "athena-mono-pfs-median-brca-mutant",
+   "cohort": "athena-mono-brca-mutant",
+   "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
    "endpoint": "Investigator-assessed progression-free survival",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT), BRCA-mutant",
@@ -5360,6 +5378,9 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-pfs-hr-brca-mutant",
+   "cohort": "athena-mono-brca-mutant",
+   "timeOrigin": "not-stated",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Investigator-assessed progression-free survival",
@@ -5387,6 +5408,9 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-pfs-median-brca-wt-loh-high",
+   "cohort": "athena-mono-brca-wt-loh-high",
+   "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
    "endpoint": "Investigator-assessed progression-free survival",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT), BRCA wild-type, LOH high",
@@ -5428,6 +5452,9 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-pfs-hr-brca-wt-loh-high",
+   "cohort": "athena-mono-brca-wt-loh-high",
+   "timeOrigin": "not-stated",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Investigator-assessed progression-free survival",
@@ -5455,6 +5482,9 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-pfs-median-hrd-negative",
+   "cohort": "athena-mono-hrd-negative",
+   "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
    "endpoint": "Investigator-assessed progression-free survival",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT), BRCA wild-type, LOH low (HRD-negative)",
@@ -5496,6 +5526,9 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-pfs-hr-hrd-negative",
+   "cohort": "athena-mono-hrd-negative",
+   "timeOrigin": "not-stated",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Investigator-assessed progression-free survival",
@@ -5523,6 +5556,8 @@
    "analysis": "exploratory"
   },
   {
+   "id": "athena-mono-orr-itt",
+   "cohort": "athena-mono-measurable-disease",
    "kind": "observed-proportion",
    "endpoint": "Confirmed objective response, patients with measurable disease at baseline",
    "population": "Newly diagnosed advanced high-grade ovarian cancer responding to first-line platinum doublet, all randomly assigned patients (ATHENA-MONO ITT)",
@@ -5558,6 +5593,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "athena-mono-orr-hrd",
+   "cohort": "athena-mono-measurable-disease-hrd",
    "kind": "observed-proportion",
    "endpoint": "Confirmed objective response, patients with measurable disease at baseline",
    "population": "ATHENA-MONO homologous recombination deficient population (BRCA mutation, or BRCA wild-type with LOH 16% or higher)",
@@ -5854,6 +5891,8 @@
    "analysisSet": "safety"
   },
   {
+   "id": "athena-mono-dose-interruption",
+   "cohort": "athena-mono-safety",
    "kind": "reported-percentage",
    "endpoint": "Dose interruption because of a treatment-emergent adverse event",
    "population": "Safety population of the ATHENA-MONO comparison",
@@ -5879,6 +5918,8 @@
    "endpointType": "safety"
   },
   {
+   "id": "athena-mono-dose-reduction",
+   "cohort": "athena-mono-safety",
    "kind": "reported-percentage",
    "endpoint": "Dose reduction because of a treatment-emergent adverse event",
    "population": "Safety population of the ATHENA-MONO comparison",
@@ -5904,6 +5945,8 @@
    "endpointType": "safety"
   },
   {
+   "id": "athena-mono-discontinuation-teae",
+   "cohort": "athena-mono-safety",
    "kind": "reported-percentage",
    "endpoint": "Discontinuation because of a treatment-emergent adverse event",
    "population": "Safety population of the ATHENA-MONO comparison",

@@ -585,12 +585,21 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
         const inner = narrow(outer);
         if (!S.within(inner, outer, g.cancerParents)) continue;
         pairs++;
-        const eo = new Map(D.evaluateDecision(g, m, outer).map(o => [o.id, o.eligibility]));
+        // Two monotonicity laws hold separately under Wave 10A's clinical-safety contraindication layer:
+        // 1. Evidence eligibility (`evidenceEligibility(o)`): learning more never reverses a settled trial-population verdict.
+        // 2. Clinical eligibility (`o.eligibility`): adding a contraindication (e.g. checkpoint-ineligible, ECOG 3-4, not-fit)
+        //    is expected to move `applies` -> `ineligible`, and once `ineligible`, learning more never re-opens it.
+        const eo = new Map(D.evaluateDecision(g, m, outer).map(o => [o.id, { ev: D.evidenceEligibility(o), clin: o.eligibility }]));
         for (const o of D.evaluateDecision(g, m, inner)) {
           const before = eo.get(o.id)!;
-          if (before === "undetermined") continue;
-          settled++;
-          L.check(o.eligibility === before, `${m.id}/${o.id}: ${before} for ${key(outer)}, ${o.eligibility} once narrowed to ${key(inner)}`);
+          if (before.ev !== "undetermined") {
+            settled++;
+            const nowEv = D.evidenceEligibility(o);
+            L.check(nowEv === before.ev, `${m.id}/${o.id}: evidence ${before.ev} for ${key(outer)}, ${nowEv} once narrowed to ${key(inner)}`);
+          }
+          if (before.clin === "ineligible") {
+            L.check(o.eligibility === "ineligible", `${m.id}/${o.id}: contraindicated/ineligible for ${key(outer)}, reopened to ${o.eligibility} once narrowed to ${key(inner)}`);
+          }
         }
         if (TB.situationConflicts(inner, g.cancerParents).length || TB.situationConflicts(outer, g.cancerParents).length) continue;
         boardPairs++;

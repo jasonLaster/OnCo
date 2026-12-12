@@ -1,6 +1,6 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { BREAST, CONVENTIONAL, INTEGRATED, LOCAL, LUMINA, NODAL, OLDER, PEMBRO, PMRT, PRIME, RECONSTRUCTION } from "./situations";
+import { AFTER_PEMBRO, BREAST, BREAST_RT, CONVENTIONAL, INTEGRATED, LOCAL, LUMINA, NODAL, OLDER, PMRT, PRIME, RECONSTRUCTION } from "./situations";
 
 const ipsilateral = "ipsilateral-breast-tumour-recurrence";
 const age = (min: number) => ({ dimension: "ageBand" as const, min, unit: "years" });
@@ -28,5 +28,5 @@ export const bindings = [
   bind("lumina", LUMINA, ipsilateral, "Endocrine therapy alone", { comparatorKind: "none", sourceInterval: age(55) }),
   bind("calgb", OLDER, "locoregional-recurrence-free", "Tamoxifen alone versus tamoxifen with irradiation"),
   bind("europa", { ...OLDER, receptorStatus: ["hr-positive-her2-negative"] }, "quality-of-life", "Breast irradiation alone versus endocrine therapy alone"),
-  bind("pembro", PEMBRO, "adverse-event", "Concurrent pembrolizumab versus radiotherapy alone", { intervention: ["pembrolizumab"] }),
+  bind("pembro", AFTER_PEMBRO, "adverse-event", "Concurrent pembrolizumab versus radiotherapy alone", { intervention: ["pembrolizumab", BREAST_RT] }),
 ];

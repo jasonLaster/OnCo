@@ -13,7 +13,8 @@ export const decisions: DecisionModelInput[] = [{
   situation: breast,
   options: [
     {
-      id: "stage-response", label: "Discuss sentinel mapping and retrieval of a previously marked node after clinical response",
+      id: "stage-response", label: "Discuss targeted axillary dissection (TAD) after clinical response, with sentinel biopsy and retrieval of the marked node",
+      intervention: [{ kind: "procedure", id: "targeted-axillary-dissection" }],
       appliesTo: { ...n1, breastProcedure: ["planning"], postNeoadjuvantClinicalNodes: ["ycN0"] },
       argumentsFor: [arg("clip", "The node marked before chemotherapy may be missed by sentinel mapping."),
         arg("tad", "Targeted dissection checks both the marked node and the sentinel nodes.")],
@@ -35,8 +36,10 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [arg("icaro", "ICARO was retrospective and included both surgical strategies. The pooled rate cannot settle the choice.")],
     },
     {
-      id: "alnd", label: "Discuss completion dissection for residual micro- or macrometastases",
-      appliesTo: residualSample, conflictsWith: ["axillary-rt"],
+      id: "alnd", label: "Discuss completion axillary lymph node dissection (ALND) for residual micro- or macrometastases",
+      intervention: [{ kind: "procedure", id: "axillary-lymph-node-dissection" }],
+      // Detailed pathology can be recorded without the coarser binary nodal field.
+      appliesTo: [{ ...residualSample, residualNodes: ["ypn-positive"] }, residualSample], conflictsWith: ["axillary-rt"],
       argumentsFor: [arg("alnd", "Residual sentinel nodal metastases generally warrant completion dissection.")],
       uncertainties: pending,
     },
@@ -63,13 +66,20 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "omit-pmrt", label: "Discuss omitting both chest-wall and regional irradiation after mastectomy",
-      appliesTo: { ...responder, breastProcedure: ["mastectomy"] },
+      appliesTo: [
+        { ...responder, breastProcedure: ["mastectomy"], residualNodes: ["ypn0"] },
+        { ...responder, breastProcedure: ["mastectomy"] },
+      ],
       argumentsFor: [b51],
       argumentsAgainst: [arg("conditional", "The joint guideline still conditionally recommends irradiation. Review initial extent and individual risks.")],
     },
     {
       id: "high-risk-pmrt", label: "Discuss chest-wall and regional nodal irradiation after mastectomy",
-      appliesTo: [{ ...advanced, breastProcedure: ["mastectomy"] }, { ...residual, breastProcedure: ["mastectomy"] }],
+      appliesTo: [
+        { ...advanced, breastProcedure: ["mastectomy"] },
+        { ...residual, breastProcedure: ["mastectomy"], residualNodes: ["ypn-positive"] },
+        { ...residual, breastProcedure: ["mastectomy"] },
+      ],
       argumentsFor: [arg("high-pmrt", "Initial locally advanced disease or persistent nodal metastases support postmastectomy radiation.")],
     },
     {

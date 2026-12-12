@@ -15,12 +15,17 @@ export const defeaters: Defeater[] = [
   limit("start", "START excluded immediate reconstruction. Use the separate reconstruction studies when discussing that setting."),
   limit("hypog", "The primary comparison concerned arm swelling after nodal treatment. It cannot establish tumour control with a five-fraction nodal course."),
   limit("pmrt", "The high-risk trial required T3–4 disease or at least four positive nodes. Margin involvement alone cannot establish a match."),
-  limit("charm", "The reconstruction trial tested 16 fractions. Its composite complication rate cannot be transferred to five or 15 fractions."),
+  limit("charm", "The reconstruction trial tested 16 fractions. Its composite complication rate cannot be assumed for shorter schedules."),
   limit("heart", "Historical heart exposure and baseline coronary risk vary. The relative increase per gray is not a percentage-point estimate of personal risk."),
   limit("prime-local", "PRIME II required age at least 65, hormone receptor-positive, node-negative disease up to 3 cm, clear margins and endocrine therapy. This evidence does not support omission in triple-negative breast cancer or younger high-risk disease."),
   limit("prime-os", "Similar overall survival does not remove the additional local recurrences after omission."),
   limit("calgb", "CALGB required age at least 70 and ER-positive stage I disease treated with tamoxifen. It cannot justify omission for TNBC."),
   limit("lumina", "Entry required age at least 55, ER positivity of at least 1%, progesterone receptor positivity above 20%, HER2 negativity and central Ki67 at most 13.25%. Without a radiation arm the study cannot estimate the effect of omission."),
+  {
+    id: "brt-lumina-selection", target: { claim: "brt-lumina" }, kind: "undermining", status: "residual",
+    statement: "Selection for low tumour proliferation and endocrine treatment favours a low recurrence rate. Without a concurrent comparison, the study cannot separate that selection from the effect of omitting radiotherapy.",
+    basis: { result: "brt-lumina" },
+  },
   limit("europa", "The interim report compares single treatments in older women with luminal A-like disease. Quality of life cannot establish equal breast recurrence rates."),
   limit("pembro", "Treatment selection was retrospective and median follow-up was 16 months. Radiotherapy alone is not a randomized sequential pembrolizumab arm."),
   {

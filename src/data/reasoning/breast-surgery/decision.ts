@@ -10,8 +10,13 @@ export const decisions: DecisionModelInput[] = [{
   options: [
     {
       id: "conserve-rt", label: "Plan breast conservation with radiotherapy",
-      appliesTo: { ...PLANNING, conservationWithRt: ["feasible"] }, conflictsWith: ["mastectomy"],
+      appliesTo: [
+        { ...PLANNING, conservationWithRt: ["feasible"], germlineBrca: ["pathogenic-variant"] },
+        { ...PLANNING, conservationWithRt: ["feasible"] },
+      ],
+      conflictsWith: ["mastectomy"],
       argumentsFor: [
+        { claim: "mst-brca-guideline", summary: "BRCA carriers can consider conservation and discuss the risk of a new cancer in either breast." },
         { claim: "bsurg-survival", summary: "The long-term trials found no significant survival advantage for mastectomy." },
         { claim: "bsurg-rt-recurrence", summary: "Radiotherapy reduced recurrence after conservation." },
         { claim: "bsurg-rt-death", summary: "The pooled trials also showed fewer breast cancer deaths." },

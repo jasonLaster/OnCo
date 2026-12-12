@@ -1,5 +1,6 @@
 import type { ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
+import { BREAST_RT } from "../breast-radiotherapy/situations";
 
 /**
  * Each cited result's population, endpoint and treatments, in the slice's vocabulary. A dimension is set only where
@@ -19,7 +20,7 @@ const POST_NAC = { phase: ["post-neoadjuvant" as const], pathologicResponse: RES
 const EITHER_PHASE: Situation["phase"] = ["post-neoadjuvant", "adjuvant-after-primary-surgery"];
 
 type B = ResultBindingInput;
-const bind = (population: Situation, endpoint: B["endpoint"], intervention: string[], comparator: string[], comparatorKind: B["comparatorKind"]) =>
+const bind = (population: Situation, endpoint: B["endpoint"], intervention: B["intervention"], comparator: string[], comparatorKind: B["comparatorKind"]) =>
   (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind }));
 const versusNothing = (population: Situation, endpoint: B["endpoint"], drug: string) => bind(population, endpoint, [drug], [], "observation");
 const versusPlacebo = (population: Situation, endpoint: B["endpoint"], drug: string) => bind(population, endpoint, [drug], [], "placebo");
@@ -140,10 +141,10 @@ export const bindings: B[] = [
 
   ...bind(tnAdjuvantAfterSurgery, "overall-survival", [], [], "none")(["gagliato-os-hr-tnbc-ttc-61d-plus", "gagliato-os-hr-tnbc-ttc-31-60d"]),
   ...bind(breastAdjuvant, "overall-survival", [], [], "none")(["hanna-bmj-os-hr-per-4wk-breast-adjuvant-chemo"]),
-  ...bind(residualTnRt, "adverse-event", ["capecitabine"], [], "none")(["trod-0624-dermatitis-grade-3"]),
-  ...bind(residualTnRt, "disease-free-survival", ["capecitabine"], [], "none")(["kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine"]),
-  ...bind(residualTnRt, "adverse-event", ["olaparib"], [], "none")(["radioparp-acute-grade-3-radiodermatitis"]),
-  ...bind(inflammatoryAnySubtype, "adverse-event", ["olaparib"], [], "observation")(["s1706-grade-3-radiation-dermatitis"]),
+  ...bind(residualTnRt, "adverse-event", ["capecitabine", BREAST_RT], [], "none")(["trod-0624-dermatitis-grade-3"]),
+  ...bind(residualTnRt, "disease-free-survival", ["capecitabine", BREAST_RT], [], "none")(["kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine"]),
+  ...bind(residualTnRt, "adverse-event", ["olaparib", BREAST_RT], [], "none")(["radioparp-acute-grade-3-radiodermatitis"]),
+  ...bind(inflammatoryAnySubtype, "adverse-event", ["olaparib", BREAST_RT], [], "observation")(["s1706-grade-3-radiation-dermatitis"]),
 
   ...bind(symmans, "recurrence-free-survival", [], [], "none")(["symmans-rfs-10y-by-rcb-class-tnbc", "symmans-rfs-hr-per-rcb-unit-tnbc-full-model"]),
   ...bind(yau, "event-free-survival", [], [], "none")(["yau-efs-hr-per-rcb-unit-tnbc-adjusted"]),

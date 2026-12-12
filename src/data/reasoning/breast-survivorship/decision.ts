@@ -87,11 +87,11 @@ export const decisions: DecisionModelInput[] = [{
       uncertainties: ["bsurv-modern-surveillance"],
     },
     {
-      id: "bsurv-intensive", label: "Consider the evidence on scheduled systemic surveillance scans without symptoms",
+      id: "bsurv-intensive", label: "Review why routine intensive imaging surveillance for distant recurrence is discouraged without symptoms",
       appliesTo: surveillance, intervention: scans.intervention, conflictsWith: ["bsurv-standard"],
       argumentsAgainst: [
         argument("givio", "GIVIO found no clear survival benefit from scheduled scans and laboratory tests."),
-        argument("italian", "The Italian trial found no clear mortality reduction at ten years despite earlier detection."),
+        argument("italian", "Rosselli Del Turco and colleagues found earlier detection with routine scans. Longer follow-up showed no clear mortality reduction."),
         argument("pooled-survival", "Pooled survival results are inconclusive for a benefit. SURVIVE is testing a newer approach."),
       ],
       uncertainties: ["bsurv-modern-surveillance"],

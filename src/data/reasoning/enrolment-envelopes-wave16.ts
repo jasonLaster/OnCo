@@ -709,7 +709,7 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
     notes: {
       performance: "The registry lists the Lansky scale for children under 16.",
       renal: "The registry also lists age-specific serum creatinine limits.",
-      cardiac: "The registry also lists a shortening fraction by echocardiogram.",
+      cardiac: "The registry lists ejection fraction and shortening fraction separately. It does not say that either test alone is sufficient.",
     },
     unverified: { cns: "Resectable metastases were allowed. The registry gives no specific brain metastasis rule." },
     sources: [
@@ -735,7 +735,7 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
       ageMin: "The registry gives an upper age limit only.",
       ecogMax: "The registry gives no performance status cutoff.",
       renalMinCrCl: "The kidney criteria use body surface area or serum creatinine by age and sex. A clearance in mL/min alone cannot establish eligibility.",
-      lvefMin: "An acceptable shortening fraction could also qualify a patient.",
+      lvefMin: "The protocol explicitly allows either shortening fraction or ejection fraction to meet the cardiac criterion.",
     },
     sources: [
       registry("NCT01231906", "inclusion", ["ageMax"], "50 Years", "maximum age field"),
@@ -873,6 +873,110 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
       registry("NCT02678572", "inclusion", ["ecogMax"], "Patients must have an ECOG PS of 0-1 at screening and on the day prior to treatment."),
       registry("NCT02678572", "inclusion", ["unverified.renalMinCrCl"], "Patients must have a platelet count > 100,000/µL, hemoglobin ≥ 10.0 gm/dL, white blood cell count (WBC) > 2,000/uL, absolute neutrophil count (ANC) ≥ 1.5 x 109/L, and a serum creatinine ≤ 1.5 mg/dL unless the measured creatinine clearance is > 40 mL/min/1.73 m2."),
       registry("NCT02678572", "exclusion", ["cns"], "Patients with brain metastases or presence of other intracranial lesions at risk for bleeding by history or baseline radiologic imaging."),
+    ],
+  },
+  {
+    cohortId: "tcl-echelon",
+    nctId: "NCT01777152",
+    ageMin: 18, ecogMax: 2, cns: "excluded",
+    enrolled: {},
+    sources: [
+      registry("NCT01777152", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
+      registry("NCT01777152", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status less than or equal to 2"),
+      registry("NCT01777152", "exclusion", ["cns"], "Cerebral/meningeal disease related to the underlying malignancy"),
+    ],
+  },
+  {
+    cohortId: "tcl-ro",
+    nctId: "NCT01796002",
+    ageMin: 18, ageMax: 80, ecogMax: 2, cns: "excluded", lvefMin: 45,
+    qtcFMaxMs: { male: 480, female: 480, exclusive: false },
+    enrolled: {},
+    unverified: {
+      renalMinCrCl: "The exclusion uses serum creatinine relative to the upper limit of normal. It gives no clearance threshold.",
+    },
+    sources: [
+      registry("NCT01796002", "inclusion", ["ageMin", "ageMax"], "Males and females of 18 years of age to 80 years of age."),
+      registry("NCT01796002", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status 0, 1 or 2"),
+      registry("NCT01796002", "exclusion", ["cns"], "Central nervous system -meningeal involvement"),
+      registry("NCT01796002", "exclusion", ["unverified.renalMinCrCl"], "Serum creatinine > 2.0 x ULN"),
+      registry("NCT01796002", "exclusion", ["lvefMin"], "Ejection fraction <45% by multigated acquisition (MUGA) scan or by echocardiogram;"),
+      registry("NCT01796002", "exclusion", ["qtcFMaxMs.male", "qtcFMaxMs.female"], "Corrected QT interval > 480 msec (using the Fridericia formula)"),
+    ],
+  },
+  {
+    cohortId: "tcl-alcanza-enrolled",
+    nctId: "NCT01578499",
+    ageMin: 18, ecogMax: 2,
+    enrolled: {},
+    unverified: {
+      cns: "The registry excludes active cerebral or meningeal disease. It gives no entry conditions for treated, stable disease.",
+      renalMinCrCl: "The registry refers to the protocol for laboratory limits.",
+      lvefMin: "The registry refers to the protocol for cardiac exclusions.",
+    },
+    sources: [
+      registry("NCT01578499", "inclusion", ["ageMin"], "Male or female participants 18 years or older with diagnosis of mycosis fungoides (MF) or primary cutaneous anaplastic large cell lymphoma (pcALCL)"),
+      registry("NCT01578499", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status ≤ 2"),
+      registry("NCT01578499", "exclusion", ["unverified.cns"], "Known active cerebral/meningeal disease, including signs or symptoms of progressive multifocal leukoencephalopathy (PML);"),
+      registry("NCT01578499", "inclusion", ["unverified.renalMinCrCl"], "Clinical laboratory values as specified in protocol"),
+      registry("NCT01578499", "exclusion", ["unverified.lvefMin"], "Participants with cardiovascular conditions specified in protocols"),
+    ],
+  },
+  {
+    cohortId: "tcl-mavoric",
+    nctId: "NCT01728805",
+    ageMin: 18, ecogMax: 1, cns: "excluded",
+    enrolled: {},
+    notes: {
+      ageMin: "In Japan the minimum age was 20 years.",
+    },
+    unverified: {
+      renalMinCrCl: "The registry requires adequate renal function without a clearance threshold.",
+    },
+    sources: [
+      registry("NCT01728805", "inclusion", ["ageMin", "notes.ageMin"], "Male and female subjects ≥ 18 years of age at the time of enrollment, except in Japan where subjects must be ≥ 20 years of age at the time of enrollment"),
+      registry("NCT01728805", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status score of ≤ 1 at study entry"),
+      registry("NCT01728805", "inclusion", ["unverified.renalMinCrCl"], "Adequate hematological, renal and hepatic function"),
+      registry("NCT01728805", "exclusion", ["cns"], "Clinical evidence of central nervous system (CNS) metastasis."),
+    ],
+  },
+  {
+    cohortId: "acc-firmact-itt",
+    nctId: "NCT00094497",
+    ageMin: 18, ecogMax: 2, renalMinCrCl: 50, renalMinCrClExclusive: true,
+    enrolled: {},
+    notes: {
+      renalMinCrCl: "High serum creatinine could also exclude a patient even with sufficient clearance.",
+    },
+    unverified: {
+      cns: "The registry gives no specific CNS metastasis rule.",
+      lvefMin: "The ejection fraction threshold describes decompensated heart failure. The registry gives no separate minimum for all patients.",
+    },
+    sources: [
+      registry("NCT00094497", "inclusion", ["ageMin"], "Age ≥18 years"),
+      registry("NCT00094497", "inclusion", ["ecogMax"], "ECOG performance status 0-2"),
+      registry("NCT00094497", "exclusion", ["renalMinCrCl", "notes.renalMinCrCl"], "Renal insufficiency (serum creatinine ≥2 mg/dl or creatinine clearance ≤ 50 ml/min)"),
+      registry("NCT00094497", "exclusion", ["unverified.lvefMin"], "Decompensated heart failure (ejection fraction <50%), myocardial infarction or revascularization procedure during the last 6 months, unstable angina pectoris, and uncontrolled cardiac arrhythmia"),
+    ],
+  },
+  {
+    cohortId: "acc-adiuvo-itt",
+    nctId: "NCT00777244",
+    ecogMax: 2, cns: "excluded", renalMinCrCl: 40,
+    enrolled: {},
+    notes: {
+      cns: "The trial required stage I to III disease and no evidence of disease on postoperative imaging.",
+    },
+    unverified: {
+      ageMin: "The minimum age field says 18 but the eligibility criteria require age over 18. An inclusive minimum would misstate that boundary.",
+    },
+    sources: [
+      registry("NCT00777244", "inclusion", ["unverified.ageMin"], "18 Years", "minimum age field"),
+      registry("NCT00777244", "inclusion", ["unverified.ageMin"], "Age > 18 years"),
+      registry("NCT00777244", "inclusion", ["ecogMax"], "ECOG performance status 0-2 (Appendix 3)"),
+      registry("NCT00777244", "inclusion", ["cns"], "Stage I-III (according to ENSAT classification 2008; see Appendix 2)"),
+      registry("NCT00777244", "inclusion", ["cns"], "Post-operative imaging (thoracic and whole abdominal CT with contrast medium or MRI) demonstrating no evidence of disease within 4 weeks from randomization"),
+      registry("NCT00777244", "exclusion", ["renalMinCrCl"], "Renal insufficiency (creatinine clearance < 40 ml/min) or liver insufficiency (serum bilirubin > 2 times the upper normal range and/or serum transaminases (AST/SGOT, ALT/SGPT, but not gamma Glutamyl Transpeptidase) >3 times the upper normal range). Creatinine clearance may be calculated according to validated formulas (Crockoft's or MDRD)"),
     ],
   },
 ];

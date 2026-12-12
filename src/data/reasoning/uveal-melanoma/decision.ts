@@ -64,7 +64,7 @@ export const decisions: DecisionModelInput[] = [{
       id: id("perfusion-ipilimumab-nivolumab"), label: "Percutaneous hepatic perfusion with melphalan plus ipilimumab and nivolumab",
       appliesTo: s.liverMainlyFirst, intervention: arms.chopin.intervention,
       argumentsFor: [arg("chopin-pfs", "Progression or death came later than with perfusion alone in one small randomised trial.")],
-      argumentsAgainst: [arg("chopin-safety", "Severe side effects were about twice as common.")],
+      argumentsAgainst: [arg("chopin-safety", "Severe side effects were about twice as common. One person died from treatment-related triple M syndrome.")],
     },
     {
       id: id("perfusion-alone"), label: "Percutaneous hepatic perfusion with melphalan alone as first treatment",

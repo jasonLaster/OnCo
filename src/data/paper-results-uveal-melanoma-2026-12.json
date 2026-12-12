@@ -447,6 +447,10 @@
     {
      "group": "Tebentafusp",
      "percent": 2
+    },
+    {
+     "group": "Investigator's choice",
+     "percent": 5
     }
    ],
    "source": {
@@ -779,12 +783,12 @@
   },
   {
    "id": "um-focus-thrombocytopenia",
-   "cohort": "um-focus",
+   "cohort": "um-focus-safety",
    "kind": "reported-percentage",
    "endpoint": "Serious thrombocytopenia",
    "endpointType": "safety",
    "groupBasis": "single-group",
-   "population": "Unresectable metastatic uveal melanoma treated in FOCUS",
+   "population": "Unresectable metastatic uveal melanoma in FOCUS, safety denominator unspecified in the abstract",
    "assessment": "during treatment",
    "groups": [
     {
@@ -803,12 +807,12 @@
   },
   {
    "id": "um-focus-neutropenia",
-   "cohort": "um-focus",
+   "cohort": "um-focus-safety",
    "kind": "reported-percentage",
    "endpoint": "Serious neutropenia",
    "endpointType": "safety",
    "groupBasis": "single-group",
-   "population": "Unresectable metastatic uveal melanoma treated in FOCUS",
+   "population": "Unresectable metastatic uveal melanoma in FOCUS, safety denominator unspecified in the abstract",
    "assessment": "during treatment",
    "groups": [
     {
@@ -1016,6 +1020,9 @@
     "section": "abstract",
     "text": "Grade 3-4 treatment-related adverse events occurred in 31 (82%) of 38 patients with combination therapy compared to 15 (41%) of 37 patients with perfusion alone, due to both a higher incidence of severe perfusion-related events and immunotherapy-related adverse events.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41785896/"
+   },
+   "context": {
+    "text": "One treatment-related death (due to triple M syndrome) occurred in the combination group."
    }
   }
  ]

@@ -57,6 +57,8 @@ export const claims: ClaimInput[] = [
     "Grade 3 or higher atrial fibrillation occurred in 12% with ibrutinib plus rituximab and 1% with placebo plus rituximab.", innovate),
   claim("wm-innovate-bleeding", "innovate", first, "adverse-event",
     "Major bleeding occurred in 4% of each group in the primary iNNOVATE report.", innovate),
+  claim("wm-innovate-flare", "innovate", first, "adverse-event",
+    "In iNNOVATE, IgM flare of any grade occurred in 8% with ibrutinib plus rituximab and 47% with placebo plus rituximab.", innovate),
   claim("wm-stil-pfs", "stil", first, "progression-free-survival",
     "In the pooled StiL lymphoma population, bendamustine and rituximab delayed progression or death compared with R-CHOP. The abstract gives no separate Waldenström estimate.", {
       cancer: "The per-protocol comparison pools advanced indolent and mantle cell lymphomas.",
@@ -69,7 +71,7 @@ export const claims: ClaimInput[] = [
   claim("wm-bruin-response", "bruin", bruin, "objective-response",
     "In BRUIN, the response rate with pirtobrutinib was 81% among people previously treated with a covalent BTK inhibitor."),
   claim("wm-bruin-toxicity", "bruin", bruin, "adverse-event",
-    "Grade 3 or higher adverse events during pirtobrutinib treatment occurred in 71% of the whole Waldenström cohort.",
+    "Grade 3 or higher adverse events during pirtobrutinib treatment occurred in 71% of the whole Waldenström cohort. Five people (6%) died during treatment. Investigators attributed one death, from necrotising pneumonia, to treatment.",
     { wmSetting: "Safety was reported across both prior covalent inhibitor exposure groups." }),
   claim("wm-venetoclax-response", "venetoclax", venetoclax, "objective-response",
     "The overall response rate with venetoclax was 84% across patients with and without prior BTK inhibition.", ven),

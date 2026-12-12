@@ -39,7 +39,7 @@ export const bindings = [
     "202-os-median-5y", "202-os-hr-5y", "202-os-5y"),
   ...bind("teb", "progression-free-survival", "202-pfs-6m", "202-pfs-hr"),
   ...bind("tebAlone", "adverse-event", "202-rash", "202-fever", "202-hypotension"),
-  ...bind("tebAlone", "treatment-discontinuation", "202-stopped"),
+  ...bind("teb", "treatment-discontinuation", "202-stopped"),
   ...bind("scandium", "objective-response", "scandium-orr"),
   ...bind("scandium", "progression-free-survival", "scandium-pfs-median", "scandium-pfs-hr"),
   ...bind("scandium", "overall-survival", "scandium-os-24m", "scandium-os-median", "scandium-os-hr"),

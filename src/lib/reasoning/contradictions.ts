@@ -1,5 +1,6 @@
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
-import { interventionKey, type ArgumentGraph, type Claim } from "./argument";
+import { interventionKey, type ArgumentGraph, type Claim, type Defeater } from "./argument";
+import type { GradeTier } from "./reasoner";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, situationGaps, type DimensionGap, type Situation } from "./situation";
 import { auditTrialProseAlignment, conflictingHeadFigures, type OutcomeCorpus, type ProseAlignment } from "./trial-outcomes";
@@ -32,7 +33,7 @@ export type Contradiction =
   | { category: "dual-side-claim"; model: string; option: string; claim: string }
   | ({ category: "prose-vs-graph"; status: "stale" | "mixed" | "head-mismatch";
        conflicts: ReturnType<typeof conflictingHeadFigures> } & Pick<ProseAlignment, "trial" | "field" | "staleFigures" | "detail">)
-  | { category: "single-arm-overgrading"; claim: string; tier: "high" | "moderate"; results: string[] };
+  | { category: "single-arm-overgrading"; claim: string; tier: GradeTier; results: string[] };
 
 const arm = (items: Claim["intervention"]) => items.map(interventionKey).sort();
 const overlaps = (g: ArgumentGraph, a: Situation, b: Situation) =>
@@ -103,21 +104,47 @@ const clinicalOf = (g: ArgumentGraph, id: string) => {
 };
 
 /** A defeater that says a result has no control arm: single-arm, uncontrolled, no independent or concurrent comparator. */
-const NO_CONTROL = /\b(?:single[- ]arm|uncontrolled|no (?:independent |concurrent |randomi[sz]ed |internal )?(?:control|comparator|comparison)|without (?:a )?(?:control|comparator))\b/i;
+const NO_CONTROL = /\b(?:single[- ]arm|uncontrolled (?:study|trial|cohort|design|group)|(?:no|without(?: a)?|lacks a) (?:\w+ )?(?:control|comparator|comparison)|historical benchmark|external controls?)\b/i;
+
+function noControl(d: Defeater): boolean {
+  // Surrogate closure records whether a result establishes longer survival.
+  // Its boilerplate can mention the design without addressing the rate itself.
+  return d.status !== "resolved" && d.kind !== "rebutting" && !d.id.endsWith("-survival-limit")
+    && (/(?:^|-)no-(?:control|comparator)$/.test(d.id) || NO_CONTROL.test(d.statement));
+}
+
+/** A counterargument can spell out why the cohort cited by an
+ * undercutting defeater is not an independent control. Require that
+ * objection on every option relying on the claim. */
+function counterargument(g: ArgumentGraph, claim: Claim, options: DecisionOption[]): boolean {
+  return g.defeatersOn(claim.id).some(d => {
+    const basis = "result" in d.basis ? d.basis.result : undefined;
+    if (d.kind !== "undercutting" || d.status === "resolved" || !basis) return false;
+    return options.every(o => o.argumentsAgainst.some(a => NO_CONTROL.test(a.summary)
+      && g.claims.get(a.claim)?.evidence.some(l => l.direction === "supports" && l.result === basis)));
+  });
+}
 
 /**
  * Whether the lack of a control is already stated for a single-arm claim on a sibling: an open or residual defeater
- * that says so, on another claim or result from the same trial's people (the broader cohort of one trial, its other
- * endpoints). A single-arm trial is read once; its no-control caveat need not be restated on every claim drawn from it.
+ * that says so for the same trial and treatment. A trial's design also applies at longer follow-up, even when
+ * enrolment grew. A caveat on a comparison across several trials cannot speak for each trial individually.
  */
-function siblingNoControl(g: ArgumentGraph, claim: Claim, results: readonly string[]): boolean {
-  const kin = (rid: string) => results.some(r => g.sameProvenance(r, rid));
+function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string): boolean {
+  const trial = (rid: string) => {
+    const r = g.results.get(rid)?.result;
+    return r && "cohort" in r && r.cohort ? g.cohorts.get(r.cohort)?.trial : undefined;
+  };
+  const own = trial(result);
+  const covers = (rid: string) => g.sameProvenance(result, rid) || (own && own === trial(rid));
   return g.defeaters.some(d => {
-    if (d.status === "resolved" || d.kind === "rebutting" || !NO_CONTROL.test(d.statement)) return false;
-    if ("result" in d.target && kin(d.target.result)) return true;
-    if (!("claim" in d.target) || d.target.claim === claim.id) return false;
+    if (!noControl(d)) return false;
+    if ("result" in d.target) return g.sameProvenance(result, d.target.result);
+    if (d.target.claim === claim.id) return false;
     const other = g.claims.get(d.target.claim);
-    return Boolean(other?.evidence.some(l => l.result && l.direction === "supports" && kin(l.result)));
+    if (!other || JSON.stringify(arm(other.intervention)) !== JSON.stringify(arm(claim.intervention))) return false;
+    const lines = other.evidence.filter(l => l.direction === "supports");
+    return lines.length > 0 && lines.every(l => l.result && l.inference === "single-arm" && covers(l.result));
   });
 }
 
@@ -125,17 +152,23 @@ function siblingNoControl(g: ArgumentGraph, claim: Claim, results: readonly stri
  * `argued`: the claims some option cites in `argumentsFor`. A single-arm claim is over-graded only where it is weighed
  * for an option: cited against one, or as an uncertainty, its grade does not lift the option.
  */
-function auditClaims(g: ArgumentGraph, argued: ReadonlySet<string>, out: Contradiction[]) {
+function auditClaims(g: ArgumentGraph, models: readonly DecisionModel[], out: Contradiction[]) {
+  const argued = new Map<string, DecisionOption[]>();
+  for (const model of models) for (const option of model.options) for (const { claim } of option.argumentsFor) {
+    const options = argued.get(claim) ?? [];
+    options.push(option);
+    argued.set(claim, options);
+  }
   const groups = new Map<string, { claim: Claim; points: Point[] }[]>();
   for (const c of g.claims.values()) {
     const support = c.evidence.filter(l => l.direction === "supports");
-    if (argued.has(c.id) && !c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
-      && !g.defeatersOn(c.id).some(d => d.status !== "resolved" && d.kind !== "rebutting")
-      && !siblingNoControl(g, c, support.map(l => l.result!))) {
+    const options = argued.get(c.id);
+    if (options && !c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
+      && !g.defeatersOn(c.id).some(d => !("result" in d.target) && noControl(d))
+      && !support.every(l => siblingNoControl(g, c, l.result!))
+      && !counterargument(g, c, options)) {
       const { tier } = g.gradeClaim(c.id);
-      if (tier === "moderate" || tier === "high") {
-        out.push({ category: "single-arm-overgrading", claim: c.id, tier, results: support.map(l => l.result!) });
-      }
+      out.push({ category: "single-arm-overgrading", claim: c.id, tier, results: support.map(l => l.result!) });
     }
     if (!c.outcome || !c.intervention.length) continue;
     const current = points(g, c);
@@ -279,7 +312,7 @@ function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], record
 
 export function auditContradictions(g: ArgumentGraph, models: readonly DecisionModel[], records: readonly RegulatoryRecord[], corpus: OutcomeCorpus) {
   const findings: Contradiction[] = [];
-  auditClaims(g, new Set(models.flatMap(m => m.options.flatMap(o => o.argumentsFor.map(a => a.claim)))), findings);
+  auditClaims(g, models, findings);
   auditOptions(g, models, records, findings);
   for (const row of auditTrialProseAlignment(g, corpus)) {
     const { trial, field, status, staleFigures } = row;

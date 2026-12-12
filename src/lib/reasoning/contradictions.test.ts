@@ -124,17 +124,23 @@ describe("cross-graph review candidates", () => {
     expect(auditContradictions(g, [model(population, ["a", "a"])], [], empty).findings).toEqual([]);
   });
 
-  it("audits grades from the graph itself, respecting open and residual method concerns on the result", () => {
+  it("requires a design objection even when a different concern already lowers the grade", () => {
     const c = claim("a");
     c.kind = "rate";
     c.evidence[0].inference = "single-arm";
     const run = (ds: Defeater[]) => auditContradictions(fixture([c], ds), [model(population, ["a"])], [], empty).findings;
     expect(run([])).toMatchObject([{ category: "single-arm-overgrading", claim: "a" }]);
     for (const status of ["open", "residual"] as const) {
-      expect(run([{ id: "method", kind: "undermining", status, target: { result: "a" },
-        basis: { result: "a" }, statement: "Method concern" }])).toEqual([]);
+      const method: Defeater = { id: "method", kind: "undermining", status, target: { result: "a" },
+        basis: { result: "a" }, statement: "Survival is immature." };
+      expect(run([method])).toMatchObject([{ category: "single-arm-overgrading", claim: "a" }]);
+      const design = { ...method, id: "design", statement: "There was no concurrent comparison." };
+      expect(run([method, design])).toEqual([]);
+      expect(run([method, { ...design, status: "resolved" }])).toMatchObject([{ category: "single-arm-overgrading" }]);
     }
     c.kind = "effect";
+    expect(run([])).toMatchObject([{ category: "single-arm-overgrading", tier: "low" }]);
+    c.evidence[0].inference = "observational-comparison";
     expect(run([])).toEqual([]);
   });
 
@@ -229,7 +235,23 @@ describe("contradiction engine P4 (Wave 14A)", () => {
     expect(single(noControl, { b: { pmid: "a" } })).toEqual([]);
     // Another trial's caveat, or a caveat about something else, does not speak for this claim.
     expect(single(noControl, {})).toEqual(["a"]);
-    expect(single(sibling("The cohort was small."), { b: { pmid: "a" } })).toEqual(["a"]);
+    expect(single(sibling("The cohort was small."), { b: { pmid: "a" } })).toEqual(["a", "b"]);
+  });
+
+  it("ties a no-control counterargument to the objection's basis on every option using the claim", () => {
+    const a = claim("a"), b = claim("b");
+    a.kind = "rate";
+    a.evidence[0].inference = "single-arm";
+    const d: Defeater = { id: "subset", target: { claim: a.id }, kind: "undercutting", status: "residual",
+      statement: "This subgroup is part of the broader cohort.", basis: { result: b.id } };
+    const m = model(population, ["a"], ["b"]);
+    m.options[0].argumentsAgainst[0].summary = "The broader cohort provides no independent control.";
+    const single = (...models: DecisionModel[]) => auditContradictions(fixture([a, b], [d]), models, [], empty)
+      .findings.filter(f => f.category === "single-arm-overgrading");
+    expect(single(m)).toEqual([]);
+    expect(single(m, model(population, ["a"]))).toMatchObject([{ claim: "a" }]);
+    d.basis = { result: "other" };
+    expect(single(m)).toMatchObject([{ claim: "a" }]);
   });
 });
 

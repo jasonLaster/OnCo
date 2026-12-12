@@ -1,0 +1,539 @@
+{
+  "39883436": [
+    {
+      "id": "wave11i-impassion030-idfs-hr",
+      "cohort": "wave11i-impassion030-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "endpoint": "Invasive disease-free survival",
+      "endpointDefinition": "Time between randomization and invasive breast cancer in the same or opposite breast, recurrence elsewhere in the body, or death from any cause",
+      "endpointType": "clinical",
+      "population": "Patients undergoing surgery as initial treatment for stage II or III triple-negative breast cancer in ALEXANDRA/IMpassion030",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "group": "Atezolizumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 1.42
+      },
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With invasive disease-free survival events in 141 patients (12.8%) treated with atezolizumab-chemotherapy and 125 (11.4%) with chemotherapy alone (median follow-up, 32 months), the final stratified invasive disease-free survival hazard ratio was 1.11 (95% CI, 0.87-1.42; P = .38)."
+      }
+    },
+    {
+      "id": "wave11i-impassion030-trae-grade3-4",
+      "cohort": "wave11i-impassion030-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Patients undergoing surgery as initial treatment for stage II or III triple-negative breast cancer in ALEXANDRA/IMpassion030",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During postoperative study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab plus chemotherapy",
+          "percent": 54
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Compared with chemotherapy alone, the regimen of atezolizumab plus chemotherapy was associated with more treatment-related grade 3 or 4 adverse events (54% vs 44%) but similar incidences of fatal adverse events (0.8% vs 0.6%) and adverse events leading to chemotherapy discontinuation."
+      }
+    }
+  ],
+  "35044810": [
+    {
+      "id": "wave11i-calgb40603-efs-carboplatin-hr",
+      "cohort": "calgb-40603-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "not-stated",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "CALGB 40603 modified intention-to-treat population initiating neoadjuvant chemotherapy for stage II-III triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Carboplatin added to weekly paclitaxel followed by doxorubicin and cyclophosphamide",
+      "referenceGroup": "Weekly paclitaxel followed by doxorubicin and cyclophosphamide without carboplatin",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.32
+      },
+      "hypothesisTest": {
+        "pValue": 0.72,
+        "relation": "equal"
+      },
+      "nAnalysed": 443,
+      "followUp": {
+        "statistic": "median",
+        "value": 7.9,
+        "unit": "years",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 7.6,
+          "upper": 8.1
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Impact of Baseline Characteristics and Treatment on EFS and OS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015203/",
+        "text": "There is no improvement in EFS in the mITT population with the addition of either bevacizumab (HR, 0.92; 95% CI, 0.66 to 1.29; P = .64) or carboplatin (HR, 0.94; 95% CI, 0.67 to 1.32; P = .72; Figs 3A and 3B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of 443 patients in the mITT population, 426 underwent surgery (CONSORT diagram, Fig 1). The median follow-up is 7.9 years (95% CI, 7.6 to 8.1)."
+      }
+    }
+  ],
+  "33208340": [
+    {
+      "id": "wave11i-neostop-pcr-arms",
+      "cohort": "wave11i-neostop-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Pathologic complete response in breast and axilla",
+      "endpointType": "surrogate",
+      "population": "Adults with stage I-III triple-negative breast cancer randomized in NeoSTOP",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "assessment": "At surgery",
+      "groups": [
+        {
+          "group": "Carboplatin plus docetaxel (arm B)",
+          "percent": 54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40,
+            "upper": 68
+          }
+        },
+        {
+          "group": "Paclitaxel plus carboplatin followed by doxorubicin and cyclophosphamide (arm A)",
+          "percent": 54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40,
+            "upper": 69
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "One hundred patients were randomized; arm A (n = 48) or arm B (n = 52). pCR was 54% [95% confidence interval (CI), 40%-69%] in arm A and 54% (95% CI, 40%-68%) in arm B."
+      }
+    },
+    {
+      "id": "wave11i-neostop-febrile-neutropenia",
+      "cohort": "wave11i-neostop-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 febrile neutropenia",
+      "endpointType": "safety",
+      "population": "Adults with stage I-III triple-negative breast cancer randomized in NeoSTOP",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During neoadjuvant chemotherapy",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "groups": [
+        {
+          "group": "Carboplatin plus docetaxel (arm B)",
+          "percent": 0
+        },
+        {
+          "group": "Paclitaxel plus carboplatin followed by doxorubicin and cyclophosphamide (arm A)",
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3/4 adverse events were more common in arm A compared with arm B, with the most notable differences in neutropenia (60% vs. 8%; P < 0.001) and febrile neutropenia (19% vs. 0%; P < 0.001)."
+      }
+    }
+  ],
+  "23129741": [
+    {
+      "id": "wave11i-asco-2013-followup-rct-evidence",
+      "cohort": "wave11i-asco-2013-followup-review",
+      "kind": "event-count",
+      "endpoint": "Randomized controlled trials meeting inclusion criteria in the ASCO breast cancer follow-up guideline update",
+      "population": "Publications from March 2006 through March 2012 evaluated by the ASCO breast cancer follow-up Update Committee",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Included randomized controlled trials",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "There were 14 new publications that met inclusion criteria: nine systematic reviews (three included meta-analyses) and five randomized controlled trials. After its review and analysis of the evidence, the Update Committee concluded that no revisions to the existing ASCO recommendations were warranted."
+      }
+    }
+  ],
+  "37535354": [
+    {
+      "id": "wave11i-goodman-melanoma-chronic-irae",
+      "cohort": "wave11i-goodman-melanoma-anti-pd1",
+      "kind": "observed-proportion",
+      "endpoint": "Chronic immune-related adverse events persisting at least 3 months after therapy cessation",
+      "endpointType": "safety",
+      "population": "Patients treated with adjuvant anti-PD-1 therapy for resected advanced or metastatic melanoma across 6 US and Australian institutions with at least 18 months of follow-up after stopping therapy",
+      "groupBasis": "received-treatment",
+      "assessment": "At least 3 months after anti-PD-1 therapy cessation",
+      "groups": [
+        {
+          "group": "Adjuvant anti-PD-1",
+          "numerator": 147,
+          "denominator": 318
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Chronic irAEs, persisting at least 3 months after therapy cessation, developed in 147 patients (46.2%; 95% CI, 0.41-0.52), of which 74 (50.3%) were grade 2 or more, 6 (4.1%) were grade 3 to 5, and 100 (68.0%) were symptomatic."
+      },
+      "context": {
+        "text": "Among 318 patients, 190 (59.7%) were male (median [IQR] age, 61 [52.3-72.0] years), 270 (84.9%) had a cutaneous primary, and 237 (74.5%) were stage IIIB or IIIC at presentation."
+      }
+    },
+    {
+      "id": "wave11i-goodman-melanoma-persistent-last-followup",
+      "cohort": "wave11i-goodman-melanoma-anti-pd1",
+      "kind": "observed-proportion",
+      "endpoint": "Persistent immune-related adverse events present at last follow-up",
+      "endpointType": "safety",
+      "population": "Patients treated with adjuvant anti-PD-1 therapy for resected advanced or metastatic melanoma across 6 US and Australian institutions with at least 18 months of follow-up after stopping therapy",
+      "groupBasis": "received-treatment",
+      "assessment": "At last follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 1057,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 915,
+          "upper": 1321
+        }
+      },
+      "groups": [
+        {
+          "group": "Adjuvant anti-PD-1",
+          "numerator": 93,
+          "denominator": 318
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "With long-term follow-up (median [IQR], 1057 [915-1321] days), 54 patients (36.7%) experienced resolution of chronic irAEs (median [IQR] time to resolution of 19.7 [14.4-31.5] months from anti-PD-1 start and 11.2 [8.1-20.7] months from anti-PD-1 cessation). Among patients with persistent irAEs present at last follow-up (93 [29.2%] of original cohort; 95% CI, 0.25-0.34); 55 (59.1%) were grade 2 or more; 41 (44.1%) were symptomatic"
+      },
+      "context": {
+        "text": "Among 318 patients, 190 (59.7%) were male (median [IQR] age, 61 [52.3-72.0] years), 270 (84.9%) had a cutaneous primary, and 237 (74.5%) were stage IIIB or IIIC at presentation."
+      }
+    }
+  ],
+  "38025838": [
+    {
+      "id": "wave11i-marhold-pcr-by-irae",
+      "cohort": "wave11i-marhold-etnbc-pembro",
+      "kind": "reported-percentage",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Patients receiving neoadjuvant pembrolizumab plus chemotherapy for early triple-negative breast cancer who underwent primary tumor resection at three centers in Austria and England",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At primary tumor resection",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "predictive"
+      },
+      "groups": [
+        {
+          "group": "Patients experiencing immune-related adverse events",
+          "percent": 72.2
+        },
+        {
+          "group": "Patients without immune-related adverse events",
+          "percent": 30.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the overall population, a pCR rate of 57.1% was observed. The emergence of irAEs correlated significantly with pCR (72.2% versus 30.8%; p =.03)."
+      },
+      "sourceConflict": {
+        "location": "Table 5",
+        "text": "Occurence of irAEs: irAE - no. (%) (n=22) 16 (72.7) 6 (27.3) .03; No irAE - no. (%) (n=13) 4 (30.8) 9 (69.2).",
+        "note": "The abstract, Results prose, Figure 2 legend and Discussion print 72.2% versus 30.8%, whereas Table 5 prints 16 of 22 (72.7%) versus 4 of 13 (30.8%)."
+      }
+    }
+  ],
+  "26242363": [
+    {
+      "id": "wave11i-delacruz-nsm-os-rd",
+      "cohort": "wave11i-delacruz-nsm-meta",
+      "kind": "continuous-summary",
+      "endpoint": "Overall survival risk difference",
+      "endpointType": "clinical",
+      "population": "Seven comparative observational studies comparing therapeutic nipple-sparing mastectomy against modified radical or skin-sparing mastectomy within a 20-study systematic review",
+      "groupBasis": "received-treatment",
+      "measure": "Risk difference in overall survival",
+      "measureUnit": "percent",
+      "statedSignificance": "not-significant",
+      "difference": {
+        "value": 3.4,
+        "comparison": "Nipple-sparing mastectomy versus modified radical or skin-sparing mastectomy"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Seven studies that compared OS found a 3.4% risk difference between NSM and MRM/SSM, five studies that compared DFS found a 9.6% risk difference between NSM and MRM/SSM, and eight studies that compared LR found a 0.4% risk difference between NSM and MRM/SSM. Risk differences for all outcomes were not statistically significant."
+      }
+    },
+    {
+      "id": "wave11i-delacruz-nsm-lr-rd",
+      "cohort": "wave11i-delacruz-nsm-meta",
+      "kind": "continuous-summary",
+      "endpoint": "Local recurrence risk difference",
+      "endpointType": "clinical",
+      "population": "Eight comparative observational studies comparing therapeutic nipple-sparing mastectomy against modified radical or skin-sparing mastectomy within a 20-study systematic review",
+      "groupBasis": "received-treatment",
+      "measure": "Risk difference in local recurrence",
+      "measureUnit": "percent",
+      "statedSignificance": "not-significant",
+      "difference": {
+        "value": 0.4,
+        "comparison": "Nipple-sparing mastectomy versus modified radical or skin-sparing mastectomy"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Seven studies that compared OS found a 3.4% risk difference between NSM and MRM/SSM, five studies that compared DFS found a 9.6% risk difference between NSM and MRM/SSM, and eight studies that compared LR found a 0.4% risk difference between NSM and MRM/SSM. Risk differences for all outcomes were not statistically significant."
+      }
+    }
+  ],
+  "30182349": [
+    {
+      "id": "wave11i-opbc-nsm-consensus-questions",
+      "cohort": "wave11i-opbc-nsm-panel",
+      "kind": "observed-proportion",
+      "endpoint": "Conference questions reaching formal consensus recommendation",
+      "population": "Oncoplastic Breast Consortium modified Delphi consensus questions on nipple-sparing mastectomy and immediate reconstruction",
+      "groupBasis": "single-group",
+      "assessment": "At modified Delphi consensus conference",
+      "groups": [
+        {
+          "group": "Consensus conference questions",
+          "numerator": 35,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Consensus recommendations were reached in 35, majority recommendations in 24, and no recommendations in the remaining 12 questions."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 71 questions in 18 categories covered various aspects of NSM with immediate reconstruction in the risk reducing and therapeutic setting, including oncological considerations, technical indications and contra-indications, and outcome assessment."
+      }
+    }
+  ],
+  "32243226": [
+    {
+      "id": "wave11i-asco-hereditary-local-therapy-articles",
+      "cohort": "wave11i-asco-hereditary-guideline-review",
+      "kind": "event-count",
+      "endpoint": "Eligible publications forming the local therapy evidence base",
+      "population": "Systematic review for the ASCO, ASTRO, and SSO management of hereditary breast cancer guideline",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Eligible local therapy publications",
+          "events": 58
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Fifty-eight articles met eligibility criteria and formed the evidentiary basis for the local therapy recommendations; six randomized controlled trials of systemic therapy met eligibility criteria."
+      }
+    }
+  ],
+  "35809752": [
+    {
+      "id": "wave11i-esmo-ctdna-mrd-utility-comparison",
+      "cohort": "wave11i-esmo-ctdna-working-group",
+      "kind": "stated-comparison",
+      "endpoint": "Routine clinical utility for directing treatment",
+      "population": "ESMO Precision Medicine Working Group review of circulating tumour DNA assays across early-stage and advanced cancer settings",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Molecular residual disease or molecular relapse detection in patients treated for early-stage cancers"
+        },
+        {
+          "group": "Validated circulating tumour DNA mutation profiling in patients with advanced cancer"
+        }
+      ],
+      "direction": "Routine clinical use is supported for actionable mutation profiling in advanced cancer, whereas molecular residual disease or molecular relapse detection after early-stage treatment is not recommended in routine practice due to lack of clinical utility evidence for directing treatment",
+      "source": {
+        "section": "abstract",
+        "text": "In patients treated for early-stage cancers, detection of molecular residual disease or molecular relapse, has high evidence of clinical validity in anticipating future relapse in many cancers. Molecular residual disease/molecular relapse detection cannot be recommended in routine clinical practice, as currently there is no evidence for clinical utility in directing treatment."
+      },
+      "context": {
+        "text": "For patients with advanced cancer, validated and adequately sensitive ctDNA assays have utility in identifying actionable mutations to direct targeted therapy, and may be used in routine clinical practice, provided the limitations of the assays are taken into account."
+      }
+    }
+  ],
+  "40106739": [
+    {
+      "id": "wave11i-asco-2025-fertility-gnrha-comparison",
+      "cohort": "wave11i-asco-2025-fertility-guideline",
+      "kind": "stated-comparison",
+      "endpoint": "Recommended fertility preservation role in female patients with breast cancer",
+      "population": "ASCO 2025 fertility preservation guideline update recommendations for female patients with breast cancer",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Established fertility preservation methods (embryo, oocyte, and ovarian tissue cryopreservation)"
+        },
+        {
+          "group": "Gonadotropin-releasing hormone agonist suppression"
+        }
+      ],
+      "direction": "Established cryopreservation methods should be offered as primary fertility preservation, whereas gonadotropin-releasing hormone agonists should not replace established methods and may only be offered as an adjunct in breast cancer",
+      "source": {
+        "section": "abstract",
+        "text": "For females, established FP methods should be offered, including embryo, oocyte, and ovarian tissue cryopreservation (OTC), ovarian transposition, and conservative gynecologic surgery. In vitro maturation of oocytes may be offered as an emerging method. Post-treatment FP may be offered to people who did not undergo pretreatment FP or cryopreserve enough oocytes or embryos. Gonadotropin-releasing hormone agonist (GnRHa) should not be used in place of established FP methods but may be offered as an adjunct to females with breast cancer."
+      }
+    }
+  ],
+  "10235147": [
+    {
+      "id": "wave11i-palli-10y-mortality-counts",
+      "cohort": "bsurv-del-turco",
+      "kind": "observed-proportion",
+      "endpoint": "Ten-year overall mortality",
+      "endpointType": "clinical",
+      "population": "Italian National Research Council multicentre randomized trial of intensive versus clinical follow-up after surgery for primary breast cancer (Palli 1999 10-year update)",
+      "groupBasis": "assigned-strategy",
+      "assessment": "At 10 years",
+      "groups": [
+        {
+          "group": "Intensive follow-up",
+          "numerator": 222,
+          "denominator": 622
+        },
+        {
+          "group": "Non-intensive clinical follow-up",
+          "numerator": 212,
+          "denominator": 621
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Lafranconi et al. 2017 (PMC5649085), Table 2, Palli 1999 row",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/",
+        "text": "10-year overall mortality in women with breast cancer | 1 | RCT | Palli 1999 | Intensive follow-up: 222/622 (35.7%) | Non-intensive follow-up: 212/621 (34.1%) | RR 1.05 (0.90 to 1.22) | 17 more per 1000 (from 34 fewer to 75 more)"
+      }
+    }
+  ],
+  "7848404": [
+    {
+      "id": "wave11i-del-turco-5y-mortality-comparison",
+      "cohort": "bsurv-del-turco",
+      "kind": "stated-comparison",
+      "endpoint": "Five-year overall mortality",
+      "endpointType": "clinical",
+      "population": "1243 consecutive patients surgically treated for unilateral invasive breast carcinoma in the Italian National Research Council randomized follow-up trial",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "statedSignificance": "not-significant",
+      "groups": [
+        {
+          "group": "Intensive follow-up (physical examination, mammography, and chest roentgenography and bone scan every 6 months)"
+        },
+        {
+          "group": "Clinical follow-up (physical examination and mammography)"
+        }
+      ],
+      "direction": "No difference in 5-year overall mortality or 5-year prognosis between the intensive follow-up group and the clinical follow-up group",
+      "source": {
+        "section": "abstract",
+        "text": "No difference in 5-year overall mortality (18.6% vs 19.5%) was observed between the two follow-up groups."
+      }
+    }
+  ],
+  "37133584": [
+    {
+      "id": "wave11i-positive-distant-recurrence-3y",
+      "cohort": "bsurv-positive",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "endpoint": "Distant recurrences",
+      "endpointType": "clinical",
+      "population": "POSITIVE young women with hormone receptor-positive early breast cancer interrupting adjuvant endocrine therapy to attempt pregnancy",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Temporary endocrine interruption",
+          "percent": 4.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 6.4
+          }
+        }
+      ],
+      "externalComparator": {
+        "description": "Bootstrap-matched external SOFT/TEXT control cohort",
+        "basis": "historical-cohort",
+        "value": 5.8,
+        "unit": "percent"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Breast Cancer Outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10358451/",
+        "text": "There were 22 distant recurrences. The 3-year incidence of distant recurrences was 4.5% (95% CI, 2.7 to 6.4) in the treatment-interruption group and 5.8% (95% CI, 4.5 to 7.2) in the control cohort (absolute difference, −1.4 percentage points; 95% CI, −3.5 to 1.0), as estimated by the bootstrap-matching method, with a hazard ratio of 0.70 (95% CI, 0.44 to 1.12) (Fig. 2B)."
+      }
+    }
+  ]
+}

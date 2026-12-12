@@ -85,6 +85,7 @@ import { papersWatch202609 } from "./papers-watch-2026-09";
 import { papersWatch202611, trialsWatch202611 } from "./papers-watch-2026-11";
 import { papersLandmark202612 } from "./papers-landmark-2026-12";
 import { papersIngestionPilot202612 } from "./papers-ingestion-pilot-2026-12";
+import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
 import { ivermectinDrugs, ivermectinTrials, ivermectinPapers } from "./ivermectin";
 import { papersTrialsWave1 } from "./papers-trials-wave1";
@@ -598,7 +599,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...radiationPapersWave5,
   ...papersRareWave,
   ...papersPancreaticWave,
-  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...papersIngestionPilot202612, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
+  ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...papersIngestionPilot202612, ...wave11BreastBackfillPapers, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
   ...papersTrialsWave1,
   ...papersCitedWave7,
   ...papersPeopleWave6,
@@ -907,8 +908,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = citedPaperLinksWave7[raw.id];
-  let e: EntityInput = cited ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
+  const cited = [...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };
   const prs = PROTOCOLS_BY_RECORD[e.id];

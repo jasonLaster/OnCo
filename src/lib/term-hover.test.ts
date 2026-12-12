@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { buildMatcher, findMatches, scan } from "./entity-matcher";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { entityPatterns, HOVER_CAP, hoverHits, termMarks } from "./term-hover";
+import { entityPatterns, HOVER_CAP, hoverHits, termMarks, withTermHovers } from "./term-hover";
 import { graph } from "./graph";
+import type { ReactElement } from "react";
 
 type Ref = { id: string };
 const m = buildMatcher<Ref>([
@@ -185,6 +186,18 @@ describe("corpus auto-linking", () => {
     // PCI now links to prophylactic cranial irradiation, the sense the corpus uses, not the peritoneal cancer index.
     expect(byPattern.get("pci")?.route).toBe("/terms/pci-term/");
     expect(termMarks("The trial has reported.", 4)).toEqual([]);
+  });
+});
+
+describe("what a hover carries into the page", () => {
+  it("names the record and no more, and is one object however often the record is hovered", () => {
+    type Props = { term: { id: string } };
+    const terms = (text: string) => withTermHovers(text).filter((n): n is ReactElement<Props> => typeof n === "object").map((n) => n.props.term);
+    const hits = terms("HER2-low disease, treated with trastuzumab deruxtecan.");
+    const [term, drug] = ["her2-low", "trastuzumab-deruxtecan"].map((id) => hits.find((t) => t.id === id)!);
+    expect(Object.keys(term)).toEqual(["id", "name"]);
+    expect(drug).toEqual({ id: "trastuzumab-deruxtecan", name: graph().must("trastuzumab-deruxtecan").name, kind: "drug" });
+    expect(terms("HER2-low again.")[0]).toBe(term);
   });
 });
 

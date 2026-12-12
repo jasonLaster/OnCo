@@ -65,7 +65,7 @@ export function Block({ title, children, aside, id }: { title?: string; children
   return (
     <section id={id} className={`mt-8 first:mt-0 ${id ? "scroll-mt-28" : ""}`}>
       {/* The title never shrinks: a long aside (a list of sources) used to take the row and leave the title one word wide. The row wraps instead, so an aside that does not fit beside the title goes under it. */}
-      {title && <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3"><h2 className="shrink-0 max-w-full text-lg font-semibold tracking-tight"><TL text={title} /></h2>{aside}</div>}
+      {title && <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3"><h2 className="block-title"><TL text={title} /></h2>{aside}</div>}
       {children}
     </section>
   );
@@ -113,7 +113,7 @@ export function LinkedBullets({ items, skipId }: { items: string[]; skipId?: str
         const m = it.match(/^([^:–—(]+?)\s*([:–—(].*)?$/);
         const head = m?.[1] ?? it, rest = m?.[2] ?? "";
         const e = find(head);
-        return <li key={i}>{e && e.id !== skipId ? <Tip title={e.name} text={e.tldr} href={routeFor(e)}><Link href={routeFor(e)} className="font-medium underline decoration-dotted decoration-foreground/30 underline-offset-[3px] hover:decoration-foreground">{head}</Link></Tip> : <span className="font-medium">{withTermHovers(head, { skipId })}</span>}{rest && <span className="text-foreground/85"> {withTermHovers(rest.replace(/^\s*/, ""), { skipId })}</span>}</li>;
+        return <li key={i}>{e && e.id !== skipId ? <Tip title={e.name} text={e.tldr} href={routeFor(e)}><Link href={routeFor(e)} className="lead-link">{head}</Link></Tip> : <span className="font-medium">{withTermHovers(head, { skipId })}</span>}{rest && <span className="text-foreground/85"> {withTermHovers(rest.replace(/^\s*/, ""), { skipId })}</span>}</li>;
       })}
     </ul>
   );

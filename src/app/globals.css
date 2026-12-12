@@ -164,6 +164,23 @@
    page carries: timeline, virotherapy, explained, mechanics, graph, prep (appointment sheet) and the engine pages. */
 
 /* ------------------------------------------------------------------------------------------------
+   Rows a long page repeats dozens of times, one short class each in place of the utility list, which the reader
+   downloaded twice per row (markup and hydration payload). `@utility`, not the components layer, so each keeps the
+   place in the cascade its utilities had: over .card and .chip. Do not fold `flex-wrap`, `text-[..px]`, `grid` or
+   `line-clamp-*` into one: the reading preferences and print rules below select on those names.
+   ------------------------------------------------------------------------------------------------ */
+@utility pill-link { @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-sm hover:border-accent hover:bg-accent-soft; }
+@utility count-pill { @apply inline-flex items-center gap-1.5 border bg-card border-border text-sm; }
+@utility see-all { @apply inline-flex items-center gap-1.5 rounded-lg bg-accent-solid px-3.5 py-1.5 text-sm font-medium text-accent-fg hover:opacity-90; }
+@utility lead-link { @apply font-medium underline decoration-dotted decoration-foreground/30 underline-offset-[3px] hover:decoration-foreground; }
+@utility quiet-link { @apply underline decoration-foreground/20 hover:decoration-foreground; }
+@utility source-link { @apply underline break-words; }
+@utility block-title { @apply shrink-0 max-w-full text-lg font-semibold tracking-tight; }
+@utility domain-link { @apply flex h-full items-center gap-2 px-3 py-2.5 hover:shadow-md transition; }
+@utility domain-name { @apply text-sm font-medium leading-snug min-w-0 flex-1; }
+@utility domain-count { @apply text-xs text-muted tabular-nums shrink-0; }
+
+/* ------------------------------------------------------------------------------------------------
    Components. Kept in the components layer so Tailwind utilities on the same element still win.
    ------------------------------------------------------------------------------------------------ */
 @layer components {

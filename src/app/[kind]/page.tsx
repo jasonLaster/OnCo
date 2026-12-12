@@ -104,9 +104,9 @@ function ProtocolDomains() {
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {filled.map((d) => (
           <li key={d} className="min-w-0">
-            <Link href={protocolDomainHref(d)} className="card flex h-full items-center gap-2 px-3 py-2.5 hover:shadow-md transition">
-              <span className="text-sm font-medium leading-snug min-w-0 flex-1">{PROTOCOL_DOMAIN_LABEL[d]}</span>
-              <span className="text-xs text-muted tabular-nums shrink-0">{counts.get(d)}</span>
+            <Link href={protocolDomainHref(d)} className="card domain-link">
+              <span className="domain-name">{PROTOCOL_DOMAIN_LABEL[d]}</span>
+              <span className="domain-count">{counts.get(d)}</span>
             </Link>
           </li>
         ))}

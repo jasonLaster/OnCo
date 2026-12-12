@@ -216,7 +216,7 @@ export function ProtocolList({ members }: { members: ProtocolMember[] }) {
           <div className="kicker mb-2">Through the treatments this cancer&apos;s record lists</div>
           <ul className="space-y-1.5 text-sm">
             {[...byVia.values()].map(({ via, list }) => (
-              <li key={via.id} className="min-w-0"><Link className="font-medium hover:underline" href={routeFor(via)}>{via.name}</Link>: {list.map((p, i) => <span key={p.id}>{i > 0 && ", "}<Link className="underline decoration-foreground/20 hover:decoration-foreground" href={routeFor(p)}>{p.name}</Link></span>)}</li>
+              <li key={via.id} className="min-w-0"><Link className="font-medium hover:underline" href={routeFor(via)}>{via.name}</Link>: {list.map((p, i) => <span key={p.id}>{i > 0 && ", "}<Link className="quiet-link" href={routeFor(p)}>{p.name}</Link></span>)}</li>
             ))}
           </ul>
         </div>

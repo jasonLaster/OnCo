@@ -26,4 +26,21 @@ const cardiacSafety: ClaimInput[] = [
   },
 ];
 
-export const claims: ClaimInput[] = [...absenceClaims, ...capecitabineClaims, ...olaparibClaims, ...pembrolizumabClaims, ...prognosisClaims, ...timingClaims, ...perioperativeClaims, ...cardiacSafety];
+// What a germline result means for the person and their relatives, as a patient charity explains it. Read on the live
+// page on 12 December 2026; the page lists triple-negative disease before 60 among its reasons for testing.
+const BCN = { label: "Breast Cancer Now, genetic testing for altered breast cancer genes", url: "https://breastcancernow.org/about-breast-cancer/awareness/breast-cancer-in-families/genetic-testing-for-altered-breast-cancer-genes", checkedOn: "2026-12-12" };
+const bcn = (text: string) => ({ direction: "supports" as const, inference: "guideline" as const, quote: { ...BCN, text } });
+const germlineTesting: ClaimInput[] = [
+  {
+    id: "tnbc-germline-testing-and-relatives", kind: "practice", situation: { cancer: "breast-cancer", receptorStatus: ["triple-negative"] },
+    statement: "Breast Cancer Now lists triple-negative breast cancer diagnosed before the age of 60 among the reasons for genetic testing, and explains that once an altered gene is found, relatives can be tested for the same alteration.",
+    evidence: [
+      bcn("If an altered gene is found (a positive result), this confirms your chances of developing breast cancer are higher than the general population. You may also have a higher chance of developing other types of cancer."),
+      bcn("Your genetics team will know which altered gene runs in your family. They can then search for the alteration more easily in other family members, who can be tested to see if they also carry it (predictive genetic testing)."),
+      bcn("You have or have had breast or ovarian cancer and meet at least one of the following:"),
+      bcn("You were diagnosed with triple negative breast cancer before the age of 60"),
+    ],
+  },
+];
+
+export const claims: ClaimInput[] = [...absenceClaims, ...capecitabineClaims, ...olaparibClaims, ...pembrolizumabClaims, ...prognosisClaims, ...timingClaims, ...perioperativeClaims, ...cardiacSafety, ...germlineTesting];

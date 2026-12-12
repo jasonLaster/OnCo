@@ -11,6 +11,13 @@ const KN522_IO = "Both arms are counted: pembrolizumab is the comparison, not a 
 const POST_RANDOMIZATION = "RCB class is an outcome of the neoadjuvant phase, and pembrolizumab moved people between classes; the arms within a class are not randomized groups.";
 const NOT_PRESPECIFIED = "The RCB analysis is exploratory and not prespecified.";
 const FROM_RANDOMIZATION = "Measured from randomization, before about 24 weeks of neoadjuvant treatment and surgery; a planner standing at surgery must discount the events already past.";
+// A sentence of a trial's abstract that no result holds, quoted whole as the aid for triple-negative disease after
+// chemotherapy quotes it (read on PubMed on 12 December 2026). It carries no estimate of its own and does not change
+// how the claim is graded.
+const abstract = (label: string, pmid: string, text: string, inference: "randomized-comparison" | "prognostic-association" = "randomized-comparison") => ({
+  quote: { label: `${label}, abstract`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference,
+});
 
 export const pembrolizumabClaims: ClaimInput[] = [
   {
@@ -23,6 +30,10 @@ export const pembrolizumabClaims: ClaimInput[] = [
     evidence: [
       { result: "keynote-522-os-60m-itt", direction: "supports", inference: "randomized-comparison",
         applicability: {} },
+      abstract("Schmid et al., KEYNOTE-522 overall survival (NEJM 2024)", "39282906",
+        "After definitive surgery, patients received adjuvant pembrolizumab (pembrolizumab-chemotherapy group) or placebo (placebo-chemotherapy group) every 3 weeks for up to nine cycles."),
+      abstract("Schmid et al., KEYNOTE-522 overall survival (NEJM 2024)", "39282906",
+        "We randomly assigned, in a 2:1 ratio, patients with previously untreated stage II or III triple-negative breast cancer to receive neoadjuvant therapy with four cycles of pembrolizumab (at a dose of 200 mg) or placebo every 3 weeks plus paclitaxel and carboplatin, followed by four cycles of pembrolizumab or placebo plus doxorubicin-cyclophosphamide or epirubicin-cyclophosphamide."),
     ],
   },
   {

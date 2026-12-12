@@ -12,7 +12,9 @@ const acaObi = ["acalabrutinib", "obinutuzumab"];
 const bendamustineRituximab = ["bendamustine", "rituximab"];
 const ibrVen = ["ibrutinib", "venetoclax"];
 const fcr = ["fludarabine", "cyclophosphamide", "rituximab"];
-// CLL13's comparator was fludarabine-cyclophosphamide-rituximab or bendamustine-rituximab, so the union is listed.
+// CLL13's comparator was fludarabine-cyclophosphamide-rituximab up to age 65 and bendamustine-rituximab above it
+// (ClinicalTrials.gov NCT02950051), and the reports pool both as "chemoimmunotherapy", so the union is listed. A defeater
+// on each CLL13 progression claim records that the control is not the fludarabine regimen alone.
 const cit = ["fludarabine", "cyclophosphamide", "rituximab", "bendamustine"];
 const venObiIbr = ["venetoclax", "obinutuzumab", "ibrutinib"];
 const venRit = ["venetoclax", "rituximab"];
@@ -89,7 +91,8 @@ export const bindings: ResultBindingInput[] = [
   ...sequoia(olderIntactFirst, ae, "sequoia-neutropenia-2022", "sequoia-ae-death-2022"),
   ...sequoia(olderIntactMutatedFirst, pfs, "sequoia-pfs-hr-mutated-2025"),
   ...sequoia(olderIntactUnmutatedFirst, pfs, "sequoia-pfs-hr-unmutated-2025"),
-  ...single(olderIntactFirst, ae, "sequoia-af-2025"),
+  // The 7.1% rate is for all 590 zanubrutinib-treated patients, including the separate del(17p) group, so it is bound to the wider population.
+  ...single(olderFirst, ae, "sequoia-af-2025"),
   ...single(olderTp53First, ae, "sequoia-c-neutropenia-2022", "sequoia-c-ae-death-2022"),
   ...single(olderTp53First, pfs, "sequoia-tp53-pfs-60m-2026"),
   ...single(olderTp53First, os, "sequoia-tp53-os-60m-2026"),

@@ -1,7 +1,7 @@
 import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/decision";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
-import { adeno, escc, oesophageal, positiveSq, residual, squamous, stained, tap } from "./situations";
+import { adeno, escc, highAdeno, oesophageal, positiveSq, residual, squamous, stained, tap } from "./situations";
 
 const reason = (id: string, summary: string) => ({ claim: "oes-" + id, summary });
 const immune = (s: Situation): Situation => ({ ...s, checkpointEligibility: ["eligible"] });
@@ -37,30 +37,53 @@ const options: DecisionOptionInput[] = [
   {
     id: "oes-adjuvant", label: "Nivolumab after chemoradiation and surgery if cancer remains in the specimen and margins are clear",
     appliesTo: immune(residual), intervention: arms.adj.intervention,
-    argumentsFor: [reason("adj-dfs", "Nivolumab delayed recurrence or death. Whether it extended life remains uncertain.")],
+    argumentsFor: [reason("adj-dfs", "Nivolumab delayed recurrence or death. Whether it extended life remains uncertain."),
+      reason("us-label-nivolumab-adjuvant", "The US label covers this setting."), reason("eu-label-nivolumab-adjuvant", "The EU authorisation covers this setting."),
+      reason("nice-ta746", "NICE recommends it in this setting on the commercial arrangement.")],
     argumentsAgainst: [reason("adj-ae", "More people had severe side effects."), reason("adj-stop", "More people stopped because of side effects.")],
   },
   {
     id: "oes-pembro", label: "Pembrolizumab with cisplatin and fluorouracil",
     appliesTo: immune(positiveSq), intervention: arms.key.intervention,
     argumentsFor: [reason("key-positive-os", "Survival favoured adding pembrolizumab in squamous cancer with a positive combined score."),
-      reason("key-sq-high-os", "The higher score group retained a survival advantage."), reason("key-sq-pfs", "Progression or death occurred later in the squamous group.")],
-    argumentsAgainst: [reason("key-ae", "Severe side effects were common across tumour types."), reason("key-stop", "More people stopped treatment because of side effects.")],
+      reason("key-sq-high-os", "The higher score group retained a survival advantage."), reason("key-sq-pfs", "Progression or death occurred later in the squamous group."),
+      reason("key-sq-os", "Survival improved in the squamous group as a whole at the initial analysis."),
+      reason("key-os", "Across tumour types, five-year survival was higher with pembrolizumab."),
+      reason("key-high-os", "Across tumour types, survival favoured pembrolizumab with a combined score of ten or more."),
+      reason("us-label-pembrolizumab", "The US label covers a combined positive score of one or more.")],
+    argumentsAgainst: [reason("key-ae", "Severe side effects were common across tumour types."), reason("key-stop", "More people stopped treatment because of side effects."),
+      reason("key-low-os", "With a combined score below one, the survival effect was uncertain, so the option does not apply there."),
+      reason("eu-label-pembrolizumab", "The EU authorisation covers only a combined score of ten or more, so a score of one to nine falls outside it."),
+      reason("nice-ta737", "NICE recommends it only with a combined score of ten or more.")],
     conflictsWith: alternatives("oes-pembro"), uncertainties: ["oes-no-pembro-vs-dual"],
+  },
+  {
+    id: "oes-pembro-adeno", label: "Pembrolizumab with cisplatin and fluorouracil for advanced adenocarcinoma with a combined score of ten or more",
+    appliesTo: immune(highAdeno), intervention: arms.key.intervention,
+    argumentsFor: [reason("key-high-os", "Across tumour types, survival favoured adding pembrolizumab with a combined score of ten or more."),
+      reason("key-high-pfs", "Progression or death occurred later across tumour types with a combined score of ten or more."),
+      reason("us-label-pembrolizumab", "The US label covers this group."), reason("eu-label-pembrolizumab", "The EU authorisation covers this group."),
+      reason("nice-ta737", "NICE recommends it in this group on the commercial arrangement.")],
+    argumentsAgainst: [reason("key-ae", "Severe side effects were common across tumour types."), reason("key-stop", "More people stopped treatment because of side effects.")],
   },
   {
     id: "oes-nivo-chemo", label: "Nivolumab with cisplatin and fluorouracil",
     appliesTo: immune(stained), intervention: arms.nc.intervention,
     argumentsFor: [reason("nc-pos", "People with positive tumour-cell staining lived longer than with chemotherapy alone."),
-      reason("nc-pfs", "The combination also delayed progression or death."), reason("nc-all", "Survival improved in the overall trial population.")],
-    argumentsAgainst: [reason("nc-ae", "More people had severe treatment-related events."), reason("nc-stop", "More stopped a drug because of side effects.")],
+      reason("nc-pfs", "The combination also delayed progression or death."), reason("nc-all", "Survival improved in the overall trial population."),
+      reason("us-label-nivolumab-chemo", "The US label covers this regimen with tumour PD-L1 of one or more."),
+      reason("eu-label-nivolumab-chemo", "The EU authorisation covers it with tumour cell PD-L1 of one percent or more.")],
+    argumentsAgainst: [reason("nc-ae", "More people had severe treatment-related events."), reason("nc-stop", "More stopped a drug because of side effects."),
+      reason("nice-ta865", "NICE recommends it only when pembrolizumab with chemotherapy is not suitable.")],
     conflictsWith: alternatives("oes-nivo-chemo"),
   },
   {
     id: "oes-dual", label: "Nivolumab and ipilimumab without chemotherapy",
     appliesTo: immune(stained), intervention: arms.ni.intervention,
     argumentsFor: [reason("ni-pos", "People with positive tumour-cell staining lived longer than with chemotherapy."),
-      reason("ni-all", "The survival advantage persisted in the overall trial population.")],
+      reason("ni-all", "The survival advantage persisted in the overall trial population."),
+      reason("us-label-nivolumab-ipilimumab", "The US label covers this regimen with tumour PD-L1 of one or more."),
+      reason("eu-label-nivolumab-ipilimumab", "The EU authorisation covers it with tumour cell PD-L1 of one percent or more.")],
     argumentsAgainst: [reason("ni-pfs", "The trial found no clear delay in progression or death."), reason("ni-ae", "Severe side effects still occurred without chemotherapy.")],
     conflictsWith: alternatives("oes-dual"), uncertainties: ["oes-no-pembro-vs-dual"],
   },
@@ -69,7 +92,9 @@ const options: DecisionOptionInput[] = [
     appliesTo: immune(tap), intervention: arms.rat.intervention,
     argumentsFor: [reason("rat-tap-os", "A later analysis found longer survival in the group with tumour area positivity of at least five percent."),
       reason("rat-os", "Adding tislelizumab prolonged survival across the trial."),
-      reason("rat-pfs", "The extended analysis also found a delay in progression or death.")],
+      reason("rat-pfs", "The extended analysis also found a delay in progression or death."),
+      reason("us-label-tislelizumab", "The US label covers it with tumour PD-L1 of one or more."),
+      reason("eu-label-tislelizumab", "The EU authorisation covers it only with a tumour area positivity score of five percent or more.")],
     argumentsAgainst: [reason("rat-tap-ae", "Severe side effects were common in both groups."), reason("rat-stop", "More people stopped tislelizumab than placebo.")],
     conflictsWith: alternatives("oes-tisle"),
   },

@@ -402,7 +402,7 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
-      "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
+      "fda-imbruvica-label-2025-10-21:published:certain", "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

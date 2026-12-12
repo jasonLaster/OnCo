@@ -1,0 +1,191 @@
+[
+  {
+    "id": "oes-cross",
+    "n": 366,
+    "description": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+    "trial": "cross"
+  },
+  {
+    "id": "oes-cross-sq",
+    "n": 84,
+    "description": "CROSS, squamous cell carcinoma",
+    "trial": "cross",
+    "containedIn": "oes-cross"
+  },
+  {
+    "id": "oes-cross-ad",
+    "n": 275,
+    "description": "CROSS, adenocarcinoma",
+    "trial": "cross",
+    "containedIn": "oes-cross"
+  },
+  {
+    "id": "oes-eso",
+    "n": 438,
+    "description": "ESOPEC, resectable oesophageal adenocarcinoma without distant metastases",
+    "trial": "esopec"
+  },
+  {
+    "id": "oes-eso-safety",
+    "n": 403,
+    "description": "ESOPEC, participants who started assigned treatment",
+    "trial": "esopec",
+    "containedIn": "oes-eso"
+  },
+  {
+    "id": "oes-neo",
+    "n": 377,
+    "description": "Neo-AEGIS, resectable oesophageal or junction adenocarcinoma",
+    "trial": "neo-aegis"
+  },
+  {
+    "id": "oes-neo-treated",
+    "n": 362,
+    "description": "Neo-AEGIS, randomised participants who received study drug, by assignment",
+    "trial": "neo-aegis",
+    "containedIn": "oes-neo"
+  },
+  {
+    "id": "oes-neo-safety",
+    "n": 361,
+    "description": "Neo-AEGIS, toxicity analysis by treatment received",
+    "trial": "neo-aegis",
+    "containedIn": "oes-neo"
+  },
+  {
+    "id": "oes-adj",
+    "n": 794,
+    "description": "CheckMate 577, stage II or III, residual disease after preoperative chemoradiation and margin-negative surgery",
+    "trial": "checkmate-577"
+  },
+  {
+    "id": "oes-adj-safety",
+    "n": 792,
+    "description": "CheckMate 577, treated participants",
+    "trial": "checkmate-577",
+    "containedIn": "oes-adj"
+  },
+  {
+    "id": "oes-key",
+    "n": 749,
+    "description": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+    "trial": "keynote-590"
+  },
+  {
+    "id": "oes-key-sq",
+    "n": 548,
+    "description": "KEYNOTE-590, squamous cell carcinoma",
+    "trial": "keynote-590",
+    "containedIn": "oes-key"
+  },
+  {
+    "id": "oes-key-high",
+    "n": 383,
+    "description": "KEYNOTE-590, combined positive score of at least ten across histologies",
+    "trial": "keynote-590",
+    "containedIn": "oes-key"
+  },
+  {
+    "id": "oes-key-sq-high",
+    "n": 286,
+    "description": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten",
+    "trial": "keynote-590",
+    "containedIn": "oes-key-positive"
+  },
+  {
+    "id": "oes-key-low",
+    "n": 55,
+    "description": "KEYNOTE-590, squamous cell carcinoma with combined positive score below one",
+    "trial": "keynote-590",
+    "containedIn": "oes-key-sq"
+  },
+  {
+    "id": "oes-key-positive",
+    "n": 478,
+    "description": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least one",
+    "trial": "keynote-590",
+    "containedIn": "oes-key-sq"
+  },
+  {
+    "id": "oes-key-safety",
+    "n": 740,
+    "description": "KEYNOTE-590, treated participants across histologies",
+    "trial": "keynote-590",
+    "containedIn": "oes-key"
+  },
+  {
+    "id": "oes-cm",
+    "n": 970,
+    "description": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+    "trial": "checkmate-648"
+  },
+  {
+    "id": "oes-cm-pos",
+    "n": 472,
+    "description": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+    "trial": "checkmate-648",
+    "containedIn": "oes-cm"
+  },
+  {
+    "id": "oes-cm-safety",
+    "n": 936,
+    "description": "CheckMate 648, treated participants across three arms",
+    "trial": "checkmate-648",
+    "containedIn": "oes-cm"
+  },
+  {
+    "id": "oes-rat",
+    "n": 649,
+    "description": "RATIONALE-306, untreated advanced or metastatic squamous cell carcinoma",
+    "trial": "rationale-306"
+  },
+  {
+    "id": "oes-rat-safety",
+    "n": 645,
+    "description": "RATIONALE-306, treated participants",
+    "trial": "rationale-306",
+    "containedIn": "oes-rat"
+  },
+  {
+    "id": "oes-rat-tap",
+    "n": 358,
+    "description": "RATIONALE-306, post hoc subgroup with PD-L1 tumour area positivity of at least five percent",
+    "trial": "rationale-306",
+    "containedIn": "oes-rat"
+  },
+  {
+    "id": "oes-rat-tap-safety",
+    "n": 356,
+    "description": "RATIONALE-306, treated participants with tumour area positivity of at least five percent",
+    "trial": "rationale-306",
+    "containedIn": "oes-rat-tap"
+  },
+  {
+    "id": "oes-cross-treated",
+    "description": "CROSS, patients who started chemoradiation",
+    "trial": "cross",
+    "containedIn": "oes-cross",
+    "n": 171
+  },
+  {
+    "id": "oes-cross-resected",
+    "description": "CROSS, patients resected after chemoradiation",
+    "trial": "cross",
+    "containedIn": "oes-cross-treated",
+    "n": 161
+  },
+  {
+    "id": "oes-cross-histology",
+    "description": "CROSS, resected adenocarcinoma or squamous cell carcinoma after chemoradiation",
+    "trial": "cross",
+    "containedIn": "oes-cross-resected",
+    "n": 158
+  },
+  {
+    "id": "oes-eso-resected",
+    "description": "ESOPEC, patients with tumour resection",
+    "trial": "esopec",
+    "containedIn": "oes-eso-safety",
+    "n": 371
+  }
+]

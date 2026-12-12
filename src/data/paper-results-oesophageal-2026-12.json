@@ -1,0 +1,2300 @@
+{
+  "22646630": [
+    {
+      "id": "oes-cross-initial",
+      "cohort": "oes-cross",
+      "endpoint": "Overall survival",
+      "population": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemoradiotherapy then surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.657,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.495,
+        "upper": 0.871
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 49.4 months in the chemoradiotherapy-surgery group versus 24.0 months in the surgery group. Overall survival was significantly better in the chemoradiotherapy-surgery group (hazard ratio, 0.657; 95% confidence interval, 0.495 to 0.871; P=0.003)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "context": {
+        "location": "Statistical analysis, pages 2077 and 2078",
+        "text": "Survival was calculated from the date of randomization until death."
+      }
+    },
+    {
+      "id": "oes-cross-consistency",
+      "cohort": "oes-cross",
+      "population": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+      "endpoint": "Overall survival",
+      "timeOrigin": "randomization",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Chemoradiation and surgery versus surgery alone",
+      "modifier": "Histological subtype",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Adenocarcinoma",
+        "Squamous cell carcinoma",
+        "Other"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3",
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Subgroups were predefined according to sex, histologic subtype of tumor, clinical N stage, and WHO performance score."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, page 2081",
+        "text": "The benefit of neoadjuvant chemoradiotherapy on survival was consistent across subgroups, without any significant interaction identified."
+      }
+    },
+    {
+      "id": "oes-cross-ae",
+      "cohort": "oes-cross-treated",
+      "population": "CROSS, patients who started chemoradiation",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 haematological toxicity",
+      "endpointType": "safety",
+      "assessment": "During chemoradiation",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Chemoradiotherapy",
+          "numerator": 12,
+          "denominator": 171,
+          "percent": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Delivery and toxic effects of chemoradiotherapy",
+        "text": "In 12 of 171 patients (7%) who received treatment in the chemoradiotherapy–surgery group, grade 3 hematologic toxic effects were observed;"
+      }
+    },
+    {
+      "id": "oes-cross-pcr",
+      "cohort": "oes-cross-resected",
+      "population": "CROSS, patients resected after chemoradiation",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "assessment": "At resection",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Chemoradiotherapy then surgery",
+          "numerator": 47,
+          "denominator": 161,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response was achieved in 47 of 161 patients (29%) who underwent resection after chemoradiotherapy."
+      }
+    },
+    {
+      "id": "oes-cross-pcr-type",
+      "cohort": "oes-cross-histology",
+      "population": "CROSS, resected adenocarcinoma or squamous cell carcinoma after chemoradiation",
+      "kind": "reported-percentage",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "assessment": "At resection",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Adenocarcinoma",
+          "numerator": 28,
+          "denominator": 121,
+          "percent": 23
+        },
+        {
+          "group": "Squamous cell carcinoma",
+          "numerator": 18,
+          "denominator": 37,
+          "percent": 49
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Pathological assessment, page 2080",
+        "text": "A pathological complete response was observed in 28 of 121 patients with adenocarcinoma (23%) versus 18 of 37 with squamous-cell carcinoma (49%) (P=0.008)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      }
+    }
+  ],
+  "26254683": [
+    {
+      "id": "oes-cross-long",
+      "cohort": "oes-cross",
+      "endpoint": "Overall survival",
+      "population": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemoradiotherapy then surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up for surviving patients of 84·1 months (range 61·1-116·8, IQR 70·7-96·6), median overall survival was 48·6 months (95% CI 32·1-65·1) in the neoadjuvant chemoradiotherapy plus surgery group and 24·0 months (14·2-33·7) in the surgery alone group (HR 0·68 [95% CI 0·53-0·88]; log-rank p=0·003)."
+      },
+      "supersedes": "oes-cross-initial",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 84.1,
+        "unit": "months",
+        "method": "survivors-only"
+      }
+    },
+    {
+      "id": "oes-cross-sq",
+      "cohort": "oes-cross-sq",
+      "endpoint": "Overall survival",
+      "population": "CROSS, squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemoradiotherapy then surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.83
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival for patients with squamous cell carcinomas was 81·6 months (95% CI 47·2-116·0) in the neoadjuvant chemoradiotherapy plus surgery group and 21·1 months (15·4-26·7) in the surgery alone group (HR 0·48 [95% CI 0·28-0·83]; log-rank p=0·008); for patients with adenocarcinomas, it was 43·2 months (24·9-61·4) in the neoadjuvant chemoradiotherapy plus surgery group and 27·1 months (13·0-41·2) in the surgery alone group (HR 0·73 [95% CI 0·55-0·98]; log-rank p=0·038)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "subgroup": {
+        "definition": "CROSS, squamous cell carcinoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "oes-cross-ad",
+      "cohort": "oes-cross-ad",
+      "endpoint": "Overall survival",
+      "population": "CROSS, adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemoradiotherapy then surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival for patients with squamous cell carcinomas was 81·6 months (95% CI 47·2-116·0) in the neoadjuvant chemoradiotherapy plus surgery group and 21·1 months (15·4-26·7) in the surgery alone group (HR 0·48 [95% CI 0·28-0·83]; log-rank p=0·008); for patients with adenocarcinomas, it was 43·2 months (24·9-61·4) in the neoadjuvant chemoradiotherapy plus surgery group and 27·1 months (13·0-41·2) in the surgery alone group (HR 0·73 [95% CI 0·55-0·98]; log-rank p=0·038)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.038,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "subgroup": {
+        "definition": "CROSS, adenocarcinoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      }
+    }
+  ],
+  "33891478": [
+    {
+      "id": "oes-cross-os",
+      "cohort": "oes-cross",
+      "endpoint": "Overall survival",
+      "population": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemoradiotherapy then surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.89
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The median follow-up was 147 months (interquartile range, 134-157). Patients receiving neoadjuvant chemoradiotherapy had better overall survival (hazard ratio [HR], 0.70; 95% CI, 0.55 to 0.89)."
+      },
+      "supersedes": "oes-cross-long",
+      "followUp": {
+        "statistic": "median",
+        "value": 147,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-cross-ten",
+      "cohort": "oes-cross",
+      "endpoint": "Overall survival",
+      "population": "CROSS, resectable oesophageal or junction cancer, analysed after two withdrawals",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Chemoradiotherapy then surgery",
+          "percent": 38
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The absolute 10-year overall survival benefit was 13% (38% v 25%)."
+      }
+    }
+  ],
+  "39842010": [
+    {
+      "id": "oes-eso-os",
+      "cohort": "oes-eso",
+      "endpoint": "Overall survival",
+      "population": "ESOPEC, resectable oesophageal adenocarcinoma without distant metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative FLOT",
+      "referenceGroup": "Preoperative CROSS chemoradiotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 55 months, overall survival at 3 years was 57.4% (95% confidence interval [CI], 50.1 to 64.0) in the FLOT group and 50.7% (95% CI, 43.5 to 57.5) in the preoperative-chemoradiotherapy group (hazard ratio for death, 0.70; 95% CI, 0.53 to 0.92; P = 0.01)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided",
+        "testType": "superiority"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 55,
+        "unit": "months"
+      },
+      "context": {
+        "location": "End Points, page 326",
+        "text": "The primary end point was overall survival, calculated as the time from randomization to death from any cause."
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "oes-eso-three",
+      "cohort": "oes-eso",
+      "endpoint": "Overall survival",
+      "population": "ESOPEC, resectable oesophageal adenocarcinoma without distant metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Perioperative FLOT",
+          "percent": 57.4
+        },
+        {
+          "group": "Preoperative CROSS chemoradiotherapy",
+          "percent": 50.7
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 55 months, overall survival at 3 years was 57.4% (95% confidence interval [CI], 50.1 to 64.0) in the FLOT group and 50.7% (95% CI, 43.5 to 57.5) in the preoperative-chemoradiotherapy group (hazard ratio for death, 0.70; 95% CI, 0.53 to 0.92; P = 0.01)."
+      },
+      "context": {
+        "location": "End Points, page 326",
+        "text": "The primary end point was overall survival, calculated as the time from randomization to death from any cause."
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "oes-eso-pfs",
+      "cohort": "oes-eso",
+      "endpoint": "Progression-free survival",
+      "population": "ESOPEC, resectable oesophageal adenocarcinoma without distant metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative FLOT",
+      "referenceGroup": "Preoperative CROSS chemoradiotherapy",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.85
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival at 3 years was 51.6% (95% CI, 44.3 to 58.4) in the FLOT group and 35.0% (95% CI, 28.4 to 41.7) in the preoperative-chemoradiotherapy group (hazard ratio for disease progression or death, 0.66; 95% CI, 0.51 to 0.85)."
+      },
+      "analysis": "secondary",
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "oes-eso-ae",
+      "cohort": "oes-eso-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "ESOPEC, participants who started assigned treatment",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Perioperative FLOT",
+          "percent": 58,
+          "numerator": 120,
+          "denominator": 207
+        },
+        {
+          "group": "Preoperative CROSS chemoradiotherapy",
+          "percent": 50,
+          "numerator": 98,
+          "denominator": 196
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Among the patients who started the assigned treatment, grade 3 or higher adverse events were observed in 120 of 207 patients (58.0%) in the FLOT group and in 98 of 196 patients (50.0%) in the preoperative-chemoradiotherapy group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "oes-eso-pcr",
+      "cohort": "oes-eso-resected",
+      "population": "ESOPEC, patients with tumour resection",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "assessment": "At resection",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Perioperative FLOT",
+          "numerator": 32,
+          "denominator": 192,
+          "percent": 16.7
+        },
+        {
+          "group": "Preoperative chemoradiotherapy",
+          "numerator": 18,
+          "denominator": 179,
+          "percent": 10.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Surgical and pathological end points, page 330",
+        "text": "Pathological complete response after surgery, defined as a pathological stage of ypT0 ypN0 (no residual invasive cancer in the resected primary tumor and lymph nodes), was seen in 32 of 192 patients (16.7%) in the FLOT group as compared with 18 of 179 patients (10.1%) in the preoperative-chemoradiotherapy group."
+      }
+    }
+  ],
+  "33789008": [
+    {
+      "id": "oes-adj-dfs",
+      "cohort": "oes-adj",
+      "endpoint": "Disease-free survival",
+      "population": "CheckMate 577, stage II or III, residual disease after preoperative chemoradiation and margin-negative surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 96.4,
+        "lower": 0.56,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The median follow-up was 24.4 months. Among the 532 patients who received nivolumab, the median disease-free survival was 22.4 months (95% confidence interval [CI], 16.6 to 34.0), as compared with 11.0 months (95% CI, 8.3 to 14.3) among the 262 patients who received placebo (hazard ratio for disease recurrence or death, 0.69; 96.4% CI, 0.56 to 0.86; P<0.001)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 24.4,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-adj-ae",
+      "cohort": "oes-adj-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 577, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 13,
+          "numerator": 71,
+          "denominator": 532
+        },
+        {
+          "group": "Placebo",
+          "percent": 6,
+          "numerator": 15,
+          "denominator": 260
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 adverse events that were considered by the investigators to be related to the active drug or placebo occurred in 71 of 532 patients (13%) in the nivolumab group and 15 of 260 patients (6%) in the placebo group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "oes-adj-stop",
+      "cohort": "oes-adj-safety",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "population": "CheckMate 577, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 9
+        },
+        {
+          "group": "Placebo",
+          "percent": 3
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The trial regimen was discontinued because of adverse events related to the active drug or placebo in 9% of the patients in the nivolumab group and 3% of those in the placebo group."
+      }
+    }
+  ],
+  "37734399": [
+    {
+      "id": "oes-neo-os",
+      "cohort": "oes-neo-treated",
+      "endpoint": "Overall survival",
+      "population": "Neo-AEGIS, randomised participants who received study drug, by assignment",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative chemotherapy",
+      "referenceGroup": "Trimodality therapy",
+      "estimate": 1.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 1.38
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 38·8 months (IQR 16·3-55·1), median overall survival was 48·0 months (95% CI 33·6-64·8) in the perioperative chemotherapy group and 49·2 months (34·8-74·4) in the trimodality therapy group (3-year overall survival 55% [95% CI 47-62] vs 57% [49-64]; hazard ratio 1·03 [95% CI 0·77-1·38]; log-rank p=0·82)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.82,
+        "relation": "equal",
+        "test": "log-rank",
+        "testType": "non-inferiority",
+        "margin": 1.16,
+        "marginScale": "hazard-ratio"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 38.8,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The first futility analysis on Dec 4, 2018, after 76 deaths, revealed an anticipated 3-year survival of 57% for perioperative chemotherapy and 52% for trimodality therapy. This resulted in a revised power calculation based on an expected 3-year survival of 57% for perioperative chemotherapy and 53% for trimodality therapy, with a non-inferiority margin for perioperative chemotherapy of 5%, corresponding to a non-inferiority HR of 1·16 with perioperative chemotherapy as the numerator, and an α level of 5%."
+      }
+    },
+    {
+      "id": "oes-neo-dfs",
+      "cohort": "oes-neo-treated",
+      "endpoint": "Disease-free survival",
+      "population": "Neo-AEGIS, randomised participants who received study drug, by assignment",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative chemotherapy",
+      "referenceGroup": "Trimodality therapy",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.17
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median disease-free survival was 32·4 months (95% CI 22·8-64·8) in the perioperative chemotherapy group and 24·0 months (18·0-40·8) in the trimodality therapy group [hazard ratio 0·89 [95% CI 0·68-1·17]; log-rank p=0·41)."
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal",
+        "test": "log-rank"
+      }
+    },
+    {
+      "id": "oes-neo-ae",
+      "cohort": "oes-neo-safety",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "population": "Neo-AEGIS, toxicity analysis by treatment received",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy",
+          "percent": 27,
+          "numerator": 49,
+          "denominator": 183
+        },
+        {
+          "group": "Trimodality therapy",
+          "percent": 6,
+          "numerator": 11,
+          "denominator": 178
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse event was neutropenia (49 [27%] of 183 patients in the perioperative chemotherapy group vs 11 [6%] of 178 patients in the trimodality therapy group)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "34454674": [
+    {
+      "id": "oes-key-sq-high-initial",
+      "cohort": "oes-key-sq-high",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.75
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the first interim analysis (median follow-up of 22·6 months), pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for overall survival in patients with oesophageal squamous cell carcinoma and PD-L1 CPS of 10 or more (median 13·9 months vs 8·8 months; hazard ratio 0·57 [95% CI 0·43-0·75]; p<0·0001), oesophageal squamous cell carcinoma (12·6 months vs 9·8 months; 0·72 [0·60-0·88]; p=0·0006), PD-L1 CPS of 10 or more (13·5 months vs 9·4 months; 0·62 [0·49-0·78]; p<0·0001), and in all randomised patients (12·4 months vs 9·8 months; 0·73 [0·62-0·86]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 22.6,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "First interim analysis, the last formal test of survival."
+      }
+    },
+    {
+      "id": "oes-key-sq-os",
+      "cohort": "oes-key-sq",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the first interim analysis (median follow-up of 22·6 months), pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for overall survival in patients with oesophageal squamous cell carcinoma and PD-L1 CPS of 10 or more (median 13·9 months vs 8·8 months; hazard ratio 0·57 [95% CI 0·43-0·75]; p<0·0001), oesophageal squamous cell carcinoma (12·6 months vs 9·8 months; 0·72 [0·60-0·88]; p=0·0006), PD-L1 CPS of 10 or more (13·5 months vs 9·4 months; 0·62 [0·49-0·78]; p<0·0001), and in all randomised patients (12·4 months vs 9·8 months; 0·73 [0·62-0·86]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 22.6,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "First interim analysis, the last formal test of survival."
+      }
+    },
+    {
+      "id": "oes-key-high-os",
+      "cohort": "oes-key-high",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, combined positive score of at least ten across histologies",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.78
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the first interim analysis (median follow-up of 22·6 months), pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for overall survival in patients with oesophageal squamous cell carcinoma and PD-L1 CPS of 10 or more (median 13·9 months vs 8·8 months; hazard ratio 0·57 [95% CI 0·43-0·75]; p<0·0001), oesophageal squamous cell carcinoma (12·6 months vs 9·8 months; 0·72 [0·60-0·88]; p=0·0006), PD-L1 CPS of 10 or more (13·5 months vs 9·4 months; 0·62 [0·49-0·78]; p<0·0001), and in all randomised patients (12·4 months vs 9·8 months; 0·73 [0·62-0·86]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, combined positive score of at least ten across histologies",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 22.6,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "First interim analysis, the last formal test of survival."
+      }
+    },
+    {
+      "id": "oes-key-initial",
+      "cohort": "oes-key",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the first interim analysis (median follow-up of 22·6 months), pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for overall survival in patients with oesophageal squamous cell carcinoma and PD-L1 CPS of 10 or more (median 13·9 months vs 8·8 months; hazard ratio 0·57 [95% CI 0·43-0·75]; p<0·0001), oesophageal squamous cell carcinoma (12·6 months vs 9·8 months; 0·72 [0·60-0·88]; p=0·0006), PD-L1 CPS of 10 or more (13·5 months vs 9·4 months; 0·62 [0·49-0·78]; p<0·0001), and in all randomised patients (12·4 months vs 9·8 months; 0·73 [0·62-0·86]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 22.6,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "First interim analysis, the last formal test of survival."
+      }
+    },
+    {
+      "id": "oes-key-sq-pfs",
+      "cohort": "oes-key-sq",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 0.78
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for progression-free survival in patients with oesophageal squamous cell carcinoma (6·3 months vs 5·8 months; 0·65 [0·54-0·78]; p<0·0001), PD-L1 CPS of 10 or more (7·5 months vs 5·5 months; 0·51 [0·41-0·65]; p<0·0001), and in all randomised patients (6·3 months vs 5·8 months; 0·65 [0·55-0·76]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "oes-key-high-pfs",
+      "cohort": "oes-key-high",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-590, combined positive score of at least ten across histologies",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 0.65
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for progression-free survival in patients with oesophageal squamous cell carcinoma (6·3 months vs 5·8 months; 0·65 [0·54-0·78]; p<0·0001), PD-L1 CPS of 10 or more (7·5 months vs 5·5 months; 0·51 [0·41-0·65]; p<0·0001), and in all randomised patients (6·3 months vs 5·8 months; 0·65 [0·55-0·76]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, combined positive score of at least ten across histologies",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "oes-key-pfs-initial",
+      "cohort": "oes-key",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.55,
+        "upper": 0.76
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Pembrolizumab plus chemotherapy was superior to placebo plus chemotherapy for progression-free survival in patients with oesophageal squamous cell carcinoma (6·3 months vs 5·8 months; 0·65 [0·54-0·78]; p<0·0001), PD-L1 CPS of 10 or more (7·5 months vs 5·5 months; 0·51 [0·41-0·65]; p<0·0001), and in all randomised patients (6·3 months vs 5·8 months; 0·65 [0·55-0·76]; p<0·0001)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "oes-key-ae-initial",
+      "cohort": "oes-key-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "KEYNOTE-590, treated participants across histologies",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus chemotherapy",
+          "percent": 72
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 68
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of grade 3 or higher occurred in 266 (72%) patients in the pembrolizumab plus chemotherapy group versus 250 (68%) in the placebo plus chemotherapy group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "41259897": [
+    {
+      "id": "oes-key-os",
+      "cohort": "oes-key",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.84
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 12.3 months versus 9.8 months [hazard ratio (HR) 0.72, 95% confidence interval (CI) 0.62-0.84] with pembrolizumab plus chemotherapy versus placebo plus chemotherapy; 5-year survival rates were 10.6% and 3.0%."
+      },
+      "supersedes": "oes-key-initial",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.8,
+        "unit": "months"
+      },
+      "context": {
+        "text": "Results of a median follow-up of 58.8 months (range 49.2-70.6 months) are reported."
+      }
+    },
+    {
+      "id": "oes-key-five",
+      "cohort": "oes-key",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus chemotherapy",
+          "percent": 10.6
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 12.3 months versus 9.8 months [hazard ratio (HR) 0.72, 95% confidence interval (CI) 0.62-0.84] with pembrolizumab plus chemotherapy versus placebo plus chemotherapy; 5-year survival rates were 10.6% and 3.0%."
+      }
+    },
+    {
+      "id": "oes-key-pfs",
+      "cohort": "oes-key",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-590, untreated advanced oesophageal or Siewert I junction carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.75
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival (PFS) was 6.3 months versus 5.8 months (HR 0.64, 95% CI 0.54-0.75)"
+      },
+      "supersedes": "oes-key-pfs-initial"
+    },
+    {
+      "id": "oes-key-ae",
+      "cohort": "oes-key-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "KEYNOTE-590, treated participants across histologies",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus chemotherapy",
+          "percent": 71.9
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 67.6
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade ≥3 treatment-related adverse events occurred in 71.9% and 67.6% of participants in the pembrolizumab plus chemotherapy and placebo plus chemotherapy groups, respectively."
+      },
+      "supersedes": "oes-key-ae-initial",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "oes-key-stop",
+      "cohort": "oes-key-safety",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "population": "KEYNOTE-590, treated participants across histologies",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus chemotherapy",
+          "percent": 21.1
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 12.4
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Discontinuation due to treatment-related AEs was 21.1% in the pembrolizumab plus chemotherapy group and 12.4% in the placebo plus chemotherapy group",
+        "location": "Safety"
+      }
+    },
+    {
+      "id": "oes-key-sq-high-os",
+      "cohort": "oes-key-sq-high",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.76
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "HR (95% CI)b0.60 (0.46-0.76)",
+        "location": "Table 2, KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten, overall survival"
+      },
+      "supersedes": "oes-key-sq-high-initial",
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least ten",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "oes-key-low-os",
+      "cohort": "oes-key-low",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma with combined positive score below one",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 1.85
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "HR (95% CI)b1.05 (0.59-1.85)",
+        "location": "Table 2, KEYNOTE-590, squamous cell carcinoma with combined positive score below one, overall survival"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma with combined positive score below one",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "oes-key-positive-os",
+      "cohort": "oes-key-positive",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least one",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.84
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "HR (95% CI)b0.69 (0.57-0.84)",
+        "location": "Table 2, KEYNOTE-590, squamous cell carcinoma with combined positive score of at least one, overall survival"
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-590, squamous cell carcinoma with combined positive score of at least one",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    }
+  ],
+  "35108470": [
+    {
+      "id": "oes-nc-pos-initial",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 99.5,
+        "lower": 0.37,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At a 13-month minimum follow-up, overall survival was significantly longer with nivolumab plus chemotherapy than with chemotherapy alone, both among patients with tumor-cell PD-L1 expression of 1% or greater (median, 15.4 vs. 9.1 months; hazard ratio, 0.54; 99.5% confidence interval [CI], 0.37 to 0.80; P<0.001) and in the overall population (median, 13.2 vs. 10.7 months; hazard ratio, 0.74; 99.1% CI, 0.58 to 0.96; P = 0.002)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 13,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-nc-all-initial",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 99.1,
+        "lower": 0.58,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At a 13-month minimum follow-up, overall survival was significantly longer with nivolumab plus chemotherapy than with chemotherapy alone, both among patients with tumor-cell PD-L1 expression of 1% or greater (median, 15.4 vs. 9.1 months; hazard ratio, 0.54; 99.5% confidence interval [CI], 0.37 to 0.80; P<0.001) and in the overall population (median, 13.2 vs. 10.7 months; hazard ratio, 0.74; 99.1% CI, 0.58 to 0.96; P = 0.002)."
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 13,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-ni-pos-initial",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 98.6,
+        "lower": 0.46,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was also significantly longer with nivolumab plus ipilimumab than with chemotherapy among patients with tumor-cell PD-L1 expression of 1% or greater (median, 13.7 vs. 9.1 months; hazard ratio, 0.64; 98.6% CI, 0.46 to 0.90; P = 0.001) and in the overall population (median, 12.7 vs. 10.7 months; hazard ratio, 0.78; 98.2% CI, 0.62 to 0.98; P = 0.01)."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 13,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At a 13-month minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-ni-all-initial",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 98.2,
+        "lower": 0.62,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was also significantly longer with nivolumab plus ipilimumab than with chemotherapy among patients with tumor-cell PD-L1 expression of 1% or greater (median, 13.7 vs. 9.1 months; hazard ratio, 0.64; 98.6% CI, 0.46 to 0.90; P = 0.001) and in the overall population (median, 12.7 vs. 10.7 months; hazard ratio, 0.78; 98.2% CI, 0.62 to 0.98; P = 0.01)."
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 13,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At a 13-month minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-nc-pfs-initial",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 98.5,
+        "lower": 0.46,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Among patients with tumor-cell PD-L1 expression of 1% or greater, a significant progression-free survival benefit was also seen with nivolumab plus chemotherapy over chemotherapy alone (hazard ratio for disease progression or death, 0.65; 98.5% CI, 0.46 to 0.92; P = 0.002) but not with nivolumab plus ipilimumab as compared with chemotherapy."
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 13,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At a 13-month minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-nc-ae-initial",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 47
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 36
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of treatment-related adverse events of grade 3 or 4 was 47% with nivolumab plus chemotherapy, 32% with nivolumab plus ipilimumab, and 36% with chemotherapy alone."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "oes-ni-ae-initial",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 32
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 36
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of treatment-related adverse events of grade 3 or 4 was 47% with nivolumab plus chemotherapy, 32% with nivolumab plus ipilimumab, and 36% with chemotherapy alone."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "38716626": [
+    {
+      "id": "oes-nc-pos-mid",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.76
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "After 29 months of minimum follow-up, nivolumab plus chemotherapy continued to demonstrate improvement in OS versus chemotherapy (hazard ratio [HR] = 0.59 [95% CI: 0.46-0.76]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.78 [95% CI: 0.65-0.93]) and with nivolumab plus ipilimumab versus chemotherapy (HR = 0.62 [95% CI: 0.48-0.80]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.77 [95% CI: 0.65-0.92])."
+      },
+      "supersedes": "oes-nc-pos-initial",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-nc-all-mid",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.93
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "After 29 months of minimum follow-up, nivolumab plus chemotherapy continued to demonstrate improvement in OS versus chemotherapy (hazard ratio [HR] = 0.59 [95% CI: 0.46-0.76]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.78 [95% CI: 0.65-0.93]) and with nivolumab plus ipilimumab versus chemotherapy (HR = 0.62 [95% CI: 0.48-0.80]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.77 [95% CI: 0.65-0.92])."
+      },
+      "supersedes": "oes-nc-all-initial",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-ni-pos-mid",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "After 29 months of minimum follow-up, nivolumab plus chemotherapy continued to demonstrate improvement in OS versus chemotherapy (hazard ratio [HR] = 0.59 [95% CI: 0.46-0.76]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.78 [95% CI: 0.65-0.93]) and with nivolumab plus ipilimumab versus chemotherapy (HR = 0.62 [95% CI: 0.48-0.80]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.77 [95% CI: 0.65-0.92])."
+      },
+      "supersedes": "oes-ni-pos-initial",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-ni-all-mid",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "After 29 months of minimum follow-up, nivolumab plus chemotherapy continued to demonstrate improvement in OS versus chemotherapy (hazard ratio [HR] = 0.59 [95% CI: 0.46-0.76]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.78 [95% CI: 0.65-0.93]) and with nivolumab plus ipilimumab versus chemotherapy (HR = 0.62 [95% CI: 0.48-0.80]) in patients with tumor cell PD-L1 expression of ≥1% and in the overall population (HR = 0.77 [95% CI: 0.65-0.92])."
+      },
+      "supersedes": "oes-ni-all-initial",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-nc-pfs-mid",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.89
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In patients with tumor cell PD-L1 expression of ≥1%, nivolumab plus chemotherapy demonstrated PFS benefit versus chemotherapy (HR = 0.67 [95% CI: 0.51-0.89]); PFS benefit was not observed with nivolumab plus ipilimumab versus chemotherapy (HR = 1.04 [95% CI: 0.79-1.36])."
+      },
+      "supersedes": "oes-nc-pfs-initial",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      },
+      "context": {
+        "text": "After 29 months of minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-ni-pfs-mid",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.36
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In patients with tumor cell PD-L1 expression of ≥1%, nivolumab plus chemotherapy demonstrated PFS benefit versus chemotherapy (HR = 0.67 [95% CI: 0.51-0.89]); PFS benefit was not observed with nivolumab plus ipilimumab versus chemotherapy (HR = 1.04 [95% CI: 0.79-1.36])."
+      },
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 29,
+        "unit": "months"
+      },
+      "context": {
+        "text": "After 29 months of minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-nc-stop",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Treatment-related discontinuation of any regimen component",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 35
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 21
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "The incidence of any‐grade treatment‐related adverse events leading to discontinuation of any drug in the regimen occurred in 107 (35%) patients with nivolumab plus chemotherapy, 60 (19%) patients with nivolumab plus ipilimumab, and 63 (21%) patients with chemotherapy.",
+        "location": "Safety"
+      }
+    },
+    {
+      "id": "oes-ni-stop",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Treatment-related discontinuation of any regimen component",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 19
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 21
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "The incidence of any‐grade treatment‐related adverse events leading to discontinuation of any drug in the regimen occurred in 107 (35%) patients with nivolumab plus chemotherapy, 60 (19%) patients with nivolumab plus ipilimumab, and 63 (21%) patients with chemotherapy.",
+        "location": "Safety"
+      }
+    },
+    {
+      "id": "oes-nc-ae-mid",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 49
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 36
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Safety, Table 3",
+        "text": "Any‐grade treatment‐related adverse events were reported in 297 (96%) of 310 patients treated with nivolumab plus chemotherapy (Grade 3–4, 151 patients [49%], no Grade 5 events), 256 (80%) of 322 patients treated with nivolumab plus ipilimumab (Grade 3–4, 105 patients [33%], two Grade 5 events), and 275 (91%) of 304 patients treated with chemotherapy (Grade 3–4, 110 patients [36%], one Grade 5 event)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "supersedes": "oes-nc-ae-initial"
+    },
+    {
+      "id": "oes-ni-ae-mid",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 33
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 36
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Safety, Table 3",
+        "text": "Any‐grade treatment‐related adverse events were reported in 297 (96%) of 310 patients treated with nivolumab plus chemotherapy (Grade 3–4, 151 patients [49%], no Grade 5 events), 256 (80%) of 322 patients treated with nivolumab plus ipilimumab (Grade 3–4, 105 patients [33%], two Grade 5 events), and 275 (91%) of 304 patients treated with chemotherapy (Grade 3–4, 110 patients [36%], one Grade 5 event)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "supersedes": "oes-ni-ae-initial",
+      "sourceConflict": {
+        "text": "Among all treated patients (n = 936), Grade 3-4 treatment-related adverse events were reported in 151 (49%, nivolumab plus chemotherapy), 105 (32%, nivolumab plus ipilimumab), and 110 (36%, chemotherapy) patients.",
+        "location": "Abstract",
+        "note": "The abstract reports 32% with nivolumab plus ipilimumab. The safety section reports 33% for the same count."
+      }
+    }
+  ],
+  "42575473": [
+    {
+      "id": "oes-nc-pos",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the 5-year minimum follow-up, OS improvement continued to be observed with nivolumab plus chemotherapy versus chemotherapy [hazard ratio (HR) 0.62, 95% confidence interval (CI) 0.48-0.79] and nivolumab plus ipilimumab versus chemotherapy (HR 0.62, 95% CI 0.48-0.80) in patients with tumor cell PD-L1 ≥1%. OS benefit was also observed in all randomly assigned patients (HR 0.77, 95% CI 0.65-0.92 for both nivolumab plus chemotherapy and nivolumab plus ipilimumab versus chemotherapy)."
+      },
+      "supersedes": "oes-nc-pos-mid",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "oes-nc-all",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the 5-year minimum follow-up, OS improvement continued to be observed with nivolumab plus chemotherapy versus chemotherapy [hazard ratio (HR) 0.62, 95% confidence interval (CI) 0.48-0.79] and nivolumab plus ipilimumab versus chemotherapy (HR 0.62, 95% CI 0.48-0.80) in patients with tumor cell PD-L1 ≥1%. OS benefit was also observed in all randomly assigned patients (HR 0.77, 95% CI 0.65-0.92 for both nivolumab plus chemotherapy and nivolumab plus ipilimumab versus chemotherapy)."
+      },
+      "supersedes": "oes-nc-all-mid",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "oes-ni-pos",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the 5-year minimum follow-up, OS improvement continued to be observed with nivolumab plus chemotherapy versus chemotherapy [hazard ratio (HR) 0.62, 95% confidence interval (CI) 0.48-0.79] and nivolumab plus ipilimumab versus chemotherapy (HR 0.62, 95% CI 0.48-0.80) in patients with tumor cell PD-L1 ≥1%. OS benefit was also observed in all randomly assigned patients (HR 0.77, 95% CI 0.65-0.92 for both nivolumab plus chemotherapy and nivolumab plus ipilimumab versus chemotherapy)."
+      },
+      "supersedes": "oes-ni-pos-mid",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "oes-ni-all",
+      "cohort": "oes-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 648, untreated advanced squamous cell carcinoma across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the 5-year minimum follow-up, OS improvement continued to be observed with nivolumab plus chemotherapy versus chemotherapy [hazard ratio (HR) 0.62, 95% confidence interval (CI) 0.48-0.79] and nivolumab plus ipilimumab versus chemotherapy (HR 0.62, 95% CI 0.48-0.80) in patients with tumor cell PD-L1 ≥1%. OS benefit was also observed in all randomly assigned patients (HR 0.77, 95% CI 0.65-0.92 for both nivolumab plus chemotherapy and nivolumab plus ipilimumab versus chemotherapy)."
+      },
+      "supersedes": "oes-ni-all-mid",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "oes-nc-pfs",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "PFS benefit was observed with nivolumab plus chemotherapy versus chemotherapy in the tumor cell PD-L1 ≥1% (HR 0.67, 95% CI 0.51-0.88) population but not with nivolumab plus ipilimumab versus chemotherapy (HR 1.03, 95% CI 0.78-1.35)."
+      },
+      "supersedes": "oes-nc-pfs-mid",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "context": {
+        "text": "At the 5-year minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-ni-pfs",
+      "cohort": "oes-cm-pos",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 1.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.35
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "PFS benefit was observed with nivolumab plus chemotherapy versus chemotherapy in the tumor cell PD-L1 ≥1% (HR 0.67, 95% CI 0.51-0.88) population but not with nivolumab plus ipilimumab versus chemotherapy (HR 1.03, 95% CI 0.78-1.35)."
+      },
+      "supersedes": "oes-ni-pfs-mid",
+      "subgroup": {
+        "definition": "CheckMate 648, tumour-cell PD-L1 expression of at least one percent across three arms",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "context": {
+        "text": "At the 5-year minimum follow-up,"
+      }
+    },
+    {
+      "id": "oes-nc-ae",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 49
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 37
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Among all treated patients, grade 3-4 treatment-related adverse events were observed in 49% of patients in the nivolumab plus chemotherapy group, 33% in the nivolumab plus ipilimumab group, and 37% in the chemotherapy group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "supersedes": "oes-nc-ae-mid"
+    },
+    {
+      "id": "oes-ni-ae",
+      "cohort": "oes-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 648, treated participants across three arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 33
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 37
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Among all treated patients, grade 3-4 treatment-related adverse events were observed in 49% of patients in the nivolumab plus chemotherapy group, 33% in the nivolumab plus ipilimumab group, and 37% in the chemotherapy group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "supersedes": "oes-ni-ae-mid"
+    }
+  ],
+  "37080222": [
+    {
+      "id": "oes-rat-initial",
+      "cohort": "oes-rat",
+      "endpoint": "Overall survival",
+      "population": "RATIONALE-306, untreated advanced or metastatic squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival in the tislelizumab group was 17·2 months (95% CI 15·8-20·1) and in the placebo group was 10·6 months (9·3-12·1; stratified hazard ratio 0·66 [95% CI 0·54-0·80]; one-sided p<0·0001)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "maturity": {
+        "final": false,
+        "note": "The interim analysis crossed the superiority boundary and became the primary analysis."
+      }
+    },
+    {
+      "id": "oes-rat-neut",
+      "cohort": "oes-rat-safety",
+      "endpoint": "Grade 3 or 4 treatment-related decrease in neutrophil count",
+      "population": "RATIONALE-306, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tislelizumab plus chemotherapy",
+          "percent": 31
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 33
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3 or 4 treatment-related treatment-emergent adverse events were decreased neutrophil count (99 [31%] in the tislelizumab group vs 105 [33%] in the placebo group)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "42834033": [
+    {
+      "id": "oes-rat-os",
+      "cohort": "oes-rat",
+      "endpoint": "Overall survival",
+      "population": "RATIONALE-306, untreated advanced or metastatic squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.83
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "After the longer follow-up, improvement in OS was maintained with tislelizumab plus chemotherapy versus placebo plus chemotherapy in the ITT population, with median OS 17.2 months (95% CI, 15.8–20.1) versus 10.6 months (95% CI, 9.3–12.0) respectively (stratified HR, 0.70; 95% CI, 0.59–0.83; one-sided nominal P value < 0.0001) (Fig. 1a).",
+        "location": "Results, overall survival, Figure 1a"
+      },
+      "supersedes": "oes-rat-initial",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Nominal stratified log-rank"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 36,
+        "unit": "months"
+      },
+      "context": {
+        "text": "Exploratory long-term efficacy, safety, and quality of life (QoL) analyses after 36.0 months' minimum follow-up are reported here."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Tislelizumab plus chemotherapy improves OS versus placebo plus chemotherapy in all patients (17.2 versus 10.6 months; hazard ratio, 0.70; 95% confidence interval, 0.59-0.80).",
+        "note": "The abstract gives a different upper confidence limit. The estimate here uses the stratified analysis in the Results section."
+      }
+    },
+    {
+      "id": "oes-rat-pfs",
+      "cohort": "oes-rat",
+      "endpoint": "Progression-free survival",
+      "population": "RATIONALE-306, untreated advanced or metastatic squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.72
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "Median investigator-assessed PFS with tislelizumab plus chemotherapy versus placebo plus chemotherapy was 7.3 months (95% CI, 6.9–8.3) versus 5.6 months (95% CI, 4.9–6.0), respectively (HR, 0.60; 95% CI, 0.50–0.72; one-sided nominal P value < 0.0001).",
+        "location": "Results, investigator-assessed progression-free survival"
+      },
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Nominal stratified log-rank"
+      }
+    },
+    {
+      "id": "oes-rat-ae",
+      "cohort": "oes-rat-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "RATIONALE-306, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tislelizumab plus chemotherapy",
+          "percent": 67,
+          "numerator": 217,
+          "denominator": 324
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 64.5,
+          "numerator": 207,
+          "denominator": 321
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Grade ≥3 TRAEs were reported in 67.0% (217/324) of patients in the tislelizumab plus chemotherapy arm and 64.5% (207/321) in the placebo plus chemotherapy arm",
+        "location": "Safety"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "oes-rat-stop",
+      "cohort": "oes-rat-safety",
+      "endpoint": "Discontinuation of tislelizumab or placebo due to treatment-emergent events",
+      "population": "RATIONALE-306, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tislelizumab plus chemotherapy",
+          "percent": 13.3,
+          "numerator": 43,
+          "denominator": 324
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 6.5,
+          "numerator": 21,
+          "denominator": 321
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Discontinuation of study treatment (tislelizumab/placebo) due to TEAEs was reported in 13.3% (43/324) versus 6.5% (21/321) of patients in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm.",
+        "location": "Safety"
+      }
+    }
+  ],
+  "42659894": [
+    {
+      "id": "oes-rat-tap-os",
+      "cohort": "oes-rat-tap",
+      "endpoint": "Overall survival",
+      "population": "RATIONALE-306, post hoc subgroup with PD-L1 tumour area positivity of at least five percent",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.78
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "At a minimum follow-up of 45.2 months, tislelizumab plus chemotherapy improved OS in patients with PD-L1 TAP score ≥5%, with a median OS of 19.1 months (95% CI 16.1-24.1) compared with 10.0 months (95% CI 8.6-11.9) with placebo plus chemotherapy (HR 0.61, 95% CI 0.48-0.78; Figure 2A).",
+        "location": "Results, Overall survival"
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "RATIONALE-306, post hoc subgroup with PD-L1 tumour area positivity of at least five percent",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 45.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-rat-tap-pfs",
+      "cohort": "oes-rat-tap",
+      "endpoint": "Progression-free survival",
+      "population": "RATIONALE-306, post hoc subgroup with PD-L1 tumour area positivity of at least five percent",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.65
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "At a minimum follow-up of 45.2 months, treatment with tislelizumab plus chemotherapy improved PFS compared with placebo plus chemotherapy in patients with PD-L1 TAP score ≥5%, with a median of 8.2 months (95% CI 7.0-9.8) versus 5.5 months (95% CI 4.3-6.4), respectively (HR 0.50, 95% CI 0.39-0.65; Figure 3).",
+        "location": "Results, Progression-free survival"
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "RATIONALE-306, post hoc subgroup with PD-L1 tumour area positivity of at least five percent",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 45.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "oes-rat-tap-ae",
+      "cohort": "oes-rat-tap-safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "RATIONALE-306, treated participants with tumour area positivity of at least five percent",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tislelizumab plus chemotherapy",
+          "percent": 70.2
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 66.5
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Among patients with PD-L1 TAP score ≥5%, treatment-related adverse events (TRAEs) of any grade were reported by 97.7% of those receiving tislelizumab plus chemotherapy and 98.4% of those treated with placebo plus chemotherapy. Grade ≥3 TRAEs occurred in 70.2% and 66.5% of patients, respectively (Table 1)",
+        "location": "Safety, Table 1"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ]
+}

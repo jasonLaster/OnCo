@@ -60,6 +60,9 @@ export const ENDPOINTS = [
   "complete-response", "objective-response",
   // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
   "time-to-treatment",
+  // Breast-only relapse excludes regional failure. Preserve the direction of recurrence-free estimates.
+  "ipsilateral-breast-tumour-recurrence", "locoregional-recurrence", "locoregional-recurrence-free",
+  "late-normal-tissue-effect", "cardiac-event", "reconstruction-complication", "quality-of-life",
   // Myeloma response depth and measurable residual disease have different denominators and criteria.
   "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
 ] as const;

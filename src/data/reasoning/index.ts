@@ -7,6 +7,7 @@ import {
   ArgumentGraph, cancerParentsFrom, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
+import { breastRadiotherapy } from "./breast-radiotherapy";
 import { breastSurgery } from "./breast-surgery";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
@@ -47,6 +48,7 @@ export const namedSlices = [
   ["colon-adjuvant", { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) }],
   ["rectal-neoadjuvant", rectalNeoadjuvant],
   ["breast-surgery", breastSurgery],
+  ["breast-radiotherapy", breastRadiotherapy],
   ["bcc-treatment", bccTreatment],
   ["prostate-localised", prostateLocalised],
   ["metastatic-prostate", metastaticProstate],

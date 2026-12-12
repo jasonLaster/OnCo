@@ -1,0 +1,933 @@
+{
+ "hub": "serrated-polyposis-syndrome",
+ "orpha": "157798",
+ "slug": "serrated-polyposis-syndrome",
+ "name": "Serrated polyposis syndrome",
+ "synonyms": [
+  "Hyperplastic polyposis syndrome"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:157798",
+   "url": "https://www.orpha.net/en/disease/detail/157798",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Carballal 2022: Serrated polyposis syndrome; epidemiology and management",
+   "url": "https://doi.org/10.1016/j.bpg.2022.101791",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Fousekis 2021: Diagnosis, epidemiology and management of serrated polyposis syndrome: a comprehensive review of the literature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34306326/",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Knabe 2014: Endoscopic management for patients with serrated polyposis syndrome is feasible and effective: a prospective observational study at a tertiary centre",
+   "url": "https://doi.org/10.1055/s-0034-1366039",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Rex 2026: Serrated Polyposis Syndrome: A Review and Consensus Statement by the US Multi-Society Task Force on Colorectal Cancer",
+   "url": "https://doi.org/10.14309/ajg.0000000000004081",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Li 2025: Overview of serrated polyposis syndrome from pathophysiology, diagnosis, and management",
+   "url": "https://doi.org/10.5306/wjco.v16.i4.103343",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Muller 2022: Risk of Colorectal Cancer in Serrated Polyposis Syndrome: A Systematic Review and Meta-analysis",
+   "url": "https://doi.org/10.1016/j.cgh.2021.05.057",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Stanich 2019: Hereditary or Not? Understanding Serrated Polyposis Syndrome",
+   "url": "https://doi.org/10.1007/s11938-019-00256-z",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Hori 2025: Two duodenal sessile serrated lesions in a patient with serrated polyposis syndrome: case report and review of the literature",
+   "url": "https://doi.org/10.1007/s12328-025-02165-4",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "IJspeert 2017: Clinical risk factors of colorectal cancer in patients with serrated polyposis syndrome: a multicentre cohort analysis",
+   "url": "https://doi.org/10.1136/gutjnl-2015-310630",
+   "kind": "study"
+  },
+  "S16": {
+   "label": "Bleijenberg 2020: Personalised surveillance for serrated polyposis syndrome: results from a prospective 5-year international cohort study",
+   "url": "https://doi.org/10.1136/gutjnl-2018-318134",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Vemulapalli 2012: Failure to recognize serrated polyposis syndrome in a cohort with large sessile colorectal polyps",
+   "url": "https://doi.org/10.1016/j.gie.2012.01.033",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Boparai 2011: Increased polyp detection using narrow band imaging compared with high resolution endoscopy in patients with hyperplastic polyposis syndrome",
+   "url": "https://doi.org/10.1055/s-0030-1256447",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Hazewinkel 2015: Narrow-band imaging for the detection of polyps in patients with serrated polyposis syndrome: a multicenter, randomized, back-to-back trial",
+   "url": "https://doi.org/10.1016/j.gie.2014.06.043",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Hazewinkel 2015: Yield of screening colonoscopy in first-degree relatives of patients with serrated polyposis syndrome",
+   "url": "https://doi.org/10.1097/mcg.0000000000000103",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Riu 2020: Narrow-band imaging and high-definition white-light endoscopy in patients with serrated lesions not fulfilling criteria for serrated polyposis syndrome: a randomized controlled trial with tandem colonoscopy",
+   "url": "https://doi.org/10.1186/s12876-020-01257-4",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Rivero-Sánchez 2019: Endocuff-assisted colonoscopy for surveillance of serrated polyposis syndrome: a multicenter randomized controlled trial",
+   "url": "https://doi.org/10.1055/a-0925-4956",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "López-Vicente 2019: Panchromoendoscopy Increases Detection of Polyps in Patients With Serrated Polyposis Syndrome",
+   "url": "https://doi.org/10.1016/j.cgh.2018.10.029",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Bleijenberg 2019: Low Incidence of Advanced Neoplasia in Serrated Polyposis Syndrome After (Sub)total Colectomy: Results of a 5-Year International Prospective Cohort Study",
+   "url": "https://doi.org/10.14309/ajg.0000000000000339",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "López-Vicente 2026: Endoscopic Surveillance in Serrated Polyposis Syndrome, Two or Three-Year Intervals: A Non-inferiority Randomized Trial",
+   "url": "https://doi.org/10.1007/s10620-026-09843-4",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Shimohara 2026: Increased Extracolonic Cancer Incidence and Mortality in Patients with Serrated Polyposis Syndrome with a History of Colorectal Cancer: A Comparative Cohort Study",
+   "url": "https://doi.org/10.1159/000552448",
+   "kind": "study"
+  }
+ },
+ "tldr": {
+  "text": "Serrated polyposis syndrome is a condition where many 'serrated' polyps (small growths) form in the large bowel. It raises the chance of bowel cancer. Regular colonoscopy (a camera test of the bowel) to find and remove polyps is the main care.",
+  "evidence": [
+   {
+    "src": "S8",
+    "quote": "Serrated polyposis syndrome (SPS) is a rare disease characterized by the development of multiple serrated polyps in the colon and rectum[]. The polyps are associated with an increased risk of colorectal cancer (CRC)."
+   },
+   {
+    "src": "S5",
+    "quote": "Meticulous inspection, clearing of the colon and frequent surveillance colonoscopy is recommended to decrease incident CRC."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Serrated polyposis syndrome (SPS) is defined by multiple serrated polyps (hyperplastic polyps, sessile serrated lesions and traditional serrated adenomas) throughout the colon and/or rectum. A US Multi-Society Task Force consensus calls it the most common polyposis syndrome, yet it often goes unrecognised.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "characterized by the occurrence of multiple serrated polyps (hyperplastic polyps, sessile serrated lesions and traditional serrated adenomas) throughout the colon and/or rectum"
+    },
+    {
+     "src": "S5",
+     "quote": "Serrated polyposis syndrome (SPS) is the most common polyposis syndrome, yet SPS often goes unrecognized."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis uses the 2019 WHO clinical criteria: 5 or more serrated polyps proximal to the rectum with at least 2 of them 10 mm or larger, or 20 or more serrated polyps of any size with at least 5 proximal to the rectum.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The diagnostic criteria was updated by World Health Organization in 2019 as: (1) 5 or more serrated polyps proximal to the rectum with at least 2 of them ≥ 10 mm; or (2) 20 or more serrated polyps of any size with at least 5 Located proximal to the rectum[]."
+    }
+   ]
+  },
+  {
+   "text": "A meta-analysis of thirty-six studies (2788 patients) found an overall CRC risk of 19.9%, highest at diagnosis (14.7%), and 2.8% during surveillance (7 cases per 1000 person-years).",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Thirty-six studies including 2788 patients with SPS were included in the analysis. Overall risk of CRC in SPS was 19.9% (95% confidence interval [CI], 15.3%-24.5%). CRC risk at the time of diagnosis was 14.7% (95% CI, 11.4%-18.8%), while risk during surveillance was 2.8% (95% CI, 1.8%-4.4%), or 7 cases per 1000 person-years."
+    }
+   ]
+  },
+  {
+   "text": "Management is careful inspection and clearing of the colon followed by frequent surveillance colonoscopy; surgery is for cancer or polyp burden not manageable endoscopically by experts. Germline testing is reserved for those meeting criteria for a known hereditary syndrome, and first-degree relatives should have colonoscopic screening.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Meticulous inspection, clearing of the colon and frequent surveillance colonoscopy is recommended to decrease incident CRC."
+    },
+    {
+     "src": "S5",
+     "quote": "Colorectal surgery is indicated for individuals diagnosed with cancer or whose polyp burden cannot be managed endoscopically by expert endoscopists. There is no common germline pathogenic variant associated with SPS. Germline genetic testing is indicated only in individuals who meet criteria for a known hereditary syndrome in the appropriate clinical setting. First-degree relatives of patients with SPS are at heightened risk of CRC and should undergo colonoscopic screening."
+    }
+   ]
+  },
+  {
+   "text": "In a 434-patient cohort, serrated polyps with dysplasia, advanced adenomas and combined WHO criteria 1 and 3 were associated with CRC, while a smoking history was inversely associated.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In total, 434 patients with SPS were included for analysis; 127 (29.3%) were diagnosed with CRC. In a per-patient analysis ≥1 serrated polyp (SP) with dysplasia (OR 2.07; 95% CI 1.28 to 3.33), ≥1 advanced adenoma (OR 2.30; 95% CI 1.47 to 3.67) and the fulfilment of both WHO criteria 1 and 3 (OR 1.60; 95% CI 1.04 to 2.51) were associated with CRC, while a history of smoking was inversely associated with CRC (OR 0.36; 95% CI 0.23 to 0.56)."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Across thirty-six studies of 2788 people with the condition, the overall chance of bowel cancer was 19.9%. The chance was highest around the time of diagnosis.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Thirty-six studies including 2788 patients with SPS were included in the analysis. Overall risk of CRC in SPS was 19.9% (95% confidence interval [CI], 15.3%-24.5%)."
+    },
+    {
+     "src": "S9",
+     "quote": "patients with SPS have an elevated risk of CRC, which is highest at the time of diagnosis"
+    }
+   ],
+   "value": "19.9%"
+  },
+  {
+   "text": "About 0.02% to 0.1% of people in the general population are thought to have it, though figures vary with screening practices.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The prevalence of SPS in the general population is about 0.02% to 0.1%. However, the figures can vary based on the population's demographics, screening practices, and genetic testing availability."
+    }
+   ],
+   "value": "0.02% to 0.1%"
+  },
+  {
+   "text": "Fewer than 3% of cases are explained by a known gene change; RNF43 is the only confirmed gene.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "less than 3% of serrated polyposis syndrome cases are explained by identifiable germline mutations, with mutations in RNF43 being the only currently validated genetic cause."
+    }
+   ],
+   "value": "Under 3%"
+  },
+  {
+   "text": "It usually appears in adults and older people.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult, Elderly."
+    }
+   ],
+   "value": "Adults"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "Serrated polyps are a type of growth in the bowel lining. They are now known to be the starting point for about one-third of bowel cancers.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Serrated colorectal polyps, long considered innocent, are currently recognized as the precursors to one-third of all colorectal cancers (CRC)."
+    }
+   ]
+  },
+  {
+   "text": "In most people the cause is not known. Smoking and other environmental factors, and changes in how genes are switched on and off, have been linked to it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Both epigenetic and environmental factors, especially smoking, have been related to this syndrome, but the etiology of SPS remains uncertain"
+    }
+   ]
+  },
+  {
+   "text": "Changes inside the polyp cells, such as in the BRAF gene, help the polyps grow and can push them towards cancer.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "SPS is significantly influenced by mutations in key genetic drivers such as BRAF, CpG island methylation, and microsatellite instability (MSI). These factors contribute to the development of serrated polyps and their progression to colorectal malignancies"
+    }
+   ]
+  },
+  {
+   "text": "Many polyps form, especially in the upper part of the large bowel (the part furthest from the bottom).",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The common clinical manifestation of SPS is the presence of multiple serrated polyps in the colon, particularly in the proximal colon."
+    }
+   ]
+  },
+  {
+   "text": "Many people have no symptoms for a long time. Later signs can include changes in bowel habits, bleeding from the bottom, or tummy discomfort.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "many SPS patients are asymptomatic before symptoms of advanced stage occurring such as changes in bowel habits, rectal bleeding, or abdominal discomfort."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "The condition usually starts in adult life, and people often have no symptoms until later stages.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult, Elderly."
+    },
+    {
+     "src": "S8",
+     "quote": "patients often remain asymptomatic until advanced stages[]"
+    }
+   ],
+   "age": "Adults",
+   "title": "Adulthood"
+  },
+  {
+   "text": "The chance of finding cancer is highest at diagnosis. In a trial of 131 people, more serious polyps were more likely in the first 3 years after diagnosis.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "patients with SPS have an elevated risk of CRC, which is highest at the time of diagnosis"
+    },
+    {
+     "src": "S25",
+     "quote": "A total of 131 patients with serrated polyposis syndrome were included"
+    },
+    {
+     "src": "S25",
+     "quote": "Time since serrated polyposis syndrome diagnosis ≤ 3 years was associated with advanced neoplasia"
+    }
+   ],
+   "age": "Around and after diagnosis",
+   "title": "The first years after diagnosis"
+  },
+  {
+   "text": "It also affects older people, and check-ups continue over time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult, Elderly."
+    },
+    {
+     "src": "S3",
+     "quote": "The management of SPS requires surveillance at regular intervals and removal of large serrated polyps."
+    }
+   ],
+   "age": "Older adults",
+   "title": "Older age"
+  }
+ ],
+ "body": [
+  {
+   "text": "Many polyps in the large bowel are very common in this condition. One type, called sessile serrated lesions, is seen as a step on the way to cancer.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Colorectal polyposis: Very frequent (99-80%)."
+    },
+    {
+     "src": "S8",
+     "quote": "Particularly, SSLs are highly malignant and regarded as CRC precursor[]."
+    }
+   ],
+   "part": "Large bowel",
+   "name": "Many serrated polyps"
+  },
+  {
+   "text": "Many people also have adenomas, another type of polyp.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Adenomatous colonic polyposis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Large bowel",
+   "name": "Other polyp types"
+  },
+  {
+   "text": "A small pouch in the stomach wall is listed as frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Gastric diverticulum: Frequent (79-30%)."
+    }
+   ],
+   "part": "Stomach",
+   "name": "Gastric diverticulum"
+  },
+  {
+   "text": "One case report described a man with serrated lesions in the first part of the small bowel. It is not known whether this is linked to the syndrome.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A 58-year-old man with SPS underwent a routine colonoscopy. When he underwent esophagogastroduodenoscopy for screening, two 4-mm white flat-elevated lesions in the second portion of the duodenum were found."
+    },
+    {
+     "src": "S12",
+     "quote": "The grade and molecular abnormalities of duodenal SSLs are currently unknown, as is the relationship between SPS and duodenal SSL."
+    }
+   ],
+   "part": "Small bowel (duodenum)",
+   "name": "Duodenal serrated lesions"
+  },
+  {
+   "text": "Cancers outside the bowel, such as melanoma or breast cancer, are listed as very rare. A small study of 55 people found new cancers outside the bowel more often in those who had already had bowel cancer.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Melanoma: Very rare (<4-1%). Bladder carcinoma: Very rare (<4-1%). Breast carcinoma: Very rare (<4-1%)."
+    },
+    {
+     "src": "S26",
+     "quote": "Of the 70 patients diagnosed with SPS between 2009 and 2023, 55 with a 1-year follow-up were included in this single-center retrospective cohort study."
+    },
+    {
+     "src": "S26",
+     "quote": "The incidence of new extracolonic cancers during follow-up after the diagnosis of SPS was significantly higher in the CRC (+) group (25%; 4/16) than in the CRC (-) group (3%; 1/39) (p = 0.012)."
+    }
+   ],
+   "part": "Other organs",
+   "name": "Other cancers"
+  }
+ ],
+ "checks": [
+  {
+   "text": "After the bowel has been cleared of polyps, regular colonoscopies are recommended. How often depends on how many polyps there are and the cancer risk.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Meticulous inspection, clearing of the colon and frequent surveillance colonoscopy is recommended to decrease incident CRC."
+    },
+    {
+     "src": "S8",
+     "quote": "The surveillance of SPS is regular colonoscopy for every 1-2 years depending on the polyp burden and associated cancer risk"
+    }
+   ],
+   "organ": "Large bowel",
+   "test": "Colonoscopy to clear polyps, then surveillance colonoscopy",
+   "who": "People with the condition",
+   "start": "At diagnosis",
+   "repeat": "every 1-2 years depending on the polyp burden"
+  },
+  {
+   "text": "Close relatives have a higher chance of bowel cancer and should have colonoscopy screening.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "First-degree relatives of patients with SPS are at heightened risk of CRC and should undergo colonoscopic screening."
+    }
+   ],
+   "organ": "Large bowel",
+   "test": "Screening colonoscopy",
+   "who": "First-degree relatives",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "It is found by colonoscopy, with the removed polyps looked at under a microscope.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Colonoscopy is the cornerstone of diagnosis, with histological analysis as the ‘gold standard’."
+    }
+   ]
+  },
+  {
+   "text": "Doctors count the polyps over a lifetime and note their size and position, using World Health Organization criteria: 5 or more serrated polyps above the rectum with at least 2 of 10 mm or larger, or 20 or more serrated polyps of any size with at least 5 above the rectum.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "SPS diagnosis is based on clinical criteria established by the World Health Organization and includes the size, cumulative lifetime number, and location of serrated polyps throughout the colon."
+    },
+    {
+     "src": "S8",
+     "quote": "(1) 5 or more serrated polyps proximal to the rectum with at least 2 of them ≥ 10 mm; or (2) 20 or more serrated polyps of any size with at least 5 Located proximal to the rectum[]."
+    }
+   ]
+  },
+  {
+   "text": "It is often missed. In one study of 529 people with large polyps, 20 had the syndrome, but only 1 was suspected by the doctor who referred them. Polyps were missed, or the criteria were not applied.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Of the 529 patients, 20 (4%) met the WHO criteria for SPS. Only 1 of these cases was suspected by a referring physician."
+    },
+    {
+     "src": "S3",
+     "quote": "SPS is frequently unrecognized, due to application failure of the WHO criteria regarding diagnosis and/or missed serrated polyps during endoscopy."
+    }
+   ]
+  },
+  {
+   "text": "A sooner repeat colonoscopy can find polyps that were missed, and this can change the diagnosis. In a small study of 41 people with some serrated polyps, 9 were later found to have the syndrome.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "We included 41 patients."
+    },
+    {
+     "src": "S21",
+     "quote": "Follow-up colonoscopy in nine patients (22%) allowed them to be reclassified as having SPS."
+    },
+    {
+     "src": "S21",
+     "quote": "A shorter surveillance colonoscopy interval increases the detection of missed serrated polyps"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Some people have serrated polyps but not enough to meet the criteria. A sooner follow-up colonoscopy can find polyps that were missed, and could change the diagnosis in about one in five of them.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "A shorter surveillance colonoscopy interval increases the detection of missed serrated polyps and could change the diagnosis of SPS in approximately one in every five patients."
+    }
+   ],
+   "name": "Serrated polyps that do not yet meet the criteria"
+  },
+  {
+   "text": "If someone also has many adenomas or a worrying family history, genetic counselling and testing are recommended to look for another inherited syndrome.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Referral for genetic counseling and testing is recommended for individuals with serrated polyposis syndrome and a personal history of coexisting adenomatous polyposis or with a concerning family history"
+    }
+   ],
+   "name": "Other inherited polyp syndromes"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Recommended by a US consensus. In a small study of 28 people, the bowel was fully cleared in 27, and no new cancer was found during about 21.5 months of follow-up on average.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Meticulous inspection, clearing of the colon and frequent surveillance colonoscopy is recommended to decrease incident CRC."
+    },
+    {
+     "src": "S4",
+     "quote": "Altogether 100 colonoscopies were carried out in 28 patients, with endoscopic resection of 436 lesions. Total clearance was accomplished in 27 patients (96.0 %)"
+    },
+    {
+     "src": "S4",
+     "quote": "The mean follow-up period was 21.5 months (range 2 - 39 months). No interval carcinoma was detected during the surveillance."
+    },
+    {
+     "src": "S9",
+     "quote": "risk during surveillance was 2.8% (95% CI, 1.8%-4.4%)"
+    }
+   ],
+   "name": "Clearing polyps by colonoscopy, then surveillance",
+   "use": "Removing polyps to lower bowel cancer risk",
+   "watch": "Some risk remains: across studies, 2.8% of people developed bowel cancer during surveillance.",
+   "standing": "In use"
+  },
+  {
+   "text": "A wire loop is used without heat to cut off polyps. It is the most common way to remove large serrated polyps.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Cold snare polypectomy is most commonly used for resecting large serrated polyps (particularly for ≥ 1 cm), while minimizing the complication risk such as perforation or bleeding[]."
+    }
+   ],
+   "name": "Cold snare polypectomy",
+   "use": "Removing larger serrated polyps",
+   "watch": "Complications such as a tear in the bowel or bleeding, which this method aims to reduce.",
+   "standing": "In use"
+  },
+  {
+   "text": "These techniques lift and remove larger polyps through the scope. Submucosal dissection takes the polyp out in one piece, which reduces regrowth.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Endoscopic submucosal dissection (ESD) and Endoscopic Mucosal Resection provide effective removal of larger or sessile polyps, with ESD allowing for en bloc resection, reducing recurrence."
+    },
+    {
+     "src": "S3",
+     "quote": "Endoscopic resection suitability and technique depends on lesion size and the endoscopist's experience."
+    }
+   ],
+   "name": "Endoscopic mucosal resection and endoscopic submucosal dissection",
+   "use": "Removing larger or flat polyps",
+   "watch": "Whether a polyp can be removed this way depends on its size and the doctor's experience.",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing most of the large bowel. In a study of forty-eight people followed for about 4.7 years, none developed bowel cancer afterwards.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Colorectal surgery is indicated for individuals diagnosed with cancer or whose polyp burden cannot be managed endoscopically by expert endoscopists."
+    },
+    {
+     "src": "S24",
+     "quote": "Forty-eight patients (mean age 61 [±7.8]; 52% men) were included and followed up for a median of 4.7 years (interquartile range 4.7-5.1). None of the patients developed CRC during follow-up. Five patients developed AN"
+    },
+    {
+     "src": "S24",
+     "quote": "Advanced neoplasms are mainly detected at the first endoscopy after (sub)total colectomy."
+    }
+   ],
+   "name": "Bowel surgery (colectomy)",
+   "use": "For cancer, or when there are too many polyps to manage by colonoscopy",
+   "watch": "Check-ups are still needed: five of them developed serious polyps, mainly found at the first check after surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "Chromoendoscopy means using a dye, such as indigo carmine, during a colonoscopy. In a trial of 86 people with serrated polyposis syndrome, adding the dye found more polyps, mostly small serrated ones. The trial's authors said it should be considered standard care for people with the condition.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Patients with SPS (n = 86 patients) underwent tandem high-definition (HD) colonoscopies"
+    },
+    {
+     "src": "S23",
+     "quote": "HD-WLE followed by 0.4% indigo carmine panchromoendoscopy"
+    },
+    {
+     "src": "S23",
+     "quote": "we found that panchromoendoscopy increases detection of polyps (mostly of small serrated lesions) and should be considered the standard of care in patients with SPS. Studies are needed to determine the effects of this strategy on the incidence of advanced neoplasia during long-term follow-up evaluation."
+    }
+   ],
+   "name": "Chromoendoscopy (dye during colonoscopy)",
+   "use": "Finding more polyps",
+   "watch": "Its long-term effect on serious polyps is not yet known.",
+   "standing": "In use"
+  },
+  {
+   "text": "A special light on the scope. In a small study of 22 people it missed fewer polyps, but a later study of 52 people found no clear benefit.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "In 22 patients with HPS, 209 polyps were detected"
+    },
+    {
+     "src": "S18",
+     "quote": "NBI significantly reduces polyp miss rates in HPS patients."
+    },
+    {
+     "src": "S19",
+     "quote": "A total of 52 patients with SPS undergoing surveillance colonoscopy."
+    },
+    {
+     "src": "S19",
+     "quote": "The results of our study suggest that NBI does not reduce polyp miss rates in patients with SPS compared with HR-WLE."
+    }
+   ],
+   "name": "Narrow-band imaging",
+   "use": "Finding more polyps",
+   "watch": "Results differ between studies, and both were small.",
+   "standing": "In use"
+  },
+  {
+   "text": "A cap fitted to the scope. In a trial of 122 people it did not clearly find more serrated polyps.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "122 patients (standard colonoscopy n = 60; Endocuff-assisted colonoscopy n = 62; 59 % men; mean age 60.6 (standard deviation [SD] 7.5) were included at 4 centers."
+    },
+    {
+     "src": "S22",
+     "quote": "Use of Endocuff-assisted colonoscopy did not significantly increase the number of serrated lesion detected per patient during surveillance of SPS."
+    }
+   ],
+   "name": "Endocuff-assisted colonoscopy",
+   "use": "Finding more polyps",
+   "watch": "No clear benefit was shown.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a study of 271 people, setting 1- or 2-year gaps based on polyp numbers reduced colonoscopies. A trial of 131 people comparing 2-year and 3-year gaps gave no clear answer.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Patients were surveilled using a protocol appointing either a 1-year or 2-year interval after each surveillance colonoscopy, based on polyp burden."
+    },
+    {
+     "src": "S16",
+     "quote": "We followed 271 SPS patients for a median of 3.6 years."
+    },
+    {
+     "src": "S16",
+     "quote": "Risk stratification substantially reduced colonoscopy burden while achieving CRC incidence similar to previous studies."
+    },
+    {
+     "src": "S25",
+     "quote": "A total of 131 patients with serrated polyposis syndrome were included"
+    },
+    {
+     "src": "S25",
+     "quote": "were randomized to surveillance at 2 or 3 years"
+    },
+    {
+     "src": "S25",
+     "quote": "extending colonoscopy surveillance to a three-year compared with a two-year interval yielded inconclusive evidence regarding non-inferiority for advanced neoplasia incidence."
+    }
+   ],
+   "name": "Longer gaps between colonoscopies",
+   "use": "Reducing the number of colonoscopies for lower-risk people",
+   "watch": "Whether 3-year gaps are safe enough is still unproven.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Usually no gene change is found. Fewer than 3% of cases are explained by a gene change, and the only confirmed gene is RNF43. How it runs in families is not known.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "less than 3% of serrated polyposis syndrome cases are explained by identifiable germline mutations, with mutations in RNF43 being the only currently validated genetic cause."
+    },
+    {
+     "src": "S20",
+     "quote": "Although inheritance patterns are unknown, FDRs of these patients have an increased risk for both colorectal cancer and SPS."
+    }
+   ],
+   "q": "Is it inherited?"
+  },
+  {
+   "text": "Yes, colonoscopy screening is advised. In a study of seventy-seven close relatives, 43% had at least one significant polyp, and eleven met one of the criteria for the syndrome. No cancer was found.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "First-degree relatives of patients with SPS are at heightened risk of CRC and should undergo colonoscopic screening."
+    },
+    {
+     "src": "S20",
+     "quote": "Seventy-seven FDRs underwent colonoscopy (median age 52 y; interquartile range, 41 to 60). Colorectal cancer was not diagnosed. One or more significant polyps were detected in 43% of FDRs."
+    },
+    {
+     "src": "S20",
+     "quote": "Eleven (14%) FDRs fulfilled SPS WHO-criterion 2"
+    }
+   ],
+   "q": "Should close relatives be checked?"
+  },
+  {
+   "text": "Guidance differs. A US consensus says testing is only for people who meet criteria for a known inherited syndrome. A review recommends it with a worrying family history or many adenomas, and says it can be considered for everyone.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Germline genetic testing is indicated only in individuals who meet criteria for a known hereditary syndrome in the appropriate clinical setting."
+    },
+    {
+     "src": "S10",
+     "quote": "Referral for genetic counseling and testing is recommended for individuals with serrated polyposis syndrome and a personal history of coexisting adenomatous polyposis or with a concerning family history and can be considered for all individuals with serrated polyposis syndrome."
+    }
+   ],
+   "q": "Do I need a genetic test?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Knowing about the higher cancer risk can cause long-lasting anxiety, fear and stress. Psychologists and social workers can help people cope with anxiety, stress and depression.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The heightened awareness of the elevated cancer risk can result in chronic anxiety, fear, and stress, as patients are constantly reminded of the possibility of malignancy."
+    },
+    {
+     "src": "S8",
+     "quote": "Psychologists and social workers are essential to help patients cope with the anxiety, stress, and depression."
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "If the condition starts to affect work or social life, occupational therapists can help people keep up their daily activities.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "occupational therapists can play a key role in supporting patients in maintaining their daily functioning, particularly if the emotional or physical toll of SPS begins to interfere with their ability to work or engage in social activities."
+    }
+   ],
+   "title": "Work and daily life"
+  },
+  {
+   "text": "Some people worry about passing it on when planning children. Genetic counselling can help with decisions.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "the fear of transmitting the syndrome to future generations often complicates reproductive planning."
+    },
+    {
+     "src": "S8",
+     "quote": "While genetic counseling and genetic testing can help provide clarity and enable informed decision-making, the emotional burden associated with these discussions should not be underestimated[]."
+    }
+   ],
+   "title": "Planning a family"
+  },
+  {
+   "text": "Many people find it hard to tell family about the diagnosis.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Another significant aspect of the psychosocial burden is the challenge patients face when discussing their diagnosis with loved ones[]."
+    }
+   ],
+   "title": "Talking to loved ones"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does narrow-band imaging help find more polyps?",
+   "a": {
+    "text": "A small study of 22 people found narrow band imaging missed fewer polyps (10% compared with 36%).",
+    "evidence": [
+     {
+      "src": "S18",
+      "quote": "Polyp miss rates of HRE and NBI were 36% and 10% (OR 0.21; 0.09-0.45)."
+     },
+     {
+      "src": "S18",
+      "quote": "In 22 patients with HPS, 209 polyps were detected"
+     }
+    ]
+   },
+   "b": {
+    "text": "A study of 52 people found no significant difference.",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "A total of 52 patients with SPS undergoing surveillance colonoscopy."
+     },
+     {
+      "src": "S19",
+      "quote": "Comparison of the overall polyp miss rates of HR-WLE and NBI showed no significant difference (P = .065)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Who should be offered genetic testing?",
+   "a": {
+    "text": "The newer US consensus says only people meeting criteria for a known inherited syndrome.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Germline genetic testing is indicated only in individuals who meet criteria for a known hereditary syndrome in the appropriate clinical setting."
+     }
+    ]
+   },
+   "b": {
+    "text": "An earlier review says it can be considered for everyone with the condition.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "can be considered for all individuals with serrated polyposis syndrome"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is it?",
+   "a": {
+    "text": "Some sources call it rare.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Serrated polyposis syndrome (SPS) is a rare disease"
+     }
+    ]
+   },
+   "b": {
+    "text": "Others say it is the most common polyposis syndrome.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Serrated polyposis syndrome (SPS) is the most common polyposis syndrome"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Which criteria did I meet, and how many polyps were found?",
+    "Has my bowel been fully cleared of polyps yet?",
+    "Do I need a genetic test or a referral to genetic counselling?",
+    "Which of my relatives should be checked?"
+   ]
+  },
+  {
+   "when": "Planning check-ups",
+   "qs": [
+    "How often will I need a colonoscopy, and why?",
+    "Will you use dye spray or other methods to find small polyps?",
+    "What would make you change the time between my check-ups?"
+   ]
+  },
+  {
+   "when": "Thinking ahead",
+   "qs": [
+    "When would surgery be considered for me?",
+    "Is any support available for worry or stress?",
+    "Who can we talk to about planning a family?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The cause of most cases is still unknown.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "the etiology of SPS remains uncertain"
+    }
+   ]
+  },
+  {
+   "text": "How it is passed on in families is not known.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Although inheritance patterns are unknown"
+    }
+   ]
+  },
+  {
+   "text": "Whether serrated lesions in the small bowel are linked to the syndrome is unknown.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "it is unknown whether serrated lesions in the duodenum occur in patients with SPS."
+    }
+   ]
+  },
+  {
+   "text": "Whether dye spray reduces serious polyps over the long term still needs study.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Studies are needed to determine the effects of this strategy on the incidence of advanced neoplasia during long-term follow-up evaluation."
+    }
+   ]
+  },
+  {
+   "text": "Better, more personal check-up plans still need to be worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Further understanding of the molecular mechanisms and creating individualized surveillance are required."
+    }
+   ]
+  }
+ ]
+}

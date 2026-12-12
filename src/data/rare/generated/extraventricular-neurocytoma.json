@@ -1,0 +1,917 @@
+{
+ "orpha": "251927",
+ "slug": "extraventricular-neurocytoma",
+ "name": "Extraventricular neurocytoma",
+ "synonyms": [
+  "EVN"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Valerio 2025: Extraventricular Neurocytoma With a Complex Presentation: The Role of Molecular Studies and Technology in Its Management",
+   "url": "https://doi.org/10.7759/cureus.86229",
+   "kind": "guideline"
+  },
+  "S2": {
+   "label": "Romano 2020: Imaging of extraventricular neurocytoma: a systematic literature review",
+   "url": "https://doi.org/10.1007/s11547-020-01198-8",
+   "kind": "review"
+  },
+  "S3": {
+   "label": "Mallick 2018: Patterns of care and survival outcomes in patients with an extraventricular neurocytoma: An individual patient data analysis of 201 cases",
+   "url": "https://doi.org/10.4103/0028-3886.227262",
+   "kind": "review"
+  },
+  "S4": {
+   "label": "Zacharoulis 2016: Central Versus Extraventricular Neurocytoma in Children: A Clinicopathologic Comparison and Review of the Literature",
+   "url": "https://doi.org/10.1097/mph.0000000000000627",
+   "kind": "review"
+  },
+  "S5": {
+   "label": "Zhao 2022: Extraventricular neurocytoma at the sellar region: Report of 8 cases and literature review",
+   "url": "https://doi.org/10.1016/j.jocn.2022.03.038",
+   "kind": "review"
+  },
+  "S6": {
+   "label": "Sugita 2019: Malignant progression of an extraventricular neurocytoma arising from the VIIIth cranial nerve: A case report and literature review",
+   "url": "https://doi.org/10.1111/neup.12533",
+   "kind": "review"
+  },
+  "S7": {
+   "label": "Chen 2018: Extraventricular Neurocytoma in the Left Frontal Lobe: A Case Report and Literature Review",
+   "url": "https://doi.org/10.1016/j.wneu.2018.01.104",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Maryńczak 2026: Molecular diversity and clinical stratification in extraventricular neurocytoma - A narrative review",
+   "url": "https://doi.org/10.1007/s00381-026-07544-x",
+   "kind": "review"
+  }
+ },
+ "tldr": {
+  "text": "Extraventricular neurocytoma is a rare brain tumour made of nerve-type cells. It is usually low-grade (WHO grade 2). It grows in brain tissue outside the brain's fluid-filled spaces (the ventricles), often in the frontal lobe. The main treatment is surgery to remove the whole tumour if possible. Radiotherapy is sometimes used too.",
+  "evidence": [
+   {
+    "src": "S8",
+    "quote": "Extraventricular neurocytoma (EVN) is a rare neuronal tumor arising within the brain parenchyma outside the ventricular system. Although traditionally regarded as a low-grade neoplasm"
+   },
+   {
+    "src": "S1",
+    "quote": "The methylation profile of the DNA reclassified the tumor as an extraventricular neurocytoma, CNS WHO Grade 2."
+   },
+   {
+    "src": "S2",
+    "quote": "Usually it appears as a large tumor, with diameters superior to 40 mm, frequently involving the frontal lobe."
+   },
+   {
+    "src": "S3",
+    "quote": "Gross total resection remains the standard of care. Adjuvant radiation may be used for salvage."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Extraventricular neurocytoma (EVN) is a rare neuronal tumour that arises in the brain parenchyma outside the ventricular system. The 2021 WHO classification groups it with central neurocytoma (CN), and both are described as WHO grade 2 tumours. The estimated US annual incidence is 0.009 per 100,000 for EVN, compared with 0.022 for CN.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Extraventricular neurocytoma (EVN) is a rare neuronal tumor arising within the brain parenchyma outside the ventricular system."
+    },
+    {
+     "src": "S1",
+     "quote": "The 2021 WHO Classification of CNS Tumors classifies neurocytomas into two main groups, central neurocytomas (CN) and EVNs, both considered rare intracranial pathologies."
+    },
+    {
+     "src": "S1",
+     "quote": "The combined annual incidence rate for CN and EVNs in the United States is reported at 0.032 per 100,000 population, with CN having a higher incidence (0.022) compared to EVN (0.009)"
+    },
+    {
+     "src": "S1",
+     "quote": "They have a worse prognosis than CNs, despite both being WHO grade 2 tumors."
+    }
+   ]
+  },
+  {
+   "text": "The presentation depends on where the tumour is, how big it is and how much swelling (oedema) it causes. Common features include headache, nausea and focal neurological deficits. Intracerebral haemorrhage has been reported as the first sign. In a series of 12 children with neurocytoma, younger age and seizures were more common in those with EVN.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "On the other hand, EVNs’ clinical presentation includes a variety of symptoms such as headaches, nausea, and neurological deficits according to its localization, mass, and edema effect"
+    },
+    {
+     "src": "S1",
+     "quote": "Specific case reports have described intracerebral hemorrhage as the initial presentation of EVNs"
+    },
+    {
+     "src": "S4",
+     "quote": "Younger age and seizures were more common in patients with EVN."
+    },
+    {
+     "src": "S4",
+     "quote": "Twelve patients were diagnosed with neurocytoma at our institution between 1993 and 2004."
+    }
+   ]
+  },
+  {
+   "text": "Imaging findings vary and are not specific. In a systematic review of 79 cases, the tumours were usually larger than 40 mm and often involved the frontal lobe. Contrast enhancement was seen in 87%. Imaging alone cannot confirm the diagnosis. Classic tissue features are uniform round cells with synaptophysin positivity. Under the microscope EVN can overlap with other tumours, particularly oligodendroglioma, and in one case it was first diagnosed as ependymoma. DNA methylation profiling may be needed to tell it apart. Recurrent FGFR1 rearrangements, such as FGFR1-TACC1 fusions, have been found.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "a total of 79 cases of EVN were analyzed"
+    },
+    {
+     "src": "S2",
+     "quote": "Usually it appears as a large tumor, with diameters superior to 40 mm, frequently involving the frontal lobe."
+    },
+    {
+     "src": "S2",
+     "quote": "contrast enhancement is visible in 87% of cases"
+    },
+    {
+     "src": "S2",
+     "quote": "Today, diagnosis of EVN with only imaging techniques is not univocal; neuroradiologists can only suspect this type of lesion, while the definitive diagnosis remains histological."
+    },
+    {
+     "src": "S8",
+     "quote": "Classical EVN is characterized by neuronal differentiation, uniform round cells, and synaptophysin positivity."
+    },
+    {
+     "src": "S8",
+     "quote": "Molecular studies have identified recurrent alterations, most notably FGFR1 rearrangements including FGFR1-TACC1 fusions"
+    },
+    {
+     "src": "S8",
+     "quote": "In this context, EVN represents a diagnostically challenging entity due to morphological overlap with other low-grade neuroepithelial tumors, particularly oligodendroglioma."
+    },
+    {
+     "src": "S1",
+     "quote": "The neurocytomas could necessitate methylation profiling to be able to distinguish them from tumors that have histological features with similarities"
+    },
+    {
+     "src": "S1",
+     "quote": "Initially diagnosed as a grade 2 ependymoma, molecular methylation analysis reclassified the tumor as a neurocytoma."
+    }
+   ]
+  },
+  {
+   "text": "Gross total resection is the standard of care. An individual patient data analysis of 201 cases found surgical details for 132 patients: 51.5% had gross total resection, 41.7% had subtotal resection, and 40% received adjuvant radiation. Median progression-free survival was 77 months. No prognostic factor had a measurable effect on survival. A systematic review cited in S1 found no clearly established role for adjuvant therapy and advised managing each case individually. Stereotactic radiosurgery has been used for tumours in eloquent areas.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma."
+    },
+    {
+     "src": "S3",
+     "quote": "Surgical details were available for 132 cases, and 51.5% underwent a gross total resection whereas 41.7% underwent a subtotal resection. Adjuvant radiation was used in 40% cases."
+    },
+    {
+     "src": "S3",
+     "quote": "For the entire cohort, the median progression free survival was 77 months (53.3-100.7). However, we could not find an impact of any of the prognostic factors on survival."
+    },
+    {
+     "src": "S3",
+     "quote": "Gross total resection remains the standard of care."
+    },
+    {
+     "src": "S1",
+     "quote": "A recent systematic review on the management of EVNs reports that complete surgical removal is the cornerstone of treatment and that there is no clearly established role for adjuvant postoperative therapy, but each case should be treated individually"
+    },
+    {
+     "src": "S1",
+     "quote": "Stereotactic radiosurgery is especially advantageous for lesions in eloquent locations due to its ability to minimize damage to surrounding brain structures"
+    }
+   ]
+  },
+  {
+   "text": "EVN is increasingly seen as a biologically varied group of tumours. Atypical features are linked to a higher risk of recurrence. These include increased mitotic activity, a raised Ki-67 index, necrosis and microvascular proliferation. Most management data come from central neurocytoma series and are extrapolated to EVN.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "However, a subset of tumors demonstrates atypical features such as increased mitotic activity, elevated Ki-67 proliferation index, necrosis, or microvascular proliferation, which are associated with higher recurrence risk."
+    },
+    {
+     "src": "S8",
+     "quote": "EVN should be considered a biologically heterogeneous tumor spectrum rather than a uniform clinicopathologic entity."
+    },
+    {
+     "src": "S1",
+     "quote": "Most series address the treatment of CNs, so management guidelines are extrapolated to EVN."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In the United States, about 0.009 new cases per 100,000 people are reported each year. That makes it a very rare tumour.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "with CN having a higher incidence (0.022) compared to EVN (0.009)"
+    },
+    {
+     "src": "S1",
+     "quote": "The combined annual incidence rate for CN and EVNs in the United States is reported at 0.032 per 100,000 population"
+    }
+   ],
+   "value": "0.009 per 100,000"
+  },
+  {
+   "text": "Under the World Health Organization (WHO) system, it is graded as a grade 2 brain tumour. Grade 2 means a lower-grade tumour.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "The integration of the histological, immunohistochemical, and molecular data allowed for the establishment of the diagnosis of extraventricular neurocytoma, CNS WHO Grade 2."
+    }
+   ],
+   "value": "Grade 2"
+  },
+  {
+   "text": "In 201 people collected from published reports, the middle (median) age at diagnosis was 30. Ages ranged from under a year old to 78. About a third were 20 or younger.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma. Their median age was 30 years (range: 0.6-78 years). Sixty seven patients were in the pediatric (age ≤20 years) age group."
+    }
+   ],
+   "value": "30 years"
+  },
+  {
+   "text": "The tumour is often found in the frontal lobe, the front part of the brain. It has also been found in other places, such as the cerebellum and the spinal cord.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Usually it appears as a large tumor, with diameters superior to 40 mm, frequently involving the frontal lobe."
+    },
+    {
+     "src": "S1",
+     "quote": "However, they have been reported in various locations, including the thalamus, cerebellum, and even the spinal cord"
+    }
+   ],
+   "value": "Frontal lobe"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Sometimes this tumour bleeds. In one reported adult, the tumour bled and fluid built up inside the brain (hydrocephalus). This caused an intense headache with being sick, nausea and finding light painful, and he needed urgent brain scans. Other case reports also describe bleeding as the first sign of this tumour.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "His clinical presentation began with an intense headache associated with nausea, vomiting, and photophobia."
+    },
+    {
+     "src": "S1",
+     "quote": "which showed a mass at the level of the corpus callosum with intraventricular hemorrhage and acute hydrocephalus"
+    },
+    {
+     "src": "S1",
+     "quote": "The presentation of acute headaches and signs of hydrocephalus motivated the development of urgent neuroimaging studies."
+    },
+    {
+     "src": "S1",
+     "quote": "Specific case reports have described intracerebral hemorrhage as the initial presentation of EVNs"
+    },
+    {
+     "src": "S1",
+     "quote": "This is a 34-year-old man who presented with a hemorrhagic lesion at the corpus callosum and intraventricular level"
+    }
+   ],
+   "sign": "An intense headache with being sick, nausea or finding light painful"
+  }
+ ],
+ "how": [
+  {
+   "text": "In some of these tumours, a gene change inside the tumour joins two genes together (an FGFR1 rearrangement, such as the FGFR1-TACC1 fusion).",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Molecular studies have identified recurrent alterations, most notably FGFR1 rearrangements including FGFR1-TACC1 fusions"
+    }
+   ]
+  },
+  {
+   "text": "This joined gene can keep a growth signal (FGFR1) switched on all the time. That pushes cells to survive and multiply.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "It is associated with an uncontrolled activation of the FGFR1 kinase domain, which is a promoter of oncogenesis through signaling of survival and proliferation"
+    }
+   ]
+  },
+  {
+   "text": "A tumour of nerve-type cells grows in the brain tissue itself, outside the fluid-filled spaces called ventricles.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Extraventricular neurocytoma (EVN) is a rare neuronal tumor arising within the brain parenchyma outside the ventricular system."
+    }
+   ]
+  },
+  {
+   "text": "As it grows, the tumour and the swelling around it press on nearby brain. This can cause headaches, feeling sick, and problems that depend on which part of the brain is affected.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "On the other hand, EVNs’ clinical presentation includes a variety of symptoms such as headaches, nausea, and neurological deficits according to its localization, mass, and edema effect"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "About a third of reported cases were in young people aged 20 or under. In a small hospital series of 12 children with neurocytoma, younger age and seizures (fits) were more common in those with the extraventricular type.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Sixty seven patients were in the pediatric (age ≤20 years) age group. There was a bimodal age distribution."
+    },
+    {
+     "src": "S4",
+     "quote": "Younger age and seizures were more common in patients with EVN."
+    },
+    {
+     "src": "S4",
+     "quote": "Twelve patients were diagnosed with neurocytoma at our institution between 1993 and 2004."
+    }
+   ],
+   "age": "Childhood and teenage years",
+   "title": "It can start in children"
+  },
+  {
+   "text": "In 201 reported people, the middle age at diagnosis was 30, and adults up to 78 were included. Cases tend to cluster around two different age groups.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma."
+    },
+    {
+     "src": "S3",
+     "quote": "Their median age was 30 years (range: 0.6-78 years)."
+    },
+    {
+     "src": "S3",
+     "quote": "There was a bimodal age distribution."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Most often found in adults"
+  },
+  {
+   "text": "In one reported person, the tumour came back 12 years after the first operation, and again 12 years after the second.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Twelve years after the operation, magnetic resonance imaging (MRI) showed tumor recurrence at the left CPA."
+    },
+    {
+     "src": "S6",
+     "quote": "Twelve years after the second operation, MRI showed a second tumor recurrence at the left CPA and surroundings of the brain stem."
+    }
+   ],
+   "age": "Years after treatment",
+   "title": "It can come back much later"
+  }
+ ],
+ "body": [
+  {
+   "text": "Headache and feeling sick are common. In a small series of children with neurocytoma, seizures (fits) were among the first symptoms, and they were more common with the extraventricular type.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "On the other hand, EVNs’ clinical presentation includes a variety of symptoms such as headaches, nausea, and neurological deficits according to its localization, mass, and edema effect"
+    },
+    {
+     "src": "S4",
+     "quote": "We present a retrospective institutional analysis of children with neurocytoma with prolonged follow-up."
+    },
+    {
+     "src": "S4",
+     "quote": "Presenting symptoms included headaches (67%), vomiting (50%), nausea (33%), seizures (33%), and mental status changes (25%)."
+    },
+    {
+     "src": "S4",
+     "quote": "Younger age and seizures were more common in patients with EVN."
+    }
+   ],
+   "part": "Brain",
+   "name": "Headache, sickness and seizures"
+  },
+  {
+   "text": "If the fluid around the brain is blocked, it can build up (hydrocephalus). This may need a tube (a drain or shunt) to let it out.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Initial management consisted of placement of an external ventriculostomy for acute hydrocephalus."
+    },
+    {
+     "src": "S1",
+     "quote": "A ventriculoperitoneal shunt for persistent hydrocephalus was placed."
+    }
+   ],
+   "part": "Fluid around the brain",
+   "name": "Hydrocephalus"
+  },
+  {
+   "text": "A tumour in the frontal lobe caused weakness in the right leg and loss of bladder control in one reported woman.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "We report a 59-year-old woman presenting with weakness in her right leg and urinary incontinence."
+    }
+   ],
+   "part": "Legs and bladder",
+   "name": "Weakness and bladder control"
+  },
+  {
+   "text": "In a series of 8 people whose tumour was near the pituitary gland (the sellar region), sight problems and headache were the most common complaints.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Vision impairment and headache were the most common complaints at presentation."
+    },
+    {
+     "src": "S5",
+     "quote": "Eight patients with pathologically confirmed EVNSR at Beijing Tiantan Hospital from 2012 to 2020 were retrospectively analyzed."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Sight problems"
+  },
+  {
+   "text": "One reported person had a tumour growing from the hearing and balance nerves. They had lost hearing and had a weak face for 20 years.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The patient had a 20-year history of hearing loss and facial palsy."
+    },
+    {
+     "src": "S6",
+     "quote": "At operation, the tumor was seen to originate from the cochlear and vestibular nerves."
+    }
+   ],
+   "part": "Ears and face",
+   "name": "Hearing loss and facial weakness"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "Brain scans (CT and MRI) can raise the suspicion, but they cannot confirm it. The tumour looks different from person to person. It often has fluid-filled (cystic), solid or chalky (calcified) parts.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "EVN has not specific characteristics, with a large and variable imaging spectrum."
+    },
+    {
+     "src": "S2",
+     "quote": "CT density and MRI signal intensity typically mirror the presence of cystic, solid, or calcified elements"
+    },
+    {
+     "src": "S2",
+     "quote": "Today, diagnosis of EVN with only imaging techniques is not univocal; neuroradiologists can only suspect this type of lesion, while the definitive diagnosis remains histological."
+    }
+   ]
+  },
+  {
+   "text": "The diagnosis is made by looking at a piece of the tumour under the microscope. Special stains are used too. Typical findings are uniform round cells that stain for a nerve-cell marker called synaptophysin.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The diagnosis depends on histopathological and immunohistochemical examination."
+    },
+    {
+     "src": "S8",
+     "quote": "Classical EVN is characterized by neuronal differentiation, uniform round cells, and synaptophysin positivity."
+    }
+   ]
+  },
+  {
+   "text": "Tests on the tumour's DNA can confirm the diagnosis when the microscope findings are unclear. These include DNA methylation profiling, which reads a tumour's chemical 'fingerprint', and a search for gene changes such as the FGFR1-TACC1 fusion. In one adult, the tumour was first called an ependymoma and was later corrected to a neurocytoma by these tests.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Initially diagnosed as a grade 2 ependymoma, molecular methylation analysis reclassified the tumor as a neurocytoma."
+    },
+    {
+     "src": "S1",
+     "quote": "The identification of the FGFR1: TACC1 fusion and methylation profiling was pivotal in achieving an accurate diagnosis"
+    },
+    {
+     "src": "S8",
+     "quote": "DNA methylation profiling has further refined EVN classification, revealing discrepancies between morphology-based diagnoses and underlying molecular identity."
+    }
+   ]
+  },
+  {
+   "text": "It can be missed because doctors do not often think of it. In 8 people with the tumour at a rare site called the sellar region, every one was given a different diagnosis before surgery.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "EVN is still poorly considered in the differential diagnosis by neuroradiologists, thus diagnosis remains challenging."
+    },
+    {
+     "src": "S5",
+     "quote": "Extraventricular neurocytoma at the sellar region (EVNSR) is an exceedingly rare tumor."
+    },
+    {
+     "src": "S5",
+     "quote": "Among the 8 patients from Beijing Tiantan Hospital"
+    },
+    {
+     "src": "S5",
+     "quote": "Preoperative diagnoses were pituitary adenoma (n = 6), meningioma (n = 1), and oligodendroglioma (n = 1)."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Ependymoma is another brain tumour that can look very similar on scans and under the microscope. Several things can help tell them apart. On a type of MRI, neurocytomas tend to show lower 'ADC' values because their cells are packed more tightly. Neurocytomas stain strongly for nerve-cell markers, while ependymomas show glial markers such as GFAP. These stains can overlap, so DNA tests may be needed.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Diffusion-weighted imaging in combination with an apparent diffusion coefficient (ADC) value could help to aid differentiation. Ependymomas are commonly of a more elevated ADC values when compared to neurocytomas, which show smaller ADC values provoked by a denser cellularity"
+    },
+    {
+     "src": "S1",
+     "quote": "Particularly, neurocytomas show a high positivity for neural markers such as synaptophysin and NeuN. On the other hand, ependymomas could show different glial markers, specifically GFAP. It is important to note that the markers are not fully specific and may overlap"
+    },
+    {
+     "src": "S1",
+     "quote": "Initially diagnosed as a grade 2 ependymoma, molecular methylation analysis reclassified the tumor as a neurocytoma."
+    }
+   ],
+   "name": "Ependymoma"
+  },
+  {
+   "text": "This low-grade tumour can look very like EVN under the microscope. Combining microscope findings with DNA tests can make the diagnosis more accurate.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In this context, EVN represents a diagnostically challenging entity due to morphological overlap with other low-grade neuroepithelial tumors, particularly oligodendroglioma."
+    },
+    {
+     "src": "S8",
+     "quote": "Integration of histologic and molecular data may improve diagnostic accuracy"
+    }
+   ],
+   "name": "Oligodendroglioma"
+  },
+  {
+   "text": "This is the closely related tumour that grows inside the ventricles (the brain's fluid-filled spaces). Extraventricular neurocytoma grows outside them.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Regarding CN, its intraventricular location is characteristic, commonly within the lateral ventricles."
+    },
+    {
+     "src": "S1",
+     "quote": "EVNs typically arise outside the ventricular system, most frequently found in the frontal lobe and cerebellum, with some cases reported in the temporal lobe."
+    }
+   ],
+   "name": "Central neurocytoma"
+  },
+  {
+   "text": "When the tumour sits near the pituitary gland, it may first be thought to be a pituitary tumour or a meningioma. A tissue sample confirms which it is.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Preoperative diagnoses were pituitary adenoma (n = 6), meningioma (n = 1), and oligodendroglioma (n = 1)."
+    },
+    {
+     "src": "S5",
+     "quote": "Eight patients with pathologically confirmed EVNSR at Beijing Tiantan Hospital from 2012 to 2020 were retrospectively analyzed."
+    }
+   ],
+   "name": "Pituitary adenoma and meningioma"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Removing the whole tumour is the standard treatment. In 132 reported people with surgical details, about half (51.5%) had the whole tumour removed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Gross total resection remains the standard of care."
+    },
+    {
+     "src": "S3",
+     "quote": "Surgical details were available for 132 cases, and 51.5% underwent a gross total resection whereas 41.7% underwent a subtotal resection."
+    },
+    {
+     "src": "S7",
+     "quote": "Surgical resection should be the first-choice treatment."
+    },
+    {
+     "src": "S1",
+     "quote": "However, when the tumor is located near eloquent areas, surgery may carry significant risks, including postoperative neurological deficits"
+    }
+   ],
+   "name": "Surgery to remove the whole tumour (gross total resection)",
+   "use": "Main treatment for the tumour",
+   "watch": "Surgery near areas of the brain that control important functions can cause new problems with movement, speech or other functions after the operation.",
+   "standing": "In use"
+  },
+  {
+   "text": "Radiotherapy was used in 40% of 201 reported people. It may be used if the tumour comes back, or after only part of an atypical tumour has been removed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma."
+    },
+    {
+     "src": "S3",
+     "quote": "Adjuvant radiation was used in 40% cases."
+    },
+    {
+     "src": "S3",
+     "quote": "Adjuvant radiation may be used for salvage. However, radiation therapy after subtotal resection of an atypical neurocytoma may be administered."
+    },
+    {
+     "src": "S1",
+     "quote": "A recent systematic review on the management of EVNs reports that complete surgical removal is the cornerstone of treatment and that there is no clearly established role for adjuvant postoperative therapy, but each case should be treated individually"
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "After partial removal, or if the tumour comes back",
+   "watch": "A systematic review found no clearly established role for radiotherapy after surgery. Each case should be decided on its own.",
+   "standing": "In use"
+  },
+  {
+   "text": "This gives a focused dose of radiation while sparing the brain around it. In one reported man, the tumour's position called for a less invasive treatment, and Gamma Knife treatment gave excellent disease control.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Stereotactic radiosurgery is especially advantageous for lesions in eloquent locations due to its ability to minimize damage to surrounding brain structures, offering an effective alternative as a primary or adjunctive treatment with a lower risk of neurological complications"
+    },
+    {
+     "src": "S1",
+     "quote": "This is a 34-year-old man who presented with a hemorrhagic lesion at the corpus callosum and intraventricular level"
+    },
+    {
+     "src": "S1",
+     "quote": "The location and extension of the lesion required a minimally invasive treatment with less possibility of complications, so having the final diagnosis of EVN, we proceeded to perform the gamma knife treatment, obtaining excellent results in disease control and a favorable neurological evolution."
+    },
+    {
+     "src": "S1",
+     "quote": "However, data on EVN are lacking due to its extremely low incidence"
+    }
+   ],
+   "name": "Stereotactic radiosurgery (such as Gamma Knife)",
+   "use": "Precisely targeted radiation, especially for tumours in delicate areas of the brain",
+   "watch": "There is very little information on its use in this tumour because the tumour is so rare.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small series of children with neurocytoma, some who had only part of the tumour removed were given chemotherapy. Radiotherapy, chemotherapy or both may improve control of the disease in these cases.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "We present a retrospective institutional analysis of children with neurocytoma with prolonged follow-up."
+    },
+    {
+     "src": "S4",
+     "quote": "Patients with subtotal resection received additional treatment: 1 underwent reoperation (GTR), 2 patients received focal radiation, 2 patients received adjuvant chemotherapy, and 2 patients received craniospinal irradiation followed by chemotherapy."
+    },
+    {
+     "src": "S4",
+     "quote": "Adjuvant focal radiation therapy and/or chemotherapy may improve disease control in cases with subtotal resection, but case-by-case analysis should be done."
+    }
+   ],
+   "name": "Chemotherapy",
+   "use": "Sometimes added when not all of the tumour could be removed",
+   "watch": "Based on very few children. The authors advise deciding case by case.",
+   "standing": "In use"
+  },
+  {
+   "text": "A temporary drain (external ventriculostomy) or a permanent tube (ventriculoperitoneal shunt) can let excess fluid out of the brain. In one reported adult, the headache improved and scans showed less fluid build-up afterwards.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Initial management consisted of placement of an external ventriculostomy for acute hydrocephalus."
+    },
+    {
+     "src": "S1",
+     "quote": "A ventriculoperitoneal shunt for persistent hydrocephalus was placed."
+    },
+    {
+     "src": "S1",
+     "quote": "The patient evolved favorably after the surgical procedures, achieving improvement of the headache and neurological stability."
+    },
+    {
+     "src": "S1",
+     "quote": "Follow-up imaging studies showed a decrease in ventricular dilation"
+    }
+   ],
+   "name": "Drain or shunt for hydrocephalus",
+   "use": "To relieve fluid building up in the brain",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one reported man, valproic acid was given to help prevent seizures, and steroids were given to reduce brain swelling.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "This is a 34-year-old man who presented with a hemorrhagic lesion at the corpus callosum and intraventricular level"
+    },
+    {
+     "src": "S1",
+     "quote": "Valproic acid was used for seizure prophylaxis, and steroids for the treatment of cerebral edema."
+    }
+   ],
+   "name": "Anti-seizure medicine and steroids",
+   "use": "Supportive care around treatment",
+   "watch": "",
+   "standing": "In use"
+  }
+ ],
+ "family": [],
+ "living": [
+  {
+   "text": "Regular scans are advised. The tumour can come back, sometimes many years later. In one reported person it came back 12 years after surgery.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Regular imaging review is also advised."
+    },
+    {
+     "src": "S6",
+     "quote": "Twelve years after the operation, magnetic resonance imaging (MRI) showed tumor recurrence at the left CPA."
+    }
+   ],
+   "title": "Long-term follow-up"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should radiotherapy be given after surgery?",
+   "a": {
+    "text": "A large review of 201 cases says removing the whole tumour is the standard, and radiotherapy may be kept for when the tumour comes back. A systematic review cited in S1 found no clearly established role for radiotherapy after surgery.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma."
+     },
+     {
+      "src": "S3",
+      "quote": "Gross total resection remains the standard of care. Adjuvant radiation may be used for salvage."
+     },
+     {
+      "src": "S1",
+      "quote": "A recent systematic review on the management of EVNs reports that complete surgical removal is the cornerstone of treatment and that there is no clearly established role for adjuvant postoperative therapy, but each case should be treated individually"
+     }
+    ]
+   },
+   "b": {
+    "text": "For tumours at a rare site called the sellar region, where removing the whole tumour is hard, a small case review recommends radiotherapy after surgery for people who are suitable.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Extraventricular neurocytoma at the sellar region (EVNSR) is an exceedingly rare tumor."
+     },
+     {
+      "src": "S5",
+      "quote": "Due to the unique location, total removal of the tumor is challenging; And adjuvant radiation therapy for eligible patients is recommended."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does the FGFR1 gene change make the tumour more or less aggressive?",
+   "a": {
+    "text": "One case report says the FGFR1-TACC1 gene change brings a higher risk of the tumour coming back and makes it more aggressive.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Regarding molecular studies, the FGFR1: TACC1 fusion in neurocytomas is an essential molecular alteration due to its impact on the clinical implications."
+     },
+     {
+      "src": "S1",
+      "quote": "The presence of this mutation alters the prognosis due to its implications on the risk of recurrence and the enhanced aggressiveness"
+     }
+    ]
+   },
+   "b": {
+    "text": "A more recent review says FGFR1 changes have been linked to a comparatively slow (indolent) course in limited backward-looking studies, but this still needs confirming.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "FGFR1 alterations have been identified in a subset of methylation-defined EVNs and have been associated with a comparatively indolent clinical course in limited retrospective datasets; however, their biological and prognostic significance requires further validation."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Can features of the tumour predict how it will behave?",
+   "a": {
+    "text": "In the review of 201 cases, the authors could not find any factor that affected outcome.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "From 108 publications, we retrieved 201 patients of extraventricular neurocytoma."
+     },
+     {
+      "src": "S3",
+      "quote": "However, we could not find an impact of any of the prognostic factors on survival."
+     }
+    ]
+   },
+   "b": {
+    "text": "Other sources link faster-growing tumours to a higher chance of the tumour coming back. One sign of fast growth is a higher Ki-67 or MIB-1 score, which measures how many cells are dividing.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "However, a subset of tumors demonstrates atypical features such as increased mitotic activity, elevated Ki-67 proliferation index, necrosis, or microvascular proliferation, which are associated with higher recurrence risk."
+     },
+     {
+      "src": "S4",
+      "quote": "An MIB-1 fraction >2% was associated with worse prognosis."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "How sure are you of the diagnosis, and were DNA tests done on the tumour sample?",
+    "Where exactly is the tumour, and what nearby functions could it affect?",
+    "Does the tumour show any features that make it more likely to come back?",
+    "Would a second opinion from a specialist brain tumour centre help?"
+   ]
+  },
+  {
+   "when": "Planning treatment",
+   "qs": [
+    "Can all of the tumour be removed safely, and what are the risks of surgery in this area?",
+    "If some tumour is left, what are the choices: watching it, radiotherapy, radiosurgery or something else?",
+    "What will recovery look like in the first weeks after treatment?"
+   ]
+  },
+  {
+   "when": "After treatment",
+   "qs": [
+    "How often will scans be needed, and for how long?",
+    "What signs should make us call you or go to hospital urgently?",
+    "If the tumour comes back, what options would there be?",
+    "Is there any research or clinical trial we could be considered for?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The best treatment is not yet known, because the tumour is so rare. Much of the advice is borrowed from the related tumour inside the ventricles (central neurocytoma).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, because of its rarity, its optimum treatment remains undefined."
+    },
+    {
+     "src": "S1",
+     "quote": "Most series address the treatment of CNs, so management guidelines are extrapolated to EVN."
+    }
+   ]
+  },
+  {
+   "text": "Experts are still uncertain how people with this tumour do after treatment. There is also little information on radiosurgery for this tumour.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "However, the outcomes of tumors with EVN remain uncertain"
+    },
+    {
+     "src": "S1",
+     "quote": "GKRS has shown favorable results in CN as a primary or adjuvant treatment. However, data on EVN are lacking due to its extremely low incidence"
+    }
+   ]
+  },
+  {
+   "text": "What FGFR1 gene changes mean for how the tumour behaves still needs to be confirmed. Medicines that block FGFR, such as erdafitinib and pemigatinib, have shown good results against FGFR changes. Finding the FGFR1-TACC1 change in neurocytomas might offer a targeted treatment in the future.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "FGFR1 alterations have been identified in a subset of methylation-defined EVNs and have been associated with a comparatively indolent clinical course in limited retrospective datasets; however, their biological and prognostic significance requires further validation."
+    },
+    {
+     "src": "S1",
+     "quote": "Since FGFR inhibitors like erdafitinib and pemigatinib have shown high effectiveness in the treatment of FGFR alterations. The identification of FGFR1: TACC1 fusions in neurocytomas could provide, in the future, a targeted treatment strategy which may be more effective than traditional therapeutic options"
+    }
+   ]
+  },
+  {
+   "text": "Larger studies across many hospitals, with the same tumour tests used everywhere, are needed to better understand the tumour and how best to treat it.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Standardized molecular testing and prospective multicenter studies will be critical for improving risk stratification and optimizing management of this rare tumor."
+    },
+    {
+     "src": "S1",
+     "quote": "Despite advancements in classification and management, gaps remain in understanding the biology and optimal therapeutic strategies for EVNs."
+    }
+   ]
+  }
+ ]
+}

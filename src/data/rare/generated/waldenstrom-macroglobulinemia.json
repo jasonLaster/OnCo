@@ -1,0 +1,1180 @@
+{
+ "orpha": "33226",
+ "slug": "waldenstrom-macroglobulinemia",
+ "name": "Waldenström macroglobulinemia",
+ "synonyms": [],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:33226",
+   "url": "https://www.orpha.net/en/disease/detail/33226",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Dimopoulos 2014: Treatment recommendations for patients with Waldenström macroglobulinemia (WM) and related disorders: IWWM-7 consensus",
+   "url": "https://doi.org/10.1182/blood-2014-03-565135",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Kapoor 2017: Diagnosis and Management of Waldenström Macroglobulinemia: Mayo Stratification of Macroglobulinemia and Risk-Adapted Therapy (mSMART) Guidelines 2016",
+   "url": "https://doi.org/10.1001/jamaoncol.2016.5763",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Ansell 2010: Diagnosis and management of Waldenström macroglobulinemia: Mayo stratification of macroglobulinemia and risk-adapted therapy (mSMART) guidelines",
+   "url": "https://doi.org/10.4065/mcp.2010.0304",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Gertz 2023: Waldenström macroglobulinemia: 2023 update on diagnosis, risk stratification, and management",
+   "url": "https://doi.org/10.1002/ajh.26796",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Gertz 2021: Waldenström macroglobulinemia: 2021 update on diagnosis, risk stratification, and management",
+   "url": "https://doi.org/10.1002/ajh.26082",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Castillo 2016: Recommendations for the diagnosis and initial evaluation of patients with Waldenström Macroglobulinaemia: A Task Force from the 8th International Workshop on Waldenström Macroglobulinaemia",
+   "url": "https://doi.org/10.1111/bjh.14196",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Treon 2020: Genomic Landscape of Waldenström Macroglobulinemia and Its Impact on Treatment Strategies",
+   "url": "https://doi.org/10.1200/jco.19.02314",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Hunter 2017: Genomics, Signaling, and Treatment of Waldenström Macroglobulinemia",
+   "url": "https://doi.org/10.1200/jco.2016.71.0814",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Dimopoulos 2019: How I treat Waldenström macroglobulinemia",
+   "url": "https://doi.org/10.1182/blood.2019000725",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Yun 2017: Waldenström Macroglobulinemia: Review of Pathogenesis and Management",
+   "url": "https://doi.org/10.1016/j.clml.2017.02.028",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Weaver 2020: Hyperviscosity Syndrome in Paraprotein Secreting Conditions Including Waldenstrom Macroglobulinemia",
+   "url": "https://doi.org/10.3389/fonc.2020.00815",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Castillo 2016: Ibrutinib in Waldenström macroglobulinemia: latest evidence and clinical experience",
+   "url": "https://doi.org/10.1177/2040620716654102",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Tam 2020: A randomized phase 3 trial of zanubrutinib vs ibrutinib in symptomatic Waldenström macroglobulinemia: the ASPEN study",
+   "url": "https://doi.org/10.1182/blood.2020006844",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Treon 2009: Primary therapy of Waldenström macroglobulinemia with bortezomib, dexamethasone, and rituximab: WMCTG clinical trial 05-180",
+   "url": "https://doi.org/10.1200/jco.2008.20.4677",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Dimopoulos 2007: Primary treatment of Waldenström macroglobulinemia with dexamethasone, rituximab, and cyclophosphamide",
+   "url": "https://doi.org/10.1200/jco.2007.10.9926",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Treon 2018: Ibrutinib Monotherapy in Symptomatic, Treatment-Naïve Patients With Waldenström Macroglobulinemia",
+   "url": "https://doi.org/10.1200/jco.2018.78.6426",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Dimopoulos 2013: Primary therapy of Waldenstrom macroglobulinemia (WM) with weekly bortezomib, low-dose dexamethasone, and rituximab (BDR): long-term results of a phase 2 study of the European Myeloma Network (EMN)",
+   "url": "https://doi.org/10.1182/blood-2013-05-503862",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Ghobrial 2004: Initial immunoglobulin M 'flare' after rituximab therapy in patients diagnosed with Waldenstrom macroglobulinemia: an Eastern Cooperative Oncology Group Study",
+   "url": "https://doi.org/10.1002/cncr.20658",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Gertz 2004: Multicenter phase 2 trial of rituximab for Waldenström macroglobulinemia (WM): an Eastern Cooperative Oncology Group Study (E3A98)",
+   "url": "https://doi.org/10.1080/10428190410001714043",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Owen 2020: Acalabrutinib monotherapy in patients with Waldenström macroglobulinemia: a single-arm, multicentre, phase 2 study",
+   "url": "https://doi.org/10.1016/s2352-3026(19)30210-8",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Ghobrial 2010: Phase II trial of weekly bortezomib in combination with rituximab in relapsed or relapsed and refractory Waldenstrom macroglobulinemia",
+   "url": "https://doi.org/10.1200/jco.2009.25.3237",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Xu 2017: Acquired mutations associated with ibrutinib resistance in Waldenström macroglobulinemia",
+   "url": "https://doi.org/10.1182/blood-2017-01-761726",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Leblond 2013: Results of a randomized trial of chlorambucil versus fludarabine for patients with untreated Waldenström macroglobulinemia, marginal zone lymphoma, or lymphoplasmacytic lymphoma",
+   "url": "https://doi.org/10.1200/jco.2012.44.7920",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Ghobrial 2010: Phase II trial of weekly bortezomib in combination with rituximab in untreated patients with Waldenström Macroglobulinemia",
+   "url": "https://doi.org/10.1002/ajh.21788",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Dimopoulos 2023: Zanubrutinib Versus Ibrutinib in Symptomatic Waldenström Macroglobulinemia: Final Analysis From the Randomized Phase III ASPEN Study",
+   "url": "https://doi.org/10.1200/jco.22.02830",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Chen 2018: Safety and efficacy of selinexor in relapsed or refractory multiple myeloma and Waldenstrom macroglobulinemia",
+   "url": "https://doi.org/10.1182/blood-2017-08-797886",
+   "kind": "study"
+  },
+  "S34": {
+   "label": "NCT07259122: A Phase II Clinical Study of Zanubrutinib Combined With Four Cycles of CD20 Monoclonal Antibody and Reduced-Dose Bendamustine in the Treatment of Untreated Waldenström Macroglobulinemia",
+   "url": "https://clinicaltrials.gov/study/NCT07259122",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT07169565: Ibrutinib Followed by BR (Bendamustine and Rituximab) as a Time-Limited Therapy for Waldenström Macroglobulinemia",
+   "url": "https://clinicaltrials.gov/study/NCT07169565",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Waldenström macroglobulinaemia is a rare, slow-growing blood cancer (a type of lymphoma). Abnormal cells in the bone marrow make large amounts of an antibody called IgM. It mainly affects older people. Not everyone needs treatment straight away; some people can be watched until symptoms appear.",
+  "evidence": [
+   {
+    "src": "S12",
+    "quote": "Waldenström macroglobulinemia (WM) is an uncommon lymphoma characterized by the infiltration of the bone marrow by clonal lymphoplasmacytic cells that produce monoclonal immunoglobulin M (IgM)."
+   },
+   {
+    "src": "S13",
+    "quote": "Waldenström macroglobulinemia (WM) is a low-grade B-cell clonal disorder"
+   },
+   {
+    "src": "S1",
+    "quote": "Age of onset: Elderly."
+   },
+   {
+    "src": "S5",
+    "quote": "Not all patients who fulfill WM criteria require therapy; these patients can be observed until symptoms develop."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Waldenström macroglobulinaemia (WM) is a lymphoplasmacytic lymphoma with an IgM monoclonal protein. Clinical features include anaemia, thrombocytopenia, hepatosplenomegaly, lymphadenopathy and, rarely, hyperviscosity. The diagnosis is confirmed by an IgM monoclonal protein together with 10% or more clonal lymphoplasmacytic cells in the bone marrow.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Waldenström macroglobulinemia (WM) is a lymphoplasmacytic lymphoma with immunoglobulin M (IgM) monoclonal protein. Clinical features include anemia, thrombocytopenia, hepatosplenomegaly, lymphadenopathy, and rarely hyperviscosity."
+    },
+    {
+     "src": "S5",
+     "quote": "Presence of IgM monoclonal protein associated with ≥10% clonal lymphoplasmacytic cells in bone marrow confirms the diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Recurrent somatic mutations include MYD88 (95 to 97%), CXCR4 (30 to 40%), ARID1A (17%) and CD79B (8 to 15%). MYD88 status helps separate WM from overlapping B-cell malignancies but is not required for diagnosis. CXCR4 mutations are linked to higher marrow disease burden, and nonsense CXCR4 mutations to higher IgM and more symptomatic hyperviscosity.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Commonly recurring mutations include MYD88 (95% to 97%), CXCR4 (30% to 40%), ARID1A (17%), and CD79B (8% to 15%). Diagnostic discrimination of WM from overlapping B-cell malignancies is aided by MYD88 mutation status."
+    },
+    {
+     "src": "S5",
+     "quote": "MYD88 is not required for the diagnosis."
+    },
+    {
+     "src": "S11",
+     "quote": "Patients with CXCR4 mutations have higher bone marrow disease burden, and those with nonsense CXCR4 mutations have higher serum immunoglobulin M levels and incidence of symptomatic hyperviscosity."
+    }
+   ]
+  },
+  {
+   "text": "Not all patients who meet WM criteria need therapy; they can be observed until symptoms develop. Age, haemoglobin, platelet count, β2-microglobulin, LDH and IgM concentration predict outcome. In the most recent Mayo update, preferred induction is bendamustine-rituximab (without rituximab maintenance) or zanubrutinib, and rituximab monotherapy is inferior to combinations.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Not all patients who fulfill WM criteria require therapy; these patients can be observed until symptoms develop."
+    },
+    {
+     "src": "S5",
+     "quote": "Age, hemoglobin level, platelet count, β 2 microglobulin, LDH, and monoclonal IgM concentrations are characteristics that are predictive of outcomes."
+    },
+    {
+     "src": "S5",
+     "quote": "Rituximab-monotherapy is inferior to regimens that combine it with bendamustine, an alkylating agent, a proteosome inhibitor, or a BTK inhibitor. The preferred Mayo Clinic induction is either rituximab and bendamustine (without rituximab maintenance) or zanubrutinib."
+    }
+   ]
+  },
+  {
+   "text": "Hyperviscosity syndrome affects 10 to 30% of people with WM and is an emergency. Plasma exchange should be started promptly, before cytoreductive therapy, for hyperviscosity symptoms. Plasma exchange should also be done before rituximab-based therapy when IgM is 4,000 mg/dL or more or serum viscosity is above 3.5 cP.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "It is most commonly observed in Waldenstrom macroglobulinemia (WM), affecting 10–30% of patients"
+    },
+    {
+     "src": "S14",
+     "quote": "HVS is a potentially life-threatening medical emergency that requires prompt recognition and intervention."
+    },
+    {
+     "src": "S3",
+     "quote": "Plasma exchange should be promptly initiated before cytoreduction for hyperviscosity-related symptoms."
+    },
+    {
+     "src": "S14",
+     "quote": "TPE should be performed before rituximab-based therapy in patients with an IgM level of ≥ 4,000 mg/dL or serum viscosity > 3.5 cp"
+    }
+   ]
+  },
+  {
+   "text": "At relapse, reusing the original regimen is reasonable after a durable response (time to next therapy of 3 years or more) with good tolerability. Agents active in relapsed disease include bortezomib, cyclophosphamide, fludarabine, thalidomide, everolimus, BTK inhibitors, carfilzomib, lenalidomide, bendamustine and venetoclax. Autologous transplant should be considered in selected patients with chemosensitive disease at first or second relapse. Recognising the paucity of data, guidelines advocate trial participation at every stage.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "At relapse, retreatment with the original therapy is reasonable in patients with prior durable responses (time to next therapy ≥3 years) and good tolerability to previous regimen."
+    },
+    {
+     "src": "S5",
+     "quote": "Bortezomib, cyclophosphamide, fludarabine, thalidomide, everolimus, Bruton Tyrosine Kinase inhibitors, carfilzomib, lenalidomide, bendamustine, and venetoclax have all been shown to have activity in relapsed WM."
+    },
+    {
+     "src": "S3",
+     "quote": "In select patients with chemosensitive disease, autologous stem cell transplantation should be considered at first or second relapse."
+    },
+    {
+     "src": "S3",
+     "quote": "Recognizing the paucity of data, we advocate participation in clinical trials, if available, at every stage of WM."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "A change in a gene called MYD88 (the L265P change) is found in more than 90% of people with the condition.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The L265P mutation in MYD88 is detectable in more than 90% of patients"
+    }
+   ],
+   "value": ">90%"
+  },
+  {
+   "text": "It is rare. In Europe, between 1 and 9 new cases per million people are found each year.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Annual incidence, Europe: 1-9 / 1 000 000."
+    }
+   ],
+   "value": "1-9 / 1 000 000"
+  },
+  {
+   "text": "Thick blood (hyperviscosity syndrome), caused by too much IgM, affects 10 to 30% of people with the condition.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "It is most commonly observed in Waldenstrom macroglobulinemia (WM), affecting 10–30% of patients"
+    }
+   ],
+   "value": "10 to 30%"
+  },
+  {
+   "text": "It is mostly found in older people.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Elderly."
+    }
+   ],
+   "value": "Elderly"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Thick blood can damage the blood vessels at the back of the eye. At worst, a blocked eye vein can cause permanent sight loss. Get prompt medical help.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Ophthalmologic symptoms include blurred or double vision, retinal hemorrhage."
+    },
+    {
+     "src": "S14",
+     "quote": "The most severe ophthalmologic manifestation of HVS is central retinal vein occlusion, which can result in irreversible vision loss"
+    },
+    {
+     "src": "S14",
+     "quote": "HVS is a potentially life-threatening medical emergency that requires prompt recognition and intervention."
+    }
+   ],
+   "sign": "Blurred vision, double vision or loss of sight"
+  },
+  {
+   "text": "Thick blood can affect the brain. Signs range from a mild headache or light-headedness to seizures and coma. These need urgent medical help.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Neurologic manifestations can range from relatively mild headache and lightheadedness to seizures and coma"
+    },
+    {
+     "src": "S14",
+     "quote": "HVS is a potentially life-threatening medical emergency that requires prompt recognition and intervention."
+    }
+   ],
+   "sign": "Headache, light-headedness, fits (seizures) or becoming unconscious"
+  }
+ ],
+ "how": [
+  {
+   "text": "Gene changes appear in a type of white blood cell called a B cell during a person's life. The most common is in a gene called MYD88.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Next-generation sequencing has revealed recurring somatic mutations in Waldenström macroglobulinemia (WM), including MYD88 (95%-97%), CXCR4 (30%-40%), ARID1A (17%), and CD79B (8%-15%)."
+    }
+   ]
+  },
+  {
+   "text": "The changed MYD88 switches on signals that help the abnormal cells grow and survive.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Mutated MYD88 triggers BTK, IRAK1/IRAK4, and HCK growth and survival signaling"
+    }
+   ]
+  },
+  {
+   "text": "The abnormal cells build up in the bone marrow, where blood is made, and produce large amounts of an antibody called IgM.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "characterized by the infiltration of the bone marrow by clonal lymphoplasmacytic cells that produce monoclonal immunoglobulin M (IgM)"
+    }
+   ]
+  },
+  {
+   "text": "Symptoms come from the cells crowding the marrow or other tissues, or from the IgM itself.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "patients may present with symptoms and complications resulting from marrow or other tissue infiltration, or from physicochemical or immunological properties of the monoclonal IgM"
+    }
+   ]
+  },
+  {
+   "text": "IgM is a very large molecule. High levels can make the blood thicker.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "IgM is pentameric and very large in size (970 kDA), and serum viscosity can increase significantly with IgM levels as low as 3 g/dL"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "The condition is mostly found in older people. In one study of people starting treatment, the middle (median) age was 69. Some people have no symptoms at first.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Elderly."
+    },
+    {
+     "src": "S20",
+     "quote": "Patients' median age was 69 years"
+    },
+    {
+     "src": "S12",
+     "quote": "The disease may have an asymptomatic phase"
+    }
+   ],
+   "age": "Older adults",
+   "title": "When it usually starts"
+  }
+ ],
+ "body": [
+  {
+   "text": "Anaemia (too few red blood cells) and low platelets (the cells that help blood clot) are among the main features of the condition.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Clinical features include anemia, thrombocytopenia, hepatosplenomegaly, lymphadenopathy, and rarely hyperviscosity."
+    }
+   ],
+   "part": "Blood",
+   "name": "Low blood counts"
+  },
+  {
+   "text": "The liver, spleen and lymph glands can become enlarged.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Clinical features include anemia, thrombocytopenia, hepatosplenomegaly, lymphadenopathy, and rarely hyperviscosity."
+    }
+   ],
+   "part": "Liver, spleen and lymph glands",
+   "name": "Swelling"
+  },
+  {
+   "text": "Bleeding gums are common. Nosebleeds happen sometimes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Gingival bleeding: Frequent (79-30%). Hearing impairment: Occasional (29-5%). Epistaxis: Occasional (29-5%)."
+    }
+   ],
+   "part": "Nose and mouth",
+   "name": "Bleeding"
+  },
+  {
+   "text": "Thick blood can cause bleeding and swollen veins at the back of the eye. These changes can be present even before eyesight is affected.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Ophthalmologic symptoms include blurred or double vision, retinal hemorrhage."
+    },
+    {
+     "src": "S14",
+     "quote": "Characteristic retinal vein dilation with tortuous “sausage link” appearance on retinal veins can be seen."
+    },
+    {
+     "src": "S14",
+     "quote": "as evidence of ocular HVS can be present without visual symptoms and is a treatment indication"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Changes at the back of the eye"
+  },
+  {
+   "text": "Some people get damage to the nerves in the arms and legs (peripheral neuropathy), which can be linked to the IgM.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Peripheral neuropathy: Occasional (29-5%)."
+    },
+    {
+     "src": "S4",
+     "quote": "IgM-related neuropathy that requires therapy"
+    }
+   ],
+   "part": "Nerves",
+   "name": "Nerve damage (neuropathy)"
+  },
+  {
+   "text": "Vertigo (a spinning feeling) is common. Hearing problems happen sometimes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hepatomegaly: Occasional (29-5%). Vertigo: Frequent (79-30%). Memory impairment: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Gingival bleeding: Frequent (79-30%). Hearing impairment: Occasional (29-5%)."
+    }
+   ],
+   "part": "Ears and balance",
+   "name": "Dizziness and hearing"
+  },
+  {
+   "text": "The kidneys sometimes work less well.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Renal insufficiency: Occasional (29-5%)."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney problems"
+  }
+ ],
+ "checks": [
+  {
+   "text": "An international expert group recommends a thorough first assessment. It covers questions and an examination, laboratory tests, a bone marrow sample and imaging. It also gives guidance on checking for anaemia, thick blood, nerve damage and other special problems.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "We provide recommendations for history-taking and physical examination, laboratory studies, bone marrow aspiration and biopsy analysis and imaging studies. We also provide guidance on the initial evaluation of special situations, such as anaemia, hyperviscosity, neuropathy, Bing-Neel syndrome and amyloidosis."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Full first assessment: history, physical examination, blood tests, bone marrow sample and scans",
+   "who": "Everyone newly diagnosed or suspected",
+   "start": "At diagnosis",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "People without symptoms whose blood counts are healthy should be watched rather than treated.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Patients with smoldering or asymptomatic Waldenström macroglobulinemia and preserved hematologic function should be observed without therapy."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Watchful monitoring without treatment",
+   "who": "People without symptoms whose blood counts are normal",
+   "start": "After diagnosis",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "The diagnosis is confirmed when blood tests find the abnormal IgM protein and a bone marrow sample shows that 10% or more of the cells are the abnormal lymphoplasmacytic cells.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Presence of IgM monoclonal protein associated with ≥10% clonal lymphoplasmacytic cells in bone marrow confirms the diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "A test for the MYD88 L265P gene change in the abnormal cells helps tell it apart from other conditions. It is not essential for the diagnosis.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "genetic testing for somatic mutation of MYD88L265P is a useful tool for differential diagnosis from other conditions"
+    },
+    {
+     "src": "S5",
+     "quote": "MYD88 is not required for the diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis can be difficult because people show many different signs and symptoms.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The diagnosis of Waldenström macroglobulinaemia (WM) can be challenging given the variety of signs and symptoms patients can present."
+    }
+   ]
+  },
+  {
+   "text": "Eye changes from thick blood can be present without any vision problems. An eye examination is advised when thick blood is suspected or IgM is above 3 g/dL.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "as evidence of ocular HVS can be present without visual symptoms and is a treatment indication"
+    },
+    {
+     "src": "S14",
+     "quote": "a fundoscopic examination should be performed in any patient with suspected HVS or with a serum IgM > 3 g/dL"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This is a related condition with an abnormal IgM protein. The MYD88 change is also found in most people with it, so the gene test alone cannot tell them apart. The bone marrow test showing 10% or more abnormal cells confirms Waldenström macroglobulinaemia.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The L265P mutation in MYD88 is detectable in more than 90% of patients and is found in most IgM MGUS patients."
+    },
+    {
+     "src": "S5",
+     "quote": "Presence of IgM monoclonal protein associated with ≥10% clonal lymphoplasmacytic cells in bone marrow confirms the diagnosis."
+    }
+   ],
+   "name": "IgM MGUS (monoclonal gammopathy of undetermined significance)"
+  },
+  {
+   "text": "Other blood cancers of B cells can look similar. Testing for the MYD88 gene change helps tell them apart.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Diagnostic discrimination of WM from overlapping B-cell malignancies is aided by MYD88 mutation status."
+    }
+   ],
+   "name": "Other B-cell cancers"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Ibrutinib has been approved by the US FDA and the European Medicines Agency for people with symptomatic Waldenström macroglobulinaemia. In a small study of 30 people who had not been treated before, IgM levels fell from 4,370 to 1,513 mg/dL and haemoglobin rose. An estimated 92% had no disease progression at 18 months. Responses are lower and slower in people whose cells have a CXCR4 gene change.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Ibrutinib is an oral Bruton's tyrosine kinase (BTK) inhibitor, which has recently gained approval by the United States (US) Food and Drug Administration (FDA) and the European Medicines Agency (EMA) for the treatment of patients with symptomatic Waldenström macroglobulinemia (WM)."
+    },
+    {
+     "src": "S21",
+     "quote": "Symptomatic, treatment-naïve patients with WM were eligible."
+    },
+    {
+     "src": "S21",
+     "quote": "A total of 30 patients with WM received ibrutinib."
+    },
+    {
+     "src": "S21",
+     "quote": "After ibrutinib treatment, median serum IgM levels declined from 4,370 to 1,513 mg/dL, bone marrow involvement declined from 65% to 20%, and hemoglobin level rose from 10.3 to 13.9 g/dL"
+    },
+    {
+     "src": "S21",
+     "quote": "The 18-month, estimated progression-free survival is 92% (95% CI, 73% to 98%)."
+    },
+    {
+     "src": "S11",
+     "quote": "Lower response rates and delayed responses to ibrutinib are associated with mutated CXCR4 in patients with WM."
+    },
+    {
+     "src": "S21",
+     "quote": "atrial fibrillation (10%), and hypertension (13%)"
+    },
+    {
+     "src": "S27",
+     "quote": "Disease progression can develop on ibrutinib"
+    }
+   ],
+   "name": "Ibrutinib",
+   "use": "Symptomatic disease. It is a tablet that blocks a protein called BTK.",
+   "watch": "Side effects in the small study included atrial fibrillation (an irregular heartbeat) in 10% and high blood pressure in 13%. The disease can start growing again during treatment.",
+   "standing": "Approved"
+  },
+  {
+   "text": "It is one of the preferred first treatments at the Mayo Clinic. A large trial of 201 people compared it with ibrutinib. Deep responses were 36.3% with zanubrutinib and 25.3% with ibrutinib. Irregular heartbeat, high blood pressure and pneumonia were less common with zanubrutinib.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The preferred Mayo Clinic induction is either rituximab and bendamustine (without rituximab maintenance) or zanubrutinib."
+    },
+    {
+     "src": "S18",
+     "quote": "zanubrutinib, a novel highly selective BTK inhibitor"
+    },
+    {
+     "src": "S30",
+     "quote": "Cohort 1 comprised 201 patients"
+    },
+    {
+     "src": "S30",
+     "quote": "At 44.4-month median follow-up, VGPR + CR rates were 36.3% with zanubrutinib versus 25.3% with ibrutinib in cohort 1"
+    },
+    {
+     "src": "S30",
+     "quote": "Any-grade adverse events (AEs) of diarrhea (34.7% v 22.8%), muscle spasms (28.6% v 11.9%), hypertension (25.5% v 14.9%), atrial fibrillation/flutter (23.5% v 7.9%), and pneumonia (18.4% v 5.0%) were more common with ibrutinib versus zanubrutinib; neutropenia (20.4% v 34.7%) was less common with ibrutinib versus zanubrutinib (cohort 1)."
+    }
+   ],
+   "name": "Zanubrutinib",
+   "use": "First treatment. It is a highly selective medicine that blocks BTK.",
+   "watch": "A low level of neutrophils (infection-fighting white cells) was more common with zanubrutinib (34.7% against 20.4%).",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 106 people with no comparison group, 13 of 14 untreated people and 86 of 92 people with relapsed or hard-to-treat disease responded. More studies are needed to compare it with standard treatments.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "Acalabrutinib is a selective, potent Bruton tyrosine-kinase inhibitor."
+    },
+    {
+     "src": "S25",
+     "quote": "106 (87%) patients were given acalabrutinib (14 were treatment naive and 92 had relapsed or refractory disease)"
+    },
+    {
+     "src": "S25",
+     "quote": "13 (93% [95% CI 66-100]) of 14 treatment naive patients achieved an overall response and 86 (93% [86-98]) of 92 relapsed or refractory patients"
+    },
+    {
+     "src": "S25",
+     "quote": "Further studies are needed to establish its efficacy against current standard treatments"
+    },
+    {
+     "src": "S25",
+     "quote": "Grade 3-4 adverse events occurring in more than 5% of patients were neutropenia (17 [16%] of 106 patients) and pneumonia (7 [7%])."
+    }
+   ],
+   "name": "Acalabrutinib",
+   "use": "Untreated or relapsed disease. It is another medicine that blocks BTK.",
+   "watch": "Serious side effects included low neutrophils in 16% and pneumonia in 7%.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In one study, rituximab given on its own produced some response in 52.2% of people. It works less well alone than in combination with other medicines. Guidelines advise against routine ongoing (maintenance) rituximab.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Rituximab produced objective or minor responses in 52.2% of patients and is an active agent in the treatment of WM."
+    },
+    {
+     "src": "S5",
+     "quote": "Rituximab-monotherapy is inferior to regimens that combine it with bendamustine, an alkylating agent, a proteosome inhibitor, or a BTK inhibitor."
+    },
+    {
+     "src": "S3",
+     "quote": "Routine rituximab maintenance should be avoided."
+    },
+    {
+     "src": "S24",
+     "quote": "Waldenström macroglobulinemia (WM) is a low-grade lymphoplasmacytic lymphoma that strongly expresses CD20 on the cell surface."
+    },
+    {
+     "src": "S24",
+     "quote": "the monoclonal antibody rituximab, which is directed against CD20+ expressed by B-cell lymphomas"
+    },
+    {
+     "src": "S14",
+     "quote": "Current chemotherapy strategies generally center on rituximab therapy in combination with other systemic agents."
+    },
+    {
+     "src": "S23",
+     "quote": "Treating physicians should be aware that an IgM 'flare' may occur in up to 54% of patients treated with rituximab; however, most of these patients experience a decrease in IgM levels within 4 months after the initiation of therapy."
+    },
+    {
+     "src": "S14",
+     "quote": "TPE should be performed before rituximab-based therapy in patients with an IgM level of ≥ 4,000 mg/dL or serum viscosity > 3.5 cp"
+    }
+   ],
+   "name": "Rituximab",
+   "use": "An antibody medicine aimed at CD20, a marker on the lymphoma cells. It is mostly given with other medicines.",
+   "watch": "IgM can rise for a while after starting it (an IgM 'flare'). In one study this happened in up to 54% of people, and most saw IgM fall within 4 months. Plasma exchange is advised first if IgM is 4,000 mg/dL or more, or the blood is very thick.",
+   "standing": "In use"
+  },
+  {
+   "text": "Recommended by Mayo guidelines as a first treatment, and one of the preferred Mayo first choices in its most recent update.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "we recommend bendamustine-rituximab as primary therapy for bulky disease, profound hematologic compromise, or constitutional symptoms attributable to WM"
+    },
+    {
+     "src": "S5",
+     "quote": "The preferred Mayo Clinic induction is either rituximab and bendamustine (without rituximab maintenance) or zanubrutinib."
+    }
+   ],
+   "name": "Bendamustine with rituximab (BR)",
+   "use": "First treatment, especially for bulky disease, very low blood counts or general symptoms",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one study of untreated people with symptoms, 83% responded. The middle time to respond was 4.1 months.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Dexamethasone-rituximab-cyclophosphamide is an alternative, particularly for nonbulky WM."
+    },
+    {
+     "src": "S20",
+     "quote": "we designed a phase II study that included previously untreated symptomatic patients with WM who received a combination of dexamethasone, rituximab, and cyclophosphamide (DRC)"
+    },
+    {
+     "src": "S20",
+     "quote": "On an intent-to-treat basis, 83% of patients (95% CI, 73% to 91%) achieved a response"
+    },
+    {
+     "src": "S20",
+     "quote": "The median time to response was 4.1 months."
+    },
+    {
+     "src": "S20",
+     "quote": "Treatment with DRC was well tolerated, with 9% of patients experiencing grade 3 or 4 neutropenia and approximately 20% of patients experiencing some form of toxicity related to rituximab."
+    }
+   ],
+   "name": "Dexamethasone, rituximab and cyclophosphamide (DRC)",
+   "use": "First treatment, particularly for disease without large swellings",
+   "watch": "9% had a serious drop in neutrophils, and about 20% had some side effect from rituximab.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of untreated people given bortezomib, dexamethasone and rituximab, 85% responded. A small study of weekly bortezomib with rituximab found responses in 23 of 26 untreated people (88%). Another found responses in 81% of people with relapsed or hard-to-treat disease.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In the absence of neuropathy, a bortezomib-rituximab-based option is reasonable for relapsed or refractory disease."
+    },
+    {
+     "src": "S22",
+     "quote": "we evaluated the activity of bortezomib, dexamethasone, and rituximab (BDR) combination in previously untreated symptomatic patients with Waldenström macroglobulinemia (WM)"
+    },
+    {
+     "src": "S22",
+     "quote": "On intent to treat, 85% responded"
+    },
+    {
+     "src": "S29",
+     "quote": "This study aimed to determine the activity and safety of weekly bortezomib and rituximab in patients with untreated Waldenström Macroglobulinemia (WM)."
+    },
+    {
+     "src": "S29",
+     "quote": "Twenty-six patients were treated. At least MR was observed in 23/26 patients (88%)"
+    },
+    {
+     "src": "S26",
+     "quote": "This study aimed to determine activity and safety of weekly bortezomib and rituximab in patients with relapsed/refractory Waldenström macroglobulinemia (WM)."
+    },
+    {
+     "src": "S26",
+     "quote": "At least minimal response (MR) or better was observed in 81%"
+    },
+    {
+     "src": "S22",
+     "quote": "Peripheral neuropathy occurred in 46% (grade ≥3 in 7%)"
+    },
+    {
+     "src": "S19",
+     "quote": "Herpes zoster prophylaxis is necessary with BDR"
+    }
+   ],
+   "name": "Bortezomib-based treatment (with dexamethasone and/or rituximab)",
+   "use": "Untreated or relapsed disease. For relapsed disease, guidelines suggest it where there is no nerve damage.",
+   "watch": "Nerve damage (neuropathy). In one study it occurred in 46%. Another study said medicine to prevent shingles (herpes zoster) is needed with this combination.",
+   "standing": "In use"
+  },
+  {
+   "text": "A large trial of 414 people, most with WM and some with closely related lymphomas, compared fludarabine with chlorambucil. People given fludarabine went longer without the disease getting worse (36.3 against 27.1 months).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Everolimus and purine analogs are suitable options for refractory or multiply relapsed WM."
+    },
+    {
+     "src": "S28",
+     "quote": "enrolling 414 eligible patients (339 with WM, 37 with non-mucosa-associated lymphoid tissue marginal zone lymphoma, and 38 with lymphoplasmacytic lymphoma) who were randomly assigned to receive chlorambucil or fludarabine"
+    },
+    {
+     "src": "S28",
+     "quote": "median progression-free survival (PFS), and duration of response (DR) were significantly improved in the fludarabine arm compared with the chlorambucil arm: PFS, 36.3 versus 27.1 months (P = .012)"
+    },
+    {
+     "src": "S6",
+     "quote": "Purine nucleoside analogues are active but usage is declining in favor of less toxic alternatives."
+    }
+   ],
+   "name": "Fludarabine and other purine analogues",
+   "use": "Mainly for hard-to-treat or relapsed disease",
+   "watch": "Their use is declining in favour of less toxic alternatives.",
+   "standing": "In use"
+  },
+  {
+   "text": "Everolimus, thalidomide, lenalidomide, carfilzomib and venetoclax have all shown activity in relapsed disease.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Bortezomib, cyclophosphamide, fludarabine, thalidomide, everolimus, Bruton Tyrosine Kinase inhibitors, carfilzomib, lenalidomide, bendamustine, and venetoclax have all been shown to have activity in relapsed WM."
+    }
+   ],
+   "name": "Other medicines for relapsed disease",
+   "use": "Relapsed or hard-to-treat disease",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A machine removes plasma, which carries the IgM, and returns the blood cells. It quickly reverses symptoms of thick blood, and one or two sessions are often enough. Medicines are still needed for long-term control.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Any patient with symptoms of hyperviscosity should first be treated with plasmapheresis."
+    },
+    {
+     "src": "S14",
+     "quote": "Therapeutic plasma exchange (TPE) removes large-molecular-weight substances from patient plasma, including paraproteins, with the return of all cellular components to the patient."
+    },
+    {
+     "src": "S14",
+     "quote": "Despite the lack of randomized trials, this procedure rapidly reverses the clinical symptoms of hyperviscosity."
+    },
+    {
+     "src": "S14",
+     "quote": "only one or two sessions of TPE are necessary to reduce HVS in WM"
+    },
+    {
+     "src": "S14",
+     "quote": "chemotherapy should be used for long-term disease control and consequent reduction of serum paraproteins"
+    },
+    {
+     "src": "S14",
+     "quote": "Potential complications of TPE include hypotension, allergic reaction to replacement fluid, hypofibrinogenemia, and metabolic abnormalities caused by citrate use."
+    }
+   ],
+   "name": "Plasma exchange (plasmapheresis)",
+   "use": "Quickly thinning the blood when there are symptoms of hyperviscosity",
+   "watch": "Possible problems include low blood pressure, allergic reactions to the replacement fluid and chemical changes from the anticoagulant used.",
+   "standing": "In use"
+  },
+  {
+   "text": "This uses the person's own stem cells. It may be considered for selected people at first or second relapse. For people aged 70 or younger who could later have this transplant, collecting stem cells for later use may be considered in first remission.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In select patients with chemosensitive disease, autologous stem cell transplantation should be considered at first or second relapse."
+    },
+    {
+     "src": "S3",
+     "quote": "Stem cell harvest for future use may be considered in first remission for patients 70 years or younger who are potential candidates for autologous stem cell transplantation."
+    }
+   ],
+   "name": "Autologous stem cell transplant",
+   "use": "Selected people with relapsed disease that responds to chemotherapy",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "An early study included only 3 people with Waldenström macroglobulinaemia, so it says very little about this condition.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "25 patients with heavily pretreated MM (22) or Waldenstrom macroglobulinemia (3)"
+    },
+    {
+     "src": "S31",
+     "quote": "The most common nonhematologic adverse events (AEs) were nausea (75%), fatigue (70%)"
+    }
+   ],
+   "name": "Selinexor",
+   "use": "Tested in heavily pre-treated blood cancers",
+   "watch": "Nausea (75%) and tiredness (70%) were common.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase 2 trial, not yet recruiting, will test four cycles of this combination followed by zanubrutinib alone.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Status: NOT_YET_RECRUITING. Phase: PHASE2."
+    },
+    {
+     "src": "S34",
+     "quote": "in treatment-naïve symptomatic Waldenström macroglobulinemia (WM) patients"
+    },
+    {
+     "src": "S34",
+     "quote": "Eligible patients will receive four cycles of the ZBR regimen, followed by zanubrutinib monotherapy for an additional eight months."
+    }
+   ],
+   "name": "Zanubrutinib with reduced-dose bendamustine and an anti-CD20 antibody (trial)",
+   "use": "Untreated people with symptoms",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early (phase 1) trial, not yet recruiting, will look for the best dose and test safety.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "Ibrutinib Followed by BR (Bendamustine and Rituximab) as a Time-Limited Therapy for Waldenström Macroglobulinemia. Status: NOT_YET_RECRUITING. Phase: PHASE1."
+    },
+    {
+     "src": "S36",
+     "quote": "A 3+3 dose-escalation phase to determine the Maximum Tolerated Dose (MTD) and Recommended Phase II Dose (RP2D) of the I+BR regimen in Waldenström Macroglobulinemia (WM) patients"
+    },
+    {
+     "src": "S36",
+     "quote": "A dose-expansion phase to evaluate the safety, tolerability, and efficacy of the time-limited regimen at the MTD/RP2D."
+    }
+   ],
+   "name": "Ibrutinib followed by bendamustine and rituximab (trial)",
+   "use": "A treatment given for a fixed length of time",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Orphanet describes the inheritance as multigenic or multifactorial. This means several genes and other factors may play a part. The gene changes found in the abnormal cells are 'somatic', meaning they arise in those cells during life.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Inheritance: Multigenic/multifactorial.\nHow common: Annual incidence, Europe: 1-9 / 1 000 000."
+    },
+    {
+     "src": "S10",
+     "quote": "Next-generation sequencing has revealed recurring somatic mutations in Waldenström macroglobulinemia (WM)"
+    }
+   ],
+   "q": "Is it inherited?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Not everyone with the condition needs treatment. Those who do not can be monitored until symptoms appear.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Not all patients who fulfill WM criteria require therapy; these patients can be observed until symptoms develop."
+    }
+   ],
+   "title": "Watch and wait"
+  },
+  {
+   "text": "Treatment is matched to the person, including their age and other health conditions. Keeping side effects low is an important part of choosing treatment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Therapeutic strategy in WM should be based on individual patient and disease characteristics (age, comorbidities, need for rapid disease control, candidacy for autologous transplantation, cytopenias, IgM-related complications, hyperviscosity, and neuropathy)."
+    },
+    {
+     "src": "S5",
+     "quote": "Given WM's natural history, the reduction of therapy toxicity is an important part of treatment selection."
+    }
+   ],
+   "title": "Getting older and choosing treatment"
+  },
+  {
+   "text": "Experts encourage taking part in clinical trials, where available, at every stage.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "we advocate participation in clinical trials, if available, at every stage of WM"
+    }
+   ],
+   "title": "Clinical trials"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is rituximab on its own a good first treatment?",
+   "a": {
+    "text": "An older Mayo guideline said people with milder symptoms, such as modest blood count problems, should receive rituximab alone.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Symptomatic patients with modest hematologic compromise, IgM-related neuropathy that requires therapy, or hemolytic anemia unresponsive to corticosteroids should receive standard doses of rituximab alone without maintenance therapy."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer Mayo update says rituximab alone works less well than combinations, and prefers bendamustine-rituximab or zanubrutinib as a first treatment.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Rituximab-monotherapy is inferior to regimens that combine it with bendamustine, an alkylating agent, a proteosome inhibitor, or a BTK inhibitor. The preferred Mayo Clinic induction is either rituximab and bendamustine (without rituximab maintenance) or zanubrutinib."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How long must a first response last before the same treatment is repeated at relapse?",
+   "a": {
+    "text": "An older Mayo guideline said to repeat the original treatment if the response had lasted more than 2 years.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "For patients who experience relapse after a response to initial therapy of more than 2 years' duration, the original therapy should be repeated."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer Mayo guideline uses 3 years or more before the next treatment was needed, together with good tolerance of the earlier treatment.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "At relapse, retreatment with the original therapy is reasonable in patients with prior durable responses (time to next therapy ≥3 years) and good tolerability to previous regimen."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Who should be considered for a stem cell transplant at relapse?",
+   "a": {
+    "text": "An older Mayo guideline said a transplant using the person's own stem cells should be considered in all eligible people with relapsed disease.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Autologous stem cell transplant should be considered in all eligible patients with relapsed disease."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer Mayo guideline limits this to selected people whose disease responds to chemotherapy, at first or second relapse.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "In select patients with chemosensitive disease, autologous stem cell transplantation should be considered at first or second relapse."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Does my disease need treatment now, or can we watch and wait?",
+    "Has my MYD88 and CXCR4 gene status been tested, and what does it mean for me?",
+    "Do I need an eye check for signs of thick blood?",
+    "Which symptoms should make me seek help straight away?"
+   ]
+  },
+  {
+   "when": "When choosing treatment",
+   "qs": [
+    "Which treatment options suit my age and other health conditions?",
+    "What are the main side effects of each option, and how are they managed?",
+    "Is there a clinical trial I could join?",
+    "Is the treatment given for a fixed time or continuously?"
+   ]
+  },
+  {
+   "when": "During and after treatment",
+   "qs": [
+    "How often will my IgM and blood counts be checked?",
+    "What happens if my IgM goes up after starting treatment?",
+    "What are the options if the disease comes back?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The highest-quality evidence, from carefully run randomised trials, is still scarce.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, the highest-quality evidence from rigorously conducted randomized clinical trials remains scant."
+    }
+   ]
+  },
+  {
+   "text": "Why the disease can start growing again during ibrutinib treatment is not fully understood.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Disease progression can develop on ibrutinib, although the molecular basis remains to be clarified."
+    }
+   ]
+  },
+  {
+   "text": "Doctors cannot yet predict who will have an IgM flare after rituximab.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Factors predicting an initial increase in IgM levels could not be identified."
+    }
+   ]
+  },
+  {
+   "text": "More research is needed before ibrutinib alone can be recommended as a first treatment for people who have had thick blood (hyperviscosity).",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "There is also limited frontline data on the use of ibrutinib monotherapy, although more investigation is needed prior to recommending it for patients with a history of HVS due to WM/LPL"
+    }
+   ]
+  },
+  {
+   "text": "How many people worldwide are living with the condition is unknown.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: Unknown."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1418 @@
+{
+ "orpha": "659744",
+ "slug": "ocular-surface-squamous-neoplasia",
+ "name": "Ocular surface squamous neoplasia",
+ "synonyms": [
+  "OSSN"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:659744",
+   "url": "https://www.orpha.net/en/disease/detail/659744",
+   "kind": "orphanet"
+  },
+  "S3": {
+   "label": "Shah 2012: Topical interferon alfa-2b for management of ocular surface squamous neoplasia in 23 cases: outcomes based on American Joint Committee on Cancer classification",
+   "url": "https://doi.org/10.1001/archophthalmol.2011.385",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Sayed-Ahmed 2017: Diagnosis and Medical Management of Ocular Surface Squamous Neoplasia",
+   "url": "https://doi.org/10.1080/17469899.2017.1263567",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Cicinelli 2018: Clinical Management of Ocular Surface Squamous Neoplasia: A Review of the Current Evidence",
+   "url": "https://doi.org/10.1007/s40123-018-0140-z",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Hӧllhumer 2021: Ocular surface squamous neoplasia: management and outcomes",
+   "url": "https://doi.org/10.1038/s41433-021-01422-3",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Rudkin 2015: Management of diffuse ocular surface squamous neoplasia: efficacy and complications of topical chemotherapy",
+   "url": "https://doi.org/10.1111/ceo.12377",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Al 2019: Update on pharmacotherapy for ocular surface squamous neoplasia",
+   "url": "https://doi.org/10.1186/s40662-019-0150-5",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Ong 2016: Anterior Segment Imaging in Ocular Surface Squamous Neoplasia",
+   "url": "https://doi.org/10.1155/2016/5435092",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Yeoh 2022: The Management of Ocular Surface Squamous Neoplasia (OSSN)",
+   "url": "https://doi.org/10.3390/ijms24010713",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Rathi 2018: Ocular surface squamous neoplasia in HIV-infected patients: current perspectives",
+   "url": "https://doi.org/10.2147/hiv.s120517",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Monroy 2023: Medical treatment for ocular surface squamous neoplasia",
+   "url": "https://doi.org/10.1038/s41433-023-02434-x",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Alvarez 2021: Management of ocular surface squamous neoplasia: Bowman Club Lecture 2021",
+   "url": "https://doi.org/10.1136/bmjophth-2021-000842",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Kozma 2022: Topical pharmacotherapy for ocular surface squamous neoplasia: systematic review and meta-analysis",
+   "url": "https://doi.org/10.1038/s41598-022-18545-6",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Viani 2017: Adjuvant treatment or primary topical monotherapy for ocular surface squamous neoplasia: a systematic review",
+   "url": "https://doi.org/10.5935/0004-2749.20170032",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Hirst 2007: Randomized controlled trial of topical mitomycin C for ocular surface squamous neoplasia: early resolution",
+   "url": "https://doi.org/10.1016/j.ophtha.2006.09.026",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Chen 2004: Mitomycin C as an adjunct in the treatment of localised ocular surface squamous neoplasia",
+   "url": "https://doi.org/10.1136/bjo.88.1.17",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Gichuhi 2016: Topical fluorouracil after surgery for ocular surface squamous neoplasia in Kenya: a randomised, double-blind, placebo-controlled trial",
+   "url": "https://doi.org/10.1016/s2214-109x(16)30052-3",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Shields 2021: Primary treatment of ocular surface squamous neoplasia with topical interferon alpha-2b: Comparative analysis of outcomes based on original tumor configuration",
+   "url": "https://doi.org/10.4103/ijo.ijo_1665_20",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Asena 2015: Topical Bevacizumab for the Treatment of Ocular Surface Squamous Neoplasia",
+   "url": "https://doi.org/10.1089/jop.2014.0158",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Nagata 2014: LRIG1 as a potential novel marker for neoplastic transformation in ocular surface squamous neoplasia",
+   "url": "https://doi.org/10.1371/journal.pone.0093164",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Mercado 2019: Surgical versus medical treatment for ocular surface squamous neoplasia: A quality of life comparison",
+   "url": "https://doi.org/10.1016/j.jtos.2018.09.001",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Meide 2025: US Incidence and Demographics of Ocular Surface Squamous Neoplasia in the IRIS® Registry 2014-2021",
+   "url": "https://doi.org/10.1016/j.ophtha.2025.04.014",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Kounatidou 2026: Ocular Surface Squamous Neoplasia: A Cohort Study and Updates in the Pathogenesis, Diagnosis, and Medical Management",
+   "url": "https://doi.org/10.1080/08820538.2025.2536229",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "NCT05797415: Sentinel Lymph Node Biopsy in Ocular Surface and Adnexal Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT05797415",
+   "kind": "trial"
+  },
+  "S29": {
+   "label": "NCT04704648: Feasibility Study of Ocular Surface Squamous Neoplasia Surgical Excision in People Living With HIV in Sub-Saharan Africa",
+   "url": "https://clinicaltrials.gov/study/NCT04704648",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Ocular surface squamous neoplasia (OSSN) is a group of growths on the clear front of the eye and the thin skin over the white of the eye. They range from mildly abnormal cells to a cancer that can grow deeper. Sunlight is the main risk. It can be treated with surgery or with medicines, often given as eye drops.",
+  "evidence": [
+   {
+    "src": "S6",
+    "quote": "ocular surface squamous neoplasia (OSSN) is an umbrella term which includes a broad spectrum of conjunctival malignancies, ranging from mild epithelial dysplasia to invasive squamous carcinoma (SCC)"
+   },
+   {
+    "src": "S6",
+    "quote": "The primary risk factor for OSSN is ultraviolet (UV) B radiation"
+   },
+   {
+    "src": "S10",
+    "quote": "OSSN most frequently originates at the limbus and can extend into the cornea or conjunctiva but can involve either of these structures in isolation"
+   },
+   {
+    "src": "S7",
+    "quote": "Surgery is the gold standard for the management of small OSSN lesions."
+   },
+   {
+    "src": "S7",
+    "quote": "The most commonly used agents are interferon-α2b (IFN), mitomycin-C (MMC) and 5-fluorouracil (5FU)."
+   },
+   {
+    "src": "S10",
+    "quote": "IFNα-2b for OSSN can be used as topical eye drops, subconjunctival injections, or a combination of both"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "OSSN covers a spectrum of epithelial lesions of the conjunctiva and cornea, from dysplasia to invasive squamous cell carcinoma. It is the most common non-pigmented malignancy of the ocular surface. Reported incidence ranges from 0.03 to 1.9 per 100,000 persons a year. A US registry of 13 383 patients found 3.4 cases per 100 00 patient-years, and the rate within that registry rose 2.9-fold between 2014 and 2021.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "It is the most common non-pigmented malignancy of the ocular surface"
+    },
+    {
+     "src": "S10",
+     "quote": "Ocular surface squamous neoplasia (OSSN) encompasses a spectrum of corneal as well as conjunctival lesions ranging in severity from epithelial dysplasia to conjunctival intraepithelial neoplasia in situ to invasive squamous cell carcinoma (SCC)"
+    },
+    {
+     "src": "S7",
+     "quote": "incidence ranging from 0.03 to 1.9 per 100,000 persons/year"
+    },
+    {
+     "src": "S26",
+     "quote": "A total of 13 924 unique eyes from 13 383 patients."
+    },
+    {
+     "src": "S26",
+     "quote": "The annual incidence from 2014 to 2021 in the IRIS Registry was 3.4 per 100 00 patient-years. The incidence within the registry of OSSN increased 2.9 times from 2014 to 2021."
+    }
+   ]
+  },
+  {
+   "text": "UV-B exposure is the main risk factor. Others include male sex, older age, smoking and immune dysregulation such as immunosuppression after organ transplant. HIV and HPV types 16 and 18 may play a role. HIV is linked to an eightfold higher risk, younger presentation, a more severe course and more frequent recurrence. Mutations in p53 with CC > TT changes point to sunlight as a cause. No clear genetic mutation has been linked to OSSN.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The primary risk factor for OSSN is ultraviolet (UV) B radiation, with people chronically exposed to direct solar light and those involved in outdoor occupations being at the most risk"
+    },
+    {
+     "src": "S6",
+     "quote": "Non-modifiable risk factors include male gender and age"
+    },
+    {
+     "src": "S6",
+     "quote": "Modifiable risk factors are cigarette smoking [, ], vitamin A or retinol deficiency [], chronic trauma or inflammation [], and exposure to petroleum products"
+    },
+    {
+     "src": "S6",
+     "quote": "Infectious diseases such as human immunodeficiency virus types 1 and 2 (HIV-1 and -2) [–], human papillomavirus (HPV) serotypes 16 and 18 [], and hepatitis B and C virus [] play a putative role in the pathogenesis of OSSN."
+    },
+    {
+     "src": "S6",
+     "quote": "Immune dysregulation syndromes other than AIDS, including iatrogenic immunosuppression post-organ transplantation"
+    },
+    {
+     "src": "S6",
+     "quote": "HIV has been associated with a eightfold increased risk of OSSN"
+    },
+    {
+     "src": "S6",
+     "quote": "HIV infection has been associated with younger age at presentation of OSSN [, ], female or no gender predilection [, , ], more severe course [, ], bilaterality [], worse prognosis [], and increased risk of recurrence []"
+    },
+    {
+     "src": "S6",
+     "quote": "one of the key events reported are mutations affecting the tumor suppressor gene p53, with a high percentage of CC > TT alterations, which confirms the causative role of solar rays in the etiology of the tumor"
+    },
+    {
+     "src": "S6",
+     "quote": "There is no clear genetic mutation associated with OSSN"
+    }
+   ]
+  },
+  {
+   "text": "The typical lesion is a one-sided, vascularised mass at the limbus (the edge of the cornea) in the area left uncovered by the eyelids. Lesions may be gelatinous, leukoplakic, papillary or other forms. Less obvious presentations, such as corneal opalescence or chronic conjunctivitis, can delay diagnosis. Staging uses the AJCC TNM system.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The usual presentation of OSSN is a unilateral vascularized limbal mass located in the inter-palpebral fissure"
+    },
+    {
+     "src": "S6",
+     "quote": "According to its morphology, OSSN can be classified into nodular, nodulo-ulcerative"
+    },
+    {
+     "src": "S6",
+     "quote": "gelatinous, leukoplakic, placoid, or papillary forms"
+    },
+    {
+     "src": "S6",
+     "quote": "The tumor may also have a less obvious appearance, such as opalescence on the cornea or chronic conjunctivitis"
+    },
+    {
+     "src": "S6",
+     "quote": "leading to a considerable delay in the correct diagnosis"
+    },
+    {
+     "src": "S6",
+     "quote": "Tumor staging is assessed using the TNM (Tumor, Node, Metastasis) definitions, as stated in the American Joint Committee on Cancer (AJCC) recommendations"
+    }
+   ]
+  },
+  {
+   "text": "The gold standard for diagnosis is still histopathology after an incisional or excisional biopsy. High-resolution anterior segment OCT shows a thickened, hyperreflective epithelium with an abrupt transition to normal epithelium. It can be used for diagnosis and monitoring, but it cannot show deep invasion or histological grade. Ultrasound biomicroscopy is more useful for judging whether the tumour has spread into the eye.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The gold standard for the diagnosis of OSSN remains histopathologic evaluation following an incisional or excisional biopsy"
+    },
+    {
+     "src": "S10",
+     "quote": "OSSN has a classic appearance on OCT with three characteristic features: (1) hyperreflective, (2) thickened epithelium with (3) an abrupt transition point between normal and abnormal epithelium"
+    },
+    {
+     "src": "S15",
+     "quote": "Anterior segment high-resolution optical coherence tomography is an excellent tool for diagnosing and monitoring OSSN"
+    },
+    {
+     "src": "S6",
+     "quote": "The main limitation of HR-OCT is the impossibility to perceive deep invasion of the tumor or the histologic grade."
+    },
+    {
+     "src": "S11",
+     "quote": "Studies on the use of UBM in diagnosing OSSN have shown that UBM is most useful in assessing intraocular tumor extension and metastasis"
+    }
+   ]
+  },
+  {
+   "text": "Treatment options are no-touch excision with wide margins and cryotherapy, or topical interferon alfa-2b, 5-fluorouracil or mitomycin C. These drugs can be used as primary therapy, before surgery to shrink the tumour, or after surgery to prevent recurrence. A meta-analysis that included 7 studies (4 in the pooled analysis) found no significant difference between surgery and topical therapy in clinical success or recurrence. There is no consensus or formal guideline on the best approach. Diffuse disease often needs several courses of treatment.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Excision is generally accomplished with wide margins, typically 4 mm, using a no-touch technique."
+    },
+    {
+     "src": "S10",
+     "quote": "Cryotherapy of the limbus and conjunctival borders in a double freeze/slow thaw manner and absolute alcohol placement on the limbus are usually performed as adjuvant therapies."
+    },
+    {
+     "src": "S4",
+     "quote": "The principal topical chemotherapy agents used in the management of OSSN are interferon-α2b, 5-fluorouracil, and mitomycin C."
+    },
+    {
+     "src": "S4",
+     "quote": "Topical chemotherapy for OSSN can be used as primary therapy, for chemoreduction prior to surgical excision, and postoperatively to prevent tumor recurrence."
+    },
+    {
+     "src": "S16",
+     "quote": "From 7859 records, 7 articles were included in the qualitative and 4 in the quantitative synthesis."
+    },
+    {
+     "src": "S16",
+     "quote": "There were no significant differences between surgical excision and topical pharmacotherapy regarding the clinical success [odds ratio (OR): 0.785; confidence interval (CI): 0.130-4.736, P = 0.792)] and tumor recurrence (OR: 0.746; CI: 0.213-2.609; P = 0.646)."
+    },
+    {
+     "src": "S12",
+     "quote": "Currently, there is no consensus regarding the best way to manage OSSN with no existing guidelines to date."
+    },
+    {
+     "src": "S8",
+     "quote": "Compared to localized disease, diffuse disease often requires multiple treatment efforts."
+    }
+   ]
+  },
+  {
+   "text": "Recurrence after treatment has been reported in up to 39% of cases. It is linked to involved surgical margins, HIV status and histological grade, and is most common within the first 6 months after resection. HIV or predisposing conditions should be ruled out when the presentation is atypical.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "a recurrence risk of up to 39% after treatment has been reported in the literature"
+    },
+    {
+     "src": "S6",
+     "quote": "Recurrences take place most frequently within the first 6 months after resection, and the recurrence rate is closely dependent on the involvement of surgical margins [], the presence of feeder vessels [], the HIV infection status [, , ], histopathologic grade []"
+    },
+    {
+     "src": "S6",
+     "quote": "HIV infection or predisposing conditions, such as xeroderma pigmentosum or atopic conjunctivitis, should be ruled out in all patients with a diagnosis of OSSN and atypical presentation (i.e., young age, bilateral or multifocal tumors, and history of rapid tumor growth)"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "A large US eye registry of 13 383 patients found about 3.4 new cases for every hundred thousand patient-years.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "A total of 13 924 unique eyes from 13 383 patients."
+    },
+    {
+     "src": "S26",
+     "quote": "The annual incidence from 2014 to 2021 in the IRIS Registry was 3.4 per 100 00 patient-years."
+    }
+   ],
+   "value": "3.4"
+  },
+  {
+   "text": "In that same registry the average age was 67, and 88% of people were older than 50.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "The average age was 67 years, with 88% of patients older than 50 years and 62% older than 65 years."
+    }
+   ],
+   "value": "67 years"
+  },
+  {
+   "text": "A US study found that men had a 12 times higher rate than women.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "U.S. men had a 12-fold higher incidence rate than U.S. women"
+    }
+   ],
+   "value": "12-fold"
+  },
+  {
+   "text": "The growth can come back after treatment. Studies have reported this happening in up to 39% of cases, so regular check-ups matter.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "a recurrence risk of up to 39% after treatment has been reported in the literature"
+    },
+    {
+     "src": "S13",
+     "quote": "Patient counseling is crucial, with emphasis on regular follow-up to address high recurrence rates"
+    }
+   ],
+   "value": "Up to 39%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "In very advanced cases, the growth has caused a serious inflammation of the white of the eye, with severe pain and loss of sight.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "in very advanced cases, necrotizing scleritis, associated with severe pain and visual loss, have been described"
+    }
+   ],
+   "sign": "Severe eye pain with loss of sight"
+  },
+  {
+   "text": "People with OSSN, especially those with HIV, are advised to see an eye doctor early if the unaffected eye develops any symptoms.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "early presentation to an ophthalmologist for of any symptoms in the unaffected eye"
+    }
+   ],
+   "sign": "Any new symptoms in the other eye"
+  }
+ ],
+ "how": [
+  {
+   "text": "Ultraviolet (UV) light from the sun reaches the surface of the eye and can damage the DNA in its cells, causing changes that encourage cancer.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "As with cutaneous malignancies, UV can damage DNA and lead to the development of cancer promoting mutations"
+    }
+   ]
+  },
+  {
+   "text": "One key change is damage to p53, a gene that normally helps stop cells growing out of control. The pattern of these changes points to sunlight as the cause.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "one of the key events reported are mutations affecting the tumor suppressor gene p53, with a high percentage of CC > TT alterations, which confirms the causative role of solar rays in the etiology of the tumor"
+    }
+   ]
+  },
+  {
+   "text": "When the body's immune defences against the growth break down, other risk factors find it easier to turn cells abnormal.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "It is thought that the breakdown of the human body’s immune surveillance against the tumor creates a “permissive environment” for other risk factors to trigger malignant transformation of the epithelial cells"
+    }
+   ]
+  },
+  {
+   "text": "The abnormal cells first stay in the surface layer. If they break through the thin layer underneath, the growth becomes an invasive cancer.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "distinctly neoplastic cells with an intact basal membrane are characteristic of the carcinoma in situ. When the basal membrane is involved, the tumor acquires features that are characteristic of invasive SCC."
+    }
+   ]
+  },
+  {
+   "text": "People usually notice a red, irritated eye or a new lump on the eye. Some have no symptoms at all, and the growth is found at a routine eye test.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The most common signs and symptoms are a red eye, ocular irritation, and the appearance of a new mass in the eye"
+    },
+    {
+     "src": "S10",
+     "quote": "Individuals with OSSN can be asymptomatic and their tumors are often identified incidentally on a routine eye examination."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "OSSN can start in childhood. An Australian study found that people who spent more than half their time outdoors in their first 6 years of life were among those at greatest risk of the growth.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult, Childhood, Elderly."
+    },
+    {
+     "src": "S6",
+     "quote": "According to an Australian population-based study [], Individuals with fair skin, light iris color and/or susceptible to sunburn, those who spent > 50% of time outdoors during the first 6 years of life, and those living within 30° of the equator carry the greatest risk for developing the tumor"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Early sun matters"
+  },
+  {
+   "text": "Younger people can be affected, especially those with xeroderma pigmentosum (XP, a condition in which the body cannot repair sun damage) or HIV. In developing countries, people with HIV now tend to be diagnosed in their third or fourth decade of life.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "these lesions can also occur in younger individuals, especially when associated with xeroderma pigmentosum (XP) or human immunodeficiency virus (HIV)"
+    },
+    {
+     "src": "S13",
+     "quote": "Mean age at presentation of OSSN has dropped to the third to fourth decade in HIV-positive patients in developing countries."
+    }
+   ],
+   "age": "Young adulthood",
+   "title": "Younger people with HIV or XP"
+  },
+  {
+   "text": "Most people with OSSN are older. Men in their 50s are commonly affected. In a large US registry, the average age was 67 and 88% were over 50.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Men in their 6th decade of life are commonly affected"
+    },
+    {
+     "src": "S26",
+     "quote": "The average age was 67 years, with 88% of patients older than 50 years and 62% older than 65 years."
+    }
+   ],
+   "age": "Over 50",
+   "title": "Most common in older adults"
+  }
+ ],
+ "body": [
+  {
+   "text": "The usual sign is a lump with its own blood vessels on one eye, where the clear cornea meets the white of the eye, in the area not covered by the eyelids. Less often, both eyes are affected or there are several lumps.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The usual presentation of OSSN is a unilateral vascularized limbal mass located in the inter-palpebral fissure; it can also present as a bilateral/multifocal mass, albeit rarely"
+    }
+   ],
+   "part": "Eye surface",
+   "name": "A lump at the edge of the cornea"
+  },
+  {
+   "text": "The growth usually starts at the edge of the cornea and can spread onto the cornea or the conjunctiva (the thin skin over the white of the eye). Sometimes it affects only one of these.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "OSSN most frequently originates at the limbus and can extend into the cornea or conjunctiva but can involve either of these structures in isolation"
+    }
+   ],
+   "part": "Cornea",
+   "name": "Spread onto the clear window of the eye"
+  },
+  {
+   "text": "OSSN is usually a slow-growing growth that stays in one place. Rarely, it can grow into the eyeball, the eye socket or the sinuses. In people with HIV, the growths are more often large and more often grow into the cornea, the white of the eye and the eye socket.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Although OSSN is typically a localized and slow growing tumor, it can rarely invade the sinuses, orbit or the globe"
+    },
+    {
+     "src": "S13",
+     "quote": "HIV-infected patients reveal large aggressive tumors, higher-grade malignancy, higher incidence of corneal, scleral, and orbital invasion"
+    }
+   ],
+   "part": "Eye and eye socket",
+   "name": "Deeper spread (rare)"
+  },
+  {
+   "text": "OSSN shows little tendency to spread to other parts of the body.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Overall, OSSN has a good/fair prognosis, with little tendency to metastasize"
+    }
+   ],
+   "part": "Rest of the body",
+   "name": "Spread beyond the eye"
+  },
+  {
+   "text": "If OSSN is misdiagnosed or its extent is underestimated, this can lead to loss of sight that could have been prevented, and to the need for stronger treatment.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "understaging and misdiagnosis of this condition often lead to a preventable loss of vision and the need for more aggressive treatments"
+    }
+   ],
+   "part": "Vision",
+   "name": "Sight"
+  }
+ ],
+ "checks": [
+  {
+   "text": "OSSN can be the first sign of HIV. Doctors are advised to test for HIV when the growth looks unusual or where HIV is common. When the growth looks unusual, they are also advised to rule out conditions such as xeroderma pigmentosum or atopic conjunctivitis.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "As OSSN can be the first presenting sign of HIV/AIDS in 50–86% of cases [, –], screening for the presence of the virus should be always performed in atypical cases or in endemic regions"
+    },
+    {
+     "src": "S6",
+     "quote": "HIV infection or predisposing conditions, such as xeroderma pigmentosum or atopic conjunctivitis, should be ruled out in all patients with a diagnosis of OSSN and atypical presentation (i.e., young age, bilateral or multifocal tumors, and history of rapid tumor growth)"
+    }
+   ],
+   "organ": "Immune system (blood test)",
+   "test": "HIV test; and, when the growth looks unusual, checks for other conditions that raise the risk",
+   "who": "HIV test: people with OSSN that looks unusual (a young person, both eyes or several growths, or fast growth), and people living where HIV is common. Other checks: people with OSSN that looks unusual.",
+   "start": "At diagnosis",
+   "repeat": "Not stated"
+  },
+  {
+   "text": "Scans of the area around the eye and of the wider body are often needed to stage the growth properly and to plan the right treatment.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Regional and systemic investigations by ultrasound, computed tomography, or magnetic resonance imaging are often necessary for the correct staging and to plan the appropriate treatment"
+    }
+   ],
+   "organ": "Eye, eye socket and body",
+   "test": "Ultrasound, CT or MRI scans",
+   "who": "People who need their growth staged (its extent measured)",
+   "start": "When planning treatment",
+   "repeat": "Not stated"
+  },
+  {
+   "text": "This light scan works like an 'optical biopsy'. It can help with diagnosis, show whether treatment is working and pick up a return of the growth too small to see.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "HR-OCT provides an \"optical biopsy\" that can assist in diagnosis and guide management of OSSN lesions."
+    },
+    {
+     "src": "S6",
+     "quote": "HR-OCT also allows for detection of treatment response and subclinical recurrence."
+    }
+   ],
+   "organ": "Eye surface",
+   "test": "High-resolution optical coherence tomography (OCT), a painless light scan",
+   "who": "People being diagnosed or treated for OSSN",
+   "start": "At diagnosis and during treatment",
+   "repeat": "Not stated"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "An eye doctor often first suspects OSSN when examining the eye. The surest way to confirm it is a biopsy: a small piece, or the whole growth, is removed and looked at under a microscope.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The diagnosis of OSSN is usually made clinically."
+    },
+    {
+     "src": "S6",
+     "quote": "The gold standard for the diagnosis of OSSN remains histopathologic evaluation following an incisional or excisional biopsy"
+    }
+   ]
+  },
+  {
+   "text": "Looking at the eye alone can be misleading. When compared with the biopsy result, a diagnosis made by eye examination has been correct in between 40% and 86% of cases.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Accuracy of clinical diagnosis has been reported to range between 40% and 86% when compared to histopathology results"
+    }
+   ]
+  },
+  {
+   "text": "A painless light scan called high-resolution OCT shows a typical pattern: a thickened, bright surface layer with a sharp edge where it meets normal tissue. In a study of 34 people, one such scanner told OSSN apart from pterygium with 94% sensitivity and 100% specificity.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "OSSN has a classic appearance on OCT with three characteristic features: (1) hyperreflective, (2) thickened epithelium with (3) an abrupt transition point between normal and abnormal epithelium"
+    },
+    {
+     "src": "S10",
+     "quote": "A study of 34 individuals with OSSN or with pterygium found a 94% sensitivity and a 100% specificity of a ultra-high resolution custom OCT device in differentiating OSSN from pterygium"
+    }
+   ]
+  },
+  {
+   "text": "OCT has limits. It cannot show whether the growth has spread deep or how aggressive the cells are. The scanner may also be unavailable where resources are scarce. An ultrasound scan of the front of the eye is more useful for checking spread inside the eye.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The main limitation of HR-OCT is the impossibility to perceive deep invasion of the tumor or the histologic grade."
+    },
+    {
+     "src": "S11",
+     "quote": "due to the cost of the machine, high resolution OCT may not be readily available in resource poor settings"
+    },
+    {
+     "src": "S11",
+     "quote": "Studies on the use of UBM in diagnosing OSSN have shown that UBM is most useful in assessing intraocular tumor extension and metastasis"
+    }
+   ]
+  },
+  {
+   "text": "Simpler tests also have gaps. Coloured dyes pick up most OSSN but also stain many harmless growths. Collecting cells from the surface cannot show whether the growth has become invasive.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "ToB and methylene blue staining have a high sensitivity but low to moderate specificity in diagnosing OSSN compared to histopathology"
+    },
+    {
+     "src": "S11",
+     "quote": "it was not possible to differentiate intraepithelial lesions from invasive squamous cell carcinoma given the superficial sampling of cells"
+    }
+   ]
+  },
+  {
+   "text": "OSSN can be missed when it looks like something milder, such as a cloudy patch on the cornea or long-lasting conjunctivitis. This can lead to a long delay before the right diagnosis. Some people have no symptoms, and the growth is found at a routine eye test.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The tumor may also have a less obvious appearance, such as opalescence on the cornea or chronic conjunctivitis"
+    },
+    {
+     "src": "S6",
+     "quote": "leading to a considerable delay in the correct diagnosis"
+    },
+    {
+     "src": "S10",
+     "quote": "Individuals with OSSN can be asymptomatic and their tumors are often identified incidentally on a routine eye examination."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "A pterygium is another growth on the eye surface that shares sun exposure as a risk. On OCT scans it has a thin, normal surface layer, while OSSN has a thickened one. The two often occur together.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Pterygia have normal thin conjunctival epithelium with underlying subepithelial hyperreflective tissue."
+    },
+    {
+     "src": "S11",
+     "quote": "Anterior segment optical coherence tomography (AS-OCT) demonstrates thickened hyperreflective epithelium with an abrupt transition between abnormal and normal epithelium in OSSN lesions"
+    },
+    {
+     "src": "S10",
+     "quote": "Due to the shared risk factor of UV exposure, OSSN can be associated with other ocular surface lesions such as pterygia and pinguecula, and often these lesions can co-exist"
+    }
+   ],
+   "name": "Pterygium"
+  },
+  {
+   "text": "Many other growths can look similar, including papilloma, scar tissue, pyogenic granuloma, amelanotic melanoma (a melanoma without dark colour) and sebaceous cell carcinoma. This can make diagnosis by eye examination alone difficult.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "overlap in clinical features in OSSN and masqueraders like pterygium, dyskeratosis, papilloma, scar tissue, corneal pannus, pyogenic granuloma, amelanotic melanoma, and sebaceous cell carcinoma can occasionally make diagnosis by clinical examination alone difficult"
+    }
+   ],
+   "name": "Other growths on the eye surface"
+  },
+  {
+   "text": "These are also on the list of conditions doctors need to consider.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Several other lesions must be considered in the differential diagnosis of a corneal or conjunctival OSSN including pterygium, pinguecula, corneal pannus"
+    }
+   ],
+   "name": "Pinguecula and corneal pannus"
+  },
+  {
+   "text": "In people with dark skin, OSSN is often pigmented (coloured), so it can be confused with melanoma. In one reported case, an OCT scan showed the thickened surface typical of OSSN in a lesion that had been referred as melanoma.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "In dark-skinned people, the mass is commonly pigmented."
+    },
+    {
+     "src": "S11",
+     "quote": "UHR-OCT demonstrated thickened and hyperreflective epithelium in a pigmented conjunctival lesion that had been referred for conjunctival melanoma"
+    }
+   ],
+   "name": "Conjunctival melanoma"
+  },
+  {
+   "text": "OSSN can sometimes look like long-lasting conjunctivitis, which can delay the correct diagnosis.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The tumor may also have a less obvious appearance, such as opalescence on the cornea or chronic conjunctivitis [], leading to a considerable delay in the correct diagnosis"
+    }
+   ],
+   "name": "Chronic conjunctivitis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "The surgeon removes the growth with a wide border of healthy tissue, usually 4 mm, without touching the growth itself. The edges are then frozen (cryotherapy). Surgery also gives a tissue sample for diagnosis and clears the growth quickly.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Excision is generally accomplished with wide margins, typically 4 mm, using a no-touch technique."
+    },
+    {
+     "src": "S10",
+     "quote": "Cryotherapy of the limbus and conjunctival borders in a double freeze/slow thaw manner and absolute alcohol placement on the limbus are usually performed as adjuvant therapies."
+    },
+    {
+     "src": "S10",
+     "quote": "Surgery has the advantage of serving as both a diagnostic and therapeutic procedure, providing both an accurate histological diagnosis and rapid tumor resolution."
+    },
+    {
+     "src": "S10",
+     "quote": "surgery has potential disadvantages including limbal stem cell deficiency or conjunctival scarring and leaving residual disease that can lead to subsequent tumor recurrence"
+    }
+   ],
+   "name": "Surgical removal with freezing treatment",
+   "use": "Removing the growth",
+   "watch": "Surgery can damage the stem cells at the edge of the cornea, cause scarring, or leave some growth behind that later returns.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 20 people with 23 growths, 19 growths (83%) cleared fully after a median of 6 months of drops. In a larger study of 64 growths in 63 people, the drops alone controlled the growth in 95%.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Clinically visible OSSN in 20 patients (23 tumors) was managed with topical interferon alfa-2b, 1 million IU/mL, 4 times daily."
+    },
+    {
+     "src": "S3",
+     "quote": "Complete tumor resolution was achieved in 19 tumors (83%) following topical interferon alfa-2b treatment for a median period of 6 months"
+    },
+    {
+     "src": "S22",
+     "quote": "64 consecutive tumors in 63 patients with OSSN treated with topical IFNα2b"
+    },
+    {
+     "src": "S22",
+     "quote": "Topical IFNα2b alone shows excellent overall tumor control of 95% with no difference in efficacy based on tumor configuration."
+    },
+    {
+     "src": "S3",
+     "quote": "Adverse effects included conjunctival hyperemia (2 [10%]), follicular hypertrophy (2 [10%]), giant papillary conjunctivitis (1 [5%]), irritation (1 [5%]), corneal epithelial defect (1 [5%]), and flulike symptoms (1 [5%]); all resolved within 1 month of medication discontinuation."
+    },
+    {
+     "src": "S10",
+     "quote": "Downsides of topical IFNα-2b include the need for refrigeration and the high costs to compound"
+    }
+   ],
+   "name": "Interferon alfa-2b eye drops",
+   "use": "Treating the growth without surgery",
+   "watch": "Side effects included eye redness, irritation, a small defect in the surface of the cornea and flu-like symptoms; all went away within a month of stopping. The drops need to be kept in the fridge and can be costly.",
+   "standing": "In use"
+  },
+  {
+   "text": "Injections are given weekly next to the growth until it clears. This usually takes 4 to 5 injections. Compared with drops, the growth clears faster and the patient does not have to remember daily drops.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Subconjunctival IFNα-2b injections (3 million IU/0.5 ml) are administered weekly until OSSN resolution (typically requiring 4 to 5 injections to achieve clinical resolution)"
+    },
+    {
+     "src": "S10",
+     "quote": "Subconjunctival injections have more side effects than the drops (e.g. flu-like symptoms) but have the benefits of decreased out-of-pocket costs (because the medication is usually covered by insurers), quicker resolution, no need for compounding, and assured compliance"
+    },
+    {
+     "src": "S10",
+     "quote": "The main side-effect associated with subconjunctival injections is a flu-like syndrome that lasts for approximately 48 h after administration of the injection."
+    }
+   ],
+   "name": "Interferon alfa-2b injections",
+   "use": "Treating the growth with injections next to it",
+   "watch": "Injections cause more side effects than drops, mainly a flu-like illness lasting about 48 hours after each injection.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 44 eyes, 36 (82%) cleared fully. The drops are usually used for one week, then stopped for three, and this cycle is repeated. Some experts use 5-FU first because it works well, has mild side effects and costs little.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In a study of 44 eyes, 5-FU 1% was used as a primary therapy for the treatment of OSSN"
+    },
+    {
+     "src": "S10",
+     "quote": "With this therapy, 36 eyes (82%) had complete tumor resolution"
+    },
+    {
+     "src": "S10",
+     "quote": "5-FU is compounded as a 1% solution and is typically used in a cyclical pattern four times daily for a week followed by a 3 week holiday"
+    },
+    {
+     "src": "S10",
+     "quote": "In the authors’ clinical practice, 5-FU is used as first line therapy due to great efficacy, mild side effects and affordable costs."
+    },
+    {
+     "src": "S10",
+     "quote": "5-FU has more side effects, most frequently pain and redness at the instillation side, but 5-FU has fewer side effects than MMC"
+    }
+   ],
+   "name": "5-fluorouracil (5-FU) 1% eye drops as main treatment",
+   "use": "Treating the growth without surgery",
+   "watch": "It has more side effects than interferon, most often pain and redness, but fewer than mitomycin C.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a trial in Kenya, 49 people were given 5-FU drops and 49 were given dummy drops after surgery. The growth came back in 11% of those on 5-FU and 36% of those on dummy drops.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "After standard surgical excision, participants were randomly allocated to receive either topical fluorouracil 1% or placebo four times a day for 4 weeks."
+    },
+    {
+     "src": "S10",
+     "quote": "5-FU is a well-tolerated and effective agent in the primary treatment of OSSN as well as an adjuvant after surgical excision"
+    },
+    {
+     "src": "S21",
+     "quote": "we assigned 49 participants to fluorouracil and 49 to placebo"
+    },
+    {
+     "src": "S21",
+     "quote": "Recurrences occurred in five (11%) of 47 patients in the fluorouracil group and 17 (36%) of 47 in the placebo group"
+    },
+    {
+     "src": "S21",
+     "quote": "Adverse effects occurred more commonly in the fluorouracil group, although they were transient and mild."
+    },
+    {
+     "src": "S21",
+     "quote": "Ocular discomfort occurred in 43 of 49 patients in the fluorouracil group versus 36 of 49 in the placebo group, epiphora occurred in 24 versus five, and eyelid skin inflammation occurred in seven versus none."
+    }
+   ],
+   "name": "5-fluorouracil (5-FU) 1% eye drops after surgery",
+   "use": "Lowering the chance of the growth coming back after surgery",
+   "watch": "Side effects such as eye discomfort, watering and eyelid skin inflammation were more common with 5-FU, but were short-lived and mild.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a randomised trial, 24 of 26 people on mitomycin C drops cleared, compared with none of 20 on dummy drops. In a small study of 27 growths treated with surgery and then mitomycin C, none came back over an average of 27 months. Some experts keep it for growths that have not responded to other drops.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Prospective, randomized, controlled, masked, single-center trial."
+    },
+    {
+     "src": "S18",
+     "quote": "None of 20 in the placebo group resolved clinically, whereas 24 of 26 in the mitomycin group resolved"
+    },
+    {
+     "src": "S20",
+     "quote": "Prospective, non-comparative interventional case series of 27 primary OSSN lesions from 26 patients"
+    },
+    {
+     "src": "S20",
+     "quote": "Mean follow up of 27 (SD 12) months (range 12-50, median 25 months) revealed zero recurrences."
+    },
+    {
+     "src": "S14",
+     "quote": "Mitomycin C (MMC), on the other hand, has a highly toxic profile; therefore, while effective, in our hands it is considered as a second-line treatment for OSSN if the other modalities fail."
+    },
+    {
+     "src": "S6",
+     "quote": "The treatment is limited by MMC-related side effects, including photophobia, dry eye, punctal stenosis, persistent epithelial defects, LSCD, and allergic reactions, all of which are very common"
+    },
+    {
+     "src": "S10",
+     "quote": "Due to the risk of punctal stenosis, punctal plugs should be inserted prior to initiating topical MMC"
+    }
+   ],
+   "name": "Mitomycin C eye drops",
+   "use": "Treating the growth without surgery, or after surgery to stop it coming back",
+   "watch": "Side effects are very common. They include light sensitivity, dry eye, narrowing of the tear drainage openings and damage to the stem cells of the cornea. Some experts advise plugs in the tear ducts before starting.",
+   "standing": "In use"
+  },
+  {
+   "text": "In the largest series, 89 people used retinoic acid 0.01% every other day with interferon drops, and 98% cleared fully.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In the largest series to date, retinoic acid 0.01% was used in 89 patients once every other day in combination with topical IFNα-2b 1 million IU/ml drops 4 times daily. Complete clinical resolution was noted in 98% (87/89)"
+    },
+    {
+     "src": "S10",
+     "quote": "Given that most studies used it in combination with IFNα-2b, it is difficult to elucidate the independent effect of retinoic acid on OSSN"
+    }
+   ],
+   "name": "Retinoic acid (a form of vitamin A) with interferon",
+   "use": "Added to interferon drops",
+   "watch": "Because it is nearly always given with interferon, its effect on its own is unclear.",
+   "standing": "In use"
+  },
+  {
+   "text": "Cidofovir is an antiviral medicine. One review reports encouraging results in growths that had not responded to several other treatments. Evidence is limited: another review describes a single case report of its use as a first treatment.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cidofovir is an antiviral agent with activity against double-stranded DNA viruses, including HPV."
+    },
+    {
+     "src": "S6",
+     "quote": "A dose of 2.5 mg/mL topical cidofovir has shown encouraging efficacy as secondary treatment in multi-refractory OSSN"
+    },
+    {
+     "src": "S10",
+     "quote": "One case report demonstrated the use of topical cidofovir as primary treatment for OSSN"
+    },
+    {
+     "src": "S10",
+     "quote": "Ocular surface irritation, conjunctival erythema, and pain are the main side effects of topical cidofovir, which typically resolve after drop cessation."
+    }
+   ],
+   "name": "Cidofovir eye drops",
+   "use": "Growths that have not responded to other treatments",
+   "watch": "Eye irritation, redness and pain, which usually settle when the drops are stopped.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 6 eyes, bevacizumab drops cleared the growth fully in 2. The other 4 still needed surgery. Overall results with this type of medicine have been inconsistent.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Bevacizumab is a complete anti-VEGF antibody while ranibizumab is a fragment of the antibody"
+    },
+    {
+     "src": "S23",
+     "quote": "Six eyes of 6 patients with primary OSSN confirmed by impression cytology received topical 5 mg/mL bevacizumab 4 times daily for a period of 8 weeks."
+    },
+    {
+     "src": "S23",
+     "quote": "Four patients required tumor excision at the end of the treatment period. Surgical treatment was not necessary in 2 patients due to complete disappearance of the tumor"
+    },
+    {
+     "src": "S23",
+     "quote": "Topical bevacizumab may be used before surgery to decrease the size of the excision."
+    },
+    {
+     "src": "S6",
+     "quote": "Treatment with anti-vascular endothelial growth factor has also been tried, with inconsistent results"
+    },
+    {
+     "src": "S10",
+     "quote": "bevacizumab may have inhibitory effects on corneal healing, especially when used in patients with epithelial defects"
+    }
+   ],
+   "name": "Bevacizumab (an anti-VEGF medicine)",
+   "use": "Has been tried to shrink the growth before surgery",
+   "watch": "Bevacizumab may slow healing of the cornea, especially where the surface is damaged.",
+   "standing": "In use"
+  },
+  {
+   "text": "Radiotherapy is mostly used alongside other treatment. In selected invasive cases, radiation placed close to the eye (brachytherapy) may be used to try to save the eye.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Radiotherapy is mostly employed as adjuvant therapy."
+    },
+    {
+     "src": "S6",
+     "quote": "Finally, in selected cases of invasive disease, brachytherapy"
+    },
+    {
+     "src": "S6",
+     "quote": "can be used in the attempt to salvage the eyeball"
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Mainly added to other treatment, or for invasive growths",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing the eye, or the contents of the eye socket, is kept for growths that have spread inside the eye or into the tissue around it.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Enucleation or orbital exenteration is reserved for cases with intraocular or periocular invasion, respectively"
+    }
+   ],
+   "name": "Removal of the eye or eye socket contents",
+   "use": "Growths that have spread into the eye or around it",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing a large growth at the edge of the cornea risks losing the stem cells that keep the cornea healthy. Transplanting healthy cells during surgery can prevent this and has shown promising results.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Extensive surgical excision of limbar OSSN (dissection duration of ≥ 6 clock-hours) carries the risk of limbal stem cell deficiency (LSCD)"
+    },
+    {
+     "src": "S6",
+     "quote": "LSCD can be prevented with intraoperative limbal epithelial transplantation, which has shown promising results"
+    }
+   ],
+   "name": "Limbal epithelial transplantation",
+   "use": "Protecting the cornea's stem cells during large operations",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "This study is recruiting adults with HIV in sub-Saharan Africa who have suspected non-invasive OSSN. Participants have surgery and are followed for 12 months.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Status: RECRUITING. Phase: NA. Tests: Surgical. Ages: 18 Years to any."
+    },
+    {
+     "src": "S29",
+     "quote": "Participants will undergo surgical excision of OSSN at baseline and will be followed at 1 week, 6 weeks, 6 months, and 12 months for post-surgical follow up."
+    },
+    {
+     "src": "S29",
+     "quote": "Participants include those with HIV infection and with suspected non-invasive OSSN lesions"
+    },
+    {
+     "src": "S29",
+     "quote": "This study is being conduced to assess the feasibility of conducting multi-center prospective studies on surgical excision of suspected OSSN lesions in SSA in people living with HIV/AIDS (PLWHA)."
+    }
+   ],
+   "name": "Trial: surgery for OSSN in people living with HIV in sub-Saharan Africa",
+   "use": "Testing whether larger studies of surgery are possible",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This study is recruiting adults with several eye-surface cancers, including squamous cell cancer, at one hospital centre. It studies a type of lymph node biopsy called sentinel lymph node biopsy.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Sentinel Lymph Node Biopsy in Ocular Surface and Adnexal Cancers. Status: RECRUITING. Phase: not a drug trial. Tests: Sentinel Lymph Node Biopsy. Ages: 18 Years to 95 Years."
+    },
+    {
+     "src": "S28",
+     "quote": "The study involves enrollment of patients with sebaceous carcinoma, Merkel's carcinoma, Porocarcinoma, Melanoma, and squamous cell Ca of the ocular surface and adnexa both primary and relapsed after surgical and/or radiation-chemotherapy treatment at the Fondazione Policlinico Universitario A. Gemelli, IRCCS."
+    }
+   ],
+   "name": "Trial: sentinel lymph node biopsy in eye-surface cancers",
+   "use": "Studying sentinel lymph node biopsy in eye-surface cancers",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "No clear gene change has been linked to OSSN. The gene changes reported in these growths point to sun damage as a cause.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "There is no clear genetic mutation associated with OSSN []. However, one of the key events reported are mutations affecting the tumor suppressor gene p53, with a high percentage of CC > TT alterations, which confirms the causative role of solar rays in the etiology of the tumor"
+    }
+   ],
+   "q": "Is OSSN passed down in families?"
+  },
+  {
+   "text": "People with xeroderma pigmentosum (XP) cannot properly repair sun damage to their DNA. This makes them more likely to get growths on the eye surface and skin.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Individuals with XP are at an increased risk of UV-induced cell damage due to an inability to repair mutations in the DNA [, , ] and are thus more susceptible to both ocular surface and cutaneous malignancies"
+    }
+   ],
+   "q": "Can another condition make it more likely?"
+  },
+  {
+   "text": "OSSN can be the first sign of HIV. Experts recommend HIV screening for everyone with OSSN, to find infection that has not been diagnosed.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "OSSN has been reported as the first presenting sign of HIV/AIDS in 26%-86% cases"
+    },
+    {
+     "src": "S13",
+     "quote": "The current recommendation is to conduct HIV screening in all cases presenting with OSSN to rule out undiagnosed HIV infection."
+    }
+   ],
+   "q": "Why might the doctor suggest an HIV test?"
+  },
+  {
+   "text": "In an Australian study, the highest risk was in people with fair skin, light-coloured eyes or skin that burns easily, those who spent more than half their time outdoors in their first 6 years, and those living within 30° of the equator.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "According to an Australian population-based study [], Individuals with fair skin, light iris color and/or susceptible to sunburn, those who spent > 50% of time outdoors during the first 6 years of life, and those living within 30° of the equator carry the greatest risk for developing the tumor"
+    }
+   ],
+   "q": "Does sun exposure in childhood matter?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a small study of 22 people treated with drops and 19 who had surgery, quality of life was similar. Drops caused more watering and itching, while people who had surgery reported more pain. Fear of surgery was a common reason for choosing drops.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "Forty-one patients with OSSN treated with medical therapy consisting of interferon alpha 2b drops 1 MIU/ml (n = 22) or who underwent surgical excision (n = 19) were contacted."
+    },
+    {
+     "src": "S25",
+     "quote": "Drops precipitated more ocular symptoms such as tearing and itchiness, on the other hand, patients who had surgery reported having more pain."
+    },
+    {
+     "src": "S25",
+     "quote": "patients in both medically and surgically treated groups had similar QoL metric but were driven to choose chemotherapy due to fear of surgery and/or prior literature review"
+    }
+   ],
+   "title": "Choosing between drops and surgery"
+  },
+  {
+   "text": "Treatment with drops takes longer than surgery and needs drops to be used regularly. Interferon drops must be kept in the fridge and the bottle replaced every 2 weeks. Drops can add costs but may help avoid surgery.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "With topical treatment, the duration is longer and requires compliance."
+    },
+    {
+     "src": "S6",
+     "quote": "The vial must be kept refrigerated and is replaced every 2 weeks."
+    },
+    {
+     "src": "S15",
+     "quote": "These medical treatment options usually present additional costs to the patient but can allow patients to avoid surgery with fewer long-term effects."
+    }
+   ],
+   "title": "Using drops at home"
+  },
+  {
+   "text": "People who spend a lot of time in direct sun, including those who work outdoors, are at the greatest risk.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "people chronically exposed to direct solar light and those involved in outdoor occupations being at the most risk"
+    }
+   ],
+   "title": "Work and the outdoors"
+  },
+  {
+   "text": "Smoking is one of the risk factors that can be changed.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Modifiable risk factors are cigarette smoking"
+    }
+   ],
+   "title": "Smoking"
+  },
+  {
+   "text": "Because the growth can come back, regular follow-up is important, as is seeing an eye doctor early about any symptoms in the other eye.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Patient counseling is crucial, with emphasis on regular follow-up to address high recurrence rates and early presentation to an ophthalmologist for of any symptoms in the unaffected eye"
+    }
+   ],
+   "title": "Long-term follow-up"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is surgery still the best first treatment?",
+   "a": {
+    "text": "A review says surgery is still the gold standard, although interest in treatment with drops is growing.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "Although surgical excision is still the gold standard for OSSN treatment, interest in conservative medical approaches is steadily growing."
+     }
+    ]
+   },
+   "b": {
+    "text": "A meta-analysis that pooled 4 studies found drops worked as well as surgery and were as well tolerated. Another review notes there is no agreed best approach and no guideline yet.",
+    "evidence": [
+     {
+      "src": "S16",
+      "quote": "From 7859 records, 7 articles were included in the qualitative and 4 in the quantitative synthesis."
+     },
+     {
+      "src": "S16",
+      "quote": "Topical pharmacotherapy with all the 3 agents is as effective and well-tolerable as surgical excision in terms of tumor resolution, recurrence rate and side effects in all OSSN patients"
+     },
+     {
+      "src": "S12",
+      "quote": "Currently, there is no consensus regarding the best way to manage OSSN with no existing guidelines to date."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Which drops have the worst side effects?",
+   "a": {
+    "text": "A systematic review, based on lower-level evidence, found the most severe side effects with 5-FU, then mitomycin C, then interferon.",
+    "evidence": [
+     {
+      "src": "S17",
+      "quote": "Primary topical 5-FU versus MMC versus interferon (IFN) showed similar rates of tumor recurrence, mild side effects for all drugs, and more severe side effects in the 5-FU arm, followed successively by MMC and IFN (level III, GR C)."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says mitomycin C is the hardest on the eye surface, with 5-FU less harsh and interferon the gentlest.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "IFN has the lowest side effect profile, but is also the most expensive, whereas MMC has the greatest surface toxicity and is priced midway between the three. 5FU is the cheapest of the three topical agents with less surface toxicity than MMC."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is OSSN in the United States?",
+   "a": {
+    "text": "Orphanet lists the yearly rate in the United States as under 1 in a million.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Annual incidence, United States: &lt;1 / 1 000 000."
+     }
+    ]
+   },
+   "b": {
+    "text": "A large US eye registry study found about 3.4 new cases for every hundred thousand patient-years, and at least 2100 new cases a year.",
+    "evidence": [
+     {
+      "src": "S26",
+      "quote": "The annual incidence from 2014 to 2021 in the IRIS Registry was 3.4 per 100 00 patient-years."
+     },
+     {
+      "src": "S26",
+      "quote": "as of 2021 there are at least 2100 new OSSN cases per year in the United States"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "How sure are you that this is OSSN, and do we need a biopsy to confirm it?",
+    "Has the growth spread deeper, and how will you check?",
+    "Do you recommend any blood tests, such as an HIV test, and why?",
+    "Is there anything about our situation that makes this growth unusual?"
+   ]
+  },
+  {
+   "when": "Choosing treatment",
+   "qs": [
+    "What are the options for us: surgery, drops, or both?",
+    "What side effects should we look out for, and who do we call if they happen?",
+    "How long will treatment last, and how will we know it is working?",
+    "What will treatment cost, and how do we store and use the drops?"
+   ]
+  },
+  {
+   "when": "After treatment",
+   "qs": [
+    "How often will we need check-ups, and for how long?",
+    "What signs might mean the growth has come back?",
+    "What can we do to protect the eyes from the sun from now on?",
+    "What should we do if the other eye starts to cause trouble?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Doctors do not yet know the best strength or schedule for mitomycin C drops.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "When used as a primary therapy for OSSN, MMC is generally compounded into a concentration between 0.02 and 0.04%"
+    },
+    {
+     "src": "S10",
+     "quote": "It is not known which of these concentrations and/or regimens is optimal in maximizing efficacy while minimizing toxicity"
+    }
+   ]
+  },
+  {
+   "text": "There is no agreement yet on the right dose of interferon injections.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "There is as yet no consensus on the dosage of local IFN-α2b to be injected"
+    }
+   ]
+  },
+  {
+   "text": "Few studies have compared the drops head-to-head in well-designed trials. How the disease develops is still poorly understood, which makes it harder to tailor treatment to each person.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "The literature highlights a lack of prospective randomized trials comparing these therapies. Furthermore, limited understanding of the molecular mechanisms underlying OSSN pathogenesis continues to hinder individualized treatment strategies and risk stratification."
+    }
+   ]
+  },
+  {
+   "text": "For people with HIV, there is little information on how well different treatments work. The effect of HIV medicines on OSSN is debated.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "there is little information available about various treatment modalities or their outcomes in patients with HIV"
+    },
+    {
+     "src": "S13",
+     "quote": "the effect of highly active antiretroviral therapy on OSSN is controversial"
+    }
+   ]
+  },
+  {
+   "text": "Very few studies have looked at signs that predict who will respond to interferon.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "there are very few studies investigating the prognostic signs able to predict the response to IFN-α2b"
+    }
+   ]
+  },
+  {
+   "text": "Only a few case reports describe anti-VEGF medicines in OSSN, so their role remains uncertain.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There have been a few case reports on the use of anti-VEGF agents as primary therapy in OSSN and as adjuvants after surgical excision [–]. Therefore, their role in treating OSSN remains uncertain."
+    }
+   ]
+  },
+  {
+   "text": "A very small lab study of 3 harmless and 3 cancerous tissue samples suggests a protein called LRIG1 might help show when a growth is becoming cancerous. This is not yet proven.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "1) benign group (3 cases; 1 with papilloma and 2 with dysplasia) and 2) malignant group (3 cases with squamous cell carcinoma (SCC))"
+    },
+    {
+     "src": "S24",
+     "quote": "Our findings indicate that downregulation of LRIG1 is possibly a novel potential marker of transformation and tumorigenesis in OSSN cases."
+    }
+   ]
+  }
+ ]
+}

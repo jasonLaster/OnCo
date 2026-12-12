@@ -87,9 +87,11 @@ export function DecisionToolView({ tool, evidence }: { tool: ClientTool; evidenc
         {!complete ? (
           <div className="card p-6 text-sm text-muted">
             <div className="kicker mb-2 inline-flex items-center gap-1.5"><ToolGlyph name="compass" className="h-3.5 w-3.5" />What applies to you</div>
-            {compiled
-              ? <p>Answer the {tool.inputs.length} questions and the options the trials studied for that combination appear here, each quoting the papers word for word, with how certain the evidence is and the questions to take to your team. Options that turn on something not yet known are shown as depending on it. The aid is compiled from <a href={tool.guideline.url} className="underline" rel="noopener noreferrer">a decision model in OnCo&rsquo;s argument graph</a>.</p>
-              : <p>Answer the {tool.inputs.length} questions and the statement that applies to that combination appears here, quoted word for word from <a href={tool.guideline.url} className="underline" rel="noopener noreferrer">{tool.guideline.label}</a>{tool.sources.length > 1 ? " and the sources listed below" : ""}, with a plain line on what it means and the questions to take to your surgeon.</p>}
+            {compiled && !tool.guideline.url.startsWith("/reasoning/")
+              ? <p>Answer the {tool.inputs.length} questions and the statement that applies to that combination appears here, quoted word for word from <a href={tool.guideline.url} className="underline" rel="noopener noreferrer">{tool.guideline.label}</a>{tool.sources.length > 1 ? " and the sources listed below" : ""}, with how certain the evidence is and the questions to take to your team. The aid is compiled from <Link href={`/reasoning/?decision=${tool.compiled!.model}`} className="underline">a decision model in OnCo&rsquo;s argument graph</Link>.</p>
+              : compiled
+                ? <p>Answer the {tool.inputs.length} questions and the options the trials studied for that combination appear here, each quoting the papers word for word, with how certain the evidence is and the questions to take to your team. Options that turn on something not yet known are shown as depending on it. The aid is compiled from <a href={tool.guideline.url} className="underline" rel="noopener noreferrer">a decision model in OnCo&rsquo;s argument graph</a>.</p>
+                : <p>Answer the {tool.inputs.length} questions and the statement that applies to that combination appears here, quoted word for word from <a href={tool.guideline.url} className="underline" rel="noopener noreferrer">{tool.guideline.label}</a>{tool.sources.length > 1 ? " and the sources listed below" : ""}, with a plain line on what it means and the questions to take to your surgeon.</p>}
             <p className="mt-2">Without JavaScript, every statement the aid can show is listed further down the page. This is an educational aid, not advice.</p>
           </div>
         ) : (
@@ -99,7 +101,7 @@ export function DecisionToolView({ tool, evidence }: { tool: ClientTool; evidenc
               {tool.inputs.map((i) => { const o = i.options.find((x) => x.value === answers[i.id]); return o ? <span key={i.id} className="chip bg-foreground/5 inline-flex items-center gap-1"><ToolGlyph name={i.icon} className="h-3 w-3" />{o.label}</span> : null; })}
             </div>
             {uncompared.length > 0 && <IncomparableNotice pairs={uncompared} />}
-            {decided.map(({ card, status }, i) => <ResultCard key={card.id} card={card} headline={!compiled && i === 0} status={status} evidence={evidence?.[card.id]} />)}
+            {decided.map(({ card, status }, i) => <ResultCard key={card.id} card={card} headline={(!compiled || !tool.guideline.url.startsWith("/reasoning/")) && i === 0} status={status} evidence={evidence?.[card.id]} />)}
             {questions.length > 0 && (
               <div className="card p-4">
                 <div className="kicker mb-2 inline-flex items-center gap-1.5"><ToolGlyph name="question" className="h-3.5 w-3.5" />{compiled ? "Questions for your team" : "Questions for your surgeon"}</div>

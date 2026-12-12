@@ -327,9 +327,15 @@ describe("probe 9: diagnostics", () => {
     expect(shingleSimilarity("a b c d", "w x y z")).toBe(0);
   });
 
-  it("names the corpus's own rows quoted as sources", () => {
-    expect(d.selfCited.length).toBeGreaterThan(0);
-    for (const s of d.selfCited) expect(s.label).toMatch(/^OnCo/);
+  it("keeps the live corpus free of self-cited rows and flags any synthetic one", () => {
+    expect(d.selfCited).toEqual([]);
+    const selfQuoted = {
+      ...argumentData.claims[0]!,
+      evidence: [...argumentData.claims[0]!.evidence, { direction: "supports" as const, inference: "guideline" as const, applicability: {}, quote: { label: "OnCo standard-of-care row: test", url: "https://onco.health/cancers/breast-cancer/", checkedOn: "2026-12-12", text: "Synthetic self-cited row." } }],
+    };
+    const faulted = buildStatementRegistry({ ...argumentData, claims: [selfQuoted, ...argumentData.claims.slice(1)] }, DECISION_TOOLS);
+    expect(faulted.diagnostics.selfCited.length).toBeGreaterThan(0);
+    for (const s of faulted.diagnostics.selfCited) expect(s.label).toMatch(/^OnCo/);
   });
 });
 

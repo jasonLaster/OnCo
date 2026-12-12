@@ -742,7 +742,7 @@
   {
    "id": "checkmate-067-os-hr-nivo-ipi-vs-nivo-10y",
    "cohort": "checkmate-067-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -764,12 +764,15 @@
    "analysis": "secondary",
    "context": {
     "text": "The trial was not designed or powered for a formal statistical comparison between the nivolumab-plus-ipilimumab group versus the nivolumab group, but descriptive analyses were performed."
+   },
+   "maturity": {
+    "final": true
    }
   },
   {
    "id": "checkmate-067-os-10y",
    "cohort": "checkmate-067-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "kind": "landmark-rate",
    "endpoint": "Overall survival",
    "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
@@ -796,6 +799,13 @@
     "section": "full-text",
     "text": "Median overall survival was 71.9 months (95% CI, 38.2 to 114.4) with nivolumab-plus-ipilimumab, 36.9 months (95% CI, 28.2 to 58.7) with nivolumab, and 19.9 months (95% CI, 16.8 to 24.6) with ipilimumab, with 10-year overall survival rates of 43%, 37%, and 19% in these groups, respectively.",
     "location": "Results, Overall survival (author manuscript, PMC12080919)"
+   },
+   "maturity": {
+    "final": true
+   },
+   "context": {
+    "location": "PMC12080919, Supplementary Appendix, Assessments, page 3",
+    "text": "Overall survival was defined as the time from randomization to death"
    }
   }
  ],

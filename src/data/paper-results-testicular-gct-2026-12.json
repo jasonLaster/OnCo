@@ -183,13 +183,13 @@
  "31901440": [
   {
    "id": "tgct-111-recurrence-2y",
-   "cohort": "tgct-111",
+   "cohort": "tgct-111-eligible",
    "kind": "landmark-rate",
    "endpoint": "Malignant recurrence",
    "endpointType": "clinical",
    "groupBasis": "single-group",
    "population": "High-risk (vascular invasion-positive) stage I non-seminoma or combined tumour",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "registration",
    "landmark": {
     "value": 2,
     "unit": "years"
@@ -217,18 +217,20 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31901440/"
    },
    "context": {
-    "text": "A total of 246 patients with vascular invasion-positive stage 1 NSGCTT or combined seminoma + NSGCTT were centrally registered in a single-arm prospective study."
-   }
+    "location": "PMC7026695, Table 3, recurrence times",
+    "text": "TRR = time of recurrence from registration"
+   },
+   "analysis": "primary"
   },
   {
    "id": "tgct-111-febrile-neutropenia",
-   "cohort": "tgct-111",
+   "cohort": "tgct-111-paired",
    "kind": "reported-percentage",
    "endpoint": "Grade 3 or 4 febrile neutropenia",
    "endpointType": "safety",
    "groupBasis": "single-group",
    "population": "High-risk (vascular invasion-positive) stage I non-seminoma or combined tumour",
-   "assessment": "during and after the cycle",
+   "assessment": "Within four weeks of the cycle",
    "adverseEventGrade": {
     "minimum": 3,
     "maximum": 4
@@ -236,7 +238,9 @@
    "groups": [
     {
      "group": "One cycle of BEP",
-     "percent": 6.8
+     "percent": 6.8,
+     "numerator": 16,
+     "denominator": 233
     }
    ],
    "source": {
@@ -245,8 +249,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31901440/"
    },
    "context": {
-    "text": "A total of 246 patients with vascular invasion-positive stage 1 NSGCTT or combined seminoma + NSGCTT were centrally registered in a single-arm prospective study."
-   }
+    "location": "PMC7026695, Results, acute toxicity",
+    "text": "Acute emergent toxicity within 4 wk following BE500P was assessed for 233/236 cases with paired baseline and end-of-cycle assessments. Ninety-five patients (41%) had at least one severe (grade 3–4) toxicity, including: neutropenia, 75 (32%); leukopenia, 40 (17%); febrile neutropenia (FN), 16 (6.8%); thrombocytopenia, 8 (3.4%); non-neutropenic sepsis, 7 (3.0%); and emesis, 6 (2.6%)."
+   },
+   "analysisSet": "as-treated",
+   "timeOrigin": "post-treatment"
   }
  ],
  "36913642": [

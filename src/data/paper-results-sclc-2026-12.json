@@ -1,0 +1,1417 @@
+{
+ "39268857": [
+  {
+   "id": "sclc-adriatic-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-adriatic",
+   "endpoint": "Overall survival",
+   "population": "Limited-stage SCLC without progression after concurrent platinum chemoradiotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab therapy led to significantly longer overall survival than placebo (median, 55.9 months [95% confidence interval {CI}, 37.3 to not reached] vs. 33.4 months [95% CI, 25.5 to 39.9]; hazard ratio for death, 0.73; 98.321% CI, 0.54 to 0.98; P = 0.01)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.98,
+    "levelPercent": 98.321
+   },
+   "hypothesisTest": {
+    "pValue": 0.01
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-adriatic-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-adriatic",
+   "endpoint": "Overall survival",
+   "population": "Limited-stage SCLC without progression after concurrent platinum chemoradiotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab therapy led to significantly longer overall survival than placebo (median, 55.9 months [95% confidence interval {CI}, 37.3 to not reached] vs. 33.4 months [95% CI, 25.5 to 39.9]; hazard ratio for death, 0.73; 98.321% CI, 0.54 to 0.98; P = 0.01)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "median": 55.9,
+     "confidenceInterval": {
+      "lower": 37.3,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo",
+     "median": 33.4,
+     "confidenceInterval": {
+      "lower": 25.5,
+      "upper": 39.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-adriatic-pfs",
+   "kind": "relative-effect",
+   "cohort": "sclc-adriatic",
+   "endpoint": "Progression-free survival",
+   "population": "Limited-stage SCLC without progression after concurrent platinum chemoradiotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "significantly longer progression-free survival (median 16.6 months [95% CI, 10.2 to 28.2] vs. 9.2 months [95% CI, 7.4 to 12.9]; hazard ratio for progression or death, 0.76; 97.195% CI, 0.59 to 0.98; P = 0.02)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab",
+   "referenceGroup": "Placebo",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.98,
+    "levelPercent": 97.195
+   },
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-adriatic-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-adriatic",
+   "endpoint": "Progression-free survival",
+   "population": "Limited-stage SCLC without progression after concurrent platinum chemoradiotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "significantly longer progression-free survival (median 16.6 months [95% CI, 10.2 to 28.2] vs. 9.2 months [95% CI, 7.4 to 12.9]; hazard ratio for progression or death, 0.76; 97.195% CI, 0.59 to 0.98; P = 0.02)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "median": 16.6,
+     "confidenceInterval": {
+      "lower": 10.2,
+      "upper": 28.2,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo",
+     "median": 9.2,
+     "confidenceInterval": {
+      "lower": 7.4,
+      "upper": 12.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-adriatic-pneumonitis",
+   "kind": "reported-percentage",
+   "cohort": "sclc-adriatic-safety",
+   "endpoint": "Pneumonitis or radiation pneumonitis",
+   "population": "ADRIATIC durvalumab and placebo safety population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Pneumonitis or radiation pneumonitis with a maximum grade of 3 or 4 occurred in 3.1% of the patients in the durvalumab group and in 2.6% of those in the placebo group."
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 3.1
+    },
+    {
+     "group": "Placebo",
+     "percent": 2.6
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "sclc-adriatic-severe-ae",
+   "kind": "reported-percentage",
+   "cohort": "sclc-adriatic-safety",
+   "endpoint": "Adverse events",
+   "population": "ADRIATIC durvalumab and placebo safety population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of adverse events with a maximum grade of 3 or 4 was 24.4% among patients receiving durvalumab and 24.2% among patients receiving placebo"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 24.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 24.2
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "sclc-adriatic-stop",
+   "kind": "reported-percentage",
+   "cohort": "sclc-adriatic-safety",
+   "endpoint": "Adverse events leading to treatment discontinuation",
+   "population": "ADRIATIC durvalumab and placebo safety population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "adverse events led to discontinuation in 16.4% and 10.6% of the patients, respectively"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 16.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 10.6
+    }
+   ],
+   "analysisSet": "safety"
+  }
+ ],
+ "30280641": [
+  {
+   "id": "sclc-impower-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-impower",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 12.3 months in the atezolizumab group and 10.3 months in the placebo group (hazard ratio for death, 0.70; 95% confidence interval [CI], 0.54 to 0.91; P=0.007)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Atezolizumab plus carboplatin and etoposide",
+   "referenceGroup": "Placebo plus carboplatin and etoposide",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.007
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 13.9,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At a median follow-up of 13.9 months",
+    "location": "Abstract"
+   }
+  },
+  {
+   "id": "sclc-impower-pfs",
+   "kind": "relative-effect",
+   "cohort": "sclc-impower",
+   "endpoint": "Progression-free survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 5.2 months and 4.3 months, respectively (hazard ratio for disease progression or death, 0.77; 95% CI, 0.62 to 0.96; P=0.02)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Atezolizumab plus carboplatin and etoposide",
+   "referenceGroup": "Placebo plus carboplatin and etoposide",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.96,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "analysis": "co-primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-impower-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-impower",
+   "endpoint": "Progression-free survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 5.2 months and 4.3 months, respectively (hazard ratio for disease progression or death, 0.77; 95% CI, 0.62 to 0.96; P=0.02)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab plus carboplatin and etoposide",
+     "median": 5.2
+    },
+    {
+     "group": "Placebo plus carboplatin and etoposide",
+     "median": 4.3
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "33439693": [
+  {
+   "id": "sclc-impower-update-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-impower",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was 12.3 and 10.3 months with atezolizumab plus CP/ET and placebo plus CP/ET, respectively (hazard ratio, 0.76; 95% CI, 0.60 to 0.95; descriptive P = .0154)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Atezolizumab plus carboplatin and etoposide",
+   "referenceGroup": "Placebo plus carboplatin and etoposide",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 0.95,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0154
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "supersedes": "sclc-impower-os",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 22.9,
+    "unit": "months"
+   },
+   "context": {
+    "text": "At the updated analysis, median follow-up for OS was 22.9 months; 302 deaths had occurred.",
+    "location": "Abstract"
+   },
+   "maturity": {
+    "eventsObserved": 302
+   }
+  },
+  {
+   "id": "sclc-impower-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-impower",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS was 12.3 and 10.3 months with atezolizumab plus CP/ET and placebo plus CP/ET, respectively (hazard ratio, 0.76; 95% CI, 0.60 to 0.95; descriptive P = .0154)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab plus carboplatin and etoposide",
+     "median": 12.3
+    },
+    {
+     "group": "Placebo plus carboplatin and etoposide",
+     "median": 10.3
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-impower-os-landmark",
+   "kind": "landmark-rate",
+   "cohort": "sclc-impower",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "At 18 months, 34.0% and 21.0% of patients were alive in atezolizumab plus CP/ET and placebo plus CP/ET arms, respectively."
+   },
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Atezolizumab plus carboplatin and etoposide",
+     "percent": 34
+    },
+    {
+     "group": "Placebo plus carboplatin and etoposide",
+     "percent": 21
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "31590988": [
+  {
+   "id": "sclc-caspian-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-caspian",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, durvalumab versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab plus platinum-etoposide was associated with a significant improvement in overall survival, with a hazard ratio of 0·73 (95% CI 0·59-0·91; p=0·0047])"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab plus platinum-etoposide",
+   "referenceGroup": "Platinum-etoposide",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0047
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-caspian-severe-ae",
+   "kind": "reported-percentage",
+   "cohort": "sclc-caspian-safety",
+   "endpoint": "Any-cause adverse events",
+   "population": "CASPIAN treated durvalumab and chemotherapy arms",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Any-cause adverse events of grade 3 or 4 occurred in 163 (62%) of 265 treated patients in the durvalumab plus platinum-etoposide group"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Durvalumab plus platinum-etoposide",
+     "percent": 62
+    },
+    {
+     "group": "Platinum-etoposide",
+     "percent": 62
+    }
+   ],
+   "analysisSet": "safety"
+  }
+ ],
+ "33285097": [
+  {
+   "id": "sclc-caspian-treme-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-caspian-treme",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, tremelimumab combination versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab plus tremelimumab plus platinum-etoposide was not associated with a significant improvement in overall survival versus platinum-etoposide (hazard ratio [HR] 0·82 [95% CI 0·68-1·00]; p=0·045)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab and tremelimumab plus platinum-etoposide",
+   "referenceGroup": "Platinum-etoposide",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 1,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.045
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-caspian-intermediate-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-caspian",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, durvalumab versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab plus platinum-etoposide showed sustained improvement in overall survival versus platinum-etoposide (HR 0·75 [95% CI 0·62-0·91]; nominal p=0·0032)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab plus platinum-etoposide",
+   "referenceGroup": "Platinum-etoposide",
+   "estimate": 0.75,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0032
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "supersedes": "sclc-caspian-os",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 25.1,
+    "unit": "months"
+   },
+   "context": {
+    "text": "As of Jan 27, 2020, the median follow-up was 25·1 months (IQR 22·3-27·9).",
+    "location": "Abstract"
+   }
+  }
+ ],
+ "35279527": [
+  {
+   "id": "sclc-caspian-update-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-caspian",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, durvalumab versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "durvalumab plus EP continued to demonstrate improved OS versus EP: hazard ratio (HR) 0.71 [95% confidence interval (CI) 0.60-0.86; nominal P = 0.0003]"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab plus platinum-etoposide",
+   "referenceGroup": "Platinum-etoposide",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 0.86,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0003
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "supersedes": "sclc-caspian-intermediate-os",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 39.4,
+    "unit": "months"
+   },
+   "context": {
+    "text": "As of 22 March 2021 (median follow-up 39.4 months, 86% maturity)",
+    "location": "Abstract"
+   },
+   "maturity": {
+    "note": "The report states 86% maturity across all three arms."
+   }
+  },
+  {
+   "id": "sclc-caspian-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-caspian",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, durvalumab versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "median OS was 12.9 versus 10.5 months"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Durvalumab plus platinum-etoposide",
+     "median": 12.9
+    },
+    {
+     "group": "Platinum-etoposide",
+     "median": 10.5
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-caspian-os-landmark",
+   "kind": "landmark-rate",
+   "cohort": "sclc-caspian",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, durvalumab versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "36-month OS rate was 17.6% versus 5.8%"
+   },
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Durvalumab plus platinum-etoposide",
+     "percent": 17.6
+    },
+    {
+     "group": "Platinum-etoposide",
+     "percent": 5.8
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-caspian-treme-update-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-caspian-treme",
+   "endpoint": "Overall survival",
+   "population": "Previously untreated extensive-stage SCLC with performance status 0 or 1, tremelimumab combination versus chemotherapy arms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab plus tremelimumab plus EP continued to numerically improve OS versus EP: HR 0.81 (95% CI: 0.67-0.97; nominal P = 0.0200)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab and tremelimumab plus platinum-etoposide",
+   "referenceGroup": "Platinum-etoposide",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 0.97,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "supersedes": "sclc-caspian-treme-os",
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "40473449": [
+  {
+   "id": "sclc-imforte-pfs",
+   "kind": "relative-effect",
+   "cohort": "sclc-imforte",
+   "endpoint": "Progression-free survival",
+   "population": "Extensive-stage SCLC without progression after atezolizumab, carboplatin and etoposide induction",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "IRF progression-free survival was longer in the lurbinectedin plus atezolizumab group than the atezolizumab group (stratified hazard ratio [HR] 0·54 [95% CI 0·43-0·67]; p<0·0001)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Lurbinectedin plus atezolizumab",
+   "referenceGroup": "Atezolizumab",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.43,
+    "upper": 0.67,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "co-primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-imforte-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-imforte",
+   "endpoint": "Overall survival",
+   "population": "Extensive-stage SCLC without progression after atezolizumab, carboplatin and etoposide induction",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "as was overall survival (stratified HR 0·73 [0·57-0·95]; p=0·017)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Lurbinectedin plus atezolizumab",
+   "referenceGroup": "Atezolizumab",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.57,
+    "upper": 0.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.017
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-imforte-severe-ae",
+   "kind": "reported-percentage",
+   "cohort": "sclc-imforte-safety",
+   "endpoint": "Adverse events",
+   "population": "IMforte treated maintenance population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "92 (38%) of 242 patients in the lurbinectedin plus atezolizumab group and 53 (22%) of 240 patients in the atezolizumab group had grade 3-4 adverse events."
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Lurbinectedin plus atezolizumab",
+     "percent": 38
+    },
+    {
+     "group": "Atezolizumab",
+     "percent": 22
+    }
+   ],
+   "analysisSet": "safety"
+  }
+ ],
+ "28343976": [
+  {
+   "id": "sclc-takahashi-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-takahashi",
+   "endpoint": "Overall survival",
+   "population": "Extensive-stage SCLC responding to platinum-based doublet chemotherapy, negative brain MRI and scheduled MRI follow-up",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 11·6 months (95% CI 9·5-13·3) in the prophylactic cranial irradiation group and 13·7 months (10·2-16·4) in the observation group (hazard ratio 1·27, 95% CI 0·96-1·68; p=0·094)"
+   },
+   "measure": "hazard-ratio",
+   "group": "PCI with scheduled brain MRI",
+   "referenceGroup": "Scheduled brain MRI alone",
+   "estimate": 1.27,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.68,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.094
+   },
+   "analysis": "primary",
+   "timeOrigin": "not-stated",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-takahashi-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-takahashi",
+   "endpoint": "Overall survival",
+   "population": "Extensive-stage SCLC responding to platinum-based doublet chemotherapy, negative brain MRI and scheduled MRI follow-up",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 11·6 months (95% CI 9·5-13·3) in the prophylactic cranial irradiation group and 13·7 months (10·2-16·4) in the observation group (hazard ratio 1·27, 95% CI 0·96-1·68; p=0·094)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "PCI with scheduled brain MRI",
+     "median": 11.6,
+     "confidenceInterval": {
+      "lower": 9.5,
+      "upper": 13.3,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Scheduled brain MRI alone",
+     "median": 13.7,
+     "confidenceInterval": {
+      "lower": 10.2,
+      "upper": 16.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "17699816": [
+  {
+   "id": "sclc-slotman-brain",
+   "kind": "relative-effect",
+   "cohort": "sclc-slotman",
+   "endpoint": "Time to symptomatic brain metastases",
+   "population": "Extensive-stage SCLC responding to chemotherapy, with brain imaging prompted by symptoms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Patients in the irradiation group had a lower risk of symptomatic brain metastases (hazard ratio, 0.27; 95% confidence interval [CI], 0.16 to 0.44; P<0.001)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Prophylactic cranial irradiation",
+   "referenceGroup": "No further treatment",
+   "estimate": 0.27,
+   "confidenceInterval": {
+    "lower": 0.16,
+    "upper": 0.44,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical"
+  },
+  {
+   "id": "sclc-slotman-os",
+   "kind": "landmark-rate",
+   "cohort": "sclc-slotman",
+   "endpoint": "Overall survival",
+   "population": "Extensive-stage SCLC responding to chemotherapy, with brain imaging prompted by symptoms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The 1-year survival rate was 27.1% (95% CI, 19.4 to 35.5) in the irradiation group and 13.3% (95% CI, 8.1 to 19.9) in the control group."
+   },
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Prophylactic cranial irradiation",
+     "percent": 27.1
+    },
+    {
+     "group": "No further treatment",
+     "percent": 13.3
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary"
+  }
+ ],
+ "37861218": [
+  {
+   "id": "sclc-dellphi301-response",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi301-response",
+   "endpoint": "Objective response",
+   "population": "Previously treated SCLC, DeLLphi-301 primary lower-dose efficacy cohort",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "An objective response occurred in 40% (97.5% confidence interval [CI], 29 to 52) of the patients in the 10-mg group"
+   },
+   "assessment": "Best objective response",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Tarlatamab lower-dose cohort",
+     "percent": 40,
+     "confidenceInterval": {
+      "lower": 29,
+      "upper": 52,
+      "levelPercent": 97.5
+     }
+    }
+   ],
+   "analysis": "primary"
+  },
+  {
+   "id": "sclc-dellphi301-crs",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi301-safety",
+   "endpoint": "Cytokine release syndrome",
+   "population": "Previously treated SCLC, DeLLphi-301 lower-dose safety cohort including the monitoring substudy",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "The most common adverse events were cytokine-release syndrome (in 51% of the patients in the 10-mg group and in 61% of those in the 100-mg group)"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab lower-dose cohort",
+     "percent": 51
+    }
+   ]
+  },
+  {
+   "id": "sclc-dellphi301-severe-crs",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi301-safety",
+   "endpoint": "Cytokine release syndrome",
+   "population": "Previously treated SCLC, DeLLphi-301 lower-dose safety cohort including the monitoring substudy",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 cytokine-release syndrome occurred less frequently in the 10-mg group (in 1% of the patients) than in the 100-mg group (in 6%)"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Tarlatamab lower-dose cohort",
+     "percent": 1
+    }
+   ]
+  },
+  {
+   "id": "sclc-dellphi301-icans-primary",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi301-safety",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome and associated neurologic events",
+   "population": "Previously treated SCLC, DeLLphi-301 lower-dose safety cohort including the monitoring substudy",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://doi.org/10.1056/NEJMoa2307980",
+    "text": "ICANS and associated neurologic events occurred in 11 patients (8%) in the 10-mg group and in 24 patients (28%) in the 100-mg group."
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab lower-dose cohort",
+     "percent": 8
+    }
+   ]
+  }
+ ],
+ "39876075": [
+  {
+   "id": "sclc-dellphi301-icans",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi301-safety",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome and associated neurologic events",
+   "population": "Previously treated SCLC, DeLLphi-301 lower-dose safety cohort including the monitoring substudy",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "Other treatment-emergent adverse effects of interest included neutropenia (16%) and immune effector cell-associated neurotoxicity syndrome and associated neurologic events (10%)."
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab lower-dose cohort",
+     "percent": 10
+    }
+   ],
+   "supersedes": "sclc-dellphi301-icans-primary"
+  }
+ ],
+ "40454646": [
+  {
+   "id": "sclc-dellphi304-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-dellphi304",
+   "endpoint": "Overall survival",
+   "population": "SCLC progressing during or after first-line platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Treatment with tarlatamab resulted in significantly longer overall survival than chemotherapy (median, 13.6 months [95% confidence interval {CI}, 11.1 to not reached] vs. 8.3 months [95% CI, 7.0 to 10.2]; stratified hazard ratio for death, 0.60; 95% CI, 0.47 to 0.77; P<0.001)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Tarlatamab",
+   "referenceGroup": "Investigator-choice chemotherapy",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.47,
+    "upper": 0.77,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-dellphi304-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-dellphi304",
+   "endpoint": "Overall survival",
+   "population": "SCLC progressing during or after first-line platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Treatment with tarlatamab resulted in significantly longer overall survival than chemotherapy (median, 13.6 months [95% confidence interval {CI}, 11.1 to not reached] vs. 8.3 months [95% CI, 7.0 to 10.2]; stratified hazard ratio for death, 0.60; 95% CI, 0.47 to 0.77; P<0.001)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "median": 13.6,
+     "confidenceInterval": {
+      "lower": 11.1,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "median": 8.3,
+     "confidenceInterval": {
+      "lower": 7,
+      "upper": 10.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-dellphi304-severe-ae",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi304-safety",
+   "endpoint": "Adverse events",
+   "population": "DeLLphi-304 treated population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The incidence of adverse events of grade 3 or higher was lower with tarlatamab than with chemotherapy (54% vs. 80%)"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "percent": 54
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "percent": 80
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "sclc-dellphi304-stop",
+   "kind": "reported-percentage",
+   "cohort": "sclc-dellphi304-safety",
+   "endpoint": "Adverse events leading to treatment discontinuation",
+   "population": "DeLLphi-304 treated population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "as was the incidence of adverse events resulting in treatment discontinuation (5% vs. 12%)"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "percent": 5
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "percent": 12
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "sclc-dellphi304-pfs",
+   "kind": "restricted-mean-time",
+   "cohort": "sclc-dellphi304",
+   "endpoint": "Progression-free survival",
+   "population": "SCLC progressing during or after first-line platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "restriction": {
+    "value": 12,
+    "unit": "months"
+   },
+   "meanUnit": "months",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "mean": 5.3
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "mean": 4.3
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.002
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Efficacy",
+    "url": "https://pure.rug.nl/ws/files/1340366852/NEJMoa2502099.pdf",
+    "text": "The estimated restricted mean progression-free survival time at 12 months was 5.3 months in the tarlatamab group and 4.3 months in the chemotherapy group (P=0.002) (Fig. 2)."
+   }
+  },
+  {
+   "id": "sclc-dellphi304-crs",
+   "kind": "observed-proportion",
+   "cohort": "sclc-dellphi304-tarlatamab-safety",
+   "endpoint": "Cytokine release syndrome",
+   "population": "Tarlatamab recipients in DeLLphi-304",
+   "groupBasis": "single-group",
+   "assessment": "During treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "numerator": 142,
+     "denominator": 252
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pure.rug.nl/ws/files/1340366852/NEJMoa2502099.pdf",
+    "text": "Cytokine release syndrome occurred in 56% of the patients (142 of 252) in the tarlatamab group."
+   }
+  },
+  {
+   "id": "sclc-dellphi304-icans",
+   "kind": "observed-proportion",
+   "cohort": "sclc-dellphi304-tarlatamab-safety",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+   "population": "Tarlatamab recipients in DeLLphi-304",
+   "groupBasis": "single-group",
+   "assessment": "During treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "numerator": 15,
+     "denominator": 252
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Safety",
+    "url": "https://pure.rug.nl/ws/files/1340366852/NEJMoa2502099.pdf",
+    "text": "Immune effector cell–associated neurotoxicity syndrome (ICANS) occurred in 6% of the patients (15 of 252) in the tarlatamab group; all the events were assessed as grade 1 or grade 2, except for one event of grade 5"
+   }
+  }
+ ],
+ "42933636": [
+  {
+   "id": "sclc-dellphi304-update-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-dellphi304",
+   "endpoint": "Overall survival",
+   "population": "SCLC progressing during or after first-line platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "As of data cut-off (18 February 2026), median OS was 13.6 and 8.4 months with tarlatamab and chemotherapy, respectively (median follow-up, 23.3 and 22.8 months)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "median": 13.6
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "median": 8.4
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "supersedes": "sclc-dellphi304-os-median",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-dellphi304-os-landmark",
+   "kind": "landmark-rate",
+   "cohort": "sclc-dellphi304",
+   "endpoint": "Overall survival",
+   "population": "SCLC progressing during or after first-line platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Kaplan-Meier estimated OS rates at 12 and 24 months were 55.9% and 30.3% with tarlatamab versus 39% and 14.9% with chemotherapy"
+   },
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tarlatamab",
+     "percent": 30.3
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "percent": 14.9
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat"
+  }
+ ],
+ "32224306": [
+  {
+   "id": "sclc-basket-response",
+   "kind": "reported-percentage",
+   "cohort": "sclc-basket",
+   "endpoint": "Objective response",
+   "population": "SCLC after one chemotherapy line, without brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "Overall response by investigator assessment was seen in 37 patients (35·2%; 95% CI 26·2-45·2)"
+   },
+   "assessment": "Best objective response",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Lurbinectedin",
+     "percent": 35.2,
+     "confidenceInterval": {
+      "lower": 26.2,
+      "upper": 45.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary"
+  },
+  {
+   "id": "sclc-basket-neutropenia",
+   "kind": "reported-percentage",
+   "cohort": "sclc-basket",
+   "endpoint": "Neutropenia",
+   "population": "SCLC after one chemotherapy line, without brain metastases",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3-4 adverse events (irrespective of causality) were haematological abnormalities-namely, anaemia (in nine [9%] patients), leucopenia (30 [29%]), neutropenia (48 [46%])"
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Lurbinectedin",
+     "percent": 46
+    }
+   ]
+  }
+ ],
+ "36252599": [
+  {
+   "id": "sclc-atlantis-os",
+   "kind": "relative-effect",
+   "cohort": "sclc-atlantis",
+   "endpoint": "Overall survival",
+   "population": "SCLC relapsing after platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 8·6 months (95% CI 7·1-9·4) in the lurbinectedin plus doxorubicin group versus 7·6 months (6·6-8·2) in the control group (stratified log-rank p=0·90; hazard ratio 0·97 [95% CI 0·82-1·15], p=0·70)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Lurbinectedin plus doxorubicin",
+   "referenceGroup": "Investigator-choice chemotherapy",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "lower": 0.82,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.7
+   },
+   "analysis": "primary",
+   "timeOrigin": "not-stated",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 24.1,
+    "unit": "months"
+   },
+   "context": {
+    "text": "After a median follow-up of 24·1 months (95% CI 21·7-26·3)",
+    "location": "Abstract"
+   }
+  },
+  {
+   "id": "sclc-atlantis-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "sclc-atlantis",
+   "endpoint": "Overall survival",
+   "population": "SCLC relapsing after platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival was 8·6 months (95% CI 7·1-9·4) in the lurbinectedin plus doxorubicin group versus 7·6 months (6·6-8·2) in the control group (stratified log-rank p=0·90; hazard ratio 0·97 [95% CI 0·82-1·15], p=0·70)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Lurbinectedin plus doxorubicin",
+     "median": 8.6,
+     "confidenceInterval": {
+      "lower": 7.1,
+      "upper": 9.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "median": 7.6,
+     "confidenceInterval": {
+      "lower": 6.6,
+      "upper": 8.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "sclc-atlantis-fatal-ae",
+   "kind": "observed-proportion",
+   "cohort": "sclc-atlantis-safety",
+   "endpoint": "Treatment-related deaths",
+   "population": "ATLANTIS treated population",
+   "groupBasis": "received-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "12 patients died because of treatment-related adverse events: two (<1%) of 303 in the lurbinectedin plus doxorubicin group and ten (3%) of 289 in the control group."
+   },
+   "assessment": "During follow-up",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Lurbinectedin plus doxorubicin",
+     "numerator": 2,
+     "denominator": 303
+    },
+    {
+     "group": "Investigator-choice chemotherapy",
+     "numerator": 10,
+     "denominator": 289
+    }
+   ],
+   "analysisSet": "safety"
+  }
+ ]
+}

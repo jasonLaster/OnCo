@@ -14,6 +14,7 @@ import { breastRadiotherapy } from "./breast-radiotherapy";
 import { breastSurvivorship } from "./breast-survivorship";
 import { hnsccTreatment } from "./hnscc-treatment";
 import { oesophagealTreatment } from "./oesophageal-treatment";
+import { sclcTreatment } from "./sclc-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
@@ -87,6 +88,7 @@ const rawSlices = [
   ["hnscc-treatment", hnsccTreatment],
   ["oesophageal-treatment", oesophagealTreatment],
   ["cll-treatment", cllTreatment],
+  ["sclc-treatment", sclcTreatment],
 ] as const;
 
 /**

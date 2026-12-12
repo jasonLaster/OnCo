@@ -1,0 +1,132 @@
+import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
+import type { Situation } from "@/lib/reasoning/situation";
+import { ae, arms, brain, orr, os, pfs, stop } from "./bindings";
+import { absenceClaims } from "./claims-absence";
+import { basket, consolidation, first, historicalPci, maintenance, mriPci, relapsed, second, secondFit, thoracic } from "./situations";
+
+type Line = NonNullable<ClaimInput["evidence"]>[number];
+type Context = [arm: keyof typeof arms, situation: Situation];
+const line = (id: string, applicability: Record<string, string> = {}, overlapNote?: string,
+  inference: Line["inference"] = "randomized-comparison"): Line =>
+  ({ result: "sclc-" + id, direction: "supports", inference, applicability, overlapNote });
+
+const interim = { immature: "This is a planned interim analysis." };
+const earlier = { superseded: "The later follow-up updates this estimate in the same comparator arms." };
+const imprecise = { imprecise: "The confidence interval includes no survival difference." };
+const median = "The medians give the absolute times from the same survival curves.";
+const landmark = "The landmark gives an absolute survival probability in the same participants.";
+const previous = "The earlier analysis records the prespecified test in the same trial participants.";
+const sameCut = "This is an earlier analysis of the same trial participants.";
+const adr: Context = ["adriatic", consolidation];
+const convert: Context = ["convert", thoracic];
+const impower: Context = ["impower", first];
+const caspian: Context = ["caspian", first];
+const treme: Context = ["caspianTreme", first];
+const imforte: Context = ["imforte", maintenance];
+const takahashi: Context = ["takahashi", mriPci];
+const slotman: Context = ["slotman", historicalPci];
+const tarlatamabEarly: Context = ["dellphi301", relapsed];
+const tarlatamab: Context = ["dellphi304", secondFit];
+const tarlatamabSafety: Context = ["dellphi304Safety", secondFit];
+const lurbinectedin: Context = ["basket", basket];
+const atlantis: Context = ["atlantis", second];
+
+function claim(id: string, kind: "effect" | "safety" | "rate", [arm, situation]: Context, endpoint: Endpoint,
+  statement: string, evidence: Line[]): ClaimInput {
+  return { id: "sclc-" + id, kind, situation, ...arms[arm], outcome: { endpoint }, statement, evidence };
+}
+
+function safety(id: string, context: Context, statement: string, endpoint: Endpoint = ae, inference: Line["inference"] = "rate-description") {
+  return claim(id, "safety", context, endpoint, statement, [line(id, {}, undefined, inference)]);
+}
+
+export const claims: ClaimInput[] = [
+  claim("adriatic-os", "effect", adr, os,
+    "For limited-stage small-cell lung cancer without progression after concurrent chemoradiotherapy, durvalumab prolonged median overall survival to 55.9 months versus 33.4 months with placebo.",
+    [line("adriatic-os", interim), line("adriatic-os-median", interim, median)]),
+  claim("adriatic-pfs", "effect", adr, pfs,
+    "After concurrent chemoradiotherapy, median progression-free survival was 16.6 months with durvalumab and 9.2 months with placebo.",
+    [line("adriatic-pfs", interim), line("adriatic-pfs-median", interim, median)]),
+  safety("adriatic-pneumonitis", adr,
+    "Severe pneumonitis or radiation pneumonitis occurred in 3.1% with durvalumab and 2.6% with placebo."),
+  safety("adriatic-severe-ae", adr,
+    "Severe adverse events occurred in 24.4% with durvalumab and 24.2% with placebo."),
+  safety("adriatic-stop", adr,
+    "Adverse events led 16.4% on durvalumab and 10.6% on placebo to stop treatment.", stop),
+  claim("convert-os", "effect", convert, os,
+    "With concurrent cisplatin and etoposide in limited-stage disease, once-daily radiotherapy failed to show superior survival to twice-daily radiotherapy. Median survival was 25 and 30 months, respectively.",
+    [line("convert-os", imprecise), line("convert-os-median", {}, median)]),
+  claim("impower-os", "effect", impower, os,
+    "Adding atezolizumab to carboplatin and etoposide improved survival versus placebo plus chemotherapy. With longer follow-up median overall survival was 12.3 versus 10.3 months.",
+    [line("impower-update-os"), line("impower-os-median", {}, median), line("impower-os-landmark", {}, landmark),
+      line("impower-os", { ...interim, ...earlier }, previous)]),
+  claim("impower-pfs", "effect", impower, pfs,
+    "Median progression-free survival was 5.2 months with atezolizumab plus carboplatin and etoposide and 4.3 months with placebo plus chemotherapy.",
+    [line("impower-pfs"), line("impower-pfs-median", {}, median)]),
+  claim("caspian-os", "effect", caspian, os,
+    "Durvalumab plus platinum and etoposide improved survival compared with chemotherapy alone. At 36 months, estimated survival was 17.6% versus 5.8%.",
+    [line("caspian-update-os"), line("caspian-os-landmark", {}, landmark), line("caspian-os-median", {}, median),
+      line("caspian-intermediate-os", earlier, sameCut), line("caspian-os", { ...earlier, ...interim }, previous)]),
+  safety("caspian-severe-ae", caspian, "Severe adverse events occurred in 62% in both the durvalumab combination and chemotherapy groups."),
+  claim("caspian-treme-os", "effect", treme, os,
+    "At its prespecified analysis, durvalumab and tremelimumab with platinum and etoposide failed to demonstrate an overall survival benefit over chemotherapy alone.",
+    [line("caspian-treme-os", earlier), line("caspian-treme-update-os", {}, "The later nominal test does not replace the prespecified efficacy decision.")]),
+  {
+    id: "sclc-indirect-first-line", kind: "translation", situation: first,
+    statement: "Both checkpoint inhibitors improved survival against their own controls. The trials do not establish which regimen extends survival more.",
+    premises: ["sclc-impower-os", "sclc-caspian-os", "sclc-no-head-to-head"],
+    assumption: "The trials differed in platinum choice, control-arm treatment, and follow-up.",
+  },
+  claim("imforte-os", "effect", imforte, os,
+    "In people without progression after atezolizumab, carboplatin and etoposide induction, adding lurbinectedin to atezolizumab maintenance improved survival from maintenance randomisation.",
+    [line("imforte-os", interim)]),
+  claim("imforte-pfs", "effect", imforte, pfs,
+    "Adding lurbinectedin to atezolizumab maintenance delayed progression or death compared with atezolizumab alone.",
+    [line("imforte-pfs")]),
+  safety("imforte-severe-ae", imforte, "Severe adverse events occurred in 38% with lurbinectedin plus atezolizumab and 22% with atezolizumab alone."),
+  claim("slotman-brain", "effect", slotman, brain,
+    "In the earlier extensive-stage trial, prophylactic cranial irradiation reduced symptomatic brain metastases compared with no further therapy when brain imaging was prompted by symptoms.",
+    [line("slotman-brain")]),
+  claim("slotman-os", "effect", slotman, os,
+    "With symptom-triggered brain imaging, estimated survival at one year was 27.1% with prophylactic cranial irradiation and 13.3% with no further therapy.",
+    [line("slotman-os")]),
+  claim("takahashi-os", "effect", takahashi, os,
+    "In extensive-stage disease responding to platinum chemotherapy, with a negative baseline brain MRI and scheduled MRI follow-up, adding prophylactic cranial irradiation failed to improve overall survival.",
+    [line("takahashi-os", imprecise), line("takahashi-os-median", {}, median)]),
+  {
+    id: "sclc-mri-context", kind: "translation", situation: mriPci,
+    statement: "The survival benefit seen with symptom-triggered imaging did not recur when a negative baseline MRI and regular MRI follow-up were required.",
+    premises: ["sclc-slotman-brain", "sclc-slotman-os", "sclc-takahashi-os"],
+    assumption: "Different populations and imaging strategies limit what this comparison can say about why the survival results differed.",
+  },
+  claim("dellphi301-response", "rate", tarlatamabEarly, orr,
+    "In the lower-dose tarlatamab cohort after prior treatment, 40% had an objective response without a chemotherapy control.",
+    [line("dellphi301-response", {}, undefined, "single-arm")]),
+  safety("dellphi301-crs", tarlatamabEarly, "Cytokine release syndrome occurred in 51% of the lower-dose tarlatamab safety cohort.", ae, "single-arm"),
+  safety("dellphi301-severe-crs", tarlatamabEarly, "Severe cytokine release syndrome occurred in 1% of the lower-dose safety cohort.", ae, "single-arm"),
+  claim("dellphi301-icans", "safety", tarlatamabEarly, ae,
+    "At the updated safety cut, immune effector cell-associated neurotoxicity syndrome or associated neurological events occurred in 10% of the lower-dose safety cohort.",
+    [line("dellphi301-icans", {}, undefined, "single-arm"),
+      line("dellphi301-icans-primary", { superseded: "The safety report updates the estimate in the same lower-dose group." },
+        "The primary paper measured the same endpoint at an earlier cut.", "single-arm")]),
+  claim("dellphi304-os", "effect", tarlatamab, os,
+    "Tarlatamab prolonged overall survival compared with investigator-choice chemotherapy after progression during or after first-line platinum. With extended follow-up, median survival was 13.6 versus 8.4 months.",
+    [line("dellphi304-os", interim), line("dellphi304-update-os-median", {}, median), line("dellphi304-os-landmark", {}, landmark),
+      line("dellphi304-os-median", { ...interim, ...earlier }, sameCut)]),
+  claim("dellphi304-pfs", "effect", tarlatamab, pfs,
+    "Over the first 12 months, people assigned to tarlatamab averaged 5.3 months alive without progression compared with 4.3 months on chemotherapy.",
+    [line("dellphi304-pfs")]),
+  safety("dellphi304-crs", tarlatamabSafety, "Cytokine release syndrome was common in the tarlatamab arm.", ae, "single-arm"),
+  safety("dellphi304-icans", tarlatamabSafety, "Immune effector cell-associated neurotoxicity syndrome occurred in the tarlatamab arm, including a fatal event.", ae, "single-arm"),
+  safety("dellphi304-severe-ae", tarlatamab, "Severe adverse events occurred less often with tarlatamab than with chemotherapy at the interim analysis."),
+  safety("dellphi304-stop", tarlatamab, "Adverse events led 5% on tarlatamab and 12% on chemotherapy to stop treatment at the interim analysis.", stop),
+  claim("basket-response", "rate", lurbinectedin, orr,
+    "In the single-arm basket cohort without brain metastases after prior chemotherapy, 35.2% had an objective response to lurbinectedin.",
+    [line("basket-response", {}, undefined, "single-arm")]),
+  safety("basket-neutropenia", lurbinectedin, "Severe neutropenia occurred in 46% in the single-arm lurbinectedin cohort.", ae, "single-arm"),
+  claim("atlantis-os", "effect", atlantis, os,
+    "The ATLANTIS trial failed to show a survival benefit for lurbinectedin plus doxorubicin over investigator-choice topotecan or CAV.",
+    [line("atlantis-os", imprecise), line("atlantis-os-median", {}, median)]),
+  safety("atlantis-fatal-ae", atlantis, "Treatment-related deaths occurred in both arms and were less frequent with lurbinectedin plus doxorubicin."),
+  ...absenceClaims,
+];

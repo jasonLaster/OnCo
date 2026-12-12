@@ -391,6 +391,9 @@ export const DIMENSIONS = {
   cllIghvStatus: ["mutated", "unmutated"],
   /** What the person has already had: ALPINE and ELEVATE-RR excluded a prior BTK inhibitor, MURANO and BRUIN CLL-322 excluded prior venetoclax. */
   cllPriorTargeted: ["targeted-therapy-naive", "btk-inhibitor-exposed", "venetoclax-exposed", "btk-inhibitor-and-venetoclax-exposed"],
+  // Limited- and extensive-stage SCLC are already separate child cancers. These values separate treatment decisions.
+  sclcTreatmentPoint: ["initial-local-treatment", "after-concurrent-chemoradiotherapy", "after-atezolizumab-induction"],
+  sclcPriorLines: ["one", "two-or-more"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -536,7 +539,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   polypSurgery: { cancers: GALLBLADDER },
   hrdStatus: { cancers: BRCA_HRD },
   tumourBrca: { cancers: BRCA_HRD },
-  platinumResponse: { cancers: [...OVARIAN, ...UROTHELIAL] },
+  platinumResponse: { cancers: [...OVARIAN, ...UROTHELIAL, "sclc"] },
   firstLineBevacizumab: { cancers: OVARIAN },
   ovarianGrade: { cancers: OVARIAN },
   ovarianSurgery: { cancers: OVARIAN },
@@ -636,6 +639,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   cllTp53Status: { cancers: CLL },
   cllIghvStatus: { cancers: CLL },
   cllPriorTargeted: { cancers: CLL },
+  sclcTreatmentPoint: { cancers: ["sclc"] },
+  sclcPriorLines: { cancers: ["sclc"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

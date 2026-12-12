@@ -59,6 +59,7 @@ const biliary = "biliary-tract-treatment-decision";
 const pancreas = "pancreatic-first-decision";
 const hnscc = "hnscc-treatment-decision";
 const hnFirst: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-first-line"], hnsccPlatinumStatus: ["not-refractory"] };
+const sclcModel = "sclc-treatment-decision";
 const cllModel = "cll-treatment-decision";
 
 const residual: Situation = {
@@ -173,6 +174,11 @@ const missing: Case[] = [
 ];
 
 const boundaries: Case[] = [
+  ["sclc-adriatic-after-crt", "Limited-stage disease without progression after concurrent chemoradiotherapy",
+    single(sclcModel, { cancer: "limited-stage-sclc", sclcTreatmentPoint: ["after-concurrent-chemoradiotherapy"],
+      platinumResponse: ["stable"], performanceStatus: ["0-1"] },
+      { applies: ["sclc-durvalumab-consolidation"], excludes: ["sclc-thoracic-once-daily", "sclc-atezolizumab-induction"],
+        unknown: { "sclc-limited-mri": ["cnsMetastasisStatus"] } })],
   ["gyn-cervical-cps", "Does a pending or negative combined positive score support pembrolizumab for recurrent cervical cancer?",
     { model: "gyn-cervical-decision", visits: [
       { patient: { cancer: "recurrent-metastatic-cervical-cancer", phase: ["metastatic-first-line"] },
@@ -274,6 +280,14 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["sclc-first-line-indirect", "Atezolizumab and durvalumab improved survival against separate first-line controls",
+    single(sclcModel, { cancer: "extensive-stage-sclc", phase: ["metastatic-first-line"], performanceStatus: ["0-1"] },
+      { pair: ["sclc-atezolizumab-induction", "sclc-durvalumab-induction"], uncertainty: ["sclc-atezolizumab-induction", "sclc-no-head-to-head"] })],
+  ["sclc-tarlatamab-after-platinum", "Progression after first-line platinum and ECOG performance status of one",
+    single(sclcModel, { cancer: "extensive-stage-sclc", phase: ["metastatic-later-line"], performanceStatus: ["0-1"],
+      platinumResponse: ["progressed"], sclcPriorLines: ["one"] },
+      { pair: ["sclc-tarlatamab", "sclc-investigator-choice-chemotherapy", "sclc-dellphi304-os"],
+        excludes: ["sclc-lurbinectedin-maintenance"] })],
   ["gyn-first-line", "Can first-line immunotherapy regimens be ranked for untreated advanced endometrial cancer with deficient repair?",
     single("gyn-endometrial-decision", {
       cancer: "advanced-recurrent-endometrial-cancer", phase: ["metastatic-first-line"], endometrialHistory: ["untreated"], mismatchRepair: ["deficient"],

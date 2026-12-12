@@ -745,7 +745,7 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3850cce2-6137-42e5-a792-d318c4a4b3b5",
     summary: "US labelling covers cabozantinib tablets for radioiodine-refractory or ineligible differentiated thyroid cancer after VEGFR-targeted therapy, and for previously treated well-differentiated pancreatic and extra-pancreatic neuroendocrine tumours, from age 12.",
     note: "The date is the DailyMed label version's effective time. It does not date the first approval of this indication.",
-    affectedClaims: ["thy-reg-us-cabozantinib-dtc", "net-reg-us-cabozantinib-label", "bone-reg-us-cabozantinib-off-label-osteosarcoma", "bone-reg-us-cabozantinib-off-label-ewing"], affectedToolCards: [] },
+    affectedClaims: ["thy-reg-us-cabozantinib-dtc", "net-reg-us-cabozantinib-label", "bone-reg-us-cabozantinib-off-label-osteosarcoma", "bone-reg-us-cabozantinib-off-label-ewing", "acc-label-cabozantinib-inducer"], affectedToolCards: [] },
   { id: "fda-cabozantinib-dtc-2021-09-17", authority: "FDA", identifier: "Cabometyx, previously treated differentiated thyroid cancer", status: "active-label", effectiveDate: "2021-09-17", checkedOn: "2026-12-12",
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-cabozantinib-differentiated-thyroid-cancer",
     summary: "The FDA approved cabozantinib on 17 September 2021 for differentiated thyroid cancer that progressed after VEGFR-targeted therapy, in people from age 12 who are ineligible or refractory to radioactive iodine.",
@@ -1264,6 +1264,11 @@ const RECORDS: RegulatoryRecordInput[] = [
     summary: "The EU indications cover busulfan as conditioning before haematopoietic stem cell transplant, including with melphalan in children. No disease is named.",
     note: "The page gives a first authorisation of 9 July 2003 and does not date the paediatric busulfan and melphalan wording, so no date is recorded.",
     affectedClaims: ["bone-reg-eu-busulfan-melphalan-conditioning"], affectedToolCards: [] },
+  { id: "fda-lysodren-label-2026-03-03", authority: "FDA", identifier: "Lysodren (mitotane) US prescribing information, DailyMed set id 4046a224-8832-daa2-e063-6294a90a11d7", status: "active-label", effectiveDate: "2026-03-03", checkedOn: "2026-12-12",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4046a224-8832-daa2-e063-6294a90a11d7",
+    summary: "US labelling for mitotane warns of adrenal crisis and adrenal insufficiency, calls it a strong CYP3A inducer and doses it to a blood level of 14 to 20 mg/L.",
+    note: "The date is the DailyMed label version's effective time. It does not date the first approval.",
+    affectedClaims: ["acc-label-cyp3a", "acc-label-adrenal", "acc-label-levels"], affectedToolCards: [] },
 ];
 
 /** Parsed once, so a malformed record fails on import. */

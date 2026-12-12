@@ -653,6 +653,17 @@ export const DIMENSIONS = {
   umLiverInvolvement: ["half-or-less", "more-than-half"],
   /** Treatment already given for spread disease. */
   umPriorTherapy: ["untreated", "previously-treated"],
+  // Adrenocortical carcinoma (src/data/reasoning/adrenocortical-carcinoma).
+  /** The phase of care: after the tumour was removed, first systemic treatment of advanced disease, or later. */
+  accSetting: ["resected", "advanced-first-line", "previously-treated"],
+  /** Surgical margin: complete (R0), microscopically positive (R1) or unknown (RX). */
+  accResectionMargin: ["r0", "r1", "rx"],
+  /** Ki-67 index of the removed tumour, at the 10% threshold ADIUVO and the ESE-ENSAT guideline use. */
+  accKi67: ["10-or-less", "over-10"],
+  /** ENSAT stage of the removed tumour. */
+  accStage: ["i-ii", "iii"],
+  /** Whether platinum-based chemotherapy has been given, which the avelumab cohort required. */
+  accPriorPlatinum: ["given", "not-given"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1058,6 +1069,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   umLiverSpread: { cancers: ["uveal-melanoma"] },
   umLiverInvolvement: { cancers: ["uveal-melanoma"] },
   umPriorTherapy: { cancers: ["uveal-melanoma"] },
+  accSetting: { cancers: ["adrenocortical"] },
+  accResectionMargin: { cancers: ["adrenocortical"] },
+  accKi67: { cancers: ["adrenocortical"] },
+  accStage: { cancers: ["adrenocortical"] },
+  accPriorPlatinum: { cancers: ["adrenocortical"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

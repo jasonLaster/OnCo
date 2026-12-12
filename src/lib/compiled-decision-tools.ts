@@ -3553,6 +3553,53 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
     links: [{ label: "Kaposi sarcoma", href: "/cancers/kaposi-sarcoma/" }],
     asOf: "2026-12-12",
   },
+  "thymic-tumours-decision": {
+    cancerId: "thymic-epithelial",
+    entityIds: ["thymic-epithelial", "thymoma", "thymic-carcinoma"],
+    title: "Thymoma and thymic carcinoma treatment evidence",
+    short: "Thymic tumours after surgery or with advanced disease",
+    lede: `Start with the diagnosis on the pathology report. Pembrolizumab can cause severe immune reactions, especially in thymoma. The drug studies here had no control group, so their response rates cannot rank treatments. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("thymic-tumours", "thymic-tumours-decision"),
+    questions: [
+      { id: "histology", label: "Which diagnosis did the pathology team confirm?", icon: "shape", options: [
+        { value: "thymoma", label: "Thymoma, including type B3", set: { thymicHistology: ["thymoma"] } },
+        { value: "carcinoma", label: "Thymic carcinoma", set: { thymicHistology: ["thymic-carcinoma"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "setting", label: "Which situation fits now?", icon: "clock", options: [
+        { value: "resected", label: "Completely removed stage II or III tumour (Masaoka or Masaoka-Koga)", set: { thymicSetting: ["resected-ii-iii"] } },
+        { value: "first", label: "Advanced disease that surgery cannot remove, before first chemotherapy", set: { thymicSetting: ["advanced-first-line"] } },
+        { value: "cisplatin", label: "Growth after chemotherapy that included cisplatin", set: { thymicSetting: ["after-cisplatin"] } },
+        { value: "other-platinum", label: "Growth after another platinum drug, without cisplatin", set: { thymicSetting: ["after-other-platinum"] } },
+        { value: "other", label: "Another setting", set: { thymicSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "scan", label: "For thymoma, did the tumour show up on an octreotide scan?", icon: "shape", options: [
+        { value: "yes", label: "Yes", set: { thymicOctreotideScan: ["positive"] } },
+        { value: "no", label: "No", set: { thymicOctreotideScan: ["negative"] } },
+        NOT_APPLICABLE,
+      ] },
+      { id: "immune", label: "Have you had autoimmune disease, including myasthenia gravis, or an organ transplant?", icon: "bag", options: [
+        { value: "none", label: "Neither", set: { thymicCheckpointHistory: ["neither"] } },
+        { value: "autoimmune", label: "Autoimmune disease, now or in the past", set: { thymicCheckpointHistory: ["autoimmune-history"] } },
+        { value: "transplant", label: "Organ transplant", set: { thymicCheckpointHistory: ["transplant"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "How does the pathology report affect which study results apply to me?",
+      "If surgery removed the tumour, what is the risk of it coming back and how might radiotherapy change that?",
+      "How would my team check for immune reactions affecting my heart, muscles or breathing?",
+    ],
+    notes: [
+      "The radiotherapy study covered only completely removed stage II or III thymoma. People who received radiotherapy differed from those who had surgery alone.",
+      "The pembrolizumab study in carcinoma excluded people with a history of autoimmune disease. Bring any history of myasthenia gravis to the team's attention.",
+    ],
+    links: [{ label: "Thymoma", href: "/cancers/thymoma/" }, { label: "Thymic carcinoma", href: "/cancers/thymic-carcinoma/" }],
+    asOf: "2026-12-12",
+  },
 };
 
 const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };

@@ -92,7 +92,7 @@ export function SourceList({ e }: { e: Entity }) {
             <div key={g.host} className="min-w-0">
               <div className="kicker mb-1.5">{g.name} <span className="text-muted">· {g.items.length}</span></div>
               <ul className="space-y-1 text-sm">
-                {g.items.map((l) => <li key={l.url}><a className="underline break-words" href={l.url} rel="noopener">{l.label}</a></li>)}
+                {g.items.map((l) => <li key={l.url}><a className="source-link" href={l.url} rel="noopener">{l.label}</a></li>)}
               </ul>
             </div>
           ))}

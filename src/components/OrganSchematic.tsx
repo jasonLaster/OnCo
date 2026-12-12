@@ -3,6 +3,7 @@ import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
 import { matchedSubtypes, organFor, organMesh, type OrganSchematic as Organ } from "@/data/organ-schematics";
 import { Wireframe3D } from "./Wireframe3D";
+import { roundMesh } from "./Wireframe3DMesh";
 
 /**
  * Wireframe organ schematic for a cancer: the organ, its subsites (hot rings) and the regional node
@@ -12,7 +13,7 @@ import { Wireframe3D } from "./Wireframe3D";
 export function OrganSchematic({ cancerId, organ, compact = false, height }: { cancerId?: string; organ?: Organ; compact?: boolean; height?: string }) {
   const o = organ ?? (cancerId ? organFor(cancerId) : undefined);
   if (!o) return null;
-  const mesh = organMesh(o);
+  const mesh = roundMesh(organMesh(o));
   if (compact) return <Wireframe3D mesh={mesh} height={height ?? "h-40"} speed={0.2} compact />;
   const g = graph();
   const cancer = cancerId ? g.get(cancerId) : undefined;

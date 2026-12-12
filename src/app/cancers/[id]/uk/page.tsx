@@ -68,13 +68,26 @@ function Kicker({ icon, children }: { icon: Parameters<typeof Ico>[0]["name"]; c
   return <div className="kicker mb-2 inline-flex items-center gap-1.5"><Ico name={icon} className="h-3.5 w-3.5" />{children}</div>;
 }
 
-function Sources({ items, className = "" }: { items: UkSource[]; className?: string }) {
-  if (!items.length) return null;
-  return (
-    <p className={`text-xs text-muted ${className}`}>
-      Sources: {items.map((s, i) => <span key={s.url + i}>{i > 0 && "; "}<a href={s.url} className="underline" rel="noopener noreferrer">{s.label}</a>{s.date && <span> ({s.date})</span>}</span>)}
-    </p>
-  );
+/**
+ * The "Sources:" lines of one page. A source's first citation prints its whole label; a later one prints the name
+ * before the colon, on the same link: some labels run to hundreds of bytes and the page cites the same pages again
+ * and again. Call it in reading order (it is a plain function, not a component, so that it runs in that order).
+ */
+function sourceLines() {
+  const printed = new Set<string>();
+  return function sources(items: UkSource[], className = "") {
+    if (!items.length) return null;
+    return (
+      <p className={`text-xs text-muted ${className}`}>
+        Sources: {items.map((s, i) => {
+          const key = `${s.url} ${s.label}`;
+          const label = printed.has(key) ? s.label.split(":")[0] : s.label;
+          printed.add(key);
+          return <span key={s.url + i}>{i > 0 && "; "}<a href={s.url} className="underline" rel="noopener noreferrer">{label}</a>{s.date && <span> ({s.date})</span>}</span>;
+        })}
+      </p>
+    );
+  };
 }
 
 function SectionHead({ id, title, icon, lede }: { id: string; title: string; icon: Parameters<typeof Ico>[0]["name"]; lede?: string }) {
@@ -148,6 +161,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
   const short = p.cancerName.replace(/\s*\(.*?\)\s*$/, "");
   const nations = NATION_ORDER.filter((n) => p.centres.some((c) => c.nation === n));
   const urls = ukPathwayUrls(p);
+  const sources = sourceLines();
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Cancers", href: "/cancers/" }, { label: p.cancerName, href: cancerRoute }, { label: "UK and NHS", href: ukPathwayRoute(id) }]} />
@@ -173,7 +187,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
               <div key={x.title} className="card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2"><div className="font-semibold inline-flex flex-wrap items-center gap-1.5 min-w-0"><Ico name="door" className="h-4 w-4 text-accent" />{x.title}</div>{x.share && <span className="chip bg-accent-soft text-accent text-[11px] tabular-nums whitespace-normal">{x.share}</span>}</div>
                 <p className="text-sm mt-2 text-foreground/85 leading-relaxed">{x.detail}</p>
-                <Sources items={x.sources} className="mt-2" />
+                {sources(x.sources, "mt-2")}
               </div>
             ))}
           </div>
@@ -188,7 +202,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
                     {t.target && <span className="chip bg-foreground/5 text-[11px]">Target {t.target}</span>}
                   </div>
                   <p className="text-sm mt-2 text-foreground/85 leading-relaxed">{t.detail}</p>
-                  <Sources items={t.sources} className="mt-2" />
+                  {sources(t.sources, "mt-2")}
                 </div>
               </li>
             ))}
@@ -206,7 +220,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
           <div className="card p-4 text-sm text-foreground/85 leading-relaxed">
             <Kicker icon="book">The service model</Kicker>
             <p>{p.centresNote.text}</p>
-            <Sources items={p.centresNote.sources} className="mt-2" />
+            {sources(p.centresNote.sources, "mt-2")}
           </div>
         </section>
 
@@ -218,7 +232,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
               <tbody>{p.funding.map((f) => <FundingRow key={f.line + f.treatment} f={f} />)}</tbody>
             </table>
           </div>
-          {p.fundingNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.fundingNote.text}</p><Sources items={p.fundingNote.sources} className="mt-1" /></div>}
+          {p.fundingNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.fundingNote.text}</p>{sources(p.fundingNote.sources, "mt-1")}</div>}
           <p className="text-xs text-muted mt-2">The NHS position of every approved product is on the <Link className="underline" href="/coverage/uk/">NHS coverage</Link> page; the same decisions by country are on <Link className="underline" href="/hta/">funding verdicts by country</Link>.</p>
         </section>
 
@@ -234,13 +248,13 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
                     <td className="py-3 pe-3"><span className={`chip text-[11px] ${t.code === "pathology" ? "bg-foreground/5" : "bg-accent-soft text-accent"}`}>{t.code}</span></td>
                     <td className="py-3 pe-3 text-foreground/85">{t.test}</td>
                     <td className="py-3 pe-3 text-foreground/85">{t.opens}</td>
-                    <td className="py-3 text-foreground/85">{t.how}<Sources items={t.sources} className="mt-1" /></td>
+                    <td className="py-3 text-foreground/85">{t.how}{sources(t.sources, "mt-1")}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          {p.testsNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.testsNote.text}</p><Sources items={p.testsNote.sources} className="mt-1" /></div>}
+          {p.testsNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.testsNote.text}</p>{sources(p.testsNote.sources, "mt-1")}</div>}
           <p className="text-xs text-muted mt-2">Match a report to targets and drugs on the <Link className="underline" href="/biomarker-matrix/">biomarker matrix</Link>.</p>
         </section>
 
@@ -264,7 +278,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
               );
             })}
           </div>
-          {p.trialsNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.trialsNote.text}</p><Sources items={p.trialsNote.sources} className="mt-1" /></div>}
+          {p.trialsNote && <div className="mt-3 text-sm text-muted leading-relaxed"><p>{p.trialsNote.text}</p>{sources(p.trialsNote.sources, "mt-1")}</div>}
           <div className="mt-6">
             <Kicker icon="book">The UK trial legacy</Kicker>
             <div className="space-y-3">
@@ -273,7 +287,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
                   <div className="font-semibold">{l.title}</div>
                   <p className="text-sm mt-1 text-foreground/85 leading-relaxed">{l.story}</p>
                   <div className="mt-2 flex flex-wrap gap-1">{l.trialIds.map((tid) => { const e = g.get(tid); return e ? <Link key={tid} href={routeFor(e)} className="chip bg-accent-soft text-accent text-[11px] hover:underline whitespace-normal text-start">{e.name}</Link> : null; })}</div>
-                  <Sources items={l.sources} className="mt-2" />
+                  {sources(l.sources, "mt-2")}
                 </div>
               ))}
             </div>
@@ -293,7 +307,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
                   {survival ? <SurvivalDisclosure items={[`${f.value} ${f.label.toLowerCase()} (${f.nation}, ${f.period}).`, ...(f.note ? [f.note] : [])]} /> : <div className="text-2xl font-semibold tabular-nums mt-1">{f.value}</div>}
                   <div className="text-xs text-muted mt-1">{f.nation} · {f.period}</div>
                   {!survival && f.note && <p className="text-sm text-foreground/80 mt-1">{f.note}</p>}
-                  <Sources items={[f.source]} className="mt-2" />
+                  {sources([f.source], "mt-2")}
                 </div>
               );
             })}
@@ -332,7 +346,7 @@ function Page({ p, id }: { p: UkPathway; id: string }) {
               <tbody>
                 {p.nations.map((n) => (
                   <tr key={n.topic} className="border-t border-border align-top">
-                    <td className="py-3 pe-3 font-medium">{n.topic}<Sources items={n.sources} className="mt-1" /></td>
+                    <td className="py-3 pe-3 font-medium">{n.topic}{sources(n.sources, "mt-1")}</td>
                     <td className="py-3 pe-3 text-foreground/85">{n.england}</td>
                     <td className="py-3 pe-3 text-foreground/85">{n.scotland}</td>
                     <td className="py-3 pe-3 text-foreground/85">{n.wales}</td>

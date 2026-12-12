@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { graph } from "./graph";
-import { routeFor } from "./kinds";
+import { routeFor, type Kind } from "./kinds";
 import { buildMatcher, findMatches, type Matcher } from "./entity-matcher";
-import { TermHover, type TermRef } from "@/components/TermHover";
+import { TermHover, type TermHoverRef } from "@/components/TermHover";
+
+export type TermRef = { id: string; name: string; tldr: string; route: string; kind: Kind };
 
 let cached: Matcher<TermRef> | null = null;
 
@@ -120,6 +122,14 @@ export function hoverHits(text: string, opts: { skipId?: string; max?: number } 
   return findMatches(matcher(), text, { key: (r) => r.id, skip: (r) => r.id === opts.skipId, max: opts.max ?? HOVER_CAP });
 }
 
+/** One object per record, so a record hovered many times on a page is serialised once and referred to after that. */
+const hoverRefs = new Map<string, TermHoverRef>();
+function hoverRef({ id, name, kind }: TermRef): TermHoverRef {
+  let ref = hoverRefs.get(id);
+  if (!ref) hoverRefs.set(id, (ref = kind === "term" ? { id, name } : { id, name, kind }));
+  return ref;
+}
+
 /**
  * Wrap the first occurrence of every record name or alias in a paragraph with a hover popover linking to
  * its page. Leftmost-longest matching, so "HER2-low" is linked as the glossary term rather than "HER2"
@@ -132,7 +142,7 @@ export function withTermHovers(text: string, opts: { skipId?: string; max?: numb
   let pos = 0;
   hits.forEach((h, i) => {
     if (h.start > pos) out.push(text.slice(pos, h.start));
-    out.push(<TermHover key={`${h.ref.id}-${i}`} term={h.ref}>{text.slice(h.start, h.end)}</TermHover>);
+    out.push(<TermHover key={i} term={hoverRef(h.ref)}>{text.slice(h.start, h.end)}</TermHover>);
     pos = h.end;
   });
   if (pos < text.length) out.push(text.slice(pos));

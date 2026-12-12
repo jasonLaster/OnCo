@@ -9,7 +9,11 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * src/lib/reasoning/patient-safety.ts. That module reaches the engine and the schema, so it cannot ship to the browser.
  * This file mirrors the drug gates the profile filter offers, and nothing else: the dimensions and their values, the
  * drug lists, the regimen expansions and the severities. ReasoningWorkbenchSafety.test.ts compares the original gates
- * with `contraindicationAlertsFor` and checks the expanded regimens against the pregnancy label lists.
+ * with `contraindicationAlertsFor` and checks the expanded regimens against the pregnancy label lists. It also mirrors
+ * the radiotherapy-in-pregnancy gate (reproductive-safety.ts `radiotherapyPregnancyAlerts`, Wave 21C), which reads the
+ * option's radiotherapy rather than its drugs. Gates on facts the profile filter does not offer (liver function, DPYD,
+ * QT, hepatitis B, CYP3A4, fitness) are engine-only, so vorasidenib's hepatotoxicity gate and the fitness lists
+ * (`CYTOTOXIC`) have nothing to mirror here.
  *
  * It imports only the eligibility mirror, which imports nothing (src/lib/client-bundle.test.ts).
  */
@@ -17,10 +21,10 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
-  | "bleomycin-renal" | "ifosfamide-renal"
+  | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
   | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked"
-  | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk";
+  | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk" | "pregnancy-radiotherapy";
 
 /** patient-safety.ts `REGIMEN_COMPONENTS`. */
 export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly string[] } = {
@@ -76,13 +80,41 @@ export const DRUG_LISTS_LITE = {
     "mirvetuximab-soravtansine", "pembrolizumab", "nivolumab", "ipilimumab", "atezolizumab", "durvalumab", "rituximab",
     "daratumumab", "imatinib", "avapritinib", "ponatinib", "hydroxyurea", "ropeginterferon-alfa-2b", "ripretinib",
     "procarbazine", "fluorouracil-topical", "dasatinib", "nilotinib", "bosutinib", "asciminib", "toripalimab",
-    "tislelizumab",
+    "tislelizumab", "retifanlimab", "vorasidenib", "busulfan", "melphalan", "dactinomycin",
   ],
   noFetalHarmStatement: [
-    "fedratinib", "momelotinib", "pacritinib", "ruxolitinib",
+    "fedratinib", "momelotinib", "pacritinib", "ruxolitinib", "mitomycin", "methyl-aminolevulinate",
   ],
+  /** reproductive-safety.ts `NON_DRUG_IDS`: devices, which have no drug label for the pregnancy gates to read. */
+  nonDrug: ["optune"],
   bleeding: ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib", "pacritinib"],
+  /** patient-safety.ts `BLEEDING_HIGH_RISK_LABELLED`: the bleeding-risk gate's drugs (Wave 21C). */
+  bleedingHighRisk: [
+    "ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib", "pacritinib", "bevacizumab", "ramucirumab", "cabozantinib", "regorafenib",
+    "lenvatinib", "sunitinib", "axitinib", "pazopanib", "vandetanib", "fruquintinib", "ponatinib", "dasatinib", "trastuzumab-emtansine", "avapritinib",
+  ],
 } as const;
+
+/** reproductive-safety.ts `RADIOTHERAPY_WORDS`, `PELVIC_RADIOTHERAPY_IDS` and `PELVIC_RADIOTHERAPY_CANCERS` (Wave 21C). */
+export const RADIOTHERAPY_LITE = {
+  words: ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy"],
+  pelvicIds: ["external-beam-and-brachytherapy"],
+  pelvicCancers: ["anal"],
+} as const;
+
+/** reproductive-safety.ts `radiotherapyItems`: the radiotherapy an option gives, by its intervention keys. */
+export function radiotherapyItemsLite(keys: readonly string[]): string[] {
+  return [...new Set(keys.flatMap((k) => {
+    const m = /^(radiotherapy|strategy):([^()]+)/.exec(k);
+    if (!m) return [];
+    return m[1] === "radiotherapy" || m[2].split("-").some((w) => (RADIOTHERAPY_LITE.words as readonly string[]).includes(w)) ? [m[2]] : [];
+  }))];
+}
+/** reproductive-safety.ts `pelvicRadiotherapy`. */
+const pelvicLite = (id: string, cancer?: string) =>
+  id.split("-").some((w) => w === "pelvic" || w === "pelvis") || (RADIOTHERAPY_LITE.pelvicIds as readonly string[]).includes(id)
+  || (cancer !== undefined && (RADIOTHERAPY_LITE.pelvicCancers as readonly string[]).includes(cancer));
+const RADIOTHERAPY_PREGNANCY_BASIS_LITE = "Radiotherapy to the pelvis cannot be given in pregnancy without severe or lethal harm to the fetus (ICRP Publication 84). Radiotherapy elsewhere is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
 
 type GateLite = {
   id: SafetyGateLiteId;
@@ -132,6 +164,14 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     basis: "The US ifosfamide label (IFEX, sections 5.2 and 5.3) identifies impaired kidney function as a risk factor for kidney damage and encephalopathy. Review kidney function before treatment and monitor for confusion during and after treatment. Give mesna and hydration to reduce the risk of haemorrhagic cystitis.",
   },
   {
+    id: "mitomycin-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, values) => {
+      if (!drugs.includes("mitomycin")) return undefined;
+      return values && !values.every((v) => v === "crcl-under-30") ? { drugs: ["mitomycin"], severity: "warning" } : { drugs: ["mitomycin"], severity: "hold" };
+    },
+    basis: "The US mitomycin label (Mitomycin for Injection, WARNINGS; DailyMed, setid 9dd0e3f2-0938-4c57-8d09-040b5405b44f, read 2026-12-12) says: \"Patients receiving mitomycin should be observed for evidence of renal toxicity. Mitomycin should not be given to patients with a serum creatinine greater than 1.7 mg percent.\" A milligram percent is a milligram per decilitre. Its boxed warning reports haemolytic uraemic syndrome with irreversible renal failure, most cases at doses of 60 mg or more. A creatinine clearance does not give the serum creatinine, so it is measured before the first dose: below 30 mL/min mitomycin is not started until the serum creatinine is known to be 1.7 mg/dL or lower, and from 30 to 59 mL/min it is checked before starting.",
+  },
+  {
     id: "pemetrexed-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
     match: (drugs, values) => {
       if (!drugs.includes("pemetrexed")) return undefined;
@@ -173,8 +213,9 @@ const COMBINATION_IDS_LITE = new Set(Object.keys(REGIMEN_COMPONENTS_LITE).filter
 const contraindicated = new Set<string>(DRUG_LISTS_LITE.pregnancyContraindicated);
 const fetalHarm = new Set<string>(DRUG_LISTS_LITE.fetalHarm);
 const noStatement = new Set<string>(DRUG_LISTS_LITE.noFetalHarmStatement);
+const nonDrug = new Set<string>(DRUG_LISTS_LITE.nonDrug);
 function pregnancyGate(drug: string, option: string) {
-  if (COMBINATION_IDS_LITE.has(drug)) return undefined;
+  if (COMBINATION_IDS_LITE.has(drug) || nonDrug.has(drug)) return undefined;
   if (contraindicated.has(drug) || (option === "bcc-fluorouracil" && drug === "fluorouracil")) return "pregnancy-contraindicated";
   if (fetalHarm.has(drug)) return "pregnancy-fetal-harm";
   if (noStatement.has(drug)) return "pregnancy-label-no-statement";
@@ -190,6 +231,7 @@ const pregnancy = (id: NonNullable<ReturnType<typeof pregnancyGate>>, severity: 
   matches: (drug, option) => pregnancyGate(drug, option) === id,
 });
 const bleeding = (drug: string) => DRUG_LISTS_LITE.bleeding.some(d => d === drug);
+const bleedingHighRisk = (drug: string) => DRUG_LISTS_LITE.bleedingHighRisk.some(d => d === drug);
 const expandedGates: readonly ExpandedGate[] = [
   pregnancy("pregnancy-contraindicated", "contraindicated", "The US prescribing information lists pregnancy as a contraindication for this treatment."),
   pregnancy("pregnancy-fetal-harm", "hold", "The US prescribing information warns of possible harm to the fetus. The oncology and obstetric teams need to review treatment before it starts."),
@@ -205,7 +247,7 @@ const expandedGates: readonly ExpandedGate[] = [
     basis: "The drug label warns about bleeding. The treating team should review the risk with treatment-dose anticoagulation.",
   },
   {
-    id: "bleeding-high-risk", dimension: "bleedingRisk", when: ["high"], severity: "warning", matches: bleeding,
+    id: "bleeding-high-risk", dimension: "bleedingRisk", when: ["high"], severity: "warning", matches: bleedingHighRisk,
     basis: "The drug label warns about bleeding. A high risk of bleeding calls for review with the treating team.",
   },
 ];
@@ -315,6 +357,7 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
     if (expanded.length) {
       // These explicit safety facts can precede their inclusion in the eligibility mirror's dimension list.
       if (situation[t.dimension] || branches.some(bs => bs.some(b => b[t.dimension]))) return false;
+      if (t.dimension === "pregnancyStatus" && options.some(o => radiotherapyItemsLite(o.intervention).length)) return true;
       return options.some(o => safetyRegimensLite(o).some(r => r.some(d => expanded.some(g => g.matches(d, o.id)))));
     }
     if (readsDimension(branches, situation, t.dimension, situation.cancer, parents, t.values[0].value)) return false;
@@ -337,9 +380,11 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
     const values = patient[gate.dimension];
     return Array.isArray(values) && values.some(v => gate.when.includes(v));
   });
+  const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.some(v => v === "pregnant");
   for (const o of options) {
     const drugs = optionDrugsLite(o.intervention);
-    if (!drugs.length && !o.coAdministered?.length) continue;
+    const fields = radiotherapyItemsLite(o.intervention);
+    if (!drugs.length && !o.coAdministered?.length && !fields.length) continue;
     const branches = o.branches as unknown as Lite[];
     if (evaluateEligibilityLite(branches, patient, parents).eligibility === "ineligible") continue;
     for (const gate of SAFETY_GATES_LITE) {
@@ -358,6 +403,13 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
         const found = expanded.filter(d => gate.matches(d, o.id));
         if (found.length) out.push({ option: o.id, gate: gate.id, severity: gate.severity, dimension: gate.dimension, drugs: found, deferredToModel: false, basis: gate.basis });
       }
+    }
+    if (pregnant && fields.length) {
+      const cancer = typeof situation.cancer === "string" ? situation.cancer : undefined;
+      out.push({
+        option: o.id, gate: "pregnancy-radiotherapy", severity: fields.some((f) => pelvicLite(f, cancer)) ? "contraindicated" : "hold",
+        dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
+      });
     }
   }
   return out;

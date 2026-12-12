@@ -21,7 +21,14 @@ import type { Dimension, Situation } from "./situation";
  * by the label's own words, not by class: "can cause fetal harm" or "may cause fetal harm" for the pregnancy list,
  * pregnancy under CONTRAINDICATIONS for the contraindicated list, and a statement about people (not only animals) for
  * the fertility list. A drug not listed is not thereby safe: dacarbazine, erlotinib and sotorasib were read and their
- * labels do not use that phrase, and drugs not read are not listed. Radiotherapy is not covered: no source was read.
+ * labels do not use that phrase, and drugs not read are not listed.
+ *
+ * RADIOTHERAPY (Wave 21C). A radiotherapy option has no drug label, so the drug lists never read it, and a pregnant
+ * patient offered chemoradiation for anal cancer or para-aortic radiotherapy for seminoma was told nothing.
+ * `radiotherapyPregnancyAlerts` reads the radiotherapy an option gives (`radiotherapyItems`, from its intervention keys)
+ * against ICRP Publication 84, read on PubMed on 2026-12-12: radiotherapy to the pelvis is contraindicated in pregnancy,
+ * and radiotherapy elsewhere is held until the fetal dose has been estimated and the plan reviewed (AAPM Task Group 36;
+ * Kal and Struikmans). The browser mirror copies the lists (ReasoningWorkbenchSafety.ts `RADIOTHERAPY_LITE`).
  *
  * ROUTE. A drug id names the systemic product. Where an option gives a drug by another route whose own label says
  * something different, `ROUTE_LABELS` maps the option to that label's id: topical fluorouracil (Efudex) is
@@ -34,7 +41,9 @@ import type { Dimension, Situation } from "./situation";
 
 export type ReproductiveSeverity = "contraindicated" | "hold" | "warning";
 export type ReproductiveGateId =
-  | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked" | "cyp2d6-tamoxifen";
+  | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked" | "cyp2d6-tamoxifen"
+  // Radiotherapy in pregnancy, which no drug label covers (Wave 21C).
+  | "pregnancy-radiotherapy";
 
 export type Source = { label: string; url: string; text: string; checkedOn: string };
 
@@ -135,6 +144,13 @@ export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
   "dasatinib": "4764f37b-c9e6-4ede-bcc2-8a03b7c521df", "nilotinib": "6093952a-5248-45cb-ad17-33716a411146",
   "bosutinib": "d5929f91-6496-4c0e-97e8-0bd524e15763", "asciminib": "e33001e7-3650-42b1-ae56-cddb5c43aa2b",
   "toripalimab": "82e7921a-1e84-4988-9799-0ad7d19b2a75", "tislelizumab": "08ef1e3e-496f-4b0b-94ee-fbba3cc1985a",
+  // Wave 21C, read on DailyMed on 2026-12-12 (Zynyz, Voranigo, Busulfex, Evomela, dactinomycin for injection (XGen),
+  // mitomycin for injection (Meitheal), Metvixia cream). Evomela is the intravenous melphalan label; Hepzato, the
+  // hepatic perfusion kit, says the same of fetal harm (5.7). Metvixia's is the only US label, dated 2008.
+  "retifanlimab": "109648d0-d30a-42fc-8273-39cb1540a751", "vorasidenib": "31405fee-55b7-4857-987e-2724ee76be84",
+  "busulfan": "5cb9d285-1803-4a99-946a-d0b239b32df6", "melphalan": "69f55869-dc11-408e-8fc7-47634269a52c",
+  "dactinomycin": "efe03d73-eb11-45ff-a3cb-09a540ed352f", "mitomycin": "9dd0e3f2-0938-4c57-8d09-040b5405b44f",
+  "methyl-aminolevulinate": "d02af310-d097-4886-86e5-adcf6bca0533",
 };
 
 /** The sentence of each label that says the drug can, or may, cause fetal harm, in the label's words. */
@@ -250,6 +266,12 @@ export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
   "asciminib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, SCEMBLIX can cause fetal harm when administered to a pregnant woman.",
   "toripalimab": "Embryo-Fetal Toxicity Based on its mechanism of action, LOQTORZI can cause fetal harm when administered to a pregnant woman.",
   "tislelizumab": "Embryo-Fetal Toxicity Based on its mechanism of action, TEVIMBRA can cause fetal harm when administered to a pregnant woman.",
+  // Wave 21C, read on 2026-12-12: each label's 5.x Embryo-Fetal Toxicity section.
+  "retifanlimab": "Embryo-Fetal Toxicity Based on its mechanism of action, ZYNYZ can cause fetal harm when administered to a pregnant woman.",
+  "vorasidenib": "Embryo-Fetal Toxicity Based on findings from animal studies, VORANIGO can cause fetal harm when administered to a pregnant woman.",
+  "busulfan": "Embryo-fetal Toxicity BUSULFEX can cause fetal harm when administered to a pregnant woman based on animal data.",
+  "melphalan": "Embryo-Fetal Toxicity Based on its mechanism of action, Evomela can cause fetal harm when administered to a pregnant woman.",
+  "dactinomycin": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, Dactinomycin for injection can cause fetal harm when administered to a pregnant woman.",
 };
 
 /** Drugs whose label says the drug can, or may, cause fetal harm when given in pregnancy. */
@@ -288,8 +310,19 @@ export const LABEL_NO_FETAL_HARM_STATEMENT: Readonly<Record<string, string>> = {
   "fedratinib": "8.1 Pregnancy Risk Summary There are no available data on INREBIC use in pregnant women to evaluate for a drug-associated risk of major birth defects, miscarriage or adverse maternal or fetal outcomes. In animal reproduction studies, oral administration of fedratinib to pregnant rats during organogenesis at doses considerably lower than the recommended human daily dose of 400 mg/day resulted in adverse developmental outcomes (see Data ) . Consider the benefits and risks of INREBIC for the mother and possible risks to the fetus when prescribing INREBIC to a pregnant woman.",
   "momelotinib": "8.1 Pregnancy Risk Summary Available data on the use of OJJAARA in pregnant women are insufficient to determine whether there is a drug‑associated risk for major birth defects or miscarriage. Based on animal reproduction studies conducted in rats and rabbits, momelotinib may cause embryo‑fetal toxicity at exposures lower than the expected exposure in patients receiving 200 mg once daily (see Data) . OJJAARA should only be used during pregnancy if the expected benefits to the mother outweigh the potential risks to the fetus.",
   "pacritinib": "8.1 Pregnancy Risk Summary There are no available data on VONJO use in pregnant women to evaluate for a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes. In animal reproduction studies, administration of pacritinib to pregnant mice or rabbits at exposures that were considerably lower than those observed at the recommended human dose were associated with maternal toxicity and embryonic and fetal loss (see Data ) . Advise pregnant women of the potential risk to a fetus. Consider the benefits and risks of VONJO for the mother and possible risks to the fetus when prescribing VONJO to a pregnant woman.",
+  // Wave 21C, read on 2026-12-12. Both labels predate the 8.1 format: the section each is quoted from is in
+  // `LABEL_NO_FETAL_HARM_SECTION`. Metvixia's says it is "not known whether" the cream can cause fetal harm.
+  "mitomycin": "Usage in Pregnancy Safe use of mitomycin in pregnant women has not been established. Teratological changes have been noted in animal studies.",
+  "methyl-aminolevulinate": "Pregnancy Teratogenic effects Pregnancy Category C: Animal reproduction studies have not been conducted with Metvixia Cream. It is also not known whether Metvixia Cream can cause fetal harm when administered to a pregnant woman or can affect reproduction capacity. Metvixia Cream should be given to a pregnant woman only if clearly needed.",
   "ruxolitinib": "8.1 Pregnancy Risk Summary When pregnant rats and rabbits were administered ruxolitinib during the period of organogenesis adverse developmental outcomes occurred at doses associated with maternal toxicity (see Data) . There are no studies with the use of JAKAFI/JAKAFI XR in pregnant women to inform drug-associated risks.",
 };
+
+/** The section `LABEL_NO_FETAL_HARM_STATEMENT` quotes, where it is not 8.1. */
+export const LABEL_NO_FETAL_HARM_SECTION: Readonly<Record<string, string>> = {
+  mitomycin: "WARNINGS, Usage in Pregnancy",
+  "methyl-aminolevulinate": "PRECAUTIONS, Pregnancy",
+};
+const noStatementSection = (drug: string) => LABEL_NO_FETAL_HARM_SECTION[drug] ?? "section 8.1";
 
 /**
  * Options that give a drug by a route with its own label, mapped from the drug id to that label's id. Topical
@@ -310,13 +343,20 @@ export const COMBINATION_IDS: readonly string[] = [
   "folfirinox", "nalirifox", "folfox", "folfiri", "folfoxiri", "flot", "capox", "gemcitabine-nab-paclitaxel", "relatlimab-nivolumab", "cytarabine-7-3",
 ];
 
+/**
+ * Ids an option gives as an intervention that name a medical device, not a drug: it has no drug label to read for
+ * pregnancy, so the drug lists do not read it and it is not reported as an unread drug. Optune delivers tumour treating
+ * fields (Wave 21C). The drugs given with it are read as usual.
+ */
+export const NON_DRUG_IDS: readonly string[] = ["optune"];
+
 /** What a caller knows about the option beyond its drugs. */
 export type ReproductiveContext = { optionId?: string };
 
 /** An option's drugs with any drug given by another route replaced by that route's label id (`ROUTE_LABELS`). */
 export function reproductiveDrugs(drugs: readonly string[], context?: ReproductiveContext): string[] {
   const routes = context?.optionId ? ROUTE_LABELS[context.optionId] : undefined;
-  return [...new Set(drugs.filter(d => !COMBINATION_IDS.includes(d)).map(d => routes?.[d] ?? d))];
+  return [...new Set(drugs.filter(d => !COMBINATION_IDS.includes(d) && !NON_DRUG_IDS.includes(d)).map(d => routes?.[d] ?? d))];
 }
 
 /**
@@ -439,7 +479,7 @@ export function pregnancyAlerts(drugs: readonly string[], patient: Patient, cont
       gate: "pregnancy-label-no-statement", severity: "warning", dimension: "pregnancyStatus", values: values!, drugs: silent,
       detail: `the patient is pregnant and this option gives ${silent.map(drugName).join(", ")}, whose US label was read and does not say it can cause fetal harm; that is not evidence of safety, so review the pregnancy risk with the treating and obstetric teams before starting`,
       basis: PREGNANCY_NO_STATEMENT_BASIS,
-      sources: silent.map(d => labelSource(d, LABEL_NO_FETAL_HARM_STATEMENT[d], "section 8.1")),
+      sources: silent.map(d => labelSource(d, LABEL_NO_FETAL_HARM_STATEMENT[d], noStatementSection(d))),
     });
   }
   const unread = status("unchecked");
@@ -469,9 +509,93 @@ export function pregnancyLabelReadings(drugs: readonly string[], context?: Repro
     const text = status === "contraindicated" ? PREGNANCY_CONTRAINDICATION_TEXT[drug]
       : status === "fetal-harm" ? FETAL_HARM_TEXT[drug]
         : status === "label-no-statement" ? LABEL_NO_FETAL_HARM_STATEMENT[drug] : undefined;
-    const section = status === "contraindicated" ? PREGNANCY_CONTRAINDICATION_SECTION[drug] : status === "label-no-statement" ? "section 8.1" : undefined;
+    const section = status === "contraindicated" ? PREGNANCY_CONTRAINDICATION_SECTION[drug] : status === "label-no-statement" ? noStatementSection(drug) : undefined;
     return text ? { drug, status, source: labelSource(drug, text, section) } : { drug, status };
   });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Radiotherapy in pregnancy (Wave 21C)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Words of a strategy id that say it gives radiotherapy; a `radiotherapy:` item always does. */
+export const RADIOTHERAPY_WORDS: readonly string[] = ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy"];
+/** Radiotherapy ids whose field is the pelvis, besides those that name it ("pelvic", "pelvis"). */
+export const PELVIC_RADIOTHERAPY_IDS: readonly string[] = ["external-beam-and-brachytherapy"];
+/** Cancers (the decision model's) whose every radiotherapy option in the corpus treats the pelvis: anal cancer. */
+export const PELVIC_RADIOTHERAPY_CANCERS: readonly string[] = ["anal"];
+
+/**
+ * The radiotherapy an option gives, by its intervention keys (`interventionKey`): the id of each `radiotherapy:` item,
+ * and of each strategy whose id has a word of `RADIOTHERAPY_WORDS`, without its qualifier. Whole words only: a
+ * radioligand is not radiotherapy here.
+ */
+export function radiotherapyItems(keys: readonly string[]): string[] {
+  return [...new Set(keys.flatMap(k => {
+    const m = /^(radiotherapy|strategy):([^()]+)/.exec(k);
+    if (!m) return [];
+    return m[1] === "radiotherapy" || m[2].split("-").some(w => RADIOTHERAPY_WORDS.includes(w)) ? [m[2]] : [];
+  }))];
+}
+
+/** Whether a radiotherapy id, in a decision model of this cancer, treats the pelvis. */
+export const pelvicRadiotherapy = (id: string, cancer?: string): boolean =>
+  id.split("-").some(w => w === "pelvic" || w === "pelvis") || PELVIC_RADIOTHERAPY_IDS.includes(id)
+  || (cancer !== undefined && PELVIC_RADIOTHERAPY_CANCERS.includes(cancer));
+
+const RADIOTHERAPY_NAMES: Readonly<Record<string, string>> = {
+  "para-aortic-radiotherapy": "para-aortic radiotherapy",
+  "external-beam-and-brachytherapy": "external beam radiotherapy and brachytherapy",
+  "iodine-125-plaque-brachytherapy": "iodine-125 plaque brachytherapy",
+};
+/** A radiotherapy id in words, for the board: "short-course-pelvic-radiotherapy" is "short course pelvic radiotherapy". */
+export const radiotherapyName = (id: string): string => RADIOTHERAPY_NAMES[id] ?? id.replace(/-/g, " ");
+
+const ICRP_84: Source = {
+  label: "ICRP Publication 84: Pregnancy and medical radiation (Annals of the ICRP 2000;30(1); PMID 11108925)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/11108925/",
+  text: "Cancers in the pelvis cannot be adequately treated during pregnancy without severe or lethal consequences for the fetus.",
+  checkedOn: CHECKED,
+};
+const AAPM_TG36: Source = {
+  label: "AAPM Radiation Therapy Committee Task Group 36: fetal dose from radiotherapy with photon beams (Stovall and colleagues, Med Phys 1995; doi:10.1118/1.597525; PMID 7715571)",
+  url: "https://doi.org/10.1118/1.597525",
+  text: "This report presents data and techniques that allow the medical physicist to estimate the radiation dose the fetus will receive and to reduce this dose with appropriate shielding.",
+  checkedOn: CHECKED,
+};
+const KAL_STRUIKMANS: Source = {
+  label: "Kal and Struikmans, Radiotherapy during pregnancy: fact and fiction (Lancet Oncol 2005; doi:10.1016/S1470-2045(05)70169-8; PMID 15863381)",
+  url: "https://doi.org/10.1016/S1470-2045(05)70169-8",
+  text: "This threshold dose is not generally reached with curative radiotherapy during pregnancy, provided that tumours are located sufficiently far from the fetus and that precautions have been taken to protect the unborn child against leakage radiation and collimator scatter of the teletherapy machine",
+  checkedOn: CHECKED,
+};
+export const RADIOTHERAPY_PREGNANCY_SOURCES: readonly Source[] = [ICRP_84, AAPM_TG36, KAL_STRUIKMANS];
+
+/** The basis of the radiotherapy gate, with the words of its sources (read on PubMed and Crossref, 2026-12-12). */
+export const RADIOTHERAPY_PREGNANCY_BASIS = "Radiation reaches the fetus directly when the pelvis is treated, and by scatter and leakage when another site is. ICRP Publication 84 (2000) says it is important to ascertain whether a patient is pregnant before radiotherapy, that cancers remote from the pelvis usually can be treated with radiotherapy during pregnancy with careful planning, and that \"Cancers in the pelvis cannot be adequately treated during pregnancy without severe or lethal consequences for the fetus.\" The AAPM Task Group 36 report (Stovall and colleagues, 1995) gives medical physicists the data and techniques \"to estimate the radiation dose the fetus will receive and to reduce this dose with appropriate shielding\", and Kal and Struikmans (2005) write that effects such as organ malformation probably arise only above a threshold dose of 0.1 to 0.2 Gy, which \"is not generally reached with curative radiotherapy during pregnancy, provided that tumours are located sufficiently far from the fetus\" and leakage radiation and collimator scatter are shielded. Pelvic radiotherapy is contraindicated while the pregnancy continues; radiotherapy elsewhere is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
+
+/**
+ * A pregnant patient and the radiotherapy an option gives (`radiotherapyItems`): contraindicated when a field is the
+ * pelvis (`pelvicRadiotherapy`), and held otherwise. One alert, naming every radiotherapy the option gives. `cancer` is
+ * the decision model's cancer. Its detail starts from the radiotherapy, not the patient: the board puts the option and
+ * the pregnancy before it.
+ */
+export function radiotherapyPregnancyAlerts(radiotherapy: readonly string[], patient: Patient, cancer?: string): ReproductiveAlert[] {
+  const values = stated(patient, "pregnancyStatus");
+  if (!allAmong(values, ["pregnant"]) || !radiotherapy.length) return [];
+  const pelvic = radiotherapy.filter(r => pelvicRadiotherapy(r, cancer));
+  const other = radiotherapy.filter(r => !pelvic.includes(r));
+  const named = (rs: readonly string[]) => rs.map(radiotherapyName).join(", ");
+  return [{
+    gate: "pregnancy-radiotherapy", severity: pelvic.length ? "contraindicated" : "hold", dimension: "pregnancyStatus", values: values!,
+    drugs: [...radiotherapy],
+    detail: [
+      pelvic.length && `${named(pelvic)} treats the pelvis, which cannot be irradiated in pregnancy without severe or lethal harm to the fetus: not given while the pregnancy continues, and the timing of treatment is planned with the oncology and obstetric teams`,
+      other.length && `${named(other)} reaches the fetus by scatter: not started until a medical physicist has estimated and minimised the fetal dose and the radiation oncology and obstetric teams have reviewed the plan`,
+    ].filter(Boolean).join("; "),
+    basis: RADIOTHERAPY_PREGNANCY_BASIS,
+    sources: [...RADIOTHERAPY_PREGNANCY_SOURCES],
+  }];
 }
 
 /** Tamoxifen with a strong or moderate CYP2D6 inhibitor: lower endoxifen, and possibly less benefit. A warning, never a hold. */

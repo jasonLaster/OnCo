@@ -3,17 +3,18 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
-  ANTHRACYCLINES, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
-  safetyRegimens, unreadFactsFor,
+  ANTHRACYCLINES, BLEEDING_HIGH_RISK_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC,
+  REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs, safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 import {
-  COMBINATION_IDS, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, PREGNANCY_CONTRAINDICATED, pregnancyLabelStatus, ROUTE_LABELS,
+  COMBINATION_IDS, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS, PREGNANCY_CONTRAINDICATED,
+  RADIOTHERAPY_WORDS, pregnancyLabelStatus, radiotherapyItems, radiotherapyPregnancyAlerts, ROUTE_LABELS,
 } from "@/lib/reasoning/reproductive-safety";
 import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
-  DRUG_LISTS_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, safetyAlertsLite, safetyRegimensLite, safetyTogglesFor,
-  STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
+  DRUG_LISTS_LITE, RADIOTHERAPY_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, radiotherapyItemsLite, safetyAlertsLite,
+  safetyRegimensLite, safetyTogglesFor, STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
 } from "./ReasoningWorkbenchSafety";
 
 /**
@@ -150,7 +151,7 @@ describe("workbench safety across all declared backbones", () => {
     for (const m of decisionModels) {
       const options = liteOptions(m);
       for (const o of m.options) {
-        const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d));
+        const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d) && !NON_DRUG_IDS.includes(d));
         if (!drugs.length) continue;
         const patient = { ...optionSituations(o)[0], pregnancyStatus: ["pregnant"], cyp2d6Comedication: ["strong-inhibitor"] };
         const expected = drugs.map(d => {
@@ -159,6 +160,10 @@ describe("workbench safety across all declared backbones", () => {
           return [status === "unchecked" ? "pregnancy-label-unchecked" : "pregnancy-" + status, severity[status], d].join("/");
         });
         if (drugs.includes("tamoxifen")) expected.push("cyp2d6-tamoxifen/warning/tamoxifen");
+        // Radiotherapy given with the drugs is read by its own gate, as the engine reads it (Wave 21C).
+        for (const a of radiotherapyPregnancyAlerts(radiotherapyItems(o.intervention.map(interventionKey)), patient as Situation, m.situation.cancer)) {
+          expected.push(...a.drugs.map(f => [a.gate, a.severity, f].join("/")));
+        }
         const actual = safetyAlertsLite(options, m.situation as never, patient as never, parents)
           .filter(a => a.option === o.id && ["pregnancyStatus", "cyp2d6Comedication"].includes(a.dimension))
           .flatMap(a => a.drugs.map(d => [a.gate, a.severity, d].join("/")));
@@ -206,5 +211,50 @@ describe("workbench safety across all declared backbones", () => {
       "pregnancyStatus", "cyp2d6Comedication", "anticoagulation", "bleedingRisk",
     ]);
     expect(safetyTogglesFor([option(["venetoclax"])], situation, parents).map(t => t.dimension)).toEqual(["pregnancyStatus"]);
+  });
+});
+
+describe("workbench safety: the Wave 21C gates mirror the engine", () => {
+  it("copies the device, bleeding and radiotherapy lists", () => {
+    expect(sorted(DRUG_LISTS_LITE.nonDrug)).toEqual(sorted(NON_DRUG_IDS));
+    expect(sorted(DRUG_LISTS_LITE.bleedingHighRisk)).toEqual(sorted(BLEEDING_HIGH_RISK_LABELLED));
+    expect(RADIOTHERAPY_LITE).toEqual({ words: [...RADIOTHERAPY_WORDS], pelvicIds: [...PELVIC_RADIOTHERAPY_IDS], pelvicCancers: [...PELVIC_RADIOTHERAPY_CANCERS] });
+    for (const m of decisionModels) for (const o of m.options) {
+      const keys = o.intervention.map(interventionKey);
+      expect(radiotherapyItemsLite(keys), o.id).toEqual(radiotherapyItems(keys));
+    }
+  });
+
+  it("raises the engine's radiotherapy alert for a pregnant patient on every option that gives radiotherapy, drugs or none", () => {
+    let seen = 0;
+    for (const m of decisionModels) {
+      const options = liteOptions(m);
+      for (const o of m.options) {
+        if (!radiotherapyItems(o.intervention.map(interventionKey)).length) continue;
+        const patient = { ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] } as Situation;
+        const pick = (a: { option: string; gate: string; severity: string; drugs: string[]; deferredToModel: boolean }) =>
+          ({ option: a.option, gate: a.gate, severity: a.severity, drugs: a.drugs, deferredToModel: a.deferredToModel });
+        const server = contraindicationAlertsFor(g, m, patient).filter((a) => a.option === o.id && a.gate === "pregnancy-radiotherapy").map(pick);
+        const lite = safetyAlertsLite(options, m.situation as never, patient as never, parents).filter((a) => a.option === o.id && a.gate === "pregnancy-radiotherapy").map(pick);
+        expect(lite, `${m.id} ${o.id}`).toEqual(server);
+        seen += server.length;
+      }
+      if (m.options.some((o) => radiotherapyItems(o.intervention.map(interventionKey)).length)) {
+        expect(safetyTogglesFor(options, m.situation as never, parents).map((t) => t.dimension), m.id).toContain("pregnancyStatus");
+      }
+    }
+    expect(seen).toBeGreaterThan(5);
+    const anal = decisionModels.find((m) => m.options.some((o) => o.id === "anal-scc-rt-alone"))!;
+    const rtAlone = anal.options.find((o) => o.id === "anal-scc-rt-alone")!;
+    const lite = safetyAlertsLite(liteOptions(anal), anal.situation as never, { ...optionSituations(rtAlone)[0], pregnancyStatus: ["pregnant"] } as never, parents)
+      .filter((a) => a.option === "anal-scc-rt-alone");
+    expect(lite.map((a) => [a.gate, a.severity, a.drugs])).toEqual([["pregnancy-radiotherapy", "contraindicated", ["definitive-radiotherapy"]]]);
+  });
+
+  it("does not read Optune as an unread drug", () => {
+    const situation = { cancer: "pancreatic-cancer" };
+    const o: SafetyOptionLite = { id: "test", intervention: ["optune", "gemcitabine"], branches: [situation] };
+    const found = safetyAlertsLite([o], situation, { ...situation, pregnancyStatus: ["pregnant"] }, parents).flatMap((a) => a.drugs);
+    expect(found).toEqual(["gemcitabine"]);
   });
 });

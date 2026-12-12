@@ -11,9 +11,10 @@ import {
   optionDrugs, QT_MONITORED, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, qtcBarsStart, readDimensions, REGIMEN_COMPONENTS,
   SAFETY_DIMENSIONS, SAFETY_GATES, safetyRegimens, TOPICAL_OPTIONS, topicalDrugs, unreadFactsFor,
   BLEEDING_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CYTOTOXIC, HEART_FAILURE_BOXED, implausibleQtcMs, measuredQtcMs,
+  BLEEDING_HIGH_RISK_EXTRA, BLEEDING_HIGH_RISK_LABELLED, MITOMYCIN_RENAL_BASIS, VORASIDENIB_HEPATIC_BASIS,
 } from "./patient-safety";
-import { COMBINATION_IDS } from "./reproductive-safety";
-import { interventionDrugs, STRATEGY_COMPONENTS } from "./intervention";
+import { COMBINATION_IDS, NON_DRUG_IDS, RADIOTHERAPY_PREGNANCY_BASIS } from "./reproductive-safety";
+import { interventionDrugs, interventionKey, STRATEGY_COMPONENTS } from "./intervention";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
 import { compareOptionsForBoard, rechallengeWarnings, tumorBoard, validateTrajectory } from "./tumor-board";
@@ -1331,10 +1332,11 @@ describe("Wave 19B: pregnancy fails closed on the board", () => {
     let checked = 0;
     for (const m of decisionModels) for (const o of m.options) {
       if (!o.coAdministered?.length && checked > 5) continue;
-      const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d));
+      const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d) && !NON_DRUG_IDS.includes(d));
       if (!drugs.length) continue;
+      // Radiotherapy is read by its own gate (Wave 21C), on the option's radiotherapy, not its drugs.
       const alerts = contraindicationAlertsFor(g, m, P({ ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] }))
-        .filter(a => a.option === o.id && a.dimension === "pregnancyStatus");
+        .filter(a => a.option === o.id && a.dimension === "pregnancyStatus" && a.gate !== "pregnancy-radiotherapy");
       if (!alerts.length) continue; // the evidence rules the option out for this branch
       const assessed = alerts.flatMap(a => a.drugs);
       expect(new Set(assessed).size, o.id).toBe(assessed.length);
@@ -1440,5 +1442,119 @@ describe("Wave 19B: nilotinib, ponatinib, topical routes, an implausible QTc and
   it("counts mitomycin as cytotoxic chemotherapy", () => {
     expect(CYTOTOXIC).toContain("mitomycin");
     expect(isIntensiveRegimen(["fluorouracil", "mitomycin"])).toBe(true);
+  });
+});
+
+describe("Wave 21C: radiotherapy in pregnancy", () => {
+  const w21Pregnant = { pregnancyStatus: ["pregnant"] };
+  const w21Rt = (id: string) => w19Board(id, w21Pregnant).row.safety.filter(a => a.gate === "pregnancy-radiotherapy");
+
+  it("contraindicates chemoradiation and radiotherapy alone for a pregnant patient with localised anal cancer", () => {
+    for (const id of ["anal-scc-mitomycin-crt", "anal-scc-cisplatin-crt", "anal-scc-rt-alone"]) {
+      const { m, patient } = w19Board(id, w21Pregnant);
+      const [a, ...rest] = w21Rt(id);
+      expect(rest, id).toEqual([]);
+      expect(a, id).toMatchObject({ severity: "contraindicated", dimension: "pregnancyStatus", kind: "contraindication", deferredToModel: false });
+      expect(a.drugs, id).toEqual(["definitive-radiotherapy"]);
+      expect(a.detail, id).toMatch(/ gives radiotherapy and pregnancy stated as [Pp]regnant; definitive radiotherapy treats the pelvis, /);
+      expect(a.basis).toBe(RADIOTHERAPY_PREGNANCY_BASIS);
+      expectExcluded(tumorBoard(g, m, patient), id, "contraindicated", "pregnancyStatus");
+    }
+    // Not pregnant, or pregnancy unsettled: silent.
+    for (const v of [["not-pregnant"], ["not-pregnant", "pregnant"]]) {
+      expect(w19Board("anal-scc-rt-alone", { pregnancyStatus: v }).row.safety.filter(a => a.gate === "pregnancy-radiotherapy"), v.join()).toEqual([]);
+    }
+  });
+
+  it("holds para-aortic radiotherapy for a pregnant patient with stage I seminoma, naming it in words", () => {
+    const [a, ...rest] = w21Rt("tgct-radiotherapy-seminoma");
+    expect(rest).toEqual([]);
+    expect(a).toMatchObject({ severity: "hold", drugs: ["para-aortic-radiotherapy"] });
+    expect(a.detail).toMatch(/para-aortic radiotherapy reaches the fetus by scatter: not started until a medical physicist has estimated/);
+    const { m, patient } = w19Board("tgct-radiotherapy-seminoma", w21Pregnant);
+    expectExcluded(tumorBoard(g, m, patient), "tgct-radiotherapy-seminoma", "hold", "pregnancyStatus");
+  });
+
+  it("reads every radiotherapy option of every model for a pregnant patient, once, and names no id", () => {
+    let seen = 0;
+    for (const m of decisionModels) for (const o of m.options) {
+      const fields = o.intervention.map(interventionKey).filter(k => k.startsWith("radiotherapy:"));
+      if (!fields.length) continue;
+      const alerts = contraindicationAlertsFor(g, m, P({ ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] }))
+        .filter(a => a.option === o.id && a.gate === "pregnancy-radiotherapy");
+      if (!alerts.length) continue; // the evidence rules the option out for this branch
+      expect(alerts, o.id).toHaveLength(1);
+      expect(alerts[0].detail.includes(o.id) && o.id.includes("-"), o.id).toBe(false);
+      for (const f of alerts[0].drugs) expect(alerts[0].detail.includes(f) && f.split("-").length > 2, `${o.id} ${f}`).toBe(false);
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(5);
+  }, SLOW_MS);
+});
+
+describe("Wave 21C: mitomycin's renal limit and vorasidenib's liver", () => {
+  it("holds mitomycin below 30 mL/min and warns from 30 to 59, quoting the label's creatinine limit", () => {
+    const gate = SAFETY_GATES.find(x => x.id === "mitomycin-renal")!;
+    expect(gate).toMatchObject({ dimension: "renalFunction", basis: MITOMYCIN_RENAL_BASIS });
+    expect(MITOMYCIN_RENAL_BASIS).toContain("\"Patients receiving mitomycin should be observed for evidence of renal toxicity. Mitomycin should not be given to patients with a serum creatinine greater than 1.7 mg percent.\"");
+    expect(MITOMYCIN_RENAL_BASIS).toContain("9dd0e3f2-0938-4c57-8d09-040b5405b44f");
+    const at = (v: string) => w19Board("anal-scc-mitomycin-crt", { renalFunction: [v] }).row.safety.filter(a => a.gate === "mitomycin-renal");
+    expect(at("crcl-under-30")).toMatchObject([{ severity: "hold", drugs: ["mitomycin"] }]);
+    expect(at("crcl-30-to-59")).toMatchObject([{ severity: "warning", drugs: ["mitomycin"] }]);
+    expect(at("crcl-60-or-higher")).toEqual([]);
+    expect(w19Board("anal-scc-cisplatin-crt", { renalFunction: ["crcl-under-30"] }).row.safety.some(a => a.gate === "mitomycin-renal")).toBe(false);
+  });
+
+  it("warns, never holds, on vorasidenib with moderate or severe hepatic impairment, quoting Voranigo 5.1 and 8.7", () => {
+    const gate = SAFETY_GATES.find(x => x.id === "vorasidenib-hepatic")!;
+    expect(gate).toMatchObject({ dimension: "hepaticFunction", basis: VORASIDENIB_HEPATIC_BASIS });
+    expect(VORASIDENIB_HEPATIC_BASIS).toContain("\"VORANIGO can cause hepatic transaminase elevations, which can lead to hepatic failure, hepatic necrosis, and autoimmune hepatitis.\"");
+    expect(VORASIDENIB_HEPATIC_BASIS).toContain("(Child\u2011Pugh Class C) have not been studied.\"");
+    expect(gate.match(["vorasidenib"], { cancer: "idh-mutant-glioma", values: ["severely-impaired"] })).toMatchObject({ severity: "warning", note: expect.stringMatching(/has not been studied/) });
+    expect(gate.match(["vorasidenib"], { cancer: "idh-mutant-glioma", values: ["moderately-impaired"] })).toMatchObject({ severity: "warning", note: expect.stringMatching(/every 2 weeks/) });
+    expect(gate.match(["temozolomide"], { cancer: "idh-mutant-glioma", values: ["severely-impaired"] })).toBeUndefined();
+    const ids = w19Giving("vorasidenib");
+    expect(ids.length).toBeGreaterThan(0);
+    const found = w19Board(ids[0], { hepaticFunction: ["moderately-impaired"] }).row.safety.filter(a => a.gate === "vorasidenib-hepatic");
+    expect(found).toMatchObject([{ severity: "warning", drugs: ["vorasidenib"] }]);
+  });
+
+  it("counts the alkylating agents, antimetabolites and antitumour antibiotics the red-team found missing as cytotoxic", () => {
+    for (const d of ["busulfan", "melphalan", "bleomycin", "ifosfamide", "methotrexate", "dactinomycin", "topotecan", "procarbazine"]) expect(CYTOTOXIC, d).toContain(d);
+  });
+});
+
+describe("Wave 21C: the labels that warn of severe or fatal haemorrhage", () => {
+  it("warn on a high bleeding risk, quoting each label, and leave the anticoagulation gate to the labels that name anticoagulants", () => {
+    expect(BLEEDING_HIGH_RISK_EXTRA).toEqual([
+      "bevacizumab", "ramucirumab", "cabozantinib", "regorafenib", "lenvatinib", "sunitinib", "axitinib", "pazopanib", "vandetanib", "fruquintinib",
+      "ponatinib", "dasatinib", "trastuzumab-emtansine", "avapritinib",
+    ]);
+    expect(BLEEDING_HIGH_RISK_LABELLED).toEqual([...BLEEDING_LABELLED, ...BLEEDING_HIGH_RISK_EXTRA]);
+    expect(BLEEDING_HIGH_RISK_LABELLED).not.toContain("sorafenib");
+    const gate = SAFETY_GATES.find(x => x.id === "bleeding-high-risk")!;
+    for (const q of [
+      "CABOMETYX can cause severe and fatal hemorrhages.",
+      "Serious including fatal hemorrhagic events can occur with LENVIMA.",
+      "FRUZAQLA can cause serious hemorrhagic events, which may be fatal.",
+      "SPRYCEL can cause serious and fatal bleeding.",
+      "Serious intracranial hemorrhage may occur with AYVAKIT treatment; fatal events occurred in less than 1% of patients.",
+    ]) expect(gate.basis).toContain(q);
+    for (const drug of BLEEDING_HIGH_RISK_EXTRA) {
+      expect(gate.match([drug], { cancer: "colorectal-cancer", values: ["high"] }), drug).toMatchObject({ severity: "warning", drugs: [drug] });
+      expect(gate.match([drug], { cancer: "colorectal-cancer", values: ["standard"] }), drug).toBeUndefined();
+      const atom = contextSafetyFindings([drug], P({ cancer: "colorectal-cancer" }), { atoms: { bleedingRisk: "high", anticoagulation: "therapeutic" } });
+      expect(atom.filter(f => f.gate === "bleeding-high-risk"), drug).toMatchObject([{ severity: "warning", drugs: [drug] }]);
+      expect(atom.filter(f => f.gate === "bleeding-anticoagulation"), drug).toEqual([]);
+    }
+    expect(gate.match(["sorafenib"], { cancer: "hepatocellular-carcinoma", values: ["high"] })).toBeUndefined();
+  });
+
+  it("reaches the board for an option giving bevacizumab", () => {
+    const ids = w19Giving("bevacizumab");
+    expect(ids.length).toBeGreaterThan(0);
+    const a = w19Board(ids[0], { bleedingRisk: ["high"] }).row.safety.find(x => x.gate === "bleeding-high-risk");
+    expect(a).toMatchObject({ severity: "warning", dimension: "bleedingRisk" });
+    expect(a!.drugs).toContain("bevacizumab");
   });
 });

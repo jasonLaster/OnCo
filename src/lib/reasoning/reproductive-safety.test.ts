@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import { decisionModels } from "@/data/reasoning";
 import { optionDrugs } from "./patient-safety";
 import {
-  DAILYMED_SETIDS, EMBRYO_FETAL_TOXIC, FERTILITY_IMPAIRING, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, MALE_FERTILITY_COUNSELLING,
-  PREGNANCY_BOXED_WARNING_TEXT, PREGNANCY_CONTRAINDICATED, PREGNANCY_CONTRAINDICATION_SECTION, PREGNANCY_CONTRAINDICATION_TEXT, ROUTE_LABELS,
-  cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, pregnancyLabelReadings, pregnancyLabelStatus, reproductiveDrugs, reproductiveSafetyFindings,
+  DAILYMED_SETIDS, EMBRYO_FETAL_TOXIC, FERTILITY_IMPAIRING, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_SECTION, LABEL_NO_FETAL_HARM_STATEMENT,
+  MALE_FERTILITY_COUNSELLING, NON_DRUG_IDS, PREGNANCY_BOXED_WARNING_TEXT, PREGNANCY_CONTRAINDICATED, PREGNANCY_CONTRAINDICATION_SECTION,
+  PREGNANCY_CONTRAINDICATION_TEXT, RADIOTHERAPY_PREGNANCY_BASIS, RADIOTHERAPY_PREGNANCY_SOURCES, ROUTE_LABELS,
+  cyp2d6Alerts, fertilityCounselling, pelvicRadiotherapy, pregnancyAlerts, pregnancyLabelReadings, pregnancyLabelStatus, radiotherapyItems,
+  radiotherapyName, radiotherapyPregnancyAlerts, reproductiveDrugs, reproductiveSafetyFindings,
 } from "./reproductive-safety";
 import { DIMENSIONS, DIMENSION_META, type Situation } from "./situation";
 
@@ -52,8 +54,10 @@ describe("the label lists", () => {
     // A label read and found to have no fetal-harm sentence is not on the fetal-harm list, and its words show why.
     for (const [d, text] of Object.entries(LABEL_NO_FETAL_HARM_STATEMENT)) {
       expect(EMBRYO_FETAL_TOXIC, d).not.toContain(d);
-      expect(text, d).toMatch(/^8\.1 Pregnancy Risk Summary /);
-      expect(text, d).not.toMatch(/\b(?:can|may) cause fetal harm\b/);
+      // A label older than the 8.1 format is quoted from its own pregnancy heading, named in LABEL_NO_FETAL_HARM_SECTION.
+      expect(text, d).toMatch(LABEL_NO_FETAL_HARM_SECTION[d] ? /^(?:Usage in )?Pregnancy / : /^8\.1 Pregnancy Risk Summary /);
+      // Metvixia's label says it is "not known whether" the cream can cause fetal harm: that is not a statement that it can.
+      expect(text.replace(/\bnot known whether [^.]*/g, ""), d).not.toMatch(/\b(?:can|may) cause fetal harm\b/);
     }
     for (const [d, text] of Object.entries(FERTILITY_IMPAIRING)) {
       // "sperm": temozolomide's label reports changes in sperm parameters in treated men.
@@ -228,6 +232,103 @@ describe("pregnancyAlerts", () => {
       expect(a, d).toMatchObject({ gate: "pregnancy-fetal-harm", severity: "hold", drugs: [d] });
       expect(a.sources[0].url, d).toContain(setid);
     }
+  });
+});
+
+describe("Wave 21C: the labels the red-team found missing", () => {
+  const pregnant = P({ pregnancyStatus: ["pregnant"] });
+
+  it("holds the five fetal-harm labels read on 2026-12-12, quoting each verbatim", () => {
+    const five: [string, string, string][] = [
+      ["retifanlimab", "109648d0-d30a-42fc-8273-39cb1540a751", "Embryo-Fetal Toxicity Based on its mechanism of action, ZYNYZ can cause fetal harm when administered to a pregnant woman."],
+      ["vorasidenib", "31405fee-55b7-4857-987e-2724ee76be84", "Embryo-Fetal Toxicity Based on findings from animal studies, VORANIGO can cause fetal harm when administered to a pregnant woman."],
+      ["busulfan", "5cb9d285-1803-4a99-946a-d0b239b32df6", "Embryo-fetal Toxicity BUSULFEX can cause fetal harm when administered to a pregnant woman based on animal data."],
+      ["melphalan", "69f55869-dc11-408e-8fc7-47634269a52c", "Embryo-Fetal Toxicity Based on its mechanism of action, Evomela can cause fetal harm when administered to a pregnant woman."],
+      ["dactinomycin", "efe03d73-eb11-45ff-a3cb-09a540ed352f", "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, Dactinomycin for injection can cause fetal harm when administered to a pregnant woman."],
+    ];
+    for (const [d, setid, text] of five) {
+      expect(DAILYMED_SETIDS[d], d).toBe(setid);
+      expect(FETAL_HARM_TEXT[d], d).toBe(text);
+      expect(pregnancyLabelStatus(d), d).toBe("fetal-harm");
+      const [a, ...rest] = pregnancyAlerts([d], pregnant);
+      expect(rest, d).toEqual([]);
+      expect(a, d).toMatchObject({ gate: "pregnancy-fetal-harm", severity: "hold", drugs: [d] });
+      expect(a.sources[0].url, d).toContain(setid);
+    }
+  });
+
+  it("warns on mitomycin and methyl aminolevulinate, whose older labels have no fetal-harm sentence, and names the section quoted", () => {
+    expect(DAILYMED_SETIDS.mitomycin).toBe("9dd0e3f2-0938-4c57-8d09-040b5405b44f");
+    expect(DAILYMED_SETIDS["methyl-aminolevulinate"]).toBe("d02af310-d097-4886-86e5-adcf6bca0533");
+    for (const d of ["mitomycin", "methyl-aminolevulinate"]) {
+      expect(pregnancyLabelStatus(d), d).toBe("label-no-statement");
+      expect(pregnancyAlerts([d], pregnant), d).toMatchObject([{ gate: "pregnancy-label-no-statement", severity: "warning", drugs: [d] }]);
+    }
+    const [mito, mal] = pregnancyLabelReadings(["mitomycin", "methyl-aminolevulinate"]);
+    expect(mito.source).toMatchObject({ label: "US label for mitomycin (DailyMed), WARNINGS, Usage in Pregnancy", text: LABEL_NO_FETAL_HARM_STATEMENT.mitomycin });
+    expect(mal.source!.label).toMatch(/PRECAUTIONS, Pregnancy$/);
+    expect(mal.source!.url).toContain("d02af310-d097-4886-86e5-adcf6bca0533");
+  });
+
+  it("does not read Optune, a device, as an unread drug, and still reads the drugs given with it", () => {
+    expect(NON_DRUG_IDS).toEqual(["optune"]);
+    expect(reproductiveDrugs(["optune", "gemcitabine"])).toEqual(["gemcitabine"]);
+    const alerts = pregnancyAlerts(["optune", "gemcitabine"], pregnant);
+    expect(alerts.flatMap(a => a.drugs)).toEqual(["gemcitabine"]);
+    expect(pregnancyAlerts(["optune"], pregnant)).toEqual([]);
+  });
+});
+
+describe("radiotherapyPregnancyAlerts (Wave 21C)", () => {
+  const pregnant = P({ pregnancyStatus: ["pregnant"] });
+
+  it("reads the radiotherapy an option gives from its intervention keys, by whole word", () => {
+    expect(radiotherapyItems(["radiotherapy:definitive-radiotherapy", "drug:mitomycin", "mitomycin", "fluorouracil"])).toEqual(["definitive-radiotherapy"]);
+    expect(radiotherapyItems(["radiotherapy:para-aortic-radiotherapy(adjuvant)"])).toEqual(["para-aortic-radiotherapy"]);
+    expect(radiotherapyItems(["strategy:short-course-pelvic-radiotherapy", "strategy:active-surveillance"])).toEqual(["short-course-pelvic-radiotherapy"]);
+    // A radioligand is not radiotherapy here, and a drug id never is.
+    expect(radiotherapyItems(["strategy:radioligand-therapy", "lutetium-177-psma-617"])).toEqual([]);
+  });
+
+  it("calls a field pelvic by its words, its id, or a cancer whose every radiotherapy treats the pelvis", () => {
+    expect(pelvicRadiotherapy("short-course-pelvic-radiotherapy")).toBe(true);
+    expect(pelvicRadiotherapy("external-beam-and-brachytherapy")).toBe(true);
+    expect(pelvicRadiotherapy("definitive-radiotherapy", "anal")).toBe(true);
+    expect(pelvicRadiotherapy("definitive-radiotherapy", "testicular-gct")).toBe(false);
+    expect(pelvicRadiotherapy("para-aortic-radiotherapy")).toBe(false);
+    expect(radiotherapyName("para-aortic-radiotherapy")).toBe("para-aortic radiotherapy");
+    expect(radiotherapyName("short-course-pelvic-radiotherapy")).toBe("short course pelvic radiotherapy");
+  });
+
+  it("contraindicates pelvic radiotherapy and holds radiotherapy elsewhere, only when pregnancy is stated", () => {
+    const [anal, ...rest] = radiotherapyPregnancyAlerts(["definitive-radiotherapy"], pregnant, "anal");
+    expect(rest).toEqual([]);
+    expect(anal).toMatchObject({ gate: "pregnancy-radiotherapy", severity: "contraindicated", dimension: "pregnancyStatus", values: ["pregnant"], drugs: ["definitive-radiotherapy"] });
+    expect(anal.detail).toMatch(/^definitive radiotherapy treats the pelvis, .*not given while the pregnancy continues/);
+    expect(radiotherapyPregnancyAlerts(["para-aortic-radiotherapy"], pregnant, "testicular-gct")).toMatchObject([
+      { gate: "pregnancy-radiotherapy", severity: "hold", drugs: ["para-aortic-radiotherapy"] },
+    ]);
+    const both = radiotherapyPregnancyAlerts(["short-course-pelvic-radiotherapy", "para-aortic-radiotherapy"], pregnant);
+    expect(both).toMatchObject([{ severity: "contraindicated", drugs: ["short-course-pelvic-radiotherapy", "para-aortic-radiotherapy"] }]);
+    expect(both[0].detail).toMatch(/short course pelvic radiotherapy treats the pelvis.*; para-aortic radiotherapy reaches the fetus by scatter/);
+    expect(radiotherapyPregnancyAlerts(["definitive-radiotherapy"], P({}), "anal")).toEqual([]);
+    expect(radiotherapyPregnancyAlerts(["definitive-radiotherapy"], P({ pregnancyStatus: ["not-pregnant"] }), "anal")).toEqual([]);
+    expect(radiotherapyPregnancyAlerts(["definitive-radiotherapy"], P({ pregnancyStatus: ["not-pregnant", "pregnant"] }), "anal")).toEqual([]);
+    expect(radiotherapyPregnancyAlerts([], pregnant, "anal")).toEqual([]);
+  });
+
+  it("cites ICRP 84, AAPM Task Group 36 and Kal and Struikmans by resolved identifiers, quoting each", () => {
+    const [icrp, aapm, kal] = RADIOTHERAPY_PREGNANCY_SOURCES;
+    expect(icrp.url).toBe("https://pubmed.ncbi.nlm.nih.gov/11108925/");
+    expect(icrp.text).toBe("Cancers in the pelvis cannot be adequately treated during pregnancy without severe or lethal consequences for the fetus.");
+    expect(aapm.url).toBe("https://doi.org/10.1118/1.597525");
+    expect(aapm.label).toContain("PMID 7715571");
+    expect(kal.url).toBe("https://doi.org/10.1016/S1470-2045(05)70169-8");
+    expect(kal.label).toContain("PMID 15863381");
+    expect(RADIOTHERAPY_PREGNANCY_BASIS).toContain(`"${icrp.text}"`);
+    for (const s of RADIOTHERAPY_PREGNANCY_SOURCES) expect(s.checkedOn).toBe("2026-12-12");
+    const [a] = radiotherapyPregnancyAlerts(["definitive-radiotherapy"], pregnant, "anal");
+    expect(a.detail + a.basis).not.toMatch(/pregnancyStatus|[a-z]+-[a-z]+-[a-z]+/);
   });
 });
 

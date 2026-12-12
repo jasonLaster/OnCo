@@ -3,12 +3,13 @@ import {
   evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
 } from "./decision";
 import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
-import { DRUG_CLASSES, interventionDrugs, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
+import { DRUG_CLASSES, interventionDrugs, interventionKey, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
 import { dimensionLabel, dimensionValueLabel } from "./reasoning-labels";
 import {
   PREGNANCY_FETAL_HARM_BASIS, PREGNANCY_NO_STATEMENT_BASIS, PREGNANCY_UNCHECKED_BASIS,
-  cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, type FertilityPrompt, type ReproductiveGateId,
+  cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, radiotherapyItems, radiotherapyPregnancyAlerts,
+  type FertilityPrompt, type ReproductiveGateId,
 } from "./reproductive-safety";
 
 /**
@@ -156,11 +157,16 @@ export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 /** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
 export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
 
-/** Cytotoxic chemotherapy among the corpus drugs, for the fitness gates. */
+/**
+ * Cytotoxic chemotherapy among the corpus drugs, for the fitness gates. Busulfan, melphalan, bleomycin, ifosfamide,
+ * methotrexate, dactinomycin, topotecan and procarbazine added in Wave 21C: alkylating agents, antitumour antibiotics,
+ * an antimetabolite and a topoisomerase inhibitor the corpus gives in sarcoma, lymphoma and conditioning regimens.
+ */
 export const CYTOTOXIC: readonly string[] = [
   "docetaxel", "paclitaxel", "nab-paclitaxel", "cabazitaxel", "cisplatin", "carboplatin", "oxaliplatin", "capecitabine", "fluorouracil",
   "gemcitabine", "irinotecan", "liposomal-irinotecan", "pemetrexed", "cyclophosphamide", "doxorubicin", "epirubicin", "vincristine",
   "etoposide", "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "mitomycin",
+  "busulfan", "melphalan", "bleomycin", "ifosfamide", "methotrexate", "dactinomycin", "topotecan", "procarbazine",
 ];
 
 /**
@@ -244,7 +250,23 @@ export const BLEEDING_LABELLED: readonly string[] = [...BTK_INHIBITORS, "pacriti
 /** What each label says of bleeding and of anticoagulants or antithrombotic agents (DailyMed, read 2026-12-12). */
 export const BLEEDING_LABEL_QUOTES = "Imbruvica (ibrutinib, 5.1): \"Fatal bleeding events have occurred in patients who received IMBRUVICA.\" and \"Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.\" Calquence (acalabrutinib, 5.2): \"Fatal and serious hemorrhagic events have occurred in patients treated with CALQUENCE.\" and \"Use of antithrombotic agents concomitantly with CALQUENCE may further increase the risk of hemorrhage.\" Brukinsa (zanubrutinib, 5.1): \"Fatal and serious hemorrhage has occurred in patients with hematological malignancies treated with BRUKINSA.\" and \"Coadministration of BRUKINSA with antiplatelet or anticoagulant medications may further increase the risk of hemorrhage.\" Jaypirca (pirtobrutinib, 5.2): \"Fatal and serious hemorrhage has occurred with JAYPIRCA.\" and \"Consider the risks and benefits of antithrombotic agents when co-administered with JAYPIRCA.\" Vonjo (pacritinib, 5.1): \"Grade ≥3 bleeding events (defined as requiring transfusion or invasive intervention) occurred in 15% of patients treated with VONJO compared to 7% of patients treated on the control arm.\" and \"Avoid use of VONJO in patients with active bleeding and hold VONJO 7 days prior to any planned surgical or invasive procedures.\" The Vonjo label does not name anticoagulants.";
 export const BLEEDING_ANTICOAGULATION_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage, and the BTK inhibitor labels say anticoagulant or antithrombotic agents add to the bleeding risk (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} With therapeutic anticoagulation, the need for the anticoagulant and the bleeding risk are reviewed with the treating team and a pharmacist before starting, and the patient is monitored for bleeding.`;
-export const BLEEDING_HIGH_RISK_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} With a high bleeding risk as the treating team judges it, that risk is reviewed before one of these drugs is started, and the patient is monitored for bleeding.`;
+/**
+ * Drugs whose US label warns, under Warnings and Precautions, of severe or fatal haemorrhage, beyond `BLEEDING_LABELLED`
+ * (Wave 21C, DailyMed, read 2026-12-12): the VEGF-pathway antibodies and kinase inhibitors, ponatinib, dasatinib,
+ * trastuzumab emtansine and avapritinib. Each label's words are in `BLEEDING_HIGH_RISK_QUOTES`. Sorafenib was read and
+ * is not here: its label (Nexavar, 5.2) says "An increased risk of bleeding may occur" and reports fatal bleeding at
+ * rates "similar" to placebo, so it does not attribute severe or fatal haemorrhage to the drug. They act on the
+ * bleeding-risk gate only; the anticoagulation gate keeps to the labels that name anticoagulants.
+ */
+export const BLEEDING_HIGH_RISK_EXTRA: readonly string[] = [
+  "bevacizumab", "ramucirumab", "cabozantinib", "regorafenib", "lenvatinib", "sunitinib", "axitinib", "pazopanib", "vandetanib", "fruquintinib",
+  "ponatinib", "dasatinib", "trastuzumab-emtansine", "avapritinib",
+];
+/** The drugs of the bleeding-risk gate: the BTK inhibitors and pacritinib, and `BLEEDING_HIGH_RISK_EXTRA`. */
+export const BLEEDING_HIGH_RISK_LABELLED: readonly string[] = [...BLEEDING_LABELLED, ...BLEEDING_HIGH_RISK_EXTRA];
+/** What each label of `BLEEDING_HIGH_RISK_EXTRA` says of haemorrhage, under Warnings and Precautions (DailyMed, read 2026-12-12). */
+export const BLEEDING_HIGH_RISK_QUOTES = "Avastin (bevacizumab, 5.3): \"Severe or fatal hemorrhage, including hemoptysis, gastrointestinal bleeding, hematemesis, CNS hemorrhage, epistaxis, and vaginal bleeding, occurred up to 5-fold more frequently in patients receiving Avastin compared to patients receiving chemotherapy alone.\" Cyramza (ramucirumab, highlights of 5.1): \"CYRAMZA increases the risk of hemorrhage and gastrointestinal hemorrhage, including severe and fatal events.\" Cabometyx (cabozantinib, 5.1): \"CABOMETYX can cause severe and fatal hemorrhages.\" Stivarga (regorafenib, 5.3): \"The incidence of fatal hemorrhagic events was 0.7%, involving the central nervous system or the respiratory, gastrointestinal, or genitourinary tracts.\" Lenvima (lenvatinib, 5.12): \"Serious including fatal hemorrhagic events can occur with LENVIMA.\" Sutent (sunitinib, 5.5): \"Hemorrhagic events, some of which were fatal, have involved the gastrointestinal tract, respiratory tract, tumor, urinary tract, and brain.\" Inlyta (axitinib, 5.4): \"Fatal hemorrhage was reported in 1/359 patients (<1%) receiving INLYTA (gastric hemorrhage) and 3/355 patients (1%) receiving sorafenib.\" Votrient (pazopanib, 5.4): \"In the RCC trials, fatal hemorrhage occurred in 0.9% of 586 patients, and cerebral/intracranial hemorrhage was observed in < 1% (2/586) of patients treated with VOTRIENT.\" Caprelsa (vandetanib, 5.5): \"Serious hemorrhagic events, including fatalities, occurred in patients treated with CAPRELSA.\" Fruzaqla (fruquintinib, 5.2): \"FRUZAQLA can cause serious hemorrhagic events, which may be fatal.\" Iclusig (ponatinib, 5.10): \"Fatal and serious hemorrhage events have occurred in patients who received ICLUSIG.\" Sprycel (dasatinib, 5.2): \"SPRYCEL can cause serious and fatal bleeding.\" Kadcyla (trastuzumab emtansine, 5.6): \"Cases of hemorrhagic events, including central nervous system, respiratory, and gastrointestinal hemorrhage, have been reported in clinical trials with KADCYLA. Some of these bleeding events resulted in fatal outcomes.\" Ayvakit (avapritinib, 5.1): \"Serious intracranial hemorrhage may occur with AYVAKIT treatment; fatal events occurred in less than 1% of patients.\"";
+export const BLEEDING_HIGH_RISK_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} The labels of the VEGF-pathway antibodies and kinase inhibitors, ponatinib, dasatinib, trastuzumab emtansine and avapritinib warn of severe or fatal haemorrhage too (DailyMed, read 2026-12-12). ${BLEEDING_HIGH_RISK_QUOTES} With a high bleeding risk as the treating team judges it, that risk is reviewed before one of these drugs is started, and the patient is monitored for bleeding.`;
 /**
  * Drugs whose current US label names hepatitis B reactivation, other than the anti-CD20 antibodies. Read on DailyMed on
  * 2026-12-12: the six CAR T-cell labels (Yescarta, Breyanzi, Tecartus, Kymriah, Carvykti, Abecma: "Hepatitis B virus
@@ -326,7 +348,9 @@ export type SafetyGateId =
   | "cardiac-lvef-labelled"
   | "cisplatin-cumulative"
   // Anticoagulation and a high bleeding risk before a drug whose label warns of serious bleeding (Wave 19B).
-  | "bleeding-anticoagulation" | "bleeding-high-risk";
+  | "bleeding-anticoagulation" | "bleeding-high-risk"
+  // Mitomycin's serum creatinine limit and vorasidenib's hepatotoxicity warning (Wave 21C).
+  | "mitomycin-renal" | "vorasidenib-hepatic";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -439,6 +463,12 @@ const reducedFitness = (drugs: readonly string[]) => {
 // Bleomycin, Precautions: "Patients with creatinine clearance values of less than 50 mL/min should be treated
 // with caution and their renal function should be carefully monitored during the administration of bleomycin."
 const BLEOMYCIN_RENAL_BASIS = "The US bleomycin label warns that kidney impairment slows elimination. Check the exact creatinine clearance. Below 50 mL/min, monitor kidney function closely and review whether a lower dose is needed. Pneumonitis can progress to pulmonary fibrosis. Lung toxicity was more common in patients over 70.";
+// DailyMed, 2026-12-12 (setid 9dd0e3f2-0938-4c57-8d09-040b5405b44f, Meitheal). The threshold is a serum creatinine; the
+// stated band is a clearance, so neither band proves it is crossed. Below 30 mL/min the drug is held until it is known.
+export const MITOMYCIN_RENAL_BASIS = "The US mitomycin label (Mitomycin for Injection, WARNINGS; DailyMed, setid 9dd0e3f2-0938-4c57-8d09-040b5405b44f, read 2026-12-12) says: \"Patients receiving mitomycin should be observed for evidence of renal toxicity. Mitomycin should not be given to patients with a serum creatinine greater than 1.7 mg percent.\" A milligram percent is a milligram per decilitre. Its boxed warning reports haemolytic uraemic syndrome with irreversible renal failure, most cases at doses of 60 mg or more. A creatinine clearance does not give the serum creatinine, so it is measured before the first dose: below 30 mL/min mitomycin is not started until the serum creatinine is known to be 1.7 mg/dL or lower, and from 30 to 59 mL/min it is checked before starting.";
+// DailyMed, 2026-12-12 (Voranigo, setid 31405fee-55b7-4857-987e-2724ee76be84): 5.1 Hepatotoxicity and 8.7 Hepatic
+// Impairment. The label sets no hepatic threshold for starting; severe impairment was not studied.
+export const VORASIDENIB_HEPATIC_BASIS = "The US vorasidenib label (Voranigo; DailyMed, setid 31405fee-55b7-4857-987e-2724ee76be84, read 2026-12-12) warns (5.1): \"VORANIGO can cause hepatic transaminase elevations, which can lead to hepatic failure, hepatic necrosis, and autoimmune hepatitis.\" It says: \"Monitor liver laboratory tests (AST, ALT, GGT, total bilirubin and alkaline phosphatase) prior to the start of VORANIGO, every 2 weeks during the first 2 months of treatment, then monthly for the first 2 years of treatment, and as clinically indicated, with more frequent testing in patients who develop transaminase elevations.\" Under Hepatic Impairment (8.7) it recommends no dose adjustment for mild or moderate (Child-Pugh A or B) impairment and says \"The pharmacokinetics and safety of vorasidenib in patients with severe hepatic impairment (Child‑Pugh Class C) have not been studied.\" With liver function already impaired, the liver tests and the monitoring plan are reviewed before starting.";
 const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 
 /**
@@ -517,6 +547,17 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     basis: "The US ifosfamide label (IFEX, sections 5.2 and 5.3) identifies impaired kidney function as a risk factor for kidney damage and encephalopathy. Review kidney function before treatment and monitor for confusion during and after treatment. Give mesna and hydration to reduce the risk of haemorrhagic cystitis.",
   },
   {
+    id: "mitomycin-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, setting) => {
+      if (!drugs.includes("mitomycin")) return undefined;
+      const severe = !setting?.values || setting.values.every(v => v === "crcl-under-30");
+      return severe
+        ? { drugs: ["mitomycin"], severity: "hold", note: "the label says mitomycin should not be given with a serum creatinine greater than 1.7 mg/dL: not started until the serum creatinine is measured" }
+        : { drugs: ["mitomycin"], severity: "warning", note: "the label says mitomycin should not be given with a serum creatinine greater than 1.7 mg/dL: measure it before the first dose" };
+    },
+    basis: MITOMYCIN_RENAL_BASIS,
+  },
+  {
     id: "pemetrexed-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
     match: (drugs, setting) => {
       if (!drugs.includes("pemetrexed")) return undefined;
@@ -565,6 +606,22 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   {
     id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], match: reducedFitness, systemicOnly: true,
     basis: "The trials behind these options enrolled people with adequate liver function. With hepatic impairment the evidence may not cover this patient, and the labels of many cytotoxic and targeted drugs reduce or withhold the dose; dosing needs review before starting.",
+  },
+  {
+    // Vorasidenib's own hepatotoxicity warning (Wave 21C). A contraindication-kind gate, so the fitness gates above,
+    // which share the dimension, do not silence it.
+    id: "vorasidenib-hepatic", kind: "contraindication", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"],
+    match: (drugs, setting) => {
+      if (!drugs.includes("vorasidenib")) return undefined;
+      const severe = setting?.values?.every(v => v === "severely-impaired") ?? true;
+      return {
+        drugs: ["vorasidenib"], severity: "warning",
+        note: severe
+          ? "the label warns of hepatotoxicity, including hepatic failure, and says its safety in severe (Child-Pugh C) hepatic impairment has not been studied: review the liver tests and plan their monitoring before starting"
+          : "the label warns of hepatotoxicity, including hepatic failure, and asks for liver tests before the first dose and every 2 weeks for the first 2 months: review them before starting",
+      };
+    },
+    basis: VORASIDENIB_HEPATIC_BASIS,
   },
   {
     id: "varices-bleeding", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
@@ -724,7 +781,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   },
   {
     id: "bleeding-high-risk", kind: "contraindication", dimension: "bleedingRisk", when: ["standard", "high"],
-    match: (drugs, setting) => (setting?.values && !setting.values.includes("high") ? undefined : hit(BLEEDING_LABELLED, "warning")(drugs)),
+    match: (drugs, setting) => (setting?.values && !setting.values.includes("high") ? undefined : hit(BLEEDING_HIGH_RISK_LABELLED, "warning")(drugs)),
     basis: BLEEDING_HIGH_RISK_BASIS,
   },
   { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS, systemicOnly: true },
@@ -1008,6 +1065,23 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
           + (m.note ? `; ${m.note}` : "")
           + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
         basis: gate.basis,
+      });
+    }
+  }
+
+  // Radiotherapy in pregnancy (Wave 21C): an option's radiotherapy has no drug label, so the drug gates above never read
+  // it. Read as the pregnancy drug gates are: every stated value pregnant, and the option not written on pregnancy.
+  const pregnancyValues = valuesOf(patient, "pregnancyStatus");
+  if (open && allIn(pregnancyValues, ["pregnant"]) && !reads.has("pregnancyStatus")) {
+    const fields = radiotherapyItems(o.intervention.map(interventionKey));
+    for (const a of radiotherapyPregnancyAlerts(fields, patient, model.situation.cancer)) {
+      const deferred = modelReads.has("pregnancyStatus");
+      out.push({
+        option: o.id, gate: a.gate, kind: "contraindication", severity: deferred ? "warning" : a.severity, dimension: "pregnancyStatus",
+        values: pregnancyValues!, drugs: a.drugs, deferredToModel: deferred,
+        detail: `${o.label} gives radiotherapy and ${safetyFact("pregnancyStatus", pregnancyValues!)}; ${a.detail}`
+          + (deferred ? `; the model reads ${safetyFactName("pregnancyStatus")} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
+        basis: a.basis,
       });
     }
   }
@@ -1367,13 +1441,14 @@ export function contextSafetyFindings(
 
   // Anticoagulation and bleeding risk as atoms. A fact also stated on the Situation dimension is spoken for there.
   const bleeders = of(BLEEDING_LABELLED);
+  const highRiskBleeders = of(BLEEDING_HIGH_RISK_LABELLED);
   if (bleeders.length && text(atoms, "anticoagulation") === "therapeutic" && !valuesOf(patient, "anticoagulation")?.includes("therapeutic")) {
     out.push({ gate: "bleeding-anticoagulation", severity: "warning", drugs: bleeders, basis: BLEEDING_ANTICOAGULATION_BASIS,
       detail: `therapeutic anticoagulation, and this option gives ${bleeders.join(", ")}, whose labels warn of serious and fatal bleeding: review the anticoagulant and the bleeding risk before starting, and monitor for haemorrhage` });
   }
-  if (bleeders.length && text(atoms, "bleedingRisk") === "high" && !valuesOf(patient, "bleedingRisk")?.includes("high")) {
-    out.push({ gate: "bleeding-high-risk", severity: "warning", drugs: bleeders, basis: BLEEDING_HIGH_RISK_BASIS,
-      detail: `a high bleeding risk, and this option gives ${bleeders.join(", ")}, whose labels warn of serious and fatal bleeding: review the bleeding risk before starting, and monitor for haemorrhage` });
+  if (highRiskBleeders.length && text(atoms, "bleedingRisk") === "high" && !valuesOf(patient, "bleedingRisk")?.includes("high")) {
+    out.push({ gate: "bleeding-high-risk", severity: "warning", drugs: highRiskBleeders, basis: BLEEDING_HIGH_RISK_BASIS,
+      detail: `a high bleeding risk, and this option gives ${highRiskBleeders.join(", ")}, whose labels warn of serious and fatal bleeding: review the bleeding risk before starting, and monitor for haemorrhage` });
   }
 
   if (allIn(valuesOf(patient, "myelomaFrailty"), ["frail"]) && isIntensiveRegimen(drugs)) {

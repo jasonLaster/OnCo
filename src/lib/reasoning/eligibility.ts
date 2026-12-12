@@ -153,6 +153,7 @@ const dimensions = [
   "ksType", "ksStage", "ksArt", "ksExtent", "ksPriorSystemic", "ksGraft",
   "acidReducer", "pgpComedication", "cyp2c8Comedication", "cyp1a2Comedication", "anc", "platelets", "her2Reflex",
   "thymicHistology", "thymicSetting", "thymicOctreotideScan", "thymicCheckpointHistory",
+  "vulvarHistology", "vulvarSetting", "vulvarEarlyTumour", "vulvarSentinelNode", "vulvarPriorDrugTreatment",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

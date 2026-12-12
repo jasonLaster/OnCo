@@ -1,0 +1,775 @@
+{
+  "18281661": [
+    {
+      "id": "vul-groinss-v-groin",
+      "cohort": "vul-groinss-v-negative-unifocal",
+      "kind": "reported-percentage",
+      "endpoint": "Groin recurrence",
+      "groupBasis": "single-group",
+      "population": "One tumour in the vulva, clear sentinel node, no further groin surgery",
+      "endpointType": "clinical",
+      "assessment": "Median follow-up 35 months",
+      "groups": [
+        {
+          "group": "Sentinel node removal only",
+          "percent": 2.3,
+          "numerator": 6,
+          "denominator": 259,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6,
+            "upper": 5
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18281661/",
+        "text": "In 259 patients with unifocal vulvar disease and a negative sentinel node (median follow-up time, 35 months), six groin recurrences were diagnosed (2.3%; 95% CI, 0.6% to 5%), and 3-year survival rate was 97% (95% CI, 91% to 99%)."
+      }
+    },
+    {
+      "id": "vul-groinss-v-lymphoedema",
+      "cohort": "vul-groinss-v",
+      "kind": "reported-percentage",
+      "endpoint": "Lymphoedema of the legs",
+      "groupBasis": "received-treatment",
+      "population": "GROINSS-V I participants followed for long-term complications",
+      "endpointType": "safety",
+      "assessment": "Long-term follow-up",
+      "groups": [
+        {
+          "group": "Sentinel node removal only",
+          "percent": 1.9
+        },
+        {
+          "group": "Sentinel node removal and inguinofemoral lymphadenectomy",
+          "percent": 25.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18281661/",
+        "text": "Long-term morbidity also was less frequently observed after removal of only the sentinel node compared with sentinel node removal and inguinofemoral lymphadenectomy (recurrent erysipelas: 0.4% v 16.2%, respectively; P < .0001; and lymphedema of the legs: 1.9% v 25.2%, respectively; P < .0001)."
+      }
+    }
+  ],
+  "26428940": [
+    {
+      "id": "vul-v1-dss",
+      "cohort": "vul-groinss-v-long",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-specific survival",
+      "groupBasis": "measured-characteristic",
+      "population": "Unifocal vulvar squamous cell carcinoma under 4 cm staged by sentinel node biopsy",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clear sentinel node",
+          "percent": 91
+        },
+        {
+          "group": "Positive sentinel node",
+          "percent": 65
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26428940/",
+        "text": "Disease-specific 10-year survival was 91% for SN-negative patients compared to 65% for SN-positive patients (p b .0001)."
+      }
+    },
+    {
+      "id": "vul-v1-groin-long",
+      "cohort": "vul-groinss-v-long",
+      "kind": "landmark-rate",
+      "endpoint": "Isolated groin recurrence",
+      "groupBasis": "measured-characteristic",
+      "population": "Unifocal vulvar squamous cell carcinoma under 4 cm staged by sentinel node biopsy",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Clear sentinel node",
+          "percent": 2.5
+        },
+        {
+          "group": "Positive sentinel node",
+          "percent": 8.0
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26428940/",
+        "text": "Isolated groin recurrence rate was 2.5% for SN-negative patients and 8.0% for SN-positive patients at 5 years."
+      }
+    },
+    {
+      "id": "vul-v1-local",
+      "cohort": "vul-groinss-v-long",
+      "kind": "landmark-rate",
+      "endpoint": "Local recurrence",
+      "groupBasis": "measured-characteristic",
+      "population": "Unifocal vulvar squamous cell carcinoma under 4 cm staged by sentinel node biopsy",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Clear sentinel node",
+          "percent": 36.4
+        },
+        {
+          "group": "Positive sentinel node",
+          "percent": 46.4
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26428940/",
+        "text": "The overall local recurrence ratewas 27.2% at 5 years and 39.5% at 10 years after primary treatment, while for SN-negative patients 24.6% and 36.4%, and for SN-positive patients 33.2% and 46.4% respectively (p = 0.03)."
+      }
+    }
+  ],
+  "34432481": [
+    {
+      "id": "vul-v2-micro",
+      "cohort": "vul-groinss-v2-micro-rt",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral isolated groin recurrence",
+      "groupBasis": "single-group",
+      "population": "Sentinel node deposit of 2 mm or less treated with inguinofemoral radiotherapy",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Inguinofemoral radiotherapy",
+          "percent": 1.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 3.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, micrometastases",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/",
+        "text": "For those 18 patients who did not receive any additional treatment, the ipsilateral isolated groin recurrence rate was higher than for those who were treated per protocol with inguinofemoral radiotherapy (at 2 years, 11.8% [95% CI, 0 to 27.2] ipsilateral groin recurrence after no adjuvant treatment v 1.6% [95% CI, 0 to 3.9] after radiotherapy, P = .006; Fig 2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The protocol was amended so that those with SN macrometastases (> 2 mm) underwent standard of care (IFL), whereas patients with SN micrometastases (≤ 2 mm) continued to receive inguinofemoral radiotherapy."
+      }
+    },
+    {
+      "id": "vul-v2-macro",
+      "cohort": "vul-groinss-v2-macro",
+      "kind": "landmark-rate",
+      "endpoint": "Isolated groin recurrence",
+      "groupBasis": "received-treatment",
+      "population": "Sentinel node deposit over 2 mm",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Inguinofemoral lymphadenectomy with or without radiotherapy",
+          "percent": 6.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 11.8
+          }
+        },
+        {
+          "group": "Inguinofemoral radiotherapy",
+          "percent": 22.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.5,
+            "upper": 33.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, macrometastases",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/",
+        "text": "Groin recurrence rate at 2 years was 22.0% (95% CI, 10.5 to 33.5) in patients who underwent inguinofemoral radiotherapy versus 6.9% (95% CI, 2.0 to 11.8) in patients who underwent IFL with or without adjuvant radiotherapy (P = .011, Fig 3)."
+      },
+      "context": {
+        "location": "Results, macrometastases",
+        "text": "A unilateral or bilateral IFL was performed in 105 patients (64.8%), of whom 59 (56.2%) also received adjuvant radiotherapy."
+      }
+    },
+    {
+      "id": "vul-v2-lymphoedema",
+      "cohort": "vul-groinss-v2",
+      "kind": "reported-percentage",
+      "endpoint": "Lymphoedema at 12 months",
+      "groupBasis": "received-treatment",
+      "population": "GROINSS-V II participants by groin treatment",
+      "endpointType": "safety",
+      "assessment": "12 months after treatment",
+      "groups": [
+        {
+          "group": "Sentinel node biopsy alone",
+          "percent": 4.1
+        },
+        {
+          "group": "Sentinel node biopsy and radiotherapy",
+          "percent": 10.7
+        },
+        {
+          "group": "Inguinofemoral lymphadenectomy with or without radiotherapy",
+          "percent": 22.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, morbidity",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/",
+        "text": "Lymphedema at 6 and 12 months was less frequent following SN biopsy alone (5.1% and 4.1%, respectively), compared with SN biopsy followed by radiotherapy (16.4% and 10.7%, respectively, P < .0001). The patients who underwent IFL (with or without radiotherapy) experienced the highest incidence of lymphedema (32.0% and 22.9%, respectively; P < .001; Fig 4)."
+      }
+    }
+  ],
+  "3785783": [
+    {
+      "id": "vul-gog37-two-year",
+      "cohort": "vul-gog37",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "groupBasis": "assigned-treatment",
+      "population": "Positive groin nodes after radical vulvectomy and bilateral groin lymphadenectomy",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy to groins and pelvis",
+          "percent": 68
+        },
+        {
+          "group": "Pelvic node resection",
+          "percent": 54
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3785783/",
+        "text": "The estimated two-year survival rates were 68% for the radiation therapy group and 54% for pelvic node resection group."
+      }
+    }
+  ],
+  "19701032": [
+    {
+      "id": "vul-gog37-six-year",
+      "cohort": "vul-gog37",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "groupBasis": "assigned-treatment",
+      "population": "Long-term follow-up of the randomised comparison in node-positive vulvar cancer",
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy to pelvis and groins",
+          "percent": 51
+        },
+        {
+          "group": "Pelvic node resection",
+          "percent": 41
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19701032/",
+        "text": "Fourteen intercurrent deaths occurred after radiation as compared with only two after pelvic node resection, narrowing 6-year overall survival (51% compared with 41%, hazard ratio 0.61 [95% CI 0.30-1.3], P=.18)."
+      }
+    },
+    {
+      "id": "vul-gog37-cancer-death",
+      "cohort": "vul-gog37",
+      "kind": "landmark-rate",
+      "endpoint": "Cancer-related death",
+      "groupBasis": "assigned-treatment",
+      "population": "Long-term follow-up of the randomised comparison in node-positive vulvar cancer",
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Radiotherapy to pelvis and groins",
+          "percent": 29
+        },
+        {
+          "group": "Pelvic node resection",
+          "percent": 51
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19701032/",
+        "text": "However, the cancer-related death rate was significantly higher for pelvic node resection compared with radiation (51% compared with 29% at 6 years, hazard ratio 0.49 [95% CI 0.28-0.87], P=.015)."
+      }
+    }
+  ],
+  "25618900": [
+    {
+      "id": "vul-ago-pfs",
+      "cohort": "vul-ago",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "received-treatment",
+      "population": "Node-positive vulvar cancer in a retrospective German cohort",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Adjuvant radiotherapy to the groins with or without other fields",
+          "percent": 39.6
+        },
+        {
+          "group": "No adjuvant treatment",
+          "percent": 25.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25618900/",
+        "text": "Three-year PFS and OS rates in these patients were better compared with N+ patients without adjuvant treatment (PFS: 39.6% vs 25.9%, hazard ratio [HR] = 0.67, 95% confidence interval [CI[= 0.51 to 0.88, P = .004; OS: 57.7% vs 51.4%, HR = 0.79, 95% CI = 0.56 to 1.11, P = .17)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Two hundred forty-four (54.6%) N+ patients had adjuvant therapy, of which 183 (40.9%) had radiotherapy directed at the groins (+/-other fields)."
+      }
+    },
+    {
+      "id": "vul-ago-os",
+      "cohort": "vul-ago",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "groupBasis": "received-treatment",
+      "population": "Node-positive vulvar cancer, multivariable analysis",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25618900/",
+        "text": "This effect was statistically significant in multivariable analysis adjusted for age, Eastern Cooperative Oncology Group, Union internationale contre le cancer stage, grade, invasion depth, and number of positive nodes (PFS: HR = 0.58, 95% CI = 0.43 to 0.78, P < .001; OS: HR = 0.63, 95% CI = 0.43 to 0.91, P = .01)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "OS: 57.7% vs 51.4%, HR = 0.79, 95% CI = 0.56 to 1.11, P = .17)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Adjuvant radiotherapy to the groins",
+      "referenceGroup": "No adjuvant treatment",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.91
+      },
+      "adjustment": "adjusted"
+    }
+  ],
+  "22079361": [
+    {
+      "id": "vul-gog205-ccr",
+      "cohort": "vul-gog205",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical complete response",
+      "groupBasis": "single-group",
+      "population": "Previously untreated T3 or T4 vulvar tumours not amenable to radical vulvectomy",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Radiotherapy with weekly cisplatin",
+          "percent": 64,
+          "numerator": 37,
+          "denominator": 58
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22079361/",
+        "text": "There were 37 patients with a complete clinical response (37/58; 64%)."
+      }
+    },
+    {
+      "id": "vul-gog205-pcr",
+      "cohort": "vul-gog205",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological complete response",
+      "groupBasis": "single-group",
+      "population": "Clinical complete responders who underwent surgical biopsy",
+      "endpointType": "surrogate",
+      "assessment": "Surgical biopsy after treatment",
+      "groups": [
+        {
+          "group": "Radiotherapy with weekly cisplatin",
+          "numerator": 29,
+          "denominator": 34
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22079361/",
+        "text": "Among these women there were 34 who underwent surgical biopsy and 29 (78%) who also had a complete pathological response."
+      }
+    },
+    {
+      "id": "vul-gog205-stopped",
+      "cohort": "vul-gog205",
+      "kind": "observed-proportion",
+      "endpoint": "Stopped treatment early because of toxicity",
+      "groupBasis": "single-group",
+      "population": "Previously untreated T3 or T4 vulvar tumours not amenable to radical vulvectomy",
+      "endpointType": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Radiotherapy with weekly cisplatin",
+          "numerator": 9,
+          "denominator": 58
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22079361/",
+        "text": "Among 58 evaluable patients, there were 40 (69%) who completed study treatment. Reasons for prematurely discontinuing treatment included: patient refusal (N=4), toxicity (N=9), death (N=2), other (N=3)."
+      }
+    }
+  ],
+  "9747823": [
+    {
+      "id": "vul-gog101-clear",
+      "cohort": "vul-gog101",
+      "kind": "reported-percentage",
+      "endpoint": "No visible vulvar cancer at planned surgery",
+      "groupBasis": "single-group",
+      "population": "Stage III or IV vulvar squamous cell carcinoma needing more than standard radical vulvectomy",
+      "endpointType": "surrogate",
+      "assessment": "At planned surgery",
+      "groups": [
+        {
+          "group": "Split-course radiotherapy with cisplatin and fluorouracil",
+          "percent": 46.5,
+          "numerator": 33,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9747823/",
+        "text": "Following chemoradiotherapy, 33/71 (46.5%) patients had no visible vulvar cancer at the time of planned surgery and 38/71 (53.5%) had gross residual cancer at the time of operation."
+      }
+    }
+  ],
+  "38574312": [
+    {
+      "id": "vul-gog279-pcr",
+      "cohort": "vul-gog279",
+      "kind": "reported-percentage",
+      "endpoint": "Complete pathological response",
+      "groupBasis": "single-group",
+      "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+      "endpointType": "surrogate",
+      "assessment": "After chemoradiation",
+      "groups": [
+        {
+          "group": "IMRT with weekly cisplatin and gemcitabine",
+          "percent": 73,
+          "numerator": 38,
+          "denominator": 52,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 61,
+            "upper": 83
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38574312/",
+        "text": "Of 52 patients available for pathologic assessment, 38 (73% [90% CI, 61 to 83]) achieved CPR."
+      }
+    }
+  ],
+  "35361487": [
+    {
+      "id": "vul-kn158-orr",
+      "cohort": "vul-keynote158",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "groupBasis": "single-group",
+      "population": "Previously treated advanced vulvar squamous cell carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Independent central radiological review",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 10.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 18.7
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35361487/",
+        "text": "The ORR (95% CI) was 10.9% (5.6%-18.7%) among all patients, 9.5% (4.2%-17.9%) among the 84 patients with PD-L1-positive tumors, and 28.6% (3.7%-71.0%) among the 7 patients with PD-L1-negative tumors."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "101 patients were enrolled. Median time from first dose to data cutoff was 36.0 months."
+      }
+    },
+    {
+      "id": "vul-kn158-pdl1",
+      "cohort": "vul-keynote158-tested",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate by PD-L1",
+      "groupBasis": "measured-characteristic",
+      "population": "Previously treated advanced vulvar squamous cell carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Independent central radiological review",
+      "groups": [
+        {
+          "group": "PD-L1 combined positive score 1 or more",
+          "percent": 9.5,
+          "denominator": 84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 17.9
+          }
+        },
+        {
+          "group": "PD-L1 combined positive score below 1",
+          "percent": 28.6,
+          "denominator": 7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 71.0
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35361487/",
+        "text": "The ORR (95% CI) was 10.9% (5.6%-18.7%) among all patients, 9.5% (4.2%-17.9%) among the 84 patients with PD-L1-positive tumors, and 28.6% (3.7%-71.0%) among the 7 patients with PD-L1-negative tumors."
+      }
+    },
+    {
+      "id": "vul-kn158-survival",
+      "cohort": "vul-keynote158",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "groupBasis": "single-group",
+      "population": "Previously treated advanced vulvar squamous cell carcinoma",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.9,
+            "upper": 9.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35361487/",
+        "text": "Median (95% CI) PFS and OS were 2.1 (2.0-2.1) and 6.2 (4.9-9.4) months, respectively."
+      }
+    },
+    {
+      "id": "vul-kn158-toxicity",
+      "cohort": "vul-keynote158",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events of grade 3 to 5",
+      "groupBasis": "single-group",
+      "population": "Previously treated advanced vulvar squamous cell carcinoma",
+      "endpointType": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 11.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35361487/",
+        "text": "Treatment-related AEs occurred in 50.5% of patients (grade 3-5, 11.9%) and led to discontinuation of treatment in 5.0% of patients. Two deaths were considered treatment-related (hepatitis, n = 2)."
+      }
+    }
+  ],
+  "31487218": [
+    {
+      "id": "vul-cm358-orr",
+      "cohort": "vul-checkmate-vv",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "groupBasis": "single-group",
+      "population": "Recurrent or metastatic vaginal or vulvar carcinoma, not known to be HPV-negative",
+      "endpointType": "surrogate",
+      "assessment": "Investigator assessment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 20.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5,
+            "upper": 71.6
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31487218/",
+        "text": "Objective response rates were 26.3% (95% CI, 9.1 to 51.2) for cervical cancer and 20.0% (95% CI, 0.5 to 71.6) for vaginal/vulvar cancers."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Twenty-four patients (cervical, n = 19; vaginal/vulvar, n = 5) were enrolled."
+      }
+    }
+  ],
+  "19487487": [
+    {
+      "id": "vul-paclitaxel-response",
+      "cohort": "vul-eortc-paclitaxel",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response",
+      "groupBasis": "single-group",
+      "population": "Advanced, recurrent or metastatic vulvar cancer not amenable to surgery or radiotherapy",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Paclitaxel every 3 weeks",
+          "percent": 13.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19487487/",
+        "text": "Overall response was 13.8% (n = 4; two complete responses + two partial responses). With a median follow-up of 24 months, median PFS was 2.6 months (95%confidence interval 2.04-4.21)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Thirty-one women from 10 institutions were included, with a median age of 64 (range 47-84), of which 29 were assessable for response."
+      }
+    },
+    {
+      "id": "vul-paclitaxel-neutropenia",
+      "cohort": "vul-eortc-paclitaxel",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "groupBasis": "single-group",
+      "population": "Advanced, recurrent or metastatic vulvar cancer not amenable to surgery or radiotherapy",
+      "endpointType": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Paclitaxel every 3 weeks",
+          "percent": 27.6,
+          "numerator": 8,
+          "denominator": 29
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19487487/",
+        "text": "Grade 3 and 4 neutropenia was seen in eight patients (8/29 = 27.6%), which in one patient resulted in neutropenic fever and treatment-related death."
+      }
+    }
+  ],
+  "19923866": [
+    {
+      "id": "vul-cormio-response",
+      "cohort": "vul-cormio",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Recurrent vulvar carcinoma not previously treated with chemotherapy",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Cisplatin and vinorelbine",
+          "percent": 40,
+          "numerator": 6,
+          "denominator": 15
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19923866/",
+        "text": "Objective responses were recorded in 6 patients (40%) - with 4 patients (27%) achieving a complete response and 2 (13%) achieving a partial response -, whereas 4 patients (27%) had stable disease and 5 had progressive disease."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifteen women were assessed for response."
+      }
+    }
+  ],
+  "22552830": [
+    {
+      "id": "vul-han-response",
+      "cohort": "vul-han",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Locally advanced or recurrent vulvar squamous cell carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Weekly paclitaxel and carboplatin",
+          "numerator": 0,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22552830/",
+        "text": "No objective response was observed."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We treated 6 patients in the period between May 2009 and May 2011, of which 4 patients had a diagnosis of locally advanced disease and 2 patients had a diagnosis of recurrent disease."
+      }
+    }
+  ]
+}

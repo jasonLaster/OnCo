@@ -1385,6 +1385,54 @@ sequencing.push(
       { applies: ["tet-lenvatinib", "tet-sunitinib-c"], excludes: ["tet-everolimus-c", "tet-pembrolizumab"] })],
 );
 
+const vulModel = "vulvar-cancer-decision";
+const vulSquamous: Situation = { cancer: "vulvar", vulvarHistology: ["squamous"] };
+const vulEarly: Situation = { ...vulSquamous, vulvarSetting: ["early-groin-staging"], vulvarEarlyTumour: ["unifocal-under-4cm-nodes-clear"] };
+const vulSpread: Situation = { ...vulSquamous, vulvarSetting: ["recurrent-or-metastatic"] };
+const vulChemoradiation = ["vul-cisplatin-chemoradiation", "vul-split-course", "vul-gemcitabine-chemoradiation"];
+const vulGroin = ["vul-sentinel", "vul-groin-radiotherapy", "vul-groin-dissection", "vul-macro-radiotherapy-warning"];
+
+boundaries.push(
+  ["vul-sentinel-deposit-size", "How does the size of a sentinel node deposit change groin treatment for early vulvar cancer?",
+    single(vulModel, { ...vulEarly, vulvarSentinelNode: ["micrometastasis"] },
+      { applies: ["vul-groin-radiotherapy"],
+        excludes: ["vul-sentinel", "vul-groin-dissection", "vul-macro-radiotherapy-warning", "vul-adjuvant-radiotherapy"],
+        open: [["vul-groin-radiotherapy", "vul-v2-micro-no-control"]] }),
+    single(vulModel, { ...vulEarly, vulvarSentinelNode: ["macrometastasis"] },
+      { applies: ["vul-groin-dissection", "vul-macro-radiotherapy-warning"],
+        excludes: ["vul-sentinel", "vul-groin-radiotherapy"],
+        against: [["vul-macro-radiotherapy-warning", "vul-v2-macro"]],
+        open: [["vul-macro-radiotherapy-warning", "vul-v2-macro-selection"]] })],
+  ["vul-advanced-or-positive-nodes", "What differs between a vulvar tumour too advanced to remove and positive groin nodes after surgery?",
+    single(vulModel, { ...vulSquamous, vulvarSetting: ["locally-advanced-unresectable"] },
+      { applies: vulChemoradiation, excludes: ["vul-adjuvant-radiotherapy", "vul-pembrolizumab", ...vulGroin],
+        open: [["vul-cisplatin-chemoradiation", "vul-gog205-ccr-no-control"], ["vul-gemcitabine-chemoradiation", "vul-gog279-pcr-no-control"]],
+        against: [["vul-cisplatin-chemoradiation", "vul-gog205-stopped"]] }),
+    single(vulModel, { ...vulSquamous, vulvarSetting: ["node-positive-after-groin-surgery"] },
+      { applies: ["vul-adjuvant-radiotherapy"], excludes: [...vulChemoradiation, ...vulGroin],
+        against: [["vul-adjuvant-radiotherapy", "vul-gog37-six-year"]],
+        open: [["vul-adjuvant-radiotherapy", "vul-ago-pfs-selection"]] })],
+);
+missing.push(
+  ["vul-sentinel-result-unknown", "Can groin treatment be chosen for early vulvar cancer without the sentinel node result?",
+    single(vulModel, vulEarly,
+      { unknown: {
+        "vul-sentinel": ["vulvarSentinelNode"], "vul-groin-radiotherapy": ["vulvarSentinelNode"],
+        "vul-groin-dissection": ["vulvarSentinelNode"], "vul-macro-radiotherapy-warning": ["vulvarSentinelNode"],
+      }, excludes: ["vul-adjuvant-radiotherapy", "vul-pembrolizumab", ...vulChemoradiation] })],
+);
+sequencing.push(
+  ["vul-returning-by-prior-treatment", "Which drug studies apply to returning vulvar cancer before and after earlier drug treatment?",
+    single(vulModel, { ...vulSpread, vulvarPriorDrugTreatment: ["previous-drug-treatment"] },
+      { applies: ["vul-pembrolizumab", "vul-nivolumab", "vul-paclitaxel"],
+        excludes: ["vul-cisplatin-vinorelbine", "vul-adjuvant-radiotherapy", ...vulChemoradiation],
+        open: [["vul-pembrolizumab", "vul-kn158-orr-no-control"], ["vul-nivolumab", "vul-cm358-orr-no-control"]],
+        against: [["vul-pembrolizumab", "vul-kn158-toxicity"], ["vul-paclitaxel", "vul-paclitaxel-neutropenia"]] }),
+    single(vulModel, { ...vulSpread, vulvarPriorDrugTreatment: ["none"] },
+      { applies: ["vul-cisplatin-vinorelbine", "vul-nivolumab"], excludes: ["vul-pembrolizumab", ...vulChemoradiation],
+        open: [["vul-cisplatin-vinorelbine", "vul-cormio-response-no-control"]] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

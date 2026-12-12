@@ -720,6 +720,12 @@ export const DIMENSIONS = {
   // The carcinoma trial excluded even a past autoimmune diagnosis. The universal immuneHistory safety gate
   // separately checks active disease and transplant and must remain independent of option matching.
   thymicCheckpointHistory: ["neither", "autoimmune-history", "transplant"],
+  // Vulvar cancer. Melanoma and Bartholin gland tumours sit below the same cancer record, so cell type stays explicit.
+  vulvarHistology: ["squamous", "other"],
+  vulvarSetting: ["early-groin-staging", "node-positive-after-groin-surgery", "locally-advanced-unresectable", "recurrent-or-metastatic", "other"],
+  vulvarEarlyTumour: ["unifocal-under-4cm-nodes-clear", "other"],
+  vulvarSentinelNode: ["not-done", "negative", "micrometastasis", "macrometastasis"],
+  vulvarPriorDrugTreatment: ["none", "previous-drug-treatment"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1162,6 +1168,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   thymicSetting: { cancers: ["thymic-epithelial"] },
   thymicOctreotideScan: { cancers: ["thymic-epithelial"] },
   thymicCheckpointHistory: { cancers: ["thymic-epithelial"] },
+  vulvarHistology: { cancers: ["vulvar"] },
+  vulvarSetting: { cancers: ["vulvar"] },
+  vulvarEarlyTumour: { cancers: ["vulvar"] },
+  vulvarSentinelNode: { cancers: ["vulvar"] },
+  vulvarPriorDrugTreatment: { cancers: ["vulvar"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

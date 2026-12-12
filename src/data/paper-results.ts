@@ -100,6 +100,7 @@ import wave26CnsRare from "./paper-results-fulltext-wave26-cns-rare-2026-12.json
 import hemeLymphoidFullText from "./paper-results-fulltext-heme-lymphoid-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
+import vulvarCancer from "./paper-results-vulvar-cancer-2026-12.json";
 
 /**
  * PubMed-keyed results read from each article. Each result carries the verbatim sentence it came from,
@@ -112,7 +113,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   wave25ThoracicGynaeResults, wave25GuMelResults,
   wave26GuMelResults,
   wave24TbgResults, wave24GiResults, wave24GmhResults, wave24HemeFullText, wave24Csr,
-  wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare,
+  wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare, vulvarCancer,
   wave26HemeLymphoidFullText, wave26HemeMyeloid, wave26CnsRare,
 ];
 const byPmid: Record<string, unknown[]> = {};

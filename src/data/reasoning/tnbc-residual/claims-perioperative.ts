@@ -16,6 +16,13 @@ const KN522_PRO: Situation = { cancer: "breast-cancer", receptorStatus: ["triple
  * Every figure is read from an abstract, and each claim says in its notes where its people differ from the question.
  */
 const ON = "2026-12-11";
+// A sentence of a trial's abstract that no result holds, quoted whole as the aid for triple-negative disease after
+// chemotherapy quotes it (read on PubMed on 12 December 2026). It carries no estimate of its own and does not change
+// how the claim is graded.
+const abstract = (label: string, pmid: string, text: string, inference: "randomized-comparison" | "prognostic-association" = "randomized-comparison") => ({
+  quote: { label: `${label}, abstract`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference,
+});
 const ctgov = (cond: string, intr: string, term: string, randomized = true) =>
   `https://clinicaltrials.gov/api/v2/studies?query.cond=${encodeURIComponent(cond)}&query.intr=${encodeURIComponent(intr)}${term ? `&query.term=${encodeURIComponent(term)}` : ""}${randomized ? `&filter.advanced=${encodeURIComponent("AREA[DesignAllocation]RANDOMIZED")}` : ""}&pageSize=100`;
 const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}`;
@@ -53,6 +60,8 @@ export const perioperativeClaims: ClaimInput[] = [
       { result: "keynote-522-efs-hr-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, imprecise: WIDE, subgroup: NOT_PRESPEC, "post-randomization": POST_RAND, analysis: NOT_PRESPEC } },
       { result: "keynote-522-efs-36m-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, subgroup: NOT_PRESPEC, "post-randomization": POST_RAND, analysis: NOT_PRESPEC },
         overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute rates." },
+      abstract("Schmid et al., KEYNOTE-522 (NEJM 2020)", "32101663",
+        "Whether the addition of pembrolizumab to neoadjuvant chemotherapy would significantly increase the percentage of patients with early triple-negative breast cancer who have a pathological complete response (defined as no invasive cancer in the breast and negative nodes) at definitive surgery is unclear."),
     ],
   },
   {

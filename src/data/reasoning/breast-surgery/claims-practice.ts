@@ -14,6 +14,8 @@ const mac = (text: string) => guide("Macmillan, removing the breast",
   "https://www.macmillan.org.uk/cancer-information-and-support/treatments-and-drugs/removing-the-breast-mastectomy", text);
 const cruk = (text: string) => guide("Cancer Research UK, breast reconstruction",
   "https://www.cancerresearchuk.org/about-cancer/breast-cancer/treatment/surgery/breast-reconstruction", text);
+// Lines added on 12 December 2026, read that day from the live page: the passages the surgery choice aid quotes whole.
+const read12 = (line: EvidenceLineInput): EvidenceLineInput => ({ ...line, quote: { ...line.quote!, checkedOn: "2026-12-12" } });
 const practice = (id: string, situation: Situation, statement: string, ...evidence: EvidenceLineInput[]): ClaimInput =>
   ({ id: `bsurg-${id}`, situation, statement, evidence, kind: "practice" });
 
@@ -25,7 +27,9 @@ export const practiceClaims: ClaimInput[] = [
     "Macmillan lists cancer in different parts of the breast and widespread DCIS as reasons a surgeon may suggest mastectomy.",
     mac("there is cancer in different parts of the breast – this is called multicentric breast cancer"),
     mac("there is widespread DCIS in the breast"),
-    mac("But sometimes they may recommend a mastectomy. This may be when:")),
+    mac("But sometimes they may recommend a mastectomy. This may be when:"),
+    read12(mac("the cancer is on the skin or in underlying muscle")),
+    read12(mac("you have a family history of breast or ovarian cancer and have tested positive for a gene mutation."))),
   practice("prior-rt", PLANNING,
     "Previous chest radiotherapy can be a reason to discuss mastectomy.",
     mac("you have had radiotherapy to the chest before to treat another cancer, such as a previous breast cancer or Hodgkin lymphoma"),
@@ -37,7 +41,10 @@ export const practiceClaims: ClaimInput[] = [
   practice("shape", BREAST,
     "A surgeon may be able to fill a dent after breast conservation or reshape a larger breast with therapeutic mammoplasty.",
     cruk("Your surgeon may suggest a partial reconstruction of the breast. They fill the dent with a small area of living tissue."),
-    cruk("Reshaping might be an option if you need part of your breast removed and you have quite large breasts. It is called therapeutic mammoplasty.")),
+    cruk("Reshaping might be an option if you need part of your breast removed and you have quite large breasts. It is called therapeutic mammoplasty."),
+    read12(cruk("If you have a large amount of breast tissue taken you may be left with a dent in the breast. This means the treated breast ends up looking much smaller than the other breast. But it is sometimes possible to get back the shape. Your surgeon may suggest a partial reconstruction of the breast.")),
+    read12(cruk("Reshaping might be an option if you need part of your breast removed and you have quite large breasts. It is called therapeutic mammoplasty. The surgeon removes the tumour and an area of surrounding healthy tissue. They then reshape the remaining breast tissue to create a smaller breast.")),
+    read12(cruk("You may still need radiotherapy to the remaining breast tissue to reduce the risk of the cancer coming back."))),
   practice("whole", BCS,
     "NICE offers whole-breast radiotherapy after conservation for women with invasive disease and clear margins.",
     nice("1.13.3", "Offer whole-breast radiotherapy to women with invasive breast cancer who have had breast-conserving surgery with clear margins.")),
@@ -100,7 +107,8 @@ export const practiceClaims: ClaimInput[] = [
   practice("reconstruct", MASTECTOMY,
     "NICE offers reconstruction and recognises that people can decline it.",
     nice("1.5.1", "Offer breast reconstruction to people after they have had mastectomy for breast cancer."),
-    nice("1.5.2", "Be aware that some people may prefer not to have breast reconstruction surgery.")),
+    nice("1.5.2", "Be aware that some people may prefer not to have breast reconstruction surgery."),
+    read12(cruk("Some people choose not to have breast reconstruction. Your surgeon and breast care nurse will talk to you about all your options. They will explain the advantages and disadvantages to help you make the right decision for you."))),
   practice("timing", MASTECTOMY,
     "Offer women both timings regardless of local availability, including immediate reconstruction if radiotherapy may follow, unless other conditions rule out reconstruction.",
     nice("1.5.3", "Offer both breast reconstruction options to women (immediate reconstruction and delayed reconstruction), whether or not they are available locally."),
@@ -109,7 +117,8 @@ export const practiceClaims: ClaimInput[] = [
     "Either timing usually involves more than 1 operation, with no clear difference in satisfaction after completion, and radiotherapy may affect an immediate implant more than a flap.",
     nice("table 1", "More than 1 operation is usually needed to complete the reconstruction"),
     nice("table 1", "No clear differences in satisfaction with completed reconstructions"),
-    nice("table 1", "Immediate reconstructions using implants may be more affected by radiotherapy than immediate flap reconstructions")),
+    nice("table 1", "Immediate reconstructions using implants may be more affected by radiotherapy than immediate flap reconstructions"),
+    read12(cruk("The new breast will feel and look different to the one removed. But some women find that immediate reconstruction helps them to cope more easily with their feelings about the loss of a breast."))),
   practice("delay", MASTECTOMY,
     "Cancer Research UK describes a 6-week window for starting chemotherapy that reconstruction complications may disrupt.",
     cruk("The timing of chemotherapy is important. There is good research evidence that chemotherapy works best if you start it within 6 weeks of your cancer surgery. That might not be possible if you have complications after the reconstruction."),

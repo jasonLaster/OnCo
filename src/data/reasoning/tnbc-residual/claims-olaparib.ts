@@ -14,6 +14,13 @@ const OLYMPIA_STAGE = "Clinical stage is not restricted in the result.";
 const NOT_PEMBRO = "The 2026 report: \"OlympiA fully enrolled before pembrolizumab was licensed as neoadjuvant therapy in breast cancer so no patients received this drug\".";
 const INTERIM = "The result is labelled an interim analysis; later cuts may move it.";
 const SAME_TRIAL = "A subgroup of the same randomized trial: it shows the effect holds in the part of the trial nearest the claim, not that a second trial agrees.";
+// A sentence of a trial's abstract that no result holds, quoted whole as the aid for triple-negative disease after
+// chemotherapy quotes it (read on PubMed on 12 December 2026). It carries no estimate of its own and does not change
+// how the claim is graded.
+const abstract = (label: string, pmid: string, text: string, inference: "randomized-comparison" | "prognostic-association" = "randomized-comparison") => ({
+  quote: { label: `${label}, abstract`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference,
+});
 
 export const olaparibClaims: ClaimInput[] = [
   {
@@ -33,6 +40,10 @@ export const olaparibClaims: ClaimInput[] = [
       { result: "olympia-idfs-hr-tnbc-2026", direction: "supports", inference: "randomized-subgroup",
         applicability: { phase: OLYMPIA_PHASE, pathologicResponse: OLYMPIA_RESPONSE, clinicalStage: OLYMPIA_STAGE, analysis: "Exploratory subgroup of a prespecified stratum.", immature: INTERIM },
         overlapNote: SAME_TRIAL },
+      abstract("Tutt et al., OlympiA (NEJM 2021)", "34081848",
+        "Among patients with high-risk, HER2-negative early breast cancer and germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants, adjuvant olaparib after completion of local treatment and neoadjuvant or adjuvant chemotherapy was associated with significantly longer survival free of invasive or distant disease than was placebo."),
+      abstract("Tutt et al., OlympiA (NEJM 2021)", "34081848",
+        "We conducted a phase 3, double-blind, randomized trial involving patients with human epidermal growth factor receptor 2 (HER2)-negative early breast cancer with BRCA1 or BRCA2 germline pathogenic or likely pathogenic variants and high-risk clinicopathological factors who had received local treatment and neoadjuvant or adjuvant chemotherapy."),
     ],
   },
   {
@@ -52,6 +63,8 @@ export const olaparibClaims: ClaimInput[] = [
         applicability: { receptorStatus: RECEPTOR, clinicalStage: OLYMPIA_STAGE, analysis: "Exploratory subgroup of a prespecified stratum.", immature: INTERIM,
           imprecise: "The interval reaches 1.045. The subgroup nearest the claim is the one in which a survival benefit is not shown; a planner that uses the whole-trial 0.72 here borrows precision this subgroup does not have." },
         overlapNote: SAME_TRIAL },
+      abstract("Geyer et al., OlympiA overall survival (Annals of Oncology 2022)", "36228963",
+        "Four-year OS was 89.8% in the olaparib group and 86.4% in the placebo group (Δ 3.4%, 95% CI -0.1% to 6.8%)."),
     ],
   },
   {

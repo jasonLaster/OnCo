@@ -9,6 +9,13 @@ import { RESIDUAL_AFTER_IO, RESIDUAL_WITHOUT_IO } from "./situations";
  */
 const INCLUDES_PCR = "The model counts complete responses as RCB 0, so part of the gradient is pCR against residual disease, not within residual disease.";
 const NOT_PRESPECIFIED = "Response class is an outcome of neoadjuvant treatment; the comparison is prognostic, not randomized.";
+// A sentence of a trial's abstract that no result holds, quoted whole as the aid for triple-negative disease after
+// chemotherapy quotes it (read on PubMed on 12 December 2026). It carries no estimate of its own and does not change
+// how the claim is graded.
+const abstract = (label: string, pmid: string, text: string, inference: "randomized-comparison" | "prognostic-association" = "randomized-comparison") => ({
+  quote: { label: `${label}, abstract`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference,
+});
 
 export const prognosisClaims: ClaimInput[] = [
   {
@@ -23,6 +30,10 @@ export const prognosisClaims: ClaimInput[] = [
         applicability: { phase: "Clock from the start of neoadjuvant treatment.", pathologicResponse: INCLUDES_PCR, clinicalStage: "Not restricted in the result.",
           neoadjuvantImmunotherapy: "Not reported; the I-SPY2 contribution includes investigational arms." },
         overlapNote: "Not independent confirmation, and not the same quantity. Yau's 12 pooled cohorts include the MD Anderson cohort (protocols MDACC-LAB98-240 and MDACC-LAB02-010), which the paper cites to Symmans 2017, so some of the same patients may sit in both results; neither paper counts the overlap. What each adds is different: Symmans gives 10-year relapse-free survival rates by RCB class, counted from diagnosis in the MD Anderson paclitaxel-then-FAC cohorts, and is the only source of the card's rates; Yau gives one adjusted event-free survival hazard ratio per unit of RCB score across all 12 cohorts, counted from the start of neoadjuvant treatment, and this graph records no rate by class from it. The claim therefore rests its rates on Symmans alone and reads Yau as the per-unit gradient in a wider set of cohorts." },
+      abstract("Yau et al., residual cancer burden pooled analysis (Lancet Oncology 2022)", "34902335",
+        "RCB score was prognostic within each breast cancer subtype, with higher RCB score significantly associated with worse event-free survival.", "prognostic-association"),
+      abstract("Yau et al., residual cancer burden pooled analysis (Lancet Oncology 2022)", "34902335",
+        "Although variability in hormone receptor subtype definitions and treatment across patients are likely to affect prognostic performance, the association we observed between RCB and a patient's residual risk suggests that prospective evaluation of RCB could be considered to become part of standard pathology reporting after neoadjuvant therapy.", "prognostic-association"),
     ],
   },
   {

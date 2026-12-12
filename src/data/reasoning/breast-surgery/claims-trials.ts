@@ -3,6 +3,12 @@ import { BCS, BREAST, LIMITED, NEEDLE, SENTINEL } from "./situations";
 
 const randomized = { direction: "supports", inference: "randomized-comparison" } as const;
 const rate = { direction: "supports", inference: "rate-description" } as const;
+// A sentence of a trial's abstract that no result holds, quoted whole as the surgery choice aid quotes it (read on PubMed
+// on 12 December 2026). It carries no estimate of its own, so it does not change how the claim is graded.
+const abstract = (label: string, pmid: string, text: string, inference: "randomized-comparison" | "rate-description" = "randomized-comparison") => ({
+  quote: { label: `${label}, abstract`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference,
+});
 
 const limitedNodes = {
   axillaryFinding: "Z0011 included one or two positive sentinel nodes including micrometastases. The NICE discussion here concerns macrometastases only.",
@@ -31,6 +37,8 @@ export const trialClaims: ClaimInput[] = [
       { ...randomized, result: "bsurg-b06-death-rt", applicability: { imprecise: "The confidence interval from 0.83 to 1.14 allows benefit or harm." } },
       { ...randomized, result: "bsurg-b06-death-alone", applicability: { imprecise: "The interval from 0.90 to 1.23 includes no effect." },
         overlapNote: "Both comparisons use the same total mastectomy arm." },
+      abstract("Fisher et al., NSABP B-06 twenty-year report", "12393820",
+        "No significant differences were observed among the three groups of women with respect to disease-free survival, distant-disease-free survival, or overall survival."),
     ],
   },
   {
@@ -50,7 +58,11 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "bsurg-rt-death", kind: "effect", situation: BCS, outcome: { endpoint: "breast-cancer-mortality" },
     statement: "EBCTCG found that irradiation after conservation reduced 15-year breast cancer mortality from 25.2% to 21.4%, about one death avoided per four recurrences prevented by year 10 across the trials.",
-    evidence: [{ ...randomized, result: "bsurg-ebct-death" }],
+    evidence: [
+      { ...randomized, result: "bsurg-ebct-death" },
+      abstract("EBCTCG, radiotherapy after breast-conserving surgery", "22019144",
+        "Overall, about one breast cancer death was avoided by year 15 for every four recurrences avoided by year 10, and the mortality reduction did not differ significantly from this overall relationship in any of the three prediction categories for pN0 disease or for pN+ disease."),
+    ],
   },
   {
     id: "bsurg-z0011", kind: "effect", situation: LIMITED, outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
@@ -89,6 +101,8 @@ export const trialClaims: ClaimInput[] = [
     evidence: [
       { ...rate, result: "bsurg-disipio-all" },
       { ...rate, result: "bsurg-disipio-prospective", overlapNote: "The prospective studies form a subset of the full review." },
+      abstract("DiSipio et al., lymphoedema incidence review", "23540561",
+        "Our findings suggest that more than one in five women who survive breast cancer will develop arm lymphoedema.", "rate-description"),
     ],
   },
 ];

@@ -67,6 +67,9 @@ const crcFirst: Situation = { cancer: "colorectal", phase: ["metastatic-first-li
 const wildCrc: Situation = { ...crcFirst, mismatchRepair: ["proficient"], rasStatus: ["wild-type"], brafStatus: ["wild-type"] };
 const sclcModel = "sclc-treatment-decision";
 const cllModel = "cll-treatment-decision";
+const csccModel = "cutaneous-scc-decision";
+const merkelModel = "merkel-cell-decision";
+const merkelFirst: Situation = { cancer: "merkel-cell-carcinoma", mccSetting: ["metastatic"], mccPriorSystemic: ["none"] };
 const amlModel = "aml-mds-treatment-decision";
 
 const residual: Situation = {
@@ -135,6 +138,17 @@ const postConcurrent: Situation = { cancer: "nsclc", clinicalStage: ["III"], lun
   nsclcCrt: ["after-concurrent-stable"] };
 
 const missing: Case[] = [
+  ["sts-histology-missing", "Which first-line comparisons can be applied before the soft-tissue sarcoma subtype is known?",
+    single("soft-tissue-sarcoma-decision", { cancer: "extremity-soft-tissue-sarcoma", stsSetting: ["advanced-first-line"] },
+      { unknown: { "sts-lms-combination": ["stsHistology"], "sts-ifosfamide": ["stsHistology"], "sts-doxorubicin": ["stsHistology"], "sts-geddis": ["stsHistology"] },
+        excludes: ["sts-afami-cel", "sts-eribulin", "sts-standard"] })],
+  ["skin-setting-pending", "Skin squamous cell or Merkel cell carcinoma with the stage of care not yet stated",
+    single(csccModel, { cancer: "cutaneous-scc" }, { unknown: {
+      "csccm-adjuvant-cemiplimab": ["csccSetting"], "csccm-cemiplimab-advanced": ["csccSetting"], "csccm-pembrolizumab-advanced": ["csccSetting"],
+    } }),
+    single(merkelModel, { cancer: "merkel-cell-carcinoma" }, { unknown: {
+      "csccm-adjuvant-nivolumab-merkel": ["mccSetting"], "csccm-avelumab-first-line": ["mccSetting", "mccPriorSystemic"],
+    } })],
   ["stage-three-markers", "After concurrent chemoradiotherapy without progression, driver testing and tumour staining pending",
     single(stageThree, postConcurrent, { unknown: { "siii-pacific": ["driverAlteration", "pdl1TumourCells"], "siii-laura": ["driverAlteration"] } })],
   ["mcrc-pending", "Which first-line decisions wait for mismatch repair and RAS results?",
@@ -200,6 +214,10 @@ const missing: Case[] = [
 ];
 
 const boundaries: Case[] = [
+  ["sts-later-liposarcoma", "Which later-line trials included liposarcoma after an anthracycline and another regimen?",
+    single("soft-tissue-sarcoma-decision", { cancer: "liposarcoma", stsHistology: ["liposarcoma"], stsSetting: ["advanced-after-anthracycline-and-another"], stsAngiogenesisInhibitor: ["naive"] },
+      { applies: ["sts-trabectedin", "sts-eribulin", "sts-dacarbazine"], pair: ["sts-eribulin", "sts-dacarbazine", "sts-eri-lipo-os"],
+        excludes: ["sts-pazopanib", "sts-lms-combination", "sts-afami-cel"] })],
   ["stage-three-pacific", "Unresectable disease without progression, no EGFR or ALK alteration and positive tumour staining",
     single(stageThree, { ...postConcurrent, driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["1-to-49"] },
       { applies: ["siii-pacific"], excludes: ["siii-laura", "siii-early", "siii-sequential"] })],
@@ -320,6 +338,27 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["sts-first-lms", "In metastatic leiomyosarcoma, were the two first-line doxorubicin combinations compared directly?",
+    single("soft-tissue-sarcoma-decision", { cancer: "leiomyosarcoma", stsHistology: ["leiomyosarcoma"], stsSetting: ["advanced-first-line"] },
+      { applies: ["sts-lms-combination", "sts-ifosfamide", "sts-geddis", "sts-doxorubicin"], pair: ["sts-lms-combination", "sts-ifosfamide"],
+        uncertainty: ["sts-lms-combination", "sts-no-lms-doublets"], excludes: ["sts-eribulin", "sts-trabectedin", "sts-pazopanib"] })],
+  ["sts-retroperitoneal", "Did STRASS establish better abdominal disease control with radiation before surgery in resectable retroperitoneal sarcoma?",
+    single("soft-tissue-sarcoma-decision", { cancer: "retroperitoneal-sarcoma", stsHistology: ["liposarcoma"], stsSetting: ["resectable-retroperitoneal"] },
+      { pair: ["sts-radiotherapy", "sts-surgery", "sts-strass-rfs"], scope: [["sts-strass-rfs", "sts-strass-subgroup", "residual", true]],
+        excludes: ["sts-standard", "sts-doxorubicin", "sts-eribulin"] })],
+  ["cscc-adjuvant", "High-risk skin squamous cell carcinoma after surgery and radiotherapy: what did adjuvant cemiplimab show?",
+    single(csccModel, { cancer: "cutaneous-scc", csccSetting: ["high-risk-resected-irradiated"] },
+      { applies: ["csccm-adjuvant-cemiplimab"], excludes: ["csccm-neoadjuvant-cemiplimab", "csccm-cemiplimab-advanced", "csccm-pembrolizumab-advanced"] })],
+  ["cscc-advanced", "Did any trial compare cemiplimab with pembrolizumab in advanced skin squamous cell carcinoma?",
+    single(csccModel, { cancer: "cutaneous-scc", csccSetting: ["recurrent-or-metastatic"] },
+      { pair: ["csccm-cemiplimab-advanced", "csccm-pembrolizumab-advanced"], uncertainty: ["csccm-cemiplimab-advanced", "csccm-no-cemiplimab-vs-pembrolizumab"],
+        open: [["csccm-cemiplimab-advanced", "csccm-emp-mets-orr-no-control"], ["csccm-pembrolizumab-advanced", "csccm-kn629-rm-orr-no-control"]],
+        excludes: ["csccm-adjuvant-cemiplimab", "csccm-neoadjuvant-cemiplimab"] })],
+  ["merkel-first-line", "Did any trial compare avelumab with pembrolizumab as first treatment for metastatic Merkel cell carcinoma?",
+    single(merkelModel, merkelFirst,
+      { pair: ["csccm-avelumab-first-line", "csccm-pembrolizumab-first-line"], uncertainty: ["csccm-avelumab-first-line", "csccm-no-avelumab-vs-pembrolizumab"],
+        open: [["csccm-avelumab-first-line", "csccm-jav-b-orr-no-control"], ["csccm-pembrolizumab-first-line", "csccm-kn17-orr-no-control"]],
+        excludes: ["csccm-adjuvant-nivolumab-merkel", "csccm-avelumab-after-chemotherapy"] })],
   ["chl-favourable", "Can radiotherapy be dropped after a negative scan following short-course ABVD?",
     single("hodgkin-lymphoma-decision", { cancer: "hodgkin-lymphoma", clinicalStage: ["II"], chlSetting: ["ghsg-favourable"], chlAge: ["18-60"], chlPetAfterAbvd: ["negative"] },
       { pair: ["chl-short-combined", "chl-omit-field", "chl-hd16-pfs"], excludes: ["chl-escalate", "chl-nivo-avd"] })],

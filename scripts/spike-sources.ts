@@ -12,6 +12,8 @@ import pleuralMesotheliomaPapers from "../src/data/spikes/pleural-mesothelioma-p
 import allTreatmentPapers from "../src/data/spikes/all-treatment-papers";
 import gistTreatmentPapers from "../src/data/spikes/gist-treatment-papers";
 import mpnTreatmentPapers from "../src/data/spikes/mpn-treatment-papers";
+import softTissueSarcomaPapers from "../src/data/spikes/soft-tissue-sarcoma-papers";
+import cutaneousSccMerkelPapers from "../src/data/spikes/cutaneous-scc-merkel-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
 import prostate from "../src/data/spikes/prostate";
@@ -176,6 +178,8 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "all-treatment-papers": allTreatmentPapers,
   "gist-treatment-papers": gistTreatmentPapers,
   "mpn-treatment-papers": mpnTreatmentPapers,
+  "soft-tissue-sarcoma-papers": softTissueSarcomaPapers,
+  "cutaneous-scc-merkel-papers": cutaneousSccMerkelPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
   "ingestion-backfill-wave9-heme-gynae-papers": ingestionBackfillWave9HemePapers,

@@ -32,6 +32,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: bevacizumabChemo, label: "Bevacizumab with single-agent chemotherapy for platinum-resistant disease",
       appliesTo: resistant, intervention: arms.aurelia.intervention, conflictsWith: [mirvetuximab, relacorilant],
+      // AURELIA (corpus trial record, src/data/trials-soc-wave.ts): "the investigator's single-agent chemotherapy
+      // (weekly paclitaxel, pegylated liposomal doxorubicin or topotecan) with or without bevacizumab".
+      coAdministered: [["paclitaxel"], ["pegylated-liposomal-doxorubicin"], ["topotecan"]],
       argumentsFor: [reason("aurelia-pfs", "Longer time alive without progression."),
         reason("aurelia-orr", "More objective responses.")],
       argumentsAgainst: [reason("aurelia-os", "The survival difference did not reach statistical significance."),
@@ -57,6 +60,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: bevacizumabPlatinum, label: "Bevacizumab with platinum-based chemotherapy for platinum-sensitive relapse",
       appliesTo: sensitive, intervention: arms.gog213Bev.intervention,
+      // The two trials it cites: OCEANS gave gemcitabine and carboplatin (its arms in ./bindings.ts); GOG-0213
+      // "randomised 674 women to paclitaxel and carboplatin with or without bevacizumab" (src/data/spikes/ovarian-recurrent-papers.ts).
+      coAdministered: [["carboplatin", "gemcitabine"], ["carboplatin", "paclitaxel"]],
       argumentsFor: [reason("oceans-pfs", "Longer time alive without progression."),
         reason("oceans-orr", "More objective responses.")],
       argumentsAgainst: [reason("oceans-os", "No survival difference was shown."),

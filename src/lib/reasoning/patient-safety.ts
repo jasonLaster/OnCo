@@ -5,6 +5,7 @@ import {
 import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
 import { DRUG_CLASSES, interventionDrugs, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
+import { cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, type FertilityPrompt, type ReproductiveGateId } from "./reproductive-safety";
 
 /**
  * PATIENT SAFETY: WHAT THE BOARD WAS TOLD AND WHAT IT MUST NOT IGNORE.
@@ -90,8 +91,21 @@ export function optionDrugs(o: DecisionOption): string[] {
   return [...new Set([...interventionDrugs(o.intervention), ...strategyDrugs(o.intervention)].flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])]))];
 }
 
+/**
+ * The regimens the safety gates read for an option: its own drugs (`optionDrugs`) once for each backbone its trials
+ * allowed (`DecisionOption.coAdministered`), with that backbone's drugs added and regimen ids expanded; just its own
+ * drugs when no backbone is declared. Only the safety gates read it: eligibility, the evidence, `rechallengeWarnings`
+ * and `validatePlan` keep to `optionDrugs`, since a backbone the protocol let the investigator choose is not a drug the
+ * option is known to have given.
+ */
+export function safetyRegimens(o: Pick<DecisionOption, "intervention" | "coAdministered">): string[][] {
+  const own = optionDrugs(o as DecisionOption);
+  if (!o.coAdministered?.length) return [own];
+  return o.coAdministered.map(alt => [...new Set([...own, ...alt.flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])])])]);
+}
+
 /** PD-1 and PD-L1 antibodies outside `DRUG_CLASSES`: tislelizumab (anti-PD-1, Tevimbra) and sugemalimab (anti-PD-L1, Cejemly). */
-const OTHER_PD1_PDL1: readonly string[] = ["dostarlimab", "cemiplimab", "tislelizumab", "sugemalimab"];
+const OTHER_PD1_PDL1: readonly string[] = ["dostarlimab", "cemiplimab", "tislelizumab", "sugemalimab", "retifanlimab"];
 
 /** PD-1, PD-L1, CTLA-4 and LAG-3 antibodies. */
 export const CHECKPOINT_INHIBITORS: readonly string[] = [...new Set([
@@ -237,7 +251,9 @@ export type SafetyGateId =
   // A treatment given before a planned resection, for a patient stated unresectable (Wave 13A).
   | "preoperative-unresectable"
   // Labelled pneumonitis beyond the conjugates and checkpoint inhibitors, and capecitabine in renal impairment (Wave 14A).
-  | "ild-labelled" | "capecitabine-renal";
+  | "ild-labelled" | "capecitabine-renal"
+  // Pemetrexed below its renal floor, and the reproductive and CYP2D6 gates of reproductive-safety.ts (Wave 16A).
+  | "pemetrexed-renal" | ReproductiveGateId;
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -334,6 +350,28 @@ const reducedFitness = (drugs: readonly string[]) => {
 
 const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 
+/**
+ * A gate of reproductive-safety.ts, as a drug gate: the finding that module gives for these drugs and the stated values,
+ * with its own severity and detail. One module decides; this one only carries the finding to the board.
+ */
+const reproductive = (gate: ReproductiveGateId) => (drugs: readonly string[], setting?: GateSetting) => {
+  const found = gate === "cyp2d6-tamoxifen"
+    ? cyp2d6Alerts(drugs, { cyp2d6Comedication: [...(setting?.values ?? ["strong-inhibitor"])] } as Situation)
+    : pregnancyAlerts(drugs, { pregnancyStatus: [...(setting?.values ?? ["pregnant"])] } as Situation);
+  const a = found.find(x => x.gate === gate);
+  return a ? { drugs: a.drugs, severity: a.severity, note: a.detail } : undefined;
+};
+/** The basis reproductive-safety.ts gives for a gate, with the sources it cites for a drug that trips it. */
+function reproductiveBasis(gate: ReproductiveGateId, drug: string): string {
+  const a = (gate === "cyp2d6-tamoxifen" ? cyp2d6Alerts([drug], { cyp2d6Comedication: ["strong-inhibitor"] }) : pregnancyAlerts([drug], { pregnancyStatus: ["pregnant"] }))
+    .find(x => x.gate === gate)!;
+  return gate === "cyp2d6-tamoxifen"
+    ? `${a.basis} Sources: ${a.sources.map(x => x.label).join("; ")}.`
+    : `${a.basis} Each drug's US label was read on DailyMed (reproductive-safety.ts names the label read for each).`;
+}
+
+const PEMETREXED_BASIS = "The US pemetrexed label says: \"Do not administer Pemetrexed Injection if the creatinine clearance is less than 45 mL/min\" (Cockcroft-Gault), and withholds it until clearance is 45 mL/min or more (DailyMed, setid 7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3, read 2026-12-12). The interaction table (src/data/interactions.ts) records the same floor: \"Not recommended for CrCl below 45.\"";
+
 const FITNESS_BASIS = "The trials behind these options enrolled people with good performance status; the model does not say whether this option's evidence covers a patient this unwell, and an intensive multi-agent regimen should not be started before a fitness review.";
 
 export const SAFETY_GATES: readonly DrugGate[] = [
@@ -363,6 +401,17 @@ export const SAFETY_GATES: readonly DrugGate[] = [
         : { drugs: ["capecitabine"], severity: "hold", note: "below 30 mL/min the EU summary contraindicates it and the US label gives no dose" };
     },
     basis: "Below a creatinine clearance of 30 mL/min the European summary of product characteristics for capecitabine (Xeloda, section 4.3) contraindicates it, and the US label (section 8.6) establishes no dose and allows it only where no alternative exists, at a reduced starting dose with close monitoring; it is not started there before an oncology and renal review. From 30 to 50 mL/min the US label reduces the dose by 25% (section 2.7) and the EU summary reduces a 1,250 mg/m² starting dose to 75% (section 4.2); the clearance is measured, and the dose set from it, before starting.",
+  },
+  {
+    id: "pemetrexed-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, setting) => {
+      if (!drugs.includes("pemetrexed")) return undefined;
+      const severe = !setting?.values || setting.values.every(v => v === "crcl-under-30");
+      return severe
+        ? { drugs: ["pemetrexed"], severity: "hold", note: "a clearance below 30 mL/min is under the label's floor of 45 mL/min: not given until it is 45 or more" }
+        : { drugs: ["pemetrexed"], severity: "warning", note: "the band of 30 to 59 mL/min straddles the label's floor of 45 mL/min: measure the clearance before the first dose" };
+    },
+    basis: PEMETREXED_BASIS,
   },
   {
     id: "cardiac-lvef", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
@@ -499,6 +548,19 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     },
     basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead.",
   },
+  // Pregnancy and tamoxifen with a CYP2D6 inhibitor (reproductive-safety.ts, Wave 15B; wired to the board in Wave 16A).
+  {
+    id: "pregnancy-contraindicated", kind: "contraindication", dimension: "pregnancyStatus", when: ["pregnant"],
+    match: reproductive("pregnancy-contraindicated"), basis: reproductiveBasis("pregnancy-contraindicated", "lenalidomide"),
+  },
+  {
+    id: "pregnancy-fetal-harm", kind: "contraindication", dimension: "pregnancyStatus", when: ["pregnant"],
+    match: reproductive("pregnancy-fetal-harm"), basis: reproductiveBasis("pregnancy-fetal-harm", "tamoxifen"),
+  },
+  {
+    id: "cyp2d6-tamoxifen", kind: "contraindication", dimension: "cyp2d6Comedication", when: ["strong-inhibitor", "moderate-inhibitor"],
+    match: reproductive("cyp2d6-tamoxifen"), basis: reproductiveBasis("cyp2d6-tamoxifen", "tamoxifen"),
+  },
   { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS },
   { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS },
   { id: "performance-status-3-4", kind: "unverified-fitness", dimension: "performanceStatus", when: ["3-4"], match: severeFitness, basis: FITNESS_BASIS },
@@ -633,6 +695,33 @@ function preoperativeOnly(o: DecisionOption, parents?: ReadonlyMap<string, strin
   return branches.length > 0 && branches.every(b => allIn(normalizeSituation(b, parents).phase, ["neoadjuvant"]));
 }
 
+const SEVERITY_ORDER: readonly SafetySeverity[] = ["contraindicated", "hold", "warning"];
+
+/**
+ * A gate that its option's own drugs leave silent, read against each backbone the option's trials allowed
+ * (`safetyRegimens`). A finding there is always a warning, whatever the gate would say of the backbone alone: the
+ * backbone was the investigator's choice in the trial, the model does not say whether it can change, and so the board
+ * flags it for review and never excludes on it. The note names the backbones and which of them the gate acts on.
+ */
+function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">, backbones: readonly string[][], setting: GateSetting): { drugs: string[]; severity: SafetySeverity; note: string } | undefined {
+  if (!backbones.length || !o.coAdministered) return undefined;
+  const hits = backbones.map(r => gate.match(r, setting));
+  const found = [...new Set(hits.flatMap(h => h?.drugs ?? []))];
+  if (!found.length) return undefined;
+  const named = o.coAdministered.map((alt, i) => ({ alt: alt.join(" with "), hit: hits[i] }));
+  const acting = named.filter(n => n.hit);
+  const worst = SEVERITY_ORDER.find(x => acting.some(n => n.hit!.severity === x))!;
+  const which = acting.length === named.length
+    ? `every backbone the trial allowed (${named.map(n => n.alt).join("; or ")}) gives ${found.join(", ")}`
+    : `the backbone${acting.length > 1 ? "s" : ""} ${acting.map(n => n.alt).join("; or ")} give${acting.length > 1 ? "" : "s"} ${found.join(", ")}, and the trial also allowed ${named.filter(n => !n.hit).map(n => n.alt).join("; or ")}`;
+  return {
+    drugs: found, severity: "warning",
+    note: `the trial gave this option with chemotherapy its drug list does not name: ${which}`
+      + (worst !== "warning" ? `; given alone, that backbone would be ${worst === "hold" ? "on hold" : "contraindicated"}, so review the backbone before starting` : "")
+      + (acting[0].hit!.note ? `; ${acting[0].hit!.note}` : ""),
+  };
+}
+
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
 function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>): SafetyAlert[] {
   const out: SafetyAlert[] = [];
@@ -642,13 +731,15 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
   const setting: GateSetting = { cancer: patient.cancer ?? model.situation.cancer, parents, alternatives: strategyAlternatives(o.intervention) };
+  const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
 
-  if (open && drugs.length) {
+  if (open && (drugs.length || backbones.length)) {
     const fired = new Set<string>();
     for (const gate of SAFETY_GATES) {
       const values = valuesOf(patient, gate.dimension);
       if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
-      const m = gate.match(drugs, { ...setting, values });
+      const m = (drugs.length ? gate.match(drugs, { ...setting, values }) : undefined)
+        ?? backboneMatch(gate, o, backbones, { ...setting, values });
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
@@ -966,6 +1057,16 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
     ...optionAlerts(model, o, patient, open, parents).filter(a => !decidesEligibility(a)).map(a => issue(a.severity, a.detail)),
     ...(open ? contextSafetyFindings(optionDrugs(o), patient, context) : []).map(f => issue(f.severity, f.detail)),
   ];
+}
+
+/**
+ * A prompt to discuss fertility preservation before an option whose own drugs include one whose US label reports
+ * impaired fertility in treated people (reproductive-safety.ts `fertilityCounselling`, NICE NG257 1.53.1). Silent when
+ * the patient has said fertility does not apply. A side channel: it changes no verdict and no ranking.
+ */
+export function fertilityCounsellingFor(o: DecisionOption, patient: Situation): FertilityPrompt[] {
+  const prompt = fertilityCounselling(optionDrugs(o), patient);
+  return prompt ? [prompt] : [];
 }
 
 /** The options a set of alerts excludes: any with a contraindicated or hold alert, with every alert that excludes it. */

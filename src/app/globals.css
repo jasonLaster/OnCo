@@ -303,8 +303,21 @@
   .yr-h { @apply flex flex-wrap items-baseline gap-x-2 gap-y-1; }
   .yr-d { @apply tabular-nums text-xs text-muted w-36 shrink-0; }
   .yr-t { @apply text-[15px] min-w-0; }
+  .yr-t > a { @apply hover:underline; }
   .yr-n { @apply text-sm text-muted mt-0.5 sm:ms-[9.5rem]; }
   .yr-r { @apply flex flex-wrap gap-1 mt-1 sm:ms-[9.5rem]; }
+
+  /* The evidence-standing section on a record page (src/components/ReasoningStandingSection.tsx). A medicine's section
+     repeats a claim's furniture dozens of times, so each part is one short class with the utilities it stood for. .rs-c
+     follows .chip in this layer, so its size and background win over the chip's own, as the utilities did. The
+     section's markup budget is in src/lib/reasoning/entity-views.test.ts. */
+  .rs-c { @apply bg-foreground/5 text-xs; }
+  .rs-dot { @apply h-2 w-2 rounded-full; }
+  .rs-sum { @apply cursor-pointer p-3 text-[13px] leading-snug; }
+  .rs-body { @apply space-y-2 border-t border-border p-3 text-xs text-muted; }
+  .rs-ul { @apply list-disc space-y-1 ps-5; }
+  .rs-n { @apply tabular-nums font-normal; }
+  .rs-more { @apply cursor-pointer text-xs text-muted; }
 
   /* Header controls share one 40px height and one look. */
   .ctl {
@@ -597,7 +610,7 @@ html[data-text] .text-\[9px\] { font-size: 0.5625rem; }
 html[data-text] .text-\[10px\] { font-size: 0.625rem; }
 html[data-text] .text-\[11px\] { font-size: 0.6875rem; }
 html[data-text] .text-\[12px\] { font-size: 0.75rem; }
-html[data-text] .text-\[13px\] { font-size: 0.8125rem; }
+html[data-text] :is(.text-\[13px\], .rs-sum) { font-size: 0.8125rem; }
 html[data-text] .text-\[15px\] { font-size: 0.9375rem; }
 html[data-text] .text-\[17px\] { font-size: 1.0625rem; }
 /* Reading spacing, relaxed: WCAG 1.4.12 text spacing on running text (letter 0.12em, word 0.16em, 2em after a
@@ -623,7 +636,7 @@ html[lang="ja"] { font-family: var(--font-sans), "Hiragino Sans", "Hiragino Kaku
 html[lang="zh"] { font-family: var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 html[lang="hi"] { font-family: var(--font-sans), "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
 /* Latin-script identifiers inside an RTL page keep their own direction. */
-html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] .tabular-nums { unicode-bidi: isolate; }
+html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] :is(.tabular-nums, .rs-n) { unicode-bidi: isolate; }
 [lang="ja"] { font-family: var(--font-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.75; }
 [lang="zh"] { font-family: var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; line-height: 1.75; }
 [lang="hi"] { font-family: var(--font-sans), "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif; line-height: 1.75; }

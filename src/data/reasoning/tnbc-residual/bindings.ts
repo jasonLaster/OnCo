@@ -120,6 +120,8 @@ export const bindings: B[] = [
   ...versusPlacebo(olympiaTnbcNeoadjuvant, "invasive-disease-free-survival", "olaparib")(["olympia-idfs-hr-tnbc-neoadjuvant-2021", "olympia-idfs-3y-tnbc-neoadjuvant-2021"]),
   ...bind(olympiaAll, "treatment-discontinuation", ["olaparib"], [], "placebo")(["olympia-ae-discontinuation-safety-2021"]),
 
+  ...bind(kn522(), "adverse-event", ["pembrolizumab", "paclitaxel", "carboplatin", { kind: "strategy", id: "doxorubicin-or-epirubicin" }, "cyclophosphamide"], [], "none")(["keynote-522-fatal-sepsis-with-mi"]),
+  ...bind({ ...TN, phase: ["neoadjuvant"], clinicalStage: ["I", "II", "III"] }, "adverse-event", ["pembrolizumab", "carboplatin", "docetaxel"], [], "none")(["neopact-death-after-mi"]),
   ...bind(kn522(["rcb-ii"]), "event-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-522-efs-hr-rcb2", "keynote-522-efs-36m-rcb2"]),
   ...bind(kn522(["rcb-iii"]), "event-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-522-efs-hr-rcb3", "keynote-522-efs-36m-rcb3"]),
   ...bind(kn522(["rcb-i"]), "event-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-522-efs-hr-rcb1", "keynote-522-efs-36m-rcb1"]),

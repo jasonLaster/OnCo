@@ -179,6 +179,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "carboplatin-raises-pcr", summary: "BrighTNess supports a higher complete response rate with carboplatin in a regimen without immunotherapy." },
         ],
         argumentsAgainst: [
+          { claim: "kn522-fatal-sepsis-with-mi", summary: "The label reports a fatal case of sepsis with a heart attack. It does not tell us how much the anthracycline contributed." },
           { claim: "carboplatin-efs-brightness", summary: "The event-free survival comparison for carboplatin alone in BrighTNess was post hoc." },
         ],
       },
@@ -192,6 +193,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "neopact-anthracycline-free", summary: "NeoPACT observed complete responses with this regimen." },
         ],
         argumentsAgainst: [
+          { claim: "neopact-death-after-mi", summary: "A patient died after a second heart attack. NeoPACT had no comparison group to show whether this regimen is safer for the heart." },
           { claim: "pembrolizumab-os-5y-whole-trial", summary: "KEYNOTE-522 established its survival benefit with an anthracycline-containing backbone." },
         ],
         uncertainties: ["no-rct-anthracycline-free-pembrolizumab"],

@@ -1,12 +1,15 @@
 /**
  * What a claim still owes before the gates pass, claim by claim: numbers with no source, gaps and doubts without a
- * note, notes for gaps that are not there. The gates say that something fails; this says what to write.
+ * note, notes for gaps that are not there. The gates say that something fails; this says what to write. It also lists
+ * the decision options whose label names chemotherapy that no drug list gives (`undeclaredBackbones`), which the safety
+ * gates cannot see until the protocol's backbone is written as `coAdministered`. They are reported, not owed.
  *
  *   npx tsx scripts/reasoning/lint.ts [claim-id-prefix]
  */
-import { argumentGraph } from "@/data/reasoning";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { allowedNumbers, cancerParentsFrom, statementNumbers } from "@/lib/reasoning/argument";
+import { undeclaredBackbones } from "@/lib/reasoning/decision";
 
 const DOUBT_NOTE_KEYS = new Set(["imprecise", "subgroup", "post-randomization", "analysis", "immature", "confounded", "superseded"]);
 const prefix = process.argv[2] ?? "";
@@ -38,5 +41,10 @@ for (const c of g.claims.values()) {
     console.log(`\n${c.id}`);
     for (const x of out) console.log(`  ${x}`);
   }
+}
+const hidden = undeclaredBackbones(decisionModels).filter(b => b.option.startsWith(prefix));
+if (hidden.length) {
+  console.log(`\nUndeclared chemotherapy backbones (${hidden.length}): the label names chemotherapy no drug list gives`);
+  for (const b of hidden) console.log(`  ${b.model} / ${b.option}: ${b.label}`);
 }
 console.log(`\n${owed} owed`);

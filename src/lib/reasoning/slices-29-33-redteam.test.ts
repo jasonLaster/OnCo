@@ -210,8 +210,8 @@ describe("Wave 11D: regulatory chain and trial backlinks", () => {
       ["nice-ta857-2023-01-11", "NICE", "2023-01-11"], ["fda-opdivo-label-2026-08-12", "FDA", "2026-08-12"],
       ["fda-imfinzi-label-2026-11-13", "FDA", "2026-11-13"], ["fda-jemperli-label-2026-10-19", "FDA", "2026-10-19"],
       ["fda-tecentriq-label-2026-11-13", "FDA", "2026-11-13"], ["fda-ziihera-label-2026-08-24", "FDA", "2026-08-24"],
-      ["fda-pemazyre-label-2026-06-09", "FDA", "2026-06-09"], ["ema-keytruda-epar", "EMA", undefined],
-      ["ema-opdivo-epar", "EMA", undefined], ["ema-imfinzi-epar", "EMA", undefined], ["ema-jemperli-epar", "EMA", undefined],
+      ["fda-pemazyre-label-2026-06-09", "FDA", "2026-06-09"], ["ema-keytruda-epar", "EMA", "2021-11-15"],
+      ["ema-opdivo-epar", "EMA", "2021-10-19"], ["ema-imfinzi-epar", "EMA", "2024-07-26"], ["ema-jemperli-epar", "EMA", undefined],
     ];
     for (const [id, authority, date] of expected) {
       expect(byId.get(id)?.authority, id).toBe(authority);

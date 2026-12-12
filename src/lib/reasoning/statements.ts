@@ -452,6 +452,49 @@ export type SnapshotDiff = {
  * defeater aimed at it does, or when a premise of it is stale. A card is stale when it quotes one or when a claim it
  * consumes is. An input is stale when the claim it rests on is. Whitespace-only edits are not changes.
  */
+type DiffIndex = {
+  defeaterClaim: Map<string, string>;
+  dependentsByPremise: Map<string, string[]>;
+  cardsByClaim: Map<string, string[]>;
+  inputsByClaim: Map<string, string[]>;
+};
+
+const diffIndexCache = new WeakMap<StatementRegistry, DiffIndex>();
+
+function diffIndexOf(registry: StatementRegistry): DiffIndex {
+  const cached = diffIndexCache.get(registry);
+  if (cached) return cached;
+  const defeaterClaim = new Map<string, string>();
+  for (const d of registry.defeaters) if ("claim" in d.target) defeaterClaim.set(d.id, d.target.claim);
+  const dependentsByPremise = new Map<string, string[]>();
+  for (const c of registry.claimsById.values()) {
+    for (const p of c.premises) {
+      let list = dependentsByPremise.get(p);
+      if (!list) dependentsByPremise.set(p, (list = []));
+      list.push(c.id);
+    }
+  }
+  const cardsByClaim = new Map<string, string[]>();
+  for (const k of registry.consumers) {
+    const card = `${k.tool}#${k.card}`;
+    for (const c of k.claims) {
+      let list = cardsByClaim.get(c);
+      if (!list) cardsByClaim.set(c, (list = []));
+      list.push(card);
+    }
+  }
+  const inputsByClaim = new Map<string, string[]>();
+  for (const i of registry.inputs) {
+    if (i.claim === undefined) continue;
+    let list = inputsByClaim.get(i.claim);
+    if (!list) inputsByClaim.set(i.claim, (list = []));
+    list.push(i.id);
+  }
+  const idx: DiffIndex = { defeaterClaim, dependentsByPremise, cardsByClaim, inputsByClaim };
+  diffIndexCache.set(registry, idx);
+  return idx;
+}
+
 export function diffStatementSnapshots(registry: StatementRegistry, modified: Record<string, string> | ReadonlyMap<string, string>): SnapshotDiff {
   const entries = modified instanceof Map ? [...modified] : Object.entries(modified);
   const changed: SnapshotDiff["changed"] = [];
@@ -463,6 +506,7 @@ export function diffStatementSnapshots(registry: StatementRegistry, modified: Re
     if (hashStatement(after) === rec.sha256) unchanged.push(id);
     else changed.push({ id, before: rec.text, after });
   }
+  const idx = diffIndexOf(registry);
   const direct = new Set<string>(), defeaters = new Set<string>(), cards = new Set<string>();
   for (const { id } of changed) {
     const l = registry.links.get(id)!;
@@ -471,21 +515,27 @@ export function diffStatementSnapshots(registry: StatementRegistry, modified: Re
     l.citedByToolCards.forEach(c => cards.add(c));
   }
   // A defeater aimed at a claim puts that claim's standing in question.
-  for (const d of registry.defeaters) if (defeaters.has(d.id) && "claim" in d.target) direct.add(d.target.claim);
+  for (const d of defeaters) {
+    const target = idx.defeaterClaim.get(d);
+    if (target) direct.add(target);
+  }
   const stale = new Set(direct);
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const c of registry.claimsById.values()) {
-      if (!stale.has(c.id) && c.premises.some(p => stale.has(p))) { stale.add(c.id); grew = true; }
+  const queue = [...direct];
+  for (let i = 0; i < queue.length; i++) {
+    for (const dep of idx.dependentsByPremise.get(queue[i]) ?? []) {
+      if (!stale.has(dep)) { stale.add(dep); queue.push(dep); }
     }
   }
-  for (const k of registry.consumers) if (k.claims.some(c => stale.has(c))) cards.add(`${k.tool}#${k.card}`);
-  const inputs = registry.inputs.filter(i => i.claim !== undefined && stale.has(i.claim)).map(i => i.id);
+  const inputSet = new Set<string>();
+  for (const c of stale) {
+    for (const card of idx.cardsByClaim.get(c) ?? []) cards.add(card);
+    for (const inp of idx.inputsByClaim.get(c) ?? []) inputSet.add(inp);
+  }
   const sort = (s: Iterable<string>) => [...s].sort();
   return {
     changed, unchanged, unknown,
     staleClaims: sort(stale), staleViaPremises: sort([...stale].filter(c => !direct.has(c))),
-    staleDefeaters: sort(defeaters), staleCards: sort(cards), staleInputs: sort(inputs),
+    staleDefeaters: sort(defeaters), staleCards: sort(cards), staleInputs: sort(inputSet),
   };
 }
 

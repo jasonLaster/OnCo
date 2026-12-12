@@ -2,7 +2,7 @@ import type { ClaimInput } from "@/lib/reasoning/argument";
 import { bindings } from "./bindings";
 import { comparisonGap } from "./claims-absence";
 import { meso } from "./cohorts";
-import { first } from "./situations";
+import { first, untreated } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 const imprecise = { imprecise: "The confidence interval includes no difference." };
@@ -73,6 +73,17 @@ export const claims: ClaimInput[] = [
   claim("vog-os", "Adding pemetrexed to cisplatin improved survival compared with cisplatin alone.", "randomized-comparison", undefined, "vog-median"),
   claim("vog-ttp", "Time to progression was longer with cisplatin and pemetrexed than with cisplatin alone."),
   claim("vog-response", "More tumours responded with cisplatin and pemetrexed than with cisplatin alone."),
+  {
+    id: meso("carboplatin-substitution"), kind: "practice", situation: untreated,
+    intervention: ["carboplatin", "pemetrexed"],
+    statement: "ASCO allows carboplatin in place of cisplatin with pemetrexed when someone may be unable to tolerate cisplatin.",
+    evidence: [{
+      direction: "supports", inference: "guideline",
+      quote: { label: "ASCO pleural mesothelioma guideline, recommendation 4.0", checkedOn: "2026-12-12",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058628/",
+        text: "In patients who may not be able to tolerate cisplatin, carboplatin may be offered as a substitute for cisplatin" },
+    }],
+  },
   comparisonGap,
   {
     id: meso("first-line-choice"), kind: "translation", situation: first,

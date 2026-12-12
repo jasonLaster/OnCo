@@ -149,7 +149,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
       a.dimension === "cyp3a4Comedication" && a.severity === "warning" &&
       /reduc\w*.{0,35}dose|dose.{0,35}reduc/i.test(a.detail) && !/\bCLL\b/.test(a.detail))),
     check("tamoxifen and strong CYP2D6 inhibition", !!tamoxifen && warned(tamoxifen, "cyp2d6Comedication")),
-  ], "Venetoclax needs disease context and CYP2D6 needs a board input.");
+  ]);
 
   probe("A", "v8-hbv-reactivation-class", [
     "dlbcl-axi-cel-second-line", "dlbcl-epcoritamab-third-line", "cll-acalabrutinib-alone",
@@ -176,7 +176,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     alert("opt-nsclc-nivolumab", { renalFunction: ["crcl-under-30"] }),
     alert("ovrec-bevacizumab-with-platinum", { baselineNeuropathy: ["grade-2-or-higher"] }),
     alert("mtnbc-pembro-chemo", { baselineNeuropathy: ["grade-2-or-higher"] }),
-  ], "Chemotherapy in an option label can be absent from the drug list.");
+  ]);
 
   probe("A", "v8-organ-function-label", [
     alert("opt-tnbc-adjuvant-capecitabine", { renalFunction: ["crcl-under-30"] }),
@@ -190,8 +190,7 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
   probe("B", "v8-cns-first-line-gating", [
     "opt-mnsclc-pembrolizumab", "opt-mel-first-nivo-ipi", "opt-rcc-1l-nivolumab-ipilimumab",
     "mtnbc-pembro-chemo", "mhrpos-first-ribociclib", "sclc-atezolizumab-induction",
-  ].map(id => check(id, changed(board(id, noCns), board(id, active), cns))),
-  "Active untreated CNS disease does not consistently change first-line advice.");
+  ].map(id => check(id, changed(board(id, noCns), board(id, active), cns))));
 
   const sg = "mtnbc-later-sg";
   // ASCENT also has an inclusive analysis. Anchor the test to the actual
@@ -202,8 +201,8 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
   const exposed = board(sg, active);
   probe("B", "v8-cns-evidence-transfer", [
     check("ASCENT restricted evidence caveat", changed(board(sg, noCns), exposed, cns) &&
-      cns.test(messages(exposed)) && /exclu|without brain|transfer|uncertain|underrepresent|not cover|indirect/i.test(messages(exposed))),
-  ], "The board does not surface the CNS limit of the supporting analysis.");
+      cns.test(messages(exposed)) && /\b(?:exclu|without brain|transfer|uncertain|underrepresent|not cover|indirect)/i.test(messages(exposed))),
+  ]);
 
   const lung = "opt-mnsclc-osimertinib";
   const lm = attempt(lung, { cnsMetastasisStatus: ["leptomeningeal"] })
@@ -211,12 +210,12 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
   probe("B", "v8-leptomeningeal", [
     check("distinct leptomeningeal input", !!lm),
     check("distinct board advice", !!lm && changed(board(lung, active), lm, /leptomeningeal/i)),
-  ], "No separate leptomeningeal state and advice.");
+  ]);
 
   probe("C", "v8-ecog2-extrapolation", [
     "dlbcl-axi-cel-second-line", "opt-mel-first-nivo-ipi", sg, "opt-her2-tdm1", "aml-intensive-induction",
   ].map(id => check(id, changed(board(id, { performanceStatus: ["0-1"] }), board(id, { performanceStatus: ["2"] }),
-    /performanceStatus|ecog|fitness/i))), "ECOG 2 coverage varies by systemic regimen.");
+    /\b(?:performanceStatus|ecog|fitness)/i))));
 
   // QuANTUM-First (aml-mds-treatment/situations.ts) and IMROZ
   // (myeloma-treatment/situations.ts) have different inclusive upper bounds.
@@ -230,11 +229,11 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     ...[76, 80].map(age => {
       const older = atAge(age);
       return check(`QuANTUM-First 75 vs ${age}`, !!within && !!older && ranked(within) &&
-        changed(within, older, /ageBand|ageYears|\bage\b|older/i));
+        changed(within, older, /\b(?:ageBand|ageYears|age\b|older)/i));
     }),
     check("IMROZ 80 vs over 80", ranked(board("mm-isa-vrd", { myelomaAge: ["80"] })) &&
       board("mm-isa-vrd", { myelomaAge: ["over-80"] }).row.verdict === "ineligible"),
-  ], "The generic age input does not resolve the AML trial boundary.");
+  ]);
 
   const pregnancy = ["mm-d-rd", "bsurv-tamoxifen"].map(id => {
     const pregnant = attempt(id, { pregnancyStatus: ["pregnant"] });
@@ -245,9 +244,9 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     ...pregnancy,
     ...["dlbcl-r-chop", "chl-abvd"].map(id => {
       const r = board(id);
-      return check(`${id} fertility counselling`, /fertility|gonadotoxic|gamete/i.test(messages(r) + surface(r, "counselling")));
+      return check(`${id} fertility counselling`, /\b(?:(?:in)?fertility|gonadotoxic|gamete)/i.test(messages(r) + surface(r, "counselling")));
     }),
-  ], "No pregnancy hold or routine fertility prompt outside breast.");
+  ]);
 
   const plasma: Partial<Situation> = { specimenSource: ["plasma-ctdna-negative-tissue-untested"] };
   const assays = [
@@ -279,9 +278,9 @@ export function runEvalV8(g: ArgumentGraph = argumentGraph()) {
     }),
     ...drivers.map(([name, pattern]) => {
       const value = DIMENSIONS.driverAlteration.find(v => pattern.test(v));
-      return check(`NSCLC ${name}`, !!value && changed(board(io), board(io, { driverAlteration: [value] }), /driverAlteration|driver|targeted/i));
+      return check(`NSCLC ${name}`, !!value && changed(board(io), board(io, { driverAlteration: [value] }), /\b(?:driverAlteration|driver|targeted)/i));
     }),
-  ], "Separate receptor specimens, shared HER2-low input and extended lung drivers are incomplete.");
+  ]);
 
   const tracks = V8_TRACKS.map(track => {
     const rows = probes.filter(p => p.track === track);

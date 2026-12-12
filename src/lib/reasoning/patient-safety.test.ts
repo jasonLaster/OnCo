@@ -8,12 +8,12 @@ import { STRATEGY_COMPONENTS_LITE } from "@/components/ReasoningWorkbenchSafety"
 import {
   ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS,
   CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HER2_DIRECTED, ILD_LABELLED, isIntensiveRegimen, optionDrugs, QT_MONITORED, QT_PROLONGING,
-  QT_START_THRESHOLD, readDimensions, REGIMEN_COMPONENTS, SAFETY_DIMENSIONS, unreadFactsFor,
+  QT_START_THRESHOLD, readDimensions, REGIMEN_COMPONENTS, SAFETY_DIMENSIONS, SAFETY_GATES, safetyRegimens, unreadFactsFor,
 } from "./patient-safety";
 import { interventionDrugs, STRATEGY_COMPONENTS } from "./intervention";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
-import { compareOptionsForBoard, tumorBoard, validateTrajectory } from "./tumor-board";
+import { compareOptionsForBoard, rechallengeWarnings, tumorBoard, validateTrajectory } from "./tumor-board";
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
 const g = argumentGraph();
@@ -899,5 +899,124 @@ describe("interaction table, hepatitis B, plasma reflex and strategies (Wave 15A
     // The measured plasmaDriver atom still withdraws only the driver dimensions.
     const crc = find("mcrc-panitumumab").patient;
     expect(assayResolvedPatient(crc, { plasmaDriver: "negative", tissueDriver: "untested" }).patient.rasStatus).toEqual(["wild-type"]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Wave 16A: reproductive gates on the board, hidden chemotherapy backbones, and pemetrexed below its renal floor
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** The one model and option of an option id, with a patient in the option's first branch. */
+function boardFixture(id: string, extra: Record<string, unknown> = {}) {
+  const m = decisionModels.find(x => x.options.some(o => o.id === id));
+  if (!m) throw new Error(`no option ${id}`);
+  const o = m.options.find(x => x.id === id)!;
+  const patient = P({ ...optionSituations(o)[0], ...extra });
+  return { m, o, patient, board: compareOptionsForBoard(g, m, patient, o.requiresPrior.length ? { priorDrugs: o.requiresPrior } : {}) };
+}
+const boardRow = (f: ReturnType<typeof boardFixture>) => f.board.options.find(x => x.id === f.o.id)!;
+
+describe("Wave 16A: pregnancy and CYP2D6 reach the board", () => {
+  it("holds lenalidomide as contraindicated in pregnancy and tamoxifen on hold, and says nothing when not pregnant", () => {
+    const len = boardFixture("mm-d-rd", { pregnancyStatus: ["pregnant"] });
+    const c = len.board.contraindicated.find(x => x.option === "mm-d-rd")!;
+    expect(c.severity).toBe("contraindicated");
+    expect(c.reasons.map(r => r.gate)).toContain("pregnancy-contraindicated");
+    expect(c.reasons.find(r => r.gate === "pregnancy-contraindicated")!.drugs).toContain("lenalidomide");
+    const tam = boardFixture("bsurv-tamoxifen", { pregnancyStatus: ["pregnant"] });
+    expect(tam.board.contraindicated.find(x => x.option === "bsurv-tamoxifen")).toMatchObject({ severity: "hold" });
+    expect(boardRow(tam).safety.map(a => a.gate)).toContain("pregnancy-fetal-harm");
+    for (const id of ["mm-d-rd", "bsurv-tamoxifen"]) {
+      const f = boardFixture(id, { pregnancyStatus: ["not-pregnant"] });
+      expect(boardRow(f).safety.filter(a => a.dimension === "pregnancyStatus"), id).toEqual([]);
+      // Pregnancy is board-only: the evidence's own eligibility does not move.
+      expect(evaluateDecision(g, f.m, f.patient).find(e => e.id === id)!.eligibility, id)
+        .toBe(evaluateDecision(g, f.m, P({ ...f.patient, pregnancyStatus: ["pregnant"] })).find(e => e.id === id)!.eligibility);
+    }
+  });
+
+  it("warns, never holds, for tamoxifen with a strong or moderate CYP2D6 inhibitor, and is silent for a weak one", () => {
+    for (const v of ["strong-inhibitor", "moderate-inhibitor"]) {
+      const f = boardFixture("bsurv-tamoxifen", { cyp2d6Comedication: [v] });
+      const a = boardRow(f).safety.find(x => x.gate === "cyp2d6-tamoxifen");
+      expect(a, v).toMatchObject({ severity: "warning", dimension: "cyp2d6Comedication", drugs: ["tamoxifen"] });
+      expect(a!.basis).toMatch(/CPIC/);
+      expect(f.board.contraindicated.map(x => x.option)).not.toContain("bsurv-tamoxifen");
+    }
+    expect(boardRow(boardFixture("bsurv-tamoxifen", { cyp2d6Comedication: ["weak-inhibitor"] })).safety).toEqual([]);
+  });
+
+  it("prompts a fertility discussion before gonadotoxic lymphoma treatment, and not when fertility does not apply", () => {
+    for (const id of ["dlbcl-r-chop", "chl-abvd"]) {
+      const prompt = boardRow(boardFixture(id)).counselling;
+      expect(prompt, id).toHaveLength(1);
+      expect(prompt[0].detail).toMatch(/fertility preservation/);
+      expect(prompt[0].sources[0].url).toMatch(/nice\.org\.uk\/guidance\/ng257/);
+      expect(boardRow(boardFixture(id, { fertilityGoal: ["not-applicable"] })).counselling, id).toEqual([]);
+    }
+  });
+});
+
+describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
+  const declared = decisionModels.flatMap(m => m.options.filter(o => o.coAdministered).map(o => ({ m, o })));
+
+  it("declares the backbones of the options whose drug list omitted the trial's chemotherapy, as corpus drugs", () => {
+    expect(declared.map(x => x.o.id).sort()).toEqual([
+      "fl-obinutuzumab-chemo", "fl-rituximab-chemo", "mcl-triangle-ibrutinib-no-transplant", "mcl-triangle-ibrutinib-transplant",
+      "mcl-triangle-transplant-control", "mtnbc-pembro-chemo", "oes-tisle", "opt-nsclc-durvalumab", "opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab",
+      "ovrec-bevacizumab-with-chemotherapy", "ovrec-bevacizumab-with-platinum", "siii-early",
+    ]);
+    const corpus = graph();
+    const unknown = declared.flatMap(({ o }) => o.coAdministered!.flat().filter(d => corpus.get(d)?.kind !== "drug").map(d => `${o.id}: ${d}`));
+    expect(unknown).toEqual([]);
+  });
+
+  it("reads one regimen per backbone for the gates, and leaves optionDrugs and rechallenge to the option's own drugs", () => {
+    const { o, m } = declared.find(x => x.o.id === "mtnbc-pembro-chemo")!;
+    expect(optionDrugs(o)).toEqual(["pembrolizumab"]);
+    expect(safetyRegimens(o)).toEqual([["pembrolizumab", "nab-paclitaxel"], ["pembrolizumab", "paclitaxel"], ["pembrolizumab", "gemcitabine", "carboplatin"]]);
+    for (const x of decisionModels.flatMap(mm => mm.options.filter(oo => !oo.coAdministered))) expect(safetyRegimens(x)).toEqual([optionDrugs(x)]);
+    const { coAdministered: _backbone, ...bare } = o;
+    expect(rechallengeWarnings(g, m, o, ["paclitaxel", "carboplatin"])).toEqual(rechallengeWarnings(g, m, bare, ["paclitaxel", "carboplatin"]));
+  });
+
+  it("raises a backbone finding as a warning that names the backbones, never an exclusion", () => {
+    const neuro = boardFixture("mtnbc-pembro-chemo", { baselineNeuropathy: ["grade-2-or-higher"] });
+    const a = boardRow(neuro).safety.find(x => x.gate === "neuropathy")!;
+    expect(a).toMatchObject({ severity: "warning", drugs: ["nab-paclitaxel", "paclitaxel"] });
+    expect(a.detail).toMatch(/drug list does not name/);
+    expect(a.detail).toMatch(/also allowed gemcitabine with carboplatin/);
+    const renal = boardRow(boardFixture("opt-nsclc-nivolumab", { renalFunction: ["crcl-under-30"] })).safety;
+    expect(renal.find(x => x.gate === "cisplatin-renal")).toMatchObject({ severity: "warning", drugs: ["cisplatin"] });
+    expect(renal.find(x => x.gate === "pemetrexed-renal")).toMatchObject({ severity: "warning", drugs: ["pemetrexed"] });
+    expect(renal.find(x => x.gate === "cisplatin-renal")!.detail).toMatch(/would be contraindicated/);
+    // Whatever the patient states, an alert that acts only through the backbone is a warning and excludes nothing.
+    for (const { o } of declared) {
+      for (const extra of [{ treatmentFitness: ["not-fit"] }, { renalFunction: ["crcl-under-30"] }, { hbvStatus: ["hbsag-positive"] }]) {
+        const f = boardFixture(o.id, extra);
+        for (const a of boardRow(f).safety.filter(x => !x.drugs.some(d => optionDrugs(o).includes(d)))) expect(a.severity, `${o.id} ${a.gate}`).toBe("warning");
+      }
+    }
+  });
+
+  it("changes nothing for an option whose own drugs already trip a gate", () => {
+    // Obinutuzumab is in the option's own drugs: the anti-CD20 hepatitis B hold is unchanged by the backbone.
+    const f = boardFixture("fl-obinutuzumab-chemo", { hbvStatus: ["hbsag-positive"] });
+    expect(f.board.contraindicated.find(x => x.option === "fl-obinutuzumab-chemo")?.severity).toBe("hold");
+  });
+});
+
+describe("Wave 16A: pemetrexed below the label's renal floor", () => {
+  it("holds pemetrexed below 30 mL/min, warns from 30 to 59, and is silent at 60 or more", () => {
+    const gate = SAFETY_GATES.find(x => x.id === "pemetrexed-renal")!;
+    expect(gate.basis).toMatch(/less than 45 mL\/min/);
+    expect(gate.match(["pemetrexed", "carboplatin"], { cancer: "nsclc", values: ["crcl-under-30"] })).toMatchObject({ severity: "hold", drugs: ["pemetrexed"] });
+    expect(gate.match(["pemetrexed", "carboplatin"], { cancer: "nsclc", values: ["crcl-30-to-59"] })).toMatchObject({ severity: "warning" });
+    expect(gate.match(["carboplatin", "paclitaxel"], { cancer: "nsclc", values: ["crcl-under-30"] })).toBeUndefined();
+    const own = decisionModels.flatMap(m => m.options.filter(o => optionDrugs(o).includes("pemetrexed") && !readDimensions(m, g.cancerParents).has("renalFunction")).map(o => o.id));
+    expect(own.length).toBeGreaterThan(0);
+    const f = boardFixture(own[0], { renalFunction: ["crcl-under-30"] });
+    expect(boardRow(f).safety.find(x => x.gate === "pemetrexed-renal")?.severity).toBe("hold");
+    expect(boardRow(boardFixture(own[0], { renalFunction: ["crcl-60-or-higher"] })).safety.filter(x => x.gate === "pemetrexed-renal")).toEqual([]);
   });
 });

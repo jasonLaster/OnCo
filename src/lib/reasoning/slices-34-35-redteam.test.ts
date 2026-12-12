@@ -177,13 +177,17 @@ describe("Wave 12D: the regulatory layer", () => {
     }
   });
 
-  it("reads the label dates from DailyMed and leaves the EU pages undated", () => {
+  it("checks DailyMed label dates and the specific EU authorisation or variation dates", () => {
     expect(tool("fda-tevimbra-label-2026-09-01").effectiveDate).toBe("2026-09-01");
     expect(tool("fda-venclexta-label-2026-05-20").effectiveDate).toBe("2026-05-20");
     expect(tool("fda-calquence-label-2026-02-19").effectiveDate).toBe("2026-02-19");
     expect(tool("fda-brukinsa-label-2026-09-04").effectiveDate).toBe("2026-09-04");
     expect(tool("fda-imbruvica-label-2025-10-21").effectiveDate).toBe("2025-10-21");
-    for (const id of ["ema-tevimbra-epar", "ema-venclyxto-epar", "ema-calquence-epar", "ema-brukinsa-epar", "ema-imbruvica-epar"]) expect(tool(id).effectiveDate, id).toBeUndefined();
+    expect(tool("ema-tevimbra-epar").effectiveDate).toBe("2024-11-25");
+    expect(tool("ema-venclyxto-epar").effectiveDate).toBe("2020-03-09");
+    expect(tool("ema-calquence-epar").effectiveDate).toBe("2020-11-05");
+    expect(tool("ema-imbruvica-epar").effectiveDate).toBe("2022-08-02");
+    expect(tool("ema-brukinsa-epar").effectiveDate).toBeUndefined();
   });
 
   it("notes that TA1119 replaced TA663 without inventing a supersession chain", () => {

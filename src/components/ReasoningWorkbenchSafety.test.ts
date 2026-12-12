@@ -4,12 +4,13 @@ import { optionSituations } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
   ANTHRACYCLINES, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
-  unreadFactsFor,
+  safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
-  DRUG_LISTS_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, safetyAlertsLite, safetyTogglesFor, type SafetyOptionLite,
+  DRUG_LISTS_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, safetyAlertsLite, safetyRegimensLite, safetyTogglesFor,
+  type SafetyOptionLite,
 } from "./ReasoningWorkbenchSafety";
 
 /**
@@ -22,7 +23,10 @@ const g = argumentGraph();
 const parents = g.cancerParents;
 const sorted = (xs: readonly string[]) => [...xs].sort();
 const liteOptions = (m: (typeof decisionModels)[number]): SafetyOptionLite[] =>
-  m.options.map((o) => ({ id: o.id, intervention: o.intervention.map(interventionKey), branches: optionSituations(o) as unknown as Record<string, unknown>[] }));
+  m.options.map((o) => ({
+    id: o.id, intervention: o.intervention.map(interventionKey), branches: optionSituations(o) as unknown as Record<string, unknown>[],
+    ...(o.coAdministered ? { coAdministered: o.coAdministered } : {}),
+  }));
 const GATES = new Set(SAFETY_GATES_LITE.map((x) => x.id));
 
 describe("reasoning workbench: the safety toggles mirror the engine", () => {
@@ -51,6 +55,12 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
 
   it("reads an option's drugs as the engine does", () => {
     for (const m of decisionModels) for (const o of m.options) expect(sorted(optionDrugsLite(o.intervention.map(interventionKey))), o.id).toEqual(sorted(optionDrugs(o)));
+    // The backbones the gates read with them (`coAdministered`), one regimen per backbone.
+    for (const m of decisionModels) {
+      for (const o of m.options) {
+        expect(safetyRegimensLite({ intervention: o.intervention.map(interventionKey), coAdministered: o.coAdministered }).map(sorted), o.id).toEqual(safetyRegimens(o).map(sorted));
+      }
+    }
   });
 
   it("raises the alerts contraindicationAlertsFor raises, on every model, for every value of every toggle", () => {
@@ -78,7 +88,7 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
       shown += toggles.length;
       for (const t of SAFETY_TOGGLES) {
         const acting = SAFETY_GATES.filter((x) => x.dimension === t.dimension);
-        const gives = m.options.some((o) => acting.some((x) => x.match(optionDrugs(o))));
+        const gives = m.options.some((o) => safetyRegimens(o).some((drugs) => acting.some((x) => x.match(drugs))));
         const patient = { ...m.situation, [t.dimension]: [t.values[t.values.length - 1].value] } as Situation;
         const unread = unreadFactsFor(m, patient, parents).map((f) => f.dimension as string);
         expect(unreadDimensionsLite(options.map((o) => o.branches as never), m.situation as never, patient as never, parents), `${m.id} ${t.dimension}`).toEqual(unread);

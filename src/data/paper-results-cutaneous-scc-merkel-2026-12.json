@@ -1,0 +1,1690 @@
+{
+  "40454639": [
+    {
+      "id": "csccm-cpost-dfs",
+      "cohort": "csccm-cpost-itt",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 24,
+        "unit": "months"
+      },
+      "measure": "hazard-ratio",
+      "estimate": 0.32,
+      "group": "Cemiplimab",
+      "referenceGroup": "Placebo",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 0.51
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Cemiplimab was superior to placebo with respect to disease-free survival (24 vs. 65 events; hazard ratio for disease recurrence or death, 0.32; 95% confidence interval [CI], 0.20 to 0.51; P<0.001).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    },
+    {
+      "id": "csccm-cpost-dfs-24m",
+      "cohort": "csccm-cpost-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 24,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "percent": 87.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.3,
+            "upper": 91.6
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 64.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55.9,
+            "upper": 71.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The estimated 24-month disease-free survival was 87.1% (95% CI, 80.3 to 91.6) with cemiplimab and 64.1% (95% CI, 55.9 to 71.1) with placebo.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    },
+    {
+      "id": "csccm-cpost-locoregional",
+      "cohort": "csccm-cpost-itt",
+      "kind": "relative-effect",
+      "endpoint": "Locoregional recurrence",
+      "endpointType": "clinical",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 24,
+        "unit": "months"
+      },
+      "measure": "hazard-ratio",
+      "estimate": 0.2,
+      "group": "Cemiplimab",
+      "referenceGroup": "Placebo",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.09,
+        "upper": 0.4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Cemiplimab led to lower risks of locoregional recurrence (9 events, vs. 40 with placebo; hazard ratio, 0.20; 95% CI, 0.09 to 0.40) and distant recurrence (10 vs. 26 events; hazard ratio, 0.35; 95% CI, 0.17 to 0.72).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    },
+    {
+      "id": "csccm-cpost-distant",
+      "cohort": "csccm-cpost-itt",
+      "kind": "relative-effect",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 24,
+        "unit": "months"
+      },
+      "measure": "hazard-ratio",
+      "estimate": 0.35,
+      "group": "Cemiplimab",
+      "referenceGroup": "Placebo",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 0.72
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Cemiplimab led to lower risks of locoregional recurrence (9 events, vs. 40 with placebo; hazard ratio, 0.20; 95% CI, 0.09 to 0.40) and distant recurrence (10 vs. 26 events; hazard ratio, 0.35; 95% CI, 0.17 to 0.72).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    },
+    {
+      "id": "csccm-cpost-ae",
+      "cohort": "csccm-cpost-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "assessment": "adverse events",
+      "analysis": "secondary",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "percent": 23.9
+        },
+        {
+          "group": "Placebo",
+          "percent": 14.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grade 3 or higher occurred in 23.9% of the patients who received cemiplimab and in 14.2% of those who received placebo; discontinuation due to adverse events occurred in 9.8% and 1.5%, respectively.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    },
+    {
+      "id": "csccm-cpost-stop",
+      "cohort": "csccm-cpost-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "population": "High-risk cutaneous squamous cell carcinoma after surgical resection and postoperative radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "percent": 9.8
+        },
+        {
+          "group": "Placebo",
+          "percent": 1.5
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grade 3 or higher occurred in 23.9% of the patients who received cemiplimab and in 14.2% of those who received placebo; discontinuation due to adverse events occurred in 9.8% and 1.5%, respectively.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+      },
+      "context": {
+        "text": "A total of 415 patients were assigned to cemiplimab (209) or placebo (206). The median follow-up was 24 months."
+      }
+    }
+  ],
+  "29863979": [
+    {
+      "id": "csccm-emp-mets-orr",
+      "cohort": "csccm-emp-mets",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Metastatic cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "independent central review",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "numerator": 28,
+          "denominator": 59,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34,
+            "upper": 61
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the metastatic-disease cohort of the phase 2 study, a response was observed in 28 of 59 patients (47%; 95% CI, 34 to 61). The median follow-up was 7.9 months in the metastatic-disease cohort of the phase 2 study.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29863979/"
+      }
+    }
+  ],
+  "31952975": [
+    {
+      "id": "csccm-emp-la-orr",
+      "cohort": "csccm-emp-la",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Locally advanced cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "independent central review",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 9.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "numerator": 34,
+          "denominator": 78,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 55
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "An objective response was observed in 34 (44%; 95% CI 32-55) of 78 patients. The best overall response was ten (13%) patients with a complete response and 24 (31%) with a partial response.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31952975/"
+      },
+      "context": {
+        "text": "The median duration of study follow-up was 9·3 months (IQR 5·1-15·7) at the time of data cutoff."
+      }
+    },
+    {
+      "id": "csccm-emp-la-ae",
+      "cohort": "csccm-emp-la",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Locally advanced cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "numerator": 34,
+          "denominator": 78
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 treatment-emergent adverse events occurred in 34 (44%) of 78 patients; the most common were hypertension in six (8%) patients and pneumonia in four (5%). Serious treatment-emergent adverse events occurred in 23 (29%) of 78 patients. One treatment-related death was reported that occurred after onset of aspiration pneumonia.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31952975/"
+      }
+    }
+  ],
+  "39245360": [
+    {
+      "id": "csccm-emp-final-orr",
+      "cohort": "csccm-emp-advanced",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Metastatic or locally advanced cutaneous squamous cell carcinoma, treatment groups one to three",
+      "groupBasis": "single-group",
+      "assessment": "final analysis",
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "percent": 47.2
+        }
+      ],
+      "nAnalysed": 193,
+      "source": {
+        "section": "abstract",
+        "text": "At 42.5 months, ORR for groups 1-3 (n = 193) was 47.2%, estimated 12-month DOR was 88.3%, and median PFS was 26.0 months.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39245360/"
+      }
+    },
+    {
+      "id": "csccm-emp-final-sae",
+      "cohort": "csccm-emp-advanced",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-emergent adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "population": "Metastatic or locally advanced cutaneous squamous cell carcinoma, treatment groups one to three",
+      "groupBasis": "single-group",
+      "assessment": "final analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "percent": 31.1
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Serious treatment-emergent adverse event rates (grade ≥3) were groups 1-3: 31.1%",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39245360/"
+      },
+      "context": {
+        "text": "At 42.5 months, ORR for groups 1-3 (n = 193)"
+      }
+    }
+  ],
+  "32673170": [
+    {
+      "id": "csccm-kn629-rm-orr-interim",
+      "cohort": "csccm-kn629-rm",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Recurrent or metastatic cutaneous squamous cell carcinoma not amenable to surgery or radiation",
+      "groupBasis": "single-group",
+      "assessment": "first interim analysis",
+      "analysis": "interim",
+      "followUp": {
+        "statistic": "median",
+        "value": 11.4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 34.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.3,
+            "upper": 44.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Objective response rate was 34.3% (95% CI, 25.3% to 44.2%; 4 complete responses, 32 partial responses)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32673170/"
+      },
+      "context": {
+        "text": "At data cutoff (April 8, 2019), median follow-up of 105 enrolled patients in the R/M cohort was 11.4 months (range, 0.4 to 16.3 months)."
+      }
+    },
+    {
+      "id": "csccm-kn629-rm-pfs",
+      "cohort": "csccm-kn629-rm",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Recurrent or metastatic cutaneous squamous cell carcinoma not amenable to surgery or radiation",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "analysis": "interim",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 11.4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 6.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.1,
+            "upper": 8.5
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 6.9 months (95% CI, 3.1 months to 8.5 months).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32673170/"
+      },
+      "context": {
+        "text": "At data cutoff (April 8, 2019), median follow-up of 105 enrolled patients in the R/M cohort was 11.4 months (range, 0.4 to 16.3 months)."
+      }
+    }
+  ],
+  "34293460": [
+    {
+      "id": "csccm-kn629-la-orr",
+      "cohort": "csccm-kn629-la",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Locally advanced cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "blinded independent central review",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 50.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.1,
+            "upper": 63.9
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the LA cohort, ORR was 50.0% [95% confidence interval (CI), 36.1% to 63.9%], including 16.7% of patients with a CR and 33.3% with a PR.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34293460/"
+      },
+      "context": {
+        "text": "Between 29 November 2017 and 25 September 2019, 159 patients were enrolled and treated with pembrolizumab (LA cohort, n = 54; R/M cohort, n = 105). The median time from the first dose to data cut-off date (29 July 2020) was 14.9 [interquartile range (IQR), 12.6-17.2] months for the LA cohort and 27.2 (IQR, 25.6-29.2) months for the R/M cohort."
+      }
+    },
+    {
+      "id": "csccm-kn629-rm-orr",
+      "cohort": "csccm-kn629-rm",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Recurrent or metastatic cutaneous squamous cell carcinoma not amenable to surgery or radiation",
+      "groupBasis": "single-group",
+      "assessment": "blinded independent central review",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 27.2,
+        "unit": "months"
+      },
+      "supersedes": "csccm-kn629-rm-orr-interim",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 35.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.2,
+            "upper": 45.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the R/M cohort, ORR was 35.2% (95% CI, 26.2% to 45.2%), including 10.5% of patients with a CR and 24.8% with a PR.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34293460/"
+      },
+      "context": {
+        "text": "Between 29 November 2017 and 25 September 2019, 159 patients were enrolled and treated with pembrolizumab (LA cohort, n = 54; R/M cohort, n = 105). The median time from the first dose to data cut-off date (29 July 2020) was 14.9 [interquartile range (IQR), 12.6-17.2] months for the LA cohort and 27.2 (IQR, 25.6-29.2) months for the R/M cohort."
+      }
+    },
+    {
+      "id": "csccm-kn629-ae",
+      "cohort": "csccm-kn629-all",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 5 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Locally advanced or recurrent or metastatic cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "data cutoff",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 11.9
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-5 treatment-related adverse events occurred in 11.9% of patients.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34293460/"
+      },
+      "context": {
+        "text": "Between 29 November 2017 and 25 September 2019, 159 patients were enrolled and treated with pembrolizumab (LA cohort, n = 54; R/M cohort, n = 105). The median time from the first dose to data cut-off date (29 July 2020) was 14.9 [interquartile range (IQR), 12.6-17.2] months for the LA cohort and 27.2 (IQR, 25.6-29.2) months for the R/M cohort."
+      }
+    }
+  ],
+  "36094839": [
+    {
+      "id": "csccm-neo-pcr",
+      "cohort": "csccm-neo",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "surgery",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "numerator": 40,
+          "denominator": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39,
+            "upper": 62
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "On independent review, a pathological complete response was observed in 40 patients (51%; 95% confidence interval [CI], 39 to 62)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36094839/"
+      },
+      "context": {
+        "text": "A total of 79 patients were enrolled and received neoadjuvant cemiplimab."
+      }
+    },
+    {
+      "id": "csccm-neo-mpr",
+      "cohort": "csccm-neo",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological major response",
+      "endpointType": "surrogate",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "surgery",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "numerator": 10,
+          "denominator": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 22
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "a pathological major response in 10 patients (13%; 95% CI, 6 to 22).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36094839/"
+      },
+      "context": {
+        "text": "A total of 79 patients were enrolled and received neoadjuvant cemiplimab."
+      }
+    },
+    {
+      "id": "csccm-neo-orr",
+      "cohort": "csccm-neo",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response on imaging",
+      "endpointType": "surrogate",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "before surgery",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "numerator": 54,
+          "denominator": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 57,
+            "upper": 78
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "An objective response on imaging was observed in 54 patients (68%; 95% CI, 57 to 78).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36094839/"
+      },
+      "context": {
+        "text": "A total of 79 patients were enrolled and received neoadjuvant cemiplimab."
+      }
+    },
+    {
+      "id": "csccm-neo-ae",
+      "cohort": "csccm-neo",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "study period",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "numerator": 14,
+          "denominator": 79
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or higher adverse events that occurred during the study period were observed in 14 patients (18%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36094839/"
+      },
+      "context": {
+        "text": "A total of 79 patients were enrolled and received neoadjuvant cemiplimab."
+      }
+    }
+  ],
+  "37875144": [
+    {
+      "id": "csccm-neo-efs-12m",
+      "cohort": "csccm-neo",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "percent": 89,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79,
+            "upper": 94
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "11 (14%) of 79 patients had event-free survival events, with an estimated 12-month event-free survival of 89% (95% CI 79-94) for all patients.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37875144/"
+      },
+      "context": {
+        "text": "As of data cutoff (Dec 1, 2022), median follow-up was 18·7 months (IQR 15·6-22·1) for all 79 patients."
+      }
+    },
+    {
+      "id": "csccm-neo-os-12m",
+      "cohort": "csccm-neo",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "percent": 92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 83,
+            "upper": 96
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Nine (11%) of 79 patients died, with an estimated 12-month overall survival for all patients of 92% (95% CI 83-96).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37875144/"
+      }
+    }
+  ],
+  "42921711": [
+    {
+      "id": "csccm-neo-efs-54m",
+      "cohort": "csccm-neo",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 54,
+        "unit": "months"
+      },
+      "supersedes": "csccm-neo-efs-12m",
+      "landmark": {
+        "value": 54,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "percent": 76.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall estimated 54-month EFS was 76.2% (81.5% in patients with pCR, 88.9% in patients with major pathologic response, 100% in patients with partial pathologic response, and 45.7% in nonresponders/not-evaluable patients).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42921711/"
+      },
+      "context": {
+        "text": "In this study, we report final EFS and overall survival (OS) at a median follow-up of 54 months."
+      }
+    },
+    {
+      "id": "csccm-neo-os-54m",
+      "cohort": "csccm-neo",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Resectable stage II, III or IV (M0) cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 54,
+        "unit": "months"
+      },
+      "supersedes": "csccm-neo-os-12m",
+      "landmark": {
+        "value": 54,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant cemiplimab",
+          "percent": 79.4
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall estimated 54-month OS was 79.4%.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42921711/"
+      },
+      "context": {
+        "text": "In this study, we report final EFS and overall survival (OS) at a median follow-up of 54 months."
+      }
+    }
+  ],
+  "40545616": [
+    {
+      "id": "csccm-sot-rejection",
+      "cohort": "csccm-sot",
+      "kind": "landmark-rate",
+      "endpoint": "Acute allograft rejection",
+      "endpointType": "safety",
+      "population": "Solid organ transplant recipients with advanced cancers of any type given immune checkpoint inhibitors",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Immune checkpoint inhibitor",
+          "percent": 36.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.7,
+            "upper": 41.7
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Acute rejection occurred in 36.2% (95% CI, 30.7%-41.7%) at 1 year, and 18.4% (95% CI, 13.7%-23.1%) experienced graft loss at 1 year.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40545616/"
+      },
+      "context": {
+        "text": "Of 140 studies, 128 studies involving 343 SOTRs treated with ICI were included. Most participants were male (76.9%), kidney transplant recipients (70.9%), with a median (IQR) age of 63 years (14-88 years), and treated with programmed cell death protein-1 inhibitors (72.9%)."
+      }
+    },
+    {
+      "id": "csccm-sot-graft-loss",
+      "cohort": "csccm-sot",
+      "kind": "landmark-rate",
+      "endpoint": "Graft loss",
+      "endpointType": "safety",
+      "population": "Solid organ transplant recipients with advanced cancers of any type given immune checkpoint inhibitors",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Immune checkpoint inhibitor",
+          "percent": 18.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.7,
+            "upper": 23.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Acute rejection occurred in 36.2% (95% CI, 30.7%-41.7%) at 1 year, and 18.4% (95% CI, 13.7%-23.1%) experienced graft loss at 1 year.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40545616/"
+      },
+      "context": {
+        "text": "Of 140 studies, 128 studies involving 343 SOTRs treated with ICI were included. Most participants were male (76.9%), kidney transplant recipients (70.9%), with a median (IQR) age of 63 years (14-88 years), and treated with programmed cell death protein-1 inhibitors (72.9%)."
+      }
+    },
+    {
+      "id": "csccm-sot-cscc-orr",
+      "cohort": "csccm-sot-cscc",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Solid organ transplant recipients with cutaneous squamous cell carcinoma given immune checkpoint inhibitors",
+      "groupBasis": "single-group",
+      "assessment": "one year",
+      "groups": [
+        {
+          "group": "Immune checkpoint inhibitor",
+          "percent": 61.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45.5,
+            "upper": 76.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Objective response at 1 year was 31.6% (95% CI, 25.0%-37.7%), with a higher response observed in patients with cutaneous squamous cell carcinoma (cSCC) (61.0% [95% CI, 45.5%-76.4%]) than melanoma (48.5% [95% CI, 26.8%-70.3%]), and other solid organ cancers (26.9% [95% CI, 14.5%-39.3%]).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40545616/"
+      }
+    }
+  ],
+  "38252908": [
+    {
+      "id": "csccm-ktr-orr",
+      "cohort": "csccm-ktr",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Kidney transplant recipients with advanced cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "response every 8 weeks",
+      "groups": [
+        {
+          "group": "Cemiplimab with mTOR inhibitor and corticosteroids",
+          "numerator": 5,
+          "denominator": 11,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 22,
+            "upper": 73
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "A response to cemiplimab was observed in five of 11 evaluable patients (46%; 90% CI, 22 to 73), including two with durable responses beyond a year.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38252908/"
+      },
+      "context": {
+        "text": "Twelve patients were treated. No kidney rejection or loss was observed."
+      }
+    },
+    {
+      "id": "csccm-ktr-ae",
+      "cohort": "csccm-ktr",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events of grade 3 or greater",
+      "endpointType": "safety",
+      "population": "Kidney transplant recipients with advanced cutaneous squamous cell carcinoma",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab with mTOR inhibitor and corticosteroids",
+          "numerator": 5,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related grade 3 or greater adverse events occurred in five patients (42%), including diarrhea, infection, and metabolic disturbances.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38252908/"
+      },
+      "context": {
+        "text": "Twelve patients were treated. No kidney rejection or loss was observed."
+      }
+    }
+  ],
+  "27592805": [
+    {
+      "id": "csccm-jav-a-orr",
+      "cohort": "csccm-jav-a",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Stage IV Merkel cell carcinoma that had progressed after cytotoxic chemotherapy",
+      "groupBasis": "single-group",
+      "assessment": "independent review committee",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 28,
+          "denominator": 88,
+          "confidenceInterval": {
+            "levelPercent": 95.9,
+            "lower": 21.9,
+            "upper": 43.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The proportion of patients who achieved an objective response was 28 (31·8% [95·9% CI 21·9-43·1]) of 88 patients, including eight complete responses and 20 partial responses.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27592805/"
+      },
+      "context": {
+        "text": "Between July 25, 2014, and Sept 3, 2015, 88 patients were enrolled and received at least one dose of avelumab. Patients were followed up for a median of 10·4 months (IQR 8·6-13·1)."
+      }
+    },
+    {
+      "id": "csccm-jav-a-ae",
+      "cohort": "csccm-jav-a",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Stage IV Merkel cell carcinoma that had progressed after cytotoxic chemotherapy",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 4,
+          "denominator": 88
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Five grade 3 treatment-related adverse events occurred in four (5%) patients: lymphopenia in two patients, blood creatine phosphokinase increase in one patient, aminotransferase increase in one patient, and blood cholesterol increase in one patient; there were no treatment-related grade 4 adverse events or treatment-related deaths.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27592805/"
+      },
+      "context": {
+        "text": "Between July 25, 2014, and Sept 3, 2015, 88 patients were enrolled and received at least one dose of avelumab. Patients were followed up for a median of 10·4 months (IQR 8·6-13·1)."
+      }
+    }
+  ],
+  "34715570": [
+    {
+      "id": "csccm-jav-a-os",
+      "cohort": "csccm-jav-a",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Stage IV Merkel cell carcinoma that had progressed after cytotoxic chemotherapy",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 65.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "n": 88,
+          "median": 12.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.5,
+            "upper": 17.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 12.6 months [95% confidence interval (CI) 7.5-17.1 months], with a 5-year OS rate of 26% (95% CI 17% to 36%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34715570/"
+      },
+      "context": {
+        "text": "In total, 88 patients were treated with avelumab. At data cut-off (25 September 2020), median follow-up was 65.1 months (range 60.8-74.1 months)."
+      }
+    },
+    {
+      "id": "csccm-jav-a-os-5y",
+      "cohort": "csccm-jav-a",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Stage IV Merkel cell carcinoma that had progressed after cytotoxic chemotherapy",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 65.1,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 26,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17,
+            "upper": 36
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 12.6 months [95% confidence interval (CI) 7.5-17.1 months], with a 5-year OS rate of 26% (95% CI 17% to 36%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34715570/"
+      },
+      "context": {
+        "text": "In total, 88 patients were treated with avelumab. At data cut-off (25 September 2020), median follow-up was 65.1 months (range 60.8-74.1 months)."
+      }
+    }
+  ],
+  "34301810": [
+    {
+      "id": "csccm-jav-b-orr",
+      "cohort": "csccm-jav-b",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "assessment": "independent review",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.2,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 39.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.7,
+            "upper": 49.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The objective response rate was 39.7% (95% CI: 30.7% to 49.2%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34301810/"
+      },
+      "context": {
+        "text": "In 116 patients treated with avelumab, median follow-up was 21.2 months (range: 14.9-36.6)."
+      }
+    },
+    {
+      "id": "csccm-jav-b-drr",
+      "cohort": "csccm-jav-b",
+      "kind": "observed-proportion",
+      "endpoint": "Durable response lasting at least six months",
+      "endpointType": "surrogate",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "assessment": "independent review",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.2,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 35,
+          "denominator": 116,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.0,
+            "upper": 39.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Thirty-five patients had a response lasting ≥6 months, giving a durable response rate of 30.2% (95% CI: 22.0% to 39.4%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34301810/"
+      },
+      "context": {
+        "text": "In 116 patients treated with avelumab, median follow-up was 21.2 months (range: 14.9-36.6)."
+      }
+    },
+    {
+      "id": "csccm-jav-b-pfs",
+      "cohort": "csccm-jav-b",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.2,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "median": 4.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 6.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 4.1 months (95% CI: 1.4 to 6.1) and median OS was 20.3 months (95% CI: 12.4 to not estimable).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34301810/"
+      },
+      "context": {
+        "text": "In 116 patients treated with avelumab, median follow-up was 21.2 months (range: 14.9-36.6)."
+      }
+    },
+    {
+      "id": "csccm-jav-b-ae",
+      "cohort": "csccm-jav-b",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 21,
+          "denominator": 116
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events (any grade) occurred in 94 (81.0%) patients, including grade 3/4 events in 21 (18.1%) patients; no treatment-related deaths occurred.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34301810/"
+      },
+      "context": {
+        "text": "In 116 patients treated with avelumab, median follow-up was 21.2 months (range: 14.9-36.6)."
+      }
+    }
+  ],
+  "38744102": [
+    {
+      "id": "csccm-jav-b-os",
+      "cohort": "csccm-jav-b",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 54.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "n": 116,
+          "median": 20.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.4,
+            "upper": 42.0
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The median OS was 20.3 months [95% confidence interval (CI) 12.4-42.0 months], with a 4-year OS rate of 38% (95% CI 29% to 47%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38744102/"
+      },
+      "context": {
+        "text": "In total, 116 patients received first-line avelumab. At the data cutoff (2 February 2022), the median follow-up was 54.3 months (range 48.0-69.7 months)."
+      }
+    },
+    {
+      "id": "csccm-jav-b-os-4y",
+      "cohort": "csccm-jav-b",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Metastatic Merkel cell carcinoma with no prior systemic treatment",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 54.3,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29,
+            "upper": 47
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The median OS was 20.3 months [95% confidence interval (CI) 12.4-42.0 months], with a 4-year OS rate of 38% (95% CI 29% to 47%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38744102/"
+      },
+      "context": {
+        "text": "In total, 116 patients received first-line avelumab. At the data cutoff (2 February 2022), the median follow-up was 54.3 months (range 48.0-69.7 months)."
+      }
+    }
+  ],
+  "30726175": [
+    {
+      "id": "csccm-kn17-ae",
+      "cohort": "csccm-kn17",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or greater treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Advanced Merkel cell carcinoma with no previous systemic therapy",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 14,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or greater treatment-related adverse events occurred in 14 (28%) of 50 patients and led to treatment discontinuation in seven (14%) of 50 patients, including one treatment-related death.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30726175/"
+      }
+    }
+  ],
+  "33879601": [
+    {
+      "id": "csccm-kn17-orr",
+      "cohort": "csccm-kn17",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Advanced Merkel cell carcinoma with no previous systemic therapy",
+      "groupBasis": "single-group",
+      "assessment": "three-year follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 31.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 58,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.2,
+            "upper": 71.8
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall response rate to pembrolizumab was 58% (complete response 30%+partial response 28%; 95% CI 43.2 to 71.8).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33879601/"
+      },
+      "context": {
+        "text": "In this multicenter phase II trial, 50 patients with advanced unresectable MCC received pembrolizumab 2 mg/kg every 3 weeks for ≤2 years. Patients were followed for a median of 31.8 months."
+      }
+    },
+    {
+      "id": "csccm-kn17-pfs",
+      "cohort": "csccm-kn17",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Advanced Merkel cell carcinoma with no previous systemic therapy",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 31.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 16.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 43.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival (PFS) was 16.8 months (95% CI 4.6 to 43.4) and the 3-year PFS was 39.1%.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33879601/"
+      },
+      "context": {
+        "text": "In this multicenter phase II trial, 50 patients with advanced unresectable MCC received pembrolizumab 2 mg/kg every 3 weeks for ≤2 years. Patients were followed for a median of 31.8 months."
+      }
+    },
+    {
+      "id": "csccm-kn17-os-3y",
+      "cohort": "csccm-kn17",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Advanced Merkel cell carcinoma with no previous systemic therapy",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 31.8,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 59.4
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was NR; the 3-year OS was 59.4% for all patients and 89.5% for responders.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33879601/"
+      },
+      "context": {
+        "text": "In this multicenter phase II trial, 50 patients with advanced unresectable MCC received pembrolizumab 2 mg/kg every 3 weeks for ≤2 years. Patients were followed for a median of 31.8 months."
+      }
+    }
+  ],
+  "40796223": [
+    {
+      "id": "csccm-pod-orr",
+      "cohort": "csccm-pod",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma with no previous systemic treatment",
+      "groupBasis": "single-group",
+      "assessment": "data cutoff",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 22.2,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Retifanlimab",
+          "numerator": 55,
+          "denominator": 101,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 44.2,
+            "upper": 64.4
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "ORR was 54.5% (95% CI: 44.2% to 64.4%; n=55), including 18 patients (17.8%) with complete responses (CRs) and 37 (36.6%) with partial responses (PRs).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40796223/"
+      },
+      "context": {
+        "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, with a median duration of follow-up for response of 22.2 (range: 1.1-55.3) months."
+      }
+    },
+    {
+      "id": "csccm-pod-pfs",
+      "cohort": "csccm-pod",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma with no previous systemic treatment",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 9.3,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Retifanlimab",
+          "median": 16.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.0,
+            "upper": 32.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 9.3 (range: 0.0-57.1) months, the estimated median PFS was 16.0 months (95% CI: 9.0 months to 32.2).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40796223/"
+      },
+      "context": {
+        "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, with a median duration of follow-up for response of 22.2 (range: 1.1-55.3) months."
+      }
+    },
+    {
+      "id": "csccm-pod-os-3y",
+      "cohort": "csccm-pod",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma with no previous systemic treatment",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Retifanlimab",
+          "percent": 63
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was not reached with 63% of patients alive at 3 years.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40796223/"
+      },
+      "context": {
+        "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, with a median duration of follow-up for response of 22.2 (range: 1.1-55.3) months."
+      }
+    },
+    {
+      "id": "csccm-pod-ae",
+      "cohort": "csccm-pod",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma with no previous systemic treatment",
+      "groupBasis": "single-group",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Retifanlimab",
+          "numerator": 11,
+          "denominator": 101
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The safety profile was representative of the PD-(ligand)1 inhibitor class, with grade 3 immune-related adverse events occurring in 11 patients (10.9%).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40796223/"
+      },
+      "context": {
+        "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, with a median duration of follow-up for response of 22.2 (range: 1.1-55.3) months."
+      }
+    }
+  ],
+  "37451295": [
+    {
+      "id": "csccm-admec-dfs",
+      "cohort": "csccm-admec",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Completely resected Merkel cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.3,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Planned interim analysis"
+      },
+      "measure": "hazard-ratio",
+      "estimate": 0.58,
+      "group": "Nivolumab",
+      "referenceGroup": "Observation",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 1.12
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 24·3 months (IQR 19·2-33·4), median DFS was not reached (between-groups hazard ratio 0·58, 95% CI 0·30-1·12); DFS rates in the nivolumab group were 85% at 12 months and 84% at 24 months, and in the observation group were 77% at 12 months and 73% at 24 months.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37451295/"
+      },
+      "context": {
+        "text": "Between Oct 1, 2014, and Aug 31, 2020, 179 patients were enrolled (116 [65%] stage 3-4, 122 [68%] ≥65 years, 111 [62%] male). Stratification factors (stage, age, sex) were balanced across the nivolumab (n=118) and internal control group (observation, n=61); adjuvant radiotherapy was more common in the control group."
+      }
+    },
+    {
+      "id": "csccm-admec-dfs-24m",
+      "cohort": "csccm-admec",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Completely resected Merkel cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.3,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Planned interim analysis"
+      },
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 84
+        },
+        {
+          "group": "Observation",
+          "percent": 73
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 24·3 months (IQR 19·2-33·4), median DFS was not reached (between-groups hazard ratio 0·58, 95% CI 0·30-1·12); DFS rates in the nivolumab group were 85% at 12 months and 84% at 24 months, and in the observation group were 77% at 12 months and 73% at 24 months.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37451295/"
+      },
+      "context": {
+        "text": "Between Oct 1, 2014, and Aug 31, 2020, 179 patients were enrolled (116 [65%] stage 3-4, 122 [68%] ≥65 years, 111 [62%] male). Stratification factors (stage, age, sex) were balanced across the nivolumab (n=118) and internal control group (observation, n=61); adjuvant radiotherapy was more common in the control group."
+      }
+    },
+    {
+      "id": "csccm-admec-ae",
+      "cohort": "csccm-admec-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Completely resected Merkel cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "assessment": "during treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 48,
+          "denominator": 115
+        },
+        {
+          "group": "Observation",
+          "numerator": 7,
+          "denominator": 61
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 adverse events occurred in 48 [42%] of 115 patients who received at least one dose of nivolumab and seven [11%] of 61 patients in the observation group.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37451295/"
+      },
+      "context": {
+        "text": "Between Oct 1, 2014, and Aug 31, 2020, 179 patients were enrolled (116 [65%] stage 3-4, 122 [68%] ≥65 years, 111 [62%] male). Stratification factors (stage, age, sex) were balanced across the nivolumab (n=118) and internal control group (observation, n=61); adjuvant radiotherapy was more common in the control group."
+      }
+    }
+  ]
+}

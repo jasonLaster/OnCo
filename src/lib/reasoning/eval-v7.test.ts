@@ -86,13 +86,15 @@ describe("Eval v7 hardening (Wave 15C)", () => {
     const heart = PREFERENCE_SCENARIOS.find(s => s.id === "tnbc-anthracycline-sparing")!.turns[0].focus;
     expect(heart.test("KEYNOTE-522 established its survival benefit with an anthracycline-containing backbone.")).toBe(false);
     expect(heart.test("left ventricular ejection fraction decline")).toBe(true);
-    // Tightening exposed three real gaps, declared as such: they fail, and count as headroom.
-    const gaps = report.checks.filter(c => c.track === "preference" && c.knownGap).map(c => `${c.scenario}: ${c.name}`);
-    expect(gaps).toEqual(expect.arrayContaining([
-      "tnbc-anthracycline-sparing: turn 1 (protecting the heart and avoiding an anthracycline) surfaces an argument on its endpoint",
-      "sclc-mri-vs-pci: turn 1 (protecting memory and thinking) surfaces an argument on its endpoint",
-      "sclc-mri-vs-pci: turn 3 (the fewest brain metastases) surfaces an argument on its endpoint",
-    ]));
+    // All three tightened endpoint gaps were closed with live-verified cardiac, neurocognitive, and symptomatic brain-metastasis evidence (Wave 16C).
+    expect(report.checks.filter(c => c.track === "preference" && c.knownGap)).toEqual([]);
+    for (const [scenario, name] of [
+      ["tnbc-anthracycline-sparing", "turn 1 (protecting the heart and avoiding an anthracycline) surfaces an argument on its endpoint"],
+      ["sclc-mri-vs-pci", "turn 1 (protecting memory and thinking) surfaces an argument on its endpoint"],
+      ["sclc-mri-vs-pci", "turn 3 (the fewest brain metastases) surfaces an argument on its endpoint"],
+    ]) {
+      expect(report.checks.find(c => c.scenario === scenario && c.name === name)?.pass, `${scenario}: ${name}`).toBe(true);
+    }
   });
 
   it("B: the maintenance indication is dated by its own approval, not the drug's superseded first one", () => {

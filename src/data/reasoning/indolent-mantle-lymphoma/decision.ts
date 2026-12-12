@@ -9,6 +9,13 @@ const mclSequence = [iml("mcl-no-post-btk-sequence")];
 const triangleWith = "mcl-triangle-ibrutinib-transplant";
 const triangleWithout = "mcl-triangle-ibrutinib-no-transplant";
 const triangleControl = "mcl-triangle-transplant-control";
+// GALLIUM (corpus trial record, src/data/trials-soc-wave.ts): "obinutuzumab or rituximab with the investigator's
+// chemotherapy (bendamustine, CHOP or CVP)". CHOP and CVP written out as their drugs.
+const galliumChemotherapy = [["bendamustine"], ["cyclophosphamide", "doxorubicin", "vincristine", "prednisone"], ["cyclophosphamide", "vincristine", "prednisone"]];
+// TRIANGLE (NCT02858258, ClinicalTrials.gov interventions, read 2026-12-12): "Alternating 3x R-CHOP (Rituximab,
+// Cyclophosphamide, Doxorubicine, Vincristine, Prednisone) / 3x R-DHAP (Rituximab, Dexamethasone, Ara-C, Cisplatine,
+// G-CSF)". Both are given, so one backbone; transplant conditioning (THAM or BEAM) belongs to the procedure, not here.
+const triangleInduction = [["rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "prednisone", "dexamethasone", "cytarabine", "cisplatin"]];
 
 export const decisions: DecisionModelInput[] = [
   {
@@ -16,14 +23,14 @@ export const decisions: DecisionModelInput[] = [
     options: [
       {
         id: "fl-obinutuzumab-chemo", label: "Obinutuzumab with chemotherapy and antibody maintenance",
-        appliesTo: flFirst, intervention: arms.gallium.intervention,
+        appliesTo: flFirst, intervention: arms.gallium.intervention, coAdministered: galliumChemotherapy,
         argumentsFor: [reason("gallium-pfs", "Longer time without progression than with rituximab-based therapy.")],
         argumentsAgainst: [reason("gallium-os", "The trial did not show longer survival."),
           reason("gallium-serious", "More serious adverse events with obinutuzumab. The choice of chemotherapy also matters for infection risk.")],
       },
       {
         id: "fl-rituximab-chemo", label: "Rituximab with chemotherapy and antibody maintenance",
-        appliesTo: flFirst, intervention: arms.gallium.comparator,
+        appliesTo: flFirst, intervention: arms.gallium.comparator, coAdministered: galliumChemotherapy,
         argumentsFor: [reason("gallium-serious", "Serious adverse events were less frequent in the rituximab arm.")],
         argumentsAgainst: [reason("gallium-pfs", "Progression-free survival was shorter than with obinutuzumab-based therapy.")],
       },
@@ -77,6 +84,7 @@ export const decisions: DecisionModelInput[] = [
       {
         id: triangleWithout, label: "Ibrutinib with intensive immunochemotherapy and maintenance without autologous transplant",
         appliesTo: mclTriangle, intervention: arms.triangleTransplant.comparator, conflictsWith: [triangleWith, triangleControl],
+        coAdministered: triangleInduction,
         argumentsFor: [reason("triangle-ai-i", "Adding transplant did not establish superior failure-free survival."),
           reason("triangle-i-a-os", "Survival was longer than with the transplant regimen without ibrutinib."),
           reason("triangle-ai-i-infections", "Severe infections during maintenance or follow-up were less frequent without transplant.")],
@@ -85,6 +93,7 @@ export const decisions: DecisionModelInput[] = [
       {
         id: triangleWith, label: "Ibrutinib with intensive immunochemotherapy, autologous transplant and maintenance",
         appliesTo: mclTriangle, intervention: arms.triangleTransplant.intervention, conflictsWith: [triangleWithout, triangleControl],
+        coAdministered: triangleInduction,
         argumentsFor: [reason("triangle-ai-a", "Adding ibrutinib to the transplant regimen improved failure-free survival.")],
         argumentsAgainst: [reason("triangle-ai-i", "Adding transplant to the ibrutinib regimen did not establish superior failure-free survival."),
           reason("triangle-ai-i-haem", "Severe blood-related harms were more frequent when transplant was added."),
@@ -93,6 +102,7 @@ export const decisions: DecisionModelInput[] = [
       {
         id: triangleControl, label: "Intensive immunochemotherapy and autologous transplant without ibrutinib",
         appliesTo: mclTriangle, intervention: arms.triangleSurvival.comparator, conflictsWith: [triangleWith, triangleWithout],
+        coAdministered: triangleInduction,
         argumentsAgainst: [reason("triangle-i-a-os", "Survival was shorter than with the ibrutinib regimen without transplant.")],
       },
       {

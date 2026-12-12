@@ -3,6 +3,7 @@
 // Axis B baseline was measured, before tumor-board.ts existed.
 import * as D from "./decision";
 import * as E from "./eligibility";
+import { INDETERMINATE_ASSAY_VALUES } from "./patient-safety";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
 import * as TB from "./tumor-board";
@@ -590,7 +591,13 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
         if (!outer[d] && r.next() > 0.08) continue;
         const from = (outer[d] as readonly string[] | undefined) ?? (S.DIMENSIONS[d] as readonly string[]);
         const sub = r.subset(from);
-        s[d] = sub.length ? sub : [r.pick(from)];
+        const picked = sub.length ? sub : [r.pick(from)];
+        // Narrowing a set that contains a definite assay value solely to an indeterminate non-result
+        // withdraws the dimension in assayResolvedPatient instead of adding information; skip that
+        // assay-failure collapse so the probe measures true information refinement.
+        const indet = INDETERMINATE_ASSAY_VALUES[d];
+        if (indet && !from.every(v => indet.includes(v)) && picked.every(v => indet.includes(v))) continue;
+        s[d] = picked;
       }
       return s as Patient;
     };

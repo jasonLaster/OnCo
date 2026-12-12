@@ -1,0 +1,1461 @@
+{
+ "28499583": [
+  {
+   "id": "sts-isg-early-dfs",
+   "cohort": "sts-isg-early",
+   "population": "Localised high-risk limb or trunk wall sarcoma across five subtypes",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28499583/",
+    "text": "At the third futility analysis, with a median follow-up of 12·3 months (IQR 2·75-28·20), the projected disease-free survival at 46 months was 62% (95% CI 48-77) in the standard chemotherapy group and 38% (22-55) in the histotype-tailored chemotherapy group (stratified log-rank p=0·004; hazard ratio 2·00, 95% CI 1·22-3·26; p=0·006)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.006
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 2,
+   "group": "Histology-tailored chemotherapy",
+   "referenceGroup": "Epirubicin plus ifosfamide",
+   "confidenceInterval": {
+    "lower": 1.22,
+    "upper": 3.26,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-isg-neutropenia",
+   "cohort": "sts-isg-treated",
+   "population": "Localised high-risk limb or trunk wall sarcoma across five subtypes",
+   "endpoint": "Grade 3 or worse neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28499583/",
+    "text": "The most common grade 3 or higher adverse events in the standard chemotherapy group (n=125) were neutropenia (107 [86%]), anaemia (24 [19%]), and thrombocytopenia (21 [17%]); the most common grade 3 or higher adverse event in the histotype-tailored chemotherapy group (n=114) was neutropenia (30 [26%])."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Histology-tailored chemotherapy",
+     "percent": 26
+    },
+    {
+     "group": "Epirubicin plus ifosfamide",
+     "percent": 86
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "32421444": [
+  {
+   "id": "sts-isg-dfs",
+   "cohort": "sts-isg",
+   "population": "Localised high-risk limb or trunk wall sarcoma across five subtypes",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32421444/",
+    "text": "At the final analysis, with a median follow-up of 52 months, the projected DFS and OS probabilities were 0.55 and 0.47 (log-rank P = .323) and 0.76 and 0.66 (log-rank P = .018) at 60 months in the A+I arm and HT arm, respectively."
+   },
+   "supersedes": "sts-isg-early-dfs",
+   "hypothesisTest": {
+    "pValue": 0.323
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Histology-tailored chemotherapy",
+     "proportion": 0.47
+    },
+    {
+     "group": "Epirubicin plus ifosfamide",
+     "proportion": 0.55
+    }
+   ],
+   "maturity": {
+    "final": true
+   }
+  },
+  {
+   "id": "sts-isg-os",
+   "cohort": "sts-isg",
+   "population": "Localised high-risk limb or trunk wall sarcoma across five subtypes",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32421444/",
+    "text": "At the final analysis, with a median follow-up of 52 months, the projected DFS and OS probabilities were 0.55 and 0.47 (log-rank P = .323) and 0.76 and 0.66 (log-rank P = .018) at 60 months in the A+I arm and HT arm, respectively."
+   },
+   "hypothesisTest": {
+    "pValue": 0.018
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Histology-tailored chemotherapy",
+     "proportion": 0.66
+    },
+    {
+     "group": "Epirubicin plus ifosfamide",
+     "proportion": 0.76
+    }
+   ],
+   "maturity": {
+    "final": true
+   }
+  }
+ ],
+ "32941794": [
+  {
+   "id": "sts-strass-rfs",
+   "cohort": "sts-strass",
+   "population": "Operable primary retroperitoneal sarcoma",
+   "endpoint": "Abdominal recurrence-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32941794/",
+    "text": "Median abdominal recurrence-free survival was 4·5 years (95% CI 3·9 to not estimable) in the radiotherapy plus surgery group and 5·0 years (3·4 to not estimable) in the surgery only group (hazard ratio 1·01, 95% CI 0·71-1·44; log rank p=0·95)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.95
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1.01,
+   "group": "Preoperative radiotherapy and surgery",
+   "referenceGroup": "Surgery alone",
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.44,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-strass-lymphopenia",
+   "cohort": "sts-strass-treated",
+   "population": "Operable primary retroperitoneal sarcoma",
+   "endpoint": "Grade 3 or 4 lymphopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32941794/",
+    "text": "The most common grade 3-4 adverse events were lymphopenia (98 [77%] of 127 patients in the radiotherapy plus surgery group vs one [1%] of 128 patients in the surgery alone group)"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Preoperative radiotherapy and surgery",
+     "percent": 77
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 1
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-strass-serious",
+   "cohort": "sts-strass-treated",
+   "population": "Operable primary retroperitoneal sarcoma",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32941794/",
+    "text": "Serious adverse events were reported in 30 (24%) of 127 patients in the radiotherapy plus surgery group, and in 13 (10%) of 128 patients in the surgery alone group."
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Preoperative radiotherapy and surgery",
+     "percent": 24
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 10
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "35833413": [
+  {
+   "id": "sts-strexit-rfs",
+   "cohort": "sts-strexit",
+   "population": "Pooled retroperitoneal liposarcoma in STRASS and matched off-trial patients",
+   "endpoint": "Abdominal recurrence-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35833413/",
+    "text": "In the pooled cohort analysis, RT administration was associated with better ARFS in patients with liposarcoma [N=321, hazard ratio (HR), 0.61; 95% confidence interval (CI), 0.42-0.89]."
+   },
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.61,
+   "group": "Preoperative radiotherapy and surgery",
+   "referenceGroup": "Surgery alone",
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 0.89,
+    "levelPercent": 95
+   }
+  }
+ ],
+ "24618336": [
+  {
+   "id": "sts-eortc-os",
+   "cohort": "sts-eortc",
+   "population": "Advanced high-grade soft-tissue sarcoma, age 18 to 60 with good performance status",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24618336/",
+    "text": "There was no significant difference in overall survival between groups (median overall survival 12·8 months [95·5% CI 10·5-14·3] in the doxorubicin group vs 14·3 months [12·5-16·5] in the doxorubicin and ifosfamide group; hazard ratio [HR] 0·83 [95·5% CI 0·67-1·03]; stratified log-rank test p=0·076)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.076
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.83,
+   "group": "Doxorubicin plus ifosfamide",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.03,
+    "levelPercent": 95.5
+   },
+   "maturity": {
+    "note": "Primary survival analysis"
+   }
+  },
+  {
+   "id": "sts-eortc-pfs",
+   "cohort": "sts-eortc",
+   "population": "Advanced high-grade soft-tissue sarcoma, age 18 to 60 with good performance status",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24618336/",
+    "text": "Median progression-free survival was significantly higher for the doxorubicin and ifosfamide group (7·4 months [95% CI 6·6-8·3]) than for the doxorubicin group (4·6 months [2·9-5·6]; HR 0·74 [95% CI 0·60-0·90], stratified log-rank test p=0·003)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.003
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.74,
+   "group": "Doxorubicin plus ifosfamide",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 0.9,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-eortc-response",
+   "cohort": "sts-eortc",
+   "population": "Advanced high-grade soft-tissue sarcoma, age 18 to 60 with good performance status",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24618336/",
+    "text": "More patients in the doxorubicin and ifosfamide group than in the doxorubicin group had an overall response (60 [26%] of 227 patients vs 31 [14%] of 228; p<0·0006)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0006,
+    "relation": "less-than"
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Doxorubicin plus ifosfamide",
+     "percent": 26
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 14
+    }
+   ],
+   "assessment": "Response on treatment"
+  },
+  {
+   "id": "sts-eortc-fever",
+   "cohort": "sts-eortc-treated",
+   "population": "Advanced high-grade soft-tissue sarcoma, age 18 to 60 with good performance status",
+   "endpoint": "Grade 3 or 4 febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24618336/",
+    "text": "The most common grade 3 and 4 toxic effects-which were all more common with doxorubicin and ifosfamide than with doxorubicin alone-were leucopenia (97 [43%] of 224 patients vs 40 [18%] of 223 patients), neutropenia (93 [42%] vs 83 [37%]), febrile neutropenia (103 (46%) vs 30 [13%])"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Doxorubicin plus ifosfamide",
+     "percent": 46
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 13
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "35835135": [
+  {
+   "id": "sts-lms-early-pfs",
+   "cohort": "sts-lms",
+   "population": "Previously untreated metastatic or unresectable uterine or soft-tissue leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35835135/",
+    "text": "Median progression-free survival was significantly longer with doxorubicin plus trabectedin versus doxorubicin alone (12·2 months [95% CI 10·1-15·6] vs 6·2 months [4·1-7·1]; adjusted hazard ratio 0·41 [95% CI 0·29-0·58]; p<0·0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.41,
+   "group": "Doxorubicin plus trabectedin then maintenance trabectedin",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.29,
+    "upper": 0.58,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-lms-fever",
+   "cohort": "sts-lms",
+   "population": "Previously untreated metastatic or unresectable uterine or soft-tissue leiomyosarcoma",
+   "endpoint": "Grade 3 or 4 febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35835135/",
+    "text": "The most common grade 3-4 adverse events were neutropenia (ten [13%] of 75 patients in the doxorubicin alone group vs 59 [80%] in the doxorubicin plus trabectedin group), anaemia (four [5%] vs 23 [31%]), thrombocytopenia (0 vs 35 [47%]), and febrile neutropenia (seven [9%] vs 21 [28%])."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Doxorubicin plus trabectedin then maintenance trabectedin",
+     "percent": 28
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 9
+    }
+   ],
+   "assessment": "During treatment",
+   "analysisSet": "safety"
+  }
+ ],
+ "39231341": [
+  {
+   "id": "sts-lms-pfs",
+   "cohort": "sts-lms",
+   "population": "Previously untreated metastatic or unresectable uterine or soft-tissue leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39231341/",
+    "text": "In a finding consistent with earlier reports, progression-free survival was longer in the doxorubicin-trabectedin group (12 months; 95% CI, 10 to 16) than in the doxorubicin group (6 months; 95% CI, 4 to 7); the adjusted hazard ratio for progression or death was 0.37 (95% CI, 0.26 to 0.53)."
+   },
+   "supersedes": "sts-lms-early-pfs",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.37,
+   "group": "Doxorubicin plus trabectedin then maintenance trabectedin",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.26,
+    "upper": 0.53,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-lms-os",
+   "cohort": "sts-lms",
+   "population": "Previously untreated metastatic or unresectable uterine or soft-tissue leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39231341/",
+    "text": "At a median follow-up of 55 months (interquartile range, 49 to 63), a total of 107 patients had died (47 in the doxorubicin-trabectedin group and 60 in the doxorubicin group). The median overall survival was longer in the doxorubicin-trabectedin group (33 months; 95% confidence interval [CI], 26 to 48) than in the doxorubicin group (24 months; 95% CI, 19 to 31); the adjusted hazard ratio for death was 0.65 (95% CI, 0.44 to 0.95)."
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.65,
+   "group": "Doxorubicin plus trabectedin then maintenance trabectedin",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.95,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "eventsObserved": 107
+   }
+  },
+  {
+   "id": "sts-lms-os-months",
+   "cohort": "sts-lms",
+   "population": "Previously untreated metastatic or unresectable uterine or soft-tissue leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39231341/",
+    "text": "The median overall survival was longer in the doxorubicin-trabectedin group (33 months; 95% confidence interval [CI], 26 to 48) than in the doxorubicin group (24 months; 95% CI, 19 to 31); the adjusted hazard ratio for death was 0.65 (95% CI, 0.44 to 0.95)."
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Doxorubicin plus trabectedin then maintenance trabectedin",
+     "median": 33,
+     "confidenceInterval": {
+      "lower": 26,
+      "upper": 48,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "median": 24,
+     "confidenceInterval": {
+      "lower": 19,
+      "upper": 31,
+      "levelPercent": 95
+     }
+    }
+   ]
+  }
+ ],
+ "28882536": [
+  {
+   "id": "sts-geddis-landmark",
+   "cohort": "sts-geddis",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28882536/",
+    "text": "The proportion of patients alive and progression free at 24 weeks did not differ between those who received doxorubicin versus those who received gemcitabine and docetaxel (46·3% [95% CI 37·5-54·6] vs 46·4% [37·5-54·8])"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "weeks"
+   },
+   "groups": [
+    {
+     "group": "Gemcitabine plus docetaxel",
+     "percent": 46.4,
+     "confidenceInterval": {
+      "lower": 37.5,
+      "upper": 54.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 46.3,
+     "confidenceInterval": {
+      "lower": 37.5,
+      "upper": 54.6,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "sts-geddis-pfs",
+   "cohort": "sts-geddis",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622179/",
+    "text": "The unadjusted HR was 1·28 (95% CI 0·99–1·65; p=0·06)",
+    "location": "Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.06
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1.28,
+   "group": "Gemcitabine plus docetaxel",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.99,
+    "upper": 1.65,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-geddis-os",
+   "cohort": "sts-geddis",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622179/",
+    "text": "Median overall survival was 76·3 weeks (95% CI 60·0–91·3) in the doxorubicin group and 67·3 weeks (53·1–83·1) in the gemcitabine and docetaxel group (unadjusted HR 1·14, 95% CI 0·83–1·57; p=0·41).",
+    "location": "Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.41
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1.14,
+   "group": "Gemcitabine plus docetaxel",
+   "referenceGroup": "Doxorubicin",
+   "confidenceInterval": {
+    "lower": 0.83,
+    "upper": 1.57,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Survival analysis at the published cutoff"
+   }
+  },
+  {
+   "id": "sts-geddis-fatigue",
+   "cohort": "sts-geddis-treated",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 fatigue",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28882536/",
+    "text": "The most common grade 3 and 4 adverse events were neutropenia (32 [25%] of 128 patients who received doxorubicin and 25 [20%] of 126 patients who received gemcitabine and docetaxel), febrile neutropenia (26 [20%] and 15 [12%]), fatigue (eight [6%] and 17 [14%])"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Gemcitabine plus docetaxel",
+     "percent": 14
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 6
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-geddis-delay",
+   "cohort": "sts-geddis-treated",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Dose delay",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622179/",
+    "text": "More patients in the gemcitabine and docetaxel group experienced dose delays (71 [56%] of 126 patients) than in the doxorubicin group (59 [46%] of 128 patients).",
+    "location": "Results"
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Gemcitabine plus docetaxel",
+     "percent": 56
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 46
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-geddis-stop",
+   "cohort": "sts-geddis-treated",
+   "population": "Untreated locally advanced or metastatic soft-tissue sarcoma",
+   "endpoint": "Stopping early for toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622179/",
+    "text": "One (1%) of 128 patients in the doxorubicin group and 13 (10%) of 126 in the gemcitabine and docetaxel group stopped treatment early because of toxicity",
+    "location": "Results"
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Gemcitabine plus docetaxel",
+     "percent": 10
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 1
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "32259228": [
+  {
+   "id": "sts-announce-os",
+   "cohort": "sts-announce",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32259228/",
+    "text": "No statistically significant difference in overall survival was observed between the doxorubicin plus olaratumab group vs the doxorubicin plus placebo group in either population (total STS: hazard ratio, 1.05 [95% CI, 0.84-1.30], P = .69, median overall survival, 20.4 months vs 19.7 months"
+   },
+   "hypothesisTest": {
+    "pValue": 0.69
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1.05,
+   "group": "Doxorubicin plus olaratumab",
+   "referenceGroup": "Doxorubicin plus placebo",
+   "confidenceInterval": {
+    "lower": 0.84,
+    "upper": 1.3,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Confirmatory survival analysis"
+   }
+  },
+  {
+   "id": "sts-announce-lms",
+   "cohort": "sts-announce-lms",
+   "population": "Anthracycline-naive advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32259228/",
+    "text": "LMS: hazard ratio, 0.95 [95% CI, 0.69-1.31], P = .76, median overall survival, 21.6 months vs 21.9 months)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.76
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.95,
+   "group": "Doxorubicin plus olaratumab",
+   "referenceGroup": "Doxorubicin plus placebo",
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 1.31,
+    "levelPercent": 95
+   },
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   }
+  },
+  {
+   "id": "sts-announce-fever",
+   "cohort": "sts-announce-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma",
+   "endpoint": "Grade 3 or worse febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32259228/",
+    "text": "Adverse events of grade 3 or greater reported in 15% or more of total patients with STS were neutropenia (46.3% vs 49.0%), leukopenia (23.3% vs 23.7%), and febrile neutropenia (17.5% vs 16.5%)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Doxorubicin plus olaratumab",
+     "percent": 17.5
+    },
+    {
+     "group": "Doxorubicin plus placebo",
+     "percent": 16.5
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "22595799": [
+  {
+   "id": "sts-palette-pfs",
+   "cohort": "sts-palette",
+   "population": "Metastatic non-adipocytic sarcoma after chemotherapy, no prior angiogenesis inhibitor",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22595799/",
+    "text": "Median progression-free survival was 4·6 months (95% CI 3·7-4·8) for pazopanib compared with 1·6 months (0·9-1·8) for placebo (hazard ratio [HR] 0·31, 95% CI 0·24-0·40; p<0·0001)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.31,
+   "group": "Pazopanib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.24,
+    "upper": 0.4,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-palette-os",
+   "cohort": "sts-palette",
+   "population": "Metastatic non-adipocytic sarcoma after chemotherapy, no prior angiogenesis inhibitor",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22595799/",
+    "text": "Overall survival was 12·5 months (10·6-14·8) with pazopanib versus 10·7 months (8·7-12·8) with placebo (HR 0·86, 0·67-1·11; p=0·25)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.25
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.86,
+   "group": "Pazopanib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.11
+   },
+   "maturity": {
+    "note": "Secondary survival analysis"
+   }
+  },
+  {
+   "id": "sts-palette-hypertension",
+   "cohort": "sts-palette-treated",
+   "population": "Metastatic non-adipocytic sarcoma after chemotherapy, no prior angiogenesis inhibitor",
+   "endpoint": "Hypertension",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22595799/",
+    "text": "The most common adverse events were fatigue (60 in the placebo group [49%] vs 155 in the pazopanib group [65%]), diarrhoea (20 [16%] vs 138 [58%]), nausea (34 [28%] vs 129 [54%]), weight loss (25 [20%] vs 115 [48%]), and hypertension (8 [7%] vs 99 [41%])."
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Pazopanib",
+     "percent": 41
+    },
+    {
+     "group": "Placebo",
+     "percent": 7
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "26371143": [
+  {
+   "id": "sts-trab-pfs",
+   "cohort": "sts-trab-early",
+   "population": "Liposarcoma or leiomyosarcoma after an anthracycline and another regimen",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070559/",
+    "text": "risk of disease progression or death compared with dacarbazine (HR, 0.55; 95% CI, 0.44 to 0.70; P < .001;",
+    "location": "Results"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.55,
+   "group": "Trabectedin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 0.7,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-trab-interim-os",
+   "cohort": "sts-trab-early",
+   "population": "Liposarcoma or leiomyosarcoma after an anthracycline and another regimen",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26371143/",
+    "text": "The interim analysis of OS (64% censored) demonstrated a 13% reduction in risk of death in the trabectedin arm compared with dacarbazine (median OS for trabectedin v dacarbazine, 12.4 v 12.9 months; hazard ratio, 0.87; P = .37)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.37
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.87,
+   "group": "Trabectedin",
+   "referenceGroup": "Dacarbazine",
+   "maturity": {
+    "final": false
+   }
+  },
+  {
+   "id": "sts-trab-stop",
+   "cohort": "sts-trab-treated",
+   "population": "Liposarcoma or leiomyosarcoma after an anthracycline and another regimen",
+   "endpoint": "Discontinuation for toxicity including death",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070559/",
+    "text": "Discontinuation resulting from toxicity, including adverse events and death, occurred in 12.6% and 7.7% of the trabectedin and dacarbazine groups, respectively.",
+    "location": "Results"
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 12.6
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 7.7
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-trab-ck",
+   "cohort": "sts-trab-treated",
+   "population": "Liposarcoma or leiomyosarcoma after an anthracycline and another regimen",
+   "endpoint": "Grade 3 or 4 creatine phosphokinase elevation",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070559/",
+    "text": "Less often, grade 3 to 4 creatine phosphokinase elevations were seen with trabectedin treatment (5.3% v 0.6% in the dacarbazine group)",
+    "location": "Results"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trabectedin",
+     "percent": 5.3
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 0.6
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "31173362": [
+  {
+   "id": "sts-trab-os",
+   "cohort": "sts-trab",
+   "population": "Liposarcoma or leiomyosarcoma after an anthracycline and another regimen",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771856/",
+    "text": "A total of 381 deaths had occurred: 258 (67%) and 123 (64%) in the trabectedin and dacarbazine arms, respectively. The median OS was 13.7 months (95% confidence interval [CI], 12.2‐16.0) for the trabectedin arm and 13.1 months (95% CI, 9.1‐16.2) for the dacarbazine arm. The unstratified final OS analysis showed no statistically significant improvement, with an overall reduction in risk of death by 7.3% in the trabectedin arm compared with the dacarbazine arm (HR, 0.93; 95% CI, 0.75‐1.15; P = .49)",
+    "location": "Results"
+   },
+   "supersedes": "sts-trab-interim-os",
+   "hypothesisTest": {
+    "pValue": 0.49
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.93,
+   "group": "Trabectedin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.75,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "final": true,
+    "eventsObserved": 381
+   }
+  }
+ ],
+ "26874885": [
+  {
+   "id": "sts-eri-os",
+   "cohort": "sts-eri",
+   "population": "Advanced liposarcoma or leiomyosarcoma after at least two regimens including an anthracycline",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26874885/",
+    "text": "Overall survival was significantly improved in patients assigned to eribulin compared with those assigned to dacarbazine (median 13·5 months [95% CI 10·9-15·6] vs 11·5 months [9·6-13·0]; hazard ratio 0·77 [95% CI 0·62-0·95]; p=0·0169)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0169
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.77,
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.95,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Primary survival analysis with follow-up continuing"
+   }
+  },
+  {
+   "id": "sts-eri-severe",
+   "cohort": "sts-eri-treated",
+   "population": "Advanced liposarcoma or leiomyosarcoma after at least two regimens including an anthracycline",
+   "endpoint": "Grade 3 or worse adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26874885/",
+    "text": "Grade 3 or higher adverse events were more common in patients who received eribulin (152 [67%]) than in those who received dacarbazine (126 [56%])"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "percent": 67
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 56
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "28854066": [
+  {
+   "id": "sts-eri-lipo-os",
+   "cohort": "sts-eri-lipo",
+   "population": "Previously treated dedifferentiated, myxoid round cell or pleomorphic liposarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28854066/",
+    "text": "In the LPS subgroup, OS was significantly improved: 15.6 versus 8.4 months (hazard ratio, 0.51; 95% CI, 0.35 to 0.75; P < .001) with eribulin versus dacarbazine, respectively."
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.51,
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.35,
+    "upper": 0.75,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-eri-lipo-pfs",
+   "cohort": "sts-eri-lipo",
+   "population": "Previously treated dedifferentiated, myxoid round cell or pleomorphic liposarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28854066/",
+    "text": "PFS was also improved with eribulin versus dacarbazine (2.9 v 1.7 months, respectively; hazard ratio, 0.52; 95% CI, 0.35 to 0.78; P = .0015)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.0015
+   },
+   "subgroup": {
+    "definition": "Liposarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.52,
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.35,
+    "upper": 0.78,
+    "levelPercent": 95
+   }
+  }
+ ],
+ "31065111": [
+  {
+   "id": "sts-eri-lms-os",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31065111/",
+    "text": "Median OS was 12.7 versus 13.0 months for eribulin versus dacarbazine, respectively (hazard ratio [HR] = 0.93 [95% CI 0.71-1.20]; P = 0.57)."
+   },
+   "hypothesisTest": {
+    "pValue": 0.57
+   },
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.93,
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.2,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-eri-lms-pfs",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31065111/",
+    "text": "Median PFS (2.2 vs 2.6 months, HR = 1.07 [95% CI 0.84-1.38]; P = 0.58)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.58
+   },
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1.07,
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "confidenceInterval": {
+    "lower": 0.84,
+    "upper": 1.38,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "sts-eri-lms-severe",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated leiomyosarcoma",
+   "endpoint": "Grade 3 or worse adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31065111/",
+    "text": "Grade ≥3 TEAEs occurred in 69% of patients receiving eribulin and 59% of patients receiving dacarbazine."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "percent": 69
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 59
+    }
+   ],
+   "assessment": "During treatment"
+  }
+ ],
+ "38554725": [
+  {
+   "id": "sts-spear-all",
+   "cohort": "sts-spear",
+   "population": "Infused patients with eligible HLA and MAGE-A4 expression, synovial sarcoma or myxoid round cell liposarcoma",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38554725/",
+    "text": "Overall response rate was 37% (19 of 52; 95% CI 24-51) overall, 39% (17 of 44; 24-55) for patients with synovial sarcoma"
+   },
+   "kind": "observed-proportion",
+   "assessment": "Independent review after infusion",
+   "analysisSet": "modified-intention-to-treat",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "numerator": 19,
+     "denominator": 52,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 51,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "sts-spear-response",
+   "cohort": "sts-spear-synovial",
+   "population": "Infused synovial sarcoma subgroup with eligible HLA and tumour MAGE-A4 expression",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38554725/",
+    "text": "Overall response rate was 37% (19 of 52; 95% CI 24-51) overall, 39% (17 of 44; 24-55) for patients with synovial sarcoma"
+   },
+   "subgroup": {
+    "definition": "Synovial sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "observed-proportion",
+   "assessment": "Independent review after infusion",
+   "analysisSet": "modified-intention-to-treat",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "numerator": 17,
+     "denominator": 44,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 55,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "sts-spear-crs",
+   "cohort": "sts-spear",
+   "population": "Infused patients with eligible HLA and MAGE-A4 expression, synovial sarcoma or myxoid round cell liposarcoma",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38554725/",
+    "text": "Cytokine release syndrome occurred in 37 (71%) of 52 of patients (one grade 3 event)."
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "percent": 71
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-spear-icans",
+   "cohort": "sts-spear",
+   "population": "Infused patients with eligible HLA and MAGE-A4 expression, synovial sarcoma or myxoid round cell liposarcoma",
+   "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11419333/",
+    "text": "One patient (2%) had immune effector cell–associated neurotoxicity syndrome (grade 1) and concomitant cytokine release syndrome; neurotoxicity syndrome resolved 1 day later.",
+    "location": "Results"
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "percent": 2
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-spear-neutropenia",
+   "cohort": "sts-spear",
+   "population": "Infused patients with eligible HLA and MAGE-A4 expression, synovial sarcoma or myxoid round cell liposarcoma",
+   "endpoint": "Grade 3 or worse neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38554725/",
+    "text": "Cytopenias were the most common grade 3 or worse adverse events (lymphopenia in 50 [96%], neutropenia 44 [85%], leukopenia 42 [81%] of 52 patients)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "percent": 85
+    }
+   ],
+   "assessment": "During treatment"
+  },
+  {
+   "id": "sts-spear-os",
+   "cohort": "sts-spear",
+   "population": "Infused patients with eligible HLA and MAGE-A4 expression, synovial sarcoma or myxoid round cell liposarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11419333/",
+    "text": "Median overall survival was 15·4 months (95% CI 10·9–28·7) in the overall population, with an overall survival probability of 60% at 12 months.",
+    "location": "Results"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Afamitresgene autoleucel",
+     "median": 15.4,
+     "confidenceInterval": {
+      "lower": 10.9,
+      "upper": 28.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "maturity": {
+    "note": "Follow-up from infusion in the mixed cohort"
+   }
+  }
+ ]
+}

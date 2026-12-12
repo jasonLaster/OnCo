@@ -287,7 +287,7 @@ const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 function timesInMonths(text: string, endpoint?: string) {
   return Array.from(text.matchAll(timePoint))
     .filter(m => !endpoint || text.slice(m.index + m[0].length).trimStart().toLowerCase().startsWith(endpoint.toLowerCase()))
-    .map(m => (Number(m[1].replace("·", ".")) || words.indexOf(m[1].toLowerCase())) * (/year/i.test(m[2]) ? 12 : 1));
+    .map(m => (Number(m[1].replace("·", ".")) || words.indexOf(m[1].toLowerCase())) * (/^year/i.test(m[2]) ? 12 : 1));
 }
 
 // An HR has no landmark of its own. An earlier report can nevertheless give it beside

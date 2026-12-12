@@ -1,10 +1,50 @@
-import { excludesSubtype } from "./subtype-exclusions";
-
 /** Only pass validated branches and the small parent map needed by this decision. */
 type SituationLite = {
   readonly cancer: string;
   readonly [key: string]: string | readonly string[] | undefined;
 };
+
+type SubtypeBranch = {
+  readonly cancer: string;
+  readonly chlSetting?: string | readonly string[];
+  readonly netGrade?: string | readonly string[];
+  readonly allAge?: string | readonly string[];
+  readonly allLineage?: string | readonly string[];
+  readonly allPhStatus?: string | readonly string[];
+};
+
+function disjointValues(values: string | readonly string[] | undefined, allowed: readonly string[]): boolean {
+  if (!values) return false;
+  return typeof values === "string" ? !allowed.includes(values) : !values.some(v => allowed.includes(v));
+}
+
+/**
+ * Parent links describe the disease family. A more specific diagnosis can contradict a treatment branch even if its
+ * stage or numerical grade fits. Kept dependency-free here so the browser eligibility bundle stays isolated.
+ */
+export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?: ReadonlyMap<string, string>): boolean {
+  if (branch.cancer === "all-leukemia") {
+    if (cancer === "all-infant") return disjointValues(branch.allAge, ["under-1"]);
+    if (cancer === "all-paediatric-standard-risk") {
+      return disjointValues(branch.allAge, ["1-to-2", "3-to-17"]) || disjointValues(branch.allLineage, ["b-cell"]);
+    }
+    if (cancer === "all-paediatric-ph-positive") {
+      return disjointValues(branch.allAge, ["under-1", "1-to-2", "3-to-17"]) || disjointValues(branch.allPhStatus, ["ph-positive"]);
+    }
+  }
+  const excluded = branch.cancer === "hodgkin-lymphoma" && branch.chlSetting
+    ? "nodular-lymphocyte-predominant-hodgkin-lymphoma"
+    : branch.cancer === "neuroendocrine" && branch.netGrade && !branch.netGrade.includes("poorly-differentiated")
+      ? "extrapulmonary-nec"
+      : undefined;
+  if (!excluded || cancer === branch.cancer) return false;
+  const seen = new Set<string>();
+  for (let id: string | undefined = cancer; id && !seen.has(id); id = parents?.get(id)) {
+    if (id === excluded) return true;
+    seen.add(id);
+  }
+  return false;
+}
 
 type EligibilityLite = {
   eligibility: "applies" | "ineligible" | "undetermined";
@@ -66,7 +106,9 @@ const dimensions = [
   "allSetting", "allLineage", "allPhStatus", "allMrd", "allAge",
   "cyp2d6Comedication", "pregnancyStatus", "primaryReceptorStatus", "metastaticReceptorStatus",
   "gistGenotype", "gistSetting", "gistResistance",
+  "stsHistology", "stsSetting", "stsHla", "stsMageA4", "stsPriorBackbone", "stsAngiogenesisInhibitor",
   "mfRisk", "mfPlatelets", "mfAnaemia", "mfPriorJak", "pvRisk", "pvHydroxyurea", "pvSpleen", "pvPhlebotomy",
+  "csccSetting", "mccSetting", "mccPriorSystemic",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

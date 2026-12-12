@@ -12,7 +12,7 @@ import { autoCountryCodes, autoCountry, COUNTRY_PAGES, countryRoute } from "./co
 import { GLOBOCAN } from "./globocan";
 import { EVIDENCE_PAPER_TAG, isEvidencePaper } from "@/lib/evidence-papers";
 
-export type SearchDoc = { id: string; kind: Kind | "page"; name: string; /** Aliases, one per line: MiniSearch tokenises on the newline as it does on a space, and the ranking can still tell "Breast cancer in men" from a lone "Breast". */ aka: string; tldr: string; tags: string; route: string; status?: string; /** Space-separated ids of the cancers the record links to, for the "for my cancer" filter. */ cancers?: string; /** The broader record this is a subtype of (a cancer's parent page); Ask ranks a subtype below its parent unless the query names it. */ parent?: string; /** A person's portrait, so the command palette can show a face without importing the portrait index. */ portrait?: string; /** A product that is not a medicine (src/lib/product-class.ts), so its result chip says Test rather than Treatment. */ cls?: Exclude<ProductClass, "medicine">; /** A product's dated approvals, "<date> <region>" (ask-index.ts approvalDates). Not indexed for search: Ask's retrieval reads it to tell a product approved in a period from a record that mentions the period. */ approved?: string[] };
+export type SearchDoc = { id: string; kind: Kind | "page"; name: string; /** Aliases, one per line: MiniSearch tokenises on the newline as it does on a space, and the ranking can still tell "Breast cancer in men" from a lone "Breast". */ aka: string; tldr: string; tags: string; route: string; status?: string; /** Space-separated ids of the cancers the record links to, for the "for my cancer" filter. */ cancers?: string; /** The broader record this is a subtype of (a cancer's parent page); Ask ranks a subtype below its parent unless the query names it. */ parent?: string; /** A person's portrait, so the command palette can show a face without importing the portrait index. */ portrait?: string; /** A product that is not a medicine (src/lib/product-class.ts), so its result chip says Test rather than Treatment. */ cls?: Exclude<ProductClass, "medicine">; /** A product's dated approvals, "<date> <region>" (ask-index.ts approvalDates). Not indexed for search: Ask's retrieval reads it to tell a product approved in a period from a record that mentions the period. */ approved?: string[]; /** A medicine's target, when its record types exactly one. Not indexed for search: Ask's retrieval reads it so that the target the concept search found follows a medicine the question names (ask.ts retrieveIds). */ target?: string };
 
 /** Pages outside the navigation groups that a search should still reach. */
 export const SITE_PAGES: ReadonlyArray<{ href: string; label: string; blurb: string }> = [
@@ -90,6 +90,7 @@ export function searchDocs(): SearchDoc[] {
     portrait: e.kind === "person" ? portraitSrc(e.id) : undefined,
     cls: nonMedicineClass(e),
     approved: e.kind === "drug" ? nonEmpty(approvalDates(e)) : undefined,
+    target: e.kind === "drug" && e.targets.length === 1 ? e.targets[0] : undefined,
   }));
 }
 

@@ -99,6 +99,11 @@ export type ApiOption = {
    */
   branches: Situation[];
   intervention: string[];
+  /**
+   * The backbones the option's trials gave with it that `intervention` does not name, one drug list per backbone
+   * (`DecisionOption.coAdministered`); present only when declared. The browser's safety gates read them.
+   */
+  coAdministered?: string[][];
   requiresPrior: string[];
   conflictsWith: string[];
   eligibility: OptionComparison["eligibility"];
@@ -383,9 +388,11 @@ function decisionCancerParents(g: ArgumentGraph, m: DecisionModel): Record<strin
 
 function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string, withQuestions = true): ApiDecision {
   const o = projectModelOverview(g, m);
+  const backbones = new Map(m.options.flatMap(x => (x.coAdministered ? [[x.id, x.coAdministered.map(alt => [...alt])] as const] : [])));
   const options: ApiOption[] = o.options.map(x => ({
     id: x.id, label: x.label, appliesTo: x.appliesTo, branches: x.branches,
-    intervention: x.intervention, requiresPrior: x.requiresPrior, conflictsWith: x.conflictsWith,
+    intervention: x.intervention, ...(backbones.has(x.id) ? { coAdministered: backbones.get(x.id) } : {}),
+    requiresPrior: x.requiresPrior, conflictsWith: x.conflictsWith,
     eligibility: x.eligibility, missingDimensions: x.missingDimensions, verdict: x.verdict,
     strongestFor: x.strongestFor, strongestAgainst: x.strongestAgainst, independentCohorts: x.independentCohorts,
     argumentsFor: x.argumentsFor, argumentsAgainst: x.argumentsAgainst, uncertainties: x.uncertainties,

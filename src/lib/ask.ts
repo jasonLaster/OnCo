@@ -159,12 +159,12 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
  * (product-class.ts), to tell whether a medicine is approved at all and whether a product was approved when and
  * where a question asks.
  */
-export type NamedLookup = (id: string) => { kind: string; names: string[]; status?: string; approved?: string[]; cls?: string } | undefined;
+export type NamedLookup = (id: string) => { kind: string; names: string[]; status?: string; approved?: string[]; cls?: string; target?: string } | undefined;
 
 /** A NamedLookup over search documents (`aka`, one alias a line, brand included) or Ask index entries (`aliases`). */
-export function namedLookup(entries: Iterable<{ id: string; kind: string; name: string; aka?: string; aliases?: string[]; status?: string; approved?: string[]; cls?: string }>): NamedLookup {
-  const m = new Map<string, { kind: string; names: string[]; status?: string; approved?: string[]; cls?: string }>();
-  for (const e of entries) m.set(e.id, { kind: e.kind, names: [e.name, ...(e.aliases ?? []), ...(e.aka ? e.aka.split("\n") : [])], status: e.status, approved: e.approved, cls: e.cls });
+export function namedLookup(entries: Iterable<{ id: string; kind: string; name: string; aka?: string; aliases?: string[]; status?: string; approved?: string[]; cls?: string; target?: string }>): NamedLookup {
+  const m = new Map<string, { kind: string; names: string[]; status?: string; approved?: string[]; cls?: string; target?: string }>();
+  for (const e of entries) m.set(e.id, { kind: e.kind, names: [e.name, ...(e.aliases ?? []), ...(e.aka ? e.aka.split("\n") : [])], status: e.status, approved: e.approved, cls: e.cls, target: e.target });
   return (id) => m.get(id);
 }
 
@@ -336,6 +336,17 @@ export function namedAbbreviations(question: string, lexical: Array<{ id: string
 }
 
 /**
+ * The one typed target of the one medicine a question names, when the concept search already ranks it in its top 12;
+ * otherwise nothing. Inferred, not named, so it follows the records the reader named. Reads the target from the lookup
+ * (search-index.ts carries it on the medicine's document), so nothing here needs the graph.
+ */
+export function namedTarget(drugs: string[], semantic: Array<{ id: string }>, lookup: NamedLookup): string[] {
+  if (drugs.length !== 1) return [];
+  const target = lookup(drugs[0])?.target;
+  return target && semantic.slice(0, NAMED_DEPTH).some((h) => h.id === target) ? [target] : [];
+}
+
+/**
  * Merge lexical and concept-search hits into one ordered id list (reciprocal rank fusion), capped at `k`. With
  * `named`, a medicine the question names (namedDrugs) comes first, so a reader who asks about Enhertu gets Enhertu's
  * page even when near-ties in the two lists would have left it seventh; then a technology the question names by its
@@ -345,13 +356,16 @@ export function namedAbbreviations(question: string, lexical: Array<{ id: string
  * (approvedFirst), and when the question asks what was approved in a period ("in the US in July 2026"), the products
  * approved then and there come ahead of the rest of the hits (approvedThen), after any named technology. A technology
  * named by its abbreviation in capitals (namedAbbreviations) counts as a named technology and follows the one-word names.
+ * When the question names exactly one medicine, its record types exactly one target, and the concept search already
+ * holds that target in its twelve, the target follows what the reader named (namedTarget): "What happened to
+ * tazemetostat in 2026?" keeps EZH2, which the fused list had left seventh.
  */
 export function retrieveIds(lexical: Array<{ id: string }>, semantic: Array<{ id: string }>, k = 6, named?: { question: string; lookup: NamedLookup }): string[] {
   const fused = fuseRanks([lexical, semantic]).map((h) => h.id);
   if (!named) return fused.slice(0, k);
   const drugs = namedDrugs(named.question, lexical, named.lookup);
   const concepts = [...new Set([...namedConcepts(named.question, lexical, named.lookup), ...namedAbbreviations(named.question, lexical, named.lookup)])];
-  if (drugs.length) return [...new Set([...drugs, ...concepts, ...fused])].slice(0, k);
+  if (drugs.length) return [...new Set([...drugs, ...concepts, ...namedTarget(drugs, semantic, named.lookup), ...fused])].slice(0, k);
   const checked = approvedFirst(named.question, fused, named.lookup);
   return [...new Set([...concepts, ...approvedThen(named.question, checked, named.lookup), ...checked])].slice(0, k);
 }

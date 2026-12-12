@@ -820,6 +820,71 @@
  ],
  "17699816": [
   {
+   "id": "sclc-slotman-cognition",
+   "kind": "comparison-test",
+   "cohort": "sclc-slotman",
+   "endpoint": "Patient-reported cognitive functioning through month 9 (EORTC QLQ-C30)",
+   "endpointType": "patient-reported",
+   "population": "Extensive-stage SCLC responding to chemotherapy, with brain imaging prompted by symptoms",
+   "groupBasis": "assigned-treatment",
+   "groups": [
+    "Prophylactic cranial irradiation",
+    "No further treatment"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, quality of life and Table 2",
+    "url": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa071780?articleTools=true",
+    "text": "No significant difference was found between the study groups in role functioning (P=0.17), cognitive functioning (P=0.07), or emotional functioning (P=0.18)."
+   },
+   "context": {
+    "text": "The rate of compliance with the quality-of-life assessment was 93.7% at baseline but decreased to 46.3% at 9 months."
+   }
+  },
+  {
+   "id": "sclc-slotman-brain-1y",
+   "kind": "landmark-rate",
+   "cohort": "sclc-slotman",
+   "endpoint": "Cumulative risk of symptomatic brain metastases",
+   "endpointType": "clinical",
+   "population": "Extensive-stage SCLC responding to chemotherapy, with brain imaging prompted by symptoms",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The cumulative risk of brain metastases within 1 year was 14.6% in the irradiation group (95% CI, 8.3 to 20.9) and 40.4% in the control group (95% CI, 32.1 to 48.6)."
+   },
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Prophylactic cranial irradiation",
+     "percent": 14.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 20.9
+     }
+    },
+    {
+     "group": "No further treatment",
+     "percent": 40.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.1,
+      "upper": 48.6
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "analysis": "primary"
+  },
+  {
    "id": "sclc-slotman-brain",
    "kind": "relative-effect",
    "cohort": "sclc-slotman",

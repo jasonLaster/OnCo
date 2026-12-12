@@ -21,6 +21,7 @@ const model = (slice: string, id: string): ToolSource => {
   return { label: `OnCo decision model — ${source.title}`, url: `${REPO}/${slice}/decision.ts` };
 };
 const NOT_KNOWN: CompiledAnswer = { value: "unknown", label: "Not known yet", hint: "Options that turn on this answer show as depending on it." };
+const MPN_UNKNOWN: CompiledAnswer = { value: "unknown", label: "Does not apply or not known" };
 const ECOG: CompiledQuestion = {
   id: "ecog", label: "ECOG performance status", hint: "Your team's score for how much the illness limits your daily activities.", icon: "watch",
   options: [
@@ -2572,6 +2573,114 @@ const CONFIGS: Record<string, CompileConfig> = {
       { label: "Ponatinib", href: "/drugs/ponatinib/" },
     ],
     asOf: ASOF,
+  },
+  "gist-treatment-decision": {
+    cancerId: "gist",
+    entityIds: ["gist"],
+    title: "Treatment for a gastrointestinal stromal tumour (GIST) after surgery or when it is advanced",
+    short: "GIST treatment by mutation and previous medicines",
+    lede: `Use your tumour test report and the names of medicines you have already taken to explore what the trials found. Here, advanced means the tumour cannot be removed by surgery or has spread. ${LEDE_END}`,
+    icon: "compass",
+    guideline: model("gist-treatment", "gist-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Which treatment decision are you facing?", hint: "For advanced GIST, choose the row that lists the medicines you have already had for advanced disease.", icon: "clock", options: [
+        { value: "after-surgery", label: "Starting treatment after surgery for a GIST at high risk of coming back", set: { gistSetting: ["resected-high-risk"] } },
+        { value: "extend", label: "After surgery, whether to continue imatinib beyond three years", set: { gistSetting: ["after-three-adjuvant-years"] } },
+        { value: "first", label: "First medicine for advanced GIST", set: { gistSetting: ["advanced-first-line"] } },
+        { value: "second", label: "Advanced GIST after imatinib", set: { gistSetting: ["after-imatinib"] }, drugs: ["imatinib"] },
+        { value: "third", label: "Advanced GIST after imatinib and sunitinib", set: { gistSetting: ["after-imatinib-sunitinib"] }, drugs: ["imatinib", "sunitinib"] },
+        { value: "fourth", label: "Advanced GIST after imatinib, sunitinib and regorafenib", set: { gistSetting: ["after-imatinib-sunitinib-regorafenib"] }, drugs: ["imatinib", "sunitinib", "regorafenib"] },
+        { ...NOT_KNOWN, priorUnknown: true },
+      ] },
+      { id: "mutation", label: "What did the first genetic test on the tumour find?", hint: "Look for KIT or PDGFRA in the report. An exon is a numbered part of a gene.", icon: "scan", options: [
+        { value: "exon-11", label: "KIT exon 11 mutation", set: { gistGenotype: ["kit-exon-11"] } },
+        { value: "exon-9", label: "KIT exon 9 mutation", set: { gistGenotype: ["kit-exon-9"] } },
+        { value: "d842v", label: "PDGFRA D842V mutation", set: { gistGenotype: ["pdgfra-d842v"] } },
+        { value: "wild-type", label: "Tested and no mutation found in either gene (wild type)", set: { gistGenotype: ["kit-pdgfra-wild-type"] } },
+        { value: "unknown", label: "Not tested or result not known" },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "What does my mutation tell us about which medicines might work?",
+      "How will we know whether treatment is helping?",
+      "Which side effects should I report straight away?",
+    ],
+    notes: [
+      "If your report names a different mutation or you have had a different sequence of medicines, ask your team which evidence fits.",
+      "Some cards describe a treatment used for comparison in a trial. Check with your team before changing a medicine or its dose.",
+    ],
+    links: [
+      { label: "Gastrointestinal stromal tumour", href: "/cancers/gist/" },
+      { label: "Imatinib", href: "/drugs/imatinib/" },
+    ],
+    asOf: "2026-12-12",
+  },
+  "mpn-treatment-decision": {
+    cancerId: "myeloproliferative-neoplasms",
+    entityIds: ["myeloproliferative-neoplasms", "primary-myelofibrosis", "polycythaemia-vera"],
+    title: "Treatment for myelofibrosis or polycythaemia vera (PV)",
+    short: "Myelofibrosis and polycythaemia vera treatment",
+    lede: `Explore how blood counts and previous treatment affect which studies fit your situation. Choose your current diagnosis, then select “Does not apply” for questions about the other condition. ${LEDE_END}`,
+    icon: "compass",
+    guideline: model("mpn-treatment", "mpn-treatment-decision"),
+    questions: [
+      { id: "diagnosis", label: "Which condition are you discussing with your team?", icon: "layers", options: [
+        { value: "mf", label: "Myelofibrosis, including myelofibrosis that developed after PV or essential thrombocythaemia", cancer: "primary-myelofibrosis" },
+        { value: "pv", label: "Polycythaemia vera (PV)", cancer: "polycythaemia-vera" },
+        NOT_KNOWN,
+      ] },
+      { id: "risk", label: "Which risk group did your team give for myelofibrosis?", hint: "Your report may call this the IPSS or DIPSS risk group.", icon: "flag", options: [
+        { value: "low", label: "Low", set: { mfRisk: ["low"] } },
+        { value: "intermediate-1", label: "Intermediate 1", set: { mfRisk: ["intermediate-1"] } },
+        { value: "intermediate-2", label: "Intermediate 2", set: { mfRisk: ["intermediate-2"] } },
+        { value: "high", label: "High", set: { mfRisk: ["high"] } },
+        MPN_UNKNOWN,
+      ] },
+      { id: "platelets", label: "For myelofibrosis, what is your platelet count?", hint: "Use the number in billions per litre (× 10⁹/L). Ask your team if the units differ.", icon: "scan", options: [
+        { value: "below-50", label: "Below 50", set: { mfPlatelets: ["below-50"] } },
+        { value: "50-99", label: "50 to under 100", set: { mfPlatelets: ["50-to-99"] } },
+        { value: "100-plus", label: "100 or more", set: { mfPlatelets: ["100-or-more"] } },
+        MPN_UNKNOWN,
+      ] },
+      { id: "anaemia", label: "For myelofibrosis, has your team said you have anaemia (low haemoglobin)?", icon: "question", options: [
+        { value: "yes", label: "Yes", set: { mfAnaemia: ["anaemic"] } },
+        { value: "no", label: "No", set: { mfAnaemia: ["not-anaemic"] } },
+        MPN_UNKNOWN,
+      ] },
+      { id: "jak", label: "Have you taken a JAK inhibitor such as ruxolitinib for myelofibrosis?", icon: "clock", options: [
+        { value: "no", label: "No", set: { mfPriorJak: ["naive"] } },
+        { value: "yes", label: "Yes", set: { mfPriorJak: ["exposed"] } },
+        MPN_UNKNOWN,
+      ] },
+      { id: "hydroxyurea", label: "For PV, how has treatment with hydroxyurea gone?", icon: "clock", options: [
+        { value: "none", label: "I have not taken it", set: { pvHydroxyurea: ["naive"] } },
+        { value: "working", label: "It is working and I can tolerate it", set: { pvHydroxyurea: ["responding"] } },
+        { value: "failed", label: "It has not worked well enough or I could not tolerate it", set: { pvHydroxyurea: ["resistant-or-intolerant"] } },
+        MPN_UNKNOWN,
+      ] },
+      { id: "phlebotomy", label: "For PV, do you still need regular blood removal (phlebotomy)?", hint: "This keeps down the proportion of your blood made up of red cells, called the haematocrit.", icon: "question", options: [
+        { value: "yes", label: "Yes", set: { pvPhlebotomy: ["dependent"] } },
+        { value: "no", label: "No", set: { pvPhlebotomy: ["not-dependent"] } },
+        MPN_UNKNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which studies included people with blood counts like mine?",
+      "What change in my symptoms or blood counts would tell us treatment is helping?",
+      "Which treatments are available to me and which are still being studied?",
+    ],
+    notes: [
+      "The cards include treatments and blood count targets used for comparison in trials. Ask your team which goal fits you.",
+      "A trial can include people outside the group a medicine is approved for. For example, the US approval for pacritinib in myelofibrosis specifies a platelet count below 50 × 10⁹/L.",
+    ],
+    links: [
+      { label: "Myeloproliferative neoplasms", href: "/cancers/myeloproliferative-neoplasms/" },
+      { label: "Primary myelofibrosis", href: "/cancers/primary-myelofibrosis/" },
+      { label: "Polycythaemia vera", href: "/cancers/polycythaemia-vera/" },
+    ],
+    asOf: "2026-12-12",
   },
 };
 

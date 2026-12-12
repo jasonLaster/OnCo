@@ -98,6 +98,10 @@ export const decisions: DecisionModelInput[] = [
         label: "Nivolumab with chemotherapy before surgery only (CheckMate 816)",
         appliesTo: { ...RESECTABLE_BEFORE_TREATMENT, lungStage: ["II", "IIIA"] },
         intervention: ["nivolumab"],
+        // Opdivo US label 14.3 (DailyMed, read 2026-12-12): "Platinum-doublet chemotherapy consisted of paclitaxel ...
+        // and carboplatin ... (any histology); pemetrexed ... and cisplatin ... (non-squamous histology); or gemcitabine
+        // ... and cisplatin ... (squamous histology)."
+        coAdministered: [["paclitaxel", "carboplatin"], ["pemetrexed", "cisplatin"], ["gemcitabine", "cisplatin"]],
         argumentsFor: [
           { claim: "nsclc-neoadjuvant-nivolumab-os", summary: "Overall survival improved at the final analysis with three cycles before surgery." },
           { claim: "nsclc-neoadjuvant-nivolumab-efs", summary: "Event-free survival improved compared with chemotherapy alone." },
@@ -110,6 +114,9 @@ export const decisions: DecisionModelInput[] = [
         label: "Pembrolizumab with chemotherapy before surgery, then pembrolizumab after surgery (KEYNOTE-671)",
         appliesTo: RESECTABLE_BEFORE_TREATMENT,
         intervention: ["pembrolizumab"],
+        // KEYNOTE-671 (NCT03425643, ClinicalTrials.gov arms, read 2026-12-12): "platinum doublet neoadjuvant
+        // chemotherapy (NAC), consisting of cisplatin ... and either Gemcitabine ... or Pemetrexed".
+        coAdministered: [["cisplatin", "gemcitabine"], ["cisplatin", "pemetrexed"]],
         argumentsFor: [
           { claim: "nsclc-perioperative-pembrolizumab-os", summary: "Overall survival improved with the full perioperative course." },
           { claim: "nsclc-perioperative-pembrolizumab-efs", summary: "The event-free survival advantage persisted at five years." },
@@ -122,6 +129,12 @@ export const decisions: DecisionModelInput[] = [
         label: "Durvalumab with chemotherapy before surgery, then durvalumab after surgery (AEGEAN)",
         appliesTo: { ...RESECTABLE_BEFORE_TREATMENT, stagingEdition: ["ajcc-8"] },
         intervention: ["durvalumab"],
+        // AEGEAN (NCT03800134, ClinicalTrials.gov arms, read 2026-12-12): "cisplatin with pemetrexed; carboplatin with
+        // pemetrexed; carboplatin with paclitaxel; cisplatin with gemcitabine (or carboplatin with gemcitabine for
+        // patients who have comorbidities or who are unable to tolerate cisplatin ...)".
+        coAdministered: [
+          ["cisplatin", "pemetrexed"], ["carboplatin", "pemetrexed"], ["carboplatin", "paclitaxel"], ["cisplatin", "gemcitabine"], ["carboplatin", "gemcitabine"],
+        ],
         argumentsFor: [
           { claim: "nsclc-perioperative-durvalumab-efs", summary: "Event-free survival improved in the efficacy population without documented EGFR or ALK alterations." },
         ],

@@ -2,11 +2,16 @@ import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { arms } from "./bindings";
 import { comparisonGap } from "./claims-absence";
 import { meso } from "./cohorts";
-import { beatEpi, beatNon, epi, first, maps, mars, non, pleural, relapse, untreated } from "./situations";
+import { afterInduction, beatEpi, beatNon, epi, first, maps, mars, non, pleural, relapse, untreated } from "./situations";
 
 export const decisionId = "pleural-mesothelioma-decision";
 const reason = (id: string, summary: string) => ({ claim: meso(id), summary });
 const uncertainties = [comparisonGap.id];
+const choice = reason("first-line-choice", "The two immunotherapy approaches have no direct comparison. Cell type and side effects matter when choosing between them.");
+const chemotherapyLimits = [
+  reason("cm-os", "In people with performance status 0 or 1, nivolumab and ipilimumab improved survival over platinum and pemetrexed."),
+  reason("kn-os", "Adding pembrolizumab to chemotherapy also improved survival in a separate trial in people with performance status 0 or 1."),
+];
 
 export const decisions: DecisionModelInput[] = [{
   id: decisionId,
@@ -18,13 +23,13 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: non, intervention: arms.cm.intervention, uncertainties,
       argumentsFor: [reason("cm-non", "The survival difference versus chemotherapy was largest for sarcomatoid and biphasic tumours considered together."),
         reason("cm-histology", "Differences in survival on chemotherapy may help explain the contrast between cell types."),
-        reason("cm-os", "The survival advantage persisted in the full trial population.")],
+        reason("cm-os", "The survival advantage persisted in the full trial population."), choice],
       argumentsAgainst: [reason("cm-stop", "Side effects led some people to stop both medicines.")],
     },
     {
       id: meso("dual-epi"), label: "Nivolumab and ipilimumab for epithelioid disease",
       appliesTo: epi, intervention: arms.cm.intervention, uncertainties,
-      argumentsFor: [reason("cm-os", "The full trial showed longer survival than with chemotherapy.")],
+      argumentsFor: [reason("cm-os", "The full trial showed longer survival than with chemotherapy."), choice],
       argumentsAgainst: [reason("cm-epi", "The smaller difference in epithelioid disease could reflect chance."),
         reason("cm-ae", "Both treatments caused severe side effects.")],
     },
@@ -32,13 +37,13 @@ export const decisions: DecisionModelInput[] = [{
       id: meso("pembro-non"), label: "Pembrolizumab with platinum and pemetrexed for non-epithelioid disease",
       appliesTo: non, intervention: arms.kn.intervention, uncertainties,
       argumentsFor: [reason("kn-os", "Adding pembrolizumab improved survival overall."),
-        reason("kn-non", "The exploratory result in this cell type favoured adding pembrolizumab.")],
+        reason("kn-non", "The exploratory result in this cell type favoured adding pembrolizumab."), choice],
       argumentsAgainst: [reason("kn-ae", "Severe treatment-related side effects increased.")],
     },
     {
       id: meso("pembro-epi"), label: "Pembrolizumab with platinum and pemetrexed for epithelioid disease",
       appliesTo: epi, intervention: arms.kn.intervention, uncertainties,
-      argumentsFor: [reason("kn-os", "Adding pembrolizumab prolonged survival across the trial population.")],
+      argumentsFor: [reason("kn-os", "Adding pembrolizumab prolonged survival across the trial population."), choice],
       argumentsAgainst: [reason("kn-epi", "The epithelioid subgroup alone left the benefit uncertain."),
         reason("kn-admit", "More people needed hospital care for serious side effects.")],
     },
@@ -47,6 +52,13 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: untreated, intervention: arms.vog.intervention,
       argumentsFor: [reason("vog-os", "People lived longer than with cisplatin alone."),
         reason("vog-ttp", "The cancer also took longer to grow.")],
+      argumentsAgainst: chemotherapyLimits,
+    },
+    {
+      id: meso("carboplatin-pemetrexed"), label: "Carboplatin and pemetrexed if cisplatin is unsuitable",
+      appliesTo: untreated, intervention: ["carboplatin", "pemetrexed"],
+      argumentsFor: [reason("carboplatin-substitution", "ASCO lists carboplatin as a substitute if you may have trouble tolerating cisplatin. Your team still needs to check whether you can receive pemetrexed.")],
+      argumentsAgainst: chemotherapyLimits,
     },
     {
       id: meso("bevacizumab"), label: "Add bevacizumab to cisplatin and pemetrexed if eligible",
@@ -59,15 +71,16 @@ export const decisions: DecisionModelInput[] = [{
       id: meso("surgery"), label: "Add pleurectomy decortication, usually extended, after initial chemotherapy",
       appliesTo: mars, intervention: arms.mars.intervention, conflictsWith: [meso("no-surgery")],
       argumentsAgainst: [reason("mars-os", "Even in people fit for surgery, survival was worse with the operation."),
+        reason("mars-interaction", "The excess risk of death with surgery was larger outside the pure epithelioid group."),
         reason("mars-early", "Among people who underwent surgery, 9% died within 90 days."),
         reason("mars-events", "Serious complications were more frequent."),
         reason("mars-qol", "Patients reported worse quality of life.")],
     },
     {
-      id: meso("no-surgery"), label: "Continue chemotherapy without radical surgery",
-      appliesTo: mars, intervention: arms.mars.comparator, conflictsWith: [meso("surgery")],
-      argumentsFor: [reason("mars-os", "Survival favoured chemotherapy alone over adding radical surgery."),
-        reason("mars-qol", "People reported better quality of life without the operation.")],
+      id: meso("no-surgery"), label: "Discuss continuing chemotherapy without radical surgery",
+      appliesTo: afterInduction, intervention: arms.mars.comparator, conflictsWith: [meso("surgery")],
+      argumentsFor: [reason("mars-os", "Among people fit for surgery, survival favoured chemotherapy alone. The trial did not study people too unwell for the operation."),
+        reason("mars-qol", "In that same trial, people reported better quality of life without the operation.")],
     },
     {
       id: meso("atezo-non"), label: "Trial evidence for adding atezolizumab to bevacizumab, carboplatin and pemetrexed in non-epithelioid disease",

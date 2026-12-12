@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { allTreatment } from "@/data/reasoning/all-treatment";
 import { e1910, eliana, phFirstB, relapsed, relapsedPhNegative, tAdult, tYoung } from "@/data/reasoning/all-treatment/situations";
+import { excludesAllSubtype } from "@/data/reasoning/all-treatment/subtype-exclusions";
 import papers from "@/data/spikes/all-treatment-papers";
 import { graph } from "@/lib/graph";
-import { evaluateDecision } from "./decision";
+import { evaluateDecision, optionSituations } from "./decision";
+import { evaluateEligibilityLite } from "./eligibility";
 import { compareOptions } from "./reasoner";
 import type { Situation } from "./situation";
 
@@ -36,6 +38,37 @@ describe("Acute lymphoblastic leukaemia trial reasoning", () => {
     expect(options({ ...phFirstB, allPhStatus: ["ph-negative"] }).get("all-ponatinib-chemo")?.eligibility).toBe("ineligible");
     expect(options({ ...tYoung, allAge: ["3-to-17"] }).get("all-nelarabine-adult")?.eligibility).toBe("ineligible");
     expect(options({ ...tAdult, allAge: ["32-to-65"] }).get("all-nelarabine-young")?.eligibility).toBe("ineligible");
+  });
+
+  it("rejects incompatible paediatric branches without inferring eligibility from a diagnosis", () => {
+    const excluded = (id: string, cancer: string) =>
+      optionSituations(decision.options.find(o => o.id === id)!).every(b => excludesAllSubtype(b, cancer));
+    for (const o of decision.options) expect(excluded(o.id, "all-infant"), o.id).toBe(true);
+    for (const cancer of ["all-paediatric-standard-risk", "all-paediatric-ph-positive"]) {
+      for (const id of ["all-blina-relapse", "all-chemo-relapse", "all-brexu", "all-inotuzumab"]) {
+        expect(excluded(id, cancer), id).toBe(true);
+      }
+      expect(excluded("all-tisa", cancer)).toBe(false);
+      expect(options({ ...eliana, cancer, allAge: undefined }).get("all-tisa")?.eligibility).toBe("undetermined");
+      expect(options({ ...eliana, cancer, allAge: ["3-to-17"] }).get("all-tisa")?.eligibility).toBe("applies");
+    }
+    expect(excluded("all-nelarabine-young", "all-paediatric-standard-risk")).toBe(true);
+    expect(excludesAllSubtype({ ...relapsedPhNegative, allAge: undefined }, "all-paediatric-ph-positive")).toBe(true);
+    expect(excludesAllSubtype({ ...eliana, allAge: ["under-1"] }, "all-infant")).toBe(false);
+    expect(excluded("all-blina-relapse", "all-leukemia")).toBe(false);
+  });
+
+  it("blocks contradictory subtype answers on the board and in the browser", () => {
+    const cases: [string, Situation][] = [
+      ["all-tisa", { ...eliana, cancer: "all-infant", allAge: ["3-to-17"] }],
+      ["all-blina-relapse", { ...relapsedPhNegative, cancer: "all-paediatric-ph-positive", allAge: ["32-to-65"] }],
+      ["all-nelarabine-young", { ...tYoung, cancer: "all-paediatric-standard-risk", allAge: ["3-to-17"] }],
+    ];
+    for (const [id, patient] of cases) {
+      const branches = optionSituations(decision.options.find(o => o.id === id)!);
+      expect(options(patient).get(id)?.eligibility, id).toBe("ineligible");
+      expect(evaluateEligibilityLite(branches, patient, reasoning.cancerParents).eligibility, id).toBe("ineligible");
+    }
   });
 
   it("marks every single-group option with an open doubt about the missing comparison", () => {

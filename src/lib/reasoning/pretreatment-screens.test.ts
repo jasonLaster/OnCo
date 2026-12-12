@@ -57,8 +57,11 @@ describe("pre-treatment screens", () => {
       expect(screened.length, option).toBeGreaterThan(0);
       expect(done.options.flatMap(o => o.requiredScreens), option).toEqual([]);
       expect(done.requiredScreens, option).toEqual([]);
-      // Stating every screen cleared changes the screens and the list of unread facts, and nothing else.
-      const strip = (x: typeof open) => JSON.stringify({ ...x, requiredScreens: [], unreadFacts: [], options: x.options.map(o => ({ ...o, requiredScreens: [] })) });
+      // Stating every screen cleared changes the screens, unread facts, and read-only enrolment caveats — never verdict, ranking, pending tests, or contraindications.
+      const strip = (x: typeof open) => JSON.stringify({
+        ...x, requiredScreens: [], unreadFacts: [],
+        options: x.options.map(o => ({ ...o, requiredScreens: [], caveats: [], enrolment: undefined })),
+      });
       expect(strip(done), option).toBe(strip(open));
       for (const s of screened) expect(open.nextTests.some(t => t.dimension === s.dimension), `${option} ${s.dimension}`).toBe(false);
     }

@@ -1,3 +1,4 @@
+import allTreatmentPapers from "@/data/spikes/all-treatment-papers";
 import amlMdsPapers from "@/data/spikes/aml-mds-papers";
 import bccTreatmentPapers from "@/data/spikes/bcc-treatment-papers";
 import biliaryTractPapers from "@/data/spikes/biliary-tract-papers";
@@ -8,11 +9,13 @@ import breastSurvivorshipPapers from "@/data/spikes/breast-survivorship-papers";
 import cllPapers from "@/data/spikes/cll-papers";
 import { colonAdjuvantPilotPapers } from "@/data/spikes/colon-adjuvant-papers";
 import colorectalFulltextPapers from "@/data/spikes/colorectal-fulltext-papers";
+import cutaneousSccMerkelPapers from "@/data/spikes/cutaneous-scc-merkel-papers";
 import { dipgEvidencePapers } from "@/data/spikes/dipg-evidence-papers";
 import dlbclReasoningPapers from "@/data/spikes/dlbcl-reasoning-papers";
 import gallbladderPolypPapers from "@/data/spikes/gallbladder-polyp-papers";
 import gastricGejPapers from "@/data/spikes/gastric-gej-papers";
 import glioblastomaReasoningPapers from "@/data/spikes/glioblastoma-reasoning-papers";
+import gistTreatmentPapers from "@/data/spikes/gist-treatment-papers";
 import gynaeEndometrialCervicalPapers from "@/data/spikes/gynae-endometrial-cervical-papers";
 import hccPapers from "@/data/spikes/hcc-papers";
 import her2ResidualAdjuvantPapers from "@/data/spikes/her2-residual-adjuvant-papers";
@@ -41,11 +44,13 @@ import ovarianFulltextPapers from "@/data/spikes/ovarian-fulltext-papers";
 import ovarianMaintenancePapers from "@/data/spikes/ovarian-maintenance-papers";
 import ovarianRecurrentPapers from "@/data/spikes/ovarian-recurrent-papers";
 import { pancreaticFirstPapers } from "@/data/spikes/pancreatic-first-papers";
+import pleuralMesotheliomaPapers from "@/data/spikes/pleural-mesothelioma-papers";
 import prostateFulltextPapers from "@/data/spikes/prostate-fulltext-papers";
 import { localisedPilotPapers } from "@/data/spikes/prostate-localised-papers";
 import rccReasoningPapers from "@/data/spikes/rcc-reasoning-papers";
 import { rectalNeoadjuvantPapers } from "@/data/spikes/rectal-neoadjuvant-papers";
 import redTeamIntegrityPapers from "@/data/spikes/red-team-integrity-papers";
+import softTissueSarcomaPapers from "@/data/spikes/soft-tissue-sarcoma-papers";
 import thyroidTreatmentPapers from "@/data/spikes/thyroid-treatment-papers";
 import tnbcFulltextPapers from "@/data/spikes/tnbc-fulltext-papers";
 import { tnbcPerioperativePapers } from "@/data/spikes/tnbc-perioperative-papers";
@@ -60,6 +65,7 @@ import urothelialTreatmentPapers from "@/data/spikes/urothelial-treatment-papers
  * is missing here. Build-time only: the browser reads the mark from the search index, not this list.
  */
 const RECORDS = [
+  allTreatmentPapers.entities,
   amlMdsPapers.entities,
   bccTreatmentPapers.entities,
   biliaryTractPapers.entities,
@@ -70,11 +76,13 @@ const RECORDS = [
   cllPapers.entities,
   colonAdjuvantPilotPapers,
   colorectalFulltextPapers.entities,
+  cutaneousSccMerkelPapers.entities,
   dipgEvidencePapers,
   dlbclReasoningPapers.entities,
   gallbladderPolypPapers.entities,
   gastricGejPapers.entities,
   glioblastomaReasoningPapers.entities,
+  gistTreatmentPapers.entities,
   gynaeEndometrialCervicalPapers.entities,
   hccPapers.entities,
   her2ResidualAdjuvantPapers.entities,
@@ -103,11 +111,13 @@ const RECORDS = [
   ovarianMaintenancePapers.entities,
   ovarianRecurrentPapers.entities,
   pancreaticFirstPapers,
+  pleuralMesotheliomaPapers.entities,
   prostateFulltextPapers.entities,
   localisedPilotPapers,
   rccReasoningPapers.entities,
   rectalNeoadjuvantPapers,
   redTeamIntegrityPapers.entities,
+  softTissueSarcomaPapers.entities,
   thyroidTreatmentPapers.entities,
   tnbcFulltextPapers.entities,
   tnbcPerioperativePapers,
@@ -115,7 +125,7 @@ const RECORDS = [
   urothelialTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 53;
+export const EVIDENCE_PAPER_FILES = 58;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

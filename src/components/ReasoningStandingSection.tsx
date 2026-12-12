@@ -32,6 +32,11 @@ const TIER_BAR: Record<GradeTier, string> = { high: "bg-emerald-500", moderate: 
 const TIERS = REASONING_TIERS;
 
 const SMALL = "text-[13px] leading-snug";
+/**
+ * The furniture a section repeats on every claim is one short class each (.rs-* in globals.css), for the reason the
+ * year rows carry .yr-*: a medicine's section prints dozens of claims, and the Tailwind utilities were a large part of
+ * each one's markup. The section's budget is in src/lib/reasoning/entity-views.test.ts.
+ */
 
 /** Whether the graph holds anything for this record: the page asks before it builds the section, so a record without it costs nothing. */
 export function hasReasoningStanding(e: Entity): boolean {
@@ -100,10 +105,10 @@ function Frame({ kind, title, lede, children, proof }: { kind: string; title: st
 
 /** The certainty as a dot and a word: colour never carries it alone, and the markup stays small on a page that repeats it. */
 function TierPill({ tier }: { tier: GradeTier }) {
-  return <span className="chip bg-foreground/5 text-xs" data-tier={tier} aria-label={`Certainty of evidence: ${TIER_LABEL[tier].toLowerCase()}`}><i aria-hidden className={`h-2 w-2 rounded-full ${TIER_BAR[tier]}`} />{TIER_LABEL[tier]}</span>;
+  return <span className="chip rs-c" data-tier={tier} aria-label={`Certainty of evidence: ${TIER_LABEL[tier].toLowerCase()}`}><i aria-hidden className={`rs-dot ${TIER_BAR[tier]}`} />{TIER_LABEL[tier]}</span>;
 }
 
-const nctLink = (nct: string) => <a key={nct} className="chip bg-foreground/5 text-xs hover:underline" href={`https://clinicaltrials.gov/study/${nct}`} rel="noopener" aria-label={`Registry entry ${nct} on ClinicalTrials.gov`}>{nct}</a>;
+const nctLink = (nct: string) => <a key={nct} className="chip rs-c hover:underline" href={`https://clinicaltrials.gov/study/${nct}`} rel="noopener" aria-label={`Registry entry ${nct} on ClinicalTrials.gov`}>{nct}</a>;
 
 /**
  * One claim: the certainty and the sentence on the summary line; inside, what lowered the certainty (the ledger's
@@ -117,11 +122,11 @@ function Claim({ c }: { c: ClaimView }) {
   return (
     <li>
       <details className="card">
-        <summary className={`cursor-pointer p-3 ${SMALL}`}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</summary>
-        <div className="space-y-2 border-t border-border p-3 text-xs text-muted">
+        <summary className="rs-sum"><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</summary>
+        <div className="rs-body">
           <p>{start}. {stand}.</p>
-          {c.downgrades.length > 0 && <ul className="list-disc space-y-1 ps-5">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{domainLabel(l.domain)} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
-          {c.openDefeaters.length > 0 && <div><div className="kicker mb-1">Open reasons for doubt</div><ul className="list-disc space-y-1 ps-5">{c.openDefeaters.map((d) => <li key={d.id}>{d.statement}</li>)}</ul></div>}
+          {c.downgrades.length > 0 && <ul className="rs-ul">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{domainLabel(l.domain)} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
+          {c.openDefeaters.length > 0 && <div><div className="kicker mb-1">Open reasons for doubt</div><ul className="rs-ul">{c.openDefeaters.map((d) => <li key={d.id}>{d.statement}</li>)}</ul></div>}
           {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Registered trials that could answer it</span>{c.ongoingTrials.map(nctLink)}</div>}
         </div>
       </details>
@@ -138,11 +143,11 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
   const more = cancers.size === 1 ? `/reasoning/?tab=claims&cancer=${encodeURIComponent([...cancers][0])}` : "/reasoning/?tab=claims";
   return (
     <div>
-      <H className="kicker mb-2">{title} <span className="tabular-nums font-normal">({claims.length})</span></H>
+      <H className="kicker mb-2">{title} <span className="rs-n">({claims.length})</span></H>
       <ul className="space-y-2">{shown.map((c) => <Claim key={c.id} c={c} />)}</ul>
       {restAll.length > 0 && (
         <details className="mt-2">
-          <summary className="cursor-pointer text-xs text-muted">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
+          <summary className="rs-more">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
           {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>}
           {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href={more}>reasoning workbench</Link>.</p>}
         </details>
@@ -319,7 +324,7 @@ function TierBar({ v }: { v: CancerReasoningView }) {
       <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-foreground/10" role="img" aria-label={`Certainty of ${v.claimCount} claims: ${summary}`}>
         {TIERS.filter((t) => v.tiers[t]).map((t) => <span key={t} className={TIER_BAR[t]} style={{ width: `${(v.tiers[t] / total) * 100}%` }} />)}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">{TIERS.filter((t) => v.tiers[t]).map((t) => <li key={t} className="flex items-center gap-1.5"><span aria-hidden className={`h-2 w-2 rounded-full ${TIER_BAR[t]}`} /><span>{TIER_LABEL[t]}</span><span className="tabular-nums text-muted">{v.tiers[t]}</span></li>)}</ul>
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">{TIERS.filter((t) => v.tiers[t]).map((t) => <li key={t} className="flex items-center gap-1.5"><span aria-hidden className={`rs-dot ${TIER_BAR[t]}`} /><span>{TIER_LABEL[t]}</span><span className="tabular-nums text-muted">{v.tiers[t]}</span></li>)}</ul>
       {v.openDefeaters > 0 && <p className="mt-2 text-xs text-muted tabular-nums">{v.openDefeaters} stated {v.openDefeaters === 1 ? "reason" : "reasons"} for doubt still open.</p>}
     </div>
   );

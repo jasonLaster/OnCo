@@ -24,11 +24,12 @@ function EventRow({ e }: { e: YearEvent }) {
   const refs = e.refs.map((id) => g.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
   // One short class per part (.yr-* in globals.css), for the same reason the reference pills carry .k-*: a year page
   // renders up to eight hundred of these rows, and the Tailwind utilities were most of the markup of each one.
+  // The title link's hover underline is .yr-t > a there too, not a class on every row.
   return (
     <li className="yr">
       <div className="yr-h">
         <span className="yr-d">{dateLabel(e.date)}</span>
-        <span className="yr-t">{from ? <Link className="hover:underline" href={routeFor(from)}>{e.title}</Link> : e.title}</span>
+        <span className="yr-t">{from ? <Link href={routeFor(from)}>{e.title}</Link> : e.title}</span>
       </div>
       {e.note && <p className="yr-n">{e.note}</p>}
       {refs.length > 0 && <div className="yr-r">{refs.map((r) => <Link key={r.id} className={refChipClass(r.kind)} href={routeFor(r)}>{r.name}</Link>)}</div>}

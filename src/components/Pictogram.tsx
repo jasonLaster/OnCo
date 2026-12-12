@@ -12,6 +12,9 @@ const hrText = (o: Outcome) => o.hr !== undefined ? `HR ${o.hr}${o.ci ? ` (${o.c
 /** "Out of 100 people" dot grid for one arm of a percent endpoint. */
 function DotGrid({ pct, color, label, n }: { pct: number; color: string; label: string; n?: number }) {
   const filled = Math.round(Math.min(100, Math.max(0, pct)));
+  // The fill and the class sit on two groups rather than on each of the 100 circles: the same drawing in the same
+  // order, at about a third of the markup on every trial page that shows a percent endpoint.
+  const dot = (i: number) => <circle key={i} cx={4 + (i % 25) * 8} cy={5 + Math.floor(i / 25) * 10} r={3} />;
   return (
     <div className="min-w-[180px]">
       <div className="flex items-baseline justify-between gap-2 mb-1">
@@ -19,10 +22,8 @@ function DotGrid({ pct, color, label, n }: { pct: number; color: string; label: 
         <span className="text-sm tabular-nums"><span className="font-semibold">{pct}</span><span className="text-muted"> of 100</span></span>
       </div>
       <svg viewBox="0 0 200 40" className="w-full h-auto" role="img" aria-label={`${label}: ${pct} out of 100`}>
-        {Array.from({ length: 100 }, (_, i) => {
-          const col = i % 25, row = Math.floor(i / 25);
-          return <circle key={i} cx={4 + col * 8} cy={5 + row * 10} r={3} fill={i < filled ? color : "currentColor"} className={i < filled ? "" : "text-foreground/15"} />;
-        })}
+        <g fill={color}>{Array.from({ length: filled }, (_, i) => dot(i))}</g>
+        <g fill="currentColor" className="text-foreground/15">{Array.from({ length: 100 - filled }, (_, i) => dot(filled + i))}</g>
       </svg>
       {n !== undefined && <div className="text-[11px] text-muted mt-0.5">n = {n.toLocaleString()}</div>}
     </div>

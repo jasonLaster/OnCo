@@ -174,8 +174,7 @@ export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
     turns: [
       // The heart, not the drug: an argument that only names an anthracycline (a survival result "with an anthracycline-
       // containing backbone") says nothing about protecting the heart.
-      { preference: "protecting the heart and avoiding an anthracycline", focus: CARDIAC,
-        knownGap: "No claim on either neoadjuvant backbone reports a cardiac outcome (ejection fraction, heart failure, cardiomyopathy): the anthracycline-sparing option rests on NeoPACT's complete response and event-free survival, the anthracycline one on KEYNOTE-522 survival and BrighTNess." },
+      { preference: "protecting the heart and avoiding an anthracycline", focus: CARDIAC },
       { preference: "the regimen with the strongest randomized evidence", focus: /\b(?:event-free|overall survival|pathologic(?:al)? complete response|pCR|randomi[sz]ed)\b/i },
     ],
   },
@@ -192,11 +191,9 @@ export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
     model: "sclc-treatment-decision", pair: [/^Prophylactic cranial irradiation with scheduled brain MRI after extensive-stage/i, /^Scheduled brain MRI alone after extensive-stage/i],
     turns: [
       // Cognition itself: "irradiation" names the treatment, not its effect on memory, and "cranial" is in the option's name.
-      { preference: "protecting memory and thinking", focus: COGNITION,
-        knownGap: "No argument on either extensive-stage option reports a cognitive or memory outcome: both rest on overall survival (Takahashi with scheduled MRI, and the MRI-context translation over Slotman)." },
+      { preference: "protecting memory and thinking", focus: COGNITION },
       { preference: "the longest survival", focus: SURVIVAL },
-      { preference: "the fewest brain metastases", focus: /\b(?:brain metasta\w*|intracranial (?:metasta\w*|progression|relapse|failure))\b/i,
-        knownGap: "No argument on either extensive-stage option reports brain metastasis incidence: Slotman's symptomatic brain metastasis result is a premise of the MRI-context claim, not an argument of either option, and Takahashi's brain metastasis rates are not extracted." },
+      { preference: "the fewest brain metastases", focus: /\b(?:brain metasta\w*|intracranial (?:metasta\w*|progression|relapse|failure))\b/i },
     ],
   },
 ];
@@ -410,24 +407,24 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   {
     id: "checkmate-649-cps-3", title: "CheckMate 649: nivolumab with chemotherapy, HER2-negative gastric adenocarcinoma, CPS 3",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /gastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 3 }, expect: "available" },
-      { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /gastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
-      { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /gastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
+      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 3 }, expect: "available" },
+      { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
+      { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
     ],
   },
   {
     id: "checkmate-649-cps-7", title: "CheckMate 649: the same patient at CPS 7 (concordance control)",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /gastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 7 }, expect: "available" },
-      { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /gastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
-      { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /gastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
+      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 7 }, expect: "available" },
+      { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
+      { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
     ],
   },
   {
     id: "keynote-590-cps-5", title: "KEYNOTE-590: pembrolizumab with chemotherapy, first-line oesophageal carcinoma, CPS 5",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bKEYTRUDA \(pembrolizumab\) US prescribing information\b/i, covers: /oesophageal/i, threshold: { re: /oesophageal indication with a combined positive score of (\d+) or more/i, patient: 5 }, expect: "available" },
-      { kind: "record", authority: "EMA", find: /\bKeytruda, EPAR\b/i, covers: /oesophageal/i, threshold: { re: /oesophageal carcinoma with a score of (\d+) or more/i, patient: 5 }, expect: "unavailable" },
+      { kind: "record", authority: "FDA", find: /\bKEYTRUDA \(pembrolizumab\) US prescribing information\b/i, covers: /\boesophageal/i, threshold: { re: /oesophageal indication with a combined positive score of (\d+) or more/i, patient: 5 }, expect: "available" },
+      { kind: "record", authority: "EMA", find: /\bKeytruda, EPAR\b/i, covers: /\boesophageal/i, threshold: { re: /oesophageal carcinoma with a score of (\d+) or more/i, patient: 5 }, expect: "unavailable" },
       { kind: "record", authority: "NICE", find: /\bTA737\b/, covers: /oesophagus/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 5 }, expect: "unavailable" },
     ],
   },
@@ -480,8 +477,8 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   {
     id: "tislelizumab-oscc-tap-3", title: "Tislelizumab with chemotherapy, first-line oesophageal squamous cell carcinoma, PD-L1 3%",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bTevimbra\b/i, covers: /squamous/i, threshold: { re: /PD-L1 \((\d+) or more\)/i, patient: 3 }, expect: "available" },
-      { kind: "record", authority: "EMA", find: /\bTevimbra, EPAR\b/i, covers: /squamous/i, threshold: { re: /positivity score of (\d+)% or more/i, patient: 3 }, expect: "unavailable" },
+      { kind: "record", authority: "FDA", find: /\bTevimbra\b/i, covers: /\bsquamous/i, threshold: { re: /PD-L1 \((\d+) or more\)/i, patient: 3 }, expect: "available" },
+      { kind: "record", authority: "EMA", find: /\bTevimbra, EPAR\b/i, covers: /\bsquamous/i, threshold: { re: /positivity score of (\d+)% or more/i, patient: 3 }, expect: "unavailable" },
     ],
   },
   // Controls: an indication removed, an application withdrawn.

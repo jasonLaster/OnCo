@@ -10,7 +10,7 @@ import {
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
-import { assayResolvedPatient, safetyCriteria } from "./patient-safety";
+import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
 
 /**
  * DECISIONS AS DATA (Strategy 10).
@@ -65,6 +65,14 @@ export const DecisionOptionSchema = z.strictObject({
   requiresPriorClass: z.array(z.strictObject({ drugClass: id, outcome: z.enum(["progressed", "completed", "any"]).optional() })).min(1).optional(),
   /** Prior lines that rule the option out; with no class, any line of that outcome. `[{ outcome: "any" }]` is first line only. */
   excludesPriorOutcome: z.array(z.strictObject({ drugClass: id.optional(), outcome: z.enum([...PRIOR_OUTCOMES, "any"]) })).min(1).optional(),
+  /**
+   * The chemotherapy the option's trials gave with it that `intervention` does not name, as alternatives: each inner
+   * list is one backbone the protocol allowed, with all of its drugs, and one of them is given. KEYNOTE-355 gave
+   * pembrolizumab with nab-paclitaxel, paclitaxel or gemcitabine with carboplatin: `[["nab-paclitaxel"], ["paclitaxel"],
+   * ["gemcitabine", "carboplatin"]]`. Read only by the safety gates (`safetyRegimens` in patient-safety.ts), never by
+   * eligibility, the evidence or the rechallenge checks; each list rests on the protocol or label cited beside it.
+   */
+  coAdministered: z.array(z.array(id).min(1)).min(1).optional(),
 }).refine(
   o => o.argumentsFor.length > 0 || o.argumentsAgainst.length > 0 || o.uncertainties.length > 0,
   "A decision option must cite at least one claim for, against, or as an uncertainty",
@@ -83,6 +91,22 @@ export type DecisionModel = z.infer<typeof DecisionModelSchema>;
 export type DecisionModelInput = z.input<typeof DecisionModelSchema>;
 
 export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
+
+/** A label that says chemotherapy is part of the option: "with chemotherapy", "platinum-based", "chemoradiotherapy". */
+const NAMES_CHEMOTHERAPY = /\b(?:immuno)?chemo(?:therapy|radiotherapy|embolisation|embolization|immunotherapy)?\b|\bplatinum\b|\bdoublet\b/i;
+
+export type UndeclaredBackbone = { model: string; option: string; label: string };
+
+/**
+ * Options whose label names chemotherapy that neither `intervention` nor `coAdministered` gives: a hidden backbone,
+ * which the safety gates cannot see. A cytotoxic drug in the option's own drugs (`CYTOTOXIC`, regimens expanded)
+ * counts as declared. `scripts/reasoning/lint.ts` prints them; each is a backbone still to be read from its protocol.
+ */
+export function undeclaredBackbones(models: readonly DecisionModel[]): UndeclaredBackbone[] {
+  return models.flatMap(m => m.options
+    .filter(o => NAMES_CHEMOTHERAPY.test(o.label) && !o.coAdministered?.length && !optionDrugs(o).some(d => CYTOTOXIC.includes(d)))
+    .map(o => ({ model: m.id, option: o.id, label: o.label })));
+}
 
 export type Eligibility = "applies" | "ineligible" | "undetermined";
 

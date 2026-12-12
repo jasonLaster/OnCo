@@ -70,13 +70,17 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: esPci, label: "Prophylactic cranial irradiation with scheduled brain MRI after extensive-stage response",
       appliesTo: mriPci, intervention: arms.takahashi.intervention, conflictsWith: [esMri],
-      argumentsAgainst: [reason("takahashi-os", "Adding prophylactic cranial irradiation did not prolong survival with scheduled MRI."),
+      argumentsFor: [reason("slotman-brain", "Irradiation reduced symptomatic brain metastases in a trial that used scans only when symptoms appeared.")],
+      argumentsAgainst: [reason("slotman-cognition", "The earlier trial could not rule out harm to memory. Fewer than half completed the questionnaire at nine months."),
+        reason("takahashi-os", "Adding prophylactic cranial irradiation did not prolong survival with scheduled MRI."),
         reason("mri-context", "The earlier survival result came from a different imaging strategy.")],
     },
     {
       id: esMri, label: "Scheduled brain MRI alone after extensive-stage response",
       appliesTo: mriPci, intervention: arms.takahashi.comparator, conflictsWith: [esPci],
-      argumentsFor: [reason("takahashi-os", "Adding prophylactic cranial irradiation failed to improve survival when both groups had MRI follow-up.")],
+      argumentsFor: [reason("takahashi-os", "Adding prophylactic cranial irradiation failed to improve survival when both groups had MRI follow-up."),
+        reason("slotman-cognition", "MRI alone avoids irradiation, whose effects on memory remained uncertain in the earlier trial.")],
+      argumentsAgainst: [reason("slotman-brain", "Without irradiation, more people developed symptomatic brain metastases in the earlier trial. Its control group did not have scheduled MRI.")],
     },
     {
       id: lsPci, label: "Prophylactic cranial irradiation with scheduled brain MRI after limited-stage treatment",

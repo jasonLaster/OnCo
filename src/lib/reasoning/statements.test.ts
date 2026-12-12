@@ -391,7 +391,9 @@ describe("probe 10: the regulatory chain", () => {
     const revised = [
       "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
       "fda-avastin-label-2026-10-06", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-jemperli-label-2026-10-19",
+      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26",
       "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18",
+      "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[1]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
@@ -411,6 +413,9 @@ describe("probe 10: the regulatory chain", () => {
       "nice-ta1065-2025-05-28:published:certain", "nice-ta1079-2025-07-23:published:certain", "nice-ta1091-2025-08-20:published:certain",
       "nice-ta1099-2025-10-01:published:certain", "fda-tibsovo-label-2025-12-22:published:certain",
       "fda-imbruvica-label-2025-10-21:published:certain", "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
+      "nice-ta1038-2025-02-12:published:certain", "nice-ta1039-2025-02-12:published:certain", "fda-cabozantinib-net-2025-03-26:published:certain",
+      "nice-ta1049-2025-03-26:published:certain", "nice-ta1059-2025-05-07:published:certain", "fda-qinlock-label-2025-05-12:published:certain",
+      "fda-adcetris-label-2025-11-11:published:certain", "fda-sandostatin-lar-label-2025-12-22:published:certain", "ema-adcetris-epar:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

@@ -49,6 +49,10 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "siii-early", label: "Start durvalumab with concurrent chemoradiotherapy and continue afterwards",
       appliesTo: planning, intervention: arms.early.intervention,
+      // PACIFIC-2 (NCT03519971, ClinicalTrials.gov arms, read 2026-12-12): "1 of the following platinum-based standard of
+      // care chemotherapy options, based on Investigator discretion ...: cisplatin/etoposide, carboplatin/paclitaxel,
+      // pemetrexed/cisplatin, pemetrexed/carboplatin".
+      coAdministered: [["cisplatin", "etoposide"], ["carboplatin", "paclitaxel"], ["pemetrexed", "cisplatin"], ["pemetrexed", "carboplatin"]],
       argumentsAgainst: [reason("siii-early-pfs", "No significant improvement in progression-free survival over placebo."),
         reason("siii-early-os", "No demonstrated survival advantage."), reason("siii-early-stop", "More people stopped treatment because of adverse events."),
         reason("siii-early-severe", "Fatal events occurred in both arms.")],

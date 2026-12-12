@@ -63,6 +63,11 @@ export const defeaters: Defeater[] = [
   limit("dream-status", "pre-os", quote("DREAM3R posted survival results, immunotherapy control cohort",
     ct("NCT04334759") + "?tab=results", "Median and 95% confidence intervals are not reached due to the small number of events."),
   "DREAM3R is complete with results posted for separate chemotherapy and dual immunotherapy control cohorts. The dual immunotherapy control median was not reached."),
+  limit("vog-fitness", "vog-os", {
+    quote: { label: "ALIMTA prescribing information, Study JMCH", checkedOn: "2026-12-12",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5a860f3-37ec-429c-ae04-9c88d7c55c08",
+      text: "Study JMCH excluded patients with Karnofsky Performance Scale (KPS) of less than 70" },
+  }, "The trial required a Karnofsky score of at least 70. An ECOG score of 2 alone cannot confirm that someone met this threshold."),
   limit("vog-vitamins", "vog-os", quote("Vogelzang trial abstract", "https://pubmed.ncbi.nlm.nih.gov/12860938/",
     "After 117 patients had enrolled, folic acid and vitamin B12 were added to reduce toxicity"),
   "Supplementation changed during the study and reduced toxicity. The control was cisplatin alone."),

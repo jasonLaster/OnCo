@@ -90,6 +90,12 @@ const options: DecisionOptionInput[] = [
   {
     id: "oes-tisle", label: "Tislelizumab with a platinum-based chemotherapy combination",
     appliesTo: immune(tap), intervention: arms.rat.intervention,
+    // RATIONALE-306 (NCT03783442, ClinicalTrials.gov arms, read 2026-12-12): "a platinum agent (cisplatin ... or
+    // oxaliplatin ...) combined with a fluoropyrimidine (fluorouracil ... or capecitabine ...) or paclitaxel".
+    coAdministered: [
+      ["cisplatin", "fluorouracil"], ["cisplatin", "capecitabine"], ["cisplatin", "paclitaxel"],
+      ["oxaliplatin", "fluorouracil"], ["oxaliplatin", "capecitabine"], ["oxaliplatin", "paclitaxel"],
+    ],
     argumentsFor: [reason("rat-tap-os", "A later analysis found longer survival in the group with tumour area positivity of at least five percent."),
       reason("rat-os", "Adding tislelizumab prolonged survival across the trial."),
       reason("rat-pfs", "The extended analysis also found a delay in progression or death."),

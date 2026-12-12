@@ -33,7 +33,7 @@ const ROADMAP: RoadmapInput["id"] = lymphomaRoadmap.id;
 
 // The breast cancer study called PHOENIX has a different registry number and its own record.
 const phoenixDlbcl: TrialInput = {
-  kind: "trial", id: "phoenix-dlbcl", name: "PHOENIX (ibrutinib in diffuse large B-cell lymphoma)",
+  kind: "trial", id: "phoenix-dlbcl", name: "PHOENIX (ibrutinib in diffuse large B-cell lymphoma)", aka: ["PHOENIX"],
   nct: "NCT01855750", phase: "3", status: "negative", sponsor: "Janssen Research & Development, LLC",
   started: "2013-09-03", startedType: "actual", yearReported: 2019, enrolled: 838, asOf: "2026-12-11",
   setting: "Previously untreated non-germinal centre B-cell diffuse large B-cell lymphoma",

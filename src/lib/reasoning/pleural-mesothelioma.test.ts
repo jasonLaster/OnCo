@@ -47,7 +47,7 @@ describe("Pleural mesothelioma", () => {
     });
     for (const o of model.options) {
       const cited = [...o.argumentsFor, ...o.argumentsAgainst].flatMap(a =>
-        g.claims.get(a.claim)!.evidence.map(l => l.result && g.results.get(l.result)?.result.source.text));
+        g.claims.get(a.claim)!.evidence.map(l => l.quote?.text ?? (l.result && g.results.get(l.result)?.result.source.text)));
       const card = tool.cards.find(c => c.id === o.id)!;
       expect(card.quotes.length, o.id).toBeGreaterThan(0);
       for (const quote of card.quotes) {
@@ -79,6 +79,7 @@ describe("Pleural mesothelioma", () => {
       expect(pairs.find(p => [p.a, p.b].includes(dual) && [p.a, p.b].includes(pembro)))
         .toMatchObject({ relation: "incomparable", claims: [] });
       for (const id of [dual, pembro]) {
+        expect(options(patient).get(id)?.argumentsFor.map(a => a.claim)).toContain("meso-first-line-choice");
         expect(options(first).get(id)).toMatchObject({ eligibility: "undetermined", missingDimensions: ["mesoHistology"] });
         expect(options(patient).get(id)?.uncertainties.map(u => u.claim)).toContain("meso-no-direct-comparison");
       }
@@ -89,11 +90,38 @@ describe("Pleural mesothelioma", () => {
     expect(unsuitable.get("meso-atezo-epi")?.eligibility).toBe("ineligible");
   });
 
+  it("weighs both modern survival comparisons against chemotherapy and respects the fitness boundary", () => {
+    const id = "meso-cisplatin-pemetrexed";
+    for (const patient of [epi, non]) {
+      const chemo = compareOptions(g, model, patient).options.find(o => o.id === id)!;
+      expect(chemo.against.map(a => a.claim)).toEqual(["meso-cm-os", "meso-kn-os"]);
+      expect(chemo.verdict).toBe("contested");
+    }
+    expect(options({ ...first, performanceStatus: ["2"] }).get(id)?.eligibility).toBe("applies");
+    expect(options({ ...first, performanceStatus: undefined }).get(id)?.eligibility).toBe("undetermined");
+    const poor = options({ ...first, performanceStatus: ["3-4"] });
+    for (const option of [id, "meso-carboplatin-pemetrexed"]) expect(poor.get(option)?.eligibility).toBe("ineligible");
+  });
+
+  it("retains the guideline substitute when cisplatin and checkpoint therapy are unsuitable", () => {
+    const rows = evaluateDecision(g, model, { ...epi, checkpointEligibility: ["ineligible"], mesoBevacizumab: ["unsuitable"] },
+      { atoms: { hearingLossGrade: 2 } });
+    expect(rows.filter(o => o.applies).map(o => o.id)).toEqual(["meso-carboplatin-pemetrexed"]);
+    expect(g.claims.get("meso-carboplatin-substitution")?.evidence[0].inference).toBe("guideline");
+  });
+
+  it("keeps the non-operative discussion open without extending MARS 2 enrolment to unfit patients", () => {
+    const unfit = options({ ...mars, mesoSurgicalFitness: ["unfit"] });
+    expect(unfit.get("meso-surgery")?.eligibility).toBe("ineligible");
+    expect(unfit.get("meso-no-surgery")?.eligibility).toBe("applies");
+    expect(g.claims.get("meso-mars-os")?.situation).toEqual(mars);
+  });
+
   it("weighs harm against surgery and keeps postoperative mortality out of the randomised denominator", () => {
     expect(options({ ...mars, mesoSurgicalFitness: undefined }).get("meso-surgery")?.eligibility).toBe("undetermined");
     const surgery = model.options.find(o => o.id === "meso-surgery")!;
     expect(surgery.argumentsFor).toEqual([]);
-    expect(surgery.argumentsAgainst.map(a => a.claim)).toEqual(["meso-mars-os", "meso-mars-early", "meso-mars-events", "meso-mars-qol"]);
+    expect(surgery.argumentsAgainst.map(a => a.claim)).toEqual(["meso-mars-os", "meso-mars-interaction", "meso-mars-early", "meso-mars-events", "meso-mars-qol"]);
     expect(result("mars-early")).toMatchObject({ groupBasis: "single-group", groups: [{ numerator: 14, denominator: 157 }] });
     expect(result("mars-landmark")).toMatchObject({ groups: [{ proportion: 0.41 }, { proportion: 0.52 }] });
     expect(result("mars-os")).toMatchObject({ estimate: 1.28, hazards: "non-proportional" });

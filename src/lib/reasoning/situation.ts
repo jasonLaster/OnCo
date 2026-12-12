@@ -547,6 +547,14 @@ export const DIMENSIONS = {
   gistSetting: ["resected-high-risk", "after-three-adjuvant-years", "advanced-first-line", "after-imatinib", "after-imatinib-sunitinib", "after-imatinib-sunitinib-regorafenib"],
   // Additional resistance mutations detected in circulating tumour DNA after imatinib.
   gistResistance: ["exon-17-18-only", "exon-13-14-only", "other-or-mixed"],
+  // Adult soft-tissue sarcoma. Record high-grade myxoid disease separately for the preoperative trial.
+  // A generic HLA-A*02 result does not establish an eligible allele. Omit untested markers.
+  stsHistology: ["leiomyosarcoma", "liposarcoma", "high-grade-myxoid-liposarcoma", "synovial-sarcoma", "undifferentiated-pleomorphic-sarcoma", "malignant-peripheral-nerve-sheath-tumour"],
+  stsSetting: ["high-risk-limb-trunk", "resectable-retroperitoneal", "advanced-first-line", "advanced-after-chemotherapy", "advanced-after-anthracycline-and-another"],
+  stsHla: ["eligible-a02", "ineligible"],
+  stsMageA4: ["positive", "negative"],
+  stsPriorBackbone: ["anthracycline-or-ifosfamide", "neither"],
+  stsAngiogenesisInhibitor: ["naive", "exposed"],
   /** Myelofibrosis prognostic risk group (IPSS or DIPSS) as the trials enrolled by it. */
   mfRisk: ["low", "intermediate-1", "intermediate-2", "high"],
   /** Platelet count in thousand millions per litre, cut where myelofibrosis trials and labels cut it. */
@@ -560,6 +568,12 @@ export const DIMENSIONS = {
   pvSpleen: ["enlarged", "not-enlarged"],
   /** Whether phlebotomy is still needed to hold the haematocrit down. */
   pvPhlebotomy: ["dependent", "not-dependent"],
+  // Cutaneous squamous cell and Merkel cell carcinoma (src/data/reasoning/cutaneous-scc-merkel).
+  /** Where a skin squamous cell carcinoma stands: removed and irradiated but high risk, about to be operated on, or advanced. */
+  csccSetting: ["high-risk-resected-irradiated", "resectable-before-surgery", "locally-advanced-not-curable", "recurrent-or-metastatic", "other"],
+  mccSetting: ["completely-resected", "recurrent-locally-advanced", "metastatic"],
+  /** Systemic therapy already given for advanced Merkel cell carcinoma. */
+  mccPriorSystemic: ["none", "chemotherapy"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -889,6 +903,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   gistGenotype: { cancers: ["gist"] },
   gistSetting: { cancers: ["gist"] },
   gistResistance: { cancers: ["gist"] },
+  stsHistology: { cancers: ["sarcoma"] },
+  stsSetting: { cancers: ["sarcoma"] },
+  stsHla: { cancers: ["sarcoma"] },
+  stsMageA4: { cancers: ["sarcoma"] },
+  stsPriorBackbone: { cancers: ["sarcoma"] },
+  stsAngiogenesisInhibitor: { cancers: ["sarcoma"] },
   mfRisk: { cancers: ["primary-myelofibrosis"] },
   mfPlatelets: { cancers: ["primary-myelofibrosis"] },
   mfAnaemia: { cancers: ["primary-myelofibrosis"] },
@@ -897,6 +917,9 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   pvHydroxyurea: { cancers: ["polycythaemia-vera"] },
   pvSpleen: { cancers: ["polycythaemia-vera"] },
   pvPhlebotomy: { cancers: ["polycythaemia-vera"] },
+  csccSetting: { cancers: ["cutaneous-scc"] },
+  mccSetting: { cancers: ["merkel-cell-carcinoma"] },
+  mccPriorSystemic: { cancers: ["merkel-cell-carcinoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

@@ -19,6 +19,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "mtnbc-pembro-chemo", label: "First-line pembrolizumab with chemotherapy", appliesTo: highCps,
       intervention: ["pembrolizumab"], conflictsWith: ["mtnbc-pembro-sg"],
+      // KEYNOTE-355 (NCT02819518, ClinicalTrials.gov arms, read 2026-12-12): "one of three background chemotherapy
+      // regimens at investigator's discretion: 1) nab-paclitaxel ..., 2) paclitaxel ..., OR 3) gemcitabine/carboplatin".
+      coAdministered: [["nab-paclitaxel"], ["paclitaxel"], ["gemcitabine", "carboplatin"]],
       argumentsFor: [
         { claim: "mtnbc-keynote-pfs", summary: "Adding pembrolizumab delayed progression." },
         { claim: "mtnbc-keynote-355-asia-os", summary: "The Asian subgroup also favoured pembrolizumab. These patients contributed to the main analysis." },

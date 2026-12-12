@@ -1,7 +1,13 @@
-import type { ArgumentGraph } from "./argument";
+import { enrolmentEnvelopesWave15, type EnrolmentEnvelope as Wave15Envelope } from "@/data/reasoning/enrolment-envelopes-wave15";
+import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
+import type { ArgumentGraph, EnrolmentEnvelope } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
+import { ENVELOPE_CRITERIA, optionEnrolment, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
-import { contraindicationAlertsFor, excludedOptions, optionDrugs, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
+import {
+  contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact,
+} from "./patient-safety";
+import type { FertilityPrompt } from "./reproductive-safety";
 import { requiredScreensFor, type RequiredScreen } from "./pretreatment-screens";
 import { GRADE_TIERS, compareOptions, dominates, type GradeTier, type OptionComparison } from "./reasoner";
 import {
@@ -58,6 +64,21 @@ export { minimalMissingDimensions } from "./decision";
  *                       before a B-cell directed drug, the ejection fraction before an anthracycline or HER2-directed
  *                       drug, a baseline ECG before a QT-prolonging drug). A side channel: it changes no verdict, no
  *                       ranking and no pending test.
+ *   enrolment           for each open or pending option, whether the trials behind it could have enrolled this patient
+ *                       (enrolment-envelope.ts, over the cohorts' own envelopes and the eighteen quoted in
+ *                       enrolment-envelopes-wave15.ts), and `outsideEnrolment`, the options every recorded protocol
+ *                       behind which leaves the patient out. A side channel, like the screens.
+ *   caveats             what a reader must know before relying on an open or pending option's evidence for this patient:
+ *                       a stated fact outside, or not settled by, the trials' recorded enrolment; a performance status or
+ *                       brain-metastasis state for which no enrolment limit is recorded; a supporting analysis restricted
+ *                       to people without brain metastases; leptomeningeal disease, never read as parenchymal brain
+ *                       metastases; receptor conversion between the primary and a metastatic biopsy. A side channel.
+ *   counselling         a prompt to discuss fertility preservation before an option whose drugs' labels report impaired
+ *                       fertility (reproductive-safety.ts, NICE NG257). A side channel.
+ *
+ * HER2-low is stated two ways in the schema: `her2LowStatus` (low, ultralow, zero) and `her2Expression` (low, zero, for
+ * IHC 0). By their definitions they say the same thing, so a patient who states one is read on the other too
+ * (`bridgeHer2Low`), and a patient who states both in contradiction is rejected (`SITUATION_EXCLUSIONS`).
  *
  * Nothing here estimates a benefit, and nothing orders two options because their trials reported different numbers:
  * that would be a cross-trial comparison. The board's order is only what the head-to-head evidence orders.
@@ -116,6 +137,16 @@ export const SITUATION_EXCLUSIONS: readonly ExclusionRule[] = [
     id: "her2-positive-has-no-her2-negative-expression", cancers: ["breast-cancer"],
     when: { dimension: "receptorStatus", values: ["her2-positive"] }, forbids: { dimension: "her2Expression", values: ALL("her2Expression") },
     basis: "her2Expression grades HER2-negative disease as zero or low (the her2Expression definition); HER2-positive disease is neither.",
+  },
+  {
+    id: "her2-low-is-her2-expression-low", cancers: ["breast-cancer"],
+    when: { dimension: "her2LowStatus", values: ["her2-low"] }, forbids: { dimension: "her2Expression", values: ["zero"] },
+    basis: "HER2-low is IHC 1+, or IHC 2+ with a negative in situ hybridisation test, in both dimensions' definitions; her2Expression zero is IHC 0.",
+  },
+  {
+    id: "her2-zero-or-ultralow-is-her2-expression-zero", cancers: ["breast-cancer"],
+    when: { dimension: "her2LowStatus", values: ["her2-ultralow", "her2-zero"] }, forbids: { dimension: "her2Expression", values: ["low"] },
+    basis: "HER2-ultralow and HER2-zero are both IHC 0, the first with faint membrane staining (the her2LowStatus definition); her2Expression low is IHC 1+ or 2+.",
   },
   {
     id: "triple-negative-is-hormone-receptor-negative", cancers: ["breast-cancer"],
@@ -321,6 +352,39 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
   safety: SafetyAlert[];
   /** Safety tests this option's drugs call for that the patient has not stated (pretreatment-screens.ts); never its verdict. */
   requiredScreens: RequiredScreen[];
+  /**
+   * Whether the trials behind the option could have enrolled this patient (`optionEnrolment`), for an open or pending
+   * option when the patient states a fact an enrolment envelope reads. Never its verdict.
+   */
+  enrolment?: OptionEnrolment;
+  /** What a reader must know before relying on this option's evidence for this patient (`boardCaveats`); never its verdict. */
+  caveats: BoardCaveat[];
+  /** Fertility-preservation prompts for this option's drugs (`fertilityCounsellingFor`); never its verdict. */
+  counselling: FertilityPrompt[];
+};
+
+/**
+ * A caveat on an option's evidence for this patient. It changes nothing the board decides: an option keeps its verdict,
+ * eligibility, place in the strata and pending tests.
+ *
+ *   enrolment-outside        the stated fact is outside the enrolment of every recorded trial behind the option
+ *   enrolment-uncertain      the recorded enrolment limits do not settle whether the patient would have been admitted
+ *   enrolment-unrecorded     a performance status of 2 or worse, or active brain metastases, and no limit is recorded
+ *   cns-evidence-restricted  a supporting claim's analysis was of people without brain metastases, and the patient has them
+ *   leptomeningeal           leptomeningeal disease, kept apart from parenchymal brain metastases
+ *   receptor-conversion      the primary tumour and a metastatic biopsy give different receptor types
+ */
+export type BoardCaveat = {
+  option: string;
+  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion";
+  dimension: Dimension;
+  values: readonly string[];
+  detail: string;
+  basis: string;
+  /** The cohorts whose enrolment record the caveat reads. */
+  cohorts?: string[];
+  /** The supporting claims whose analysis the caveat reads. */
+  claims?: string[];
 };
 
 /** An option the evidence leaves open or pending, excluded by a patient fact; `verdict` is still the evidence's. */
@@ -354,6 +418,8 @@ export type BoardComparison = {
   unreadFacts: UnreadFact[];
   /** Each unstated pre-treatment screen, with the open or pending options that call for it. Empty when rejected. */
   requiredScreens: { dimension: Dimension; test: string; options: string[]; basis: string; sources: readonly string[] }[];
+  /** Open or pending options every recorded trial protocol behind which leaves this patient out (`BoardOption.enrolment`). */
+  outsideEnrolment: string[];
 };
 
 export type BoardOptions = {
@@ -396,6 +462,196 @@ function layer(ids: readonly string[], beats: ReadonlyMap<string, ReadonlySet<st
   return strata.filter(Boolean).map(s => s.sort(byId));
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// HER2-low, stated either way
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** her2LowStatus as her2Expression: low is IHC 1+ or 2+ with negative ISH; ultralow and zero are both IHC 0. */
+const HER2_LOW_AS_EXPRESSION: Readonly<Record<string, string>> = { "her2-low": "low", "her2-ultralow": "zero", "her2-zero": "zero" };
+/** her2Expression as her2LowStatus: IHC 0 is ultralow or zero, which her2Expression cannot tell apart. */
+const HER2_EXPRESSION_AS_LOW: Readonly<Record<string, readonly string[]>> = { low: ["her2-low"], zero: ["her2-ultralow", "her2-zero"] };
+
+export type Her2Bridge = { patient: Situation; bridged: { from: Dimension; to: Dimension }[] };
+
+/**
+ * A breast cancer patient who states HER2-low on one of its two dimensions, read on the other as well, so that an option
+ * written on either recognises it. Only an unstated dimension is filled; a patient who states both is left as stated
+ * (and rejected when the two contradict, by `SITUATION_EXCLUSIONS`). IHC 0 stated as her2Expression zero becomes the
+ * two values it may be, ultralow or zero, never one of them.
+ */
+export function bridgeHer2Low(patient: Situation, cancerParents?: ReadonlyMap<string, string>): Her2Bridge {
+  if (!inCancers(patient.cancer, ["breast-cancer"], cancerParents)) return { patient, bridged: [] };
+  const low = valuesOf(patient, "her2LowStatus"), expression = valuesOf(patient, "her2Expression");
+  const fill = (from: Dimension, to: Dimension, values: string[]): Her2Bridge =>
+    values.length ? { patient: { ...patient, [to]: values } as Situation, bridged: [{ from, to }] } : { patient, bridged: [] };
+  if (low?.length && !expression?.length) {
+    return fill("her2LowStatus", "her2Expression", [...new Set(low.flatMap(v => (HER2_LOW_AS_EXPRESSION[v] ? [HER2_LOW_AS_EXPRESSION[v]] : [])))]);
+  }
+  if (expression?.length && !low?.length) {
+    return fill("her2Expression", "her2LowStatus", [...new Set(expression.flatMap(v => HER2_EXPRESSION_AS_LOW[v] ?? []))]);
+  }
+  return { patient, bridged: [] };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Enrolment envelopes and caveats
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * A Wave 15 envelope (enrolment-envelopes-wave15.ts) in the shape enrolment-envelope.ts reads. A renal floor that is not
+ * the only way in (a lower floor for women, or a serum creatinine route) and an exclusive ejection-fraction floor cannot
+ * be read as an inclusive bound, so they are printed in `organNotes` and never evaluated: reading them would call a
+ * patient the protocol admitted outside it.
+ */
+function wave15Envelope(r: Wave15Envelope): EnrolmentEnvelope {
+  const notes: string[] = [];
+  const renal = r.renalMinCrCl !== undefined && r.renalMinCrClFemale === undefined && !r.renalSerumCreatinineAlternative ? r.renalMinCrCl : undefined;
+  if (r.renalMinCrCl !== undefined && renal === undefined) {
+    notes.push(`creatinine clearance of at least ${r.renalMinCrCl} mL/min${r.renalMinCrClFemale !== undefined ? ` (${r.renalMinCrClFemale} for women)` : ""}${r.renalSerumCreatinineAlternative ? `, or ${r.renalSerumCreatinineAlternative}` : ""}`);
+  }
+  const lvef = r.lvefMin !== undefined && !r.lvefMinExclusive ? r.lvefMin : undefined;
+  if (r.lvefMin !== undefined && lvef === undefined) notes.push(`left ventricular ejection fraction above ${r.lvefMin}%`);
+  const enrolled = Object.keys(r.enrolled).length ? { enrolled: { ...r.enrolled } } : {};
+  return {
+    ...(r.ecogMax !== undefined ? { ecogMax: r.ecogMax } : {}), ageMin: r.ageMin, ...(r.ageMax !== undefined ? { ageMax: r.ageMax } : {}), cns: r.cns,
+    ...(renal !== undefined ? { renalMinCrCl: renal } : {}), ...(lvef !== undefined ? { lvefMin: lvef } : {}),
+    ...(notes.length ? { organNotes: notes.join("; ") } : {}), ...enrolled,
+    sources: r.sources.map(x => ({ label: x.label, url: x.url, text: x.text, checkedOn: x.checkedOn })),
+  };
+}
+
+const WAVE15_ENVELOPES: ReadonlyMap<string, EnrolmentEnvelope> = new Map([...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16].map(r => [r.cohortId, wave15Envelope(r)]));
+const envelopeGraphs = new WeakMap<ArgumentGraph, EnvelopeGraph>();
+
+/** The graph's cohorts with the Wave 15 envelopes attached where a cohort declares none of its own. */
+export function envelopeGraph(g: ArgumentGraph): EnvelopeGraph {
+  const cached = envelopeGraphs.get(g);
+  if (cached) return cached;
+  const cohorts = new Map(g.cohorts);
+  for (const [id, envelope] of WAVE15_ENVELOPES) {
+    const c = cohorts.get(id);
+    if (c && !c.envelope) cohorts.set(id, { ...c, envelope });
+  }
+  const out: EnvelopeGraph = { cohorts, claims: g.claims, results: g.results };
+  envelopeGraphs.set(g, out);
+  return out;
+}
+
+const CRITERION_DIMENSION: Readonly<Record<EnvelopeCriterion, Dimension>> = {
+  ecog: "performanceStatus", age: "ageBand", cns: "cnsMetastasisStatus", renal: "renalFunction", cardiac: "cardiacFunction",
+};
+const CRITERION_ATOM: Readonly<Partial<Record<EnvelopeCriterion, string>>> = {
+  ecog: "ecogScore", age: "ageYears", renal: "creatinineClearanceMlMin", cardiac: "lvefPercent",
+};
+const ENVELOPE_ATOMS = Object.values(CRITERION_ATOM);
+
+/** Whether the patient states a fact an enrolment envelope reads, so that `optionEnrolment` can say something. */
+function envelopeFactsStated(patient: Situation, atoms?: AtomicValues): boolean {
+  return ENVELOPE_CRITERIA.some(c => valuesOf(patient, CRITERION_DIMENSION[c])?.length) || ENVELOPE_ATOMS.some(a => typeof atoms?.[a!] === "number");
+}
+
+const ACTIVE_CNS: readonly string[] = ["active-untreated", "active-progressing"];
+const POOR_PERFORMANCE: readonly string[] = ["2", "3-4"];
+
+/** A claim statement about an analysis of people without brain metastases, not one that included both. */
+const WITHOUT_BRAIN_METASTASES = /(?<!\bwith and )\bwithout (?:known |active |untreated )?brain metastases\b|\bbrain metastases (?:were |was )?excluded\b|\bexclud\w* (?:people |patients )?with (?:known |active |untreated )?brain metastases\b/i;
+
+const ENVELOPE_BASIS = "A trial's protocol set who could enter it, and its result was measured in those people. The bounds are quoted from the trial registry or the paper (the cohort's enrolment envelope). Where none is recorded the board says so and does not assume one. A caveat changes no verdict and no ranking.";
+const CNS_RESTRICTED_BASIS = "A result measured only in people without brain metastases says nothing direct about the effect in people with them; transferring it is an extrapolation. A caveat changes no verdict and no ranking.";
+const LEPTOMENINGEAL_BASIS = "Leptomeningeal disease is a separate state from parenchymal brain metastases (the cnsMetastasisStatus definition), and a protocol that admits brain metastases may still exclude it. A caveat changes no verdict and no ranking.";
+const CONVERSION_BASIS = "Hormone receptor and HER2 status can differ between the primary tumour and a later biopsy of metastatic disease (receptor conversion). The options are written on receptorStatus, the type the treatment decision rests on, so it must be set from the biopsy the treating team accepts. A caveat changes no verdict and no ranking.";
+
+const findingValues = (f: EnvelopeFinding): string[] => (f.patient === undefined ? [] : typeof f.patient === "number" ? [String(f.patient)] : [...f.patient]);
+const enrolledNote = (f: EnvelopeFinding) => (f.enrolled ? ` (${f.enrolled.percent}% of those enrolled were ${f.enrolled.of})` : "");
+
+/**
+ * What a reader must know before relying on an option's evidence for this patient: see `BoardCaveat`. A side channel,
+ * read from the enrolment envelopes, the supporting claims' statements and the stated facts.
+ */
+export function boardCaveats(
+  g: ArgumentGraph, opt: DecisionOption, patient: Situation, atoms: AtomicValues | undefined, enrolment: OptionEnrolment | undefined, safety: readonly SafetyAlert[],
+): BoardCaveat[] {
+  const out: BoardCaveat[] = [];
+  const encoded = new Set(enrolment?.encoded ?? []);
+  const cns = valuesOf(patient, "cnsMetastasisStatus");
+  const leptomeningeal = allIn(cns, ["leptomeningeal"]);
+
+  for (const criterion of ENVELOPE_CRITERIA) {
+    if (encoded.has(criterion) || !enrolment) continue;
+    const dimension = CRITERION_DIMENSION[criterion];
+    const stated = enrolment.cohorts.flatMap(c => {
+      const f = c.findings.find(x => x.criterion === criterion);
+      return f && f.fit !== "not-stated" && !f.encodedByOption ? [{ cohort: c.from ?? c.cohort, f }] : [];
+    });
+    if (stated.length) {
+      const told = stated.filter(x => x.f.via !== "none");
+      if (!told.length || stated.some(x => x.f.fit === "inside")) continue;
+      const values = findingValues(told[0].f);
+      const bounds = stated.map(x => `${x.cohort}: ${x.f.bound}${enrolledNote(x.f)}`).join("; ");
+      if (stated.every(x => x.f.fit === "outside")) {
+        out.push({ option: opt.id, kind: "enrolment-outside", dimension, values, cohorts: stated.map(x => x.cohort), basis: ENVELOPE_BASIS,
+          detail: `${dimension} = ${values.join(" or ")} is outside the enrolment of every recorded trial behind this option (${bounds}): its result was not measured in people like this patient on that count, so it is extrapolated here` });
+      } else {
+        out.push({ option: opt.id, kind: "enrolment-uncertain", dimension, values, cohorts: stated.map(x => x.cohort), basis: ENVELOPE_BASIS,
+          detail: `${dimension} = ${values.join(" or ")}: the recorded enrolment of the trials behind this option (${bounds}) does not settle whether this patient would have been admitted; check the protocol before relying on its result` });
+      }
+      continue;
+    }
+    // No limit recorded. Said only for the facts trials most often bound: poor performance status, active brain disease.
+    if (safety.some(a => a.dimension === dimension)) continue;
+    const ecog = typeof atoms?.ecogScore === "number" ? atoms.ecogScore : undefined;
+    const values = valuesOf(patient, dimension);
+    if (criterion === "ecog" && ((ecog !== undefined && ecog >= 2) || (ecog === undefined && allIn(values, POOR_PERFORMANCE)))) {
+      const v = ecog !== undefined ? [String(ecog)] : [...values!];
+      out.push({ option: opt.id, kind: "enrolment-unrecorded", dimension, values: v, basis: ENVELOPE_BASIS,
+        detail: `performanceStatus = ${v.join(" or ")} (ECOG): no enrolment limit on performance status is recorded here for the trials behind this option, so whether they admitted anyone this unwell is not known; read the protocol before extrapolating its result` });
+    }
+    if (criterion === "cns" && allIn(values, ACTIVE_CNS)) {
+      out.push({ option: opt.id, kind: "enrolment-unrecorded", dimension, values: [...values!], basis: ENVELOPE_BASIS,
+        detail: `cnsMetastasisStatus = ${values!.join(" or ")}: no brain-metastasis limit is recorded here for the trials behind this option, so whether they admitted active brain metastases is not known; CNS-directed treatment and the protocol's brain-metastasis criteria need review before relying on its result` });
+    }
+  }
+
+  // A supporting analysis of people without brain metastases, for a patient with them.
+  if (cns?.length && !cns.includes("none") && !encoded.has("cns")) {
+    const restricted = opt.argumentsFor.flatMap(a => {
+      const c = g.claims.get(a.claim);
+      if (!c) return [];
+      const byStatement = WITHOUT_BRAIN_METASTASES.test(c.statement);
+      const bySituation = allIn(valuesOf(c.situation, "cnsMetastasisStatus"), ["none"]);
+      return byStatement || bySituation ? [{ id: c.id, statement: c.statement }] : [];
+    });
+    if (restricted.length) {
+      out.push({ option: opt.id, kind: "cns-evidence-restricted", dimension: "cnsMetastasisStatus", values: [...cns], claims: restricted.map(r => r.id), basis: CNS_RESTRICTED_BASIS,
+        detail: `cnsMetastasisStatus = ${cns.join(" or ")}: ${restricted.map(r => r.id).join(", ")} rest${restricted.length > 1 ? "" : "s"} on an analysis that excluded people with brain metastases ("${restricted[0].statement}"), so the result may not transfer to this patient` });
+    }
+  }
+
+  if (leptomeningeal && !encoded.has("cns")) {
+    const recorded = (enrolment?.cohorts ?? []).flatMap(c => {
+      const e = envelopeGraphCohortLepto(g, c.from);
+      return e ? [`${c.from}: leptomeningeal disease ${e}`] : [];
+    });
+    out.push({ option: opt.id, kind: "leptomeningeal", dimension: "cnsMetastasisStatus", values: [...cns!], basis: LEPTOMENINGEAL_BASIS,
+      detail: `cnsMetastasisStatus = leptomeningeal: leptomeningeal disease is not parenchymal brain metastasis, and ${recorded.length ? `the recorded enrolment says ${recorded.join("; ")}` : "no record here says whether the trials behind this option admitted it"}; this option's evidence does not cover it without that check, and leptomeningeal disease needs neuro-oncology review` });
+  }
+
+  // Receptor conversion: the primary and a metastatic biopsy give different receptor types.
+  const primary = valuesOf(patient, "primaryReceptorStatus"), metastatic = valuesOf(patient, "metastaticReceptorStatus");
+  if (primary?.length && metastatic?.length && !primary.some(v => metastatic.includes(v))) {
+    const decision = valuesOf(patient, "receptorStatus");
+    out.push({ option: opt.id, kind: "receptor-conversion", dimension: "metastaticReceptorStatus", values: [...metastatic], basis: CONVERSION_BASIS,
+      detail: `primaryReceptorStatus = ${primary.join(" or ")} but metastaticReceptorStatus = ${metastatic.join(" or ")}: the receptor type is discordant between the primary tumour and the metastatic biopsy (receptor conversion); confirm the metastatic result and select treatment on the type the board accepts`
+        + (decision?.length ? `, which receptorStatus states as ${decision.join(" or ")}` : "; receptorStatus, which these options are written on, is not stated") });
+  }
+  return out;
+}
+
+/** The leptomeningeal policy a cohort's envelope records, if any. */
+function envelopeGraphCohortLepto(g: ArgumentGraph, cohort: string | undefined): string | undefined {
+  return cohort ? envelopeGraph(g).cohorts.get(cohort)?.envelope?.leptomeningeal : undefined;
+}
+
 /**
  * A board's comparison of a decision model's options for one patient (see the module comment). `opts.priorDrugs` and
  * `opts.priorLines` give the treatment history; with neither, the history is unknown, and an option with a
@@ -409,9 +665,20 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   if (conflicts.length) {
     return {
       model: model.id, options: [], strata: [], comparable: [], headToHead: [], pending: [], nextTests: [], coverage: "none", conflicts, rejected: true,
-      prerequisiteUnmet: [], rechallenge: [], contraindicated: [], safetyWarnings: [], unreadFacts, requiredScreens: [],
+      prerequisiteUnmet: [], rechallenge: [], contraindicated: [], safetyWarnings: [], unreadFacts, requiredScreens: [], outsideEnrolment: [],
     };
   }
+  return boardFor(g, model, bridgeHer2Low(patient, g.cancerParents), unreadFacts, opts, historyKnown, given, conflicts);
+}
+
+function boardFor(
+  g: ArgumentGraph, model: DecisionModel, bridge: Her2Bridge, rawUnread: UnreadFact[], opts: BoardOptions,
+  historyKnown: boolean, given: ReadonlySet<string> | undefined, conflicts: SituationConflict[],
+): BoardComparison {
+  const patient = bridge.patient;
+  // A fact read through its bridged twin was weighed, so it is not unread.
+  const read = bridge.bridged.length ? readDimensions(model, g.cancerParents) : undefined;
+  const unreadFacts = rawUnread.filter(f => !bridge.bridged.some(b => b.from === f.dimension && read!.has(b.to)));
   const base = compareOptions(g, model, patient);
   // A prior-line rule needs lines; drugs alone are lines of unknown outcome, which meet only a rule asking for any.
   const lines: EvaluationContext["priorLines"] = opts.priorLines ?? (opts.priorDrugs ? opts.priorDrugs.map(drug => ({ drug, outcome: "ongoing" as const })) : undefined);
@@ -445,10 +712,15 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     }
     const open = OPEN.includes(verdict) || verdict === "undetermined";
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];
+    const safety = alerts.filter(a => a.option === b.id);
+    const enrolment = open && envelopeFactsStated(patient, opts.atoms) ? optionEnrolment(envelopeGraph(g), opt, patient, opts.atoms) : undefined;
     return {
       ...b, applies: OPEN.includes(verdict) && !excluded.has(b.id), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
-      verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety: alerts.filter(a => a.option === b.id),
+      verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety,
       requiredScreens: open ? requiredScreensFor(opt, patient, g.cancerParents) : [],
+      ...(enrolment ? { enrolment } : {}),
+      caveats: open ? boardCaveats(g, opt, patient, opts.atoms, enrolment, safety) : [],
+      counselling: open ? fertilityCounsellingFor(opt, patient) : [],
     };
   });
 
@@ -514,6 +786,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     unreadFacts,
     requiredScreens: [...screens.values()].map(s => ({ ...s, options: s.options.sort(byId) }))
       .sort((a, b) => DIMENSION_NAMES.indexOf(a.dimension) - DIMENSION_NAMES.indexOf(b.dimension)),
+    outsideEnrolment: options.filter(o => openOrPending.has(o.id) && o.enrolment?.fit === "outside").map(o => o.id).sort(byId),
   };
 }
 

@@ -330,20 +330,38 @@ export type OptionComparison = {
   verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
   /**
    * Eligible options compared head to head with this one (`OptionPair`) whose case is stronger on every count: more
-   * certain for, no more certain against, no more open. Options no claim compares are never ranked against each other.
+   * certain for, no more certain against, no more open. Options no claim compares are never ranked against each other,
+   * and an option is never dominated by one whose head-to-head claim favours it (`OptionPair.favours`, `dominates`).
    */
   dominatedBy: string[];
 };
 
 /**
  * Whether two options can be weighed against each other at all, for this patient. head-to-head: an effect claim either
- * option cites compares one's interventions with the other's, in people the patient is not excluded from.
+ * option cites compares one's interventions with the other's, in people the patient is not excluded from and both
+ * options apply to: some one person must lie inside both options' `appliesTo` and inside the claim's population.
  * incomparable: no such claim; any ordering of the two would be a cross-trial comparison, which is not evidence of a
  * difference between treatments. `crossSetting`: the two options are written for different settings of the disease
  * (`SETTING_DIMENSIONS`: adjuvant after resection against first-line unresectable treatment), so no one person chooses
  * between them, and a trial that compared their interventions in one setting does not make them rivals in the other.
  */
-export type OptionPair = { a: string; b: string; relation: "head-to-head" | "incomparable"; claims: string[]; crossSetting?: true };
+export type OptionPair = {
+  a: string; b: string; relation: "head-to-head" | "incomparable"; claims: string[]; crossSetting?: true;
+  /**
+   * No one person lies inside both options' `appliesTo`: on some dimension other than a setting every pair of branches
+   * names disjoint values (an adenocarcinoma-only option and a squamous-only one, a fit-patient option and an
+   * older-or-comorbid one). Nobody chooses between them, so a trial of their interventions in some other population
+   * does not make them rivals.
+   */
+  disjoint?: true;
+  /**
+   * The options of the pair a head-to-head claim favours: the claim argues for that option, or against the other one,
+   * and not the reverse. An option a claim favours is never dominated by the other option of the pair, however much
+   * more certain the other's own case is: BRUIN CLL-322 favoured adding pirtobrutinib to venetoclax with rituximab,
+   * so the doublet's longer follow-up cannot rank it above the triplet. Omitted when no claim favours either.
+   */
+  favours?: string[];
+};
 
 /**
  * Dimensions that place a person in a setting or line of the disease: when to treat, not whom. Two options whose every
@@ -374,20 +392,87 @@ function speaksFor(g: ArgumentGraph, situation: Situation, patient: Situation): 
 }
 
 /**
- * The effect claims cited by either option that directly compare one option's interventions with the other's, for this
- * patient. A claim resting only on `cross-trial` indirect lines (two separate trials sharing a common control, such as
- * FLAURA2 and MARIPOSA against osimertinib, or ALEX and CROWN against crizotinib) is not head-to-head evidence.
+ * The people in both of two situations, as one situation, or undefined when there are none: the narrower of two
+ * related cancers, and on each dimension the values both admit (a dimension either leaves open takes the other's).
+ * Each side is read normalized, so a restriction one only implies still binds.
  */
-function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation): string[] {
+export function meetSituations(x: Situation, y: Situation, cancerParents?: ReadonlyMap<string, string>): Situation | undefined {
+  const rel = cancerRelation(x.cancer, y.cancer, cancerParents);
+  if (rel === "differs") return undefined;
+  const nx = normalizeSituation(x, cancerParents), ny = normalizeSituation(y, cancerParents);
+  const out: Record<string, unknown> = { cancer: rel === "narrower" ? y.cancer : x.cancer };
+  for (const d of DIMENSION_NAMES) {
+    const vx = nx[d] as readonly string[] | undefined, vy = ny[d] as readonly string[] | undefined;
+    if (!vx && !vy) continue;
+    const both = !vx ? [...vy!] : !vy ? [...vx] : vx.filter(v => vy.includes(v));
+    if (!both.length) return undefined;
+    out[d] = both;
+  }
+  return out as Situation;
+}
+
+/**
+ * The situations a person in both options' `appliesTo` can be in: one per pair of branches that share anyone. Empty
+ * when the two options are for disjoint people.
+ */
+export function sharedSituations(a: DecisionOption, b: DecisionOption, cancerParents?: ReadonlyMap<string, string>): Situation[] {
+  return optionSituations(a).flatMap(x => optionSituations(b).flatMap(y => {
+    const m = meetSituations(x, y, cancerParents);
+    return m ? [m] : [];
+  }));
+}
+
+/**
+ * The effect claims cited by either option that directly compare one option's interventions with the other's, for this
+ * patient, in people both options apply to (`shared`). A claim resting only on `cross-trial` indirect lines (two
+ * separate trials sharing a common control, such as FLAURA2 and MARIPOSA against osimertinib, or ALEX and CROWN against
+ * crizotinib) is not head-to-head evidence, and neither is a claim whose population shares nobody with `shared`: ESOPEC
+ * compared FLOT with CROSS in adenocarcinoma, which does not set FLOT against CROSS for squamous cancer.
+ */
+function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation, shared: readonly Situation[]): string[] {
   const ka = keySet(a.intervention), kb = keySet(b.intervention);
   const cited = [...new Set([a, b].flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(x => x.claim)))];
   return cited.filter(id => {
     const c = g.claims.get(id);
     if (!c || c.kind !== "effect" || !c.intervention.length || !speaksFor(g, c.situation, patient)) return false;
+    if (!shared.some(s => meetSituations(c.situation, s, g.cancerParents))) return false;
     if (!c.evidence.some(l => l.direction === "supports" && l.result && l.inference !== "cross-trial")) return false;
     const ci = keySet(c.intervention), cc = keySet(c.comparator);
     return (ka !== "" && ci === ka && cc === kb) || (kb !== "" && ci === kb && cc === ka);
   });
+}
+
+/**
+ * The options of a pair that its head-to-head claims favour. A claim favours an option when that option cites it as an
+ * argument for, or the other cites it as an argument against, and neither cites it the other way: CLL17, cited for both
+ * venetoclax with obinutuzumab and continuous ibrutinib, favours neither.
+ */
+export function pairFavours(a: DecisionOption, b: DecisionOption, claims: readonly string[]): string[] {
+  const has = (args: readonly { claim: string }[], c: string) => args.some(x => x.claim === c);
+  const out = new Set<string>();
+  for (const c of claims) {
+    const forA = has(a.argumentsFor, c) || has(b.argumentsAgainst, c);
+    const forB = has(b.argumentsFor, c) || has(a.argumentsAgainst, c);
+    if (forA && !forB) out.add(a.id);
+    if (forB && !forA) out.add(b.id);
+  }
+  return [...out].sort();
+}
+
+/**
+ * Whether `winner`'s case is stronger than `loser`'s on every count (more certain for, no more certain against, no more
+ * open), between options a claim compares head to head, and no head-to-head claim on the pair favours `loser`.
+ */
+export function dominates(
+  winner: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
+  loser: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
+  pair: Pick<OptionPair, "favours">,
+): boolean {
+  return !(pair.favours ?? []).includes(loser.id)
+    && tierIndex(winner.strongestFor) < tierIndex(loser.strongestFor)
+    && tierIndex(winner.strongestAgainst) >= tierIndex(loser.strongestAgainst)
+    && winner.openDefeaters.length <= loser.openDefeaters.length
+    && winner.uncertainties.length <= loser.uncertainties.length;
 }
 
 /**
@@ -429,18 +514,25 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
         pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: "incomparable", claims: [], crossSetting: true });
         continue;
       }
-      const claims = headToHead(g, model.options[i], model.options[j], patient);
-      pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims });
+      // Options no one person can be eligible for together are never rivals either: ESOPEC's FLOT against CROSS in
+      // adenocarcinoma does not set FLOT, an adenocarcinoma option, against CROSS for squamous cancer.
+      const shared = sharedSituations(model.options[i], model.options[j], g.cancerParents);
+      if (!shared.length) {
+        pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: "incomparable", claims: [], disjoint: true });
+        continue;
+      }
+      const claims = headToHead(g, model.options[i], model.options[j], patient, shared);
+      const favours = pairFavours(model.options[i], model.options[j], claims);
+      pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims, ...(favours.length ? { favours } : {}) });
     }
   }
-  const comparable = (x: string, y: string) => pairs.some(p => p.relation === "head-to-head" && ((p.a === x && p.b === y) || (p.a === y && p.b === x)));
+  const pairOf = (x: string, y: string) => pairs.find(p => p.relation === "head-to-head" && ((p.a === x && p.b === y) || (p.a === y && p.b === x)));
   const eligible = options.filter(o => o.applies);
   for (const b of eligible) {
-    b.dominatedBy = eligible.filter(a => a !== b && comparable(a.id, b.id)
-      && tierIndex(a.strongestFor) < tierIndex(b.strongestFor)
-      && tierIndex(a.strongestAgainst) >= tierIndex(b.strongestAgainst)
-      && a.openDefeaters.length <= b.openDefeaters.length
-      && a.uncertainties.length <= b.uncertainties.length).map(a => a.id);
+    b.dominatedBy = eligible.filter(a => {
+      const pair = a !== b ? pairOf(a.id, b.id) : undefined;
+      return pair !== undefined && dominates(a, b, pair);
+    }).map(a => a.id);
   }
   const VERDICT_ORDER = { supported: 0, uncertain: 1, contested: 2, undetermined: 3, ineligible: 4 } as const;
   const ranking = [...options].sort((a, b) =>

@@ -1,8 +1,8 @@
 import type { ArgumentGraph } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
-import { contraindicationAlertsFor, excludedOptions, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
-import { GRADE_TIERS, compareOptions, type GradeTier, type OptionComparison } from "./reasoner";
+import { contraindicationAlertsFor, excludedOptions, optionDrugs, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
+import { GRADE_TIERS, compareOptions, dominates, type GradeTier, type OptionComparison } from "./reasoner";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, cancerAncestors, cancerRelation, type AtomicValues, type Dimension, type Situation,
 } from "./situation";
@@ -239,7 +239,9 @@ export function rechallengeWarnings(
     ? "undetermined" : treatmentFreeInterval === "12-months-or-more" ? "exposure" : "warning";
   const when = status === "undetermined" ? "the treatment-free interval is not known" : `the disease came back ${treatmentFreeInterval === "on-treatment" ? "on it" : treatmentFreeInterval === "under-12-months" ? "within 12 months of it" : "12 months or more after it"}`;
   const out: RechallengeWarning[] = [];
-  for (const drug of interventionDrugs(opt.intervention)) {
+  // A fixed combination named by one id (relatlimab-nivolumab) gives each of its components: nivolumab after
+  // pembrolizumab is a PD-1 rechallenge whether it is written alone or inside the combination.
+  for (const drug of optionDrugs(opt)) {
     for (const p of prior) {
       const shared = p === drug ? undefined : Object.keys(RECHALLENGE_CLASSES).find(c => RECHALLENGE_CLASSES[c].includes(p) && RECHALLENGE_CLASSES[c].includes(drug));
       if (p !== drug && !shared) continue;
@@ -407,17 +409,18 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   const safetyExcluded = (o: BoardOption) => excluded.has(o.id) && (OPEN.includes(o.verdict) || o.verdict === "undetermined");
   const contraindicated: BoardContraindicated[] = options.filter(safetyExcluded).map(o => ({ ...excluded.get(o.id)!, verdict: o.verdict }));
   const available = options.filter(o => OPEN.includes(o.verdict) && !safetyExcluded(o));
-  const pairClaims = new Map(base.pairs.filter(p => p.relation === "head-to-head").flatMap(p => [[`${p.a}\u0000${p.b}`, p.claims], [`${p.b}\u0000${p.a}`, p.claims]]));
+  const pairOf = new Map(base.pairs.filter(p => p.relation === "head-to-head").flatMap(p => [[`${p.a}\u0000${p.b}`, p], [`${p.b}\u0000${p.a}`, p]]));
   const beats = new Map<string, Set<string>>();
   const comparable: BoardComparison["comparable"] = [];
   for (const loser of available) {
     for (const winner of available) {
       if (winner === loser) continue;
-      const claims = pairClaims.get(`${winner.id}\u0000${loser.id}`);
-      if (!claims) continue;
-      // compareOptions' dominance: a stronger case on every count, between options a claim compares head to head.
-      if (tierIndex(winner.strongestFor) < tierIndex(loser.strongestFor) && tierIndex(winner.strongestAgainst) >= tierIndex(loser.strongestAgainst)
-        && winner.openDefeaters.length <= loser.openDefeaters.length && winner.uncertainties.length <= loser.uncertainties.length) {
+      const pair = pairOf.get(`${winner.id}\u0000${loser.id}`);
+      if (!pair) continue;
+      const claims = pair.claims;
+      // compareOptions' dominance: a stronger case on every count, between options a claim compares head to head, and
+      // never over an option a head-to-head claim favours.
+      if (dominates(winner, loser, pair)) {
         loser.dominatedBy.push(winner.id);
         (beats.get(winner.id) ?? beats.set(winner.id, new Set()).get(winner.id)!).add(loser.id);
         for (const claim of claims) comparable.push({ winner: winner.id, loser: loser.id, claim });
@@ -611,7 +614,7 @@ export function validateTrajectory(g: ArgumentGraph, steps: readonly TrajectoryS
         for (const w of warnings) add("prior-exposure", "warning", `${w.detail} (${w.status})`);
       }
       const outcome: PriorLine["outcome"] = s.outcome === "completed" ? "completed" : s.outcome ? "progressed" : "completed";
-      for (const drug of interventionDrugs(opt.intervention)) {
+      for (const drug of optionDrugs(opt)) {
         given.push({ drug, step: i, phase: valuesOf(s.patient, "phase") });
         lines.push({ drug, outcome });
       }

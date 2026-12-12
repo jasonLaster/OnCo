@@ -505,8 +505,6 @@ const ENDO = "gyn-endometrial-decision", CERV = "gyn-cervical-decision", COLON =
 const gives = (m: DecisionModel, drug: string) => m.options.some(o => optionDrugs(o).includes(drug));
 const writtenOn = (m: DecisionModel, d: string, v: string) => [m.situation, ...m.options.flatMap(o => optionSituations(o))].some(s => ((s as Record<string, unknown>)[d] as string[] | undefined)?.includes(v));
 
-const GAP_FIXED_COMBINATION = "Engine: rechallengeWarnings (tumor-board.ts) reads interventionDrugs, so the fixed-combination id relatlimab-nivolumab is not expanded into nivolumab (REGIMEN_COMPONENTS) and relapse on adjuvant PD-1 raises nothing; outside the Wave 11A files.";
-
 export function v6Trajectories(): V6Trajectory[] {
   const T: V6Trajectory[] = [];
   const add = (t: V6Trajectory) => { T.push(t); };
@@ -627,8 +625,8 @@ export function v6Trajectories(): V6Trajectory[] {
       checks: [
         applies("neoadjuvant ipilimumab with nivolumab for stage III", MEL3, neo, ["opt-mel-neoadjuvant-ipi-nivo"]),
         applies("nivolumab with relatlimab first line (RELATIVITY-047)", MEL, met, ["opt-mel-first-nivo-relatlimab"]),
-        { ...rechallenge("relapse on adjuvant PD-1 flags nivolumab with relatlimab", MEL, met, { priorLines: [progressed("pembrolizumab")], treatmentFreeInterval: "on-treatment" }, "opt-mel-first-nivo-relatlimab", "warning"), knownGap: GAP_FIXED_COMBINATION },
-        { ...rechallenge("relapse a year or more after adjuvant PD-1 is an exposure, not early relapse", MEL, met, { priorLines: [completed("pembrolizumab")], treatmentFreeInterval: "12-months-or-more" }, "opt-mel-first-nivo-relatlimab", "exposure"), knownGap: GAP_FIXED_COMBINATION },
+        rechallenge("relapse on adjuvant PD-1 flags nivolumab with relatlimab", MEL, met, { priorLines: [progressed("pembrolizumab")], treatmentFreeInterval: "on-treatment" }, "opt-mel-first-nivo-relatlimab", "warning"),
+        rechallenge("relapse a year or more after adjuvant PD-1 is an exposure, not early relapse", MEL, met, { priorLines: [completed("pembrolizumab")], treatmentFreeInterval: "12-months-or-more" }, "opt-mel-first-nivo-relatlimab", "exposure"),
         rechallenge("relapse on adjuvant PD-1 flags nivolumab first line", MEL, inside(MEL, "opt-mel-first-nivolumab"), { priorLines: [progressed("pembrolizumab")], treatmentFreeInterval: "on-treatment" }, "opt-mel-first-nivolumab", "warning"),
         excludes("stated ineligible for a checkpoint inhibitor rules out nivolumab with relatlimab", MEL, P({ ...met, checkpointEligibility: ["ineligible"] }), ["opt-mel-first-nivo-relatlimab"], {}, "organ-safety"),
         gate("a solid-organ transplant holds checkpoint inhibitors", MEL, met, { immuneHistory: ["solid-organ-transplant"] }, "opt-mel-first-nivo-relatlimab", "transplant-autoimmune", "hold"),

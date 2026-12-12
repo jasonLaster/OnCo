@@ -3,6 +3,12 @@ import { BCC, FACE, HEAD_NODULAR, PRIMARY, RECURRENT, SINS, SUPERFICIAL } from "
 
 const line = (id: string, overlapNote?: string, applicability?: Record<string, string>) =>
   ({ result: "bcc-" + id, direction: "supports" as const, inference: "randomized-comparison" as const, overlapNote, applicability });
+// The methods, interpretation and timing in the SINS abstracts are context for the
+// same results, not additional estimates or independent cohorts.
+const sins = (pmid: string, text: string) => ({
+  quote: { label: "SINS trial, abstract", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference: "randomized-comparison" as const,
+});
 const early = (id: string, superseded: string) =>
   line(id, "Earlier follow-up in the same trial.", { superseded });
 const review = "The review reanalyses primary tumours from the same trial. Its denominators differ from the trial report.";
@@ -21,6 +27,10 @@ export const trialClaims: ClaimInput[] = [
       line("sins-success-5y"), line("sins-rr-5y", ratio),
       early("sins-success-3y", "The clinical review at three years preceded the five-year records check."),
       early("sins-rr-3y", "The original analysis used a 98% interval and the five-year report used 95%."),
+      sins("27932240", "Participants were randomized to imiquimod 5% cream once daily (superficial basal cell carcinoma, 6 weeks; nodular basal cell carcinoma, 12 weeks) or excisional surgery (4-mm margin)."),
+      sins("27932240", "Most imiquimod treatment failures occurred in year 1."),
+      sins("24332516", "Participants were randomly assigned (1:1) via computer-generated blocked randomisation, stratified by centre and tumour type, to receive either imiquimod 5% cream once daily for 6 weeks (superficial) or 12 weeks (nodular), or surgical excision with a 4 mm margin."),
+      sins("24332516", "Although excisional surgery remains the best treatment for low-risk basal-cell carcinoma, imiquimod cream might still be a useful treatment option for small low-risk superficial or nodular basal-cell carcinoma dependent on factors such as patient preference, size and site of the lesion, and whether the patient has more than one lesion."),
     ],
   },
   {

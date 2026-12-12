@@ -4,13 +4,23 @@ import { practiceClaims } from "./claims-practice";
 import { trialClaims } from "./claims-trials";
 import { BCC, SINS, SUPERFICIAL } from "./situations";
 
+const review = (text: string) => ({
+  quote: { label: "Thomson et al., Cochrane review, abstract", url: "https://pubmed.ncbi.nlm.nih.gov/33202063/", checkedOn: "2026-12-12", text },
+  direction: "supports" as const, inference: "systematic-review" as const,
+});
+
 export const claims: ClaimInput[] = [
   ...trialClaims, ...practiceClaims, ...absenceClaims,
   {
     id: "bcc-review-scope", kind: "rate", situation: BCC,
     statement: "The Cochrane review included 52 trials with 6,690 participants and 48 trials included only low-risk BCC.",
     // This comparison carries the review-wide study counts in its quoted context.
-    evidence: [{ result: "bcc-review-mohs-3y-rates", direction: "supports", inference: "rate-description" }],
+    evidence: [
+      { result: "bcc-review-mohs-3y-rates", direction: "supports", inference: "rate-description" },
+      review("Most studies (48/52) included only low-risk BCC (superficial (sBCC) and nodular (nBCC) histological subtypes)."),
+      review("Overall, surgical interventions have the lowest recurrence rates."),
+      review("Non-surgical treatments, when used for low-risk BCC, are less effective than surgical treatments, but recurrence rates are acceptable and cosmetic outcomes are probably superior."),
+    ],
   },
   {
     id: "bcc-surgical-appearance", kind: "rate", situation: SINS,

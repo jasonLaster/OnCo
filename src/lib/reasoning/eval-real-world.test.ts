@@ -6,26 +6,27 @@ import { traceLineage, walkLineage } from "./lineage";
 import { corpusLineageContext } from "./lineage-export";
 import { SituationSchema, validateSituationScope } from "./situation";
 
-// Measured after Wave 9C (Ask Reasoning v2 + Wave 7F Perioperative TNBC: 68.32% overall, 91.11% Ask).
+// Measured after Wave 13C (99.34% overall, 13 of 15 strict). Wave 13C also changed the measure: superseded and
+// already-reported probes were refreshed or removed, each with its reason beside it in eval-real-world.ts.
 // Keep the individual checks too, so a win cannot pay for a regression.
 // In declaration order, 1 means required, 0 means still open at baseline.
 const baseline = [
   // decision    claims            lineage           Ask
-  ["11111111", "1111111101101",  "11111110110111", "111"], // Q1
-  ["10000",    "11110000",       "111110000",      "111"], // Q2
-  ["11110",    "1111111",        "11110",          "111"], // Q3
-  ["111",      "11",             "11",             "111"], // Q4 (100% strict pass!)
-  ["00",       "11101000011",    "11101000011",    "101"], // Q5
-  ["00",       "1000000",        "1100001000",     "111"], // Q6
-  ["111",      "10000111001001", "0000111001001",  "111"], // Q7
-  ["1101",     "111111011001",   "1111011001",     "111"], // Q8
-  ["1100",     "01000011111",    "0100001111111",  "111"], // Q9
-  ["100",      "00111111",       "001111110",      "111"], // Q10
-  ["11111",    "11111100010010", "1111000100100",  "101"], // Q11
-  ["000",      "1111",           "11111",          "111"], // Q12
-  ["111",      "110101000",      "1101010000",     "101"], // Q13
-  ["10",       "1001001",        "1001001",        "111"], // Q14
-  ["10",       "01110001",       "0111001",        "011"], // Q15
+  ["11111111", "1111111111111", "11111111111111", "111"], // Q1
+  ["11111", "11111111", "111111111", "111"], // Q2
+  ["11111", "1111111", "1111", "111"], // Q3
+  ["111", "11", "11", "111"], // Q4 (100% strict pass!)
+  ["11", "11111111111", "11111111111", "111"], // Q5
+  ["11", "1111111", "1111111111", "111"], // Q6
+  ["111", "11111111011111", "1111111011111", "111"], // Q7 (34110325 is a letter with no abstract)
+  ["1111", "111111111111", "1111111111", "111"], // Q8
+  ["1111", "11111111111", "1111111111111", "111"], // Q9
+  ["111", "01111111", "01111111", "111"], // Q10 (B-51 grades low, the probe asks for moderate)
+  ["11111", "1111111111111", "111111111111", "111"], // Q11
+  ["111", "1111", "11111", "111"], // Q12
+  ["111", "11111111", "111111111", "111"], // Q13
+  ["11", "1111111", "1111111", "111"], // Q14
+  ["11", "11111111", "1111111", "111"], // Q15
 ];
 
 const report = runRealWorldEval();
@@ -67,7 +68,7 @@ describe("Real-world clinical questions", () => {
       expect(r.passed).toBe(r.score === 1);
     }
     expect(report.score).toBe(report.results.reduce((sum, r) => sum + r.score, 0) / 15);
-    expect(report.score).toBeGreaterThanOrEqual(0.92);
+    expect(report.score).toBeGreaterThanOrEqual(0.983);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 15);
     expect(report.newDefects).toEqual([]);
   });
@@ -87,6 +88,22 @@ describe("Real-world clinical questions", () => {
       if (data.kind === "paper-result") data.sourceSpan.text = "";
     }
     expect(tracedPaper(g, trace, pmid)).toBe(false);
+  });
+
+  it("keeps history only beside the current readout, and a wider stratum only within the listed values", () => {
+    const g = argumentGraph();
+    const p = realWorldCases[0].claims[0];
+    const c = [...g.claims.values()].find(c => matchesClaim(g, c, p))!;
+    const line = (result: string) => ({ ...c.evidence[0], result });
+    const stale = { ...c, evidence: [...c.evidence, line("brt-fast-5y")] };
+    expect(g.supersededBy("brt-fast-5y")).toBe("brt-fast-10y");
+    expect(matchesClaim(g, stale, p)).toBe(false);
+    expect(matchesClaim(g, { ...stale, evidence: [...stale.evidence, line("brt-fast-10y")] }, p)).toBe(true);
+    const calgb = realWorldCases.flatMap(q => q.claims).find(x => x.label.endsWith("comparison 23690420"))!;
+    const found = [...g.claims.values()].find(c => matchesClaim(g, c, calgb))!;
+    expect(found.id).toBe("brt-calgb");
+    expect(matchesClaim(g, found, { ...calgb, stratumWithin: ["hr-positive-her2-negative"] })).toBe(false);
+    expect(matchesClaim(g, found, { ...calgb, stratumWithin: undefined })).toBe(false);
   });
 
   it("returns parseable JSON and a failing strict exit while any gap remains", () => {

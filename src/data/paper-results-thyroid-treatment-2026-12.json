@@ -1,0 +1,1866 @@
+{
+ "35263518": [
+  {
+   "id": "thy-estimabl2-3y",
+   "cohort": "thy-estimabl2-3y",
+   "endpoint": "No functional, structural or biologic abnormality at 3 years",
+   "population": "Low-risk differentiated thyroid cancer (pT1am or pT1b, N0 or Nx) after total thyroidectomy (ESTIMABL2)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Composite of neck ultrasonography, whole-body scan and thyroglobulin",
+   "groups": [
+    {
+     "group": "No radioiodine",
+     "percent": 95.6
+    },
+    {
+     "group": "1.1 GBq radioiodine after rhTSH",
+     "percent": 95.9
+    }
+   ],
+   "difference": {
+    "percentagePoints": -0.3,
+    "confidenceInterval": {
+     "levelPercent": 90,
+     "lower": -2.7,
+     "upper": 2.2
+    }
+   },
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "text": "Among 730 patients who could be evaluated 3 years after randomization, the percentage of patients without an event was 95.6% (95% confidence interval [CI], 93.0 to 97.5) in the no-radioiodine group and 95.9% (95% CI, 93.3 to 97.7) in the radioiodine group, a difference of -0.3 percentage points (two-sided 90% CI, -2.7 to 2.2), a result that met the noninferiority criteria."
+   }
+  }
+ ],
+ "39586309": [
+  {
+   "id": "thy-estimabl2-5y",
+   "cohort": "thy-estimabl2-5y",
+   "endpoint": "No functional, structural or biologic abnormality at 5 years",
+   "population": "Low-risk differentiated thyroid cancer (pT1am or pT1b, N0 or Nx) after total thyroidectomy (ESTIMABL2)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Composite of neck ultrasonography, whole-body scan and thyroglobulin",
+   "groups": [
+    {
+     "group": "No radioiodine",
+     "percent": 93.2
+    },
+    {
+     "group": "1.1 GBq radioiodine after rhTSH",
+     "percent": 94.8
+    }
+   ],
+   "difference": {
+    "percentagePoints": -1.6,
+    "confidenceInterval": {
+     "levelPercent": 90,
+     "lower": -4.5,
+     "upper": 1.4
+    }
+   },
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "text": "Of the 776 patients (n=642 [82·7%] female and n=134 [17·3%] male, median age 52·9 years [IQR 42·6-63·1]) enrolled, 698 were evaluable at 5 years. The proportions of patients without events were 93·2% in the no-radioiodine group and 94·8% in the radioiodine group, for a difference of -1·6% (90% CI -4·5 to 1·4). Events consisted of structural or functional abnormalities (n=11) and biological abnormalities (n=31)."
+   }
+  }
+ ],
+ "22551128": [
+  {
+   "id": "thy-hilo-ablation-activity",
+   "cohort": "thy-hilo",
+   "endpoint": "Successful thyroid remnant ablation at 6 to 9 months",
+   "population": "Differentiated thyroid cancer, T1 to T3, possible nodal spread, no distant metastasis, after total thyroidectomy and needing ablation (HiLo)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Ablation success",
+   "groups": [
+    {
+     "group": "1.1 GBq radioiodine",
+     "percent": 85.0
+    },
+    {
+     "group": "3.7 GBq radioiodine",
+     "percent": 88.9
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "A total of 438 patients underwent randomization; data could be analyzed for 421. Ablation success rates were 85.0% in the group receiving low-dose radioiodine versus 88.9% in the group receiving the high dose and 87.1% in the thyrotropin alfa group versus 86.7% in the group undergoing thyroid hormone withdrawal. All 95% confidence intervals for the differences were within ±10 percentage points, indicating noninferiority."
+   }
+  },
+  {
+   "id": "thy-hilo-ablation-preparation",
+   "cohort": "thy-hilo",
+   "endpoint": "Successful thyroid remnant ablation at 6 to 9 months, by preparation",
+   "population": "Differentiated thyroid cancer, T1 to T3, possible nodal spread, no distant metastasis, after total thyroidectomy and needing ablation (HiLo)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Ablation success",
+   "groups": [
+    {
+     "group": "Thyrotropin alfa",
+     "percent": 87.1
+    },
+    {
+     "group": "Thyroid hormone withdrawal",
+     "percent": 86.7
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Ablation success rates were 85.0% in the group receiving low-dose radioiodine versus 88.9% in the group receiving the high dose and 87.1% in the thyrotropin alfa group versus 86.7% in the group undergoing thyroid hormone withdrawal. All 95% confidence intervals for the differences were within ±10 percentage points, indicating noninferiority."
+   }
+  },
+  {
+   "id": "thy-hilo-adverse-events",
+   "cohort": "thy-hilo",
+   "endpoint": "Any adverse event",
+   "population": "Differentiated thyroid cancer, T1 to T3, possible nodal spread, no distant metastasis, after total thyroidectomy and needing ablation (HiLo)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "1.1 GBq radioiodine",
+     "percent": 21
+    },
+    {
+     "group": "3.7 GBq radioiodine",
+     "percent": 33
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "relation": "equal"
+   },
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "text": "The proportions of patients with adverse events were 21% in the low-dose group versus 33% in the high-dose group (P=0.007) and 23% in the thyrotropin alfa group versus 30% in the group undergoing thyroid hormone withdrawal (P=0.11)."
+   }
+  }
+ ],
+ "30501974": [
+  {
+   "id": "thy-hilo-recurrence-hr",
+   "cohort": "thy-hilo-follow-up",
+   "endpoint": "Time to first recurrence",
+   "population": "HiLo participants followed for recurrence: differentiated thyroid cancer T1 to T3, no distant metastasis, no microscopic residual disease",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "1.1 GBq radioiodine",
+   "referenceGroup": "3.7 GBq radioiodine",
+   "estimate": 1.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 2.59
+   },
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.83,
+    "relation": "equal"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Cumulative recurrence rates were similar between low-dose and high-dose radioactive iodine groups (3 years, 1·5% vs 2·1%; 5 years, 2·1% vs 2·7%; and 7 years, 5·9% vs 7·3%; HR 1·10 [95% CI 0·47-2·59]; p=0·83)."
+   }
+  },
+  {
+   "id": "thy-hilo-recurrence-5y",
+   "cohort": "thy-hilo-follow-up",
+   "endpoint": "Cumulative recurrence at 5 years",
+   "population": "HiLo participants followed for recurrence: differentiated thyroid cancer T1 to T3, no distant metastasis, no microscopic residual disease",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "1.1 GBq radioiodine",
+     "percent": 2.1
+    },
+    {
+     "group": "3.7 GBq radioiodine",
+     "percent": 2.7
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Cumulative recurrence rates were similar between low-dose and high-dose radioactive iodine groups (3 years, 1·5% vs 2·1%; 5 years, 2·1% vs 2·7%; and 7 years, 5·9% vs 7·3%; HR 1·10 [95% CI 0·47-2·59]; p=0·83)."
+   }
+  },
+  {
+   "id": "thy-hilo-rhtsh-recurrence-hr",
+   "cohort": "thy-hilo-follow-up",
+   "endpoint": "Time to first recurrence, by preparation",
+   "population": "HiLo participants followed for recurrence: differentiated thyroid cancer T1 to T3, no distant metastasis, no microscopic residual disease",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "rhTSH",
+   "referenceGroup": "Thyroid hormone withdrawal",
+   "estimate": 1.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 3.91
+   },
+   "hypothesisTest": {
+    "pValue": 0.28,
+    "relation": "equal"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Recurrence rates were also similar among patients who were prepared for ablation with rhTSH and those prepared with thyroid hormone withdrawal (3 years, 1·5% vs 2·1%; 5 years, 2·1% vs 2·7%; and 7 years, 8·3% vs 5·0%; HR 1·62 [95% CI 0·67-3·91]; p=0·28)."
+   }
+  }
+ ],
+ "40543520": [
+  {
+   "id": "thy-ion-rfs-5y",
+   "cohort": "thy-ion",
+   "endpoint": "Recurrence-free survival at 5 years",
+   "population": "Differentiated thyroid cancer after complete (R0) total thyroidectomy: pT1, pT2, pT3 or pT3a, N0, Nx or N1a (IoN)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "No radioiodine ablation",
+     "percent": 97.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 96.1,
+      "upper": 99.7
+     }
+    },
+    {
+     "group": "1.1 GBq radioiodine ablation",
+     "percent": 96.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 93.9,
+      "upper": 98.7
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 0.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -2.2,
+     "upper": 3.2
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.033,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "margin": 5,
+    "marginScale": "percentage-points"
+   },
+   "context": {
+    "location": "Abstract, methods",
+    "text": "Non-inferiority was assessed with a margin of 5 percentage points."
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "5-year recurrence-free rates were 97·9% (95% CI 96·1-99·7) in the no ablation group versus 96·3% (93·9-98·7) in the ablation group in the ITT analysis, and 97·9% (96·1-99·7) versus 96·9% (94·7-99·1) in the per-protocol analysis. The 5-year absolute risk difference was 0·5 percentage points (95% CI -2·2 to 3·2, pnon-inferiority=0·033; ITT analysis), showing that non-inferiority was reached."
+   }
+  },
+  {
+   "id": "thy-ion-fatigue",
+   "cohort": "thy-ion-per-protocol",
+   "endpoint": "Fatigue",
+   "population": "Differentiated thyroid cancer after complete (R0) total thyroidectomy: pT1, pT2, pT3 or pT3a, N0, Nx or N1a (IoN), per-protocol safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "No radioiodine ablation",
+     "percent": 25
+    },
+    {
+     "group": "1.1 GBq radioiodine ablation",
+     "percent": 28
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events were similar between the groups, the most common being fatigue (63 [25%] of 249 in the no ablation group vs 65 [28%] of 231 in the ablation group), lethargy (34 [14%] vs 32 [14%]), and dry mouth (24 [10%] vs 21 [9%]), and there were no treatment-related deaths."
+   }
+  },
+  {
+   "id": "thy-ion-recurrence-t3",
+   "cohort": "thy-ion",
+   "endpoint": "Recurrence by tumour stage",
+   "population": "Differentiated thyroid cancer after complete (R0) total thyroidectomy: pT1, pT2, pT3 or pT3a, N0, Nx or N1a (IoN)",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "Recurrence",
+   "groups": [
+    {
+     "group": "pT3 or pT3a",
+     "numerator": 4,
+     "denominator": 46
+    },
+    {
+     "group": "pT1 or pT2",
+     "numerator": 13,
+     "denominator": 458
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The observed recurrence rate was higher among patients with pT3 or pT3a tumours (four [9%] of 46 patients overall with pT3 or pT3a tumours vs 13 [3%] of 458 with pT1 or pT2 tumours), or N1a tumours (six [13%] of 47 with N1a vs 11 [2%] of 457 with N0 or Nx), but they were similar among those who did not receive ablation."
+   }
+  },
+  {
+   "id": "thy-ion-recurrence-n1a",
+   "cohort": "thy-ion",
+   "endpoint": "Recurrence by nodal status",
+   "population": "Differentiated thyroid cancer after complete (R0) total thyroidectomy: pT1, pT2, pT3 or pT3a, N0, Nx or N1a (IoN)",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "Recurrence",
+   "groups": [
+    {
+     "group": "N1a",
+     "numerator": 6,
+     "denominator": 47
+    },
+    {
+     "group": "N0 or Nx",
+     "numerator": 11,
+     "denominator": 457
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The observed recurrence rate was higher among patients with pT3 or pT3a tumours (four [9%] of 46 patients overall with pT3 or pT3a tumours vs 13 [3%] of 458 with pT1 or pT2 tumours), or N1a tumours (six [13%] of 47 with N1a vs 11 [2%] of 457 with N0 or Nx), but they were similar among those who did not receive ablation."
+   }
+  }
+ ],
+ "25671254": [
+  {
+   "id": "thy-select-pfs-hr",
+   "cohort": "thy-select",
+   "endpoint": "Progression-free survival",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lenvatinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.21,
+   "confidenceInterval": {
+    "levelPercent": 99,
+    "lower": 0.14,
+    "upper": 0.31
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 18.3 months in the lenvatinib group and 3.6 months in the placebo group (hazard ratio for progression or death, 0.21; 99% confidence interval, 0.14 to 0.31; P<0.001)."
+   }
+  },
+  {
+   "id": "thy-select-pfs-median",
+   "cohort": "thy-select",
+   "endpoint": "Progression-free survival",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "median": 18.3
+    },
+    {
+     "group": "Placebo",
+     "median": 3.6
+    }
+   ],
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 18.3 months in the lenvatinib group and 3.6 months in the placebo group (hazard ratio for progression or death, 0.21; 99% confidence interval, 0.14 to 0.31; P<0.001)."
+   }
+  },
+  {
+   "id": "thy-select-orr",
+   "cohort": "thy-select",
+   "endpoint": "Objective response rate",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "RECIST",
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "percent": 64.8
+    },
+    {
+     "group": "Placebo",
+     "percent": 1.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The response rate was 64.8% in the lenvatinib group (4 complete responses and 165 partial responses) and 1.5% in the placebo group (P<0.001)."
+   }
+  },
+  {
+   "id": "thy-select-discontinuation",
+   "cohort": "thy-select",
+   "endpoint": "Discontinuation because of adverse effects",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse effects",
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "percent": 14.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 2.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Discontinuations of the study drug because of adverse effects occurred in 37 patients who received lenvatinib (14.2%) and 3 patients who received placebo (2.3%)."
+   }
+  },
+  {
+   "id": "thy-select-drug-deaths",
+   "cohort": "thy-select-lenvatinib-deaths",
+   "endpoint": "Drug-related deaths among deaths during treatment",
+   "population": "SELECT lenvatinib participants who died during the treatment period",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Investigator attribution",
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "numerator": 6,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the lenvatinib group, 6 of 20 deaths that occurred during the treatment period were considered to be drug-related."
+   }
+  },
+  {
+   "id": "thy-select-os-hr",
+   "cohort": "thy-select",
+   "endpoint": "Overall survival",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT), all randomised, in the US prescribing information",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lenvatinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 1.07
+   },
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "location": "Lenvima US prescribing information, section 14.1, SELECT efficacy table",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
+    "text": "Overall Survival (OS) e Number of deaths (%) 71 (27) 47 (36) Median OS in months (95% CI) NE (22.1, NE) NE (20.3, NE) Hazard ratio (95% CI) b 0.73 (0.50, 1.07) p-value b 0.10"
+   }
+  },
+  {
+   "id": "thy-select-crossover",
+   "cohort": "thy-select",
+   "endpoint": "Open-label lenvatinib after progression on placebo",
+   "population": "SELECT participants randomised to placebo",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Crossover",
+   "groups": [
+    {
+     "group": "Placebo",
+     "percent": 83
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Lenvima US prescribing information, section 14.1",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
+    "text": "Upon confirmation of progression, 83% of patients that were randomly assigned to placebo crossed over to receive open-label LENVIMA."
+   }
+  },
+  {
+   "id": "thy-select-hypertension",
+   "cohort": "thy-select",
+   "endpoint": "Grade 3 or 4 hypertension",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse reactions",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "percent": 44
+    },
+    {
+     "group": "Placebo",
+     "percent": 4
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "location": "Lenvima US prescribing information, Table 4",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
+    "text": "Adverse Reaction LENVIMA 24 mg N=261 Placebo N=131 All Grades (%) Grades 3-4 (%) All Grades (%) Grades 3- 4 (%) Vascular Hypertension a 73 44 16 4"
+   }
+  },
+  {
+   "id": "thy-select-proteinuria",
+   "cohort": "thy-select",
+   "endpoint": "Grade 3 or 4 proteinuria",
+   "population": "Progressive radioiodine-refractory differentiated thyroid cancer (SELECT), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse reactions",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Lenvatinib",
+     "percent": 11
+    },
+    {
+     "group": "Placebo",
+     "percent": 0
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "location": "Lenvima US prescribing information, Table 4 (columns: lenvatinib all grades, grades 3 to 4; placebo all grades, grades 3 to 4)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
+    "text": "Renal and Urinary Proteinuria 34 11 3 0"
+   }
+  }
+ ],
+ "28613956": [
+  {
+   "id": "thy-select-older-os",
+   "cohort": "thy-select-older",
+   "endpoint": "Overall survival",
+   "population": "SELECT participants older than 65 years",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lenvatinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.91
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Age over 65 years",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "OS was improved in older lenvatinib-treated patients versus placebo (HR, 0.53; 95% CI, 0.31 to 0.91; P = .020)."
+   }
+  },
+  {
+   "id": "thy-select-older-pfs",
+   "cohort": "thy-select-older",
+   "endpoint": "Progression-free survival",
+   "population": "SELECT participants older than 65 years",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lenvatinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.27,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.17,
+    "upper": 0.43
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "subgroup": {
+    "definition": "Age over 65 years",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "PFS benefit was maintained with lenvatinib versus placebo in the younger and older age groups, with median PFS of 20.2 versus 3.2 months (hazard ratio [HR], 0.19; 95% CI, 0.13 to 0.27; P < .001) and 16.7 versus 3.7 months (HR, 0.27; 95% CI, 0.17 to 0.43; P < .001), respectively."
+   }
+  },
+  {
+   "id": "thy-select-age-grade3",
+   "cohort": "thy-select",
+   "endpoint": "Grade 3 or higher treatment-related adverse events, by age",
+   "population": "SELECT participants given lenvatinib, by age",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Age 65 years or younger",
+     "percent": 67
+    },
+    {
+     "group": "Age over 65 years",
+     "percent": 89
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Younger lenvatinib-treated patients showed significantly higher ORR (72% v 55%; P = .0038), longer time to first dose reduction (3.7 v 1.5 months), and lower proportion of grade ≥ 3 treatment-related adverse events (67% v 89%; P < .001) compared with older patients."
+   }
+  }
+ ],
+ "24768112": [
+  {
+   "id": "thy-decision-pfs-hr",
+   "cohort": "thy-decision",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sorafenib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.76
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the sorafenib group (10·8 months) than in the placebo group (5·8 months; hazard ratio [HR] 0·59, 95% CI 0·45-0·76; p<0·0001)."
+   }
+  },
+  {
+   "id": "thy-decision-pfs-median",
+   "cohort": "thy-decision",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sorafenib",
+     "median": 10.8
+    },
+    {
+     "group": "Placebo",
+     "median": 5.8
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the sorafenib group (10·8 months) than in the placebo group (5·8 months; hazard ratio [HR] 0·59, 95% CI 0·45-0·76; p<0·0001)."
+   }
+  },
+  {
+   "id": "thy-decision-os-hr",
+   "cohort": "thy-decision",
+   "endpoint": "Overall survival",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sorafenib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 1.19
+   },
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "text": "There was no statistically significant difference in OS (HR, 0·80; 95%CI, 0·54–1·19;P=0·14)"
+   }
+  },
+  {
+   "id": "thy-decision-crossover",
+   "cohort": "thy-decision",
+   "endpoint": "Open-label sorafenib after progression on placebo",
+   "population": "DECISION participants randomised to placebo",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Crossover",
+   "groups": [
+    {
+     "group": "Placebo",
+     "percent": 71.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "A total of 150 (71·4%) patients receiving placebo crossed over to receive open-label sorafenib at progression"
+   }
+  },
+  {
+   "id": "thy-decision-orr",
+   "cohort": "thy-decision",
+   "endpoint": "Objective response rate",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "RECIST",
+   "groups": [
+    {
+     "group": "Sorafenib",
+     "percent": 12.2
+    },
+    {
+     "group": "Placebo",
+     "percent": 0.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "ORR was 12·2% (n=24/196) versus 0·5% (n=1/201) with sorafenib versus placebo, respectively (P<0·0001), all PR."
+   }
+  },
+  {
+   "id": "thy-decision-hfsr",
+   "cohort": "thy-decision",
+   "endpoint": "Hand-foot skin reaction, any grade",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION), safety population",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Sorafenib",
+     "percent": 76.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "The most frequent treatment-emergent adverse events in the sorafenib group were hand-foot skin reaction (76·3%), diarrhoea (68·6%), alopecia (67·1%), and rash or desquamation (50·2%)."
+   }
+  },
+  {
+   "id": "thy-decision-hfsr-grade3",
+   "cohort": "thy-decision",
+   "endpoint": "Grade 3 hand-foot skin reaction",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Sorafenib",
+     "percent": 20.3
+    },
+    {
+     "group": "Placebo",
+     "percent": 0
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2 (columns: sorafenib any grade, grade 3, grade 4; placebo any grade, grade 3, grade 4)",
+    "text": "Hand–foot skin reaction | 158 (76·3) | 42 (20·3) | – | 20 (9·6) | 0 | –"
+   }
+  },
+  {
+   "id": "thy-decision-dose-reduction",
+   "cohort": "thy-decision",
+   "endpoint": "Dose reduction because of adverse events",
+   "population": "Radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer progressing within 14 months (DECISION), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Sorafenib",
+     "percent": 64.3
+    },
+    {
+     "group": "Placebo",
+     "percent": 9.1
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "Dose interruptions, reductions, or withdrawals due to AEs occurred in 66·2% (n=137/207), 64·3% (n=133/207), and 18·8% (n=39/207) of patients, respectively, receiving sorafenib, and in 25·8% (n=54/209), 9·1% (n=19/209), and 3·8% (n=8/209) of patients, respectively, receiving placebo."
+   }
+  }
+ ],
+ "34237250": [
+  {
+   "id": "thy-cosmic-pfs-interim-hr",
+   "cohort": "thy-cosmic-interim",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.22,
+   "confidenceInterval": {
+    "levelPercent": 96,
+    "lower": 0.13,
+    "upper": 0.36
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At interim analysis, the primary endpoint of progression-free survival was met in the ITT population; cabozantinib showed significant improvement in progression-free survival over placebo: median not reached (96% CI 5·7-not estimable [NE]) versus 1·9 months (1·8-3·6); hazard ratio 0·22 (96% CI 0·13-0·36; p<0·0001)."
+   }
+  },
+  {
+   "id": "thy-cosmic-pfs-interim-median",
+   "cohort": "thy-cosmic-interim",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "median": "not-reached"
+    },
+    {
+     "group": "Placebo",
+     "median": 1.9
+    }
+   ],
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At interim analysis, the primary endpoint of progression-free survival was met in the ITT population; cabozantinib showed significant improvement in progression-free survival over placebo: median not reached (96% CI 5·7-not estimable [NE]) versus 1·9 months (1·8-3·6); hazard ratio 0·22 (96% CI 0·13-0·36; p<0·0001)."
+   }
+  },
+  {
+   "id": "thy-cosmic-orr",
+   "cohort": "thy-cosmic-orr-first-100",
+   "endpoint": "Objective response rate",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311), first 100 randomised",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "RECIST 1.1 by blinded independent review",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 15
+    },
+    {
+     "group": "Placebo",
+     "percent": 0
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.028,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "An objective response in the OITT population was achieved in ten (15%; 99% CI 5·8-29·3) of 67 patients in the cabozantinib group versus 0 (0%; 0-14·8) of 33 in the placebo (p=0·028) but did not meet the prespecified significance level (α=0·01)."
+   }
+  },
+  {
+   "id": "thy-cosmic-grade34-interim",
+   "cohort": "thy-cosmic-interim",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 57
+    },
+    {
+     "group": "Placebo",
+     "percent": 26
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 adverse events occurred in 71 (57%) of 125 patients receiving cabozantinib and 16 (26%) of 62 receiving placebo, the most frequent of which were palmar-plantar erythrodysaesthesia (13 [10%] vs 0), hypertension (11 [9%] vs 2 [3%]), and fatigue (ten [8%] vs 0)."
+   }
+  },
+  {
+   "id": "thy-cosmic-serious",
+   "cohort": "thy-cosmic-interim",
+   "endpoint": "Serious treatment-related adverse events",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 16
+    },
+    {
+     "group": "Placebo",
+     "percent": 2
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Serious treatment-related adverse events occurred in 20 (16%) of 125 patients in the cabozantinib group and one (2%) of 62 in the placebo group. There were no treatment-related deaths."
+   }
+  }
+ ],
+ "36259380": [
+  {
+   "id": "thy-cosmic-pfs-hr",
+   "cohort": "thy-cosmic-extended",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311), extended data cut",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.22,
+   "confidenceInterval": {
+    "levelPercent": 96,
+    "lower": 0.15,
+    "upper": 0.32
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "supersedes": "thy-cosmic-pfs-interim-hr",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS was 11.0 months (96% confidence interval [CI], 7.4-13.8 months) for cabozantinib and 1.9 months (96% CI, 1.9-3.7 months) for the placebo (hazard ratio, 0.22; 96% CI, 0.15-0.32; p < .0001)."
+   }
+  },
+  {
+   "id": "thy-cosmic-pfs-median",
+   "cohort": "thy-cosmic-extended",
+   "endpoint": "Progression-free survival",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311), extended data cut",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "median": 11.0
+    },
+    {
+     "group": "Placebo",
+     "median": 1.9
+    }
+   ],
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "supersedes": "thy-cosmic-pfs-interim-median",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS was 11.0 months (96% confidence interval [CI], 7.4-13.8 months) for cabozantinib and 1.9 months (96% CI, 1.9-3.7 months) for the placebo (hazard ratio, 0.22; 96% CI, 0.15-0.32; p < .0001)."
+   }
+  },
+  {
+   "id": "thy-cosmic-grade34",
+   "cohort": "thy-cosmic-extended",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311), extended data cut",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 62
+    },
+    {
+     "group": "Placebo",
+     "percent": 28
+    }
+   ],
+   "analysisSet": "safety",
+   "supersedes": "thy-cosmic-grade34-interim",
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3/4 treatment-emergent adverse events occurred in 62% and 28% of the cabozantinib- and placebo-treated patients, respectively; the most common were hypertension (12% vs. 2%), palmar-plantar erythrodysesthesia (10% vs. 0%), and fatigue (9% vs. 0%)."
+   }
+  },
+  {
+   "id": "thy-cosmic-os-hr",
+   "cohort": "thy-cosmic-extended",
+   "endpoint": "Overall survival",
+   "population": "Radioiodine-refractory differentiated thyroid cancer that progressed after lenvatinib or sorafenib (COSMIC-311), extended data cut",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 1.31
+   },
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "text": "Despite 40 patients crossing over from the placebo to cabozantinib, there was a trend for improved survival in the cabozantinib arm with an HR of 0.76 (95% CI, 0.45–1.31)."
+   }
+  }
+ ],
+ "37870969": [
+  {
+   "id": "thy-l531-pfs-hr",
+   "cohort": "thy-libretto531",
+   "endpoint": "Progression-free survival",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Selpercatinib",
+   "referenceGroup": "Cabozantinib or vandetanib",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 0.48
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 12 months, median progression-free survival as assessed by blinded independent central review was not reached in the selpercatinib group and was 16.8 months (95% confidence interval [CI], 12.2 to 25.1) in the control group (hazard ratio for disease progression or death, 0.28; 95% CI, 0.16 to 0.48; P<0.001)."
+   }
+  },
+  {
+   "id": "thy-l531-pfs-median",
+   "cohort": "thy-libretto531",
+   "endpoint": "Progression-free survival",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "median": "not-reached"
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "median": 16.8
+    }
+   ],
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 12 months, median progression-free survival as assessed by blinded independent central review was not reached in the selpercatinib group and was 16.8 months (95% confidence interval [CI], 12.2 to 25.1) in the control group (hazard ratio for disease progression or death, 0.28; 95% CI, 0.16 to 0.48; P<0.001)."
+   }
+  },
+  {
+   "id": "thy-l531-pfs-12m",
+   "cohort": "thy-libretto531",
+   "endpoint": "Progression-free survival at 12 months",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 86.8
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "percent": 65.7
+    }
+   ],
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival at 12 months was 86.8% (95% CI, 79.8 to 91.6) in the selpercatinib group and 65.7% (95% CI, 51.9 to 76.4) in the control group."
+   }
+  },
+  {
+   "id": "thy-l531-tffs-hr",
+   "cohort": "thy-libretto531",
+   "endpoint": "Treatment failure-free survival",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Selpercatinib",
+   "referenceGroup": "Cabozantinib or vandetanib",
+   "estimate": 0.25,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.42
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Median treatment failure-free survival as assessed by blinded independent central review was not reached in the selpercatinib group and was 13.9 months in the control group (hazard ratio for disease progression, discontinuation due to treatment-related adverse events, or death, 0.25; 95% CI, 0.15 to 0.42; P<0.001)."
+   }
+  },
+  {
+   "id": "thy-l531-orr",
+   "cohort": "thy-libretto531",
+   "endpoint": "Overall response",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Blinded independent central review",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 69.4
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "percent": 38.8
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The overall response was 69.4% (95% CI, 62.4 to 75.8) in the selpercatinib group and 38.8% (95% CI, 29.1 to 49.2) in the control group."
+   }
+  },
+  {
+   "id": "thy-l531-dose-reduction",
+   "cohort": "thy-libretto531",
+   "endpoint": "Dose reduction because of adverse events",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 38.9
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "percent": 77.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events led to a dose reduction in 38.9% of the patients in the selpercatinib group, as compared with 77.3% in the control group, and to treatment discontinuation in 4.7% and 26.8%, respectively."
+   }
+  },
+  {
+   "id": "thy-l531-discontinuation",
+   "cohort": "thy-libretto531",
+   "endpoint": "Discontinuation because of adverse events",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 4.7
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "percent": 26.8
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events led to a dose reduction in 38.9% of the patients in the selpercatinib group, as compared with 77.3% in the control group, and to treatment discontinuation in 4.7% and 26.8%, respectively."
+   }
+  },
+  {
+   "id": "thy-l531-os-hr",
+   "cohort": "thy-libretto531",
+   "endpoint": "Overall survival",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531), final analysis in the US prescribing information",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Selpercatinib",
+   "referenceGroup": "Cabozantinib or vandetanib",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.19,
+    "upper": 0.59
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "location": "Retevmo US prescribing information, section 14, LIBRETTO-531",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7fa848ba-a59c-4144-9f52-64d090f4d828",
+    "text": "At the time of the final OS analysis, the OS hazard ratio was 0.34 (95% CI: 0.19, 0.59)."
+   }
+  }
+ ],
+ "40828665": [
+  {
+   "id": "thy-l531-tolerability",
+   "cohort": "thy-libretto531-reported",
+   "endpoint": "Share of time on treatment bothered a lot by side effects",
+   "population": "Progressive RET-mutant medullary thyroid cancer with no previous kinase inhibitor (LIBRETTO-531), patient-reported tolerability population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "FACT item GP5, high side-effect burden",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 8
+    },
+    {
+     "group": "Cabozantinib or vandetanib",
+     "percent": 24
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "In the tolerability evaluable population (N = 242; selpercatinib n = 161 and control n = 81 [56 received cabozantinib, 25 received vandetanib]), patients on selpercatinib had significantly better PRT with lower PTT with \"high side-effect burden\" than control (8% vs. 24%, p < 0.0001)."
+   }
+  }
+ ],
+ "39094065": [
+  {
+   "id": "thy-l001-orr-naive",
+   "cohort": "thy-libretto001-mtc-naive",
+   "endpoint": "Objective response rate",
+   "population": "RET-mutant medullary thyroid cancer in the single-arm LIBRETTO-001 trial, no previous cabozantinib or vandetanib",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Independent review, RECIST 1.1",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 82.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.3,
+      "upper": 88.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The ORR was 84.5% (95% CI, 76.6 to 90.5) in treatment-naïve patients and 82.5% (95% CI, 75.3 to 88.4) in cabozantinib/vandetanib-naïve patients, with 25.9% and 23.8%, respectively, achieving a complete response (CR)."
+   }
+  },
+  {
+   "id": "thy-l001-orr-pretreated",
+   "cohort": "thy-libretto001-mtc-pretreated",
+   "endpoint": "Objective response rate",
+   "population": "RET-mutant medullary thyroid cancer in the single-arm LIBRETTO-001 trial, previously treated with a multikinase inhibitor",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Independent review, RECIST 1.1",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 77.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.2,
+      "upper": 84.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "text": "The ORR was 77.6% (95% CI, 70.2 to 84.0) in patients previously treated with MKIs, with 12.5% of patients achieving a CR."
+   }
+  },
+  {
+   "id": "thy-l001-pfs-pretreated",
+   "cohort": "thy-libretto001-mtc-pretreated",
+   "endpoint": "Progression-free survival",
+   "population": "RET-mutant medullary thyroid cancer in the single-arm LIBRETTO-001 trial, previously treated with a multikinase inhibitor",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "median": 41.4
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up time of 42.4 and 44.0 months in patients with cabozantinib/vandetanib-naïve and pretreated MTC, the median progression-free survival (PFS) was not reached and 41.4 months, respectively."
+   }
+  },
+  {
+   "id": "thy-l001-hypertension",
+   "cohort": "thy-libretto001-mtc",
+   "endpoint": "Grade 3 or higher hypertension",
+   "population": "RET-mutant medullary thyroid cancer in the single-arm LIBRETTO-001 trial",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 21.6
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "The most common (≥5%) grade ≥3 treatment-emergent AEs were hypertension (MTC, 21.6%; TC, 15.2%) and increased ALT (MTC, 9.0%; TC, 6.1%)."
+   }
+  },
+  {
+   "id": "thy-l001-qt",
+   "cohort": "thy-libretto001-mtc",
+   "endpoint": "Grade 3 or higher prolonged QT interval",
+   "population": "RET-mutant medullary thyroid cancer in the single-arm LIBRETTO-001 trial",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Selpercatinib",
+     "percent": 4.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "Grade ≥3 prolonged QT interval was observed in 4.3% and 4.5% of patients with MTC and TC, respectively."
+   }
+  }
+ ],
+ "24002501": [
+  {
+   "id": "thy-exam-pfs-hr",
+   "cohort": "thy-exam",
+   "endpoint": "Progression-free survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.19,
+    "upper": 0.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The estimated median PFS was 11.2 months for cabozantinib versus 4.0 months for placebo (hazard ratio, 0.28; 95% CI, 0.19 to 0.40; P < .001)."
+   }
+  },
+  {
+   "id": "thy-exam-pfs-median",
+   "cohort": "thy-exam",
+   "endpoint": "Progression-free survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "median": 11.2
+    },
+    {
+     "group": "Placebo",
+     "median": 4.0
+    }
+   ],
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The estimated median PFS was 11.2 months for cabozantinib versus 4.0 months for placebo (hazard ratio, 0.28; 95% CI, 0.19 to 0.40; P < .001)."
+   }
+  },
+  {
+   "id": "thy-exam-orr",
+   "cohort": "thy-exam",
+   "endpoint": "Objective response rate",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Tumour response",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 28
+    },
+    {
+     "group": "Placebo",
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Response rate was 28% for cabozantinib and 0% for placebo; responses were seen regardless of RET mutation status."
+   }
+  },
+  {
+   "id": "thy-exam-grade34",
+   "cohort": "thy-exam",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 69
+    },
+    {
+     "group": "Placebo",
+     "percent": 33
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "Grade 3 or 4 AEs were reported in 69% (148 of 214) and 33% (36 of 109) of patients in the cabozantinib and placebo groups, respectively."
+   }
+  },
+  {
+   "id": "thy-exam-discontinuation",
+   "cohort": "thy-exam",
+   "endpoint": "Discontinuation because of adverse events",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 16
+    },
+    {
+     "group": "Placebo",
+     "percent": 8
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events led to treatment discontinuation in 16% of cabozantinib-treated patients and in 8% of placebo-treated patients."
+   }
+  }
+ ],
+ "29045520": [
+  {
+   "id": "thy-exam-os-hr",
+   "cohort": "thy-exam",
+   "endpoint": "Overall survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), final analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.24,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Kaplan-Meier analysis showed a 5.5-month increase in median OS with cabozantinib versus placebo (26.6 versus 21.1 months) although the difference did not reach statistical significance [stratified hazard ratio (HR), 0.85; 95% confidence interval (CI), 0.64-1.12; P = 0.24]."
+   }
+  },
+  {
+   "id": "thy-exam-os-median",
+   "cohort": "thy-exam",
+   "endpoint": "Overall survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), final analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "median": 26.6
+    },
+    {
+     "group": "Placebo",
+     "median": 21.1
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Kaplan-Meier analysis showed a 5.5-month increase in median OS with cabozantinib versus placebo (26.6 versus 21.1 months) although the difference did not reach statistical significance [stratified hazard ratio (HR), 0.85; 95% confidence interval (CI), 0.64-1.12; P = 0.24]."
+   }
+  },
+  {
+   "id": "thy-exam-os-m918t-positive",
+   "cohort": "thy-exam-m918t-positive",
+   "endpoint": "Overall survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), RET M918T-positive tumours",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.94
+   },
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "RET M918T mutation present",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "For patients with RET M918T-positive disease, median OS was 44.3 months for cabozantinib versus 18.9 months for placebo [HR, 0.60; 95% CI, 0.38-0.94; P = 0.03 (not adjusted for multiple subgroup analyses)], with corresponding values of 20.2 versus 21.5 months (HR, 1.12; 95% CI, 0.70-1.82; P = 0.63) in the RET M918T-negative subgroup."
+   }
+  },
+  {
+   "id": "thy-exam-os-m918t-negative",
+   "cohort": "thy-exam-m918t-negative",
+   "endpoint": "Overall survival",
+   "population": "Metastatic medullary thyroid cancer with documented radiographic progression (EXAM), tumours without the RET M918T mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cabozantinib",
+   "referenceGroup": "Placebo",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.82
+   },
+   "hypothesisTest": {
+    "pValue": 0.63,
+    "relation": "equal"
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "RET M918T mutation absent",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "For patients with RET M918T-positive disease, median OS was 44.3 months for cabozantinib versus 18.9 months for placebo [HR, 0.60; 95% CI, 0.38-0.94; P = 0.03 (not adjusted for multiple subgroup analyses)], with corresponding values of 20.2 versus 21.5 months (HR, 1.12; 95% CI, 0.70-1.82; P = 0.63) in the RET M918T-negative subgroup."
+   }
+  }
+ ],
+ "22025146": [
+  {
+   "id": "thy-zeta-pfs-hr",
+   "cohort": "thy-zeta",
+   "endpoint": "Progression-free survival",
+   "population": "Unresectable locally advanced or metastatic medullary thyroid cancer (ZETA)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Vandetanib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The study met its primary objective of PFS prolongation with vandetanib versus placebo (hazard ratio [HR], 0.46; 95% CI, 0.31 to 0.69; P < .001)."
+   }
+  },
+  {
+   "id": "thy-zeta-os-hr",
+   "cohort": "thy-zeta",
+   "endpoint": "Overall survival",
+   "population": "Unresectable locally advanced or metastatic medullary thyroid cancer (ZETA), immature at this data cut",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Vandetanib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.89,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 1.65
+   },
+   "analysis": "interim",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival data were immature at data cutoff (HR, 0.89; 95% CI, 0.48 to 1.65)."
+   }
+  },
+  {
+   "id": "thy-zeta-diarrhea",
+   "cohort": "thy-zeta",
+   "endpoint": "Diarrhea, any grade",
+   "population": "Unresectable locally advanced or metastatic medullary thyroid cancer (ZETA), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Vandetanib",
+     "percent": 56
+    },
+    {
+     "group": "Placebo",
+     "percent": 26
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Common adverse events (any grade) occurred more frequently with vandetanib compared with placebo, including diarrhea (56% v 26%), rash (45% v 11%), nausea (33% v 16%), hypertension (32% v 5%), and headache (26% v 9%)."
+   }
+  },
+  {
+   "id": "thy-zeta-qtc",
+   "cohort": "thy-zeta",
+   "endpoint": "Protocol-defined QTc prolongation",
+   "population": "Unresectable locally advanced or metastatic medullary thyroid cancer (ZETA), participants given vandetanib",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Central ECG review",
+   "groups": [
+    {
+     "group": "Vandetanib",
+     "percent": 8
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "Nineteen patients (8%) developed protocol-defined QTc prolongation, but there were no reports of torsades de pointes."
+   }
+  },
+  {
+   "id": "thy-zeta-discontinuation",
+   "cohort": "thy-zeta",
+   "endpoint": "Discontinuation because of adverse events",
+   "population": "Unresectable locally advanced or metastatic medullary thyroid cancer (ZETA), safety population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Adverse events",
+   "groups": [
+    {
+     "group": "Vandetanib",
+     "percent": 12
+    },
+    {
+     "group": "Placebo",
+     "percent": 3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "Thirty-one patients discontinued treatment during the randomized phase because of an adverse event: 28 (12%) receiving vandetanib and three (3%) receiving placebo."
+   }
+  }
+ ]
+}

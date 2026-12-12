@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Entity } from "@/lib/schema";
+import { argumentGraph, namedSlices } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
 import {
@@ -8,6 +9,8 @@ import {
   type CancerReasoningView, type ChainView, type ClaimView, type CutView, type DrugCancerView, type DrugReasoningView, type ModelRef, type TrialReasoningView,
 } from "@/lib/reasoning/entity-views";
 import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
+import { corpusLineageContext } from "@/lib/reasoning/lineage-export";
+import { buildProofBundle, computeGraphSha256, verifyProofBundle } from "@/lib/reasoning/proof";
 import { claimKindLabel, domainLabel, REASONING_TIERS, TIER_LABEL } from "@/lib/reasoning/reasoning-labels";
 
 /**
@@ -20,6 +23,10 @@ import { claimKindLabel, domainLabel, REASONING_TIERS, TIER_LABEL } from "@/lib/
  * What it shows is what the reasoner computes, stated: the order of a trial's data cuts and which is the latest; each
  * claim's certainty tier (GRADE) with the ledger of what lowered it; the doubts nobody has answered; and the registered
  * trials that could answer them. It puts no probability on anything and picks no treatment.
+ *
+ * Its foot is a proof handle: how many claims the section draws on, the SHA-256 of the argument graph they come from,
+ * and the proof bundle of the first claim shown, built and verified here against that graph, with links to open the
+ * claim's sources in /reasoning/ and to read the bundle (scripts/build-proof-api.ts writes it). No claim id is printed.
  */
 
 const TIER_BAR: Record<GradeTier, string> = { high: "bg-emerald-500", moderate: "bg-sky-500", low: "bg-amber-500", "very-low": "bg-orange-500", untested: "bg-stone-400" };
@@ -40,10 +47,62 @@ export function ReasoningStandingSection({ e }: { e: Entity }) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// PROOF HANDLE
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Claim id to the slice file that holds it, which the /reasoning/ provenance drawer needs to open the claim. */
+let sliceOf: Map<string, string> | undefined;
+const SLICES = namedSlices as unknown as readonly (readonly [string, { readonly claims: readonly { id: string }[] }])[];
+const claimSlice = (id: string) => (sliceOf ??= new Map(SLICES.flatMap(([slice, data]) => data.claims.map((c) => [c.id, slice] as const)))).get(id);
+
+type ProofHandle = { verified: boolean; trace?: string; bundle: string };
+const proofCache = new Map<string, ProofHandle | null>();
+let graphSha: string | undefined;
+
+/** The first claim's proof bundle, built and verified against the graph once per claim per build. */
+function proofHandle(claimId: string): ProofHandle | null {
+  if (proofCache.has(claimId)) return proofCache.get(claimId)!;
+  const g = argumentGraph();
+  let out: ProofHandle | null = null;
+  if (g.claims.has(claimId)) {
+    const ctx = corpusLineageContext(g);
+    const b = buildProofBundle(g, { kind: "claim", claimId }, ctx);
+    const slice = claimSlice(claimId);
+    out = {
+      verified: verifyProofBundle(b, g, ctx).valid,
+      trace: slice ? `/reasoning/?claim=${encodeURIComponent(claimId)}&slice=${encodeURIComponent(slice)}` : undefined,
+      bundle: `/api/v1/reasoning/proofs/proofs/${b.merkleRoot}.json`,
+    };
+  }
+  proofCache.set(claimId, out);
+  return out;
+}
+
+/** The foot of the section: claim count, graph hash, and the verified proof of the first claim shown. Server-rendered, a few hundred bytes. */
+function ProofTrace({ claims, first }: { claims: number; first?: string }) {
+  const sha = (graphSha ??= computeGraphSha256(argumentGraph()));
+  const p = first ? proofHandle(first) : null;
+  return (
+    <p className="mt-3 max-w-3xl text-xs text-muted" data-proof-trace={p ? (p.verified ? "verified" : "failed") : "none"}>
+      <span className="font-medium text-foreground">{p && !p.verified ? "Proof trace" : "Verified proof trace"}</span>: {claims} {claims === 1 ? "claim" : "claims"} from argument graph <code>{sha.slice(0, 12)}</code>.{" "}
+      {p ? <>The SHA-256 proof of the first claim above {p.verified ? "verifies against it" : "does not verify against it"}.{p.trace ? <> <Link className="underline" href={p.trace}>Follow it to its sources</Link> or <a className="underline" href={p.bundle}>read the proof</a>.</> : <> <a className="underline" href={p.bundle}>Read the proof</a>.</>}</>
+        : <>Every claim&rsquo;s proof is in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</>}
+    </p>
+  );
+}
+
+/** The first claim each kind of section shows, so the footer's "first claim above" is the one a reader sees first. */
+const firstShown = {
+  trial: (v: TrialReasoningView) => v.claims[0]?.id,
+  drug: (v: DrugReasoningView) => { const c = v.byCancer[0]; return c && (c.efficacy[0] ?? c.overallSurvival[0] ?? c.safety[0] ?? c.absence[0])?.id; },
+  cancer: (v: CancerReasoningView) => v.weakestClaims[0]?.id,
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
 // SHARED PIECES
 // ---------------------------------------------------------------------------------------------------------------------
 
-function Frame({ kind, title, lede, children }: { kind: string; title: string; lede: ReactNode; children: ReactNode }) {
+function Frame({ kind, title, lede, children, proof }: { kind: string; title: string; lede: ReactNode; children: ReactNode; proof: ReactNode }) {
   return (
     <section id="evidence-standing" className="mt-10 scroll-mt-28" aria-labelledby="evidence-standing-h" data-reasoning-standing={kind}>
       <div className="kicker mb-1">Evidence standing</div>
@@ -51,6 +110,7 @@ function Frame({ kind, title, lede, children }: { kind: string; title: string; l
       <p className="mt-1 max-w-3xl text-sm text-muted">{lede}</p>
       <div className="mt-4 space-y-5">{children}</div>
       <p className="mt-4 max-w-3xl text-xs text-muted">Figures are results in the study populations named, not forecasts for one person. A certainty rating is about how far the evidence can be trusted for the people it counted, and a person&rsquo;s own stage, subtype and health change what applies to them.</p>
+      {proof}
     </section>
   );
 }
@@ -91,6 +151,8 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
   const shown = claims.slice(0, cap), restAll = claims.slice(cap);
   const rest = restAll.slice(0, maxRest), hidden = restAll.length - rest.length;
   const H = `h${level}` as "h3" | "h4";
+  const cancers = new Set(restAll.map((c) => c.cancer));
+  const more = cancers.size === 1 ? `/reasoning/?tab=claims&cancer=${encodeURIComponent([...cancers][0])}` : "/reasoning/?tab=claims";
   return (
     <div>
       <H className="kicker mb-2">{title} <span className="tabular-nums font-normal">({claims.length})</span></H>
@@ -99,7 +161,7 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
         <details className="mt-2">
           <summary className="cursor-pointer text-xs text-muted">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
           {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>}
-          {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>}
+          {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href={more}>reasoning workbench</Link>.</p>}
         </details>
       )}
     </div>
@@ -180,7 +242,7 @@ function Freshness({ a }: { a: TrialFreshness }) {
 function TrialStanding({ v, name }: { v: TrialReasoningView; name: string }) {
   const n = v.claims.length;
   return (
-    <Frame kind="trial" title={`What the evidence for ${name} stands on`}
+    <Frame kind="trial" title={`What the evidence for ${name} stands on`} proof={<ProofTrace claims={n} first={firstShown.trial(v)} />}
       lede={`${v.supersessionChains.length ? `${v.supersessionChains.length} ${v.supersessionChains.length === 1 ? "result has" : "results have"} been updated by later data cuts, and the page shows each in order. ` : ""}${n ? `${n} ${n === 1 ? "claim rests" : "claims rest"} on this trial, each with its certainty and what lowered it.` : "No claim in the graph rests on this trial yet."}`}>
       {v.freshnessAlerts.length > 0 && (
         <div className="card border-amber-300 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20" role="note" aria-label="Out-of-date figures on this record">
@@ -235,7 +297,7 @@ function DrugStanding({ v, name }: { v: DrugReasoningView; name: string }) {
   const shown = v.byCancer.slice(0, MAX_DRUG_CANCERS);
   const rest = v.byCancer.slice(MAX_DRUG_CANCERS);
   return (
-    <Frame kind="drug" title={`The evidence profile of ${name}`}
+    <Frame kind="drug" title={`The evidence profile of ${name}`} proof={<ProofTrace claims={v.claimCount} first={firstShown.drug(v)} />}
       lede={`${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"} in ${cancers} ${cancers === 1 ? "cancer" : "cancers"}, each graded for how far the evidence can be trusted, with the questions no trial has answered kept in view.`}>
       {shown.map((c) => <CancerGroup key={c.cancer} c={c} compact={compact} />)}
       {rest.length > 0 && (
@@ -283,7 +345,7 @@ function TierBar({ v }: { v: CancerReasoningView }) {
 function CancerStanding({ v, name }: { v: CancerReasoningView; name: string }) {
   const sub = v.covers.length > 1;
   return (
-    <Frame kind="cancer" title={`How well the evidence holds for ${name}`}
+    <Frame kind="cancer" title={`How well the evidence holds for ${name}`} proof={<ProofTrace claims={v.claimCount} first={firstShown.cancer(v)} />}
       lede={`${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"}, each rated for how far the evidence can be trusted or marked not graded where nothing was measured${sub ? ", counting the subtypes of this cancer" : ""}.`}>
       <TierBar v={v} />
       <ModelList models={v.models} />

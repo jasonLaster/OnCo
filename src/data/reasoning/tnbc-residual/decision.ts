@@ -27,7 +27,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "irae-rates-real-world", summary: "Real-world cohorts report immune-related events in 31% to 57.5% of patients and grade 3 or higher events in 13.6% to 26.1%." },
           { claim: "chronic-irae-melanoma", summary: "Melanoma data suggest lasting events are common after anti-PD-1 treatment; not measured in breast cancer." },
         ],
-        uncertainties: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io"],
+        uncertainties: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io", "no-reported-rct-stop-pembrolizumab-after-persistent-irae"],
       },
       {
         id: "opt-tnbc-adjuvant-capecitabine",
@@ -122,7 +122,7 @@ export const decisions: DecisionModelInput[] = [
         argumentsAgainst: [
           { claim: "pembrolizumab-os-5y-whole-trial", summary: "The regimen that improved overall survival included postoperative treatment. The trial did not test stopping at surgery." },
         ],
-        uncertainties: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io"],
+        uncertainties: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io", "no-reported-rct-stop-pembrolizumab-after-persistent-irae"],
       },
       {
         id: "opt-tnbc-pcr-continue-adjuvant-pembrolizumab",

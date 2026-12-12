@@ -1,6 +1,6 @@
 import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/decision";
 import { cep, cilta, elra, ide, isa, maia, per, tec } from "./bindings";
-import { cartitude, cepheus, cohortC, imroz, ineligible, karmma, magnetismm, majestec, myeloma, perseus } from "./situations";
+import { cartitude, cepheus, cohortC, dreamm8, imroz, ineligible, karmma, magnetismm, majestec, myeloma, perseus } from "./situations";
 
 const firstLine: DecisionOptionInput[] = [
   {
@@ -66,6 +66,18 @@ const atRelapse: DecisionOptionInput[] = [
       { claim: "mm-karmma-os", summary: "The interim survival comparison is inconclusive with extensive crossover." },
       { claim: "mm-karmma-harms", summary: "Most infused participants developed cytokine release syndrome." },
     ],
+    uncertainties: ["mm-no-bcma-head-to-head"],
+  },
+  {
+    // DREAMM-8 (NCT04484623): at least one prior line including lenalidomide, ECOG 0 to 2, no prior BCMA
+    // therapy. The exposure values all include an immunomodulatory drug; no dimension records lenalidomide exposure alone.
+    id: "mm-belantamab-pd", label: "Belantamab mafodotin with pomalidomide and dexamethasone after treatment that included lenalidomide",
+    appliesTo: dreamm8, intervention: ["belantamab-mafodotin", "pomalidomide", "dexamethasone"],
+    argumentsFor: [
+      { claim: "mm-dreamm-8-pfs", summary: "Longer time without progression than pomalidomide with bortezomib and dexamethasone." },
+      { claim: "mm-dreamm-8-response", summary: "More complete responses." },
+    ],
+    argumentsAgainst: [{ claim: "mm-dreamm-8-safety", summary: "Eye side effects were common and led some people to stop the drug." }],
     uncertainties: ["mm-no-bcma-head-to-head"],
   },
   {

@@ -11,6 +11,11 @@ const ctgov = (cond: string, intr: string, term: string) =>
   `https://clinicaltrials.gov/api/v2/studies?query.cond=${encodeURIComponent(cond)}&query.intr=${encodeURIComponent(intr)}&query.term=${encodeURIComponent(term)}&filter.advanced=${encodeURIComponent("AREA[DesignAllocation]RANDOMIZED")}&pageSize=100`;
 const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}`;
 
+const IRAE_CTGOV = "https://clinicaltrials.gov/api/v2/studies?" + new URLSearchParams({
+  "query.cond": "triple negative breast cancer", "query.intr": "pembrolizumab", "query.term": '(toxicity OR "adverse event") AND (discontinuation OR cessation)',
+  "filter.advanced": "AREA[DesignAllocation]RANDOMIZED", countTotal: "true", pageSize: "100",
+}).toString();
+const IRAE_PM = 'pembrolizumab[tiab] AND (discontinu*[tiab] OR cessation[tiab] OR rechallenge[tiab] OR resum*[tiab]) AND adjuvant[tiab] AND ("triple-negative"[tiab] OR TNBC[tiab])';
 const ADC_QUERY = "condition: triple negative breast cancer; intervention: sacituzumab OR datopotamab; terms: residual disease; randomized allocation";
 
 export const absenceClaims: ClaimInput[] = [
@@ -53,6 +58,19 @@ export const absenceClaims: ClaimInput[] = [
         reading: "PLANET (NCT07486687, not yet recruiting) randomizes capecitabine or olaparib with or without pembrolizumab after neoadjuvant pembrolizumab. KEYNOTE-522 randomized pembrolizumab before and after surgery together, so it cannot separate the two phases. SWOG S1418 (NCT02954874) excluded anyone who had had a PD-1, PD-L1 or CTLA-4 antibody before. The rest are neoadjuvant trials or test other drugs." },
       { registry: "pubmed", query: "pembrolizumab[tiab] AND adjuvant[tiab] AND residual[tiab] AND triple-negative[tiab] AND randomized controlled trial[pt]", url: pubmed("pembrolizumab[tiab] AND adjuvant[tiab] AND residual[tiab] AND triple-negative[tiab] AND randomized controlled trial[pt]"), on: ON, found: 3,
         reading: "KEYNOTE-522's residual cancer burden analysis (PMID 38369015), c-TRAK TN (PMID 36423745, ctDNA-guided pembrolizumab) and I-SPY2 (PMID 32053137, neoadjuvant): none randomizes the adjuvant phase on its own." },
+    ],
+  },
+  {
+    id: "no-reported-rct-stop-pembrolizumab-after-persistent-irae",
+    statement: "These searches found no randomised comparison of stopping with continuing adjuvant pembrolizumab after an immune-related side effect that persists, so trials have not shown how continuing changes long-term immune toxicity in residual triple-negative disease.",
+    kind: "absence",
+    situation: RESIDUAL_AFTER_IO,
+    intervention: ["pembrolizumab"],
+    searches: [
+      { registry: "clinicaltrials.gov", query: 'condition: triple negative breast cancer; intervention: pembrolizumab; terms: (toxicity OR "adverse event") AND (discontinuation OR cessation); randomized allocation', url: IRAE_CTGOV, on: ON, found: 19,
+        reading: "The records test treatment regimens. None of the titles describes a trial that assigns stopping or continuing pembrolizumab after a persistent side effect." },
+      { registry: "pubmed", query: IRAE_PM, url: pubmed(IRAE_PM), on: ON, found: 16,
+        reading: "Case reports, real-world series and subgroup updates. None randomises stopping against continuing after a side effect." },
     ],
   },
 ];

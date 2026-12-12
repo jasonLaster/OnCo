@@ -48,11 +48,6 @@ export const defeaters: Defeater[] = [
     basis: { result: "aml-cpx-351-os-hr-2021" },
   },
   {
-    id: "aml-quazar-no-hazard-ratio", kind: "undercutting", status: "residual", target: { claim: "aml-quazar-os" },
-    statement: "The abstract prints median survival and p values and no hazard ratio or confidence interval, so the size of the benefit cannot be read as a ratio here. The estimate describes people in remission who were not candidates for transplantation and does not describe those who go on to transplant.",
-    basis: { result: "aml-quazar-os-median-2020" },
-  },
-  {
     id: "aml-admiral-efs-interval", kind: "undercutting", status: "residual", target: { claim: "aml-admiral-efs" },
     statement: "The interval for the event-free survival hazard ratio includes no difference and median event-free survival was short in both groups, so ADMIRAL does not show an event-free survival benefit. Its benefit is in overall survival and remission.",
     basis: { result: "aml-admiral-efs-hr-2019" },

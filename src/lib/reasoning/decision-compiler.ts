@@ -4,6 +4,7 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption, type MissingDimension } from "./decision";
+import { assayResolvedPatient } from "./patient-safety";
 import { projectClaim } from "./projection";
 import { compareOptions } from "./reasoner";
 import { TIER_LABEL, domainLabel, tierRank } from "./reasoning-labels";
@@ -385,7 +386,10 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     const undetermined: string[] = [];
     const status: Record<string, CardStatus> = {};
     for (const o of model.options) {
-      const e = openEligibilityOf(patient, optionSituations(o), graph.cancerParents);
+      // As evaluateDecision reads it: an assay that gave no result (MGMT indeterminate) decides no option written on a
+      // definite value of it, which the answer then leaves open.
+      const branches = optionSituations(o);
+      const e = openEligibilityOf(assayResolvedPatient(patient, undefined, branches).patient, branches, graph.cancerParents);
       if (e.eligibility === "ineligible") continue;
       const depends = new Set(e.missingDimensions.map(labelOf));
       let eligibility = e.eligibility;
@@ -424,7 +428,7 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
   const programOptions = model.options.map((o, card) => ({
     card,
     requiresPrior: [...o.requiresPrior],
-    branches: optionSituations(o).flatMap(b => {
+    branches: optionSituations(o).flatMap((b, _i, all) => {
       // When a question narrows the cancer, each of its answers carries the branch's cancer relation instead.
       const cancer = cancerRelation(b.cancer, model.situation.cancer, graph.cancerParents);
       if (cancerOwner === undefined && cancer === "differs") return [];
@@ -435,7 +439,8 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
         if (r === "differs") return [];
         if (r !== "match" && r !== "narrower") fixed.push(labelOf(d));
       }
-      const rel = config.questions.map((q, qi) => q.options.map(ans => relation(b, situationFor(model, [q], { [q.id]: ans.value }), asked[qi], qi === cancerOwner)).join("")).join("");
+      const answered = (q: (typeof config.questions)[number], value: string) => assayResolvedPatient(situationFor(model, [q], { [q.id]: value }), undefined, all).patient;
+      const rel = config.questions.map((q, qi) => q.options.map(ans => relation(b, answered(q, ans.value), asked[qi], qi === cancerOwner)).join("")).join("");
       return [{ rel, fixed: [...new Set(fixed)] }];
     }),
   }));

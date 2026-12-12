@@ -30,6 +30,27 @@ export const decisions: DecisionModelInput[] = [{
       argumentsAgainst: [reason("cm-all-safety", "More severe treatment-related events than with nivolumab alone across treatment lines."), ioGap],
     },
     {
+      id: "mcrc-nivo-ipi-later", label: "Nivolumab with ipilimumab after chemotherapy if new to checkpoint therapy",
+      appliesTo: { ...s.allLines, ...s.later }, intervention: arms.mono.intervention,
+      argumentsFor: [reason("cm-all-pfs", "Across lines, dual treatment delayed progression compared with nivolumab alone in people new to immunotherapy.")],
+      argumentsAgainst: [reason("cm-all-safety", "Severe treatment-related events were more common. This comparison cannot establish benefit after prior immunotherapy.")],
+    },
+    {
+      id: "mcrc-doublet-bev", label: "First-line FOLFOX or FOLFIRI with bevacizumab for RAS-mutant disease",
+      appliesTo: { ...s.wild, rasStatus: ["other-mutant", "kras-g12c"] },
+      intervention: [{ kind: "strategy", id: "folfox-or-folfiri" }, "bevacizumab"], conflictsWith: [triplet],
+      argumentsFor: [reason("first-doublet", "ASCO recommends offering doublet chemotherapy for initially unresectable disease."),
+        reason("us-label-bevacizumab", "Bevacizumab can accompany fluorouracil-based chemotherapy.")],
+      argumentsAgainst: [reason("bev-bleeding", "Bevacizumab can cause serious bleeding.")],
+    },
+    {
+      id: "mcrc-post-raf-chemo", label: "Second-line chemotherapy with bevacizumab after targeted therapy",
+      appliesTo: { ...s.later, priorCrcLines: ["one"], brafStatus: ["v600e"], priorRafMekEgfr: ["given"] },
+      intervention: [{ kind: "strategy", id: "fluorouracil-based-chemotherapy" }, "bevacizumab"],
+      argumentsFor: [reason("us-label-bevacizumab", "The label covers second-line treatment. The team checks which chemotherapy was already used and whether another targeted treatment is suitable.")],
+      argumentsAgainst: [reason("bev-bleeding", "Serious bleeding can occur. The label does not measure benefit specifically after encorafenib.")],
+    },
+    {
       id: pan, label: "Panitumumab with modified FOLFOX for a left-sided primary", appliesTo: { ...s.wild, primarySide: ["left"] },
       intervention: arms.left.intervention, conflictsWith: [triplet],
       argumentsFor: [reason("left-os", "Longer survival than with bevacizumab on the same chemotherapy."), side],
@@ -45,7 +66,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: triplet, label: "FOLFOXIRI with bevacizumab and planned reintroduction",
       appliesTo: { ...s.tribe, mismatchRepair: ["proficient"], brafStatus: ["wild-type"], rasStatus: ["wild-type", "other-mutant", "kras-g12c"] },
-      intervention: arms.tribe.intervention, conflictsWith: [pan, bev],
+      intervention: arms.tribe.intervention, conflictsWith: [pan, bev, "mcrc-doublet-bev"],
       argumentsFor: [reason("tribe-pfs", "Longer time to progression on subsequent therapy or death than with sequential doublets.")],
       argumentsAgainst: [reason("tribe-safety", "More severe diarrhoea during initial treatment.")],
     },
@@ -68,7 +89,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "mcrc-sotorasib", label: "Higher-dose sotorasib with panitumumab", appliesTo: s.code, intervention: arms.code.intervention,
       argumentsFor: [reason("code-pfs", "Longer progression-free survival than with trifluridine-tipiracil or regorafenib.")],
-      argumentsAgainst: [reason("code-safety", "Severe treatment-related events occurred with both approaches.")],
+      argumentsAgainst: [reason("code-os", "The survival result remains uncertain."), reason("code-safety", "Severe treatment-related events occurred with both approaches.")],
     },
     {
       id: "mcrc-tucatinib", label: "Tucatinib with trastuzumab after chemotherapy", appliesTo: s.mount, intervention: arms.mount.intervention,
@@ -80,6 +101,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "mcrc-sunlight", label: "Trifluridine-tipiracil with bevacizumab", appliesTo: s.sunlight, intervention: arms.sunlight.intervention,
       argumentsFor: [reason("sunlight-os", "Longer survival than with trifluridine-tipiracil alone."), reason("sunlight-pfs", "Longer time alive without progression.")],
+      argumentsAgainst: [reason("sunlight-neutropenia", "Severe falls in infection-fighting white blood cells occurred in 43.1% with the combination and 32.1% with trifluridine-tipiracil alone.")],
     },
     {
       id: "mcrc-fruquintinib", label: "Fruquintinib after trifluridine-tipiracil or regorafenib", appliesTo: s.fresco, intervention: arms.fresco.intervention,

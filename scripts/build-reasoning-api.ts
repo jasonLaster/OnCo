@@ -4,9 +4,16 @@
  * what an answer would move, and the corpus audits. The objects come from src/lib/reasoning/api-export.ts, which the
  * /reasoning/ page renders from too. Run after scripts/build-api.ts, which clears public/api/v1/.
  *
- *   npx tsx scripts/build-reasoning-api.ts
+ * Clearing the folder also clears the proof bundles under proofs/, so this script then runs scripts/build-proof-api.ts,
+ * which verifies every bundle against the graph and writes proofs/manifest.json; the build fails if one does not verify.
+ * The /reasoning/ page and the entity pages link to those files, so they are never left out of a build.
+ *
+ *   npx tsx scripts/build-reasoning-api.ts               the reasoning API, then the proof API
+ *   npx tsx scripts/build-reasoning-api.ts --no-proofs   the reasoning API alone, for a quick local rebuild
  */
+import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { buildReasoningApi, reasoningApiFiles } from "../src/lib/reasoning/api-export";
 
@@ -31,3 +38,13 @@ console.log(
   `(${api.timeline.supersessions.length} chains of data cuts, ${api.timeline.regulatory.events.length} regulatory events), ` +
   `decisions ${decisionBytes.length} files, largest ${kb(Math.max(...decisionBytes))}`,
 );
+
+if (!process.argv.includes("--no-proofs")) {
+  // Its own process through tsx, so the proof script runs exactly as it does on its own.
+  const tsx = createRequire(__filename).resolve("tsx/cli");
+  const proofs = spawnSync(process.execPath, [tsx, join(__dirname, "build-proof-api.ts")], { stdio: "inherit", env: process.env });
+  if (proofs.status !== 0) {
+    console.error(`reasoning api: the proof API failed (exit ${proofs.status ?? proofs.signal}); public/api/v1/reasoning/proofs/ is not complete`);
+    process.exit(proofs.status || 1);
+  }
+}

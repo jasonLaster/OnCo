@@ -126,7 +126,7 @@ export default function ReasoningPage() {
           </div>
         </section>
 
-        <ReasoningWorkbench decisions={index.decisions.map((d) => ({ id: d.id, title: d.title, cancer: d.cancer, options: d.options }))} cancers={Object.keys(index.openQuestionsByCancer)} />
+        <ReasoningWorkbench decisions={index.decisions.map((d) => ({ id: d.id, title: d.title, cancer: d.cancer, options: d.options }))} cancers={Object.keys(index.openQuestionsByCancer)} proof={index.proof} />
 
         <section aria-labelledby="data">
           <h2 id="data" className="text-lg font-semibold">The data</h2>

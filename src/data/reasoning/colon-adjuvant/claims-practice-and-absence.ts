@@ -16,7 +16,24 @@ const IO_TERM = "adjuvant AND (dMMR OR MSI-H OR mismatch repair)";
 const IO_PM = "adjuvant[tiab] AND (colon[tiab] OR colorectal[tiab]) AND (mismatch repair[tiab] OR dMMR[tiab] OR microsatellite[tiab] OR MSI[tiab]) AND (immunotherapy[tiab] OR PD-1[tiab] OR PD-L1[tiab] OR checkpoint[tiab] OR atezolizumab[tiab] OR pembrolizumab[tiab] OR nivolumab[tiab] OR dostarlimab[tiab] OR avelumab[tiab] OR durvalumab[tiab] OR tislelizumab[tiab] OR sintilimab[tiab] OR toripalimab[tiab]) AND randomized controlled trial[pt]";
 const OLDER_PM = 'oxaliplatin[tiab] AND adjuvant[tiab] AND (colon[tiab] OR colorectal[tiab]) AND (elderly[tiab] OR "70 years"[tiab] OR "older patients"[tiab]) AND randomized controlled trial[pt]';
 
+const CTDNA_PM = '(ctDNA[tiab] OR "circulating tumor DNA"[tiab]) AND adjuvant[tiab] AND colon[tiab] AND "stage III"[tiab] AND randomized controlled trial[pt]';
+
 export const practiceAndAbsenceClaims: ClaimInput[] = [
+  {
+    id: "colon-no-reported-circulate-us-result",
+    statement: "These searches found no reported result from CIRCULATE-US, a randomised trial that uses a tumour DNA blood test after surgery to choose adjuvant chemotherapy for colon cancer.",
+    kind: "absence",
+    situation: STAGE_III,
+    intervention: ["oxaliplatin"],
+    searches: [
+      { registry: "clinicaltrials.gov", query: "condition: colon cancer; terms: ctDNA AND adjuvant; randomized allocation",
+        url: "https://clinicaltrials.gov/api/v2/studies?query.cond=colon%20cancer&query.term=ctDNA%20AND%20adjuvant&filter.advanced=AREA%5BDesignAllocation%5DRANDOMIZED&countTotal=true&pageSize=100",
+        on: ON, found: 47, ongoingTrials: ["NCT05174169"],
+        reading: "CIRCULATE-US (NCT05174169) is recruiting, with no results posted." },
+      { registry: "pubmed", query: CTDNA_PM, url: pubmed(CTDNA_PM), on: ON, found: 6,
+        reading: "DYNAMIC-III (PMID 41115959) has reported a different randomised comparison of treatment guided by tumour DNA. None of these reports comes from CIRCULATE-US." },
+    ],
+  },
   {
     id: "colon-practice-ng151-stage3-offer",
     statement: "NICE NG151 recommends offering 3 months of CAPOX for stage 3 colon cancer, or if unsuitable either 3 to 6 months of FOLFOX or 6 months of a single-agent fluoropyrimidine, choosing by histopathology (pT1-T3 and pN1, and pT4 and/or pN2), performance status, personal preferences, comorbidities and age.",

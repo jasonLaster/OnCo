@@ -1,8 +1,9 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { ae, arms, brain, orr, os, pfs, stop } from "./bindings";
+import { regulatoryClaims } from "./claims-regulatory";
 import { absenceClaims } from "./claims-absence";
-import { basket, consolidation, first, historicalPci, maintenance, mriPci, relapsed, second, secondFit, thoracic } from "./situations";
+import { basket, consolidation, first, historicalPci, maintenance, mriPci, later, sclc, second, secondFit, thoracic } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 type Context = [arm: keyof typeof arms, situation: Situation];
@@ -25,7 +26,7 @@ const treme: Context = ["caspianTreme", first];
 const imforte: Context = ["imforte", maintenance];
 const takahashi: Context = ["takahashi", mriPci];
 const slotman: Context = ["slotman", historicalPci];
-const tarlatamabEarly: Context = ["dellphi301", relapsed];
+const tarlatamabEarly: Context = ["dellphi301", later];
 const tarlatamab: Context = ["dellphi304", secondFit];
 const tarlatamabSafety: Context = ["dellphi304Safety", secondFit];
 const lurbinectedin: Context = ["basket", basket];
@@ -57,9 +58,9 @@ export const claims: ClaimInput[] = [
     "With concurrent cisplatin and etoposide in limited-stage disease, once-daily radiotherapy failed to show superior survival to twice-daily radiotherapy. Median survival was 25 and 30 months, respectively.",
     [line("convert-os", imprecise), line("convert-os-median", {}, median)]),
   claim("impower-os", "effect", impower, os,
-    "Adding atezolizumab to carboplatin and etoposide improved survival versus placebo plus chemotherapy. With longer follow-up median overall survival was 12.3 versus 10.3 months.",
-    [line("impower-update-os"), line("impower-os-median", {}, median), line("impower-os-landmark", {}, landmark),
-      line("impower-os", { ...interim, ...earlier }, previous)]),
+    "Adding atezolizumab to carboplatin and etoposide improved survival versus placebo plus chemotherapy. At longer follow-up the hazard ratio for death was 0.76 (95% confidence interval 0.60 to 0.95). Median survival was 12.3 versus 10.3 months.",
+    [line("impower-update-os"), line("impower-os-landmark", {}, landmark), line("impower-os-median", {}, median),
+      line("impower-os", { ...earlier, ...interim }, previous)]),
   claim("impower-pfs", "effect", impower, pfs,
     "Median progression-free survival was 5.2 months with atezolizumab plus carboplatin and etoposide and 4.3 months with placebo plus chemotherapy.",
     [line("impower-pfs"), line("impower-pfs-median", {}, median)]),
@@ -84,6 +85,9 @@ export const claims: ClaimInput[] = [
     "Adding lurbinectedin to atezolizumab maintenance delayed progression or death compared with atezolizumab alone.",
     [line("imforte-pfs")]),
   safety("imforte-severe-ae", imforte, "Severe adverse events occurred in 38% with lurbinectedin plus atezolizumab and 22% with atezolizumab alone."),
+  claim("auperin-os", "effect", ["slotman", sclc], os,
+    "In complete remission, older trials found better survival with prophylactic cranial irradiation than without it. The relative risk of death was 0.84 (95% confidence interval 0.73 to 0.97). This pooled comparison did not test scheduled MRI alone in limited-stage disease.",
+    [line("auperin-os", {}, undefined, "systematic-review")]),
   claim("slotman-brain", "effect", slotman, brain,
     "In the earlier extensive-stage trial, prophylactic cranial irradiation reduced symptomatic brain metastases compared with no further therapy when brain imaging was prompted by symptoms.",
     [line("slotman-brain")]),
@@ -100,7 +104,7 @@ export const claims: ClaimInput[] = [
     assumption: "Different populations and imaging strategies limit what this comparison can say about why the survival results differed.",
   },
   claim("dellphi301-response", "rate", tarlatamabEarly, orr,
-    "In the lower-dose tarlatamab cohort after prior treatment, 40% had an objective response without a chemotherapy control.",
+    "In the lower-dose tarlatamab cohort after at least two prior lines, 40% had an objective response without a chemotherapy control.",
     [line("dellphi301-response", {}, undefined, "single-arm")]),
   safety("dellphi301-crs", tarlatamabEarly, "Cytokine release syndrome occurred in 51% of the lower-dose tarlatamab safety cohort.", ae, "single-arm"),
   safety("dellphi301-severe-crs", tarlatamabEarly, "Severe cytokine release syndrome occurred in 1% of the lower-dose safety cohort.", ae, "single-arm"),
@@ -129,4 +133,5 @@ export const claims: ClaimInput[] = [
     [line("atlantis-os", imprecise), line("atlantis-os-median", {}, median)]),
   safety("atlantis-fatal-ae", atlantis, "Treatment-related deaths occurred in both arms and were less frequent with lurbinectedin plus doxorubicin."),
   ...absenceClaims,
+  ...regulatoryClaims,
 ];

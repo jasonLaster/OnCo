@@ -1,7 +1,7 @@
 import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/decision";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
-import { ambassador, bladder, cis, cm274, first, im011, maintenance, perioperative, uro } from "./situations";
+import { ambassador, bladder, cis, cm274, first, im011, maintenance, perioperative, perioperativeNoCisplatin, uro } from "./situations";
 
 const reason = (claim: string, summary: string) => ({ claim: "uro-" + claim, summary });
 // The postoperative options cover bladder primaries without prior perioperative
@@ -20,20 +20,32 @@ const options: DecisionOptionInput[] = [
     conflictsWith: ["uro-adjuvant-nivolumab", "uro-adjuvant-pembrolizumab", "uro-ctdna-atezolizumab"],
   },
   {
+    // KEYNOTE-905 / EV-303 (PMID 41707170): people who could not take cisplatin or declined it.
+    id: "uro-perioperative-ev-pembrolizumab", label: "Enfortumab vedotin plus pembrolizumab before and after cystectomy when cisplatin is not an option (KEYNOTE-905)",
+    appliesTo: perioperativeNoCisplatin, intervention: arms.ev.intervention,
+    argumentsFor: [
+      { claim: "wave9h-ev303-efs-hr-claim", summary: "Longer event-free survival than surgery alone." },
+      { claim: "wave9h-ev303-os-hr-claim", summary: "Longer overall survival than surgery alone." },
+      { claim: "wave9h-ev303-pcr-claim", summary: "More people had no cancer left at surgery." },
+    ],
+    argumentsAgainst: [{ claim: "wave9h-ev303-grade3-claim", summary: "More severe side effects than surgery alone." }],
+    conflictsWith: ["uro-adjuvant-nivolumab", "uro-adjuvant-pembrolizumab", "uro-ctdna-atezolizumab"],
+  },
+  {
     id: "uro-adjuvant-nivolumab", label: "Adjuvant nivolumab after complete resection of high-risk disease",
     appliesTo: postoperative(cm274), intervention: arms.cm274.intervention,
     argumentsFor: [reason("cm274-dfs", "Longer disease-free survival in the full trial."),
       reason("cm274-dfs-positive", "Benefit also seen with tumour PD-L1 expression of at least 1%.")],
     argumentsAgainst: [reason("cm274-os", "The survival advantage remains uncertain."), reason("cm274-safety", "More severe treatment-related events.")],
     uncertainties: ["uro-no-switch"],
-    conflictsWith: ["uro-perioperative-durvalumab", "uro-adjuvant-pembrolizumab", "uro-ctdna-atezolizumab"],
+    conflictsWith: ["uro-perioperative-ev-pembrolizumab", "uro-perioperative-durvalumab", "uro-adjuvant-pembrolizumab", "uro-ctdna-atezolizumab"],
   },
   {
     id: "uro-adjuvant-pembrolizumab", label: "Adjuvant pembrolizumab in the AMBASSADOR population",
     appliesTo: postoperative(ambassador), intervention: arms.ambassador.intervention,
     argumentsFor: [reason("ambassador-dfs", "Longer time alive without recurrence versus observation.")],
     argumentsAgainst: [reason("ambassador-os", "No clear survival benefit at interim analysis.")],
-    conflictsWith: ["uro-perioperative-durvalumab", "uro-adjuvant-nivolumab", "uro-ctdna-atezolizumab"],
+    conflictsWith: ["uro-perioperative-ev-pembrolizumab", "uro-perioperative-durvalumab", "uro-adjuvant-nivolumab", "uro-ctdna-atezolizumab"],
   },
   {
     id: "uro-ctdna-atezolizumab", label: "Atezolizumab when surveillance detects tumour DNA after cystectomy without visible recurrence",
@@ -43,7 +55,7 @@ const options: DecisionOptionInput[] = [
     argumentsAgainst: [reason("im011-safety", "Severe adverse events occurred in both groups."),
       reason("im010-os", "IMvigor010 found no clear survival gain in the full population without selection by tumour DNA."),
       reason("im010-dfs", "No clear benefit when treatment was given without selecting for tumour DNA.")],
-    conflictsWith: ["uro-perioperative-durvalumab", "uro-adjuvant-nivolumab", "uro-adjuvant-pembrolizumab"],
+    conflictsWith: ["uro-perioperative-ev-pembrolizumab", "uro-perioperative-durvalumab", "uro-adjuvant-nivolumab", "uro-adjuvant-pembrolizumab"],
   },
   {
     id: "uro-ev-pembrolizumab", label: "First-line enfortumab vedotin plus pembrolizumab",

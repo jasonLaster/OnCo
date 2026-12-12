@@ -1,6 +1,6 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import type { InterventionItem } from "@/lib/reasoning/intervention";
-import { fit, fitFlt3Itd, unfitIdh1 } from "./situations";
+import { fit, fitFlt3Itd, relapsedFlt3, relapsedNpm1, unfitIdh1 } from "./situations";
 
 const on = "2026-12-11";
 const randomizedPubmed = " AND randomized controlled trial[pt]";
@@ -23,6 +23,15 @@ function registry(params: Record<string, string>, found: number, reading: string
 const inductionChemotherapy: InterventionItem = { kind: "strategy", id: "induction-chemotherapy" };
 
 export const absenceClaims: ClaimInput[] = [
+  {
+    id: "aml-no-gilteritinib-vs-revumenib", kind: "absence", situation: { ...relapsedFlt3, ...relapsedNpm1 },
+    intervention: ["gilteritinib"], comparator: ["revumenib"],
+    statement: "These searches found no randomised comparison of gilteritinib with revumenib in relapsed or refractory AML carrying both FLT3 and NPM1 mutations.",
+    searches: [
+      registry({ "query.intr": "gilteritinib AND revumenib" }, 0, "No randomised AML study listing both drugs as interventions."),
+      pubmed("(gilteritinib[tiab] AND revumenib[tiab]) AND " + amlTerms, 0, "No randomised trial report indexed with both drugs in the title or abstract."),
+    ],
+  },
   {
     id: "aml-no-phase-iii-venetoclax-azacitidine-vs-induction", kind: "absence", situation: fit,
     intervention: ["venetoclax", "azacitidine"], comparator: [inductionChemotherapy], premises: ["aml-paradigm-efs"],

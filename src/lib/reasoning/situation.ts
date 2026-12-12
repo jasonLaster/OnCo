@@ -460,6 +460,34 @@ export const DIMENSIONS = {
   mclLine: ["first-line", "relapsed-refractory"],
   mclFrontlineGroup: ["age-18-to-65-transplant-fit", "age-65-or-older-without-planned-transplant", "other"],
   mclPriorTargeted: ["no-btk-or-bcl2-inhibitor", "bcl2-inhibitor-only", "covalent-btk-inhibitor", "covalent-btk-and-bcl2-inhibitors", "other-btk-inhibitor"],
+  // Classical Hodgkin lymphoma. Risk groups and interim PET use the named trial criteria.
+  chlSetting: ["ghsg-favourable", "eortc-favourable", "eortc-unfavourable", "advanced-untreated", "advanced-after-abvd", "high-risk-post-asct", "relapse-after-asct", "relapsed-asct-ineligible", "other"],
+  chlAge: ["under-12", "12-14", "15", "16-17", "18-60", "61-70", "71-75", "over-75"],
+  chlPetAfterAbvd: ["negative", "positive", "not-assessed"],
+  chlPriorCheckpoint: ["none", "exposed"],
+  chlPriorBv: ["none", "responded", "did-not-respond"],
+  // Thyroid cancer (src/data/reasoning/thyroid-treatment). The differentiated trials enrolled papillary and follicular
+  // disease together, so histology is written out on the thyroid parent. `dtcPathT` separates a single tumour of 1 cm
+  // or less from several, because ESTIMABL2 randomised only the multifocal ones.
+  thyroidHistology: ["differentiated", "medullary", "anaplastic"],
+  thyroidSurgery: ["total-thyroidectomy", "lobectomy"],
+  dtcPathT: ["t1a-unifocal", "t1a-multifocal", "t1b", "t2", "t3", "t4"],
+  dtcNodes: ["n0-or-nx", "n1a", "n1b"],
+  raiRefractory: ["refractory", "not-refractory"],
+  thyroidPriorTki: ["none", "given"],
+  mtcRetStatus: ["ret-mutant", "no-ret-mutation"],
+  thyroidDiseaseCourse: ["progressive-or-symptomatic", "stable-and-asymptomatic"],
+  netSetting: ["unresectable-first-line", "metastatic-first-line", "unresectable-progressive", "metastatic-progressive", "other"],
+  netPrimary: ["pancreas", "midgut", "hindgut", "other-gastrointestinal", "lung", "other-extrapancreatic", "unknown-primary"],
+  netGrade: ["grade-1", "grade-2", "grade-3", "lung-carcinoid", "poorly-differentiated"],
+  netKi67: ["below-10", "10-through-20", "above-20-through-55", "above-55"],
+  /** Positivity across target lesions on somatostatin receptor imaging. Missing or inconclusive imaging stays open. */
+  netSstr: ["positive", "mixed-or-negative"],
+  netFunctional: ["functioning", "nonfunctioning"],
+  netPriorOctreotide: ["progressed-on-fixed-dose-octreotide", "other"],
+  /** Progression or intolerance after the active therapy specified for this primary site in CABINET. */
+  netCabinetPrior: ["qualifying-prior-therapy", "no-qualifying-prior-therapy"],
+  netPriorPrrt: ["no-prrt-after-systemic-treatment", "no-prrt-no-systemic-treatment", "prior-prrt"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -515,6 +543,7 @@ const COLORECTAL = ["colorectal"] as const;
 const BCC = ["basal-cell-carcinoma"] as const;
 const PROSTATE = ["prostate"] as const;
 const OVARIAN = ["ovarian"] as const;
+const THYROID = ["thyroid"] as const;
 const GALLBLADDER = ["gallbladder"] as const;
 const GBM = ["brain-tumours"] as const;
 const MELANOMA = ["melanoma"] as const;
@@ -745,6 +774,28 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   mclLine: { cancers: ["mantle-cell-lymphoma"] },
   mclFrontlineGroup: { cancers: ["mantle-cell-lymphoma"] },
   mclPriorTargeted: { cancers: ["mantle-cell-lymphoma"] },
+  chlSetting: { cancers: ["hodgkin-lymphoma"] },
+  chlAge: { cancers: ["hodgkin-lymphoma"] },
+  chlPetAfterAbvd: { cancers: ["hodgkin-lymphoma"] },
+  chlPriorCheckpoint: { cancers: ["hodgkin-lymphoma"] },
+  chlPriorBv: { cancers: ["hodgkin-lymphoma"] },
+  thyroidHistology: { cancers: THYROID },
+  thyroidSurgery: { cancers: THYROID },
+  dtcPathT: { cancers: THYROID },
+  dtcNodes: { cancers: THYROID },
+  raiRefractory: { cancers: THYROID },
+  thyroidPriorTki: { cancers: THYROID },
+  mtcRetStatus: { cancers: THYROID },
+  thyroidDiseaseCourse: { cancers: THYROID },
+  netSetting: { cancers: ["neuroendocrine"] },
+  netPrimary: { cancers: ["neuroendocrine"] },
+  netGrade: { cancers: ["neuroendocrine"] },
+  netKi67: { cancers: ["neuroendocrine"] },
+  netSstr: { cancers: ["neuroendocrine"] },
+  netFunctional: { cancers: ["neuroendocrine"] },
+  netPriorOctreotide: { cancers: ["neuroendocrine"] },
+  netCabinetPrior: { cancers: ["neuroendocrine"] },
+  netPriorPrrt: { cancers: ["neuroendocrine"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

@@ -131,10 +131,8 @@ export function reviewedToolDifference(m: ToolMismatch): boolean {
     JSON.stringify(m.trigger) === JSON.stringify(trigger) && JSON.stringify(m.missingDimensions) === JSON.stringify(missing);
   const key = [m.toolId, m.kind, m.cardId, m.optionId].join("/");
   switch (key) {
-    // The adapter still calls these three cards definitive. The tools now explicitly describe
-    // conditional thresholds, surgical fitness and the pathology needed to choose a regimen.
-    case "gallbladder-polyp/shown-undetermined-as-eligible/reached-10/reached":
-      return scope({ size: ["ge10"], course: ["stable"] }, ["polypGrowth"]);
+    // The adapter still calls these two cards definitive. The tools now explicitly describe
+    // surgical fitness and the pathology needed to choose a regimen.
     case "incidental-gallbladder-cancer/shown-undetermined-as-eligible/re-resection/completion":
       return scope({ t: ["t2", "t3"] }, ["treatmentFitness"]);
     case "colorectal-adjuvant-chemotherapy/shown-undetermined-as-eligible/colon-stage3-capox/opt-colon-capox-3m | opt-colon-doublet-6m":
@@ -146,10 +144,6 @@ export function reviewedToolDifference(m: ToolMismatch): boolean {
       return scope({ response: ["rcb1", "rcb23", "unknown"], brca: [m.cardId === "olaparib" ? "variant" : "none"], pembro: ["no"] });
     case "tnbc-after-chemotherapy/omitted-eligible/capecitabine/opt-tnbc-adjuvant-capecitabine":
       return scope({ response: ["rcb1", "rcb23", "unknown"], brca: ["variant", "not-tested"], pembro: ["yes"] });
-    // The fit card names this alternative. The adapter maps it only to the less-fit card,
-    // which would incorrectly imply that the person cannot have FOLFIRINOX.
-    case "pancreatic-first-treatment/omitted-eligible/metastatic-less-fit/panc-met-nab":
-      return scope({ stage: ["metastatic"], fitness: ["fit"] });
     default: return false;
   }
 }

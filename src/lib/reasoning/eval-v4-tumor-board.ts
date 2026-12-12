@@ -469,8 +469,10 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
       { id: "ovarian-hrd-assay-failed", model: "ovarian-maintenance-decision", patient: { cancer: "ovarian", clinicalStage: ["III"], platinumResponse: ["complete-or-partial"], ovarianGrade: ["high-grade"], firstLineBevacizumab: ["given"], tumourBrca: ["wild-type"], germlineBrca: ["no-variant"] }, opts: { priorDrugs: ["carboplatin", "paclitaxel", "bevacizumab"] },
         expect: [{ type: "undetermined", option: "ovarian-combination", dimension: "hrdStatus" }] },
       // CE.6 (Perry) is the trial behind short-course chemoradiation; its MGMT interaction claim stands against the option.
+      // An indeterminate MGMT assay is no result: the single-modality options written on a definite MGMT value turn on
+      // it (Wave 13A), rather than being ruled out as if the tumour had been classified.
       { id: "gbm-70-less-fit-mgmt-indeterminate", model: "glioblastoma-1l-decision", patient: { cancer: "glioblastoma", gbmAgeGroup: ["65-or-older"], mgmtMethylation: ["indeterminate"], gbmSetting: ["initial"], treatmentFitness: ["less-fit"], performanceStatus: ["0-1"] },
-        expect: [{ type: "ineligible", option: "tmz-alone" }, { type: "ineligible", option: "rt-alone" }, { type: "available", option: "short" }] },
+        expect: [{ type: "undetermined", option: "tmz-alone", dimension: "mgmtMethylation" }, { type: "undetermined", option: "rt-alone", dimension: "mgmtMethylation" }, { type: "available", option: "short" }] },
       { id: "melanoma-iii-braf-untested", model: "melanoma-stage-iii-perioperative-decision", patient: { cancer: "melanoma", clinicalStage: ["III"], phase: ["adjuvant-after-primary-surgery"], melanomaPrimary: ["cutaneous"] },
         expect: [{ type: "undetermined", option: "opt-mel-adjuvant-dabrafenib-trametinib", dimension: "brafV600" }, { type: "incomparable", options: ["opt-mel-adjuvant-nivolumab", "opt-mel-adjuvant-pembrolizumab"] }] },
       { id: "tnbc-relapse-5-months-after-pembrolizumab", model: "metastatic-tnbc-sequencing-decision", patient: { ...tnbcMet, phase: ["metastatic-first-line"], pdl1Cps: ["10-or-more"] }, opts: { priorDrugs: ["pembrolizumab", "paclitaxel", "carboplatin"], treatmentFreeInterval: "under-12-months" },

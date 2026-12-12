@@ -1,5 +1,6 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import { comparisons, type Comparison } from "./bindings";
+import { regulatoryClaims } from "./claims-regulatory";
 import { absenceClaims } from "./claims-absence";
 import { breakwater, io } from "./situations";
 
@@ -51,6 +52,7 @@ export const claims: ClaimInput[] = [
     "Across treatment lines in people new to immunotherapy, adding ipilimumab to nivolumab prolonged progression-free survival compared with nivolumab alone, with a hazard ratio of 0.62.", interim),
   claim("mono", "cm-all-safety", ae, "Across treatment lines, severe treatment-related events occurred in 22% with dual therapy and 14% with nivolumab alone."),
   ...absenceClaims,
+  ...regulatoryClaims,
   {
     id: "mcrc-io-choice", kind: "translation", situation: io,
     statement: "Both approaches delayed progression compared with chemotherapy. The comparison against nivolumab alone cannot rank dual therapy against pembrolizumab.",
@@ -68,6 +70,14 @@ export const claims: ClaimInput[] = [
   claim("pooled", "side-interaction", os,
     "The pooled trials found that the survival effect of adding an EGFR antibody differed by side. They found benefit on the left and no clear benefit on the right.",
     { analysis: "The retrospective analysis pooled patients with known side and RAS status across different comparators and lines." }),
+  {
+    id: "mcrc-first-doublet", kind: "practice", situation: { cancer: "colorectal", phase: ["metastatic-first-line"], mismatchRepair: ["proficient"] },
+    intervention: [{ kind: "strategy", id: "folfox-or-folfiri" }, "bevacizumab"],
+    statement: "For initially unresectable metastatic disease with proficient mismatch repair, ASCO recommends offering doublet chemotherapy. The evidence included combinations with antibodies against VEGF.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: { label: "ASCO guideline on treatment of metastatic colorectal cancer",
+      url: "https://pubmed.ncbi.nlm.nih.gov/36252154/", checkedOn: "2026-12-11",
+      text: "Doublet chemotherapy should be offered, or triplet therapy may be offered to patients with previously untreated, initially unresectable mCRC, on the basis of included studies of chemotherapy in combination with anti-vascular endothelial growth factor antibodies." } }],
+  },
   claim("tribe", "tribe-pfs", pfs,
     "With bevacizumab in both groups, upfront FOLFOXIRI with planned reintroduction prolonged time to progression on subsequent therapy or death compared with modified FOLFOX followed by FOLFIRI."),
   claim("tribe", "tribe-safety", ae, "Severe diarrhoea during first-line treatment occurred in 17% with the triplet and 5% with the doublet."),
@@ -80,6 +90,8 @@ export const claims: ClaimInput[] = [
   claim("beacon", "beacon-os", os, "After progression on prior treatment, encorafenib and cetuximab improved survival compared with irinotecan or FOLFIRI plus cetuximab in the secondary comparison."),
   claim("beacon", "beacon-pfs", pfs, "Progression-free survival also favoured encorafenib plus cetuximab over irinotecan-based chemotherapy plus cetuximab."),
   claim("beacon", "beacon-safety", ae, "Severe adverse events occurred in 57% with encorafenib plus cetuximab and 64% with the chemotherapy control."),
+  claim("code", "code-os", os,
+    "The higher-dose combination did not establish a survival advantage over standard care. The hazard ratio for death was 0.70 (95% confidence interval 0.41 to 1.18). The secondary analysis had limited statistical power.", uncertain),
   claim("code", "code-pfs", pfs, "Higher-dose sotorasib plus panitumumab prolonged progression-free survival compared with a choice of trifluridine-tipiracil or regorafenib."),
   claim("code", "code-safety", ae, "Severe treatment-related events occurred in 35.8% with higher-dose sotorasib plus panitumumab and 43.1% with standard care."),
   claim("mount", "mount-orr", "objective-response", "In the same combination cohorts, confirmed response to tucatinib plus trastuzumab was 38.1% at primary analysis and 39.3% at final follow-up.",
@@ -87,6 +99,8 @@ export const claims: ClaimInput[] = [
   claim("mount", "mount-os", os, "Median survival in the combination cohorts was 23.9 months. Without a control group this does not measure a survival gain."),
   claim("mount", "mount-safety", ae, "Severe hypertension occurred in 7% of those receiving tucatinib with trastuzumab."),
   claim("mount", "mount-stop", stop, "Adverse events led 5.8% of patients to discontinue tucatinib."),
+  claim("sunlight", "sunlight-neutropenia", ae,
+    "Grade 3 or 4 neutropenia occurred in 43.1% with trifluridine-tipiracil plus bevacizumab and 32.1% with trifluridine-tipiracil alone."),
   claim("sunlight", "sunlight-os", os, "Adding bevacizumab to trifluridine-tipiracil improved overall survival in refractory disease compared with trifluridine-tipiracil alone."),
   claim("sunlight", "sunlight-pfs", pfs, "Adding bevacizumab to trifluridine-tipiracil also prolonged progression-free survival."),
   claim("fresco", "fresco-os", os, "After standard treatments and prior salvage therapy, fruquintinib improved survival versus placebo with supportive care in both groups."),

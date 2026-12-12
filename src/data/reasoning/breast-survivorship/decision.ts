@@ -38,7 +38,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "bsurv-pause", label: "Review POSITIVE criteria for a pregnancy pause after 18 to 30 months of endocrine therapy, age 42 or younger",
-      appliesTo: receptorBranches(positive), intervention: pause.intervention,
+      appliesTo: receptorBranches(positive), intervention: pause.intervention, uncertainties: ["bsurv-no-randomized-pause"],
       argumentsFor: [
         argument("positive-events", "Breast cancer event rates were similar to matched external controls."),
         argument("positive-birth", "The trial documented live births during follow-up."),

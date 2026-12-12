@@ -81,10 +81,12 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: lsPci, label: "Prophylactic cranial irradiation with scheduled brain MRI after limited-stage treatment",
       appliesTo: limitedMri, intervention: arms.takahashi.intervention, conflictsWith: [lsMri], uncertainties: limitedGap,
+      argumentsFor: [reason("auperin-os", "Older trials found a survival benefit from brain irradiation in complete remission. They did not compare it with scheduled MRI.")],
     },
     {
       id: lsMri, label: "Scheduled brain MRI alone after limited-stage treatment",
       appliesTo: limitedMri, intervention: arms.takahashi.comparator, conflictsWith: [lsPci], uncertainties: limitedGap,
+      argumentsAgainst: [reason("auperin-os", "Omitting irradiation may forgo a survival benefit seen in complete remission. Whether MRI surveillance preserves that benefit remains uncertain.")],
     },
     {
       id: tarlatamab, label: "Tarlatamab after progression on first-line platinum chemotherapy",
@@ -112,7 +114,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: basket, intervention: arms.basket.intervention, conflictsWith: [tarlatamab],
       argumentsFor: [reason("basket-response", "The single-arm basket study showed tumour responses.")],
       argumentsAgainst: [reason("basket-neutropenia", "Severe neutropenia was common."),
-        reason("atlantis-os", "The lurbinectedin and doxorubicin combination failed to improve survival.")],
+        reason("us-relapse-withdrawn", "The FDA withdrew this single-agent indication. US maintenance treatment with atezolizumab is a separate use.")],
     },
   ],
 }];

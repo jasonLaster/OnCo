@@ -99,27 +99,31 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers thirty-one compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers thirty-four compiled aids beside the nine hand-written ones, each at its own route", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "dlbcl-treatment-decision", "gastric-gej-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "cll-treatment-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gastric-gej-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hr-positive-cdk46-adjuvant-decision",
-      "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
+      "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision",
-      "myeloma-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(40);
+    expect(DECISION_TOOLS).toHaveLength(43);
     // Every decision model is on /tools/, compiled or as one of the nine hand-written aids, except the models named here
-    // with what stops them. In sclc-treatment-decision, sclc-limited-pci-with-mri and sclc-limited-mri cite only the
-    // absence claim sclc-limited-pci-survival-gap under uncertainties and carry no argumentsFor or argumentsAgainst, so
-    // their compiled cards carry no verbatim quotes until the slice cites a result or guideline statement on them.
+    // with what stops them:
+    // - sclc-treatment-decision: arguments added in Wave 13B; queued for /tools/ compilation in Wave 14.
+    // - nsclc-stage3-decision: siii-alk cites only the absence claim siii-alk-gap under uncertainties and carries no
+    //   argumentsFor or argumentsAgainst, so its compiled card carries no verbatim quotes until the slice cites a result
+    //   or guideline statement on it.
+    // - hodgkin-lymphoma-decision, thyroid-treatment-decision, neuroendocrine-treatment-decision: added in Wave 13;
+    //   queued for /tools/ compilation in Wave 14.
     const notYet = [
       "sclc-treatment-decision",
       "nsclc-stage3-decision",
-      "ovarian-recurrent-decision",
-      "follicular-lymphoma-decision",
-      "mantle-cell-lymphoma-decision",
+      "hodgkin-lymphoma-decision",
+      "thyroid-treatment-decision",
+      "neuroendocrine-treatment-decision",
     ];
     expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
     for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);

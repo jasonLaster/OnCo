@@ -1,0 +1,118 @@
+import type { ClaimInput } from "@/lib/reasoning/argument";
+import * as s from "./situations";
+
+// Keep authorisation and local access separate from the trial comparisons.
+export const regulatoryClaims: ClaimInput[] = [
+  {
+    id: "aml-us-label-venetoclax", kind: "practice", situation: s.newlyDiagnosed, intervention: ["venetoclax", "azacitidine"],
+    statement: "For newly diagnosed AML, the US venetoclax combination indication covers adults aged 75 or older or those with illnesses that rule out intensive induction.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Venclexta label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b118a40d-6b56-cee3-10f6-ded821a97018",
+        text: "VENCLEXTA is indicated in combination with azacitidine, or decitabine, or low-dose cytarabine for the treatment of newly diagnosed acute myeloid leukemia (AML) in adults 75 years or older, or who have comorbidities that preclude use of intensive induction chemotherapy." } }],
+  },
+  {
+    id: "aml-us-label-ivosidenib", kind: "practice", situation: { ...s.newlyDiagnosed, idh1Mutation: ["mutant"] }, intervention: ["ivosidenib", "azacitidine"],
+    statement: "For newly diagnosed AML with a susceptible IDH1 mutation confirmed by an FDA-approved test, the US label includes adults aged 75 or older or with illnesses that preclude intensive induction.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Tibsovo label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=65d254c0-67ad-42c4-b972-ad463b755b2d",
+        text: "TIBSOVO is indicated in combination with azacitidine or as monotherapy for the treatment of newly diagnosed acute myeloid leukemia (AML) with a susceptible isocitrate dehydrogenase-1 (IDH1) mutation as detected by an FDA-approved test in adults 75 years or older, or who have comorbidities that preclude use of intensive induction chemotherapy [see Dosage and Administration (2.1) , Clinical Pharmacology (12.1) and Clinical Studies (14.1) ]." } }],
+  },
+  {
+    id: "aml-us-label-quizartinib", kind: "practice", situation: s.fitFlt3Itd, intervention: ["quizartinib"],
+    statement: "The US label covers quizartinib with induction and consolidation followed by maintenance in adults with confirmed newly diagnosed FLT3-ITD AML. It excludes maintenance alone after allogeneic transplant.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Vanflyta label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29cdbcfe-497d-4e78-bb7b-2d4acafe8e86",
+        text: "VANFLYTA is a kinase inhibitor indicated in combination with standard cytarabine and anthracycline induction and cytarabine consolidation, and as maintenance monotherapy following consolidation chemotherapy, for the treatment of adult patients with newly diagnosed acute myeloid leukemia (AML) that is FLT3 internal tandem duplication (ITD)-positive as detected by an FDA-approved test. ( 1 ) Limitations of Use: VANFLYTA is not indicated as maintenance monotherapy following allogeneic hematopoietic stem cell transplantation (HSCT); improvement in overall survival with VANFLYTA in this setting has not been demonstrated." } }],
+  },
+  {
+    id: "aml-us-label-gilteritinib", kind: "practice", situation: s.relapsedFlt3, intervention: ["gilteritinib"],
+    statement: "The US indication covers adults with relapsed or refractory AML and an FLT3 mutation identified by an FDA-approved test.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Xospata label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5ff59aa-9c0d-49a8-9053-1f179b482383",
+        text: "XOSPATA is a kinase inhibitor indicated for the treatment of adult patients who have relapsed or refractory acute myeloid leukemia (AML) with a FLT3 mutation as detected by an FDA-approved test." } }],
+  },
+  {
+    id: "aml-us-label-revumenib", kind: "practice", situation: s.relapsed, intervention: ["revumenib"],
+    statement: "US labelling from age 1 covers relapsed or refractory acute leukaemia with a confirmed KMT2A translocation. For relapsed or refractory AML with a susceptible NPM1 mutation it requires no satisfactory alternative treatment.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Revuforj label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6eb3cdbc-0e74-477d-82d6-3bb172d3f63f",
+        text: "REVUFORJ is a menin inhibitor indicated for: the treatment of relapsed or refractory acute leukemia with a lysine methyltransferase 2A gene ( KMT2A ) translocation as determined by an FDA-authorized test in adult and pediatric patients 1 year and older. ( 1 ) the treatment of relapsed or refractory acute myeloid leukemia (AML) with a susceptible nucleophosmin 1 ( NPM1 ) mutation in adult and pediatric patients 1 year and older who have no satisfactory alternative treatment options." } }],
+  },
+  {
+    id: "aml-us-label-oral-azacitidine", kind: "practice", situation: { ...s.aml, amlSetting: ["first-remission"] }, intervention: ["azacitidine"],
+    statement: "US labelling covers continued oral azacitidine for adults in first complete remission with or without full blood count recovery after intensive induction who cannot complete intensive curative therapy.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "FDA, Onureg label (DailyMed)", checkedOn: "2026-12-11", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e95e33f-8aba-4f19-b332-2416580d358b",
+        text: "ONUREG is indicated for continued treatment of adult patients with acute myeloid leukemia who achieved first complete remission (CR) or complete remission with incomplete blood count recovery (CRi) following intensive induction chemotherapy and are not able to complete intensive curative therapy." } }],
+  },
+  {
+    id: "aml-eu-label-venetoclax", kind: "practice", situation: s.unfit, intervention: ["venetoclax", "azacitidine"],
+    statement: "EU labelling covers venetoclax with a hypomethylating agent for adults with newly diagnosed AML who cannot receive intensive chemotherapy.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "EMA, Venclyxto EPAR, therapeutic indication", checkedOn: "2026-12-11", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/venclyxto",
+        text: "Venclyxto in combination with a hypomethylating agent is indicated for the treatment of adult patients with newly diagnosed acute myeloid leukaemia (AML) who are ineligible for intensive chemotherapy." } }],
+  },
+  {
+    id: "aml-eu-label-ivosidenib", kind: "practice", situation: s.unfitIdh1, intervention: ["ivosidenib", "azacitidine"],
+    statement: "The EU indication requires newly diagnosed IDH1 R132-mutated AML in adults ineligible for standard induction.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "EMA, Tibsovo EPAR, therapeutic indication", checkedOn: "2026-12-11", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/tibsovo",
+        text: "Tibsovo in combination with azacitidine is indicated for the treatment of adult patients with newly diagnosed acute myeloid leukaemia (AML) with an isocitrate dehydrogenase-1 (IDH1) R132 mutation who are not eligible to receive standard induction chemotherapy (see section 5.1)." } }],
+  },
+  {
+    id: "aml-eu-label-quizartinib", kind: "practice", situation: s.fitFlt3Itd, intervention: ["quizartinib"],
+    statement: "The EU indication for newly diagnosed FLT3-ITD AML in adults includes quizartinib with induction and consolidation chemotherapy followed by maintenance alone.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "EMA, Vanflyta EPAR, therapeutic indication", checkedOn: "2026-12-11", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/vanflyta",
+        text: "Vanflyta is indicated in combination with standard cytarabine and anthracycline induction and standard cytarabine consolidation chemotherapy, followed by Vanflyta single-agent maintenance therapy for adult patients with newly diagnosed acute myeloid leukaemia (AML) that is FLT3-ITD positive." } }],
+  },
+  {
+    id: "aml-eu-label-gilteritinib", kind: "practice", situation: s.relapsedFlt3, intervention: ["gilteritinib"],
+    statement: "EU labelling covers gilteritinib alone for adults with relapsed or refractory FLT3-mutated AML.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "EMA, Xospata EPAR, therapeutic indication", checkedOn: "2026-12-11", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/xospata",
+        text: "Xospata is indicated as monotherapy for the treatment of adult patients who have relapsed or refractory acute myeloid leukaemia (AML) with a FLT3 mutation." } }],
+  },
+  {
+    id: "aml-eu-label-oral-azacitidine", kind: "practice", situation: s.remissionNoTransplant, intervention: ["azacitidine"],
+    statement: "The EU maintenance indication covers adults in complete remission with or without complete blood count recovery after induction, with or without consolidation, who cannot have or decline transplant.",
+    evidence: [{ direction: "supports", inference: "regulatory",
+      quote: { label: "EMA, Onureg EPAR, therapeutic indication", checkedOn: "2026-12-11", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/onureg",
+        text: "Onureg is indicated as maintenance therapy in adult patients with acute myeloid leukaemia (AML) who achieved complete remission (CR) or complete remission with incomplete blood count recovery (CRi) following induction therapy with or without consolidation treatment and who are not candidates for, including those who choose not to proceed to, hematopoietic stem cell transplantation (HSCT)." } }],
+  },
+  {
+    id: "aml-nice-ta765", kind: "practice", situation: s.unfit, intervention: ["venetoclax", "azacitidine"],
+    statement: "NICE recommends venetoclax with azacitidine for untreated AML when intensive chemotherapy is unsuitable under the commercial arrangement.",
+    evidence: [{ direction: "supports", inference: "guideline",
+      quote: { label: "NICE TA765, recommendations", checkedOn: "2026-12-11", url: "https://www.nice.org.uk/guidance/ta765/chapter/1-Recommendations",
+        text: "Venetoclax with azacitidine is recommended, within its marketing authorisation, as an option for untreated acute myeloid leukaemia in adults when intensive chemotherapy is unsuitable. It is recommended only if the company provides venetoclax according to the commercial arrangement ." } }],
+  },
+  {
+    id: "aml-nice-ta979", kind: "practice", situation: s.unfitIdh1, intervention: ["ivosidenib", "azacitidine"],
+    statement: "NICE recommends ivosidenib with azacitidine for untreated IDH1 R132-mutated AML when intensive induction is unsuitable under the commercial arrangement.",
+    evidence: [{ direction: "supports", inference: "guideline",
+      quote: { label: "NICE TA979, recommendations", checkedOn: "2026-12-11", url: "https://www.nice.org.uk/guidance/ta979/chapter/1-Recommendations",
+        text: "Ivosidenib plus azacitidine is recommended, within its marketing authorisation, as an option for untreated acute myeloid leukaemia (AML) with an IDH1 R132 mutation in adults who cannot have standard intensive induction chemotherapy. It is only recommended if the company provides it according to the commercial arrangement ." } }],
+  },
+  {
+    id: "aml-nice-ta1013", kind: "practice", situation: s.fitFlt3Itd, intervention: ["quizartinib"],
+    statement: "NICE recommends quizartinib with induction and consolidation chemotherapy followed by maintenance alone for newly diagnosed FLT3-ITD AML under the commercial arrangement.",
+    evidence: [{ direction: "supports", inference: "guideline",
+      quote: { label: "NICE TA1013, recommendations", checkedOn: "2026-12-11", url: "https://www.nice.org.uk/guidance/ta1013/chapter/1-Recommendations",
+        text: "Quizartinib is recommended, within its marketing authorisation, as an option for newly diagnosed FLT3‑ITD‑positive acute myeloid leukaemia (AML) in adults, when used: with standard cytarabine and anthracycline chemotherapy as induction treatment, then with standard cytarabine chemotherapy as consolidation treatment, then alone as maintenance treatment. Quizartinib is only recommended if the company provides it according to the commercial arrangement ." } }],
+  },
+  {
+    id: "aml-nice-ta642", kind: "practice", situation: s.relapsedFlt3, intervention: ["gilteritinib"],
+    statement: "NICE recommends gilteritinib alone for relapsed or refractory FLT3-mutated AML under the commercial arrangement and advises against its use for maintenance after transplant.",
+    evidence: [{ direction: "supports", inference: "guideline",
+      quote: { label: "NICE TA642, recommendations", checkedOn: "2026-12-11", url: "https://www.nice.org.uk/guidance/ta642/chapter/1-Recommendations",
+        text: "Gilteritinib monotherapy is recommended as an option for treating relapsed or refractory FLT3‑mutation-positive acute myeloid leukaemia (AML) in adults only if the company provides gilteritinib according to the commercial arrangement . 1.2 Gilteritinib should not be given as maintenance therapy after a haematopoietic stem cell transplant." } }],
+  },
+  {
+    id: "aml-nice-ta827", kind: "practice", situation: s.remissionNoTransplant, intervention: ["azacitidine"],
+    statement: "NICE recommends oral azacitidine maintenance in complete remission with or without full blood count recovery after induction for adults who cannot have or decline transplant, under the commercial arrangement.",
+    evidence: [{ direction: "supports", inference: "guideline",
+      quote: { label: "NICE TA827, recommendations", checkedOn: "2026-12-11", url: "https://www.nice.org.uk/guidance/ta827/chapter/1-Recommendations",
+        text: "Oral azacitidine is recommended, within its marketing authorisation, as an option for maintenance treatment for acute myeloid leukaemia (AML) in adults who: are in complete remission, or complete remission with incomplete blood count recovery, after induction therapy with or without consolidation treatment, and cannot have or do not want a haematopoietic stem cell transplant. It is recommended only if the company provides oral azacitidine according to the commercial arrangement ." } }],
+  },
+];

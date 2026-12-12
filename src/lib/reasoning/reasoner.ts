@@ -572,8 +572,20 @@ export type PlanIssue = {
  */
 export type CombinationWarning = { kind: "untested-combination" | "combination-safety-evidence"; options: [string, string]; claims: string[]; detail: string };
 
-/** Every corpus drug id the graph names, so a mention of one in prose can be told from a longer id that begins with it. */
+/**
+ * Every corpus drug id the graph names, so a mention of one in prose can be told from a longer id that begins with it.
+ * Computed once per graph and read, never changed, by its callers; a graph whose claims or bindings are added to after
+ * it was built is computed afresh.
+ */
+const drugUniverseMemo = new WeakMap<ArgumentGraph, { claims: number; bindings: number; drugs: Set<string> }>();
 function drugUniverse(g: ArgumentGraph): Set<string> {
+  const hit = drugUniverseMemo.get(g);
+  if (hit && hit.claims === g.claims.size && hit.bindings === g.bindings.size) return hit.drugs;
+  const drugs = computeDrugUniverse(g);
+  drugUniverseMemo.set(g, { claims: g.claims.size, bindings: g.bindings.size, drugs });
+  return drugs;
+}
+function computeDrugUniverse(g: ArgumentGraph): Set<string> {
   const out = new Set<string>();
   for (const c of g.claims.values()) for (const d of interventionDrugs([...c.intervention, ...c.comparator])) out.add(d);
   for (const b of g.bindings.values()) for (const d of interventionDrugs([...b.intervention, ...b.comparator])) out.add(d);

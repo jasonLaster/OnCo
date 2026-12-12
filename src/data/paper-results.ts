@@ -51,9 +51,13 @@ import wave11c from "./paper-results-wave11c-2026-12.json";
 import wave11iBreastResults from "./paper-results-backfill-wave11-breast-2026-12.json";
 import sclc from "./paper-results-sclc-2026-12.json";
 import indolentMantleLymphoma from "./paper-results-indolent-mantle-lymphoma-2026-12.json";
+import hodgkinLymphoma from "./paper-results-hodgkin-lymphoma-2026-12.json";
+import thyroidTreatment from "./paper-results-thyroid-treatment-2026-12.json";
+import neuroendocrineTreatment from "./paper-results-neuroendocrine-treatment-2026-12.json";
 import cll from "./paper-results-cll-2026-12.json";
 import stageThree from "./paper-results-nsclc-stage3-2026-12.json";
 import { bindLegacyResults } from "./reasoning/nsclc-stage3/inputs";
+import wave13b from "./paper-results-wave13b-2026-12.json";
 import amlMds from "./paper-results-aml-mds-2026-12.json";
 
 /**
@@ -62,7 +66,7 @@ import amlMds from "./paper-results-aml-mds-2026-12.json";
  * Later batches keep their own files; when two slices extract distinct results from a shared foundational paper
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
-const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal, amlMds, sclc, stageThree, ovarianRecurrent, indolentMantleLymphoma];
+const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal, amlMds, sclc, stageThree, ovarianRecurrent, indolentMantleLymphoma, wave13b, hodgkinLymphoma, thyroidTreatment, neuroendocrineTreatment];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

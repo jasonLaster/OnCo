@@ -7,6 +7,10 @@ import { routeFor } from "@/lib/kinds";
  * argument graph models (src/lib/ask-reasoning.ts). Presentational and server-renderable: it reads one `ReasoningCard`
  * and draws it, certainty first, then what stands against it and what is still open. Nothing internal reaches the
  * reader: a claim is cited by the trials and papers it rests on, each a link, never by its id.
+ *
+ * Its proof handle links to /reasoning/, where every claim opens its sources and its SHA-256 proof: the decision the
+ * comparison comes from, or the claim search filtered to the cancer and medicine asked about. The link carries a
+ * decision or cancer id in its query, never a claim id, and its text names neither.
  */
 
 const TIER: Record<ReasoningTier, { label: string; tone: string; title: string }> = {
@@ -27,6 +31,21 @@ const pubmed = (pmid: string, label: ReactNode = `PMID ${pmid}`) => (
   <a key={pmid} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`} target="_blank" rel="noopener noreferrer" className="underline">{label}</a>
 );
 const humanise = (id: string) => id.replace(/-/g, " ");
+const SAFE_ID = /^[a-z0-9-]+$/;
+
+/** Where the card's claims can be inspected in /reasoning/, by decision or by cancer and medicine; no claim id. */
+export function reasoningLineageHref(card: ReasoningCard): string {
+  const p = new URLSearchParams();
+  const model = card.comparison?.modelId;
+  if (model && SAFE_ID.test(model)) p.set("decision", model);
+  else {
+    p.set("tab", "claims");
+    if (card.matched.cancers.length === 1 && SAFE_ID.test(card.matched.cancers[0])) p.set("cancer", card.matched.cancers[0]);
+    const drug = card.matched.drugs.length === 1 ? card.names[card.matched.drugs[0]] : undefined;
+    if (drug && /^[A-Za-z0-9 -]{3,40}$/.test(drug)) p.set("q", drug.toLowerCase());
+  }
+  return `/reasoning/?${p.toString()}`;
+}
 const nameOf = (card: ReasoningCard, id: string) => card.names[id] ?? humanise(id);
 
 
@@ -168,7 +187,10 @@ export function AskReasoningCard({ card }: { card: ReasoningCard }) {
           <span className="text-xs text-muted">on {[...card.matched.trials, ...card.matched.drugs].map((id) => nameOf(card, id)).join(", ")}</span>
         )}
       </div>
-      <p className="text-xs text-muted mb-3">Computed from the OnCo argument graph: each claim is graded from the results it cites, with every step written down. This is not a recommendation.</p>
+      <p className="text-xs text-muted mb-3">
+        Computed from the OnCo argument graph: each claim is graded from the results it cites, with every step written down. This is not a recommendation.{" "}
+        <a href={reasoningLineageHref(card)} className="underline" data-proof-trace="">Inspect the full evidence lineage and proof in the reasoning workbench</a>.
+      </p>
       {card.comparison && (
         <div className="space-y-2 mb-3">
           <Comparison c={card.comparison} card={card} />

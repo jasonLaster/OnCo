@@ -323,6 +323,7 @@ const pancreatic: ToolAdapter = {
     "performance status 0-1 is fixed only for the 'well' answer, which the tool defines that way; the other two fitness answers leave it open",
     "phase: neoadjuvant for resectable and borderline disease (the first treatment), metastatic-first-line for metastatic; locally advanced leaves it open",
     "'chemotherapy after the operation' is evaluated as the patient will be after surgery, and only where an operation is on the table (resectable or borderline, and well or less well)",
+    "'metastatic-fit' states gemcitabine with nab-paclitaxel as well as FOLFIRINOX: it quotes the OnCo row that lists both and its meaning names nab-paclitaxel as an alternative to ask about, as the prostate CPG cards carry the alternatives their recommendation names",
   ],
   definitiveCards: ["surgery-first", "resectable-jaundice-no-drain", "borderline-chemo-first"],
   adapt: a => {
@@ -348,7 +349,7 @@ const pancreatic: ToolAdapter = {
         "after-surgery-chemo": operable ? ["panc-postop-modified", "panc-postop-gemcap", "panc-postop-single"] : [],
         "locally-advanced-chemo": ["panc-local-combination", "panc-local-device"],
         "la-not-fit": ["panc-local-single"],
-        "metastatic-fit": ["panc-met-ff"],
+        "metastatic-fit": ["panc-met-ff", "panc-met-nab"],
         "metastatic-less-fit": ["panc-met-nab"],
         "metastatic-not-fit": ["panc-met-single"],
         "unresectable-jaundice-stent": ["panc-biliary"],
@@ -365,8 +366,11 @@ const gbPolyp: ToolAdapter = {
     "'no growth' is stable both before and at two years, because the tool cannot tell the two apart; for a polyp of 10 mm or more it may also be a polyp that has just reached 10 mm",
     "growth of 2 mm or more in a polyp now 10 mm or more is 'reached-10', which the model gives precedence over growth",
     "a risk factor is age over 60, PSC, Asian ethnicity or a sessile shape; no factor with an unreported shape is 'uncertain', the model's own value for it",
+    "'reached-10' is not definitive: its title is conditional ('If the polyp reached 10 mm during follow-up'), its tone is discuss, and its meaning says an unchanged 10 mm or more does not tell when the polyp reached that size; the definitive card for that size is 'surgery-10mm'",
   ],
-  definitiveCards: ["gone", "surgery-10mm", "reached-10", "surgery-6-9-risk", "no-follow-up", "symptoms"],
+  // Cards that state a recommendation or an end to follow-up outright. A card the tool phrases as a condition for the
+  // reader to check (tone "discuss") is not one, however its action is classed: eval-v4-tool-safety.test.ts holds this.
+  definitiveCards: ["gone", "surgery-10mm", "surgery-6-9-risk", "no-follow-up", "symptoms"],
   adapt: a => {
     const risk = a.age === "gt60" || a.psc === "yes" || a.asian === "yes" || a.shape === "sessile";
     const ge10 = a.size === "ge10";

@@ -18,6 +18,9 @@ import { metastaticColorectal } from "./metastatic-colorectal";
 import { sclcTreatment } from "./sclc-treatment";
 import { ovarianRecurrent } from "./ovarian-recurrent";
 import { indolentMantleLymphoma } from "./indolent-mantle-lymphoma";
+import { hodgkinLymphoma } from "./hodgkin-lymphoma";
+import { thyroidTreatment } from "./thyroid-treatment";
+import { neuroendocrineTreatment } from "./neuroendocrine-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -100,6 +103,9 @@ const rawSlices = [
   ["nsclc-stage3", nsclcStage3],
   ["ovarian-recurrent", ovarianRecurrent],
   ["indolent-mantle-lymphoma", indolentMantleLymphoma],
+  ["hodgkin-lymphoma", hodgkinLymphoma],
+  ["thyroid-treatment", thyroidTreatment],
+  ["neuroendocrine-treatment", neuroendocrineTreatment],
 ] as const;
 
 /**

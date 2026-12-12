@@ -43,7 +43,7 @@ export const claims: ClaimInput[] = [
   result("poems-os", goserelin, "overall-survival",
     "Five-year overall survival was 91.7% with goserelin and 83.1% without it in POEMS, with an inconclusive hazard ratio.", poemsSurvival("os"), "randomization"),
   result("promise-menses", triptorelin, "menstrual-resumption",
-    "In PROMISE-GIM6 the rate of menstrual recovery was higher with triptorelin after adjustment for age, while the unadjusted comparison was inconclusive.",
+    "In PROMISE-GIM6 the rate of menstrual recovery, a sign of returning ovarian function, was higher with triptorelin after adjustment for age, while the unadjusted comparison was inconclusive.",
     random("promise-menses", postHoc), "not-stated"),
   result("promise-pregnancy", triptorelin, "pregnancy-rate",
     "Few participants reported a pregnancy in PROMISE-GIM6 and the difference between groups was uncertain.",

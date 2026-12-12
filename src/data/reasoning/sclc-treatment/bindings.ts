@@ -1,6 +1,6 @@
 import type { Endpoint, InterventionItem, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { basket, consolidation, first, historicalPci, maintenance, mriPci, relapsed, second, secondFit, thoracic } from "./situations";
+import { basket, consolidation, first, historicalPci, maintenance, mriPci, later, sclc, second, secondFit, thoracic } from "./situations";
 
 const ce = ["carboplatin", "etoposide"];
 const ep: InterventionItem[] = [{ kind: "strategy", id: "cisplatin-or-carboplatin" }, "etoposide"];
@@ -61,10 +61,11 @@ export const bindings: ResultBindingInput[] = [
   ...bind("imforte", maintenance, pfs, "imforte-pfs"),
   ...bind("imforte", maintenance, ae, "imforte-severe-ae"),
   ...bind("takahashi", mriPci, os, "takahashi-os", "takahashi-os-median"),
+  ...bind("slotman", sclc, os, "auperin-os"),
   ...bind("slotman", historicalPci, os, "slotman-os"),
   ...bind("slotman", historicalPci, brain, "slotman-brain"),
-  ...bind("dellphi301", relapsed, orr, "dellphi301-response"),
-  ...bind("dellphi301", relapsed, ae, "dellphi301-crs", "dellphi301-severe-crs", "dellphi301-icans", "dellphi301-icans-primary"),
+  ...bind("dellphi301", later, orr, "dellphi301-response"),
+  ...bind("dellphi301", later, ae, "dellphi301-crs", "dellphi301-severe-crs", "dellphi301-icans", "dellphi301-icans-primary"),
   ...bind("dellphi304", secondFit, os, "dellphi304-os", "dellphi304-os-median", "dellphi304-update-os-median", "dellphi304-os-landmark"),
   ...bind("dellphi304", secondFit, ae, "dellphi304-severe-ae"),
   ...bind("dellphi304", secondFit, stop, "dellphi304-stop"),

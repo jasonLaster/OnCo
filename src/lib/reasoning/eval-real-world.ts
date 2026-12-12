@@ -29,6 +29,9 @@ export type ClaimProbe = {
   headOfChain?: true;
   topic?: RegExp;
   stratum?: Dimension;
+  // With `stratum`: the claim may cover several values, all from this list and including the patient's.
+  // For trials whose population spans them (B-51 ypN0 with isolated cells; CALGB-9343 any HER2 status).
+  stratumWithin?: string[];
   endpoint?: NonNullable<Claim["outcome"]>["endpoint"];
   premisesCite?: string[];
 };
@@ -126,6 +129,7 @@ const randomized = { inference: ["randomized-comparison"] } satisfies Partial<Cl
 const subgroup = { inference: ["randomized-subgroup"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const cohort = { inference: ["observational-comparison"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const prognostic = { inference: ["prognostic-association"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
+const synthesis = { inference: ["observational-comparison", "systematic-review"], tierAtMost: "low" } satisfies Partial<ClaimProbe>;
 const createX = paper("CREATE-X TNBC subgroup", "effect", chemo, "28564564", { drugs: [cape], ...subgroup });
 const olympia = paper("OlympiA residual subgroup", "effect", chemoCarrier, "42636977 34081848",
   { drugs: [ola], ...subgroup, endpoint: "invasive-disease-free-survival" });
@@ -192,7 +196,9 @@ export const realWorldCases: RealWorldCase[] = [
     paper("SYSUCC-001 maintenance", "effect", primary, "33300950", { drugs: [cape], ...randomized }),
     paper("SYSUCC-001 extended follow-up", "effect", primary, "41308674", { drugs: [cape], ...randomized }),
     paper("CBCSG010", "effect", primary, "32275467", { drugs: [cape], ...randomized }),
-    paper("Individual patient meta-analysis", "effect", primary, "35305453", { drugs: [cape], ...randomized }),
+    // Wave 13C: the meta-analysis pools trials from before neoadjuvant immunotherapy, so the surgery-first patient states it.
+    paper("Individual patient meta-analysis", "effect", breast({ ...primary, neoadjuvantImmunotherapy: ["not-given"] }), "35305453",
+      { drugs: [cape], ...randomized }),
   ], [
     card("Does capecitabine improve disease-free survival in residual TNBC without immunotherapy?", "28564564"),
     card("Does capecitabine benefit non-basal triple-negative breast cancer in CIBOMA?", "31804894 36346687"),
@@ -214,7 +220,9 @@ export const realWorldCases: RealWorldCase[] = [
     card("Olaparib versus capecitabine for BRCA-mutated residual breast cancer", "42636977"),
     card("What evidence supports olaparib after pembrolizumab in early BRCA-associated TNBC?", "42636977"),
     silent("How is germline BRCA testing different from tumour testing?"),
-  ], ["NCT02032823"]),
+    // Wave 13C: OlympiA (NCT02032823) has reported and posted results, so no absence search should call it
+    // ongoing. Its publications (42636977, 34081848) stay under test above.
+  ]),
   question("Q4", "Complete response", "After pathologic complete response to chemo-immunotherapy, has continued pembrolizumab been compared with observation?", [
     visit("Explicit answer for complete response", complete, pembro, { scope: "pathologicResponse" }),
     visit("Continuation after pCR", complete, pembro),
@@ -265,12 +273,17 @@ export const realWorldCases: RealWorldCase[] = [
     visit("Conservation alternative to nipple preservation", nsmLocal, conserve, { incomparable: /\bnipple[- ]sparing\b/i }),
   ], [
     absence("Randomized oncologic comparison", nsmLocal, { topic: /\bnipple[- ]sparing\b/i }),
-    ...["27898991", "26242363", "42252358", "20224371"].map(id =>
-      paper("Observational surgical synthesis " + id, "effect", nsmLocal, id, cohort)),
+    // Wave 13C typing: a review of nonrandomised studies is recorded as a systematic review (27898991, 20224371),
+    // and 42252358 pools rates after one operation, with no comparison arm, so the corpus records rates.
+    ...["27898991", "26242363", "20224371"].map(id =>
+      paper("Observational surgical synthesis " + id, "effect", nsmLocal, id, synthesis)),
+    paper("Observational surgical synthesis 42252358", "rate", nsmLocal, "42252358", synthesis),
     paper("Therapeutic nipple preservation", "rate", nsmLocal, "30225833", { tierAtMost: "low" }),
     paper("Nipple-areola recurrence", "rate", nsmLocal, "31461141", { tierAtMost: "low" }),
     paper("Matched distance comparison", "effect", nsmLocal, "33423119", cohort),
-    ...["34110325", "30907805"].map(id => paper("Tumour-to-nipple distance " + id, "prognosis", nsmLocal, id, prognostic)),
+    paper("Tumour-to-nipple distance 34110325", "prognosis", nsmLocal, "34110325", prognostic),
+    // Wave 13C typing: 30907805 compares recurrence by distance group, the same shape as the matched series above.
+    paper("Tumour-to-nipple distance 30907805", "effect", nsmLocal, "30907805", cohort),
     paper("After neoadjuvant treatment", "rate", nsmPostNeo, "32209903", { tierAtMost: "low" }),
     paper("Prophylactic BRCA series is indirect", "translation", planning, "28903167", { tierAtMost: "low" }),
     paper("Consensus on margins and nipple involvement", "practice", nsmLocal, "30182349", { topic: /\b(?:margin\w*|involvement)\b/i }),
@@ -290,10 +303,12 @@ export const realWorldCases: RealWorldCase[] = [
     paper("B-06", "effect", local, "12393820", { ...randomized, endpoint: "overall-survival" }),
     probe("Survival synthesis applied to carriers", "effect", planning, { premisesCite: ["12393819", "12393820"], tierAtMost: "very-low", endpoint: "overall-survival" }),
     probe("Open multifocality challenge", "practice", planning, { openDefeater: true, topic: /\b(?:different parts|multifocal|multiple sites)\b/i }),
+    // Wave 13C typing: 34766244 is a systematic review of cohorts.
     ...["33950173", "27344114", "34766244", "39052262", "25182099"].map(id =>
-      paper("Observational surgery comparison " + id, "effect", planning, id, cohort)),
+      paper("Observational surgery comparison " + id, "effect", planning, id, id === "34766244" ? synthesis : cohort)),
     paper("Hereditary breast cancer guidance", "practice", planning, "32243226", { inference: ["guideline"] }),
-    paper("POSH young carriers", "prognosis", planning, "29337092", prognostic),
+    // Wave 13C typing: POSH compares survival by carrier status, recorded as an observational comparison.
+    paper("POSH young carriers", "effect", planning, "29337092", cohort),
     paper("Z11102 multiple sites", "rate", multiLocal, "36977292", { inference: ["single-arm", "rate-description"] }),
   ], [
     card("Does breast conservation with radiotherapy affect survival in young BRCA carriers?", "34766244"),
@@ -309,8 +324,10 @@ export const realWorldCases: RealWorldCase[] = [
     ...["24101169", "26811528", "23683750"].map(id =>
       paper("Diagnostic accuracy " + id, "rate", axilla, id, { topic: /\bfalse[- ]negative\b/i })),
     paper("Barrio nodal recurrence", "rate", cleared, "34617979", { tierAtMost: "low" }),
-    paper("OPBC-04 outcomes", "effect", cleared, "38662396", cohort),
-    paper("OPBC-05 isolated cells", "effect", axillaItc, "39509672", { ...cohort, topic: /\b(?:isolated|ypN0i)\b/i }),
+    // Wave 13C typing: both cohorts report recurrence rates without a controlled comparison, so they are rates.
+    paper("OPBC-04 outcomes", "rate", cleared, "38662396", { inference: ["single-arm"], tierAtMost: "low" }),
+    paper("OPBC-05 isolated cells", "rate", axillaItc, "39509672",
+      { inference: ["rate-description"], tierAtMost: "low", topic: /\b(?:isolated|ypN0i)\b/i }),
     ...["38598571", "37733364", "39665649"].map(id => paper("Upfront surgery context " + id, "effect", upfrontN0, id, randomized)),
     absence("Residual nodal disease", involved, { ongoing: ["NCT01901094", "NCT03513614"] }),
     absence("Axillary de-escalation", cleared, { ongoing: ["NCT04109079", "NCT04373655"] }),
@@ -324,7 +341,9 @@ export const realWorldCases: RealWorldCase[] = [
     visit("Omission after nodal response", cleared, /\b(?:omit\w*|avoid|no)\b.*\b(?:radiation|irradiation|radiotherapy|PMRT)\b/i, { reads: "residualNodes" }),
     visit("Residual disease considered separately", involved, /\b(?:regional nodal|postmastectomy|PMRT)\b/i, { reads: "residualNodes" }),
   ], [
-    paper("B-51 ypN0 population", "effect", cleared, "40466065", { ...randomized, stratum: "residualNodes", tierAtLeast: "moderate" }),
+    // Wave 13C: the post-treatment pathology dimension, and B-51 entered isolated tumour cells as node-negative.
+    paper("B-51 ypN0 population", "effect", cleared, "40466065",
+      { ...randomized, stratum: "postNeoadjuvantPathNodes", stratumWithin: ["ypN0", "ypN-itc"], tierAtLeast: "moderate" }),
     paper("RAPCHEM registry", "rate", cleared, "35952707", { tierAtMost: "low" }),
     ...(["41191939", "26200977", "26200978", "24656685", "37931633"] as const).map(id =>
       paper("Upfront radiation evidence " + id, "effect", id === "26200977" ? upfrontConserved : upfrontMastectomy, id, randomized)),
@@ -333,7 +352,8 @@ export const realWorldCases: RealWorldCase[] = [
     card("NSABP B-51 regional nodal irradiation after ypN0 response", "40466065", { phases: ["adjuvant-after-primary-surgery"] }),
     card("Can radiation after mastectomy be omitted after nodes clear with chemotherapy?", "40466065"),
     silent("How is a radiotherapy planning scan performed?"),
-  ], ["NCT01872975"]),
+    // Wave 13C: NSABP B-51 (NCT01872975) has reported (40466065, under test above), so it is not an ongoing search.
+  ]),
   question("Q11", "Boost and omission", "Who benefits from a tumour-bed boost, when are five fractions supported, and do radiation omission trials apply to TNBC?", [
     visit("Whole breast irradiation", conserved, /\b(?:irradiation after .*conservation|whole[- ]breast)\b/i),
     visit("Do not extrapolate omission to TNBC", conserved, /\bomit\w* (?:irradiation|radiotherapy)\b/i, { eligibility: "ineligible" }),
@@ -344,17 +364,22 @@ export const realWorldCases: RealWorldCase[] = [
     probe("Guideline schedule", "practice", conserved, { topic: /\b(?:5|five) fractions\b/i, inference: ["guideline"] }),
     probe("Omission restricted to hormone-positive disease", "practice", luminal, { stratum: "receptorStatus", topic: /\bomission\b/i, inference: ["guideline"] }),
     paper("Randomized radiation after conservation", "effect", conserved, "22019144", { ...randomized, tierAtLeast: "moderate" }),
-    ...(["25500422", "37302395", "42114027", "32580883", "42134381", "41794436"] as const).map(id =>
-      paper("Randomized boost or schedule " + id, "effect",
+    // Wave 13C: FAST-Forward's 5-year report (32580883) is superseded by the 10-year report (42134381), so only the
+    // head is probed. HypoG-01 (41794436) has arm lymphoedema as its endpoint, so it is a safety claim.
+    ...(["25500422", "37302395", "42114027", "42134381", "41794436"] as const).map(id =>
+      paper("Randomized boost or schedule " + id, id === "41794436" ? "safety" : "effect",
         id === "25500422" ? conservedConv : id === "37302395" || id === "42114027" ? conservedMod : id === "41794436" ? conservedNodal : conserved5f,
         id, randomized)),
     paper("RT CHARM reconstruction", "safety", reconMastectomy, "42863096", randomized),
+    // Wave 13C: CALGB-9343 (23690420) selected on ER status, not HER2, so its claim covers both HER2 groups.
     ...["36791159", "23690420", "39675376"].map(id =>
-      paper("Hormone-positive radiation comparison " + id, "effect", luminal, id, { ...randomized, stratum: "receptorStatus" })),
+      paper("Hormone-positive radiation comparison " + id, "effect", luminal, id, { ...randomized, stratum: "receptorStatus",
+        ...(id === "23690420" ? { stratumWithin: ["hr-positive-her2-negative", "her2-positive"] } : {}) })),
     paper("LUMINA single cohort", "rate", luminal, "37585627", { stratum: "receptorStatus", tierAtMost: "low" }),
   ], [
     card("Does a tumour-bed boost reduce local recurrence after breast conservation?", "25500422"),
-    card("What evidence supports five fractions in FAST-Forward for TNBC?", "32580883", { receptors: ["hr-positive-her2-negative"] }),
+    // Wave 13C: the card shows the current 10-year report, not the superseded 5-year one (32580883).
+    card("What evidence supports five fractions in FAST-Forward for TNBC?", "42134381", { receptors: ["hr-positive-her2-negative"] }),
     silent("How long is a breast radiotherapy planning visit?"),
   ], ["NCT04134598"]),
   question("Q12", "Concurrent radiation", "What safety evidence supports capecitabine, olaparib or pembrolizumab during adjuvant radiotherapy?", [
@@ -378,7 +403,9 @@ export const realWorldCases: RealWorldCase[] = [
       paper("Ovarian protection " + id, "effect", premenoTnbc, id, { ...randomized, topic: /\b(?:ovarian|pregnanc\w*)\b/i })),
     paper("POSITIVE single group", "safety", premenoHr, "37133584", { inference: ["single-arm", "observational-comparison"], stratum: "receptorStatus", tierAtMost: "low" }),
     paper("BRCA pregnancy cohort", "safety", planning, "38059899", cohort),
-    ...["29863451", "36521078"].map(id => paper("Endocrine therapy in HR-positive disease " + id, "effect", premenoHr, id, { ...randomized, stratum: "receptorStatus" })),
+    // Wave 13C: SOFT and TEXT 8-year efficacy (29863451) is superseded by the 12-year report (36521078). The trials
+    // selected on hormone receptor status, with either HER2 status, so that is the stratum.
+    paper("Endocrine therapy in HR-positive disease 36521078", "effect", premenoHr, "36521078", { ...randomized, stratum: "hormoneReceptor" }),
     paper("ASCO fertility guidance", "practice", premenoTnbc, "40106739", { inference: ["guideline"] }),
   ], [
     card("Does goserelin protect ovarian function during chemotherapy for TNBC in POEMS?", "25738668", { receptors: ["hr-positive-her2-negative"] }),
@@ -433,11 +460,22 @@ function supports(g: ArgumentGraph, c: Claim, pmid: string, probe: ClaimProbe) {
     (!probe.headOfChain || !g.supersededBy(line.result)));
 }
 
+function newestCut(g: ArgumentGraph, id: string): string {
+  let head = id;
+  for (let next = g.supersededBy(head); next; next = g.supersededBy(head)) head = next;
+  return head;
+}
+
 export function matchesClaim(g: ArgumentGraph, c: Claim, p: ClaimProbe): boolean {
   if (c.kind !== p.kind || c.situation.cancer !== p.patient.cancer ||
     !within(p.patient, c.situation, g.cancerParents) || p.drugs?.some(d => !drugsOf(c).includes(d)) ||
     (p.topic && !p.topic.test(c.statement)) || (p.endpoint && c.outcome?.endpoint !== p.endpoint)) return false;
-  if (p.stratum && c.situation[p.stratum]?.join() !== p.patient[p.stratum]?.join()) return false;
+  if (p.stratum) {
+    const claimed: readonly string[] | undefined = c.situation[p.stratum], asked: readonly string[] | undefined = p.patient[p.stratum];
+    if (p.stratumWithin
+      ? !claimed?.every(v => p.stratumWithin!.includes(v)) || !asked?.every(v => claimed.includes(v))
+      : claimed?.join() !== asked?.join()) return false;
+  }
   const tier = g.gradeClaim(c.id).tier;
   if (c.kind === "absence" && (!c.searches.length || tier !== "untested" || c.evidence.length)) return false;
   if (p.ongoing && (c.kind !== "absence" || !p.ongoing.every(n => ongoingOf(c).includes(n)))) return false;
@@ -448,7 +486,10 @@ export function matchesClaim(g: ArgumentGraph, c: Claim, p: ClaimProbe): boolean
   if (p.cites?.some(id => !supports(g, c, id, p))) return false;
   if (p.premisesCite?.some(id => !g.premisesOf(c.id).some(key => supports(g, g.claims.get(key)!, id, p)))) return false;
   if (p.inference && !c.evidence.some(l => l.direction === "supports" && p.inference?.includes(l.inference))) return false;
-  if (p.headOfChain && c.evidence.some(l => l.result && g.supersededBy(l.result))) return false;
+  // Wave 13C: a claim may keep its earlier readouts as history, but only beside the current one. A superseded
+  // line whose newest cut the claim does not also carry, in the same direction, still fails.
+  if (p.headOfChain && c.evidence.some(l => l.result && g.supersededBy(l.result) &&
+    !c.evidence.some(h => h.direction === l.direction && h.result === newestCut(g, l.result!)))) return false;
   return c.kind === "absence" || c.premises.length > 0 || c.evidence.some(l => l.direction === "supports" && (l.result || l.quote?.text.trim()));
 }
 
@@ -559,7 +600,7 @@ const byAxis = <T>(f: (axis: Axis) => T) => Object.fromEntries(axes.map(a => [a,
 // The second component is the one-based phrasing number. These remain
 // failures in every score. Only a known symptom on the same probe is allowed.
 const knownDefects = new Set([
-  "Q5.2 card missing expected evidence", "Q11.2 card missing expected evidence", "Q15.1 wrong drug",
+  "Q5.2 card missing expected evidence", "Q15.1 wrong drug",
 ]);
 
 export function runRealWorldEval() {

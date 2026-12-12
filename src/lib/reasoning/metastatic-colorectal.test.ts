@@ -46,7 +46,7 @@ describe("metastatic colorectal treatment", () => {
     expect(g.validatePlan(model, patient, choices).valid).toBe(false);
     expect(g.compareOptions(model, patient).pairs[0].relation).toBe("incomparable");
     expect(eligible({ ...patient, checkpointEligibility: ["ineligible"] })).toEqual(["mcrc-breakwater"]);
-    expect(eligible({ ...patient, ...s.later })).toEqual([]);
+    expect(eligible({ ...patient, ...s.later })).toEqual(["mcrc-nivo-ipi-later"]);
     expect(g.claims.get("mcrc-no-direct-io")?.searches.map(search => search.found)).toEqual([10, 1, 19]);
   });
 
@@ -54,9 +54,9 @@ describe("metastatic colorectal treatment", () => {
     const left: Situation = { ...s.wild, primarySide: ["left"] };
     expect(eligible(left)).toEqual(["mcrc-panitumumab"]);
     expect(eligible({ ...left, primarySide: ["right"] })).toEqual(["mcrc-bevacizumab"]);
-    expect(eligible({ ...left, rasStatus: ["other-mutant"] })).toEqual([]);
+    expect(eligible({ ...left, rasStatus: ["other-mutant"] })).toEqual(["mcrc-doublet-bev"]);
     expect(eligible({ ...left, brafStatus: ["other-mutant"] })).toEqual([]);
-    expect(eligible({ ...left, rasStatus: ["kras-g12c"], crcTripletFitness: ["meets-tribe2"] })).toEqual(["mcrc-triplet"]);
+    expect(eligible({ ...left, rasStatus: ["kras-g12c"], crcTripletFitness: ["meets-tribe2"] })).toEqual(["mcrc-doublet-bev", "mcrc-triplet"]);
     for (const key of ["mismatchRepair", "primarySide", "rasStatus", "brafStatus"] as const) {
       const patient = { ...left };
       delete patient[key];
@@ -113,12 +113,12 @@ describe("metastatic colorectal treatment", () => {
   it("links all new papers from trials and traces every new and reused result", () => {
     for (const p of papers.entities) expect(graph().incoming(p.id).get("trial")?.length, p.id).toBeGreaterThan(0);
     const ids = slice.bindings.map(b => b.result).sort();
-    expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
+    expect(slice.claims.flatMap(c => c.evidence?.flatMap(l => l.result ? [l.result] : []) ?? []).sort()).toEqual(ids);
     for (const [pmid, rows] of Object.entries(batch)) for (const row of rows) {
       expect(ids).toContain(row.id);
       expect(g.results.get(row.id)?.pmid).toBe(pmid);
     }
-    expect(new Set(ids.map(id => g.results.get(id)!.pmid)).size).toBe(16);
+    expect(new Set(ids.map(id => g.results.get(id)!.pmid)).size).toBe(17);
     for (const input of g.inputs.filter(i => i.use === "metastatic-colorectal-plan")) {
       const standing = g.inputStanding(input);
       expect(standing.unsourcedValues, input.id).toEqual([]);

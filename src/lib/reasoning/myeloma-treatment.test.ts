@@ -34,12 +34,13 @@ describe("myeloma treatment evidence", () => {
 
   it("allows overlapping relapse windows without turning exposure into resistance", () => {
     const early: Situation = { ...relapse, priorMyelomaLines: ["one"], myelomaExposure: ["pi-imid-only"] };
-    expect(options(early)).toEqual(["mm-cilta-cel"]);
-    expect(options({ ...early, lenalidomideRefractory: ["no"] })).toEqual([]);
-    expect(options({ ...relapse, priorMyelomaLines: ["two"] })).toEqual(["mm-cilta-cel", "mm-ide-cel"]);
-    expect(options(relapse)).toEqual(["mm-cilta-cel", "mm-ide-cel", "mm-teclistamab", "mm-elranatamab"]);
-    expect(options({ ...relapse, priorMyelomaLines: ["four"], myelomaExposure: ["triple-class"] })).toEqual(["mm-ide-cel", "mm-teclistamab"]);
-    expect(options({ ...relapse, priorMyelomaLines: ["five-or-more"] })).toEqual(["mm-teclistamab", "mm-elranatamab"]);
+    expect(options(early)).toEqual(["mm-cilta-cel", "mm-belantamab-pd"]);
+    // DREAMM-8 asked for earlier lenalidomide, not refractoriness to it.
+    expect(options({ ...early, lenalidomideRefractory: ["no"] })).toEqual(["mm-belantamab-pd"]);
+    expect(options({ ...relapse, priorMyelomaLines: ["two"] })).toEqual(["mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd"]);
+    expect(options(relapse)).toEqual(["mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab", "mm-elranatamab"]);
+    expect(options({ ...relapse, priorMyelomaLines: ["four"], myelomaExposure: ["triple-class"] })).toEqual(["mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab"]);
+    expect(options({ ...relapse, priorMyelomaLines: ["five-or-more"] })).toEqual(["mm-belantamab-pd", "mm-teclistamab", "mm-elranatamab"]);
     expect(options({ ...relapse, lastRegimenRefractory: ["no"] })).not.toContain("mm-ide-cel");
     expect(graph.validatePlan(model, early, ["mm-cilta-cel"]).valid).toBe(false);
     expect(graph.validatePlan(model, early, ["mm-cilta-cel"], ["lenalidomide"]).valid).toBe(true);
@@ -98,7 +99,7 @@ describe("myeloma treatment evidence", () => {
 
   it("keeps dated searches from both sources for every absence", () => {
     const absences = [...graph.claims.values()].filter(c => c.id.startsWith("mm-") && c.kind === "absence");
-    expect(absences).toHaveLength(3);
+    expect(absences).toHaveLength(4);
     for (const claim of absences) {
       expect(new Set(claim.searches.map(s => s.registry))).toEqual(new Set(["clinicaltrials.gov", "pubmed"]));
       expect(claim.searches.every(s => s.on === "2026-12-11")).toBe(true);

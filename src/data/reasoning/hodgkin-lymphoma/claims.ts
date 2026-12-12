@@ -1,0 +1,99 @@
+import type { ClaimInput } from "@/lib/reasoning/argument";
+import { arms, bindings } from "./bindings";
+import { chl } from "./cohorts";
+import { hd21, rathl } from "./situations";
+
+type Line = NonNullable<ClaimInput["evidence"]>[number];
+const line = (id: string, applicability?: Record<string, string>, overlapNote?: string): Line =>
+  ({ result: chl(id), direction: "supports", inference: "randomized-comparison", applicability, overlapNote });
+const landmark = (id: string) => line(id, {}, "Absolute rates for the same patients and endpoint.");
+const interim = { immature: "This interim analysis did not assess overall survival." };
+
+// Each claim describes one registered comparison. Secondary lines provide its absolute scale.
+function claim(id: string, statement: string, evidence?: Line[]): ClaimInput {
+  const binding = bindings.find(b => b.result === chl(id));
+  if (!binding || Array.isArray(binding.population)) throw new Error("Missing single population for " + id);
+  const { population, intervention, comparator, endpoint } = binding;
+  const safety = endpoint === "adverse-event" || endpoint === "treatment-discontinuation";
+  const lines: Line[] = evidence ?? [{ ...line(id), inference: safety ? "rate-description" : "randomized-comparison" }];
+  // Both advanced trials included selected stage II patients. The decision here covers stages III and IV.
+  const restricted = id.startsWith("hd21-") ? hd21 : id.startsWith("rathl-") ? rathl : undefined;
+  return {
+    id: chl(id), statement, situation: restricted ?? population, intervention, comparator, outcome: { endpoint },
+    kind: safety ? "safety" : "effect",
+    evidence: restricted ? lines.map(l => ({
+      ...l, applicability: { ...l.applicability, clinicalStage: "The estimate includes selected stage II patients alongside stages III and IV." },
+    })) : lines,
+  };
+}
+
+function search(filter: Record<string, string>, found: number, reading: string) {
+  const params = new URLSearchParams({ countTotal: "true", pageSize: "100", ...filter });
+  return {
+    registry: "clinicaltrials.gov" as const, on: "2026-12-11", found, reading,
+    query: decodeURIComponent(params.toString().replaceAll("+", " ")),
+    url: "https://clinicaltrials.gov/api/v2/studies?" + params,
+  };
+}
+
+export const claims: ClaimInput[] = [
+  claim("hd10-regimens", "The authors found two cycles of ABVD with 20 Gy of involved-field radiotherapy as effective as four cycles with 30 Gy."),
+  claim("hd10-cycles", "Across both radiation doses, five-year freedom from treatment failure was 91.1% with two cycles and 93.0% with four."),
+  claim("hd10-dose", "Across chemotherapy durations, the trial found no significant difference in freedom from treatment failure between radiation doses."),
+  claim("hd10-os", "Overall survival did not differ significantly between chemotherapy durations."),
+  claim("hd10-toxicity", "Acute toxicity was lower with the shorter course and lower radiation dose."),
+  claim("hd16-pfs", "Even after a negative PET scan, five-year progression-free survival was lower without radiotherapy, 86.1% versus 93.4%.",
+    [line("hd16-pfs"), landmark("hd16-rates")]),
+  claim("hd16-os", "Five-year survival was 98.4% with ABVD alone and 98.1% with combined treatment."),
+  claim("h10-f", "In the favourable PET-negative group, five-year progression-free survival was 87.1% with ABVD alone versus 99.0% with involved-node radiotherapy.",
+    [line("h10-f"), landmark("h10-f-rates")]),
+  claim("h10-u", "In the unfavourable PET-negative group, ABVD alone did not establish non-inferiority. Five-year progression-free survival was 89.6% versus 92.1% with combined treatment.",
+    [line("h10-u", { imprecise: "The interval includes no difference. The size and direction of the effect remain uncertain." }), landmark("h10-u-rates")]),
+  claim("h10-pos", "After a positive interim PET, switching to escalated BEACOPP improved five-year progression-free survival from 77.4% to 90.6%. Both groups received involved-node radiotherapy.",
+    [line("h10-pos"), landmark("h10-pos-rates")]),
+  claim("swog-pfs", "Two-year progression-free survival was 92% with nivolumab plus AVD and 83% with brentuximab vedotin plus AVD.",
+    [line("swog-pfs"), landmark("swog-rates")]),
+  claim("swog-os", "Two-year survival was 99% with nivolumab and 98% with brentuximab vedotin, each with AVD."),
+  claim("swog-neuropathy", "Peripheral sensory neuropathy was less frequent with nivolumab plus AVD."),
+  claim("swog-stop", "Fewer patients stopped all treatment early with nivolumab plus AVD."),
+  claim("swog-neutropenia", "Severe neutropenia was more common with nivolumab plus AVD."),
+  claim("hd21-pfs", "With treatment duration guided by PET, four-year progression-free survival was 94.3% with BrECADD versus 90.9% with escalated BEACOPP.",
+    [line("hd21-pfs"), landmark("hd21-rates")]),
+  claim("hd21-os", "Four-year survival was 98.6% with BrECADD and 98.2% with escalated BEACOPP."),
+  claim("hd21-morbidity", "Treatment-related morbidity affected 42% with BrECADD versus 59% with escalated BEACOPP.",
+    [line("hd21-morbidity"), { ...landmark("hd21-harms"), inference: "rate-description" }]),
+  {
+    id: chl("no-direct"), kind: "absence", situation: hd21,
+    intervention: arms.swog.intervention, comparator: arms.hd21.intervention,
+    statement: "Registry searches found no direct randomised comparison of nivolumab plus AVD with PET-guided BrECADD for untreated advanced classical Hodgkin lymphoma.",
+    searches: [
+      search({ "query.term": "BrECADD AND (nivolumab OR N-AVD OR Opdivo)" }, 0,
+        "No record matched this combination of terms. Other names could escape this search."),
+      search({ "query.id": "NCT03907488 OR NCT02661503" }, 2,
+        "SWOG compared nivolumab with brentuximab vedotin on an AVD backbone. The German trial compared BrECADD with escalated BEACOPP."),
+    ],
+  },
+  claim("echelon-modified", "Brentuximab vedotin plus AVD reduced modified progression events, which included incomplete response followed by further therapy."),
+  claim("echelon-os", "Six-year survival was 93.9% with brentuximab vedotin plus AVD versus 89.4% with ABVD.",
+    [line("echelon-os"), landmark("echelon-rates")]),
+  claim("echelon-pfs", "Longer follow-up also showed longer progression-free survival with brentuximab vedotin plus AVD."),
+  claim("echelon-neuropathy", "Peripheral neuropathy occurred in 67% with brentuximab vedotin plus AVD versus 43% with ABVD."),
+  claim("echelon-fever", "Febrile neutropenia occurred in 19% with brentuximab vedotin plus AVD versus 8% with ABVD."),
+  claim("echelon-severe", "Severe adverse events were more frequent with brentuximab vedotin plus AVD."),
+  claim("echelon-stop", "An adverse event led to discontinuation of a drug less often with brentuximab vedotin plus AVD."),
+  claim("rathl-pfs", "After a negative interim PET, the initial comparison narrowly missed the non-inferiority margin for omitting bleomycin."),
+  claim("rathl-os", "Three-year survival was 97.2% with continued ABVD and 97.6% after dropping bleomycin."),
+  claim("rathl-lung", "Severe pulmonary or upper respiratory events were less frequent after dropping bleomycin."),
+  claim("aethera-review", "Independent review found longer progression-free survival with brentuximab vedotin consolidation than with placebo.",
+    [line("aethera-review"), line("aethera-median", {}, "The median describes the same independently reviewed curves.")]),
+  claim("aethera-pfs", "At five years, 59% were alive without progression after brentuximab vedotin consolidation versus 41% after placebo.",
+    [line("aethera-pfs"), landmark("aethera-rates")]),
+  claim("aethera-neuropathy", "Peripheral sensory neuropathy was more frequent with brentuximab vedotin consolidation."),
+  claim("aethera-neutropenia", "Neutropenia was more frequent with brentuximab vedotin consolidation."),
+  claim("keynote-pfs", "Median progression-free survival was 13.2 months with pembrolizumab versus 8.3 months with brentuximab vedotin.",
+    [line("keynote-pfs", interim), line("keynote-median", interim, "Median times from the same interim analysis.")]),
+  claim("keynote-lung", "Severe treatment-related pneumonitis was more frequent with pembrolizumab."),
+  claim("keynote-neutropenia", "Severe treatment-related neutropenia was less frequent with pembrolizumab."),
+  claim("keynote-neuropathy", "Severe treatment-related peripheral neuropathy was less frequent with pembrolizumab."),
+  claim("keynote-serious", "Serious treatment-related adverse events occurred in 16% with pembrolizumab and 11% with brentuximab vedotin."),
+];

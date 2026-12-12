@@ -113,6 +113,12 @@ export const claims: ClaimInput[] = [
     assumption: "Without direct randomised evidence, the discussion relies on selection and pathology assessment comparable to the matched cohort. The studies cannot establish a universal safe distance.",
   },
   {
+    id: "mst-prevention-indirect", kind: "translation", situation: { ...brca },
+    statement: "Preventive nipple preservation in BRCA carriers says little directly about a carrier who has a cancer to remove, because the series counted new cancers rather than recurrence.",
+    evidence: [{ result: "mst-prevention", direction: "supports", inference: "cross-trial" }],
+    assumption: "Carrying preventive results over to treatment assumes that removing a known cancer adds no risk at the preserved nipple, which this series did not test.",
+  },
+  {
     id: "mst-selection", kind: "translation", situation: breast,
     statement: "The survival associations favouring conservation in modern registries cannot establish that changing the operation prolongs life.",
     premises: ["mst-sweden", "mst-dutch", "mst-tnbc", "mst-young"],

@@ -16,8 +16,8 @@ export const absenceClaims: ClaimInput[] = [
     statement: "These searches found no randomized phase III result comparing dostarlimab alone with standard chemoradiotherapy for locally advanced mismatch repair-deficient rectal cancer.",
     searches: [
       { registry: "clinicaltrials.gov", on, query: "Condition rectal cancer, intervention dostarlimab, all designs",
-        url: registry + "dostarlimab&pageSize=100&countTotal=true", found: 11, ongoingTrials: ["NCT06762405"],
-        reading: "Two records randomized treatment. Recruiting PRODIGE 90 (NCT06762405) tests short-course radiation before dostarlimab versus dostarlimab alone. NCT07381777 adds dostarlimab to consolidation XELOX after chemoradiation in proficient disease. Neither has posted results. AZUR-1 and the Cercek series lack a randomized comparator." },
+        url: registry + "dostarlimab&pageSize=100&countTotal=true", found: 11, ongoingTrials: ["NCT06762405", "NCT05723562"],
+        reading: "Two records randomized treatment. Recruiting PRODIGE 90 (NCT06762405) tests short-course radiation before dostarlimab versus dostarlimab alone. NCT07381777 adds dostarlimab to consolidation XELOX after chemoradiation in proficient disease. Neither has posted results. AZUR-1 (NCT05723562) is a single-group study, active and no longer recruiting, with interim results published and none posted on the registry. AZUR-1 and the Cercek series lack a randomized comparator." },
       { registry: "pubmed", on, query: immunotherapy, url: pubmed(immunotherapy), found: 4,
         reading: "Two reviews, a trial methodology paper and the AZUR-2 design in resectable colon cancer. None reports this rectal comparison." },
     ],

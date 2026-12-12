@@ -48,9 +48,9 @@ export const bindings: ResultBindingInput[] = [
   ...bind("breakwater", pfs, "breakwater-pfs"), ...bind("breakwater", os, "breakwater-os"), ...bind("breakwater", ae, "breakwater-safety"),
   ...bind("raise", os, "raise-os"), ...bind("raise", ae, "raise-safety"),
   ...bind("beacon", os, "beacon-os"), ...bind("beacon", pfs, "beacon-pfs"), ...bind("beacon", ae, "beacon-safety"),
-  ...bind("code", pfs, "code-pfs"), ...bind("code", ae, "code-safety"),
+  ...bind("code", os, "code-os"), ...bind("code", pfs, "code-pfs"), ...bind("code", ae, "code-safety"),
   ...bind("mount", "objective-response", "mount-orr", "mount-initial"), ...bind("mount", os, "mount-os"),
   ...bind("mount", ae, "mount-safety"), ...bind("mount", "treatment-discontinuation", "mount-stop"),
-  ...bind("sunlight", os, "sunlight-os"), ...bind("sunlight", pfs, "sunlight-pfs"),
+  ...bind("sunlight", ae, "sunlight-neutropenia"), ...bind("sunlight", os, "sunlight-os"), ...bind("sunlight", pfs, "sunlight-pfs"),
   ...bind("fresco", os, "fresco-os"), ...bind("fresco", ae, "fresco-safety"),
 ];

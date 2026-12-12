@@ -6,6 +6,8 @@
  * list matches the files on disk, so a new spike cannot be missed silently.
  */
 import indolentMantleLymphomaPapers from "../src/data/spikes/indolent-mantle-lymphoma-papers";
+import hodgkinLymphomaPapers from "../src/data/spikes/hodgkin-lymphoma-papers";
+import neuroendocrineTreatmentPapers from "../src/data/spikes/neuroendocrine-treatment-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
 import prostate from "../src/data/spikes/prostate";
@@ -57,6 +59,7 @@ import tnbcEvidence from "../src/data/spikes/tnbc-evidence";
 import bccTreatmentPapers from "../src/data/spikes/bcc-treatment-papers";
 import ovarianMaintenancePapers from "../src/data/spikes/ovarian-maintenance-papers";
 import ovarianRecurrentPapers from "../src/data/spikes/ovarian-recurrent-papers";
+import thyroidTreatmentPapers from "../src/data/spikes/thyroid-treatment-papers";
 import metastaticHrposPapers from "../src/data/spikes/metastatic-hrpos-papers";
 import gynaePapers from "../src/data/spikes/gynae-endometrial-cervical-papers";
 import gastricGejPapers from "../src/data/spikes/gastric-gej-papers";
@@ -162,6 +165,9 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "breast-radiotherapy-papers": breastRadiotherapyPapers,
   "myeloma-treatment-papers": myelomaTreatmentPapers,
   "indolent-mantle-lymphoma-papers": indolentMantleLymphomaPapers,
+  "hodgkin-lymphoma-papers": hodgkinLymphomaPapers,
+  "thyroid-treatment-papers": thyroidTreatmentPapers,
+  "neuroendocrine-treatment-papers": neuroendocrineTreatmentPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
   "ingestion-backfill-wave9-heme-gynae-papers": ingestionBackfillWave9HemePapers,

@@ -26,7 +26,7 @@ const atezo = "uro-ctdna-atezolizumab";
 describe("urothelial treatment", () => {
   it("keeps a perioperative strategy separate from adjuvant decisions and untested switches", () => {
     expect(eligible(perioperative)).toEqual(["uro-perioperative-durvalumab"]);
-    expect(eligible({ ...perioperative, platinumFitness: ["carboplatin-only"] })).toEqual([]);
+    expect(eligible({ ...perioperative, platinumFitness: ["carboplatin-only"] })).toEqual(["uro-perioperative-ev-pembrolizumab"]);
     expect(eligible({ ...residual, neoadjuvantImmunotherapy: ["given"], ctdna: ["detected"] })).toEqual([]);
     expect(eligible({ ...residual, urothelialPathology: ["other"] })).toEqual([]);
     expect(eligible({ ...residual, urothelialMargins: ["microscopic-positive"] })).toEqual([pembro]);

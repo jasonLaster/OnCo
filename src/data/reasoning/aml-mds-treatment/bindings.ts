@@ -49,6 +49,8 @@ const orr = "objective-response";
 const ae = "adverse-event";
 
 export const bindings: ResultBindingInput[] = [
+  { result: "mds-aza-001-os", population: { cancer: "mds-higher-risk" }, endpoint: os, comparatorKind: "active",
+    intervention: ["azacitidine"], comparator: [{ kind: "strategy", id: "preselected-conventional-care" }] },
   ...vialeA(unfit, os, "viale-a-os-hr-2020", "viale-a-os-median-2020", "viale-a-os-hr-2024", "viale-a-os-median-2024", "viale-a-os-24m-2024"),
   ...vialeA(unfit, cr, "viale-a-cr-2020", "viale-a-crc-2020"),
   ...vialeA(unfit, ae, "viale-a-febrile-neutropenia-2020"),

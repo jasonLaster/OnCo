@@ -75,6 +75,7 @@ export const decisions: DecisionModelInput[] = [
       },
       {
         id: "opt-colon-dynamic",
+        uncertainties: ["colon-no-reported-circulate-us-result"],
         label: "Use postoperative ctDNA to guide whether to give chemotherapy (DYNAMIC)",
         appliesTo: STAGE_II,
         // The strategy can still lead to fluoropyrimidine treatment if ctDNA is detected.

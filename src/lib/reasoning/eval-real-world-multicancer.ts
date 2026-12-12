@@ -150,7 +150,8 @@ export const multicancerCases: ClinicalCase[] = [
     paper("FLAURA2 survival", egfr, "41104938", "osimertinib pemetrexed", { endpoint: "overall-survival" }),
     paper("MARIPOSA", egfr, "40923797", mariposa),
     paper("FLAURA", egfr, "31751012", "osimertinib"),
-    paper("FLAURA2 long-term safety", egfr, "42728193", "osimertinib pemetrexed", { kind: "safety", inference: undefined }),
+    // Wave 13C: a single-arm description of when side effects began grades very low, which is correct for it.
+    paper("FLAURA2 long-term safety", egfr, "42728193", "osimertinib pemetrexed", { kind: "safety", inference: undefined, tierAtLeast: "very-low" }),
     absence("FLAURA2 versus MARIPOSA", egfr, "osimertinib pemetrexed " + mariposa),
   ], card("Does adding chemotherapy to osimertinib improve survival in FLAURA2?", egfr, "41104938"),
   card("What did MARIPOSA find for first-line amivantamab and lazertinib in NSCLC?", egfr, "40923797"),
@@ -284,7 +285,9 @@ export const multicancerCases: ClinicalCase[] = [
     paper("AR pathway inhibitor meta-analysis", hormone, "43098155", "enzalutamide", { inference: undefined }),
   ], card("Did darolutamide improve survival with docetaxel in ARASENS?", hormone, "35179323"),
   card("What did PEACE-1 show for adding abiraterone to docetaxel in prostate cancer?", hormone, "35405085"),
-  "What does PSA stand for?", [["NCT04720157", hormone]]),
+  // Wave 13C: PSMAddition (NCT04720157) has published its primary result (PMID 42561994) and posted results,
+  // so an absence search naming it as ongoing would be out of date.
+  "What does PSA stand for?"),
 
   question("M10", "PSMA timing", "How do prior taxanes and crossover affect the evidence for radioligand therapy after ARPI progression?", [
     visit("Post-taxane Lu-PSMA", resistant, /\bLu-PSMA-617 after a taxane\b/i),
@@ -333,7 +336,9 @@ export const multicancerCases: ClinicalCase[] = [
     paper("EV-303 / KEYNOTE-905", at(muscle, { platinumFitness: ["carboplatin-only"] }), "41707170", ev),
   ], card("Did perioperative durvalumab improve survival in NIAGARA?", muscle, "39282910"),
   card("How effective is first-line enfortumab vedotin plus pembrolizumab in EV-302?", uro, "40460988"),
-  "Who makes enfortumab vedotin?", [["NCT04700124", muscle]]),
+  // Wave 13C: EV-304 / KEYNOTE-B15 (NCT04700124) has reported, posted results and led to an approval,
+  // so it is no longer a pending trial to search for.
+  "Who makes enfortumab vedotin?"),
 
   question("M13", "Ovarian maintenance", "After platinum response, how do BRCA, HRD and previous bevacizumab affect maintenance evidence?", [
     visit("BRCA-mutated", solo, "olaparib"),

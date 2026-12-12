@@ -54,6 +54,7 @@ const prostate = "prostate-localised-decision";
 const mProstate = "metastatic-prostate-decision";
 const ovarian = "ovarian-maintenance-decision";
 const ovarianRecurrentModel = "ovarian-recurrent-decision";
+const thyroidModel = "thyroid-treatment-decision";
 const resistantOvarian: Situation = { cancer: "platinum-resistant-ovarian-cancer", ovarianGrade: ["high-grade"], priorBevacizumab: ["not-given"] };
 const gbm = "glioblastoma-1l-decision";
 const incidental = "incidental-gallbladder-decision";
@@ -189,6 +190,9 @@ const missing: Case[] = [
     single("breast-axilla-nodal-rt-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["post-neoadjuvant"],
       baselineNodalStatus: ["cN1"], postNeoadjuvantPathNodes: ["ypN0"], breastProcedure: ["mastectomy"] },
       { unknown: { "omit-pmrt": ["breastB51Criteria"] } })],
+  ["thyroid-ret-pending", "Progressive medullary thyroid cancer with RET testing not yet reported",
+    single(thyroidModel, { cancer: "medullary-thyroid-cancer", thyroidDiseaseCourse: ["progressive-or-symptomatic"] },
+      { unknown: { "thy-selpercatinib": ["mtcRetStatus"] }, applies: ["thy-cabozantinib-or-vandetanib"], excludes: ["thy-lenvatinib", "thy-no-radioiodine"] })],
 ];
 
 const boundaries: Case[] = [
@@ -312,6 +316,55 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["chl-favourable", "Can radiotherapy be dropped after a negative scan following short-course ABVD?",
+    single("hodgkin-lymphoma-decision", { cancer: "hodgkin-lymphoma", clinicalStage: ["II"], chlSetting: ["ghsg-favourable"], chlAge: ["18-60"], chlPetAfterAbvd: ["negative"] },
+      { pair: ["chl-short-combined", "chl-omit-field", "chl-hd16-pfs"], excludes: ["chl-escalate", "chl-nivo-avd"] })],
+  ["chl-advanced", "Did the trials compare nivolumab plus AVD directly with PET-guided BrECADD?",
+    single("hodgkin-lymphoma-decision", { cancer: "hodgkin-lymphoma", clinicalStage: ["IV"], chlSetting: ["advanced-untreated"], chlAge: ["18-60"] },
+      { pair: ["chl-nivo-avd", "chl-brecadd"], uncertainty: ["chl-nivo-avd", "chl-no-direct"], excludes: ["chl-drop-bleomycin"] })],
+  ["chl-relapse", "Which agents were compared for relapse after autologous transplant?",
+    single("hodgkin-lymphoma-decision", { cancer: "hodgkin-lymphoma", chlSetting: ["relapse-after-asct"], chlAge: ["61-70"], performanceStatus: ["0-1"], chlPriorBv: ["none"], chlPriorCheckpoint: ["none"] },
+      { pair: ["chl-pembro", "chl-bv-relapse", "chl-keynote-pfs"], excludes: ["chl-consolidation", "chl-nivo-avd"] })],
+  ["chl-unknown", "Can advanced first-line evidence be applied before stage and setting are known?",
+    single("hodgkin-lymphoma-decision", { cancer: "hodgkin-lymphoma", chlAge: ["18-60"] },
+      { unknown: { "chl-nivo-avd": ["clinicalStage", "chlSetting"], "chl-brecadd": ["clinicalStage", "chlSetting"] } })],
+  ["thyroid-low-risk-ablation", "After total thyroidectomy for low-risk papillary thyroid cancer, was leaving out radioactive iodine compared directly with ablation?",
+    single(thyroidModel, { cancer: "papillary-thyroid-cancer", thyroidSurgery: ["total-thyroidectomy"], phase: ["adjuvant-after-primary-surgery"], dtcPathT: ["t1b"], dtcNodes: ["n0-or-nx"] },
+      { applies: ["thy-no-radioiodine", "thy-low-activity-radioiodine"], pair: ["thy-no-radioiodine", "thy-low-activity-radioiodine", "thy-estimabl2-noninferior"] })],
+  ["thyroid-rai-refractory-first-line", "Do the radioiodine-refractory trials rank lenvatinib against sorafenib?",
+    single(thyroidModel, { cancer: "follicular-thyroid-cancer", raiRefractory: ["refractory"], thyroidDiseaseCourse: ["progressive-or-symptomatic"], thyroidPriorTki: ["none"] },
+      { pair: ["thy-lenvatinib", "thy-sorafenib"], applies: ["thy-lenvatinib", "thy-sorafenib"], excludes: ["thy-cabozantinib-after-vegfr", "thy-selpercatinib"],
+        uncertainty: ["thy-lenvatinib", "thy-no-lenvatinib-vs-sorafenib"] })],
+  ["thyroid-ret-mutant-medullary", "Was selpercatinib compared directly with cabozantinib or vandetanib in RET-mutant medullary thyroid cancer?",
+    single(thyroidModel, { cancer: "medullary-thyroid-cancer", thyroidDiseaseCourse: ["progressive-or-symptomatic"], mtcRetStatus: ["ret-mutant"], thyroidPriorTki: ["none"] },
+      { applies: ["thy-selpercatinib", "thy-cabozantinib-or-vandetanib"], pair: ["thy-selpercatinib", "thy-cabozantinib-or-vandetanib", "thy-l531-pfs"],
+        uncertainty: ["thy-selpercatinib", "thy-no-after-selpercatinib"], excludes: ["thy-lenvatinib"] })],
+  ["net-first-lower-grade", "Lower-proliferation receptor-positive midgut tumours in the first-line analogue trials",
+    single("neuroendocrine-treatment-decision", { cancer: "neuroendocrine", netSetting: ["metastatic-first-line"],
+      netPrimary: ["midgut"], netGrade: ["grade-2"], netKi67: ["below-10"], netSstr: ["positive"], netFunctional: ["nonfunctioning"] },
+      { pair: ["net-lanreotide", "net-octreotide"], excludes: ["net-first-line-dotatate", "net-midgut-dotatate"] })],
+  ["net-first-higher-grade", "First-line receptor-positive higher-grade gastroenteropancreatic tumours and the direct octreotide comparison",
+    { model: "neuroendocrine-treatment-decision", visits: [
+      { patient: { cancer: "neuroendocrine", netSetting: ["metastatic-first-line"], netPrimary: ["pancreas"],
+        netGrade: ["grade-2"], netKi67: ["10-through-20"], netSstr: ["positive"] },
+        pair: ["net-first-line-dotatate", "net-first-line-high-dose-octreotide", "net-netter2-pfs"], excludes: ["net-lanreotide", "net-octreotide"] },
+      { patient: { cancer: "neuroendocrine", netSetting: ["unresectable-first-line"], netPrimary: ["midgut"],
+        netGrade: ["grade-3"], netKi67: ["above-20-through-55"], netSstr: ["positive"] },
+        applies: ["net-first-line-dotatate"], excludes: ["net-lanreotide", "net-octreotide"] },
+    ] }],
+  ["net-midgut-progression", "Progressive midgut disease after octreotide and a qualifying later-line treatment",
+    single("neuroendocrine-treatment-decision", { cancer: "neuroendocrine", netSetting: ["metastatic-progressive"],
+      netPrimary: ["midgut"], netGrade: ["grade-2"], netSstr: ["positive"], netFunctional: ["nonfunctioning"],
+      netPriorOctreotide: ["progressed-on-fixed-dose-octreotide"], netPriorPrrt: ["no-prrt-after-systemic-treatment"],
+      netCabinetPrior: ["qualifying-prior-therapy"] },
+      { pair: ["net-midgut-dotatate", "net-gi-lung-everolimus"], applies: ["net-extrapancreatic-cabozantinib"],
+        excludes: ["net-pancreatic-cabozantinib", "net-first-line-dotatate"] })],
+  ["net-missing-sstr", "Missing receptor imaging leaves first-line radioligand eligibility undetermined",
+    single("neuroendocrine-treatment-decision", { cancer: "neuroendocrine", netSetting: ["metastatic-first-line"],
+      netPrimary: ["pancreas"], netGrade: ["grade-3"], netKi67: ["above-20-through-55"] },
+      { unknown: { "net-first-line-dotatate": ["netSstr"], "net-first-line-high-dose-octreotide": ["netSstr"] },
+        excludes: ["net-lanreotide", "net-octreotide", "net-midgut-dotatate"] })],
+
   ["tnbc-neoadjuvant-backbone", "Do the neoadjuvant TNBC trials compare anthracycline-sparing docetaxel-carboplatin directly against the KEYNOTE-522 backbone?",
     single("tnbc-neoadjuvant-backbone-decision", { cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["II"], phase: ["neoadjuvant"] },
       { pair: ["opt-tnbc-neoadjuvant-anthracycline", "opt-tnbc-neoadjuvant-neopact"], uncertainty: ["opt-tnbc-neoadjuvant-neopact", "no-rct-anthracycline-free-pembrolizumab"] })],

@@ -3,6 +3,7 @@ import type { Situation } from "@/lib/reasoning/situation";
 export const uro: Situation = { cancer: "urothelial" };
 export const bladder: Situation = { cancer: "muscle-invasive-bladder-cancer" };
 export const perioperative: Situation = { ...bladder, phase: ["neoadjuvant"], platinumFitness: ["cisplatin"] };
+export const perioperativeNoCisplatin: Situation = { ...bladder, phase: ["neoadjuvant"], platinumFitness: ["carboplatin-only", "neither"] };
 export const resected: Situation = { ...uro, phase: ["post-neoadjuvant", "adjuvant-after-primary-surgery"] };
 export const afterCystectomy: Situation = { ...resected, ...bladder };
 export const positive: Situation = { ...afterCystectomy, ctdna: ["detected"] };

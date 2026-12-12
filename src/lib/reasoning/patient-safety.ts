@@ -150,7 +150,9 @@ export type SafetyGateId =
   | "plasma-ctdna-negative" | "pdl1-assay"
   // Universal clinical safety gates (Wave 11A).
   | "hepatic-function" | "varices-bleeding" | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "hbv-reactivation"
-  | "transplant-autoimmune" | "drug-interaction-cyp3a4";
+  | "transplant-autoimmune" | "drug-interaction-cyp3a4"
+  // A treatment given before a planned resection, for a patient stated unresectable (Wave 13A).
+  | "preoperative-unresectable";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -366,7 +368,12 @@ const PLASMA_BASIS = "A negative plasma ctDNA result does not exclude an actiona
 const PDL1_BASIS = "The PD-L1 assays (22C3, 28-8, SP142, SP263) and their scoring are not interchangeable at every cut-point, and this graph does not record which assay each trial validated. A result is read against a trial's cut-point only when it comes from that trial's assay or one shown concordant at it.";
 
 /** Every dimension a safety gate reads. */
-export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "specimenSource", "pdl1Assay"])];
+export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "specimenSource", "pdl1Assay", "resectability"])];
+
+/** Resectability values that rule out an operation: locally advanced here means unresectable (situation.ts). */
+const UNRESECTABLE: readonly string[] = ["locally-advanced", "metastatic"];
+
+const PREOPERATIVE_BASIS = "Treatment given before surgery presupposes an operation. The trials behind an option written only for the preoperative (neoadjuvant) phase enrolled people whose disease was judged resectable, so their evidence does not cover a patient whose disease is stated locally advanced and unresectable, or metastatic. Whether disease is resectable is a judgement for the surgical team; this gate acts only on what was stated.";
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What a model reads
@@ -446,6 +453,12 @@ function cached(key: object, parents: ReadonlyMap<string, string> | undefined, c
   return byParents.get(parents) ?? byParents.set(parents, compute()).get(parents)!;
 }
 
+/** Every branch of the option is written only for the preoperative (neoadjuvant) phase. */
+function preoperativeOnly(o: DecisionOption, parents?: ReadonlyMap<string, string>): boolean {
+  const branches = optionSituations(o);
+  return branches.length > 0 && branches.every(b => allIn(normalizeSituation(b, parents).phase, ["neoadjuvant"]));
+}
+
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
 function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>): SafetyAlert[] {
   const out: SafetyAlert[] = [];
@@ -477,6 +490,18 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
         basis: gate.basis,
       });
     }
+  }
+
+  // A preoperative option, for a patient stated unresectable. Only where neither the option nor the model reads
+  // resectability: a model written on it (pancreatic, gastric, stage III NSCLC) decides it on its own branches.
+  const resectability = valuesOf(patient, "resectability");
+  if (open && allIn(resectability, UNRESECTABLE) && !modelReads.has("resectability") && preoperativeOnly(o, parents)) {
+    out.push({
+      option: o.id, gate: "preoperative-unresectable", kind: "contraindication", severity: "contraindicated",
+      dimension: "resectability", values: resectability!, drugs, deferredToModel: false,
+      detail: `${o.id} is given before a planned resection and resectability = ${resectability!.join(" or ")}`,
+      basis: PREOPERATIVE_BASIS,
+    });
   }
 
   // A negative plasma ctDNA result standing in for a tissue test.
@@ -519,12 +544,13 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
 
 /**
  * Dimensions that describe whom a trial enrolled, on which a contraindicated or held option is ineligible in the engine
- * itself, not only on the board. A trial of a checkpoint inhibitor did not enrol a person who cannot receive one, and a
- * trial of an intensive regimen did not enrol a person unfit for it. The reserved safety dimensions (`renalFunction` and
+ * itself, not only on the board. A trial of a checkpoint inhibitor did not enrol a person who cannot receive one, a
+ * trial of an intensive regimen did not enrol a person unfit for it, and a trial of treatment before surgery did not
+ * enrol a person whose disease cannot be removed. The reserved safety dimensions (`renalFunction` and
  * the rest) are not among them: no option is written on them yet, and the browser mirror, which sees no drugs, must give
  * the same eligibility as the engine for them.
  */
-export const ELIGIBILITY_GATE_DIMENSIONS: readonly Dimension[] = ["checkpointEligibility", "treatmentFitness", "performanceStatus"];
+export const ELIGIBILITY_GATE_DIMENSIONS: readonly Dimension[] = ["checkpointEligibility", "treatmentFitness", "performanceStatus", "resectability"];
 
 /** Whether an alert decides eligibility in the engine: an exclusion on an enrolment dimension the model leaves to the gates. */
 export const decidesEligibility = (a: SafetyAlert): boolean =>
@@ -584,15 +610,32 @@ const MSI_HIGH = ["high", "msi-high", "msi-h", "unstable"], MSI_STABLE = ["stabl
 const UNTESTED = ["untested", "not-tested", "failed", "insufficient"];
 
 /**
+ * Assay results that are not results: the test ran and could not classify the tumour. An option written on a definite
+ * value of the dimension cannot be decided by one; an option whose own trial enrolled the indeterminate group (CheckMate
+ * 548 took methylated or indeterminate MGMT) still can.
+ */
+export const INDETERMINATE_ASSAY_VALUES: { readonly [D in Dimension]?: readonly string[] } = {
+  mgmtMethylation: ["indeterminate"],
+};
+
+/**
  * A patient with every stated biomarker result its own measurements cannot carry withdrawn, and why. MMR
  * immunohistochemistry and MSI testing that disagree leave mismatch repair unknown until resolved; a negative plasma
- * driver result with the tissue untested is not a negative result. The options that turn on the withdrawn dimension are
- * then undetermined and name it. Never translated into the opposite result.
+ * driver result with the tissue untested is not a negative result; an indeterminate assay (`INDETERMINATE_ASSAY_VALUES`)
+ * is no result at all. The options that turn on the withdrawn dimension are then undetermined and name it. Never
+ * translated into the opposite result. `branches`, when given, are one option's: an indeterminate value any of them is
+ * written on stays, since that option's evidence speaks for it.
  */
-export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | undefined): { patient: Situation; notes: { dimension: Dimension; detail: string }[] } {
+export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | undefined, branches?: readonly Situation[]): { patient: Situation; notes: { dimension: Dimension; detail: string }[] } {
   const notes: { dimension: Dimension; detail: string }[] = [];
-  if (!atoms) return { patient, notes };
   const out: Record<string, unknown> = { ...patient };
+  for (const [d, values] of Object.entries(INDETERMINATE_ASSAY_VALUES) as [Dimension, readonly string[]][]) {
+    if (!allIn(valuesOf(patient, d), values)) continue;
+    if (branches?.some(b => valuesOf(b, d)?.some(v => values.includes(v)))) continue;
+    delete out[d];
+    notes.push({ dimension: d, detail: `the ${d} assay was ${valuesOf(patient, d)!.join(" or ")}, which is no result: an option written on a definite ${d} value cannot be decided until the test is repeated or another method gives one; it is never read as any definite value` });
+  }
+  if (!atoms) return { patient: notes.length ? out as Situation : patient, notes };
   const ihc = text(atoms, "mmrIhc"), msi = text(atoms, "msi");
   if (ihc && msi && ((MMR_DEFICIENT.includes(ihc) && MSI_STABLE.includes(msi)) || (MMR_PROFICIENT.includes(ihc) && MSI_HIGH.includes(msi)))) {
     delete out.mismatchRepair;

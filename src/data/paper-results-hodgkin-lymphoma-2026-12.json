@@ -1,0 +1,1570 @@
+{
+  "20818855": [
+    {
+      "id": "chl-hd10-cycles",
+      "kind": "landmark-rate",
+      "cohort": "chl-hd10",
+      "population": "Early favourable Hodgkin lymphoma",
+      "endpoint": "Freedom from treatment failure",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The two chemotherapy regimens did not differ significantly with respect to freedom from treatment failure (P=0.39) or overall survival (P=0.61). At 5 years, the rates of freedom from treatment failure were 93.0% (95% confidence interval [CI], 90.5 to 94.8) with the four-cycle ABVD regimen and 91.1% (95% CI, 88.3 to 93.2) with the two-cycle regimen."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Two cycles of ABVD",
+          "percent": 91.1,
+          "confidenceInterval": {
+            "lower": 88.3,
+            "upper": 93.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Four cycles of ABVD",
+          "percent": 93,
+          "confidenceInterval": {
+            "lower": 90.5,
+            "upper": 94.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.39
+      }
+    },
+    {
+      "id": "chl-hd10-os",
+      "kind": "comparison-test",
+      "cohort": "chl-hd10",
+      "population": "Early favourable Hodgkin lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The two chemotherapy regimens did not differ significantly with respect to freedom from treatment failure (P=0.39) or overall survival (P=0.61)."
+      },
+      "groups": [
+        "Two cycles of ABVD",
+        "Four cycles of ABVD"
+      ],
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.61
+      }
+    },
+    {
+      "id": "chl-hd10-dose",
+      "kind": "comparison-test",
+      "cohort": "chl-hd10",
+      "population": "Early favourable Hodgkin lymphoma",
+      "endpoint": "Freedom from treatment failure",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "When the effects of 20-Gy and 30-Gy doses of radiation therapy were compared, there were also no significant differences in freedom from treatment failure (P=1.00)"
+      },
+      "groups": [
+        "20 Gy",
+        "30 Gy"
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 1
+      }
+    },
+    {
+      "id": "chl-hd10-regimens",
+      "kind": "stated-comparison",
+      "cohort": "chl-hd10-extremes",
+      "population": "Early favourable Hodgkin lymphoma",
+      "endpoint": "Freedom from treatment failure",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In patients with early-stage Hodgkin's lymphoma and a favorable prognosis, treatment with two cycles of ABVD followed by 20 Gy of involved-field radiation therapy is as effective as, and less toxic than, four cycles of ABVD followed by 30 Gy of involved-field radiation therapy."
+      },
+      "groups": [
+        {
+          "group": "Two cycles of ABVD and 20 Gy"
+        },
+        {
+          "group": "Four cycles of ABVD and 30 Gy"
+        }
+      ],
+      "direction": "The authors found the shorter, lower-dose regimen as effective."
+    },
+    {
+      "id": "chl-hd10-toxicity",
+      "kind": "stated-comparison",
+      "cohort": "chl-hd10-extremes",
+      "population": "Early favourable Hodgkin lymphoma",
+      "endpoint": "Acute toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In patients with early-stage Hodgkin's lymphoma and a favorable prognosis, treatment with two cycles of ABVD followed by 20 Gy of involved-field radiation therapy is as effective as, and less toxic than, four cycles of ABVD followed by 30 Gy of involved-field radiation therapy."
+      },
+      "groups": [
+        {
+          "group": "Two cycles of ABVD and 20 Gy"
+        },
+        {
+          "group": "Four cycles of ABVD and 30 Gy"
+        }
+      ],
+      "direction": "Less toxicity with the shorter, lower-dose regimen."
+    }
+  ],
+  "31498753": [
+    {
+      "id": "chl-hd16-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-hd16-negative",
+      "population": "Early favourable disease, PET-negative by the trial cutoff after two cycles of ABVD",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Among 628 PET-2-negative, per-protocol-treated patients, 5-year PFS was 93.4% (95% CI, 90.4% to 96.5%) with CMT and 86.1% (95% CI, 81.4% to 90.9%) with ABVD (difference 7.3% [95% CI, 1.6% to 13.0%]; hazard ratio, 1.78 [95% CI, 1.02 to 3.12])."
+      },
+      "analysisSet": "per-protocol",
+      "context": {
+        "text": "Primary objectives were to exclude inferiority of 10% or more in 5-year progression-free survival (PFS) of ABVD alone compared with CMT in a per-protocol analysis among PET-2-negative patients (noninferiority margin for hazard ratio, 3.01)"
+      },
+      "group": "ABVD alone",
+      "referenceGroup": "ABVD and involved-field radiotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 1.78,
+      "confidenceInterval": {
+        "lower": 1.02,
+        "upper": 3.12,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 3.01,
+        "marginScale": "hazard-ratio"
+      }
+    },
+    {
+      "id": "chl-hd16-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-hd16-negative",
+      "population": "Early favourable disease, PET-negative by the trial cutoff after two cycles of ABVD",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Among 628 PET-2-negative, per-protocol-treated patients, 5-year PFS was 93.4% (95% CI, 90.4% to 96.5%) with CMT and 86.1% (95% CI, 81.4% to 90.9%) with ABVD (difference 7.3% [95% CI, 1.6% to 13.0%]; hazard ratio, 1.78 [95% CI, 1.02 to 3.12])."
+      },
+      "analysisSet": "per-protocol",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABVD alone",
+          "percent": 86.1,
+          "confidenceInterval": {
+            "lower": 81.4,
+            "upper": 90.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "ABVD and involved-field radiotherapy",
+          "percent": 93.4,
+          "confidenceInterval": {
+            "lower": 90.4,
+            "upper": 96.5,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "chl-hd16-os",
+      "kind": "landmark-rate",
+      "cohort": "chl-hd16-negative",
+      "population": "Early favourable disease, PET-negative by the trial cutoff after two cycles of ABVD",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Five-year overall survival was 98.1% (95% CI, 96.5% to 99.8%) with CMT and 98.4% (95% CI, 96.5% to 100.0%) with ABVD."
+      },
+      "analysisSet": "per-protocol",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABVD alone",
+          "percent": 98.4,
+          "confidenceInterval": {
+            "lower": 96.5,
+            "upper": 100,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "ABVD and involved-field radiotherapy",
+          "percent": 98.1,
+          "confidenceInterval": {
+            "lower": 96.5,
+            "upper": 99.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 45,
+        "unit": "months"
+      },
+      "context": {
+        "text": "Median follow-up was 45 months."
+      }
+    }
+  ],
+  "28291393": [
+    {
+      "id": "chl-h10-f",
+      "kind": "relative-effect",
+      "cohort": "chl-h10-f",
+      "population": "EORTC favourable early disease with negative interim PET",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-negative patients, 5-year PFS rates in the F group were 99.0% versus 87.1% (HR, 15.8; 95% CI, 3.8 to 66.1) in favor of ABVD + INRT; the U group, 92.1% versus 89.6% (HR, 1.45; 95% CI, 0.8 to 2.5) in favor of ABVD + INRT."
+      },
+      "group": "ABVD alone",
+      "referenceGroup": "ABVD and involved-node radiotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 15.8,
+      "confidenceInterval": {
+        "lower": 3.8,
+        "upper": 66.1,
+        "levelPercent": 95
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "chl-h10-f-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-h10-f",
+      "population": "EORTC favourable early disease with negative interim PET",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-negative patients, 5-year PFS rates in the F group were 99.0% versus 87.1% (HR, 15.8; 95% CI, 3.8 to 66.1) in favor of ABVD + INRT; the U group, 92.1% versus 89.6% (HR, 1.45; 95% CI, 0.8 to 2.5) in favor of ABVD + INRT."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABVD alone",
+          "percent": 87.1
+        },
+        {
+          "group": "ABVD and involved-node radiotherapy",
+          "percent": 99
+        }
+      ]
+    },
+    {
+      "id": "chl-h10-u",
+      "kind": "relative-effect",
+      "cohort": "chl-h10-u",
+      "population": "EORTC unfavourable early disease with negative interim PET",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-negative patients, 5-year PFS rates in the F group were 99.0% versus 87.1% (HR, 15.8; 95% CI, 3.8 to 66.1) in favor of ABVD + INRT; the U group, 92.1% versus 89.6% (HR, 1.45; 95% CI, 0.8 to 2.5) in favor of ABVD + INRT."
+      },
+      "group": "ABVD alone",
+      "referenceGroup": "ABVD and involved-node radiotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "lower": 0.8,
+        "upper": 2.5,
+        "levelPercent": 95
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "chl-h10-u-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-h10-u",
+      "population": "EORTC unfavourable early disease with negative interim PET",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-negative patients, 5-year PFS rates in the F group were 99.0% versus 87.1% (HR, 15.8; 95% CI, 3.8 to 66.1) in favor of ABVD + INRT; the U group, 92.1% versus 89.6% (HR, 1.45; 95% CI, 0.8 to 2.5) in favor of ABVD + INRT."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABVD alone",
+          "percent": 89.6
+        },
+        {
+          "group": "ABVD and involved-node radiotherapy",
+          "percent": 92.1
+        }
+      ]
+    },
+    {
+      "id": "chl-h10-pos",
+      "kind": "relative-effect",
+      "cohort": "chl-h10-pos",
+      "population": "Early disease with positive interim PET across both EORTC risk groups",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-positive patients, 5-year PFS improved from 77.4% for standard ABVD + INRT to 90.6% for intensification to BEACOPPesc + INRT (hazard ratio [HR], 0.42; 95% CI, 0.23 to 0.74; P = .002)."
+      },
+      "group": "Escalated BEACOPP and involved-node radiotherapy",
+      "referenceGroup": "ABVD and involved-node radiotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "lower": 0.23,
+        "upper": 0.74,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "testType": "superiority"
+      }
+    },
+    {
+      "id": "chl-h10-pos-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-h10-pos",
+      "population": "Early disease with positive interim PET across both EORTC risk groups",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "In ePET-positive patients, 5-year PFS improved from 77.4% for standard ABVD + INRT to 90.6% for intensification to BEACOPPesc + INRT (hazard ratio [HR], 0.42; 95% CI, 0.23 to 0.74; P = .002)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Escalated BEACOPP and involved-node radiotherapy",
+          "percent": 90.6
+        },
+        {
+          "group": "ABVD and involved-node radiotherapy",
+          "percent": 77.4
+        }
+      ]
+    }
+  ],
+  "39413375": [
+    {
+      "id": "chl-swog-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-swog-itt",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Owing to the short follow-up time, we repeated the analysis with longer follow-up; with a median follow-up of 2.1 years (range, 0 to 4.2 years), the 2-year progression-free survival was 92% (95% CI, 89 to 94) with N+AVD, as compared with 83% (95% CI, 79 to 86) with BV+AVD (hazard ratio for disease progression or death, 0.45; 95% CI, 0.30 to 0.65)."
+      },
+      "analysisSet": "intention-to-treat",
+      "group": "Nivolumab plus AVD",
+      "referenceGroup": "Brentuximab vedotin plus AVD",
+      "measure": "hazard-ratio",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "lower": 0.3,
+        "upper": 0.65,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Abstract, earlier prespecified efficacy test in the same report",
+        "text": "At the second planned interim analysis, with a median follow-up of 12.1 months, the threshold for efficacy was crossed, indicating that N+AVD significantly improved progression-free survival as compared with BV+AVD (hazard ratio for disease progression or death, 0.48; 99% confidence interval [CI], 0.27 to 0.87; two-sided P = 0.001)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 2.1,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "chl-swog-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-swog-itt",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Owing to the short follow-up time, we repeated the analysis with longer follow-up; with a median follow-up of 2.1 years (range, 0 to 4.2 years), the 2-year progression-free survival was 92% (95% CI, 89 to 94) with N+AVD, as compared with 83% (95% CI, 79 to 86) with BV+AVD (hazard ratio for disease progression or death, 0.45; 95% CI, 0.30 to 0.65)."
+      },
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus AVD",
+          "percent": 92,
+          "confidenceInterval": {
+            "lower": 89,
+            "upper": 94,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 83,
+          "confidenceInterval": {
+            "lower": 79,
+            "upper": 86,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "chl-swog-os",
+      "kind": "landmark-rate",
+      "cohort": "chl-swog-itt",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "At 2.1 years of follow-up, 2-year overall survival was 99% in the N-AVD group and 98% in the BV-AVD group",
+        "location": "Results, overall survival"
+      },
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus AVD",
+          "percent": 99
+        },
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 98
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 2.1,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "chl-swog-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "chl-swog-safety",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Peripheral sensory neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "Peripheral sensory neuropathy of any grade occurred in 139 (29%) patients treated with N-AVD versus 266 (56%) patients treated with BV-AVD",
+        "location": "Results, adverse events"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus AVD",
+          "percent": 29
+        },
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 56
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "chl-swog-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "chl-swog-safety",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Severe neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "232 (48%) patients experienced grade ≥ 3 neutropenia after N-AVD compared to 126 (26%) patients after BV-AVD.",
+        "location": "Results, adverse events"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus AVD",
+          "percent": 48
+        },
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 26
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "chl-swog-stop",
+      "kind": "reported-percentage",
+      "cohort": "chl-swog-itt",
+      "population": "Newly diagnosed stage III or IV classical Hodgkin lymphoma from age twelve",
+      "endpoint": "Early discontinuation of all treatment",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "All treatment was discontinued early in 37 (7.6%) patients treated with N-AVD compared to 58 (12.0%) patients treated with BV-AVD.",
+        "location": "Results, treatment delivery"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus AVD",
+          "percent": 7.6
+        },
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 12
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "modified-intention-to-treat"
+    }
+  ],
+  "38971175": [
+    {
+      "id": "chl-hd21-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-hd21-itt",
+      "population": "Advanced classical Hodgkin lymphoma in adults through age sixty",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 48 months, BrECADD improved progression-free survival with a hazard ratio of 0·66 (0·45-0·97; p=0·035); 4-year progression-free survival estimates were 94·3% (95% CI 92·6-96·1) for BrECADD and 90·9% (88·7-93·1) for eBEACOPP."
+      },
+      "analysisSet": "intention-to-treat",
+      "group": "PET-guided BrECADD",
+      "referenceGroup": "PET-guided escalated BEACOPP",
+      "measure": "hazard-ratio",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.97
+      },
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "testType": "superiority"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 48,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "chl-hd21-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-hd21-itt",
+      "population": "Advanced classical Hodgkin lymphoma in adults through age sixty",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 48 months, BrECADD improved progression-free survival with a hazard ratio of 0·66 (0·45-0·97; p=0·035); 4-year progression-free survival estimates were 94·3% (95% CI 92·6-96·1) for BrECADD and 90·9% (88·7-93·1) for eBEACOPP."
+      },
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "PET-guided BrECADD",
+          "percent": 94.3,
+          "confidenceInterval": {
+            "lower": 92.6,
+            "upper": 96.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "PET-guided escalated BEACOPP",
+          "percent": 90.9,
+          "confidenceInterval": {
+            "lower": 88.7,
+            "upper": 93.1,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "chl-hd21-os",
+      "kind": "landmark-rate",
+      "cohort": "chl-hd21-itt",
+      "population": "Advanced classical Hodgkin lymphoma in adults through age sixty",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "4-year overall survival rates were 98·6% (97·7-99·5) and 98·2% (97·2-99·3), respectively."
+      },
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "PET-guided BrECADD",
+          "percent": 98.6,
+          "confidenceInterval": {
+            "lower": 97.7,
+            "upper": 99.5
+          }
+        },
+        {
+          "group": "PET-guided escalated BEACOPP",
+          "percent": 98.2,
+          "confidenceInterval": {
+            "lower": 97.2,
+            "upper": 99.3
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 48,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At a median follow-up of 48 months"
+      }
+    },
+    {
+      "id": "chl-hd21-morbidity",
+      "kind": "relative-effect",
+      "cohort": "chl-hd21-safety",
+      "population": "Advanced classical Hodgkin lymphoma in adults through age sixty",
+      "endpoint": "Treatment-related morbidity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related morbidity was significantly lower with BrECADD (312 [42%] of 738 patients) than with eBEACOPP (430 [59%] of 732 patients; relative risk 0·72 [95% CI 0·65-0·80]; p<0·0001)."
+      },
+      "group": "PET-guided BrECADD",
+      "referenceGroup": "PET-guided escalated BEACOPP",
+      "measure": "risk-ratio",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.8,
+        "levelPercent": 95
+      },
+      "analysis": "co-primary",
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "chl-hd21-harms",
+      "kind": "reported-percentage",
+      "cohort": "chl-hd21-safety",
+      "population": "Advanced classical Hodgkin lymphoma in adults through age sixty",
+      "endpoint": "Treatment-related morbidity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related morbidity was significantly lower with BrECADD (312 [42%] of 738 patients) than with eBEACOPP (430 [59%] of 732 patients; relative risk 0·72 [95% CI 0·65-0·80]; p<0·0001)."
+      },
+      "groups": [
+        {
+          "group": "PET-guided BrECADD",
+          "percent": 42
+        },
+        {
+          "group": "PET-guided escalated BEACOPP",
+          "percent": 59
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    }
+  ],
+  "29224502": [
+    {
+      "id": "chl-echelon-modified",
+      "kind": "relative-effect",
+      "cohort": "chl-echelon",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Modified progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 24.6 months, 2-year modified progression-free survival rates in the A+AVD and ABVD groups were 82.1% (95% confidence interval [CI], 78.8 to 85.0) and 77.2% (95% CI, 73.7 to 80.4), respectively, a difference of 4.9 percentage points (hazard ratio for an event of progression, death, or modified progression, 0.77; 95% CI, 0.60 to 0.98; P=0.04)."
+      },
+      "group": "Brentuximab vedotin plus AVD",
+      "referenceGroup": "ABVD",
+      "measure": "hazard-ratio",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "endpointDefinition": "the time to progression, death, or noncomplete response and use of subsequent anticancer therapy",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.04
+      }
+    },
+    {
+      "id": "chl-echelon-interim",
+      "kind": "relative-effect",
+      "cohort": "chl-echelon",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "There were 28 deaths with A+AVD and 39 with ABVD (hazard ratio for interim overall survival, 0.73 [95% CI, 0.45 to 1.18]; P=0.20)"
+      },
+      "group": "Brentuximab vedotin plus AVD",
+      "referenceGroup": "ABVD",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 1.18,
+        "levelPercent": 95
+      },
+      "analysis": "interim",
+      "hypothesisTest": {
+        "pValue": 0.2
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 24.6,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At a median follow-up of 24.6 months"
+      }
+    },
+    {
+      "id": "chl-echelon-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "chl-echelon-safety",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Peripheral neuropathy occurred in 67% of patients in the A+AVD group and in 43% of patients in the ABVD group;"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 67
+        },
+        {
+          "group": "ABVD",
+          "percent": 43
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "chl-echelon-fever",
+      "kind": "reported-percentage",
+      "cohort": "chl-echelon-safety",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "Overall, neutropenia was reported in 58% of the patients receiving A+AVD and in 45% of the patients receiving ABVD, and febrile neutropenia was reported in 19% and 8%, respectively.",
+        "location": "Results, safety"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 19
+        },
+        {
+          "group": "ABVD",
+          "percent": 8
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "chl-echelon-severe",
+      "kind": "reported-percentage",
+      "cohort": "chl-echelon-safety",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Severe adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "Table 4. Summary of Adverse Events in the Safety Population.* Events A+AVD(N = 662) ABVD(N = 659) no. (%) Adverse events Any adverse event 653 (99) 646 (98) Grade ≥3 adverse event 549 (83) 434 (66) Serious adverse event 284 (43) 178 (27) Adverse event resulting in drug discontinuation 88 (13) 105 (16)",
+        "location": "Table 4"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 83
+        },
+        {
+          "group": "ABVD",
+          "percent": 66
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "chl-echelon-stop",
+      "kind": "reported-percentage",
+      "cohort": "chl-echelon-safety",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Adverse event leading to drug discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "Table 4. Summary of Adverse Events in the Safety Population.* Events A+AVD(N = 662) ABVD(N = 659) no. (%) Adverse events Any adverse event 653 (99) 646 (98) Grade ≥3 adverse event 549 (83) 434 (66) Serious adverse event 284 (43) 178 (27) Adverse event resulting in drug discontinuation 88 (13) 105 (16)",
+        "location": "Table 4"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 13
+        },
+        {
+          "group": "ABVD",
+          "percent": 16
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    }
+  ],
+  "35830649": [
+    {
+      "id": "chl-echelon-os",
+      "kind": "relative-effect",
+      "cohort": "chl-echelon",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 73.0 months, 39 patients in the A+AVD group and 64 in the ABVD group had died (hazard ratio, 0.59; 95% confidence interval [CI], 0.40 to 0.88; P = 0.009)."
+      },
+      "group": "Brentuximab vedotin plus AVD",
+      "referenceGroup": "ABVD",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "supersedes": "chl-echelon-interim",
+      "hypothesisTest": {
+        "pValue": 0.009
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 73,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "chl-echelon-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-echelon",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The 6-year overall survival estimates were 93.9% (95% CI, 91.6 to 95.5) in the A+AVD group and 89.4% (95% CI, 86.6 to 91.7) in the ABVD group."
+      },
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus AVD",
+          "percent": 93.9,
+          "confidenceInterval": {
+            "lower": 91.6,
+            "upper": 95.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "ABVD",
+          "percent": 89.4,
+          "confidenceInterval": {
+            "lower": 86.6,
+            "upper": 91.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "chl-echelon-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-echelon",
+      "population": "Previously untreated stage III or IV classical Hodgkin lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival was longer with A+AVD than with ABVD (hazard ratio for disease progression or death, 0.68; 95% CI, 0.53 to 0.86)."
+      },
+      "group": "Brentuximab vedotin plus AVD",
+      "referenceGroup": "ABVD",
+      "measure": "hazard-ratio",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.86,
+        "levelPercent": 95
+      }
+    }
+  ],
+  "27332902": [
+    {
+      "id": "chl-rathl-pfs",
+      "kind": "landmark-rate",
+      "cohort": "chl-rathl-negative",
+      "population": "Advanced Hodgkin lymphoma with negative PET after two cycles of ABVD",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "registration",
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 41 months, the 3-year progression-free survival rate and overall survival rate in the ABVD group were 85.7% (95% confidence interval [CI], 82.1 to 88.6) and 97.2% (95% CI, 95.1 to 98.4), respectively; the corresponding rates in the AVD group were 84.4% (95% CI, 80.7 to 87.5) and 97.6% (95% CI, 95.6 to 98.7). The absolute difference in the 3-year progression-free survival rate (ABVD minus AVD) was 1.6 percentage points (95% CI, -3.2 to 5.3)."
+      },
+      "context": {
+        "text": "The primary outcome was the difference in the 3-year progression-free survival rate between randomized groups, a noninferiority comparison to exclude a difference of 5 or more percentage points."
+      },
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Continue ABVD",
+          "percent": 85.7,
+          "confidenceInterval": {
+            "lower": 82.1,
+            "upper": 88.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Omit bleomycin and continue AVD",
+          "percent": 84.4,
+          "confidenceInterval": {
+            "lower": 80.7,
+            "upper": 87.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "difference": {
+        "percentagePoints": 1.6,
+        "confidenceInterval": {
+          "lower": -3.2,
+          "upper": 5.3,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 5,
+        "marginScale": "percentage-points"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 41,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "chl-rathl-os",
+      "kind": "landmark-rate",
+      "cohort": "chl-rathl-negative",
+      "population": "Advanced Hodgkin lymphoma with negative PET after two cycles of ABVD",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "registration",
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 41 months, the 3-year progression-free survival rate and overall survival rate in the ABVD group were 85.7% (95% confidence interval [CI], 82.1 to 88.6) and 97.2% (95% CI, 95.1 to 98.4), respectively; the corresponding rates in the AVD group were 84.4% (95% CI, 80.7 to 87.5) and 97.6% (95% CI, 95.6 to 98.7). The absolute difference in the 3-year progression-free survival rate (ABVD minus AVD) was 1.6 percentage points (95% CI, -3.2 to 5.3)."
+      },
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Continue ABVD",
+          "percent": 97.2,
+          "confidenceInterval": {
+            "lower": 95.1,
+            "upper": 98.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Omit bleomycin and continue AVD",
+          "percent": 97.6,
+          "confidenceInterval": {
+            "lower": 95.6,
+            "upper": 98.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 41,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "chl-rathl-lung",
+      "kind": "reported-percentage",
+      "cohort": "chl-rathl-safety",
+      "population": "Advanced Hodgkin lymphoma with negative PET after two cycles of ABVD",
+      "endpoint": "Pulmonary or upper respiratory events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "text": "Any pulmonary or upper respiratory event† 8 (1) 15 (3) 3 (1) 4 (4) 4 (5)",
+        "location": "Table 3, cycles after the interim scan"
+      },
+      "context": {
+        "text": "Table 3. Grade 3 or 4 Adverse Events among Patients with Negative PET Findings Who Started Their Assigned Treatment.*. Event ABVD, Cycles 1 and 2 (N =1203) ABVD, Cycles 3–6 (N = 468) AVD, Cycles 3–6 (N = 457)"
+      },
+      "groups": [
+        {
+          "group": "Continue ABVD",
+          "percent": 3
+        },
+        {
+          "group": "Omit bleomycin and continue AVD",
+          "percent": 1
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "25796459": [
+    {
+      "id": "chl-aethera-review",
+      "kind": "relative-effect",
+      "cohort": "chl-aethera",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival by independent review was significantly improved in patients in the brentuximab vedotin group compared with those in the placebo group (hazard ratio [HR] 0·57, 95% CI 0·40-0·81; p=0·0013)."
+      },
+      "analysisSet": "intention-to-treat",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Placebo",
+      "measure": "hazard-ratio",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 0.81,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0013
+      }
+    },
+    {
+      "id": "chl-aethera-median",
+      "kind": "median-time-to-event",
+      "cohort": "chl-aethera",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival by independent review was 42·9 months (95% CI 30·4-42·9) for patients in the brentuximab vedotin group compared with 24·1 months (11·5-not estimable) for those in the placebo group."
+      },
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "median": 42.9,
+          "confidenceInterval": {
+            "lower": 30.4,
+            "upper": 42.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 24.1,
+          "confidenceInterval": {
+            "lower": 11.5,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "chl-aethera-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "chl-aethera-safety",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Peripheral sensory neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The most frequent adverse events in the brentuximab vedotin group were peripheral sensory neuropathy (94 [56%] of 167 patients vs 25 [16%] of 160 patients in the placebo group) and neutropenia (58 [35%] vs 19 [12%] patients)."
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 56
+        },
+        {
+          "group": "Placebo",
+          "percent": 16
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "chl-aethera-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "chl-aethera-safety",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The most frequent adverse events in the brentuximab vedotin group were peripheral sensory neuropathy (94 [56%] of 167 patients vs 25 [16%] of 160 patients in the placebo group) and neutropenia (58 [35%] vs 19 [12%] patients)."
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 35
+        },
+        {
+          "group": "Placebo",
+          "percent": 12
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    }
+  ],
+  "30266774": [
+    {
+      "id": "chl-aethera-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-aethera",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Progression-free survival at extended follow-up",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 5-year follow-up, BV continued to provide patients with sustained PFS benefit; 5-year PFS was 59% (95% confidence interval [CI], 51-66) with BV vs 41% (95% CI, 33-49) with placebo (hazard ratio [HR], 0.521; 95% CI, 0.379-0.717)."
+      },
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Placebo",
+      "measure": "hazard-ratio",
+      "estimate": 0.521,
+      "confidenceInterval": {
+        "lower": 0.379,
+        "upper": 0.717,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "chl-aethera-rates",
+      "kind": "landmark-rate",
+      "cohort": "chl-aethera",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 5-year follow-up, BV continued to provide patients with sustained PFS benefit; 5-year PFS was 59% (95% confidence interval [CI], 51-66) with BV vs 41% (95% CI, 33-49) with placebo (hazard ratio [HR], 0.521; 95% CI, 0.379-0.717)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 59,
+          "confidenceInterval": {
+            "lower": 51,
+            "upper": 66,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 41,
+          "confidenceInterval": {
+            "lower": 33,
+            "upper": 49,
+            "levelPercent": 95
+          }
+        }
+      ]
+    }
+  ],
+  "33721562": [
+    {
+      "id": "chl-keynote-pfs",
+      "kind": "relative-effect",
+      "cohort": "chl-keynote",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median time from randomisation to data cutoff of 25·7 months (IQR 23·4-33·0), median progression-free survival was 13·2 months (95% CI 10·9-19·4) for pembrolizumab versus 8·3 months (5·7-8·8) for brentuximab vedotin (hazard ratio 0·65 [95% CI 0·48-0·88]; p=0·0027)."
+      },
+      "analysisSet": "intention-to-treat",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Brentuximab vedotin",
+      "measure": "hazard-ratio",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.48,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "analysis": "interim",
+      "hypothesisTest": {
+        "pValue": 0.0027
+      },
+      "maturity": {
+        "note": "Overall survival was not analysed at this interim analysis."
+      },
+      "context": {
+        "text": "The dual primary endpoints assessed in the intention-to-treat population were progression-free survival as assessed by blinded independent central review, and overall survival (not analysed at this interim analysis)."
+      }
+    },
+    {
+      "id": "chl-keynote-median",
+      "kind": "median-time-to-event",
+      "cohort": "chl-keynote",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median time from randomisation to data cutoff of 25·7 months (IQR 23·4-33·0), median progression-free survival was 13·2 months (95% CI 10·9-19·4) for pembrolizumab versus 8·3 months (5·7-8·8) for brentuximab vedotin (hazard ratio 0·65 [95% CI 0·48-0·88]; p=0·0027)."
+      },
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 13.2,
+          "confidenceInterval": {
+            "lower": 10.9,
+            "upper": 19.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Brentuximab vedotin",
+          "median": 8.3,
+          "confidenceInterval": {
+            "lower": 5.7,
+            "upper": 8.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "interim"
+    },
+    {
+      "id": "chl-keynote-lung",
+      "kind": "reported-percentage",
+      "cohort": "chl-keynote-safety",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Treatment-related pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-5 treatment-related adverse events were pneumonitis (six [4%] of 148 patients in the pembrolizumab group vs one [1%] of 152 patients in the brentuximab vedotin group), neutropenia (three [2%] vs 11 [7%]), decreased neutrophil count (one [1%] vs seven [5%]), and peripheral neuropathy (one [1%] vs five [3%])."
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 4
+        },
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 1
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "chl-keynote-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "chl-keynote-safety",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Treatment-related neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-5 treatment-related adverse events were pneumonitis (six [4%] of 148 patients in the pembrolizumab group vs one [1%] of 152 patients in the brentuximab vedotin group), neutropenia (three [2%] vs 11 [7%]), decreased neutrophil count (one [1%] vs seven [5%]), and peripheral neuropathy (one [1%] vs five [3%])."
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 2
+        },
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 7
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "chl-keynote-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "chl-keynote-safety",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Treatment-related peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-5 treatment-related adverse events were pneumonitis (six [4%] of 148 patients in the pembrolizumab group vs one [1%] of 152 patients in the brentuximab vedotin group), neutropenia (three [2%] vs 11 [7%]), decreased neutrophil count (one [1%] vs seven [5%]), and peripheral neuropathy (one [1%] vs five [3%])."
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 1
+        },
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 3
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "chl-keynote-serious",
+      "kind": "reported-percentage",
+      "cohort": "chl-keynote-safety",
+      "population": "Adults with measurable relapsed or refractory classical Hodgkin lymphoma ineligible for autologous transplant or relapsing after it",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Serious treatment-related adverse events occurred in 24 (16%) of 148 patients receiving pembrolizumab and 16 (11%) of 152 patients receiving brentuximab vedotin."
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 16
+        },
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 11
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety"
+    }
+  ]
+}

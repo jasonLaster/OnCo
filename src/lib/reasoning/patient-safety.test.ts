@@ -3,7 +3,8 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision, evidenceEligibility, optionSituations, type EvaluationContext } from "./decision";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
 import {
-  CHECKPOINT_INHIBITORS, contraindicationAlertsFor, isIntensiveRegimen, optionDrugs, readDimensions, SAFETY_DIMENSIONS, unreadFactsFor,
+  assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, isIntensiveRegimen, optionDrugs, readDimensions, SAFETY_DIMENSIONS,
+  unreadFactsFor,
 } from "./patient-safety";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
@@ -558,6 +559,89 @@ describe("universal clinical safety gates (Wave 11A)", () => {
         const engine = evaluateDecision(g, m, withFacts).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions }));
         expect(engine).toEqual(evaluateDecision(g, m, branch).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions })));
         expect(m.options.map(x => evaluateEligibilityLite(optionSituations(x), withFacts, g.cancerParents))).toEqual(engine);
+      }
+    }
+  }, SLOW_MS);
+});
+
+describe("an indeterminate assay is no result (Wave 13A)", () => {
+  const gbm = "glioblastoma-1l-decision";
+  const older = P({ cancer: "glioblastoma", gbmSetting: ["initial"], gbmAgeGroup: ["65-or-older"], treatmentFitness: ["less-fit"], performanceStatus: ["2"] });
+  const row = (p: Situation, id: string) => evaluateDecision(g, model(gbm), p).find(o => o.id === id)!;
+
+  it("leaves the single-modality options undetermined on MGMT, and names it", () => {
+    const indeterminate = P({ ...older, mgmtMethylation: ["indeterminate"] });
+    for (const id of ["tmz-alone", "rt-alone"]) {
+      const r = row(indeterminate, id);
+      expect([r.eligibility, ...r.missingDimensions], id).toEqual(["undetermined", "mgmtMethylation"]);
+      const issue = validatePlan(g, model(gbm), indeterminate, [id]).issues.find(x => x.kind === "eligibility-undetermined");
+      expect(issue?.detail, id).toMatch(/mgmtMethylation.*no result/);
+    }
+    // A definite result still decides them, each way.
+    expect(row(P({ ...older, mgmtMethylation: ["methylated"] }), "tmz-alone").eligibility).toBe("applies");
+    expect(row(P({ ...older, mgmtMethylation: ["methylated"] }), "rt-alone").eligibility).toBe("ineligible");
+    expect(row(P({ ...older, mgmtMethylation: ["unmethylated"] }), "rt-alone").eligibility).toBe("applies");
+    // The options MGMT does not decide are unchanged.
+    expect(row(indeterminate, "short").eligibility).toBe(row(older, "short").eligibility);
+  });
+
+  it("keeps the value for an option whose own trial enrolled the indeterminate group", () => {
+    const fit = P({ cancer: "glioblastoma", gbmSetting: ["initial"], treatmentFitness: ["fit"], mgmtMethylation: ["indeterminate"] });
+    // CheckMate 548 randomised methylated or indeterminate tumours.
+    expect(row(fit, "omit-nivolumab").eligibility).toBe("applies");
+    expect(row(fit, "lomustine").eligibility).not.toBe("applies");
+  });
+
+  it("is withdrawn without measurements, never rewritten, and only when every stated value is indeterminate", () => {
+    const indeterminate = P({ ...older, mgmtMethylation: ["indeterminate"] });
+    const r = assayResolvedPatient(indeterminate, undefined);
+    expect(r.patient.mgmtMethylation).toBeUndefined();
+    expect(r.notes.map(n => n.dimension)).toEqual(["mgmtMethylation"]);
+    const either = P({ ...older, mgmtMethylation: ["methylated", "indeterminate"] });
+    expect(assayResolvedPatient(either, undefined)).toEqual({ patient: either, notes: [] });
+    expect(assayResolvedPatient(older, undefined)).toEqual({ patient: older, notes: [] });
+  });
+});
+
+describe("treatment before surgery, for a patient stated unresectable (Wave 13A)", () => {
+  const adj = "nsclc-resected-adjuvant-decision";
+  const preoperative = ["opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab", "opt-nsclc-durvalumab"];
+  const neo = P({ cancer: "nsclc", phase: ["neoadjuvant"], lungStage: ["IIIA"], driverAlteration: ["no-egfr-alk"], stagingEdition: ["ajcc-8"] });
+  const rows = (p: Situation) => new Map(evaluateDecision(g, model(adj), p).map(o => [o.id, o]));
+
+  it("rules the perioperative options out on the stated fact, keeping the evidence's own verdict", () => {
+    for (const value of ["locally-advanced", "metastatic"]) {
+      const p = P({ ...neo, resectability: [value] });
+      const ev = rows(p);
+      const b = tumorBoard(g, model(adj), p);
+      for (const id of preoperative) {
+        const r = ev.get(id)!;
+        expect(r.eligibility, `${id} ${value}`).toBe("ineligible");
+        expect(r.criteria.map(c => c.kind)).toContain("contraindication");
+        expect(evidenceEligibility(r)).toBe(rows(neo).get(id)!.eligibility);
+        expectExcluded(b, id, "contraindicated", "resectability");
+      }
+    }
+  });
+
+  it("leaves them as they were when resectable, borderline, open, or several values that include an operation", () => {
+    const base = rows(neo);
+    for (const r of [["resectable"], ["borderline"], ["resectable", "locally-advanced"]]) {
+      const ev = rows(P({ ...neo, resectability: r }));
+      for (const id of preoperative) expect(ev.get(id)!.eligibility, `${id} ${r}`).toBe(base.get(id)!.eligibility);
+    }
+    expect(base.get("opt-nsclc-durvalumab")!.eligibility).toBe("applies");
+  });
+
+  it("never fires on an option given after surgery, or in a model written on resectability", () => {
+    const after = P({ cancer: "nsclc", phase: ["adjuvant-after-primary-surgery"], lungStage: ["II"], stagingEdition: ["ajcc-7"], driverAlteration: ["egfr-sensitizing"], resectability: ["locally-advanced"] });
+    expect(contraindicationAlertsFor(g, model(adj), after).filter(a => a.gate === "preoperative-unresectable")).toEqual([]);
+    for (const m of decisionModels.filter(x => readDimensions(x, g.cancerParents).has("resectability"))) {
+      for (const o of m.options) for (const b of optionSituations(o)) {
+        for (const value of ["locally-advanced", "metastatic"]) {
+          const alerts = contraindicationAlertsFor(g, m, P({ ...b, resectability: [value] }));
+          expect(alerts.filter(a => a.gate === "preoperative-unresectable"), `${m.id}/${o.id}`).toEqual([]);
+        }
       }
     }
   }, SLOW_MS);

@@ -24,6 +24,11 @@ export const karmma: Situation = {
   ...bcmaNaive, priorMyelomaLines: ["two", "three", "four"], myelomaExposure: triple,
   lastRegimenRefractory: ["yes"], performanceStatus: ["0-1"],
 };
+// DREAMM-8 (PMID 38828951, NCT04484623).
+export const dreamm8: Situation = {
+  ...bcmaNaive, priorMyelomaLines: ["one", "two", "three", "four", "five-or-more"],
+  myelomaExposure: ["pi-imid-only", ...triple], performanceStatus: ["0-1", "2"],
+};
 const later: Situation = { ...relapse, myelomaExposure: triple, priorMyelomaLines: ["three", "four", "five-or-more"] };
 export const majestec: Situation = { ...later, priorBcma: ["none"] };
 // NCT04557098 cohort C does not cover another bispecific after a bispecific.

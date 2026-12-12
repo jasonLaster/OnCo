@@ -1,6 +1,7 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
+import { regulatoryClaims } from "./claims-regulatory";
 import { absenceClaims } from "./claims-absence";
 import {
   fitFlt3, fitFlt3Itd, fitFlt3WildType, fitHighRisk, relapsedFlt3, relapsedKmt2a, relapsedNpm1, remissionNoTransplant, unfit, unfitIdh1,
@@ -32,9 +33,27 @@ function claim(arm: keyof typeof arms, situation: Situation, endpoint: Endpoint,
 const imprecise = "The confidence interval includes no difference and allows benefit or harm.";
 const sameAnalysis = "A different expression of the same participants' outcome at the same data cut.";
 const later = (what: string) => `The ${what} report updates this estimate.`;
-const noHazardRatio = "The abstract prints a p value and no hazard ratio or confidence interval.";
+// QUAZAR's medians come from the abstract. The registry reports the hazard ratios separately.
+const quazarRatio = (endpoint: string, text: string): Line => ({
+  direction: "supports", inference: "randomized-comparison",
+  quote: { label: "QUAZAR AML-001, ClinicalTrials.gov results, " + endpoint, url: "https://clinicaltrials.gov/api/v2/studies/NCT01757535",
+    checkedOn: "2026-12-11", text },
+});
 
 export const claims: ClaimInput[] = [
+  {
+    id: "aml-standard-induction", kind: "practice", situation: { ...fitFlt3WildType, amlOrigin: ["de-novo"] },
+    intervention: ["cytarabine-7-3"],
+    statement: "The conventional induction arm in PARADIGM used cytarabine with idarubicin or daunorubicin. The protocol also allowed liposomal treatment for secondary or therapy-related disease.",
+    evidence: [{ direction: "supports", inference: "rate-description", quote: { label: "PARADIGM, conventional induction arm", checkedOn: "2026-12-11",
+      url: "https://clinicaltrials.gov/study/NCT04801797", text: "Induction: cytarabine on days 1-7 and idarubicin (or daunorubicin) on days 1-3 of induction." } }],
+  },
+  {
+    id: "aml-paradigm-limits", kind: "practice", situation: fitFlt3WildType, intervention: arms.paradigm.intervention,
+    statement: "The phase II comparison excluded core binding factor fusions, FLT3 mutations and NPM1 mutations in people younger than 60. It does not settle treatment for those groups.",
+    evidence: [{ direction: "supports", inference: "rate-description", quote: { label: "PARADIGM, eligibility", checkedOn: "2026-12-11",
+      url: "https://pubmed.ncbi.nlm.nih.gov/42685316/", text: "In this multicenter, phase 2 trial, we randomly assigned, in a 1:1 ratio, previously untreated adults with AML who were eligible for induction chemotherapy to receive either azacitidine plus venetoclax or induction chemotherapy. Patients with core binding factor fusions, mutations in the gene encoding FMS-like tyrosine kinase 3 ( FLT3 ), or mutations in the gene encoding nucleophosmin-1 ( NPM1 ; unless the patient was ≥60 years of age) were excluded." } }],
+  },
   // ---- VIALE-A: azacitidine with venetoclax for people ineligible for intensive chemotherapy
   claim("vialeA", unfit, os, "viale-a-os",
     "In people with newly diagnosed AML ineligible for intensive chemotherapy, adding venetoclax to azacitidine prolonged overall survival at 43.2 months of follow-up (median 14.7 versus 9.6 months; hazard ratio 0.58, 95% CI 0.47 to 0.72), and the estimated 24-month survival was 37.5% versus 16.9%.",
@@ -80,13 +99,13 @@ export const claims: ClaimInput[] = [
   // ---- RATIFY: midostaurin with chemotherapy in FLT3-mutated disease
   claim("ratify", fitFlt3, os, "ratify-os",
     "Adding midostaurin to standard chemotherapy prolonged overall survival in newly diagnosed FLT3-mutated AML (hazard ratio for death 0.78; one-sided P = 0.009).",
-    line("ratify-os-hr-2017", { imprecise: noHazardRatio })),
+    line("ratify-os-hr-2017")),
   claim("ratify", fitFlt3, efs, "ratify-efs",
     "Event-free survival was also longer with midostaurin (hazard ratio for event or death 0.78; one-sided P = 0.002).",
-    line("ratify-efs-hr-2017", { imprecise: noHazardRatio }, sameAnalysis)),
+    line("ratify-efs-hr-2017", {}, sameAnalysis)),
   claim("ratify", fitFlt3, os, "ratify-subtypes",
     "The benefit of midostaurin was consistent across all FLT3 subtypes, in the primary analysis and in one that censored transplanted patients.",
-    subgroup("ratify-flt3-subtypes-2017", { subgroup: "The abstract states the finding in words and gives no estimate for any subtype." })),
+    subgroup("ratify-flt3-subtypes-2017")),
   claim("ratify", fitFlt3, ae, "ratify-safety",
     "The rate of severe adverse events was similar with midostaurin and with placebo.",
     line("ratify-severe-ae-2017", {}, undefined, "rate-description")),
@@ -113,11 +132,11 @@ export const claims: ClaimInput[] = [
 
   // ---- QUAZAR AML-001: oral azacitidine maintenance in first remission
   claim("quazar", remissionNoTransplant, os, "quazar-os",
-    "In first remission after intensive chemotherapy, in people who were not candidates for transplantation, oral azacitidine maintenance prolonged median overall survival from randomisation to 24.7 months, against 14.8 months with placebo (P < 0.001).",
-    line("quazar-os-median-2020", { imprecise: noHazardRatio })),
+    "In first remission after intensive chemotherapy, in people who were not candidates for transplantation, oral azacitidine maintenance prolonged median overall survival from randomisation to 24.7 months, against 14.8 months with placebo. The registry reports a hazard ratio of 0.69 (95% confidence interval 0.55 to 0.86).",
+    line("quazar-os-median-2020"), quazarRatio("overall survival", '"paramType":"Hazard Ratio (HR)","paramValue":"0.69","ciPctValue":"95","ciNumSides":"TWO_SIDED","ciLowerLimit":"0.55","ciUpperLimit":"0.86"')),
   claim("quazar", remissionNoTransplant, rfs, "quazar-rfs",
-    "Median relapse-free survival was 10.2 months with oral azacitidine maintenance and 4.8 months with placebo (P < 0.001).",
-    line("quazar-rfs-median-2020", { imprecise: noHazardRatio }, sameAnalysis)),
+    "Median relapse-free survival was 10.2 months with oral azacitidine maintenance and 4.8 months with placebo. The registry reports a hazard ratio of 0.65 (95% confidence interval 0.52 to 0.80).",
+    line("quazar-rfs-median-2020", {}, sameAnalysis), quazarRatio("relapse-free survival", '"paramType":"Hazard Ratio (HR)","paramValue":"0.65","ciPctValue":"95","ciNumSides":"TWO_SIDED","ciLowerLimit":"0.52","ciUpperLimit":"0.80"')),
   claim("quazar", remissionNoTransplant, ae, "quazar-safety",
     "Grade 3 or 4 neutropenia occurred in 41% with oral azacitidine maintenance and 24% with placebo.",
     line("quazar-neutropenia-2020", {}, undefined, "rate-description")),
@@ -182,4 +201,5 @@ export const claims: ClaimInput[] = [
     line("paradigm-infection-2026", {}, undefined, "rate-description"), line("paradigm-hemorrhage-2026", {}, sameAnalysis, "rate-description")),
 
   ...absenceClaims,
+  ...regulatoryClaims,
 ];

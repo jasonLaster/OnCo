@@ -6,7 +6,7 @@ import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import {
   DIMENSION_NAMES, NUMERIC_DIMENSIONS, SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
-  type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation,
+  type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
 } from "./situation";
 
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
@@ -311,6 +311,43 @@ export function landmarkOf(r: PaperResult | undefined): string | undefined {
 type Clinical = Extract<PaperResult, { endpoint: string }>;
 const clinical = (r: PaperResult | undefined): Clinical | undefined => (r && "endpoint" in r ? r as Clinical : undefined);
 
+function computeStanding(g: ArgumentGraph, claimId: string) {
+  const claim = g.claims.get(claimId)!;
+  const own = [...g.doubts(claim).map(d => d.status), ...g.defeatersOn(claimId).map(d => d.status)];
+  const inherited = g.premisesOf(claimId).flatMap(p => [...g.doubts(g.claims.get(p)!).map(d => d.status), ...g.defeatersOn(p).map(d => d.status)]);
+  const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
+  return {
+    lines: claim.evidence.length,
+    supports: claim.evidence.filter(l => l.direction === "supports").length,
+    disputes: claim.evidence.filter(l => l.direction === "disputes").length,
+    byInference: Object.fromEntries(INFERENCES.map(i => [i, claim.evidence.filter(l => l.inference === i).length]).filter(([, n]) => n)),
+    independentCohorts: g.independentCohorts(claim),
+    own: count(own),
+    inherited: count(inherited),
+    assumption: claim.assumption !== undefined,
+  };
+}
+
+/** A claim's standing (`ArgumentGraph.standing`). */
+/**
+ * `situationGaps` for one claim situation, one result population and one cancer hierarchy, computed once. It is a pure
+ * function of those three objects, and corpus data is never edited in place (an edit is a new object), so the answer is
+ * keyed by their identity: a mutated copy of the graph that keeps a claim's situation and a result's binding reuses it.
+ * Callers read the gaps and never change them.
+ */
+const situationGapMemo = new WeakMap<ReadonlyMap<string, string>, WeakMap<object, WeakMap<object, DimensionGap[]>>>();
+function memoSituationGaps(claim: Situation, result: SituationOrUnion, parents: ReadonlyMap<string, string>): DimensionGap[] {
+  let byClaim = situationGapMemo.get(parents);
+  if (!byClaim) situationGapMemo.set(parents, (byClaim = new WeakMap()));
+  let byResult = byClaim.get(claim);
+  if (!byResult) byClaim.set(claim, (byResult = new WeakMap()));
+  let gaps = byResult.get(result);
+  if (!gaps) byResult.set(result, (gaps = situationGaps(claim, result, parents)));
+  return gaps;
+}
+
+export type ClaimStanding = ReturnType<typeof computeStanding>;
+
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
   readonly claims = new Map<string, Claim>();
@@ -418,7 +455,7 @@ export class ArgumentGraph {
     const r = clinical(this.results.get(line.result)?.result as PaperResult);
     if (!b || !r) return [];
     const gaps: LineGap[] = [];
-    for (const g of situationGaps(claim.situation, b.population, this.cancerParents)) {
+    for (const g of memoSituationGaps(claim.situation, b.population, this.cancerParents)) {
       if (g.kind === "narrower") {
         if (line.direction !== "supports" || this.narrowerCovered(claim, g)) continue;
         gaps.push({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}; no other supporting line measures ${fmt(missingValues(g))}`, population: g, advisory: true });
@@ -472,8 +509,35 @@ export class ArgumentGraph {
     return claimValues.every(v => seen.has(v));
   }
 
-  /** Doubts the program finds for one claim, from its lines' results. */
+  /**
+   * What the graph derives from its data, computed once per claim: doubts, standing and independent cohorts. The data
+   * is fixed once the graph is built (an edit is a new graph), but its defeaters may grow and its cancer hierarchy may be
+   * set, and each of those clears the store. Doubts are keyed by the claim object, so a caller's edited copy of a claim
+   * is computed afresh.
+   */
+  private derived?: {
+    defeaters: number;
+    parents: ReadonlyMap<string, string>;
+    doubts: WeakMap<Claim, Doubt[]>;
+    cohorts: WeakMap<Claim, number>;
+    standing: Map<string, ClaimStanding>;
+  };
+
+  private derivedStore() {
+    const d = this.derived;
+    if (d && d.defeaters === this.defeaters.length && d.parents === this.cancerParents) return d;
+    return (this.derived = { defeaters: this.defeaters.length, parents: this.cancerParents, doubts: new WeakMap(), cohorts: new WeakMap(), standing: new Map() });
+  }
+
+  /** Doubts the program finds for one claim, from its lines' results. A new array on every call; the doubts are shared. */
   doubts(claim: Claim): Doubt[] {
+    const store = this.derivedStore();
+    let out = store.doubts.get(claim);
+    if (!out) store.doubts.set(claim, (out = this.computeDoubts(claim)));
+    return [...out];
+  }
+
+  private computeDoubts(claim: Claim): Doubt[] {
     const out: Doubt[] = [];
     const add = (key: string, kind: Doubt["kind"], line: EvidenceLine, statement: string, acknowledged: boolean, advisory?: true) =>
       out.push({ key: `${claim.id}/${line.result ?? "quote"}/${key}`, kind, on: { claim: claim.id, result: line.result }, statement, status: acknowledged ? "residual" : "open", ...(advisory ? { advisory } : {}) });
@@ -836,6 +900,13 @@ export class ArgumentGraph {
 
   /** Count connected components of the supporting lines that share participants. */
   independentCohorts(claim: Claim): number {
+    const store = this.derivedStore();
+    let n = store.cohorts.get(claim);
+    if (n === undefined) store.cohorts.set(claim, (n = this.countIndependentCohorts(claim)));
+    return n;
+  }
+
+  private countIndependentCohorts(claim: Claim): number {
     const supporting = claim.evidence.filter(l => l.direction === "supports" && l.result);
     const seen = new Set<number>();
     let independentCohorts = 0;
@@ -860,21 +931,11 @@ export class ArgumentGraph {
    * A claim's standing: its lines by inference, how many independent cohorts support it, and its doubts by status,
    * its own and those it inherits from premises.
    */
-  standing(claimId: string) {
-    const claim = this.claims.get(claimId)!;
-    const own = [...this.doubts(claim).map(d => d.status), ...this.defeatersOn(claimId).map(d => d.status)];
-    const inherited = this.premisesOf(claimId).flatMap(p => [...this.doubts(this.claims.get(p)!).map(d => d.status), ...this.defeatersOn(p).map(d => d.status)]);
-    const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
-    return {
-      lines: claim.evidence.length,
-      supports: claim.evidence.filter(l => l.direction === "supports").length,
-      disputes: claim.evidence.filter(l => l.direction === "disputes").length,
-      byInference: Object.fromEntries(INFERENCES.map(i => [i, claim.evidence.filter(l => l.inference === i).length]).filter(([, n]) => n)),
-      independentCohorts: this.independentCohorts(claim),
-      own: count(own),
-      inherited: count(inherited),
-      assumption: claim.assumption !== undefined,
-    };
+  standing(claimId: string): ClaimStanding {
+    const store = this.derivedStore();
+    let out = store.standing.get(claimId);
+    if (!out) store.standing.set(claimId, (out = computeStanding(this, claimId)));
+    return out;
   }
 
   /**

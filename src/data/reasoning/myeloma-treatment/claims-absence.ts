@@ -1,6 +1,6 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { cep, isa } from "./bindings";
-import { bcmaNaive, cohortC, ineligible } from "./situations";
+import { cep, cilta, isa } from "./bindings";
+import { bcmaNaive, cohortC, ineligible, myeloma } from "./situations";
 
 const on = "2026-12-11";
 function pubmed(terms: string, found: number, reading: string) {
@@ -37,6 +37,18 @@ export const absenceClaims: ClaimInput[] = [
         "No indexed randomised report matched this CAR-T and bispecific search."),
       registry(randomized("(ciltacabtagene OR idecabtagene OR cilta-cel OR ide-cel) AND (teclistamab OR elranatamab OR linvoseltamab)"), 1,
         "NCT06577025 studies sequences in newly diagnosed disease. Both arms include cilta-cel."),
+    ],
+  },
+  {
+    id: "mm-no-first-line-cilta-result", kind: "absence", situation: { ...myeloma, myelomaSetting: ["newly-diagnosed"] },
+    intervention: cilta,
+    statement: "The searches found no reported randomised result for cilta-cel as part of the first treatment of multiple myeloma.",
+    searches: [
+      pubmed('(ciltacabtagene[tiab] OR cilta-cel[tiab]) AND "newly diagnosed"[tiab]', 0,
+        "No indexed randomised report matched."),
+      registry({ "query.intr": "ciltacabtagene autoleucel", "query.term": "newly diagnosed", "filter.advanced": "AREA[DesignAllocation]RANDOMIZED" }, 3,
+        "CARTITUDE-5 (NCT04923893, no transplant planned first) and CARTITUDE-6 (NCT05257083, against transplant) are active, no longer recruiting, with no results posted. NCT06577025 compares sequences in which cilta-cel is one component.",
+        ["NCT04923893", "NCT05257083"]),
     ],
   },
   {

@@ -1,0 +1,1781 @@
+{
+  "25014687": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-clarinet-pfs",
+      "cohort": "net-clarinet",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised CLARINET population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Lanreotide, as compared with placebo, was associated with significantly prolonged progression-free survival (median not reached vs. median of 18.0 months, P<0.001 by the stratified log-rank test; hazard ratio for progression or death, 0.47; 95% confidence interval [CI], 0.30 to 0.73)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "group": "Lanreotide",
+      "referenceGroup": "Placebo",
+      "estimate": 0.47,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.73
+      },
+      "reader": "central",
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-clarinet-median",
+      "cohort": "net-clarinet",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised CLARINET population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Lanreotide, as compared with placebo, was associated with significantly prolonged progression-free survival (median not reached vs. median of 18.0 months, P<0.001 by the stratified log-rank test; hazard ratio for progression or death, 0.47; 95% confidence interval [CI], 0.30 to 0.73)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lanreotide",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo",
+          "median": 18.0
+        }
+      ],
+      "reader": "central",
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "kind": "landmark-rate",
+      "id": "net-clarinet-landmark",
+      "cohort": "net-clarinet",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised CLARINET population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The estimated rates of progression-free survival at 24 months were 65.1% (95% CI, 54.0 to 74.1) in the lanreotide group and 33.0% (95% CI, 23.0 to 43.3) in the placebo group."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lanreotide",
+          "percent": 65.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.0,
+            "upper": 74.1
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 33.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.0,
+            "upper": 43.3
+          }
+        }
+      ],
+      "reader": "central",
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-clarinet-diarrhoea",
+      "cohort": "net-clarinet",
+      "endpoint": "Treatment-related diarrhoea",
+      "population": "Randomised CLARINET population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse event was diarrhea (in 26% of the patients in the lanreotide group and 9% of those in the placebo group)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lanreotide",
+          "percent": 26
+        },
+        {
+          "group": "Placebo",
+          "percent": 9
+        }
+      ]
+    }
+  ],
+  "19704057": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-promid-ttp",
+      "cohort": "net-promid",
+      "endpoint": "Time to tumour progression",
+      "population": "Randomised PROMID population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median time to tumor progression in the octreotide LAR and placebo groups was 14.3 and 6 months, respectively (hazard ratio [HR] = 0.34; 95% CI, 0.20 to 0.59; P = .000072)."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "primary",
+      "group": "Octreotide LAR",
+      "referenceGroup": "Placebo",
+      "estimate": 0.34,
+      "hypothesisTest": {
+        "pValue": 7.2e-05,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 0.59
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-promid-median",
+      "cohort": "net-promid",
+      "endpoint": "Time to tumour progression",
+      "population": "Randomised PROMID population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median time to tumor progression in the octreotide LAR and placebo groups was 14.3 and 6 months, respectively (hazard ratio [HR] = 0.34; 95% CI, 0.20 to 0.59; P = .000072)."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "primary",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Octreotide LAR",
+          "median": 14.3
+        },
+        {
+          "group": "Placebo",
+          "median": 6
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-promid-os-initial",
+      "cohort": "net-promid",
+      "endpoint": "Overall survival",
+      "population": "Randomised PROMID population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The HR for overall survival was 0.81 (95% CI, 0.30 to 2.18)."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "group": "Octreotide LAR",
+      "referenceGroup": "Placebo",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 2.18
+      }
+    }
+  ],
+  "26731483": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-promid-os",
+      "cohort": "net-promid",
+      "endpoint": "Overall survival",
+      "population": "Randomised PROMID population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival (84.7 and 83.7 months) was only slightly different in patients assigned to octreotide and placebo [HR = 0.83 (95% CI: 0.47-1.46); p = 0.51]."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "net-promid-os-initial",
+      "group": "Octreotide LAR",
+      "referenceGroup": "Placebo",
+      "estimate": 0.83,
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.46
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-promid-os-median",
+      "cohort": "net-promid",
+      "endpoint": "Overall survival",
+      "population": "Randomised PROMID population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival (84.7 and 83.7 months) was only slightly different in patients assigned to octreotide and placebo [HR = 0.83 (95% CI: 0.47-1.46); p = 0.51]."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Octreotide LAR",
+          "median": 84.7
+        },
+        {
+          "group": "Placebo",
+          "median": 83.7
+        }
+      ]
+    }
+  ],
+  "38851203": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-netter2-pfs",
+      "cohort": "net-netter2",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised NETTER-2 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 8·5 months (95% CI 7·7-13·8) in the control group and 22·8 months (19·4-not estimated) in the 177Lu-Dotatate group (stratified hazard ratio 0·276 [0·182-0·418]; p<0·0001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": true
+      },
+      "reader": "central",
+      "group": "Lutetium-177 dotatate plus octreotide LAR",
+      "referenceGroup": "High-dose octreotide LAR",
+      "estimate": 0.276,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "testType": "superiority"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.182,
+        "upper": 0.418
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-netter2-median",
+      "cohort": "net-netter2",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised NETTER-2 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 8·5 months (95% CI 7·7-13·8) in the control group and 22·8 months (19·4-not estimated) in the 177Lu-Dotatate group (stratified hazard ratio 0·276 [0·182-0·418]; p<0·0001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "median": 22.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.4,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "median": 8.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.7,
+            "upper": 13.8
+          }
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-netter2-ae",
+      "cohort": "net-netter2-safety",
+      "endpoint": "Adverse events of any grade",
+      "population": "Randomised NETTER-2 population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "During the treatment period, adverse events (of any grade) occurred in 136 (93%) of 147 treated patients in the 177Lu-Dotatate group and 69 (95%) of 73 treated patients in the control group."
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "percent": 93,
+          "numerator": 136,
+          "denominator": 147
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "percent": 95,
+          "numerator": 69,
+          "denominator": 73
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-netter2-high-grade",
+      "cohort": "net-netter2-safety",
+      "endpoint": "High-grade adverse events",
+      "population": "NETTER-2 treated safety population",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "numerator": 52,
+          "percent": 35
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "numerator": 20,
+          "percent": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, safety",
+        "url": "https://serfaradiofarmacia.com/wp-content/uploads/2024/06/NETTER-2.pdf",
+        "text": "Adverse events of grade 3 or worse were observed in 52 (35%) patients in the ¹⁷⁷Lu-Dotatate group and 20 (27%) in the control group"
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-netter2-os",
+      "cohort": "net-netter2",
+      "endpoint": "Overall survival",
+      "population": "NETTER-2 randomised population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "median": "not-reached"
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "median": "not-reached"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, overall survival",
+        "url": "https://serfaradiofarmacia.com/wp-content/uploads/2024/06/NETTER-2.pdf",
+        "text": "Median overall survival was not reached for either treatment group"
+      }
+    }
+  ],
+  "28076709": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-netter1-pfs",
+      "cohort": "net-netter1-primary",
+      "endpoint": "Progression-free survival",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The median progression-free survival had not yet been reached in the 177Lu-Dotatate group and was 8.4 months (95% CI, 5.8 to 9.1) in the control group (hazard ratio for disease progression or death with 177Lu-Dotatate vs. control, 0.21; 95% CI, 0.13 to 0.33; P<0.001), which represented a 79% lower risk of disease progression or death in the 177Lu-Dotatate group than in the control group (Fig. 1A).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5895095/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "group": "Lutetium-177 dotatate plus octreotide LAR",
+      "referenceGroup": "High-dose octreotide LAR",
+      "estimate": 0.21,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.33
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-netter1-median",
+      "cohort": "net-netter1-primary",
+      "endpoint": "Progression-free survival",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The median progression-free survival had not yet been reached in the 177Lu-Dotatate group and was 8.4 months (95% CI, 5.8 to 9.1) in the control group (hazard ratio for disease progression or death with 177Lu-Dotatate vs. control, 0.21; 95% CI, 0.13 to 0.33; P<0.001), which represented a 79% lower risk of disease progression or death in the 177Lu-Dotatate group than in the control group (Fig. 1A).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5895095/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "median": "not-reached"
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "median": 8.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 9.1
+          }
+        }
+      ]
+    },
+    {
+      "kind": "landmark-rate",
+      "id": "net-netter1-landmark",
+      "cohort": "net-netter1-primary",
+      "endpoint": "Progression-free survival",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "At the data-cutoff date for the primary analysis, the estimated rate of progression-free survival at month 20 was 65.2% (95% confidence interval [CI], 50.0 to 76.8) in the 177Lu-Dotatate group and 10.8% (95% CI, 3.5 to 23.0) in the control group."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "landmark": {
+        "value": 20,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "percent": 65.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.0,
+            "upper": 76.8
+          }
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "percent": 10.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 23.0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-netter1-os-initial",
+      "cohort": "net-netter1-primary",
+      "endpoint": "Overall survival",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "A total of 14 deaths in the 177Lu-Dotatate group and 26 deaths in the control group were observed, which represented an estimated risk of death that was 60% lower in the 177Lu-Dotatate group than in the control group (hazard ratio for death with 177Lu-Dotatate group vs. control, 0.40; P = 0.004) (Fig. 1B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5895095/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "group": "Lutetium-177 dotatate plus octreotide LAR",
+      "referenceGroup": "High-dose octreotide LAR",
+      "estimate": 0.4,
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "prespecifiedAlpha": 8.5e-05
+      },
+      "context": {
+        "text": "The O'Brien–Fleming threshold for significance at the first interim analysis was 0.000085."
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-netter1-response",
+      "cohort": "net-netter1-response",
+      "endpoint": "Objective response",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The response rate was 18% in the 177Lu-Dotatate group versus 3% in the control group (P<0.001)."
+      },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "assessment": "After treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "percent": 18
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "percent": 3
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-netter1-lymphopenia",
+      "cohort": "net-netter1-safety",
+      "endpoint": "Lymphopenia",
+      "population": "NETTER-1 primary analysis population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Lymphopenia | 20 (18) | 10 (9) | 2 (2) | 0 | <0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5895095/",
+        "location": "Table 4"
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 4, column headers",
+        "text": "Any Grade Grade 3 or 4 Any Grade Grade 3 or 4 Any Grade"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "percent": 9
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "percent": 0
+        }
+      ]
+    }
+  ],
+  "34793718": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-netter1-os",
+      "cohort": "net-netter1",
+      "endpoint": "Overall survival",
+      "population": "NETTER-1 final analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The secondary endpoint of overall survival was not met: median overall survival was 48·0 months (95% CI 37·4-55·2) in the 177Lu-Dotatate group and 36·3 months (25·9-51·7) in the control group (HR 0·84 [95% CI 0·60-1·17]; two-sided p=0·30)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "net-netter1-os-initial",
+      "group": "Lutetium-177 dotatate plus octreotide LAR",
+      "referenceGroup": "High-dose octreotide LAR",
+      "estimate": 0.84,
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.17
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-netter1-os-median",
+      "cohort": "net-netter1",
+      "endpoint": "Overall survival",
+      "population": "NETTER-1 final analysis population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The secondary endpoint of overall survival was not met: median overall survival was 48·0 months (95% CI 37·4-55·2) in the 177Lu-Dotatate group and 36·3 months (25·9-51·7) in the control group (HR 0·84 [95% CI 0·60-1·17]; two-sided p=0·30)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "median": 48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 37.4,
+            "upper": 55.2
+          }
+        },
+        {
+          "group": "High-dose octreotide LAR",
+          "median": 36.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.9,
+            "upper": 51.7
+          }
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-netter1-mds",
+      "cohort": "net-netter1-long-term-safety",
+      "endpoint": "Myelodysplastic syndrome",
+      "population": "NETTER-1 final analysis population",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Two (2%) of 111 patients given 177Lu-Dotatate developed myelodysplastic syndrome, one of whom died 33 months after randomisation (this person was the only the only reported 177Lu-Dotatate treatment-related death)."
+      },
+      "analysisSet": "safety",
+      "assessment": "Long-term follow-up",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate plus octreotide LAR",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 111
+        }
+      ]
+    }
+  ],
+  "21306238": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-radiant3-pfs",
+      "cohort": "net-radiant3",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was 11.0 months with everolimus as compared with 4.6 months with placebo (hazard ratio for disease progression or death from any cause with everolimus, 0.35; 95% confidence interval [CI], 0.27 to 0.45; P<0.001), representing a 65% reduction in the estimated risk of progression or death."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "estimate": 0.35,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.45
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-radiant3-median",
+      "cohort": "net-radiant3",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was 11.0 months with everolimus as compared with 4.6 months with placebo (hazard ratio for disease progression or death from any cause with everolimus, 0.35; 95% confidence interval [CI], 0.27 to 0.45; P<0.001), representing a 65% reduction in the estimated risk of progression or death."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "median": 11
+        },
+        {
+          "group": "Placebo",
+          "median": 4.6
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-radiant3-stomatitis",
+      "cohort": "net-radiant3-safety",
+      "endpoint": "Stomatitis",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Stomatitis* | 131 (64) | 14 (7) | 34 (17) | 0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208619/",
+        "location": "Table 3"
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 3, column headers",
+        "text": "All Grades Grade 3 or 4 All Grades Grade 3 or 4"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 7
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-radiant3-pneumonitis",
+      "cohort": "net-radiant3-safety",
+      "endpoint": "Pneumonitis",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Pneumonitis‡ | 35 (17) | 5 (2) | 0 | 0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208619/",
+        "location": "Table 3"
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 3, column headers",
+        "text": "All Grades Grade 3 or 4 All Grades Grade 3 or 4"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 2
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-radiant3-discontinuation",
+      "cohort": "net-radiant3-safety",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Adverse events related to the study drug led to discontinuation of treatment in the case of 13% of the patients receiving everolimus (with pneumonitis, fatigue, and interstitial lung disease cited as the most common reasons) and 2% of the patients in the placebo group (as a result of cardiac failure, diarrhea, confusion and depressed level of consciousness, and elevated alanine aminotransferase concentrations).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208619/"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 13
+        },
+        {
+          "group": "Placebo",
+          "percent": 2
+        }
+      ]
+    }
+  ],
+  "27621394": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-radiant3-os",
+      "cohort": "net-radiant3",
+      "endpoint": "Overall survival",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 44.0 months (95% CI, 35.6 to 51.8 months) for those randomly assigned to everolimus and 37.7 months (95% CI, 29.1 to 45.8 months) for those randomly assigned to placebo (hazard ratio, 0.94; 95% CI, 0.73 to 1.20; P = .30)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "estimate": 0.94,
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.2
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-radiant3-os-median",
+      "cohort": "net-radiant3",
+      "endpoint": "Overall survival",
+      "population": "Randomised RADIANT-3 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 44.0 months (95% CI, 35.6 to 51.8 months) for those randomly assigned to everolimus and 37.7 months (95% CI, 29.1 to 45.8 months) for those randomly assigned to placebo (hazard ratio, 0.94; 95% CI, 0.73 to 1.20; P = .30)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "median": 44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35.6,
+            "upper": 51.8
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 37.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.1,
+            "upper": 45.8
+          }
+        }
+      ]
+    }
+  ],
+  "26703889": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-radiant4-pfs",
+      "cohort": "net-radiant4",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised RADIANT-4 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Everolimus was associated with a 52% reduction in the estimated risk of progression or death (hazard ratio [HR] 0·48 [95% CI 0·35-0·67], p<0·00001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "estimate": 0.48,
+      "hypothesisTest": {
+        "pValue": 1e-05,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.67
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-radiant4-median",
+      "cohort": "net-radiant4",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised RADIANT-4 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 11·0 months (95% CI 9·2-13·3) in the everolimus group and 3·9 months (3·6-7·4) in the placebo group."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.2,
+            "upper": 13.3
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 3.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.6,
+            "upper": 7.4
+          }
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-radiant4-os-interim",
+      "cohort": "net-radiant4",
+      "endpoint": "Overall survival",
+      "population": "Randomised RADIANT-4 population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Although not statistically significant, the results of the first pre-planned interim overall survival analysis indicated that everolimus might be associated with a reduction in the risk of death (HR 0·64 [95% CI 0·40-1·05], one-sided p=0·037, whereas the boundary for statistical significance was 0·0002)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "estimate": 0.64,
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.0002,
+        "sidedness": "one-sided"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 1.05
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-radiant4-stomatitis",
+      "cohort": "net-radiant4-safety",
+      "endpoint": "Drug-related stomatitis",
+      "population": "Randomised RADIANT-4 population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 drug-related adverse events were infrequent and included stomatitis (in 18 [9%] of 202 patients in the everolimus group vs 0 of 98 in the placebo group), diarrhoea (15 [7%] vs 2 [2%]), infections (14 [7%] vs 0), anaemia (8 [4%] vs 1 [1%]), fatigue (7 [3%] vs 1 [1%]), and hyperglycaemia (7 [3%] vs 0)."
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 9,
+          "numerator": 18,
+          "denominator": 202
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 98
+        }
+      ]
+    }
+  ],
+  "39282913": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-cabinet-ep-pfs",
+      "cohort": "net-cabinet-ep",
+      "endpoint": "Progression-free survival",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "In the cohort of 203 patients with extrapancreatic neuroendocrine tumors, the median progression-free survival with cabozantinib was 8.4 months, as compared with 3.9 months with placebo (stratified hazard ratio for progression or death, 0.38; 95% confidence interval [CI], 0.25 to 0.59; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.38,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.59
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-cabinet-ep-median",
+      "cohort": "net-cabinet-ep",
+      "endpoint": "Progression-free survival",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "In the cohort of 203 patients with extrapancreatic neuroendocrine tumors, the median progression-free survival with cabozantinib was 8.4 months, as compared with 3.9 months with placebo (stratified hazard ratio for progression or death, 0.38; 95% confidence interval [CI], 0.25 to 0.59; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "median": 8.4
+        },
+        {
+          "group": "Placebo",
+          "median": 3.9
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-cabinet-ep-os",
+      "cohort": "net-cabinet-ep",
+      "endpoint": "Overall survival",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Median overall survival was 21.9 months with cabozantinib versus 19.7 months with placebo (HR= 0.86; 95% CI: 0.56–1.31; Figure 1B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival was immature at the publication cutoff."
+      },
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.31
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-cabinet-ep-os-median",
+      "cohort": "net-cabinet-ep",
+      "endpoint": "Overall survival",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Median overall survival was 21.9 months with cabozantinib versus 19.7 months with placebo (HR= 0.86; 95% CI: 0.56–1.31; Figure 1B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival was immature at the publication cutoff."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "median": 21.9
+        },
+        {
+          "group": "Placebo",
+          "median": 19.7
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-cabinet-ep-high-grade",
+      "cohort": "net-cabinet-ep-safety",
+      "endpoint": "High-grade treatment-related adverse events",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The incidence of adverse events (any grade) attributed to study treatment was 98% with cabozantinib and 82% with placebo, with incidence of grade 3 or higher adverse events of 62% with cabozantinib and 27% with placebo (Table 3A).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "percent": 62
+        },
+        {
+          "group": "Placebo",
+          "percent": 27
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-cabinet-ep-discontinue",
+      "cohort": "net-cabinet-ep-safety",
+      "endpoint": "Discontinuation due to adverse events",
+      "population": "CABINET extrapancreatic cohort",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The rate of treatment discontinuation due to adverse events was 31% (n = 34) and 15% (n = 9) in the cabozantinib and placebo groups, respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "percent": 31
+        },
+        {
+          "group": "Placebo",
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-cabinet-p-pfs",
+      "cohort": "net-cabinet-p",
+      "endpoint": "Progression-free survival",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "In the cohort of 95 patients with pancreatic neuroendocrine tumors, the median progression-free survival with cabozantinib was 13.8 months, as compared with 4.4 months with placebo (stratified hazard ratio, 0.23; 95% CI, 0.12 to 0.42; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.23,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 0.42
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-cabinet-p-median",
+      "cohort": "net-cabinet-p",
+      "endpoint": "Progression-free survival",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "In the cohort of 95 patients with pancreatic neuroendocrine tumors, the median progression-free survival with cabozantinib was 13.8 months, as compared with 4.4 months with placebo (stratified hazard ratio, 0.23; 95% CI, 0.12 to 0.42; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "median": 13.8
+        },
+        {
+          "group": "Placebo",
+          "median": 4.4
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-cabinet-p-os",
+      "cohort": "net-cabinet-p",
+      "endpoint": "Overall survival",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Median overall survival was 40 months with cabozantinib versus 31.1 months with placebo (HR= 0.95; 95% CI: 0.45 to 2.00; Figure 2B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival was immature at the publication cutoff."
+      },
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 2.0
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-cabinet-p-os-median",
+      "cohort": "net-cabinet-p",
+      "endpoint": "Overall survival",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Median overall survival was 40 months with cabozantinib versus 31.1 months with placebo (HR= 0.95; 95% CI: 0.45 to 2.00; Figure 2B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival was immature at the publication cutoff."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "median": 40
+        },
+        {
+          "group": "Placebo",
+          "median": 31.1
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-cabinet-p-high-grade",
+      "cohort": "net-cabinet-p-safety",
+      "endpoint": "High-grade treatment-related adverse events",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The incidence of adverse events (any grade) attributed to study treatment was 98% with cabozantinib and 84% with placebo, with incidence of grade 3–4 treatment-related adverse events of 65% with cabozantinib and 23% with placebo (Table 3B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "percent": 65
+        },
+        {
+          "group": "Placebo",
+          "percent": 23
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-cabinet-p-discontinue",
+      "cohort": "net-cabinet-p-safety",
+      "endpoint": "Discontinuation due to adverse events",
+      "population": "CABINET pancreatic cohort",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The rate of treatment discontinuation due to adverse events was 20% (n = 10) and 0% in the cabozantinib and placebo groups, respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11821447/"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "percent": 20
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ]
+    }
+  ],
+  "21306237": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-sun-investigator-pfs",
+      "cohort": "net-sun",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 11.4 months in the sunitinib group as compared with 5.5 months in the placebo group (hazard ratio for progression or death, 0.42; 95% confidence interval [CI], 0.26 to 0.66; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.42,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.66
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-sun-investigator-median",
+      "cohort": "net-sun",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 11.4 months in the sunitinib group as compared with 5.5 months in the placebo group (hazard ratio for progression or death, 0.42; 95% confidence interval [CI], 0.26 to 0.66; P<0.001)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "median": 11.4
+        },
+        {
+          "group": "Placebo",
+          "median": 5.5
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-sun-os-initial",
+      "cohort": "net-sun",
+      "endpoint": "Overall survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "At the data cutoff point, 9 deaths were reported in the sunitinib group (10%) versus 21 deaths in the placebo group (25%) (hazard ratio for death, 0.41; 95% CI, 0.19 to 0.89; P=0.02)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.41,
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.89
+      }
+    }
+  ],
+  "27836885": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-sun-central-pfs",
+      "cohort": "net-sun",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "By BICR, median (95% confidence interval [CI]) PFS was 12.6 (11.1-20.6) months for sunitinib and 5.8 (3.8-7.2) months for placebo (HR, 0.32; 95% CI 0.18-0.55; P = 0.000015)."
+      },
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "analysis": "post-hoc",
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.32,
+      "hypothesisTest": {
+        "pValue": 1.5e-05,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 0.55
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-sun-central-median",
+      "cohort": "net-sun",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "By BICR, median (95% confidence interval [CI]) PFS was 12.6 (11.1-20.6) months for sunitinib and 5.8 (3.8-7.2) months for placebo (HR, 0.32; 95% CI 0.18-0.55; P = 0.000015)."
+      },
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "analysis": "post-hoc",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "median": 12.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.1,
+            "upper": 20.6
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.8,
+            "upper": 7.2
+          }
+        }
+      ]
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-sun-os",
+      "cohort": "net-sun",
+      "endpoint": "Overall survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Five years after study closure, median (95% CI) OS was 38.6 (25.6-56.4) months for sunitinib and 29.1 (16.4-36.8) months for placebo (HR, 0.73; 95% CI 0.50-1.06; P = 0.094), with 69% of placebo patients having crossed over to sunitinib."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "net-sun-os-initial",
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.094,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 1.06
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-sun-os-median",
+      "cohort": "net-sun",
+      "endpoint": "Overall survival",
+      "population": "Randomised sunitinib trial population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Five years after study closure, median (95% CI) OS was 38.6 (25.6-56.4) months for sunitinib and 29.1 (16.4-36.8) months for placebo (HR, 0.73; 95% CI 0.50-1.06; P = 0.094), with 69% of placebo patients having crossed over to sunitinib."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "median": 38.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.6,
+            "upper": 56.4
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 29.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.4,
+            "upper": 36.8
+          }
+        }
+      ]
+    }
+  ],
+  "42392118": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "net-compete-pfs",
+      "cohort": "net-compete",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised COMPETE population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was significantly longer with [177Lu]Lu-edotreotide versus everolimus (23·9 months [95% CI 18·7-30·0] vs 14·1 months [9·2-20·9]; stratified hazard ratio 0·67 [95% CI 0·48-0·95]; p=0·022)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "group": "Lutetium-177 edotreotide",
+      "referenceGroup": "Everolimus",
+      "estimate": 0.67,
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "testType": "superiority"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.95
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "id": "net-compete-median",
+      "cohort": "net-compete",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised COMPETE population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was significantly longer with [177Lu]Lu-edotreotide versus everolimus (23·9 months [95% CI 18·7-30·0] vs 14·1 months [9·2-20·9]; stratified hazard ratio 0·67 [95% CI 0·48-0·95]; p=0·022)."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lutetium-177 edotreotide",
+          "median": 23.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.7,
+            "upper": 30.0
+          }
+        },
+        {
+          "group": "Everolimus",
+          "median": 14.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.2,
+            "upper": 20.9
+          }
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-compete-high-grade",
+      "cohort": "net-compete-safety",
+      "endpoint": "Treatment-related adverse events",
+      "population": "Randomised COMPETE population",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events occurred in 178 (82%) of 217 patients in the [177Lu]Lu-edotreotide group and 96 (97%) of 99 patients in the everolimus group. 40 (18%) patients in the [177Lu]Lu-edotreotide group and 40 (40%) in the everolimus group had at least one treatment-related grade 3-4 adverse event."
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 edotreotide",
+          "percent": 18,
+          "numerator": 40,
+          "denominator": 217
+        },
+        {
+          "group": "Everolimus",
+          "percent": 40,
+          "numerator": 40,
+          "denominator": 99
+        }
+      ]
+    }
+  ],
+  "42225102": [
+    {
+      "kind": "landmark-rate",
+      "id": "net-oclurandom-dotatate-pfs",
+      "cohort": "net-oclurandom",
+      "endpoint": "Progression-free survival",
+      "population": "Randomised OCLURANDOM population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Progression-free survival rate at 12 months was 33 (80·5% [90% CI 67·5-89·9]) of 41 patients in the [177Lu]Lu-dota-tate group versus 18 (41·9% [29·1-55·5]) of 43 patients in the sunitinib group."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate",
+          "percent": 80.5,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 67.5,
+            "upper": 89.9
+          },
+          "n": 41
+        }
+      ]
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "net-oclurandom-dotatate-high-grade",
+      "cohort": "net-oclurandom-safety",
+      "endpoint": "High-grade adverse events",
+      "population": "Randomised OCLURANDOM population",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 adverse events occurred in 18 (44%) of 41 patients in the [177Lu]Lu-dota-tate group and 31 (72%) of 43 patients in the sunitinib group."
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 dotatate",
+          "percent": 44,
+          "numerator": 18,
+          "denominator": 41
+        }
+      ]
+    }
+  ]
+}

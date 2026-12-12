@@ -6,7 +6,7 @@ import { graph } from "@/lib/graph";
 import { matchReasoningForQuestion, type ReasoningAskIndex, type ReasoningCard, type ReasoningClaim } from "@/lib/ask-reasoning";
 import { buildReasoningAskIndex, type ReasoningCorpus } from "@/lib/reasoning/ask-reasoning-build";
 import { routeFor } from "@/lib/kinds";
-import { AskReasoningCard } from "./AskReasoningCard";
+import { AskReasoningCard, reasoningLineageHref } from "./AskReasoningCard";
 
 /**
  * The drawer at the foot of Ask's structured evidence card that lists `otherPopulations`: claims of the same trials
@@ -125,9 +125,49 @@ describe("AskReasoningCard: evidence in other patient groups", () => {
   });
 });
 
+describe("AskReasoningCard: the proof-trace link to /reasoning/", () => {
+  const LINK = "Inspect the full evidence lineage and proof in the reasoning workbench";
+  const anchor = (html: string) => {
+    const at = html.indexOf(LINK);
+    expect(at, "link text").toBeGreaterThan(-1);
+    return html.slice(html.lastIndexOf("<a ", at), html.indexOf("</a>", at) + 4);
+  };
+  const hrefOf = (a: string) => a.match(/href="([^"]+)"/)![1].replace(/&amp;/g, "&");
+
+  it("renders once, above the claims, opening the claim search filtered to the cancer and medicine asked about", () => {
+    const html = render(withOthers);
+    expect(html.split(LINK)).toHaveLength(2);
+    expect(html.indexOf(LINK)).toBeLessThan(html.indexOf(primary.statement));
+    const href = hrefOf(anchor(html));
+    expect(href).toBe("/reasoning/?tab=claims&cancer=rcc&q=nivolumab");
+    expect(href).toBe(reasoningLineageHref(withOthers));
+    // The drawer is still the last thing in the card.
+    expect(html.trimEnd().endsWith("</details></section>")).toBe(true);
+  });
+
+  it("opens the decision a comparison comes from, and leaves out a filter it cannot name safely", () => {
+    const comparison = { modelId: "rcc-first-line-decision", relation: "head-to-head", drugsA: ["nivolumab"], drugsB: ["sunitinib"], labelA: "A", labelB: "B" } as unknown as NonNullable<ReasoningCard["comparison"]>;
+    expect(reasoningLineageHref({ ...base, comparison })).toBe("/reasoning/?decision=rcc-first-line-decision");
+    expect(reasoningLineageHref({ ...base, matched: { drugs: ["nivolumab", "ipilimumab"], trials: [], cancers: ["rcc", "melanoma"] } })).toBe("/reasoning/?tab=claims");
+    expect(reasoningLineageHref({ ...base, matched: { ...base.matched, cancers: ["RCC <script>"] } })).toBe("/reasoning/?tab=claims&q=nivolumab");
+  });
+
+  it("prints no internal claim, defeater or option id, in its text or its address", () => {
+    const html = render(withOthers);
+    const a = anchor(html);
+    for (const id of [primary.id, favourable.id, regrowth.id, "fixture-defeater-subgroup"]) expect(a, id).not.toContain(id);
+    const text = a.replace(/<[^>]+>/g, "");
+    expect(text).toBe(LINK);
+    expect(text).not.toMatch(/[a-z]+-[a-z0-9]+-[a-z0-9]+/);
+    expect(a).not.toMatch(/claim=|slice=/);
+  });
+});
+
 describe("AskReasoningCard: the drawer on a real question", () => {
   let index: ReasoningAskIndex;
-  beforeAll(() => { index = buildReasoningAskIndex(argumentGraph(), decisionModels, graph() as unknown as ReasoningCorpus); });
+  // Building the index over the whole graph takes longer than vitest's 10-second hook default even on an idle machine;
+  // the hook gets the same allowance as the test that reads it.
+  beforeAll(() => { index = buildReasoningAskIndex(argumentGraph(), decisionModels, graph() as unknown as ReasoningCorpus); }, 120_000);
 
   it("sets favourable-risk CheckMate 214 aside under the drawer for a question the intermediate or poor-risk result answers", () => {
     const card = matchReasoningForQuestion("How did nivolumab plus ipilimumab compare with sunitinib in CheckMate 214?", [], index, {});
@@ -142,5 +182,9 @@ describe("AskReasoningCard: the drawer on a real question", () => {
     for (const c of [...card!.claims, ...card!.otherPopulations!]) expect(html, c.id).not.toContain(c.id);
     for (const p of set!.headPmids.slice(0, 4)) expect(d).toContain(`https://pubmed.ncbi.nlm.nih.gov/${p}/`);
     for (const t of set!.trials) expect(d).toContain(`href="${routeFor({ kind: "trial", id: t })}"`);
+    // The proof-trace link names no claim it carries, and opens /reasoning/ on the decision or the claim search.
+    const href = reasoningLineageHref(card!);
+    expect(href).toMatch(/^\/reasoning\/\?(decision=[a-z0-9-]+|tab=claims(&.*)?)$/);
+    for (const c of [...card!.claims, ...card!.otherPopulations!]) expect(href, c.id).not.toContain(c.id);
   }, 120_000);
 });

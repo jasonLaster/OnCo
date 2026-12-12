@@ -126,7 +126,8 @@ describe("regressions on the original differential witnesses", () => {
         expect(ids[0]).not.toBe("gone");
       }
     }
-    expect(report(t.id).mismatches.map(m => [m.cardId, m.missingDimensions])).toEqual([["reached-10", ["polypGrowth"]]]);
+    // 'reached-10' is conditional on the growth the tool cannot ask, so the adapter does not count it as definitive.
+    expect(report(t.id).mismatches).toEqual([]);
   });
 
   it("discusses omission when radiation is unavailable and explicitly excludes a positive biopsy", () => {
@@ -182,7 +183,8 @@ describe("regressions on the original differential witnesses", () => {
       if (a.fitness !== "fit") expect(ids).not.toContain("borderline-chemo-first");
       if (a.fitness === "not-fit") expect(ids).not.toContain("after-surgery-chemo");
     }
-    expect(report(t.id).mismatches).toMatchObject([{ kind: "omitted-eligible", optionId: "panc-met-nab", trigger: { fitness: ["fit"], stage: ["metastatic"] } }]);
+    // The fit metastatic card names gemcitabine with nab-paclitaxel beside FOLFIRINOX, and the adapter maps it to both.
+    expect(report(t.id).mismatches).toEqual([]);
   });
 });
 

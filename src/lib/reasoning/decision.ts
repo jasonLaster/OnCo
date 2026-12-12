@@ -301,15 +301,16 @@ export function evidenceEligibility(ev: Pick<OptionEvaluation, "eligibility"> & 
  *
  * Patient safety decides too (patient-safety.ts). A stated result the context's measurements contradict or cannot carry
  * is withdrawn first (`assayResolvedPatient`: discordant MMR immunohistochemistry and MSI, a negative plasma test with
- * tissue untested), so an option that turns on it is undetermined and names it. And `safetyCriteria` adds what rules an
- * option out for this patient whatever its evidence: a checkpoint inhibitor for a person stated ineligible for one, an
+ * tissue untested, an indeterminate assay), so an option that turns on it is undetermined and names it. And
+ * `safetyCriteria` adds what rules an option out for this patient whatever its evidence: a checkpoint inhibitor for a person stated ineligible for one, an
  * intensive regimen for a person stated unfit, cisplatin for a person whose measured organ function meets the consensus
  * definition of cisplatin ineligibility.
  */
 export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, rawPatient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
-  const patient = assayResolvedPatient(rawPatient, context.atoms).patient;
   return model.options.map(opt => {
     const branches = optionSituations(opt);
+    // Per option: an indeterminate assay stays for an option whose own trial enrolled the indeterminate group.
+    const patient = assayResolvedPatient(rawPatient, context.atoms, branches).patient;
     const situational = eligibilityOf(patient, branches, graph.cancerParents);
     const criteria = [...optionCriteria(opt, context), ...safetyCriteria(model, opt, patient, context, graph.cancerParents)];
     const eligibility = worst([situational.eligibility, ...criteria.map(c => c.eligibility)]);

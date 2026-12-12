@@ -5,6 +5,7 @@ function cohort(id: string, trial: string, n: number, description: string, paren
 }
 
 export const cohorts: Cohort[] = [
+  { id: "sclc-auperin", n: 987, description: "Individual participant data from seven trials in complete remission, across stages." },
   cohort("adriatic-all", "adriatic", 730, "All three randomised ADRIATIC arms"),
   cohort("adriatic", "adriatic", 530, "ADRIATIC durvalumab and placebo arms in the first interim report", "adriatic-all"),
   cohort("adriatic-safety", "adriatic", 527, "ADRIATIC durvalumab and placebo recipients included in the safety analysis", "adriatic"),

@@ -9,8 +9,26 @@ const registry = "https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20
 
 // The searches cover all three drugs, but each question concerns just one drug and radiation.
 // A statement naming two drugs would also be read as a question about combining those drugs.
+const europa = "EUROPA[tiab] AND breast[tiab] AND radiotherapy[tiab] AND endocrine[tiab]";
+const omission = new URLSearchParams({
+  "query.cond": "breast cancer", "query.intr": "radiotherapy AND endocrine therapy", "query.term": "omission OR exclusive AND (elderly OR older)",
+  "filter.advanced": "AREA[DesignAllocation]RANDOMIZED", countTotal: "true", pageSize: "100",
+}).toString();
+const tumourControl: ClaimInput = {
+  id: "brt-no-europa-recurrence-result", kind: "absence",
+  situation: { ...POSTOP, receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], ageBand: ["70-or-older"], breastProcedure: ["conservation"] },
+  statement: "These searches found no reported tumour recurrence result from EUROPA, which randomised older people to radiotherapy alone or endocrine therapy alone after breast-conserving surgery. Its published interim result concerns quality of life.",
+  searches: [
+    { registry: "pubmed", on, query: europa, url: "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(europa), found: 2,
+      reading: "PMID 39675376 is the EUROPA interim quality-of-life report. The other record is a population cohort, not EUROPA." },
+    { registry: "clinicaltrials.gov", on, query: decodeURIComponent(omission.replaceAll("+", " ")),
+      url: "https://clinicaltrials.gov/api/v2/studies?" + omission, found: 5, ongoingTrials: ["NCT04134598"],
+      reading: "EUROPA (NCT04134598) is active, no longer recruiting, with no results posted on the registry." },
+  ],
+};
+
 const drugs = ["pembrolizumab", "capecitabine", "olaparib"] as const;
-export const absenceClaims: ClaimInput[] = drugs.map(drug => ({
+export const absenceClaims: ClaimInput[] = [tumourControl, ...drugs.map((drug): ClaimInput => ({
   id: `brt-no-randomized-timing-${drug}`, kind: "absence", situation: POSTOP,
   intervention: [drug], comparator: [drug], regimen: "Concurrent versus sequential with adjuvant breast radiotherapy",
   statement: `These searches found no randomized comparison of concurrent versus sequential ${drug} with adjuvant breast radiotherapy.`,
@@ -23,4 +41,4 @@ export const absenceClaims: ClaimInput[] = drugs.map(drug => ({
       url: registry + "&query.intr=" + encodeURIComponent(interventions) + "&filter.advanced=AREA%5BDesignAllocation%5DRANDOMIZED", found: 22,
       reading: "Without timing keywords, NCT03598257 compares radiation with or without olaparib for inflammatory breast cancer. The pembrolizumab trials include preoperative radiation and postoperative treatment versus observation. No relevant randomized timing comparison was identified." },
   ],
-}));
+}))];

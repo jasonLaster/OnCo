@@ -56,6 +56,16 @@ export const defeaters: Defeater[] = [
     basis: { result: "sclc-dellphi304-os" },
   },
   {
+    id: "sclc-basket-us-withdrawal", kind: "undercutting", status: "residual", target: { claim: "sclc-basket-response" },
+    statement: "The historical response rate does not establish current US approval for single-agent treatment after progression on platinum.",
+    basis: { claim: "sclc-us-relapse-withdrawn" },
+  },
+  {
+    id: "sclc-basket-atlantis-context", kind: "undercutting", status: "residual", target: { claim: "sclc-basket-response" },
+    statement: "ATLANTIS tested lurbinectedin with doxorubicin. It cannot answer the survival question for the single agent.",
+    basis: { claim: "sclc-atlantis-os" },
+  },
+  {
     id: "sclc-basket-no-control", kind: "undercutting", status: "residual", target: { claim: "sclc-basket-response" },
     statement: "Tumour responses in a single-arm cohort cannot establish a survival benefit over another treatment.",
     basis: { result: "sclc-basket-response" },

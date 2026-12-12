@@ -57,6 +57,9 @@ const dimensions = [
   "sclcTreatmentPoint", "sclcPriorLines",
   "folateReceptorAlpha", "ovarianHer2", "priorParpInhibitor", "priorBevacizumab",
   "flSetting", "flRituximab", "flPriorChemoimmunotherapy", "mclLine", "mclFrontlineGroup", "mclPriorTargeted",
+  "chlSetting", "chlAge", "chlPetAfterAbvd", "chlPriorCheckpoint", "chlPriorBv",
+  "thyroidHistology", "thyroidSurgery", "dtcPathT", "dtcNodes", "raiRefractory", "thyroidPriorTki", "mtcRetStatus", "thyroidDiseaseCourse",
+  "netSetting", "netPrimary", "netGrade", "netKi67", "netSstr", "netFunctional", "netPriorOctreotide", "netCabinetPrior", "netPriorPrrt",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

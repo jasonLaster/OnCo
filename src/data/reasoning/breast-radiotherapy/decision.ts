@@ -65,7 +65,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "omit-rt", label: "Discuss omission only after clear-margin conservation for very low-risk ER-positive disease",
-      appliesTo: OMIT,
+      appliesTo: OMIT, uncertainties: ["brt-no-europa-recurrence-result"],
       argumentsFor: [{ claim: "bsurg-omit", summary: "Confirm all NICE criteria, including age and planned endocrine therapy." },
         { claim: "brt-prime-os", summary: "Ten-year survival was similar in PRIME II." },
         { claim: "brt-lumina", summary: "LUMINA provides a single-arm estimate only for its biomarker-selected population." }],

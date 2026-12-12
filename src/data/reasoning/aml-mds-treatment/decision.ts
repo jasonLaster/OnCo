@@ -5,11 +5,11 @@ import { aml, fitFlt3, fitFlt3Itd, fitFlt3WildType, fitHighRisk, relapsedFlt3, r
 const reason = (claim: string, summary: string) => ({ claim: "aml-" + claim, summary });
 const alternatives = (self: string, ...group: string[]) => group.filter(id => id !== self);
 const unfitGroup = ["aml-venetoclax-azacitidine-unfit", "aml-ivosidenib-azacitidine", "aml-venetoclax-low-dose-cytarabine"];
-const fitGroup = ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy", "aml-liposomal-chemotherapy", "aml-venetoclax-azacitidine-fit"];
+const fitGroup = ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy", "aml-liposomal-chemotherapy", "aml-intensive-induction", "aml-venetoclax-azacitidine-fit"];
 const relapsedGroup = ["aml-gilteritinib", "aml-revumenib-kmt2a", "aml-revumenib-npm1"];
 
 // A trial match here shows which evidence applies to a person's situation. It does not determine approval or suitability.
-// No trial in this model studied high-risk myelodysplastic syndrome as its own population; the corpus gap is recorded in the slice notes.
+// See mds.ts for separate higher-risk survival and lower-risk transfusion outcomes.
 export const decisions: DecisionModelInput[] = [{
   id: "aml-mds-treatment-decision",
   title: "Targeted therapy and chemotherapy in acute myeloid leukaemia",
@@ -85,6 +85,15 @@ export const decisions: DecisionModelInput[] = [{
       conflictsWith: alternatives("aml-liposomal-chemotherapy", ...fitGroup),
     },
     {
+      id: "aml-intensive-induction", label: "Standard intensive induction with cytarabine and an anthracycline (7+3)",
+      appliesTo: { ...fitFlt3WildType, amlOrigin: ["de-novo"] }, intervention: ["cytarabine-7-3"],
+      argumentsFor: [reason("standard-induction", "This was the conventional induction option for newly diagnosed de novo disease in PARADIGM.")],
+      argumentsAgainst: [reason("paradigm-efs", "In the selected trial population, event-free survival favoured venetoclax with azacitidine."),
+        reason("paradigm-safety", "Severe infection and bleeding were more common in the induction arm.")],
+      uncertainties: ["aml-no-phase-iii-venetoclax-azacitidine-vs-induction"],
+      conflictsWith: alternatives("aml-intensive-induction", ...fitGroup),
+    },
+    {
       id: "aml-venetoclax-azacitidine-fit", label: "Venetoclax with azacitidine instead of induction chemotherapy in fit adults without FLT3 mutation",
       appliesTo: fitFlt3WildType, intervention: arms.paradigm.intervention,
       argumentsFor: [
@@ -92,6 +101,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("paradigm-safety", "Less severe infection and haemorrhage than induction chemotherapy."),
       ],
       uncertainties: ["aml-no-phase-iii-venetoclax-azacitidine-vs-induction"],
+      argumentsAgainst: [reason("paradigm-limits", "This phase II trial excluded core binding factor fusions and younger people with NPM1 mutations. Its main outcome was event-free survival.")],
       conflictsWith: alternatives("aml-venetoclax-azacitidine-fit", ...fitGroup),
     },
 
@@ -119,6 +129,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("admiral-efs", "Event-free survival did not clearly differ from salvage chemotherapy."),
         reason("admiral-safety", "Febrile neutropenia was the most common severe adverse event."),
       ],
+      uncertainties: ["aml-no-gilteritinib-vs-revumenib"],
       conflictsWith: alternatives("aml-gilteritinib", ...relapsedGroup),
     },
     {
@@ -133,6 +144,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: relapsedNpm1, intervention: arms.revumenib.intervention,
       argumentsFor: [reason("augment-npm1", "A remission rate with a median duration that was short, in a single group with no comparator.")],
       argumentsAgainst: [reason("augment-npm1-safety", "Treatment-related adverse events led some patients to stop.")],
+      uncertainties: ["aml-no-gilteritinib-vs-revumenib"],
       conflictsWith: alternatives("aml-revumenib-npm1", ...relapsedGroup),
     },
   ],

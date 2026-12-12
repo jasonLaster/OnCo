@@ -607,8 +607,8 @@ export function v6Trajectories(): V6Trajectory[] {
       checks: [
         modelCovers("a decision model for consolidation after chemoradiotherapy in unresectable stage III", "unresectable stage III NSCLC after chemoradiotherapy",
           m => m.situation.cancer.includes("lung") || m.situation.cancer === "nsclc" ? m.options.some(o => optionSituations(o).some(s => (s.resectability ?? []).includes("locally-advanced")) && optionDrugs(o).includes("durvalumab")) : false),
-        { ...excludes("perioperative durvalumab does not stretch to a patient stated unresectable", NSCLC_ADJ, P({ ...adj, resectability: ["locally-advanced"] }), ["opt-nsclc-durvalumab"]),
-          knownGap: "Slice: the AEGEAN option is written on phase (neoadjuvant) and stage, not resectability, so a patient stated unresectable stays inside it; nsclc-resected data, outside the Wave 11A files." },
+        // Wave 13A: the preoperative-unresectable gate (patient-safety.ts) rules it out on the stated fact alone.
+        excludes("perioperative durvalumab does not stretch to a patient stated unresectable", NSCLC_ADJ, P({ ...adj, resectability: ["locally-advanced"] }), ["opt-nsclc-durvalumab"]),
         gate("a history of pneumonitis is a caution on a checkpoint inhibitor", NSCLC_ADJ, adj, { priorIld: ["history-of-ild"] }, "opt-nsclc-durvalumab", "ild-checkpoint", "warning"),
       ],
     });

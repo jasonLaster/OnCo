@@ -386,14 +386,19 @@ describe("probe 10: the regulatory chain", () => {
     expect(swap([...rest, { ...base, effectiveDate: "2027-01-01" }, prior]).some(p => p.includes("after it was read"))).toBe(true);
   });
 
-  it("replays 2026-09-24 against 2026-12-11: the four DailyMed labels revised in that window, and nothing else", () => {
+  it("replays 2026-09-24 against 2026-12-11: label revisions and the post-platinum withdrawal", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
-    const revised = ["fda-keytruda-label-2026-10-16", "fda-jemperli-label-2026-10-19", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13"];
+    const revised = [
+      "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
+      "fda-avastin-label-2026-10-06", "fda-keytruda-label-2026-10-16", "fda-jemperli-label-2026-10-19",
+      "fda-lumakras-label-2026-11-03", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18",
+    ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
-    expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-10-16", to: "active-label" });
+    expect(replay.transitions[1]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
+    expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[1] ? "withdrawn" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -402,6 +407,8 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
+      "nice-ta1065-2025-05-28:published:certain", "nice-ta1079-2025-07-23:published:certain", "nice-ta1091-2025-08-20:published:certain",
+      "nice-ta1099-2025-10-01:published:certain", "fda-tibsovo-label-2025-12-22:published:certain",
       "fda-imbruvica-label-2025-10-21:published:certain", "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;

@@ -4,6 +4,7 @@ import { cohorts } from "./cohorts";
 import { decisions } from "./decision";
 import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
+import { mdsClaims } from "./mds";
 
-// Planning model only. No existing decision-tool card consumes this slice.
-export const amlMdsTreatment = { bindings, claims, cohorts, decisions, defeaters, inputs, consumers: [] };
+// The compiled questions concern AML. Keep the MDS evidence on its own cancer populations.
+export const amlMdsTreatment = { bindings, claims: [...claims, ...mdsClaims], cohorts, decisions, defeaters, inputs, consumers: [] };

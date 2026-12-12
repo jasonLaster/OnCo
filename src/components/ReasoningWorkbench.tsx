@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import type { LineageRequest } from "./LineageDrawer";
 // Types only: the builder loads the argument graph, which must never reach the browser (src/lib/client-bundle.test.ts).
 import type {
-  ApiArgument, ApiClaim, ApiClaims, ApiDecision, ApiDowngrade, ApiIndex, ApiOpenQuestion, ApiOption, ApiRegulatoryEvent, ApiSupersessionChain, ApiTier, ApiTimeline,
+  ApiArgument, ApiClaim, ApiClaims, ApiDecision, ApiDowngrade, ApiIndex, ApiOpenQuestion, ApiOption, ApiProof, ApiRegulatoryEvent, ApiSupersessionChain, ApiTier, ApiTimeline,
 } from "@/lib/reasoning/api-export";
 // Both of these import nothing: the eligibility mirror and the label dictionary are safe in the browser.
 import { evaluateEligibilityLite, OTHER_VALUE, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
@@ -433,10 +433,18 @@ function ClaimRow({ c, trace }: { c: ApiClaim; trace: Trace }) {
   );
 }
 
-function ClaimSearch({ trace }: { trace: Trace }) {
+/** Filters a link can set: /reasoning/?tab=claims&cancer=<id>&q=<words> opens the claim search with them, loaded. */
+type ClaimPreset = { q?: string; cancer?: string };
+
+function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) {
   const [state, load] = useJson<ApiClaims>();
-  const [q, setQ] = useState("");
-  const [cancer, setCancer] = useState("");
+  const [q, setQ] = useState(preset?.q ?? "");
+  const [cancer, setCancer] = useState(preset?.cancer ?? "");
+  // A link that set filters wants the results, not a button: load once on arrival.
+  useEffect(() => {
+    if (preset && !state.data && !state.loading) void load("claims.json");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [tier, setTier] = useState("");
   const [open, setOpen] = useState("");
   // How many rows are shown, for the current filters: changing a filter starts again at one page.
@@ -686,17 +694,39 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: string; title: string; cancer: string; options: number }[]; cancers: string[] }) {
+/**
+ * What the files on this page were built from, as hashes a reviewer or a script can check: the SHA-256 of the argument
+ * graph and the Merkle root over every claim's proof bundle (index.json's `proof`), with the proof manifest, which names
+ * every bundle's root and one root over all of them. Each bundle is verified against the graph before it is written.
+ */
+function ProvenanceHeader({ proof }: { proof: ApiProof }) {
+  return (
+    <div className="card mt-3 p-3 text-xs" data-proof-root={proof.claimsMerkleRoot}>
+      <h3 className="kicker">Provenance and audit</h3>
+      <dl className="mt-1.5 grid gap-x-3 gap-y-1 sm:grid-cols-[max-content_1fr]">
+        <dt className="text-muted">Argument graph SHA-256</dt><dd><code className="break-all">{proof.graphSha256}</code></dd>
+        <dt className="text-muted">Merkle root of {plural(proof.claims, "claim proof")}</dt><dd><code className="break-all">{proof.claimsMerkleRoot}</code></dd>
+      </dl>
+      <p className="mt-1.5 text-muted">
+        Every claim, decision option, model input and decision-aid card has a proof bundle: the hashes of the statements, results and sources it rests on, folded into one Merkle root. Each is checked against the graph before it is published, and the build stops if one does not verify. The <a className="underline" href={`${BASE}/proofs/manifest.json`}>proof manifest</a> lists every root with one root over all of them; any claim opens its sources.
+      </p>
+    </div>
+  );
+}
+
+export function ReasoningWorkbench({ decisions, cancers, proof }: { decisions: { id: string; title: string; cancer: string; options: number }[]; cancers: string[]; proof?: ApiProof }) {
   const [state, load] = useJson<ApiDecision>();
   const [chosen, setChosen] = useState("");
   const [tab, setTab] = useState<Tab>("decisions");
   const [tracing, setTracing] = useState<LineageRequest | null>(null);
+  const [claimPreset, setClaimPreset] = useState<ClaimPreset | undefined>(undefined);
   const tabRefs = useRef(new Map<Tab, HTMLButtonElement>());
   const choose = (id: string) => { setChosen(id); if (id) void load(`decisions/${id}.json`); };
   // Links from the WebMCP tools and the timeline, deferred so the first render matches the static HTML:
   //   ?decision=<id>                 opens that model;
   //   ?tab=claims|questions|timeline opens that tab;
-  //   ?claim=<id>&slice=<slice>      opens the provenance drawer on that claim.
+  //   ?claim=<id>&slice=<slice>      opens the provenance drawer on that claim;
+  //   ?tab=claims&cancer=<id>&q=<w>  opens the claim search with those filters (from a record page or Ask).
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       const params = new URLSearchParams(window.location.search);
@@ -705,6 +735,10 @@ export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: st
       const asked = params.get("tab");
       const t = TABS.find((x) => x.id === asked);
       if (t) setTab(t.id);
+      const pc = params.get("cancer"), pq = params.get("q");
+      if (t?.id === "claims" && (pc || pq)) {
+        setClaimPreset({ cancer: pc && /^[a-z0-9-]+$/.test(pc) ? pc : undefined, q: pq ? pq.slice(0, 80) : undefined });
+      }
       const claim = params.get("claim"), slice = params.get("slice");
       if (claim && slice && /^[a-z0-9-]+$/.test(claim) && /^[a-z0-9-]+$/.test(slice)) setTracing({ kind: "claim", claimId: claim, file: { slice } });
     });
@@ -725,6 +759,7 @@ export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: st
   return (
     <div>
       <h2 className="text-lg font-semibold">Work through the reasoning</h2>
+      {proof && <ProvenanceHeader proof={proof} />}
       <div role="tablist" aria-label="Reasoning workbench" className="mt-3 flex flex-wrap gap-2 border-b border-border pb-2">
         {TABS.map((x) => (
           <button key={x.id} type="button" role="tab" id={`wb-tab-${x.id}`} aria-selected={tab === x.id} aria-controls={`wb-panel-${x.id}`} tabIndex={tab === x.id ? 0 : -1}
@@ -752,7 +787,7 @@ export function ReasoningWorkbench({ decisions, cancers }: { decisions: { id: st
       {panel("claims", <>
         <h3 id="wb-claims" className="text-base font-semibold">Search the claims</h3>
         <p className="text-sm text-muted mt-1">Every structured claim, filtered by cancer, certainty or whether an objection to it is still unanswered.</p>
-        <ClaimSearch trace={setTracing} />
+        <ClaimSearch key={claimPreset ? "preset" : "plain"} trace={setTracing} preset={claimPreset} />
       </>)}
       {panel("questions", <>
         <h3 id="wb-questions" className="text-base font-semibold">Open questions for one cancer</h3>

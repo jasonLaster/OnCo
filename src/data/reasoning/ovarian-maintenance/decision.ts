@@ -42,6 +42,20 @@ const options: DecisionOptionInput[] = [
     uncertainties: ["ovarian-no-head-to-head", "ovarian-no-bev-with-niraparib"],
   },
   {
+    // ATHENA-MONO (PMID 35658487) allowed bevacizumab during chemotherapy only, never as maintenance. The model
+    // reads "given" as bevacizumab that may continue, so the option is kept to people who had none.
+    id: "ovarian-rucaparib", label: "Rucaparib alone after platinum without bevacizumab",
+    appliesTo: { ...response, firstLineBevacizumab: ["not-given"] }, intervention: ["rucaparib"],
+    argumentsFor: [
+      { claim: "ovarian-athena-mono-pfs", summary: "ATHENA-MONO showed longer progression-free survival than placebo, whether or not the tumour was HRD-positive." },
+    ],
+    argumentsAgainst: [
+      { claim: "ovarian-athena-mono-os-immature", summary: "Overall survival could not be tested at the time of the report." },
+      { claim: "ovarian-athena-mono-safety", summary: "More severe side effects than placebo and rare marrow disorders." },
+    ],
+    uncertainties: ["ovarian-no-head-to-head"],
+  },
+  {
     id: "ovarian-bevacizumab", label: "Continue bevacizumab alone",
     appliesTo: afterBev, intervention: ["bevacizumab"], requiresPrior: ["bevacizumab"],
     argumentsFor: [

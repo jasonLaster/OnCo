@@ -1,0 +1,1510 @@
+{
+  "29449189": [
+    {
+      "id": "ft25-portec-os",
+      "cohort": "ft25-portec-eligible",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+      "referenceGroup": "Pelvic radiotherapy alone",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.06
+      },
+      "analysis": "co-primary",
+      "adjustment": "adjusted",
+      "multiplicity": {
+        "adjusted": true,
+        "method": "Correlation-adjusted nominal alpha for the coprimary endpoints",
+        "threshold": "0.0309"
+      },
+      "hypothesisTest": {
+        "pValue": 0.109,
+        "relation": "equal",
+        "test": "Cox regression adjusted for stratification factors"
+      },
+      "endpointDefinition": "Time from randomisation to death from any cause",
+      "maturity": {
+        "final": true,
+        "eventsObserved": 136,
+        "note": "Time-based final analysis with fewer deaths than planned. Longer follow-up was ongoing."
+      },
+      "source": {
+        "location": "Results (cesec90), initial survival estimates preceding Table 2",
+        "text": "Estimated overall survival adjusted for stratification factors at 5 years was 81·8% (95% CI 77·5–86·2) for patients in the chemoradiotherapy group versus 76·7% (72·1–81·6) for patients in the radiotherapy group (HR 0·76, 95% CI 0·54–1·06; p=0·109; table 2, figure 2). 5-year failure-free survival was 75·5% (70·3–79·9) in the chemoradiotherapy group versus 68·6% (63·1–73·4) in the radiotherapy group (HR 0·71, 0·53–0·95; p=0·022).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Methods, Statistical analysis (cesec70), final event counts and significance thresholds",
+        "text": "For analysis of the coprimary endpoints, overall survival and failure-free survival with a correlation between the test-statistics of the coprimary endpoints of 0·7859 (based on 136 overall survival events and 186 failure-free survival events), a nominal α of 0·0309 was used for each of the analyses, resulting in an overall α level of 0·0498."
+      }
+    },
+    {
+      "id": "ft25-portec-ffs",
+      "cohort": "ft25-portec-eligible",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Failure-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+      "referenceGroup": "Pelvic radiotherapy alone",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.95
+      },
+      "analysis": "co-primary",
+      "adjustment": "adjusted",
+      "multiplicity": {
+        "adjusted": true,
+        "method": "Correlation-adjusted nominal alpha for the coprimary endpoints",
+        "threshold": "0.0309"
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "test": "Cox regression adjusted for stratification factors"
+      },
+      "endpointDefinition": "Time from randomisation to relapse or death related to endometrial cancer or treatment. Intercurrent death was a competing risk.",
+      "maturity": {
+        "final": true,
+        "eventsObserved": 186,
+        "note": "Time-based final analysis at the May 2017 database lock."
+      },
+      "source": {
+        "location": "Results (cesec90), initial survival estimates preceding Table 2",
+        "text": "Estimated overall survival adjusted for stratification factors at 5 years was 81·8% (95% CI 77·5–86·2) for patients in the chemoradiotherapy group versus 76·7% (72·1–81·6) for patients in the radiotherapy group (HR 0·76, 95% CI 0·54–1·06; p=0·109; table 2, figure 2). 5-year failure-free survival was 75·5% (70·3–79·9) in the chemoradiotherapy group versus 68·6% (63·1–73·4) in the radiotherapy group (HR 0·71, 0·53–0·95; p=0·022).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Methods, Statistical analysis (cesec70), final event counts and significance thresholds",
+        "text": "For analysis of the coprimary endpoints, overall survival and failure-free survival with a correlation between the test-statistics of the coprimary endpoints of 0·7859 (based on 136 overall survival events and 186 failure-free survival events), a nominal α of 0·0309 was used for each of the analyses, resulting in an overall α level of 0·0498."
+      }
+    },
+    {
+      "id": "ft25-portec-age",
+      "cohort": "ft25-portec-eligible",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Failure-free survival",
+      "kind": "interaction-test",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomisation to relapse or death related to endometrial cancer or treatment. Intercurrent death was a competing risk.",
+      "contrast": "Chemoradiotherapy versus pelvic radiotherapy alone",
+      "modifier": "Age group",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "test": "Cox regression with treatment-by-age interaction"
+      },
+      "source": {
+        "location": "Results (cesec90), treatment by age, Figure 3B",
+        "text": "In multivariable analysis for failure-free survival, only age group was found to be predictive of treatment effect, with a strong treatment-by-age effect (pinteraction=0·012, figure 3). Women aged 70 years or older had the greatest benefit from chemoradiotherapy.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Methods, Statistical analysis (cesec70), treatment interactions",
+        "text": "Predictive factors were assessed using Cox regression with treatment-by-covariate interaction including the stratification factors, as well as LVSI and age."
+      }
+    },
+    {
+      "id": "ft25-portec-ffs-early",
+      "cohort": "ft25-portec-early",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Failure-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+      "referenceGroup": "Pelvic radiotherapy alone",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.33
+      },
+      "subgroup": {
+        "definition": "FIGO stage I–II",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Time from randomisation to relapse or death related to endometrial cancer or treatment. Intercurrent death was a competing risk.",
+      "hypothesisTest": {
+        "pValue": 0.47,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results (cesec90), subgroup analysis by stage, Figure 2",
+        "text": "5-year failure-free survival for stage I–II patients was 80·8% (74·1–86·0) in the chemoradiotherapy group versus 76·6% (69·5–82·2) in the radiotherapy group (0·85, 0·54–1·33; p=0·47).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Methods, Outcomes (cesec60), failure-free survival definition",
+        "text": "Failure-free survival (defined as any relapse or death related to endometrial cancer or treatment) was defined as time from randomisation to date of first failure-free survival event."
+      }
+    },
+    {
+      "id": "ft25-portec-ffs-iii",
+      "cohort": "ft25-portec-iii",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Failure-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+      "referenceGroup": "Pelvic radiotherapy alone",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.97
+      },
+      "subgroup": {
+        "definition": "FIGO stage III",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Time from randomisation to relapse or death related to endometrial cancer or treatment. Intercurrent death was a competing risk.",
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results (cesec90), subgroup analysis by stage, Figure 2",
+        "text": "5-year failure-free survival for stage III cancer was 69·3% (95% CI 61·1–76·2) in the chemoradiotherapy group versus 58·0% (49·3–65·7) in the radiotherapy group (HR 0·66, 95% CI 0·45–0·97; p=0·031; adjusted p=0·014; figure 2).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Methods, Outcomes (cesec60), failure-free survival definition",
+        "text": "Failure-free survival (defined as any relapse or death related to endometrial cancer or treatment) was defined as time from randomisation to date of first failure-free survival event."
+      }
+    },
+    {
+      "id": "ft25-portec-severe",
+      "cohort": "ft25-portec-eligible",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Grade 3 or worse adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "safety",
+      "assessment": "During adjuvant treatment, regardless of attribution",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+          "percent": 60,
+          "numerator": 198,
+          "denominator": 330
+        },
+        {
+          "group": "Pelvic radiotherapy alone",
+          "percent": 12,
+          "numerator": 41,
+          "denominator": 330
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "location": "Results (cesec90), adverse events during treatment, Table 5",
+        "text": "Grade 2 or worse adverse events were reported during treatment in 308 (93%) women in the chemoradiotherapy group versus 144 (43%) in the radiotherapy group, and grade 3 or worse in 198 (60%) versus 41 (12%; p<0·0001; table 5); the majority of grade 3 or worse adverse events were haematological.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Results (cesec90), exclusions and primary analysis",
+        "text": "26 patients were excluded: 13 because of immediate informed consent withdrawal and 13 because they did not fulfil the eligibility criteria (figure 1). 660 patients were included in the primary analysis (chemoradiotherapy, n=330; radiotherapy, n=330)."
+      }
+    },
+    {
+      "id": "ft25-portec-grade4",
+      "cohort": "ft25-portec-eligible",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Grade 4 adverse events",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "safety",
+      "assessment": "During adjuvant treatment, regardless of attribution",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+          "numerator": 50,
+          "denominator": 330
+        },
+        {
+          "group": "Pelvic radiotherapy alone",
+          "numerator": 0,
+          "denominator": 330
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 5 (tbl5), Any grade 4, chemoradiotherapy and radiotherapy columns",
+        "text": "Any grade 4 NA NA ·· 50 (15%) 0 ··",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Results (cesec90), exclusions and primary analysis",
+        "text": "26 patients were excluded: 13 because of immediate informed consent withdrawal and 13 because they did not fulfil the eligibility criteria (figure 1). 660 patients were included in the primary analysis (chemoradiotherapy, n=330; radiotherapy, n=330)."
+      }
+    },
+    {
+      "id": "ft25-portec-neuropathy",
+      "cohort": "ft25-portec-followup",
+      "population": "PORTEC-3, eligible women with high-risk endometrial cancer after surgery, excluding immediate withdrawals and ineligible patients",
+      "endpoint": "Persistent grade 2 or worse sensory neuropathy",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "endpointType": "safety",
+      "assessment": "Three years after randomisation",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel",
+          "percent": 8,
+          "numerator": 20
+        },
+        {
+          "group": "Pelvic radiotherapy alone",
+          "percent": 1,
+          "numerator": 1
+        }
+      ],
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "source": {
+        "location": "Results (cesec90), persistent sensory neuropathy at three years",
+        "text": "The most significant and clinically relevant difference between the arms was found for grade 2 or worse sensory neuropathy, which persisted in 20 (8%) women in the chemoradiotherapy group versus one (1%) women in the radiotherapy group at 3 years and 12 (9%) women versus no women at 5 years (both p<0·0001).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840256/"
+      },
+      "context": {
+        "location": "Results (cesec90), follow-up after the treatment period",
+        "text": "From 12 months onwards, no significant differences between the groups were found in grade 3 or worse adverse events (appendix p 5). The number of patients with grade 2 or worse adverse events was 86 (32%) for chemoradiotherapy versus 64 (24%) for radiotherapy at 3 years (p=0·034), and 57 (40%) versus 38 (28%) at 5 years (p=0·033)."
+      }
+    }
+  ],
+  "41139117": [
+    {
+      "id": "ft25-compel-pfs",
+      "cohort": "ft25-compel-itt",
+      "population": "COMPEL, EGFR-mutated advanced NSCLC with non-CNS progression on first-line osimertinib",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib plus platinum–pemetrexed",
+      "referenceGroup": "Placebo plus platinum–pemetrexed",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.7
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Time from randomisation to first CNS or non-CNS progression or death from any cause",
+      "maturity": {
+        "note": "76% maturity with 32 versus 42 events. Descriptive analysis after recruitment was reduced."
+      },
+      "source": {
+        "location": "Results, PFS and patterns of progression (sec3.2), Figure 1",
+        "text": "Median PFS was 8.4 months (95% CI 5.7-11.8 months) with osimertinib plus chemotherapy versus 4.4 months (95% CI 3.5-5.6 months) with placebo plus chemotherapy (HR 0.43, 95% CI 0.27-0.70; Figure 1); the PFS rates at 6 months were 64% (95% CI 48% to 77%) and 32% (95% CI 19% to 46%) for each treatment arm, respectively.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Results (sec3.2), events by arm",
+        "text": "At the data cut-off, PFS events were reported in 32 patients (65%) in the osimertinib plus chemotherapy arm and 42 patients (86%) in the placebo plus chemotherapy arm (PFS maturity: 76%)."
+      }
+    },
+    {
+      "id": "ft25-compel-os",
+      "cohort": "ft25-compel-itt",
+      "population": "COMPEL, EGFR-mutated advanced NSCLC with non-CNS progression on first-line osimertinib",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib plus platinum–pemetrexed",
+      "referenceGroup": "Placebo plus platinum–pemetrexed",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.23
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "Time from randomisation to death from any cause",
+      "maturity": {
+        "note": "55% maturity with 26 versus 28 deaths at the October 2024 cut. The comparison was descriptive."
+      },
+      "source": {
+        "location": "Results, OS (sec3.6), median and hazard ratio",
+        "text": "Median OS was 15.9 months (95% CI 12.4-20.8 months) with osimertinib plus chemotherapy and 9.8 months (95% CI 8.4-17.2 months) with placebo plus chemotherapy (HR 0.71, 95% CI 0.42-1.23; Supplementary Figure S6, available at https://doi.org/10.1016/j.esmoop.2025.105807)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Results, OS (sec3.6), deaths and follow-up",
+        "text": "At the data cut-off, 26 patients (53%) in the osimertinib plus chemotherapy arm and 28 patients (57%) in the placebo plus chemotherapy arm had died (OS maturity: 55%). Median follow-up for OS in censored patients was 12.0 months (range 4.2-36.0 months) and 11.1 months (range 0.8-34.5 months) for the osimertinib plus chemotherapy and placebo plus chemotherapy arms, respectively."
+      }
+    },
+    {
+      "id": "ft25-compel-cns",
+      "cohort": "ft25-compel-no-cns",
+      "population": "COMPEL, EGFR-mutated advanced NSCLC with non-CNS progression on first-line osimertinib",
+      "endpoint": "CNS progression-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib plus platinum–pemetrexed",
+      "referenceGroup": "Placebo plus platinum–pemetrexed",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 1.13
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "Time from randomisation to CNS progression or death from any cause",
+      "subgroup": {
+        "definition": "No CNS metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "note": "43% maturity with 14 versus 18 events."
+      },
+      "source": {
+        "location": "Results (sec3.3), no baseline CNS metastases, Figure 2A",
+        "text": "Median CNS PFS was 15.9 months (95% CI 7.9-18.6 months) with osimertinib plus chemotherapy and 8.6 months (95% CI 5.6-19.4 months) with placebo plus chemotherapy (HR 0.56, 95% CI 0.27-1.13; Figure 2A); the CNS PFS rates at 6 months were 87% (95% CI 68% to 95%) and 63% (95% CI 43% to 78%) for each treatment arm, respectively.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Results (sec3.3), subgroup size and CNS events",
+        "text": "At baseline, 38 patients in the osimertinib plus chemotherapy arm and 37 patients in the placebo plus chemotherapy arm did not have CNS metastases. Among these patients, CNS PFS events were reported in 14 patients (37%) with osimertinib plus chemotherapy and 18 patients (49%) with placebo plus chemotherapy (CNS PFS maturity: 43%)."
+      }
+    },
+    {
+      "id": "ft25-compel-severe",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Grade 3 or worse adverse events of any cause",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "percent": 63,
+          "numerator": 30,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "percent": 46,
+          "numerator": 22,
+          "denominator": 48
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "location": "Table 3 (tbl3), Patients with any AE, grade ≥ 3 column in each arm. Window in table footnote",
+        "text": "Patients with any AE, n (%) 47 (98) 30 (63) 47 (98) 22 (46)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    },
+    {
+      "id": "ft25-compel-anaemia",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Grade 3 or worse anaemia of any cause",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "percent": 13,
+          "numerator": 6,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "percent": 13,
+          "numerator": 6,
+          "denominator": 48
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "location": "Table 3 (tbl3), Anemia, grade ≥ 3 column in each arm. Window in table footnote",
+        "text": "Anemia 31 (65) 6 (13) 26 (54) 6 (13)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    },
+    {
+      "id": "ft25-compel-neutropenia",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Grade 3 or worse neutropenia of any cause",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "percent": 15,
+          "numerator": 7,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "percent": 4,
+          "numerator": 2,
+          "denominator": 48
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "location": "Table 3 (tbl3), Neutropenia, grade ≥ 3 column in each arm. Window in table footnote",
+        "text": "Neutropenia 11 (23) 7 (15) 9 (19) 2 (4)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    },
+    {
+      "id": "ft25-compel-serious",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Serious adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "percent": 38,
+          "numerator": 18,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "percent": 31,
+          "numerator": 15,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (sec3.7), final paragraph",
+        "text": "Serious AEs were reported in 18 patients (38%) with osimertinib plus chemotherapy and 15 patients (31%) with placebo plus chemotherapy.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    },
+    {
+      "id": "ft25-compel-fatal",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Adverse events leading to death, any cause",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "numerator": 1,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "numerator": 1,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (sec3.7), final paragraph",
+        "text": "AEs leading to death occurred in one patient in each treatment arm [pulmonary embolism in the osimertinib plus chemotherapy arm and coronavirus disease 2019 (COVID-19) pneumonia in the placebo plus chemotherapy arm; neither was considered causally related to any of the study treatments].",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    },
+    {
+      "id": "ft25-compel-stop",
+      "cohort": "ft25-compel-treated",
+      "population": "COMPEL safety analysis by treatment received after non-CNS progression on first-line osimertinib",
+      "endpoint": "Adverse events leading to discontinuation of osimertinib or placebo",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From first dose until 28 days after last dose and before new anticancer treatment, 28 October 2024 cut",
+      "groups": [
+        {
+          "group": "Osimertinib plus platinum–pemetrexed",
+          "percent": 13,
+          "numerator": 6,
+          "denominator": 48
+        },
+        {
+          "group": "Placebo plus platinum–pemetrexed",
+          "percent": 2,
+          "numerator": 1,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (sec3.7), final paragraph",
+        "text": "In the osimertinib plus chemotherapy arm, AEs leading to discontinuation of platinum therapy and osimertinib were reported in six patients (13%) each, and AEs leading to discontinuation of pemetrexed were reported in nine patients (19%). The most common AE leading to discontinuation of osimertinib was anemia (two patients; 4%). In the placebo plus chemotherapy arm, AEs leading to discontinuation of placebo and pemetrexed were reported in one patient (2%) each; no patients discontinued platinum therapy due to an AE in the placebo plus chemotherapy arm.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573503/"
+      },
+      "context": {
+        "location": "Table 3 (tbl3), safety analysis set, arm sizes and grade columns",
+        "text": "Osimertinib + platinum–pemetrexed (n = 48) Placebo + platinum–pemetrexed (n = 48) Any grade Grade ≥ 3 Any grade Grade ≥ 3"
+      }
+    }
+  ],
+  "38819031": [
+    {
+      "id": "ft25-crown-severe",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 77,
+          "numerator": 115,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 57,
+          "numerator": 81,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 2 (tbl2), All-causality AEs, Grade 3/4, lorlatinib and crizotinib",
+        "text": "Grade 3/4 115 (77) 81 (57)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-fatal",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Grade 5 adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 9,
+          "numerator": 14,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 5,
+          "numerator": 7,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "location": "Table 2 (tbl2), All-causality AEs, Grade 5, lorlatinib and crizotinib",
+        "text": "Grade 5 14 (9) 7 (5)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-serious",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Serious adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 44,
+          "numerator": 65,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 32,
+          "numerator": 45,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "location": "Table 2 (tbl2), All-causality AEs, Serious, lorlatinib and crizotinib",
+        "text": "Serious 65 (44) 45 (32)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-stop",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Adverse events leading to permanent discontinuation",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 11,
+          "numerator": 16,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 11,
+          "numerator": 15,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "location": "Table 2 (tbl2), All-causality AEs, Leading to permanent drug discontinuation, lorlatinib and crizotinib",
+        "text": "Leading to permanent drug discontinuation 16 (11) 15 (11)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-related-severe",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 66,
+          "numerator": 99,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 39,
+          "numerator": 55,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 2 (tbl2), Treatment-related AEs, Grade 3/4, lorlatinib and crizotinib",
+        "text": "Grade 3/4 99 (66) 55 (39)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-related-fatal",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Grade 5 treatment-related adverse events",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "numerator": 2,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 0,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "location": "Table 2 (tbl2), Treatment-related AEs, Grade 5, lorlatinib and crizotinib",
+        "text": "Grade 5 2 (1) 0",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    },
+    {
+      "id": "ft25-crown-related-stop",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, previously untreated advanced ALK-positive NSCLC, safety population",
+      "endpoint": "Treatment-related adverse events leading to permanent discontinuation",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Five-year report, data cut 31 October 2023",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 5,
+          "numerator": 8,
+          "denominator": 149
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 6,
+          "numerator": 8,
+          "denominator": 142
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "location": "Table 2 (tbl2), Treatment-related AEs, Leading to permanent drug discontinuation, lorlatinib and crizotinib",
+        "text": "Leading to permanent drug discontinuation 8 (5) 8 (6)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/"
+      },
+      "context": {
+        "location": "Table 2 (tbl2), safety population by arm",
+        "text": "Safety Population Lorlatinib (n = 149) Crizotinib (n = 142)"
+      }
+    }
+  ],
+  "41354932": [
+    {
+      "id": "ft25-five-stop",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Adverse events leading to discontinuation of study treatment",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 14.4,
+          "numerator": 39,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "percent": 8.2,
+          "numerator": 11,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "location": "Table 3 (Tab3), Any AE leading to discontinuation of study treatment",
+        "text": "Any AE leading to discontinuation of study treatment 39 (14.4) 11 (8.2)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-serious",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Serious adverse events of any cause",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 38.4,
+          "numerator": 104,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "percent": 33.6,
+          "numerator": 45,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "location": "Table 3 (Tab3), Any SAE, first line",
+        "text": "Any SAE Causally related to study treatment* 104 (38.4) 34 (12.5) 45 (33.6) 12 (9.0)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-related-severe",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Maximum grade 3 or 4 treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 8.5,
+          "numerator": 23,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "percent": 3.7,
+          "numerator": 5,
+          "denominator": 134
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 3 (Tab3), Any AE of maximum Grade 3 or 4, second line, attribution footnote *",
+        "text": "Any AE of maximum Grade 3 or 4 Causally related to study treatment* 73 (26.9) 23 (8.5) 32 (23.9) 5 (3.7)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-immune",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Maximum grade 3 or 4 immune-mediated adverse events",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "numerator": 11,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 134
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 3 (Tab3), Any imAE of maximum Grade 3 or 4, footnote ¶",
+        "text": "Any imAE of maximum Grade 3 or 4¶ 11 (4.1) 0",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-pneumonitis",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Maximum grade 3 or 4 pneumonitis or radiation pneumonitis",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 3.7,
+          "numerator": 10,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "percent": 2.2,
+          "numerator": 3,
+          "denominator": 134
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "location": "Table 3 (Tab3), Pneumonitis or radiation pneumonitis, maximum Grade 3 or 4, footnote **",
+        "text": "Any AE of pneumonitis** or radiation pneumonitis 107 (39.5) 54 (40.3) Maximum Grade 3 or 4 10 (3.7) 3 (2.2)",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-fatal",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Grade 5 adverse events of any cause",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 9.2,
+          "numerator": 25,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "percent": 1.5,
+          "numerator": 2,
+          "denominator": 134
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "location": "Discussion (Sec11), grade 5 events by arm, also Table 3 outcome = death, first line",
+        "text": "While an increased number of grade 5 AEs were reported in the durvalumab arm (9.2%, n = 25) compared with the placebo arm (1.5%, n = 2), the number of treatment-related deaths in the durvalumab arm was low (1.5%, n = 4) with no treatment-related deaths reported in the placebo arm.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    },
+    {
+      "id": "ft25-five-related-fatal",
+      "cohort": "siii-five-treated",
+      "population": "PACIFIC-5, unresectable stage III NSCLC after concurrent or sequential chemoradiotherapy, all treated patients",
+      "endpoint": "Fatal adverse events attributed to treatment by investigators",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "From screening to 90 days after the last dose (Methods, Sec5)",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "numerator": 4,
+          "denominator": 271
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (Sec10), investigator attribution, Table 3 footnote §",
+        "text": "Fatal AEs considered related to study treatment by the investigator occurred in 4 (1.5%) patients in the durvalumab arm (pneumonia and pneumonitis [n = 1], pneumonitis [n = 2], and interstitial lung disease [n = 1]) and 0 in the placebo arm.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/"
+      },
+      "context": {
+        "location": "Table 3 (Tab3), safety analysis set, durvalumab and placebo columns",
+        "text": "Safety analysis set (N = 405) Durvalumab (n = 271) Placebo (n = 134)"
+      }
+    }
+  ],
+  "36082969": [
+    {
+      "id": "ft25-solo-serious",
+      "cohort": "solo1-safety",
+      "population": "SOLO1, BRCA-mutated advanced ovarian cancer responding to first-line platinum chemotherapy, treated patients",
+      "endpoint": "Serious adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "During treatment and for 30 days after discontinuation (Methods, Outcomes)",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 21.2,
+          "denominator": 260
+        },
+        {
+          "group": "Placebo",
+          "percent": 13.8,
+          "denominator": 130
+        }
+      ],
+      "source": {
+        "location": "Results, safety paragraph preceding Table 2, Serious adverse events",
+        "text": "Serious AEs occurred in 21.2% of olaparib patients and 13.8% of placebo patients. The most commonly reported serious AEs were anemia (7.3% of olaparib patients v 0.0% of placebo patients) and neutropenia (1.5% v 0.0%).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/"
+      },
+      "context": {
+        "location": "Results, opening paragraph, numbers starting treatment",
+        "text": "All 260 patients randomly assigned to olaparib and 130 of the 131 patients randomly assigned to placebo received study treatment (one patient assigned to placebo withdrew before receiving the intervention; Fig 1)."
+      }
+    },
+    {
+      "id": "ft25-solo-anaemia",
+      "cohort": "solo1-safety",
+      "population": "SOLO1, BRCA-mutated advanced ovarian cancer responding to first-line platinum chemotherapy, treated patients",
+      "endpoint": "Serious anaemia",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "During treatment and for 30 days after discontinuation (Methods, Outcomes)",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 7.3,
+          "denominator": 260
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "denominator": 130
+        }
+      ],
+      "source": {
+        "location": "Results, safety paragraph preceding Table 2, Serious anaemia",
+        "text": "Serious AEs occurred in 21.2% of olaparib patients and 13.8% of placebo patients. The most commonly reported serious AEs were anemia (7.3% of olaparib patients v 0.0% of placebo patients) and neutropenia (1.5% v 0.0%).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/"
+      },
+      "context": {
+        "location": "Results, opening paragraph, numbers starting treatment",
+        "text": "All 260 patients randomly assigned to olaparib and 130 of the 131 patients randomly assigned to placebo received study treatment (one patient assigned to placebo withdrew before receiving the intervention; Fig 1)."
+      }
+    },
+    {
+      "id": "ft25-solo-neutropenia",
+      "cohort": "solo1-safety",
+      "population": "SOLO1, BRCA-mutated advanced ovarian cancer responding to first-line platinum chemotherapy, treated patients",
+      "endpoint": "Serious neutropenia",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "During treatment and for 30 days after discontinuation (Methods, Outcomes)",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 1.5,
+          "denominator": 260
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "denominator": 130
+        }
+      ],
+      "source": {
+        "location": "Results, safety paragraph preceding Table 2, Serious neutropenia",
+        "text": "Serious AEs occurred in 21.2% of olaparib patients and 13.8% of placebo patients. The most commonly reported serious AEs were anemia (7.3% of olaparib patients v 0.0% of placebo patients) and neutropenia (1.5% v 0.0%).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/"
+      },
+      "context": {
+        "location": "Results, opening paragraph, numbers starting treatment",
+        "text": "All 260 patients randomly assigned to olaparib and 130 of the 131 patients randomly assigned to placebo received study treatment (one patient assigned to placebo withdrew before receiving the intervention; Fig 1)."
+      }
+    },
+    {
+      "id": "ft25-solo-new-primary",
+      "cohort": "solo1-safety",
+      "population": "SOLO1, BRCA-mutated advanced ovarian cancer responding to first-line platinum chemotherapy, treated patients",
+      "endpoint": "New primary malignancies",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Active follow-up during and after treatment through 7 March 2022, seven-year report",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 5.4,
+          "numerator": 14,
+          "denominator": 260
+        },
+        {
+          "group": "Placebo",
+          "percent": 6.2,
+          "numerator": 8,
+          "denominator": 130
+        }
+      ],
+      "source": {
+        "location": "Results, extended surveillance after Table 2, total new primaries",
+        "text": "In total, after a 7-year follow-up, new primary malignancies were reported in 14 (5.4%) olaparib patients (breast cancer [n = 10], lip and/or oral cavity cancer [n = 1], thyroid cancer [n = 1], pancreatic adenocarcinoma [n = 1], and gall bladder adenocarcinoma [n = 1]) and eight (6.2%) placebo patients (breast cancer [n = 5], lung adenocarcinoma [n = 1], squamous cell carcinoma of the tongue [n = 1], and chronic myeloid leukemia [n = 1]).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/"
+      },
+      "context": {
+        "location": "Results, opening paragraph, numbers starting treatment",
+        "text": "All 260 patients randomly assigned to olaparib and 130 of the 131 patients randomly assigned to placebo received study treatment (one patient assigned to placebo withdrew before receiving the intervention; Fig 1)."
+      }
+    }
+  ],
+  "33439693": [
+    {
+      "id": "ft25-impower-steroid",
+      "cohort": "ft25-impower-treated",
+      "population": "IMpower133, untreated extensive-stage SCLC, safety population by treatment received",
+      "endpoint": "Immune-related adverse events requiring systemic corticosteroids",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Updated safety analysis, 24 January 2019 cut",
+      "groups": [
+        {
+          "group": "Atezolizumab plus carboplatin and etoposide",
+          "percent": 20.2,
+          "numerator": 40
+        },
+        {
+          "group": "Placebo plus carboplatin and etoposide",
+          "percent": 5.6,
+          "numerator": 11
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (sec13), systemic corticosteroids",
+        "text": "Immune-related AEs that were consistent with an immune-mediated mechanism of action and required treatment with systemic corticosteroids occurred in 40 patients (20.2%) in the atezolizumab plus CP/ET arm versus 11 patients (5.6%) in the placebo plus CP/ET arm (Table 1).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+      },
+      "context": {
+        "location": "Figure 1 (fig1), treatment received and clinical cutoff",
+        "text": "Patient flow diagram in IMpower133. All patients who underwent random assignment were included in the intention-to-treat analysis. Patients were assigned to receive either atezolizumab plus carboplatin plus etoposide or placebo plus carboplatin plus etoposide. One patient assigned to the placebo group received a dose of atezolizumab and was included in the atezolizumab group in the safety analyses. Clinical cutoff date: January 24, 2019."
+      }
+    },
+    {
+      "id": "ft25-impower-lung",
+      "cohort": "ft25-impower-treated",
+      "population": "IMpower133, untreated extensive-stage SCLC, safety population by treatment received",
+      "endpoint": "Immune-related pneumonitis",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "assessment": "Updated safety analysis, 24 January 2019 cut",
+      "groups": [
+        {
+          "group": "Atezolizumab plus carboplatin and etoposide",
+          "percent": 2.5,
+          "numerator": 5
+        },
+        {
+          "group": "Placebo plus carboplatin and etoposide",
+          "percent": 2.6,
+          "numerator": 5
+        }
+      ],
+      "source": {
+        "location": "Results, Safety (sec13), last sentence",
+        "text": "Immune-related pneumonitis occurred in five patients (2.5% v 2.6%) in each arm.",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+      },
+      "context": {
+        "location": "Figure 1 (fig1), treatment received and clinical cutoff",
+        "text": "Patient flow diagram in IMpower133. All patients who underwent random assignment were included in the intention-to-treat analysis. Patients were assigned to receive either atezolizumab plus carboplatin plus etoposide or placebo plus carboplatin plus etoposide. One patient assigned to the placebo group received a dose of atezolizumab and was included in the atezolizumab group in the safety analyses. Clinical cutoff date: January 24, 2019."
+      }
+    },
+    {
+      "id": "ft25-impower-os-below",
+      "cohort": "ft25-impower-below",
+      "population": "IMpower133, extensive-stage SCLC, PD-L1 SP263 < 1% for both tumour cell staining and immune cell area",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus carboplatin and etoposide",
+      "referenceGroup": "Placebo plus carboplatin and etoposide",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.89
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "PD-L1 SP263 < 1% for both tumour cell staining and immune cell area",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Randomisation to death from any cause (NCT02763579, primary OS outcome)",
+      "maturity": {
+        "note": "Updated OS cut of 24 January 2019, unstratified subgroup estimate (Figure 3)."
+      },
+      "source": {
+        "location": "Results, Exploratory Biomarker Analyses (sec14), Figure 3, < 1% for both tumour cell staining and immune cell area",
+        "text": "In the subgroup of patients with PD-L1 expression < 1% TC and IC, an OS benefit was observed with atezolizumab plus CP/ET (median OS, 10.2 months; 95% CI, 7.9 to 15.7) compared with placebo plus CP/ET (8.3 months; 95% CI, 6.9 to 9.1; HR, 0.51; 95% CI, 0.30 to 0.89; Figs 3 A-3C).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+      },
+      "context": {
+        "location": "Methods (sec9), PD-L1 assay and exploratory analysis",
+        "text": "Exploratory end points included assessment of efficacy based on PD-L1 expression levels and bTMB as previously described.5 PD-L1 testing was performed using the PD-L1 immunohistochemical (SP263) assay on a Ventana BenchMark ULTRA automated staining platform according to the manufacturer's instructions.14 Tumor tissue slides (slide age ≤ 1 year) were used for the SP263 analyses. For these exploratory analyses, including updated analyses of OS and PFS, results are considered descriptive in nature."
+      }
+    },
+    {
+      "id": "ft25-impower-os-positive",
+      "cohort": "ft25-impower-positive",
+      "population": "IMpower133, extensive-stage SCLC, PD-L1 SP263 ≥ 1% for tumour cell staining or immune cell area",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus carboplatin and etoposide",
+      "referenceGroup": "Placebo plus carboplatin and etoposide",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 1.49
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "PD-L1 SP263 ≥ 1% for tumour cell staining or immune cell area",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Randomisation to death from any cause (NCT02763579, primary OS outcome)",
+      "maturity": {
+        "note": "Updated OS cut of 24 January 2019, unstratified subgroup estimate (Figure 3)."
+      },
+      "source": {
+        "location": "Results, Exploratory Biomarker Analyses (sec14), Figure 3, ≥ 1% for tumour cell staining or immune cell area",
+        "text": "The median OS in patients with PD-L1 expression ≥ 1% TC or IC was 9.7 months (95% CI, 7.6 to 17.4) in the atezolizumab plus CP/ET arm compared with 10.6 months (95% CI, 8.3 to 14.7) in the placebo plus CP/ET arm (HR, 0.87; 95% CI, 0.51 to 1.49) (Figs 3A-3C).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+      },
+      "context": {
+        "location": "Methods (sec9), PD-L1 assay and exploratory analysis",
+        "text": "Exploratory end points included assessment of efficacy based on PD-L1 expression levels and bTMB as previously described.5 PD-L1 testing was performed using the PD-L1 immunohistochemical (SP263) assay on a Ventana BenchMark ULTRA automated staining platform according to the manufacturer's instructions.14 Tumor tissue slides (slide age ≤ 1 year) were used for the SP263 analyses. For these exploratory analyses, including updated analyses of OS and PFS, results are considered descriptive in nature."
+      }
+    },
+    {
+      "id": "ft25-impower-os-high",
+      "cohort": "ft25-impower-high",
+      "population": "IMpower133, extensive-stage SCLC, PD-L1 SP263 ≥ 5% for tumour cell staining or immune cell area",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus carboplatin and etoposide",
+      "referenceGroup": "Placebo plus carboplatin and etoposide",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 1.46
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "PD-L1 SP263 ≥ 5% for tumour cell staining or immune cell area",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Randomisation to death from any cause (NCT02763579, primary OS outcome)",
+      "maturity": {
+        "note": "Updated OS cut of 24 January 2019, unstratified subgroup estimate (Figure 3)."
+      },
+      "source": {
+        "location": "Results, Exploratory Biomarker Analyses (sec14), Figure 3, ≥ 5% for tumour cell staining or immune cell area",
+        "text": "An OS benefit was observed in patients with tumors containing PD-L1 expression ≥ 5% TC or IC (Figs 3A-3C). In this subgroup, the median OS was 21.6 months (95% CI, 9.4 to not evaluable) with atezolizumab plus CP/ET compared with 9.2 months (95% CI, 6.1 to 15.7) with placebo plus CP/ET (HR, 0.60; 95% CI, 0.25 to 1.46).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+      },
+      "context": {
+        "location": "Methods (sec9), PD-L1 assay and exploratory analysis",
+        "text": "Exploratory end points included assessment of efficacy based on PD-L1 expression levels and bTMB as previously described.5 PD-L1 testing was performed using the PD-L1 immunohistochemical (SP263) assay on a Ventana BenchMark ULTRA automated staining platform according to the manufacturer's instructions.14 Tumor tissue slides (slide age ≤ 1 year) were used for the SP263 analyses. For these exploratory analyses, including updated analyses of OS and PFS, results are considered descriptive in nature."
+      }
+    }
+  ]
+}

@@ -2,12 +2,13 @@ import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-w
 import { enrolmentEnvelopesWave16, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
 import type { ArgumentGraph } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
-import { ENVELOPE_CRITERIA, optionEnrolment, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
+import { ENVELOPE_CRITERIA, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import {
-  contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact,
+  contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, safetyRegimens, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact,
 } from "./patient-safety";
-import type { FertilityPrompt } from "./reproductive-safety";
+import { reproductiveSafetyFindings, type FertilityPrompt } from "./reproductive-safety";
+import { acquiredResistanceFindings } from "./acquired-resistance";
 import { requiredScreensFor, type RequiredScreen, type ScreenDimension } from "./pretreatment-screens";
 import { GRADE_TIERS, compareOptions, dominates, type GradeTier, type OptionComparison } from "./reasoner";
 import {
@@ -72,7 +73,9 @@ export { minimalMissingDimensions } from "./decision";
  *                       a stated fact outside, or not settled by, the trials' recorded enrolment; a performance status or
  *                       brain-metastasis state for which no enrolment limit is recorded; a supporting analysis restricted
  *                       to people without brain metastases; leptomeningeal disease, never read as parenchymal brain
- *                       metastases; receptor conversion between the primary and a metastatic biopsy. A side channel.
+ *                       metastases; receptor conversion between the primary and a metastatic biopsy; and, on every
+ *                       option whatever its eligibility, progression on an EGFR, ALK or KIT inhibitor, to be re-tested
+ *                       for acquired resistance before the next line (acquired-resistance.ts). A side channel.
  *   counselling         a prompt to discuss fertility preservation before an option whose drugs' labels report impaired
  *                       fertility (reproductive-safety.ts, NICE NG257). A side channel.
  *
@@ -257,10 +260,12 @@ export type TreatmentFreeInterval = (typeof TREATMENT_FREE_INTERVALS)[number];
  * the classes too broad to stand for a shared target (`endocrine-therapy` holds tamoxifen and the aromatase inhibitors;
  * `platinum` re-treatment turns on a platinum-free interval the class cannot see) and without the ADC payload classes,
  * which `validatePlan` checks as cross-resistance. Androgen receptor pathway inhibitors are added here, for the
- * metastatic prostate model.
+ * metastatic prostate model. The ALK and KIT inhibitor classes are left out for now: their next drug is given because
+ * the last one failed, and the board reports that progression as acquired resistance to re-test
+ * (acquired-resistance.ts), not as a rechallenge.
  */
 export const RECHALLENGE_CLASSES: { readonly [drugClass: string]: readonly string[] } = {
-  ...Object.fromEntries(Object.entries(DRUG_CLASSES).filter(([c]) => !["endocrine-therapy", "platinum", "top1i-adc"].includes(c))),
+  ...Object.fromEntries(Object.entries(DRUG_CLASSES).filter(([c]) => !["endocrine-therapy", "platinum", "top1i-adc", "alk-tki", "kit-tki"].includes(c))),
   "androgen-receptor-pathway-inhibitor": ["abiraterone", "enzalutamide", "apalutamide", "darolutamide"],
 };
 
@@ -321,12 +326,12 @@ export function rechallengeWarnings(
       if (exempt(p, shared) || measuredAfter(g, p, drug).length) continue;
       out.push({
         kind: "prior-exposure", option: opt.id, drug, prior: p, relation: p === drug ? "same-drug" : "same-class", ...(shared ? { drugClass: shared } : {}), status,
-        detail: `${opt.id} gives ${drug} after ${p === drug ? "the same drug" : `${p} (both ${shared})`}; ${when}, and no claim in the graph measured ${drug} after ${p}`,
+        detail: `this option gives ${drug} after ${p === drug ? "the same drug" : `${p} (both ${shared})`}; ${when}, and no claim in the graph measured ${drug} after ${p}`,
       });
     }
     for (const cls of priorClasses) {
       if (!RECHALLENGE_CLASSES[cls]?.includes(drug) || requiredClasses.has(cls)) continue;
-      out.push({ kind: "prior-exposure", option: opt.id, drug, prior: cls, relation: "same-class", drugClass: cls, status, detail: `${opt.id} gives ${drug} after a prior ${cls} line; ${when}` });
+      out.push({ kind: "prior-exposure", option: opt.id, drug, prior: cls, relation: "same-class", drugClass: cls, status, detail: `this option gives ${drug} after a prior ${cls} line; ${when}` });
     }
   }
   return out;
@@ -373,10 +378,14 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
  *   cns-evidence-restricted  a supporting claim's analysis was of people without brain metastases, and the patient has them
  *   leptomeningeal           leptomeningeal disease, kept apart from parenchymal brain metastases
  *   receptor-conversion      the primary tumour and a metastatic biopsy give different receptor types
+ *   acquired-resistance      the disease progressed on an EGFR, ALK or KIT inhibitor: re-test for the mechanism before the
+ *                            next line (acquired-resistance.ts). Raised on every option, whatever its eligibility.
+ *
+ * A caveat's detail and basis are prose for a reader: a fact as words, a cohort by its description, never an id.
  */
 export type BoardCaveat = {
   option: string;
-  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion";
+  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion" | "acquired-resistance";
   dimension: Dimension;
   values: readonly string[];
   detail: string;
@@ -557,11 +566,43 @@ const WITHOUT_BRAIN_METASTASES = /(?<!\bwith and )\bwithout (?:known |active |un
 
 const ENVELOPE_BASIS = "A trial's protocol set who could enter it, and its result was measured in those people. The bounds are quoted from the trial registry or the paper (the cohort's enrolment envelope). Where none is recorded the board says so and does not assume one. A caveat changes no verdict and no ranking.";
 const CNS_RESTRICTED_BASIS = "A result measured only in people without brain metastases says nothing direct about the effect in people with them; transferring it is an extrapolation. A caveat changes no verdict and no ranking.";
-const LEPTOMENINGEAL_BASIS = "Leptomeningeal disease is a separate state from parenchymal brain metastases (the cnsMetastasisStatus definition), and a protocol that admits brain metastases may still exclude it. A caveat changes no verdict and no ranking.";
-const CONVERSION_BASIS = "Hormone receptor and HER2 status can differ between the primary tumour and a later biopsy of metastatic disease (receptor conversion). The options are written on receptorStatus, the type the treatment decision rests on, so it must be set from the biopsy the treating team accepts. A caveat changes no verdict and no ranking.";
+const LEPTOMENINGEAL_BASIS = "Leptomeningeal disease is a separate state from parenchymal brain metastases (as the patient profile defines brain-metastasis states), and a protocol that admits brain metastases may still exclude it. A caveat changes no verdict and no ranking.";
+const CONVERSION_BASIS = "Hormone receptor and HER2 status can differ between the primary tumour and a later biopsy of metastatic disease (receptor conversion). The options are written on the receptor type the treatment decision rests on, so it must be set from the biopsy the treating team accepts. A caveat changes no verdict and no ranking.";
 
 const findingValues = (f: EnvelopeFinding): string[] => (f.patient === undefined ? [] : typeof f.patient === "number" ? [String(f.patient)] : [...f.patient]);
 const enrolledNote = (f: EnvelopeFinding) => (f.enrolled ? ` (${f.enrolled.percent}% of those enrolled were ${f.enrolled.of})` : "");
+
+const NUMBER = /^\d+(?:\.\d+)?$/;
+/** Each stated value, or measured number, of a dimension a caveat reads, as a reader reads it. */
+const FACT_WORDS: Partial<Record<Dimension, (v: string) => string>> = {
+  performanceStatus: v => `ECOG performance status ${v.replace("-", " to ")}`,
+  ageBand: v => `age ${v.replace(/-/g, " ")}`,
+  cnsMetastasisStatus: v => ({
+    none: "no brain metastases", "stable-treated": "treated, stable brain metastases", "active-untreated": "active, untreated brain metastases",
+    "active-progressing": "active, progressing brain metastases", leptomeningeal: "leptomeningeal disease",
+  } as Record<string, string>)[v] ?? `brain metastases (${v.replace(/-/g, " ")})`,
+  renalFunction: v => (NUMBER.test(v) ? `creatinine clearance ${v} mL/min` : ({
+    "crcl-60-or-higher": "creatinine clearance 60 mL/min or more", "crcl-30-to-59": "creatinine clearance 30 to 59 mL/min", "crcl-under-30": "creatinine clearance under 30 mL/min",
+  } as Record<string, string>)[v] ?? `kidney function (${v.replace(/-/g, " ")})`),
+  cardiacFunction: v => (NUMBER.test(v) ? `left ventricular ejection fraction ${v}%` : ({
+    "lvef-preserved": "a preserved left ventricular ejection fraction", "lvef-reduced": "a reduced left ventricular ejection fraction",
+  } as Record<string, string>)[v] ?? `heart function (${v.replace(/-/g, " ")})`),
+};
+const RECEPTOR_WORDS: Readonly<Record<string, string>> = {
+  "triple-negative": "triple negative", "hr-positive-her2-negative": "hormone receptor positive and HER2 negative", "her2-positive": "HER2 positive",
+};
+/** A stated fact in words, for a caveat's detail: never a dimension's or a value's id. */
+function factWords(dimension: Dimension, values: readonly string[]): string {
+  const say = FACT_WORDS[dimension] ?? ((v: string) => RECEPTOR_WORDS[v] ?? v.replace(/-/g, " "));
+  return values.map(say).join(" or ");
+}
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** A cohort as a reader knows it: its description, without a closing full stop; never its id. */
+function cohortWords(g: ArgumentGraph, cohort: string | undefined): string {
+  const d = cohort ? envelopeGraph(g).cohorts.get(cohort)?.description : undefined;
+  return d ? d.replace(/\.\s*$/, "") : "a trial behind this option";
+}
 
 /**
  * What a reader must know before relying on an option's evidence for this patient: see `BoardCaveat`. A side channel,
@@ -586,13 +627,14 @@ export function boardCaveats(
       const told = stated.filter(x => x.f.via !== "none");
       if (!told.length || stated.some(x => x.f.fit === "inside")) continue;
       const values = findingValues(told[0].f);
-      const bounds = stated.map(x => `${x.cohort}: ${x.f.bound}${enrolledNote(x.f)}`).join("; ");
+      const bounds = stated.map(x => `${cohortWords(g, x.cohort)}: ${x.f.bound}${enrolledNote(x.f)}`).join("; ");
+      const fact = factWords(dimension, values);
       if (stated.every(x => x.f.fit === "outside")) {
         out.push({ option: opt.id, kind: "enrolment-outside", dimension, values, cohorts: stated.map(x => x.cohort), basis: ENVELOPE_BASIS,
-          detail: `${dimension} = ${values.join(" or ")} is outside the enrolment of every recorded trial behind this option (${bounds}): its result was not measured in people like this patient on that count, so it is extrapolated here` });
+          detail: `${sentence(fact)} is outside the enrolment of every recorded trial behind this option (${bounds}): its result was not measured in people like this patient on that count, so it is extrapolated here` });
       } else {
         out.push({ option: opt.id, kind: "enrolment-uncertain", dimension, values, cohorts: stated.map(x => x.cohort), basis: ENVELOPE_BASIS,
-          detail: `${dimension} = ${values.join(" or ")}: the recorded enrolment of the trials behind this option (${bounds}) does not settle whether this patient would have been admitted; check the protocol before relying on its result` });
+          detail: `${sentence(fact)}: the recorded enrolment of the trials behind this option (${bounds}) does not settle whether this patient would have been admitted; check the protocol before relying on its result` });
       }
       continue;
     }
@@ -601,12 +643,11 @@ export function boardCaveats(
     const values = valuesOf(patient, dimension);
     if (criterion === "ecog" && ((ecog !== undefined && ecog >= 2) || (ecog === undefined && allIn(values, POOR_PERFORMANCE)))) {
       const v = ecog !== undefined ? [String(ecog)] : [...values!];
-      // A Karnofsky bound survives inheritance, but cannot decide an ECOG score. Report it even
-      // when the board also raises a separate fitness warning for the stated performance status.
-      const cohorts = envelopeGraph(g).cohorts;
-      const kps = [...new Set(enrolment.cohorts.flatMap(c => c.chain ?? []))].flatMap(id => {
-        const envelope: BoardEnvelope | undefined = cohorts.get(id)?.envelope;
-        return envelope?.kpsMin === undefined ? [] : [{ id, min: envelope.kpsMin }];
+      // A Karnofsky bound survives inheritance (and a pooled cohort's parents' agreement), but cannot decide an ECOG
+      // score. Report it even when the board also raises a separate fitness warning for the stated performance status.
+      const kps = enrolment.cohorts.flatMap(c => {
+        const envelope = c.from ? resolveCohortEnvelope(envelopeGraph(g), c.from).envelope : undefined;
+        return envelope?.kpsMin === undefined ? [] : [{ id: c.from!, min: envelope.kpsMin }];
       });
       if (kps.length) {
         const bounds = [...new Set(kps.map(k => `KPS ≥ ${k.min}`))].join(" or ");
@@ -616,11 +657,11 @@ export function boardCaveats(
       }
       if (safety.some(a => a.dimension === dimension)) continue;
       out.push({ option: opt.id, kind: "enrolment-unrecorded", dimension, values: v, basis: ENVELOPE_BASIS,
-        detail: `performanceStatus = ${v.join(" or ")} (ECOG): no enrolment limit on performance status is recorded here for the trials behind this option, so whether they admitted anyone this unwell is not known; read the protocol before extrapolating its result` });
+        detail: `${sentence(factWords("performanceStatus", v))}: no enrolment limit on performance status is recorded here for the trials behind this option, so whether they admitted anyone this unwell is not known; read the protocol before extrapolating its result` });
     }
     if (criterion === "cns" && allIn(values, ACTIVE_CNS) && !safety.some(a => a.dimension === dimension)) {
       out.push({ option: opt.id, kind: "enrolment-unrecorded", dimension, values: [...values!], basis: ENVELOPE_BASIS,
-        detail: `cnsMetastasisStatus = ${values!.join(" or ")}: no brain-metastasis limit is recorded here for the trials behind this option, so whether they admitted active brain metastases is not known; CNS-directed treatment and the protocol's brain-metastasis criteria need review before relying on its result` });
+        detail: `${sentence(factWords("cnsMetastasisStatus", values!))}: no brain-metastasis limit is recorded here for the trials behind this option, so whether they admitted active brain metastases is not known; CNS-directed treatment and the protocol's brain-metastasis criteria need review before relying on its result` });
     }
   }
 
@@ -635,17 +676,17 @@ export function boardCaveats(
     });
     if (restricted.length) {
       out.push({ option: opt.id, kind: "cns-evidence-restricted", dimension: "cnsMetastasisStatus", values: [...cns], claims: restricted.map(r => r.id), basis: CNS_RESTRICTED_BASIS,
-        detail: `cnsMetastasisStatus = ${cns.join(" or ")}: ${restricted.map(r => r.id).join(", ")} rest${restricted.length > 1 ? "" : "s"} on an analysis that excluded people with brain metastases ("${restricted[0].statement}"), so the result may not transfer to this patient` });
+        detail: `${sentence(factWords("cnsMetastasisStatus", cns))}: ${restricted.length > 1 ? `${restricted.length} supporting results rest on analyses` : "a supporting result rests on an analysis"} that excluded people with brain metastases ("${restricted[0].statement}"), so the result may not transfer to this patient` });
     }
   }
 
   if (leptomeningeal && !encoded.has("cns")) {
     const recorded = (enrolment?.cohorts ?? []).flatMap(c => {
       const e = envelopeGraphCohortLepto(g, c.from);
-      return e ? [`${c.from}: leptomeningeal disease ${e}`] : [];
+      return e ? [`${cohortWords(g, c.from)}: leptomeningeal disease ${e}`] : [];
     });
     out.push({ option: opt.id, kind: "leptomeningeal", dimension: "cnsMetastasisStatus", values: [...cns!], basis: LEPTOMENINGEAL_BASIS,
-      detail: `cnsMetastasisStatus = leptomeningeal: leptomeningeal disease is not parenchymal brain metastasis, and ${recorded.length ? `the recorded enrolment says ${recorded.join("; ")}` : "no record here says whether the trials behind this option admitted it"}; this option's evidence does not cover it without that check, and leptomeningeal disease needs neuro-oncology review` });
+      detail: `Leptomeningeal disease is not parenchymal brain metastasis, and ${recorded.length ? `the recorded enrolment says ${recorded.join("; ")}` : "no record here says whether the trials behind this option admitted it"}; this option's evidence does not cover it without that check, and leptomeningeal disease needs neuro-oncology review` });
   }
 
   // Receptor conversion: the primary and a metastatic biopsy give different receptor types.
@@ -653,8 +694,8 @@ export function boardCaveats(
   if (primary?.length && metastatic?.length && !primary.some(v => metastatic.includes(v))) {
     const decision = valuesOf(patient, "receptorStatus");
     out.push({ option: opt.id, kind: "receptor-conversion", dimension: "metastaticReceptorStatus", values: [...metastatic], basis: CONVERSION_BASIS,
-      detail: `primaryReceptorStatus = ${primary.join(" or ")} but metastaticReceptorStatus = ${metastatic.join(" or ")}: the receptor type is discordant between the primary tumour and the metastatic biopsy (receptor conversion); confirm the metastatic result and select treatment on the type the board accepts`
-        + (decision?.length ? `, which receptorStatus states as ${decision.join(" or ")}` : "; receptorStatus, which these options are written on, is not stated") });
+      detail: `The primary tumour is ${factWords("primaryReceptorStatus", primary)} but the metastatic biopsy is ${factWords("metastaticReceptorStatus", metastatic)}: the receptor type is discordant between the primary tumour and the metastatic biopsy (receptor conversion); confirm the metastatic result and select treatment on the type the board accepts`
+        + (decision?.length ? `, stated here as ${factWords("receptorStatus", decision)}` : "; the receptor type these options are written on is not stated") });
   }
   return out;
 }
@@ -683,6 +724,26 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   return boardFor(g, model, bridgeHer2Low(patient, g.cancerParents), unreadFacts, opts, historyKnown, given, conflicts);
 }
 
+const REPRODUCTIVE_GATES: ReadonlySet<string> = new Set(["pregnancy-contraindicated", "pregnancy-fetal-harm", "cyp2d6-tamoxifen"]);
+
+/**
+ * A reproductive or CYP2D6 alert its option's own drugs raised, with the drugs of the backbones its trials allowed
+ * (`safetyRegimens`) that the same gate reads added. patient-safety.ts consults a backbone only when the option's own
+ * drugs leave a gate silent, so a pregnant patient was told about the option's own drug and not about the
+ * chemotherapy its trials gave with it. The severity stays the alert's own; the detail names the backbone drugs added.
+ */
+function withReproductiveBackbones(alerts: SafetyAlert[], options: ReadonlyMap<string, DecisionOption>, patient: Situation): SafetyAlert[] {
+  return alerts.map(a => {
+    const o = options.get(a.option);
+    if (!REPRODUCTIVE_GATES.has(a.gate) || !o?.coAdministered?.length) return a;
+    const drugs = [...new Set(safetyRegimens(o).flat())];
+    const found = reproductiveSafetyFindings(drugs, patient, { optionId: o.id }).alerts.find(f => f.gate === a.gate);
+    const extra = [...new Set((found?.drugs ?? []).map(d => (d === "fluorouracil-topical" ? "fluorouracil" : d)))].filter(d => !a.drugs.includes(d));
+    if (!extra.length) return a;
+    return { ...a, drugs: [...a.drugs, ...extra], detail: `${a.detail}; a backbone the trials allowed with it also gives ${extra.join(", ")}, which the same label warning covers` };
+  });
+}
+
 function boardFor(
   g: ArgumentGraph, model: DecisionModel, bridge: Her2Bridge, rawUnread: UnreadFact[], opts: BoardOptions,
   historyKnown: boolean, given: ReadonlySet<string> | undefined, conflicts: SituationConflict[],
@@ -697,7 +758,8 @@ function boardFor(
   const context = { atoms: opts.atoms, priorLines: lines };
   const evaluated = new Map(evaluateDecision(g, model, patient, context).map(o => [o.id, o]));
   const modelOptions = new Map(model.options.map(o => [o.id, o]));
-  const alerts = contraindicationAlertsFor(g, model, patient, [...evaluated.values()], context);
+  const alerts = withReproductiveBackbones(contraindicationAlertsFor(g, model, patient, [...evaluated.values()], context), modelOptions, patient);
+  const resistance = acquiredResistanceFindings(patient, opts.priorLines, g.cancerParents);
   const excluded = new Map(excludedOptions(alerts).map(c => [c.option, c]));
 
   const options: BoardOption[] = base.options.map(b => {
@@ -719,9 +781,10 @@ function boardFor(
     else if (unmet) verdict = "prerequisite-unmet";
     else if (ev.situationEligibility === "undetermined" || unknownPrior || otherCriteria.some(c => c.eligibility === "undetermined")) verdict = "undetermined";
     else {
-      // The verdict compareOptions gives an eligible option, from the same graded arguments.
+      // The verdict compareOptions gives an eligible option, from the same graded arguments: supported needs a
+      // comparative (effect) claim of moderate certainty or better, so uncontrolled rates alone stay uncertain.
       verdict = b.against.length && tierIndex(b.strongestAgainst) <= tierIndex(b.strongestFor) ? "contested"
-        : tierIndex(b.strongestFor) <= 1 && b.openDefeaters.length === 0 ? "supported" : "uncertain";
+        : tierIndex(b.strongestFor) <= 1 && tierIndex(b.strongestComparative) <= 1 && b.openDefeaters.length === 0 ? "supported" : "uncertain";
     }
     const open = OPEN.includes(verdict) || verdict === "undetermined";
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];
@@ -732,7 +795,11 @@ function boardFor(
       verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety,
       requiredScreens: open ? requiredScreensFor(opt, patient, g.cancerParents, opts.atoms) : [],
       ...(enrolment ? { enrolment } : {}),
-      caveats: open ? boardCaveats(g, opt, patient, opts.atoms, enrolment, safety) : [],
+      caveats: [
+        ...(open ? boardCaveats(g, opt, patient, opts.atoms, enrolment, safety) : []),
+        // Whatever the option's eligibility: after progression on these inhibitors every option may be the wrong one.
+        ...resistance.map((r): BoardCaveat => ({ option: b.id, kind: "acquired-resistance", dimension: r.dimension, values: r.values, detail: r.detail, basis: r.basis })),
+      ],
       counselling: open ? fertilityCounsellingFor(opt, patient) : [],
     };
   });

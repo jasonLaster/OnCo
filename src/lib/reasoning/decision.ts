@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { InterventionSchema, PRIOR_OUTCOMES, lineInClass, type PriorLine } from "./intervention";
+import { InterventionSchema, PRIOR_OUTCOMES, interventionKey, lineInClass, type PriorLine } from "./intervention";
 import { excludesSubtype } from "./subtype-exclusions";
 import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
@@ -92,19 +92,39 @@ export type DecisionModelInput = z.input<typeof DecisionModelSchema>;
 
 export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
 
-/** A label that says chemotherapy is part of the option: "with chemotherapy", "platinum-based", "chemoradiotherapy". */
-const NAMES_CHEMOTHERAPY = /\b(?:immuno)?chemo(?:therapy|radiotherapy|embolisation|embolization|immunotherapy)?\b|\bplatinum\b|\bdoublet\b/i;
+/** A chemotherapy word in a label: "chemotherapy", "chemoradiotherapy", "chemoembolisation", "platinum", "doublet". */
+const CHEMO_WORD = /\b(?:immuno)?chemo(?:therapy|radiotherapy|embolisation|embolization|immunotherapy)?\b|\bplatinum\b|\bdoublet\b/gi;
+/**
+ * The label before a chemotherapy word places it in the patient's history, not in the option: "after chemotherapy",
+ * "following platinum", "without chemotherapy", "instead of chemotherapy", "progression on a platinum doublet". A "then"
+ * or "with" after the lead starts a new clause ("after surgery, then chemotherapy"; "after resection with
+ * chemotherapy"), and a comma, semicolon or bracket ends it.
+ */
+const HISTORY_LEAD = /\b(?:after|following|before|without|instead of|progression on|months of|when)\b(?:(?!\b(?:then|with)\b)[^,;()])*$/i;
+/** A state the disease is in, not a treatment: "platinum-resistant", "platinum-sensitive", "chemo-refractory". */
+const STATE_TAIL = /^[- ](?:resistant|sensitive|refractory)\b/i;
+
+/**
+ * A label that says chemotherapy is part of the option ("with chemotherapy", "platinum-based", "chemoradiotherapy"),
+ * not only part of the patient's history ("after chemotherapy", "platinum-resistant relapse").
+ */
+const namesChemotherapy = (label: string): boolean => [...label.matchAll(CHEMO_WORD)].some(m =>
+  !HISTORY_LEAD.test(label.slice(0, m.index)) && !STATE_TAIL.test(label.slice(m.index! + m[0].length)));
+/** A strategy item that is chemotherapy by name ("strategy:further-chemotherapy", "strategy:platinum-doublet"). */
+const strategyChemotherapy = (o: Pick<DecisionOption, "intervention">): boolean =>
+  o.intervention.map(interventionKey).some(k => /^strategy:.*(?:chemo|platinum)/.test(k));
 
 export type UndeclaredBackbone = { model: string; option: string; label: string };
 
 /**
- * Options whose label names chemotherapy that neither `intervention` nor `coAdministered` gives: a hidden backbone,
- * which the safety gates cannot see. A cytotoxic drug in the option's own drugs (`CYTOTOXIC`, regimens expanded)
+ * Options whose label gives chemotherapy (`namesChemotherapy`: not a mention of past chemotherapy) or whose
+ * intervention names a chemotherapy strategy, that neither `intervention` nor `coAdministered` gives as drugs: a hidden
+ * backbone, which the safety gates cannot see. A cytotoxic drug in the option's own drugs (`CYTOTOXIC`, regimens expanded)
  * counts as declared. `scripts/reasoning/lint.ts` prints them; each is a backbone still to be read from its protocol.
  */
 export function undeclaredBackbones(models: readonly DecisionModel[]): UndeclaredBackbone[] {
   return models.flatMap(m => m.options
-    .filter(o => NAMES_CHEMOTHERAPY.test(o.label) && !o.coAdministered?.length && !optionDrugs(o).some(d => CYTOTOXIC.includes(d)))
+    .filter(o => (namesChemotherapy(o.label) || strategyChemotherapy(o)) && !o.coAdministered?.length && !optionDrugs(o).some(d => CYTOTOXIC.includes(d)))
     .map(o => ({ model: m.id, option: o.id, label: o.label })));
 }
 

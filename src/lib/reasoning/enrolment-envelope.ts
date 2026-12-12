@@ -13,7 +13,8 @@ import { numericBands, situationBranches, type AtomicValues, type Dimension, typ
  * verdict, and a caller (the tumour board) decides what to print.
  *
  *   resolveCohortEnvelope    the envelope a cohort declares, merged field by field with what its chain of single
- *                            parents declares (a sub-cohort lies inside its parent's protocol); never a guess between two.
+ *                            parents declares (a sub-cohort lies inside its parent's protocol). A cohort in two or more
+ *                            parents inherits only the bounds every parent states alike; never a guess between two.
  *   evaluateEnrolmentEnvelope one finding per criterion: inside, outside, unknown (stated, but the patient's facts do not
  *                            decide it), or not-stated (the protocol bound is not recorded).
  *   optionEnrolment          the same across the cohorts of an option's supporting evidence: each result's nearest
@@ -62,6 +63,11 @@ export type EnvelopeExtensions = {
   renalMinCrClFemale?: number;
   /** Another way to meet the renal criterion (a serum creatinine limit), in the protocol's words. */
   renalSerumCreatinineAlternative?: string;
+  /**
+   * A Karnofsky floor. No criterion here reads it (a Karnofsky threshold is not converted into an ECOG score); it is
+   * resolved with the rest so that the board can report it, inherited or agreed by two parents like any other bound.
+   */
+  kpsMin?: number;
 };
 /** An envelope as this module reads it: the schema's fields and, where present, the extensions. */
 export type ReadEnvelope = EnrolmentEnvelope & EnvelopeExtensions;
@@ -79,6 +85,8 @@ export type ResolvedEnvelope =
     inherited: boolean;
     /** Every cohort whose envelope contributed a field, nearest first. */
     chain: string[];
+    /** Cohorts with two or more parents whose shared bounds were read, nearest first (`agreedParentEnvelope`). */
+    pooled?: string[];
   }
   | { cohort: string; envelope: undefined; reason: "unknown-cohort" | "none" | "ambiguous" | "cycle"; parents?: string[] };
 
@@ -89,7 +97,7 @@ export type ResolvedEnvelope =
 const FIELD_GROUPS: readonly (readonly (keyof ReadEnvelope)[])[] = [
   ["ecogMax"], ["ageMin"], ["ageMax"], ["cns"], ["leptomeningeal"],
   ["renalMinCrCl", "renalMinCrClExclusive", "renalMinCrClFemale", "renalSerumCreatinineAlternative"],
-  ["lvefMin", "lvefMinExclusive"],
+  ["lvefMin", "lvefMinExclusive"], ["kpsMin"],
 ];
 
 /** A sub-cohort's envelope over its parent's: the child's own groups, the parent's for the rest, figures merged. */
@@ -108,18 +116,48 @@ function mergeEnvelope(child: ReadEnvelope, parent: ReadEnvelope): ReadEnvelope 
 }
 
 /**
+ * The bounds every parent's envelope states alike, field group by field group (`FIELD_GROUPS`), with the parents'
+ * sources; undefined when no group is stated by all of them with one value. Enrolled figures and organ notes are not
+ * carried: they describe each parent's own enrolment, not the pooled cohort's.
+ */
+function agreedParentEnvelope(parents: readonly ReadEnvelope[]): ReadEnvelope | undefined {
+  const out: Record<string, unknown> = {};
+  let agreed = false;
+  for (const group of FIELD_GROUPS) {
+    if (!parents.every(e => group.some(f => e[f] !== undefined))) continue;
+    if (new Set(parents.map(e => JSON.stringify(group.map(f => e[f] ?? null)))).size !== 1) continue;
+    for (const f of group) if (parents[0][f] !== undefined) out[f] = parents[0][f];
+    agreed = true;
+  }
+  if (!agreed) return undefined;
+  const sources = parents.flatMap(e => e.sources);
+  out.sources = sources.filter((x, i) => sources.findIndex(y => y.url === x.url && y.text === x.text) === i);
+  return out as ReadEnvelope;
+}
+
+/**
  * The envelope a cohort declares, merged field by field with every envelope up its chain of single parents: a
  * sub-cohort lies inside its parent's protocol, so a bound the parent recorded and the child did not still holds for
  * it, and an enrolled figure the parent reported is not dropped. The nearer cohort's own value wins. A cohort with
- * two or more parents inherits nothing from them: their protocols may differ, and choosing one would be a guess.
+ * two or more parents inherits only what every parent's resolved envelope states alike (`agreedParentEnvelope`): a
+ * bound on which their protocols differ, or that one of them does not record, is not inherited, since choosing one
+ * would be a guess. With nothing agreed it inherits nothing, and the reason is `ambiguous`.
  */
 export function resolveCohortEnvelope(g: Pick<EnvelopeGraph, "cohorts">, cohortId: string): ResolvedEnvelope {
-  const seen = new Set<string>();
-  const found: { id: string; envelope: ReadEnvelope }[] = [];
+  return resolveFrom(g, cohortId, new Set());
+}
+
+function resolveFrom(g: Pick<EnvelopeGraph, "cohorts">, cohortId: string, visited: ReadonlySet<string>): ResolvedEnvelope {
+  const seen = new Set<string>(visited);
+  const found: { id: string; envelope: ReadEnvelope; chain?: string[]; pooled?: true }[] = [];
   const done = (reason: "none" | "ambiguous" | "cycle", parents?: string[]): ResolvedEnvelope => {
     if (!found.length) return { cohort: cohortId, envelope: undefined, reason, ...(parents ? { parents } : {}) };
     const envelope = found.slice(1).reduce((acc, x) => mergeEnvelope(acc, x.envelope), found[0].envelope);
-    return { cohort: cohortId, envelope, from: found[0].id, inherited: found[0].id !== cohortId, chain: found.map(x => x.id) };
+    const chain = [...new Set(found.flatMap(x => x.chain ?? [x.id]))];
+    const pooled = found.filter(x => x.pooled).map(x => x.id);
+    return {
+      cohort: cohortId, envelope, from: found[0].id, inherited: found[0].id !== cohortId || !!found[0].pooled, chain, ...(pooled.length ? { pooled } : {}),
+    };
   };
   for (let cur = cohortId; ;) {
     const c = g.cohorts.get(cur);
@@ -128,7 +166,16 @@ export function resolveCohortEnvelope(g: Pick<EnvelopeGraph, "cohorts">, cohortI
     seen.add(cur);
     const parents = cohortParents(c);
     if (!parents.length) return done("none");
-    if (parents.length > 1) return done("ambiguous", parents);
+    if (parents.length > 1) {
+      if (parents.some(p => seen.has(p))) return done("cycle");
+      const resolved = parents.map(p => resolveFrom(g, p, seen));
+      const envelopes = resolved.flatMap(r => (r.envelope ? [r.envelope] : []));
+      const agreed = envelopes.length === parents.length ? agreedParentEnvelope(envelopes) : undefined;
+      if (!agreed) return done("ambiguous", parents);
+      // Filed under the pooled cohort itself: neither parent alone is where its bounds come from.
+      found.push({ id: cur, envelope: agreed, chain: [cur, ...resolved.flatMap(r => (r.envelope ? r.chain : []))], pooled: true });
+      return done("none");
+    }
     if (seen.has(parents[0])) return done("cycle");
     cur = parents[0];
   }
@@ -221,6 +268,9 @@ type CriterionSpec = {
 
 const ageSpan = (e: ReadEnvelope): Span => ({ lo: e.ageMin ?? 0, hi: e.ageMax ?? Infinity });
 
+/** The ejection fraction below which the board reads a measured LVEF as reduced (patient-safety.ts, `cardiac-lvef-measured`). */
+const LVEF_REDUCED_BELOW = 50;
+
 /** The clearance floors: the general one and, where the protocol sets one, the lower floor for women. */
 const renalFloors = (e: ReadEnvelope): { hi: number; lo: number } => {
   const floors = [e.renalMinCrCl!, ...(e.renalMinCrClFemale !== undefined ? [e.renalMinCrClFemale] : [])];
@@ -305,6 +355,13 @@ const CRITERIA: readonly CriterionSpec[] = [
     // `cardiacFunction` is read against the treating team's own threshold, not a number, so it cannot decide a
     // protocol's numeric bound either way. Only a measured fraction does.
     bandFit: () => "unknown",
+    // The one contradiction that holds whatever the team's threshold: a fraction below 50%, which the board already
+    // treats as reduced before an anthracycline or HER2-directed drug (patient-safety.ts, the measured LVEF gate),
+    // stated as preserved. A measured 50% or more stated as reduced is left alone: some teams' thresholds are higher.
+    inBand: (value, v) => {
+      if (value === "lvef-preserved") return v >= LVEF_REDUCED_BELOW;
+      return value === "lvef-reduced" && v < LVEF_REDUCED_BELOW ? true : undefined;
+    },
   },
 ];
 

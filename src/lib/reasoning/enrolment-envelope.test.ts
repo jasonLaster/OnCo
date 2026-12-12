@@ -478,3 +478,50 @@ describe("the corpus", () => {
     expect(resolveCohortEnvelope(eg, anyCohort).cohort).toBe(anyCohort);
   });
 });
+
+describe("Wave 19A: an ejection fraction that contradicts its band, and bounds two parents share", () => {
+  it("flags a measured LVEF below 50% stated as preserved, and leaves a higher threshold's reduced alone", () => {
+    const g = graph([cohort("t", { envelope: FIRST_LINE }), cohort("n")]);
+    const low = evaluateEnrolmentEnvelope(g, "t", { cardiacFunction: ["lvef-preserved"] }, { lvefPercent: 30 });
+    expect(low.findings.find(f => f.criterion === "cardiac")).toMatchObject({ fit: "outside", via: "atom", patient: 30, conflict: true });
+    expect(low.conflicts).toEqual(["cardiac"]);
+    // Recorded or not, the contradiction is in the patient's facts.
+    expect(evaluateEnrolmentEnvelope(g, "n", { cardiacFunction: ["lvef-preserved"] }, { lvefPercent: 30 }).conflicts).toEqual(["cardiac"]);
+    expect(evaluateEnrolmentEnvelope(g, "t", { cardiacFunction: ["lvef-preserved"] }, { lvefPercent: 55 }).conflicts).toBeUndefined();
+    expect(evaluateEnrolmentEnvelope(g, "t", { cardiacFunction: ["lvef-reduced"] }, { lvefPercent: 30 }).conflicts).toBeUndefined();
+    expect(evaluateEnrolmentEnvelope(g, "t", { cardiacFunction: ["lvef-reduced"] }, { lvefPercent: 52 }).conflicts).toBeUndefined();
+    expect(evaluateEnrolmentEnvelope(g, "t", { cardiacFunction: ["lvef-preserved", "lvef-reduced"] }, { lvefPercent: 30 }).conflicts).toBeUndefined();
+  });
+
+  const A: EnrolmentEnvelope = { ecogMax: 1, ageMin: 18, cns: "excluded", lvefMin: 50, sources: [quote("Adults 18 or older, ECOG 0 or 1, LVEF 50% or more; brain metastases excluded.")] };
+  const B: EnrolmentEnvelope = { ecogMax: 1, ageMin: 18, cns: "treated-stable-only", renalMinCrCl: 30, sources: [quote("Aged 18 or older with ECOG 0 to 1 and creatinine clearance of 30 mL/min or more; treated stable brain metastases allowed.")] };
+  const g = graph([
+    cohort("a", { envelope: A }), cohort("b", { envelope: B }), cohort("c", { envelope: OLDER }),
+    cohort("ab", { containedIn: ["a", "b"] }), cohort("ab-sub", { containedIn: "ab" }),
+    cohort("ab-own", { containedIn: ["a", "b"], envelope: { ageMax: 75, sources: [quote("Up to 75 years.")] } }),
+    cohort("ac", { containedIn: ["a", "c"] }), cohort("a-bare", { containedIn: ["a", "bare"] }), cohort("bare"),
+  ]);
+
+  it("inherits what every parent states alike, and nothing the parents disagree on or one leaves unrecorded", () => {
+    const ab = resolveCohortEnvelope(g, "ab");
+    expect(ab).toMatchObject({ from: "ab", inherited: true, pooled: ["ab"] });
+    expect(ab.envelope).toMatchObject({ ecogMax: 1, ageMin: 18 });
+    expect(ab.envelope!.cns).toBeUndefined();
+    expect(ab.envelope!.lvefMin).toBeUndefined();
+    expect(ab.envelope!.renalMinCrCl).toBeUndefined();
+    expect(ab.envelope!.enrolled).toBeUndefined();
+    expect("chain" in ab ? ab.chain : []).toEqual(expect.arrayContaining(["a", "b"]));
+    expect(envelopeNumberGrounding(ab.envelope!)).toEqual([]);
+    const ps2 = evaluateEnrolmentEnvelope(g, "ab", { performanceStatus: ["2"], cnsMetastasisStatus: ["stable-treated"] });
+    expect(fitOf(ps2, "ecog")).toBe("outside");
+    expect(fitOf(ps2, "cns")).toBe("not-stated");
+    // A sub-cohort of the pooled cohort, and a pooled cohort with its own bounds, read the same agreed bounds.
+    expect(resolveCohortEnvelope(g, "ab-sub")).toMatchObject({ from: "ab", inherited: true, envelope: { ecogMax: 1, ageMin: 18 } });
+    expect(resolveCohortEnvelope(g, "ab-own")).toMatchObject({ from: "ab-own", envelope: { ecogMax: 1, ageMin: 18, ageMax: 75 } });
+  });
+
+  it("stays ambiguous when the parents agree on nothing or one records nothing", () => {
+    expect(resolveCohortEnvelope(g, "ac")).toMatchObject({ envelope: undefined, reason: "ambiguous", parents: ["a", "c"] });
+    expect(resolveCohortEnvelope(g, "a-bare")).toMatchObject({ envelope: undefined, reason: "ambiguous", parents: ["a", "bare"] });
+  });
+});

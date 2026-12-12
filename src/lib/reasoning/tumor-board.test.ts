@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { acquiredResistanceFindings } from "./acquired-resistance";
 import { optionSituations } from "./decision";
+import { optionDrugs, safetyRegimens } from "./patient-safety";
+import { reproductiveSafetyFindings } from "./reproductive-safety";
 import type { Situation } from "./situation";
 import { bridgeHer2Low, compareOptionsForBoard, situationConflicts, type BoardComparison } from "./tumor-board";
 
@@ -136,5 +139,84 @@ describe("the enrolment and caveat side channel", () => {
     expect(converted.row.caveats.find(c => c.kind === "receptor-conversion")?.detail).toMatch(/discordant/);
     const same = board("mhrpos-first-ribociclib", { primaryReceptorStatus: ["hr-positive-her2-negative"], metastaticReceptorStatus: ["hr-positive-her2-negative"] });
     expect(same.row.caveats.filter(c => c.kind === "receptor-conversion")).toEqual([]);
+  });
+});
+
+describe("Wave 19A: the board's verdict, prose, reproductive backbones and acquired resistance", () => {
+  const model = (id: string) => decisionModels.find(m => m.options.some(o => o.id === id))!;
+  const option = (id: string) => model(id).options.find(o => o.id === id)!;
+
+  it("never calls an option supported on uncontrolled rates alone", () => {
+    // T-DXd after T-DXd rests on one single-arm response rate: no comparative claim, so at best uncertain.
+    const { row } = board("mher2-after-tdxd");
+    expect(row.strongestComparative).toBe("untested");
+    expect(row.verdict).not.toBe("supported");
+    for (const id of ["mher2-after-tdxd", "rectal-dostarlimab", "aml-revumenib-npm1", "opt-mnsclc-keynote-189", "mtnbc-later-sg"]) {
+      const r = board(id).row;
+      if (r.verdict === "supported") expect(["high", "moderate"], id).toContain(r.strongestComparative);
+      else if (r.strongestComparative === "untested") expect(r.verdict, id).not.toBe("supported");
+    }
+  });
+
+  it("writes caveats in words: no dimension names, cohort ids or claim ids", () => {
+    const ids = [...g.cohorts.keys(), ...g.claims.keys()].filter(id => id.includes("-"));
+    for (const [id, facts] of [
+      ["mtnbc-later-sg", { performanceStatus: ["2"], cnsMetastasisStatus: ["active-untreated"] }],
+      ["opt-mel-first-nivo-ipi", { performanceStatus: ["2"] }],
+      ["opt-mnsclc-osimertinib", { cnsMetastasisStatus: ["leptomeningeal"] }],
+      ["mhrpos-first-ribociclib", { primaryReceptorStatus: ["hr-positive-her2-negative"], metastaticReceptorStatus: ["triple-negative"], receptorStatus: undefined }],
+    ] as const) {
+      const { row } = board(id, facts);
+      expect(row.caveats.length, id).toBeGreaterThan(0);
+      for (const c of row.caveats) {
+        const text = `${c.detail} ${c.basis}`;
+        expect(text, id).not.toMatch(/\b(?:performanceStatus|cnsMetastasisStatus|renalFunction|cardiacFunction|ageBand|receptorStatus|primaryReceptorStatus|metastaticReceptorStatus)\b/);
+        const tokens = new Set(text.match(/\b[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*\b/g) ?? []);
+        expect(ids.filter(x => tokens.has(x)), `${id}: ${c.detail}`).toEqual([]);
+      }
+    }
+    // The structured fields still carry the ids a program needs.
+    expect(board("mtnbc-later-sg", { cnsMetastasisStatus: ["active-untreated"] }).row.caveats.find(c => c.kind === "cns-evidence-restricted")?.claims).toContain("mtnbc-ascent-pfs");
+  });
+
+  it("puts the backbone drugs the trials allowed on a pregnancy alert the option's own drug raised", () => {
+    const o = option("mtnbc-pembro-chemo");
+    const patient = P({ ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] });
+    const row = compareOptionsForBoard(g, model(o.id), patient).options.find(x => x.id === o.id)!;
+    const expected = reproductiveSafetyFindings([...new Set(safetyRegimens(o).flat())], patient).alerts;
+    expect(expected.length).toBeGreaterThan(0);
+    for (const e of expected) {
+      expect(row.safety.some(a => a.gate === e.gate && e.drugs.every(d => a.drugs.includes(d))), e.gate).toBe(true);
+    }
+    const pregnancy = row.safety.filter(a => a.dimension === "pregnancyStatus");
+    expect(pregnancy.flatMap(a => a.drugs).some(d => !optionDrugs(o).includes(d))).toBe(true);
+  });
+
+  it("asks for re-testing after progression on an EGFR, ALK or KIT inhibitor, on every option whatever its eligibility", () => {
+    const lung = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-later-line"], driverAlteration: ["egfr-sensitizing"] });
+    const egfr = compareOptionsForBoard(g, model("opt-mnsclc-osimertinib"), lung, { priorLines: [{ drug: "osimertinib", outcome: "progressed" }] });
+    expect(egfr.rejected).toBe(false);
+    for (const o of egfr.options) {
+      const c = o.caveats.find(x => x.kind === "acquired-resistance");
+      expect(c?.detail, o.id).toMatch(/EGFR/);
+      expect(c?.detail, o.id).toMatch(/Re-test/);
+    }
+    const alk = compareOptionsForBoard(g, model("opt-mnsclc-osimertinib"), P({ ...lung, driverAlteration: ["alk-rearranged"] }), { priorLines: [{ drug: "alectinib", outcome: "progressed" }] });
+    expect(alk.options.every(o => o.caveats.some(c => c.kind === "acquired-resistance" && /ALK/.test(c.detail)))).toBe(true);
+    // Stopped for side effects is not resistance.
+    const intolerant = compareOptionsForBoard(g, model("opt-mnsclc-osimertinib"), lung, { priorLines: [{ drug: "osimertinib", outcome: "intolerant" }] });
+    expect(intolerant.options.flatMap(o => o.caveats).filter(c => c.kind === "acquired-resistance")).toEqual([]);
+
+    const gist = P({ cancer: "gist", gistSetting: ["after-imatinib"], gistGenotype: ["kit-exon-11"] });
+    const kit = compareOptionsForBoard(g, model("gist-sunitinib"), gist, { priorLines: [{ drug: "imatinib", outcome: "progressed" }] });
+    const text = kit.options.flatMap(o => o.caveats).filter(c => c.kind === "acquired-resistance").map(c => c.detail).join(" ");
+    expect(text).toMatch(/KIT/);
+    expect(text).toMatch(/exons 13 and 14/);
+    expect(text).toMatch(/exons 17 and 18/);
+    // A stated resistance result is the re-test done.
+    const tested = compareOptionsForBoard(g, model("gist-sunitinib"), P({ ...gist, gistResistance: ["exon-17-18-only"] }), { priorLines: [{ drug: "imatinib", outcome: "progressed" }] });
+    expect(tested.options.flatMap(o => o.caveats).filter(c => c.kind === "acquired-resistance")).toEqual([]);
+    // Imatinib in another cancer is not a KIT prompt.
+    expect(acquiredResistanceFindings(P({ cancer: "cml" }), [{ drug: "imatinib", outcome: "progressed" }], g.cancerParents)).toEqual([]);
   });
 });

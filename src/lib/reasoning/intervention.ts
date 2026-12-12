@@ -101,6 +101,10 @@ export const DRUG_CLASSES: { readonly [drugClass: string]: readonly string[] } =
   "top1i-adc": ["trastuzumab-deruxtecan", "sacituzumab-govitecan", "datopotamab-deruxtecan"],
   platinum: ["cisplatin", "carboplatin", "oxaliplatin"],
   "egfr-tki": ["osimertinib", "gefitinib", "erlotinib", "afatinib"],
+  "alk-tki": ["alectinib", "lorlatinib", "brigatinib", "ceritinib", "crizotinib", "ensartinib"],
+  // Inhibitors given for KIT-driven GIST. Imatinib also inhibits BCR-ABL, so a reader of this class keeps to GIST
+  // (acquired-resistance.ts does).
+  "kit-tki": ["imatinib", "sunitinib", "regorafenib", "ripretinib", "avapritinib"],
   "endocrine-therapy": ["tamoxifen", "letrozole", "anastrozole", "exemestane", "fulvestrant"],
 };
 

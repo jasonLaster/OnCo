@@ -413,13 +413,20 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
 }
 
 export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity: SafetySeverityLite; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string };
+export type SafetyAtomsLite = { readonly [quantity: string]: number | string | undefined };
 
 /**
  * `contraindicationAlertsFor` (patient-safety.ts) for the drug gates above: for every option the person is not ruled out
  * of, each gate whose dimension the person states only values it acts on, that the option's own branches leave open,
  * and that matches the option's drugs. A gate on a dimension other options are written on warns instead of excluding.
  */
-export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation: Lite, patient: Patient, parents: ReadonlyMap<string, string>): SafetyAlertLite[] {
+export function safetyAlertsLite(
+  options: readonly SafetyOptionLite[],
+  situation: Lite,
+  patient: Patient,
+  parents: ReadonlyMap<string, string>,
+  _atoms?: SafetyAtomsLite,
+): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
   const out: SafetyAlertLite[] = [];
   const active = expandedGates.filter(gate => {

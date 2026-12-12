@@ -1,35 +1,14 @@
-import { z } from "zod";
-import { EnrolmentEnvelopeSchema } from "./enrolment-envelopes-wave15";
+import { registry, Wave16EnvelopeSchema, type Wave16Envelope } from "./enrolment-envelopes-schema";
+import { envelopesWave23BreastGynae } from "./envelopes-wave23-breast-gynae";
+import { envelopesWave23Gi } from "./envelopes-wave23-gi";
+import { envelopesWave23GuMelanomaHnscc } from "./envelopes-wave23-gu-melanoma-hnscc";
+import { envelopesWave23HemeLymphoid } from "./envelopes-wave23-heme-lymphoid";
+import { envelopesWave23MyeloidCnsSarcoma } from "./envelopes-wave23-myeloid-cns-sarcoma";
+import { envelopesWave23Thoracic } from "./envelopes-wave23-thoracic";
 
-/**
- * Standalone cohort data for the graph integrator. Keep strict cutoffs, alternative routes and
- * the original performance scale intact. The graph's inclusive bounds alone cannot encode them.
- * Age fields below use registry ages unless a protocol line or paper gives the range.
- * Registry criteria retain their list direction. Leading list markers and Markdown escapes are removed.
- */
-export const Wave16EnvelopeSchema = EnrolmentEnvelopeSchema.extend({
-  // Some registries omit a lower age bound or contradict their own minimum age field.
-  ageMin: EnrolmentEnvelopeSchema.shape.ageMin.optional(),
-  // An absent or unrepresentable CNS rule must stay unknown on the board.
-  cns: EnrolmentEnvelopeSchema.shape.cns.optional(),
-  kpsMin: z.number().int().min(0).max(100).optional(),
-  renalMinCrClExclusive: z.boolean().optional(),
-  // Protocol data only. The board has no sex-specific QTcF comparator.
-  qtcFMaxMs: z.strictObject({
-    male: z.number().positive(), female: z.number().positive(), exclusive: z.boolean(),
-  }).optional(),
-}).refine(row => (row.ageMin !== undefined) !== Boolean(row.unverified?.ageMin), "Record a minimum age or explain the gap.")
-  .refine(row => Boolean(row.cns) !== Boolean(row.unverified?.cns), "Record a CNS policy or explain the gap.");
-export type Wave16Envelope = z.infer<typeof Wave16EnvelopeSchema>;
-type Source = Wave16Envelope["sources"][number];
+export { registry, Wave16EnvelopeSchema, type Wave16Envelope };
 
 const checkedOn = "2026-12-12";
-const registry = (nctId: string, section: NonNullable<Source["section"]>, supports: string[], text: string,
-  field = "eligibility criteria"): Source => ({
-  section, supports, text, checkedOn,
-  label: `ClinicalTrials.gov ${nctId}, ${field}`,
-  url: `https://clinicaltrials.gov/study/${nctId}`,
-});
 
 // ASCENT enrolled one trial population. The primary analysis applied a further CNS restriction.
 const ascentProtocol = {
@@ -979,4 +958,10 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
       registry("NCT00777244", "exclusion", ["renalMinCrCl"], "Renal insufficiency (creatinine clearance < 40 ml/min) or liver insufficiency (serum bilirubin > 2 times the upper normal range and/or serum transaminases (AST/SGOT, ALT/SGPT, but not gamma Glutamyl Transpeptidase) >3 times the upper normal range). Creatinine clearance may be calculated according to validated formulas (Crockoft's or MDRD)"),
     ],
   },
+  ...envelopesWave23Thoracic,
+  ...envelopesWave23BreastGynae,
+  ...envelopesWave23Gi,
+  ...envelopesWave23GuMelanomaHnscc,
+  ...envelopesWave23HemeLymphoid,
+  ...envelopesWave23MyeloidCnsSarcoma,
 ];

@@ -404,7 +404,7 @@ export const DIMENSIONS = {
   // gates of patient-safety.ts and by no trial population yet. A gate acts only on a value the patient states: a fact
   // left open is never read as normal, nor as a contraindication.
   /** Liver function: Child-Pugh class, or bilirubin and transaminases against the upper limit of normal. */
-  hepaticFunction: ["adequate", "moderately-impaired", "severely-impaired"],
+  hepaticFunction: ["adequate", "mildly-impaired", "moderately-impaired", "severely-impaired"],
   /** Oesophageal or gastric varices and bleeding risk, before an anti-VEGF drug. */
   varicesBleedingRisk: ["screened-and-managed", "unscreened", "untreated-high-risk-or-recent-bleed"],
   /** Dihydropyrimidine dehydrogenase (DPD) status from DPYD genotype or phenotype, before a fluoropyrimidine. */
@@ -696,6 +696,21 @@ export const DIMENSIONS = {
   ksPriorSystemic: ["none", "given"],
   /** Which organ was transplanted; the sirolimus evidence is in kidney recipients. */
   ksGraft: ["kidney", "liver", "lung", "other-organ"],
+  // Eval v10 universal clinical safety, blood-count and assay-reflex dimensions (Wave 23).
+  /** Gastric acid-reducing comedication (PPI, H2 antagonist or local antacid). */
+  acidReducer: ["none", "ppi", "h2", "antacid"],
+  /** P-glycoprotein inhibitor comedication. */
+  pgpComedication: ["none", "inhibitor"],
+  /** Strong CYP2C8 inhibitor comedication. */
+  cyp2c8Comedication: ["none", "strong-inhibitor"],
+  /** Strong CYP1A2 inhibitor comedication. */
+  cyp1a2Comedication: ["none", "strong-inhibitor"],
+  /** Baseline absolute neutrophil count floor before myelosuppressive therapy. */
+  anc: ["1500-or-higher", "below-1500", "below-1000"],
+  /** Baseline platelet count floor (below-50000 precedes below-150000 for unambiguous matching). */
+  platelets: ["150000-or-higher", "below-50000", "below-150000"],
+  /** Equivocal HER2 IHC 2+ staining awaiting reflex in situ hybridisation (ISH). */
+  her2Reflex: ["ihc-2-pending-ish"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1126,6 +1141,13 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   ksExtent: { cancers: ["kaposi-sarcoma"] },
   ksPriorSystemic: { cancers: ["kaposi-sarcoma"] },
   ksGraft: { cancers: ["kaposi-sarcoma"] },
+  acidReducer: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  pgpComedication: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  cyp2c8Comedication: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  cyp1a2Comedication: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  anc: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  platelets: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  her2Reflex: { cancers: "all", reservedReason: SAFETY_RESERVED },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

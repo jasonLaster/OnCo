@@ -51,7 +51,7 @@ function screen(g: ArgumentGraph, id: string, facts: Facts, atoms: AtomicValues 
     uncertainties: [], requiresPrior: [], conflictsWith: [],
   }] };
   const server: Alert[] = contraindicationAlertsFor(g, model, patient, [{ id, eligibility: "applies" }], { atoms });
-  const browser: Alert[] = safetyAlertsLite([{ id, intervention, branches: [situation] }], situation, patient, g.cancerParents);
+  const browser: Alert[] = safetyAlertsLite([{ id, intervention, branches: [situation] }], situation, patient, g.cancerParents, atoms);
   const select = (alerts: Alert[], match: (a: Alert) => boolean) =>
     alerts.filter(a => a.drugs.includes(id) && match(a));
   return (match: (a: Alert) => boolean) => {

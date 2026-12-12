@@ -151,6 +151,7 @@ const dimensions = [
   "accSetting", "accResectionMargin", "accKi67", "accStage", "accPriorPlatinum",
   "pcnslSetting", "pcnslAge", "pcnslFitness", "pcnslInduction", "pcnslResponse",
   "ksType", "ksStage", "ksArt", "ksExtent", "ksPriorSystemic", "ksGraft",
+  "acidReducer", "pgpComedication", "cyp2c8Comedication", "cyp1a2Comedication", "anc", "platelets", "her2Reflex",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

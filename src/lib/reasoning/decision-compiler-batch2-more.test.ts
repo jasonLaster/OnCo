@@ -1,14 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { pancreaticFirstTreatmentCompiledConfig as pancreaticConfig } from "@/data/compiled-tools/pancreatic-first-treatment";
+import { compiledToolConfig } from "@/lib/compiled-decision-tools";
+import { safetyRegimens } from "./patient-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import {
   DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers,
-  type Answers, type DecisionTool,
+  type DecisionTool,
 } from "@/lib/decision-tools";
-import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, type DerivedQuestion, type QuoteRef } from "./decision-compiler";
+import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, type QuoteRef } from "./decision-compiler";
 import { actionEvidenceFailures, inspectToolSafety } from "./eval-v4-tool-safety";
 
 const graph = argumentGraph();
-const bcc = HAND_WRITTEN_DECISION_TOOLS.find(t => t.id === "bcc-low-risk-treatment")!;
+const pancreatic = HAND_WRITTEN_DECISION_TOOLS.find(t => t.id === "pancreatic-first-treatment")!;
+const pancreaticModel = decisionModels.find(m => m.id === "pancreatic-first-decision")!;
+const pancreaticShadow = compileDecisionModelToTool(graph, pancreaticModel, pancreaticConfig);
 const prostate = HAND_WRITTEN_DECISION_TOOLS.find(t => t.id === "prostate-localised")!;
 
 // Share presentation and safety annotations, never the classic decide function or its quotations.
@@ -83,106 +88,24 @@ const prostateConfig: CompileConfig = {
   ],
 };
 
-// The classic BCC screen distinguishes a high-risk site OR subtype from immune suppression alone.
-// With neither, a face or scalp site still leaves clinical risk open. A preference about appearance
-// or visits cannot establish that excision is unsuitable. The surgery comparison is always available.
-const screen = ({ subtype, site, immune }: Answers) =>
-  subtype === "highrisk" || site === "hzone" ? "mohs" : immune === "yes" ? "immune" : site === "lowrisk" ? "low" : "open";
-const high = ["mohs", "immune"];
-const other = ["low", "open"];
-const b = wording(bcc, "bcc-");
-const bccPresentation = presentation(bcc, {
-  subtype: { superficial: { bccSubtype: ["superficial"] }, nodular: { bccSubtype: ["nodular"] }, highrisk: { bccSubtype: ["other"] } },
-  priority: { cure: { bccExcision: ["suitable-and-accepted"] } },
-});
-const screenQuestion: DerivedQuestion = {
-  id: "screen", label: "Risk features from the biopsy, site and medicines", from: ["subtype", "site", "immune"],
-  answers: [
-    ...high.map(value => ({ value, set: { bccRisk: ["high"] } })),
-    { value: "low", set: { bccRisk: ["low"] } }, { value: "open", set: {} },
-  ],
-  derive: screen,
-};
-const bccConfig: CompileConfig = {
-  ...bccPresentation,
-  questions: [...bccPresentation.questions, {
-    id: screenQuestion.id, label: screenQuestion.label, icon: "flag",
-    options: screenQuestion.answers.map(o => ({ ...o, label: o.value })),
-  }],
-  unasked: [{ dimension: "bccPresentation", label: "Whether this is the first occurrence", reason: "The nodular question does not establish whether the lesion has come back." }],
-  cards: [
-    { ...b("immunosuppressed", "immune", ["transplant", 1], "transplant"), companion: { immune: ["yes"] } },
-    { ...b("high-risk-surgery", "mohs-selection", "avoid-topicals", ["risk", 3], "review-scope"), companion: { screen: high } },
-    { ...b("mohs-site", ["mohs-selection", 3], "mohs-primary", "mohs-recurrent"), companion: { screen: ["mohs"] } },
-    { ...b("mohs-day", ["mohs-time", 2], ["mohs-time", 3], ["mohs-time", 1]), companion: { screen: ["mohs"] } },
-    { ...b("radiotherapy", "rt-recurrence", "rt-appearance", "rt-exclusions"), companion: { screen: high, priority: ["avoid"] } },
-    { ...b("cure-priority", "excision", ["sins-control", 2], ["mohs-primary", 2]), companion: { screen: other, priority: ["cure"] } },
-    { ...b("superficial-choice", "alternatives", "dutch-control", ["alternatives", 1]), option: "bcc-imiquimod" },
-    { ...b("nodular-not-superficial", "alternatives", "pdt-nodular", "sins-control"), option: "bcc-nodular-imiquimod" },
-    { ...b("cream-what-it-costs", "sins-harms", ["sins-harms", 2]), companion: { screen: other, subtype: ["superficial"], priority: ["look", "avoid"] } },
-    { ...b("no-treatment", "observation"), companion: { screen: ["low"], priority: ["avoid"] } },
-    { ...b("cosmetic", "imi-appearance", ["imi-appearance", 1], "pdt-appearance"), companion: { screen: other, priority: ["look"] } },
-    { ...b("time-cost", "mohs-time", ["mohs-time", 3], "stitches"), companion: { screen: other, priority: ["time"] } },
-    { ...b("curettage", "curettage", ["curettage", 1]), companion: { screen: ["low"] } },
-    { ...b("surgery-highest", "sins-control"), option: "bcc-excision" },
-    { ...b("follow-up", "new-primary", "follow"), companion: {} },
-  ],
-  uncarded: [
-    { option: "bcc-mohs", branches: [0], reason: "The high-risk card discusses surgery. The site and day cards need the site or subtype flag specifically." },
-    { option: "bcc-watch", branches: [0], reason: "The classic aid discusses observation only on the trunk or limbs when avoiding surgery is a priority." },
-    ...["bcc-fluorouracil", "bcc-pdt"].map(option => ({ option, branches: [0], reason: "The superficial choice card quotes the three treatments together." })),
-  ],
-};
-
-// Batch 2 supports derived eligibility, but companion patterns can only name real inputs.
-// In this fixture compile the screen in the last input slot, then supply that slot from
-// the three original answers on the server and a derived table in the browser. This keeps
-// the four-question interface and exercises the unmodified eligibility program interpreter.
-function compileBcc(): DecisionTool {
-  const model = decisionModels.find(m => m.id === "bcc-treatment-decision")!;
-  const d = screenQuestion;
-  const raw = compileDecisionModelToTool(graph, model, bccConfig);
-  const inputs = raw.inputs.slice(0, -1);
-  const withScreen = (a: Answers) => ({ ...a, [d.id]: d.derive(a) });
-  const from = d.from.map(id => inputs.findIndex(i => i.id === id));
-  const table = enumerateAnswers({ inputs: from.map(i => inputs[i]) }).map(a => d.answers.findIndex(o => o.value === d.derive(a)));
-  const { program, status } = raw.compiled!;
-  const decide = (a: Answers) => raw.decide(withScreen(a));
-  // Discard witnesses for impossible combinations of the screen and its inputs.
-  const witnesses: Record<string, Answers> = {};
-  const answers = enumerateAnswers({ inputs });
-  for (const a of answers) for (const id of decide(a)) witnesses[id] ??= a;
-  return {
-    ...raw, inputs, decide,
-    compiled: {
-      ...raw.compiled!, status: a => status(withScreen(a)), space: answers.length, witnesses,
-      program: { ...program, answers: program.answers.slice(0, -1), derived: [{ from, size: d.answers.length, table }] },
-    },
-  };
-}
-
 const prostateShadow = compileDecisionModelToTool(graph, decisionModels.find(m => m.id === "prostate-localised-decision")!, prostateConfig);
 
 // One-based positions of classic passages with no verbatim match ANYWHERE in claim evidence.
 // Do not treat them as transcriptions. Quote full graph lines with their own URLs instead,
 // without the classic captions in the grade field. No exception is made for routing or safety.
 const reviewedDifferences = {
-  [bcc.id]: {
-    "surgery-highest": [1, 2], // Review conclusion absent, SINS typography differs.
-    "superficial-choice": [2, 3], // Full confidence interval wording and leaflet punctuation.
-    "nodular-not-superficial": [2, 3], // Full review result, no SINS dosing sentence.
-    "high-risk-surgery": [3, 4], // Leaflet excerpt and review study count absent as quoted.
-    "mohs-site": [1, 2], // Only the tissue-sparing example and separate trial arms are held.
-    "mohs-day": [1, 2], // Separate leaflet lines, no closing comments on fatigue or extra stages.
-    curettage: [1, 2], // Margin and no-stitches lines only, no wound-care instructions.
-    "cure-priority": [2, 3], // Joined SINS interpretation and abridged review comparison.
-    "cream-what-it-costs": [1, 2], // Separate harms, first-year timing is a defeater, not a claim line.
-    cosmetic: [1, 2], // Separate results and full intervals.
-    "time-cost": [1, 2], // No SINS schedule or waiting-list statement in claim evidence.
-    radiotherapy: [1, 2], // Separate results and leaflet exclusion, no treatment schedule.
-    "no-treatment": [1, 2], // Dash differs, leaflet reassurance about spread absent.
-    immunosuppressed: [2], // Separate SCC and BCC lines.
-    "follow-up": [2], // The charity example is present without the lead-in.
+  [pancreatic.id]: {
+    "surgery-first": [2], // The OnCo summary rows are not primary quotations.
+    "borderline-chemo-first": [2, 3, 4],
+    "jaundice-before-chemo-stent": [2],
+    "not-fit-for-surgery": [1, 2],
+    "after-surgery-chemo": [4],
+    "locally-advanced-chemo": [4],
+    "metastatic-fit": [2],
+    "metastatic-not-fit": [2],
+    "unresectable-jaundice-stent": [3],
+    "second-line": [3],
+    team: [3],
   },
   [prostate.id]: {
     "risk-unknown": [2, 3], // Full NICE table rows.
@@ -200,11 +123,11 @@ const reviewedDifferences = {
 };
 
 for (const [classic, shadow, vectors, model] of [
-  [bcc, compileBcc(), 72, "bcc-treatment-decision"],
+  [pancreatic, pancreaticShadow, 24, pancreaticModel.id],
   [prostate, prostateShadow, 60, "prostate-localised-decision"],
-] as const) describe(`Compiler batch 2: ${classic.id} shadow`, () => {
+] as const) describe(`Compiler: ${classic.id} shadow`, () => {
   const answers = enumerateAnswers(classic);
-  it("keeps the classic aid served and every input and safety annotation intact", () => {
+  it("keeps a single served aid and every input and safety annotation intact", () => {
     // One aid serves the id: the classic one, or (localised prostate, once registered) the aid compiled from the model.
     const live = DECISION_TOOLS.filter(t => t.id === classic.id);
     expect(live).toHaveLength(1);
@@ -242,7 +165,7 @@ for (const [classic, shadow, vectors, model] of [
     expect(audit.vectors).toBe(vectors);
     expect(audit.failures).toEqual({ unknown: [], contradictions: [], risk: [], fitness: [], total: [] });
     expect(audit).toEqual(inspectToolSafety(classic));
-    expect(actionEvidenceFailures(graph, shadow)).toEqual({ checked: classic === bcc ? 2 : 0, failed: [] });
+    expect(actionEvidenceFailures(graph, shadow)).toEqual({ checked: classic === pancreatic ? 2 : 0, failed: [] });
   });
 
   it("quotes only verbatim graph lines and pins the cards whose quotations differ", () => {
@@ -271,5 +194,27 @@ for (const [classic, shadow, vectors, model] of [
       if (missing.length) changed[c.id] = missing;
     }
     expect(changed).toEqual(reviewedDifferences[classic.id]);
+  });
+});
+
+describe("Compiler batch 3: pancreatic first treatment", () => {
+  it("leaves the classic route in place and keeps borderline fitness separate from jaundice", () => {
+    expect(compiledToolConfig(pancreaticModel.id)).toBeUndefined();
+    expect(DECISION_TOOLS.find(t => t.id === pancreatic.id)).toBe(pancreatic);
+    for (const a of enumerateAnswers(pancreatic).filter(a => a.stage === "borderline")) {
+      const ids = pancreaticShadow.decide(a);
+      expect(ids[0]).toBe(a.fitness === "fit" ? "borderline-chemo-first" : "not-fit-for-surgery");
+      expect(ids.includes("borderline-chemo-first")).toBe(a.fitness === "fit");
+      expect(ids.includes("after-surgery-chemo")).toBe(a.fitness !== "not-fit");
+      expect(ids.includes("jaundice-before-chemo-stent")).toBe(a.jaundice === "yes");
+    }
+  });
+
+  it("checks both locally advanced chemotherapy regimens separately", () => {
+    const local = pancreaticModel.options.find(o => o.id === "panc-local-combination")!;
+    expect(safetyRegimens(local)).toEqual([
+      ["folfirinox", "fluorouracil", "leucovorin", "irinotecan", "oxaliplatin"],
+      ["gemcitabine-nab-paclitaxel", "gemcitabine", "nab-paclitaxel"],
+    ]);
   });
 });

@@ -2952,6 +2952,125 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
     ],
     asOf: "2026-12-12",
   },
+  "anal-scc-decision": {
+    cancerId: "anal",
+    entityIds: ["anal", "anal-hsil-precursor", "localised-anal-cancer", "metastatic-anal-cancer"],
+    title: "Anal squamous cell cancer and high-grade precancerous changes (HSIL)",
+    short: "Anal HSIL and treatment for anal cancer",
+    lede: `Start with the diagnosis on your report. See the evidence for treating precancerous changes, for radiotherapy with or without chemotherapy, or for medicines if cancer returns or spreads. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("anal-scc", "anal-scc-decision"),
+    questions: [
+      { id: "setting", label: "What has your team diagnosed?", hint: "HSIL means high-grade squamous intraepithelial lesion. Choose it only if there is no invasive cancer.", icon: "layers", options: [
+        { value: "hsil", label: "Anal HSIL without invasive cancer", cancer: "anal-hsil-precursor" },
+        { value: "local", label: "Anal squamous cell cancer, stage I, II or III, before treatment", cancer: "localised-anal-cancer", set: { clinicalStage: ["I", "II", "III"] } },
+        { value: "operable", label: "Cancer that came back locally and can be removed by surgery", cancer: "metastatic-anal-cancer", set: { analExtent: ["operable-local-recurrence"] } },
+        { value: "recurrent", label: "Cancer that came back locally and cannot be removed by surgery", cancer: "metastatic-anal-cancer", set: { analExtent: ["inoperable-local-recurrence"] } },
+        { value: "metastatic", label: "Cancer that has spread to distant organs", cancer: "metastatic-anal-cancer", set: { analExtent: ["metastatic"] } },
+      ] },
+      { id: "anchor", label: "For HSIL, do you match the ANCHOR study group?", hint: "The study included people living with HIV aged 35 or older with anal HSIL confirmed by biopsy.", icon: "flag", options: [
+        { value: "yes", label: "Yes, all of these apply", set: { analHsilPopulation: ["hiv-age-35-plus-biopsy-confirmed"] } },
+        { value: "no", label: "No, I fall outside that group", set: { analHsilPopulation: ["outside-anchor"] } },
+        { value: "unknown", label: "Not known or I have invasive cancer" },
+      ] },
+      { id: "line", label: "Treatment for cancer that has come back or spread", icon: "clock", options: [
+        { value: "first", label: "Choosing the first medicines for this stage", set: { phase: ["metastatic-first-line"] } },
+        { value: "later", label: "The cancer grew despite previous treatment for this stage", set: { phase: ["metastatic-later-line"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "checkpoint", label: "Have you had a PD-1 immunotherapy such as retifanlimab?", icon: "bag", options: [
+        { value: "none", label: "No", set: { analPriorPd1: ["none"] } },
+        { value: "given", label: "Yes", set: { analPriorPd1: ["given"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      ECOG,
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which of these studies included people with my diagnosis?",
+      "What could treatment mean for bowel control?",
+      "How will we check whether treatment has worked?",
+    ],
+    notes: [
+      "ANCHOR studied prevention in people with anal HSIL. Its results do not describe treatment of invasive cancer.",
+      "The later immunotherapy studies do not tell us whether switching to another PD-1 medicine helps after retifanlimab.",
+    ],
+    links: [
+      { label: "Anal cancer", href: "/cancers/anal/" },
+      { label: "ANCHOR", href: "/trials/anchor/" },
+      { label: "InterAACT", href: "/trials/interaact/" },
+    ],
+    asOf: "2026-12-12",
+  },
+  "testicular-gct-decision": {
+    cancerId: "testicular",
+    entityIds: ["testicular", "seminoma", "non-seminoma", "germ-cell-neoplasia-in-situ"],
+    title: "Treatment for testicular germ cell tumours",
+    short: "Seminoma and non-seminoma by stage and risk group",
+    lede: `Use the pathology report and the stage your team gave you to see which studies fit. For cancer that has spread, ask your team for your IGCCCG risk group. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("testicular-gct", "testicular-gct-decision"),
+    questions: [
+      { id: "type", label: "What does the pathology report say?", icon: "layers", options: [
+        { value: "seminoma", label: "Seminoma", cancer: "seminoma" },
+        { value: "non-seminoma", label: "Non-seminoma", cancer: "non-seminoma" },
+        { value: "gcnis", label: "Germ cell neoplasia in situ (GCNIS) alone", cancer: "germ-cell-neoplasia-in-situ" },
+        NOT_KNOWN,
+      ] },
+      { id: "setting", label: "Where are you in treatment?", icon: "clock", options: [
+        { value: "one", label: "Stage I after removal of the testicle", set: { tgctSetting: ["stage-i"] } },
+        { value: "two", label: "Stage IIA or IIB with cancer in abdominal lymph nodes", set: { tgctSetting: ["stage-iia-iib"] } },
+        { value: "metastatic", label: "First treatment for metastatic disease", set: { tgctSetting: ["metastatic-first-line"] } },
+        { value: "relapse", label: "First relapse after all signs of cancer disappeared with treatment", set: { tgctSetting: ["relapsed"], tgctFirstLineResponse: ["complete-response"] } },
+        { value: "incomplete", label: "Cancer came back or grew without a complete response to first treatment", set: { tgctSetting: ["relapsed"], tgctFirstLineResponse: ["other"] } },
+        { value: "response-unknown", label: "First relapse, response to first treatment unknown", set: { tgctSetting: ["relapsed"] } },
+        { value: "other", label: "Another situation, including GCNIS alone", set: { tgctSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "invasion", label: "For stage I non-seminoma, were cancer cells seen in blood or lymph vessels?", icon: "vessel", options: [
+        { value: "yes", label: "Yes, the report mentions lymphovascular invasion", set: { tgctLvi: ["present"] } },
+        { value: "no", label: "No", set: { tgctLvi: ["absent"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "nodes", label: "For stage IIA or IIB seminoma, how large are the affected abdominal lymph nodes?", icon: "ruler", options: [
+        { value: "small", label: "Between 1 and 3 cm", set: { tgctNodeSize: ["1-to-3cm"] } },
+        { value: "larger", label: "Larger than 3 cm", set: { tgctNodeSize: ["larger"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "risk", label: "For metastatic disease, which IGCCCG group did your team give you?", icon: "flag", options: [
+        { value: "good", label: "Good prognosis", set: { tgctIgcccg: ["good"] } },
+        { value: "intermediate", label: "Intermediate prognosis", set: { tgctIgcccg: ["intermediate"] } },
+        { value: "poor", label: "Poor prognosis (non-seminoma only)", set: { tgctIgcccg: ["poor"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "bleomycin", label: "Does your team think you can have bleomycin?", hint: "BEP combines bleomycin, etoposide and cisplatin. EP leaves out bleomycin.", icon: "bag", options: [
+        { value: "yes", label: "Yes", set: { tgctBleomycin: ["suitable"] } },
+        { value: "no", label: "No", set: { tgctBleomycin: ["unsuitable"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "markers", label: "For poor-risk non-seminoma, how did tumour markers change after the first cycle of BEP?", icon: "trend", options: [
+        { value: "slow", label: "My team said they fell too slowly", set: { tgctMarkerDecline: ["unfavourable"] } },
+        { value: "expected", label: "My team said they fell as expected", set: { tgctMarkerDecline: ["favourable"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "How do my pathology report and blood tests affect the options we can discuss?",
+      "What would surveillance involve and what would happen if the cancer came back?",
+      "What should we discuss about fertility before treatment?",
+    ],
+    notes: [
+      "These studies concern invasive seminoma or non-seminoma. They do not cover GCNIS alone.",
+      "The studies of surgery and combined treatment for stage II seminoma followed separate groups. They cannot tell us which approach works better.",
+    ],
+    links: [
+      { label: "Seminoma", href: "/cancers/seminoma/" },
+      { label: "Non-seminoma", href: "/cancers/non-seminoma/" },
+      { label: "GETUG 13", href: "/trials/getug-13/" },
+    ],
+    asOf: "2026-12-12",
+  },
 };
 
 const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };

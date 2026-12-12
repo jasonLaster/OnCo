@@ -55,6 +55,10 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "panc-local-combination", label: "Combination chemotherapy with reassessment", appliesTo: canCombine(LOCAL),
+      // NICE NG85 1.9.1 names the class. PANOVA-3 used gemcitabine/nab-paclitaxel (panc-fields).
+      // NEOLAP (https://pubmed.ncbi.nlm.nih.gov/33338442/) also studied sequential FOLFIRINOX
+      // in locally advanced disease. Check each regimen separately, without pooling their drugs.
+      coAdministered: [ff, nab],
       argumentsFor: [argument("panc-nice-local", "NICE recommends systemic treatment when tolerated."), argument("panc-local-radiation", "Discuss radiation if surgery remains impossible.")],
     },
     {

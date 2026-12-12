@@ -8609,18 +8609,32 @@
    "groups": [
     {
      "group": "Atezolizumab plus nab-paclitaxel",
-     "median": 7.2
+     "median": 7.2,
+     "n": 451
     },
     {
      "group": "Placebo plus nab-paclitaxel",
-     "median": 5.5
+     "median": 5.5,
+     "n": 451
     }
    ],
    "source": {
     "section": "abstract",
     "text": "the median progression-free survival was 7.2 months with atezolizumab plus nab-paclitaxel, as compared with 5.5 months with placebo plus nab-paclitaxel"
    },
-   "analysis": "co-primary"
+   "analysis": "co-primary",
+   "id": "impassion130-pfs-median-itt-2018",
+   "cohort": "impassion130-itt",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
+   }
   },
   {
    "kind": "relative-effect",
@@ -8644,6 +8658,18 @@
    "hypothesisTest": {
     "pValue": 0.002,
     "relation": "equal"
+   },
+   "id": "impassion130-pfs-hr-itt-2018",
+   "cohort": "impassion130-itt",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
    }
   },
   {
@@ -8668,6 +8694,24 @@
    "hypothesisTest": {
     "pValue": 0.001,
     "relation": "less-than"
+   },
+   "id": "impassion130-pfs-hr-pdl1-2018",
+   "cohort": "impassion130-pdl1-positive",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "PD-L1-positive tumors (baseline stratification factor)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
    }
   },
   {
@@ -8679,18 +8723,32 @@
    "groups": [
     {
      "group": "Atezolizumab plus nab-paclitaxel",
-     "median": 21.3
+     "median": 21.3,
+     "n": 451
     },
     {
      "group": "Placebo plus nab-paclitaxel",
-     "median": 17.6
+     "median": 17.6,
+     "n": 451
     }
    ],
    "source": {
     "section": "abstract",
     "text": "the median overall survival was 21.3 months with atezolizumab plus nab-paclitaxel and 17.6 months with placebo plus nab-paclitaxel"
    },
-   "analysis": "co-primary"
+   "analysis": "co-primary",
+   "id": "impassion130-os-median-itt-2018",
+   "cohort": "impassion130-itt",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
+   }
   },
   {
    "kind": "relative-effect",
@@ -8714,6 +8772,18 @@
    "hypothesisTest": {
     "pValue": 0.08,
     "relation": "equal"
+   },
+   "id": "impassion130-os-hr-itt-2018",
+   "cohort": "impassion130-itt",
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
    }
   },
   {
@@ -8734,7 +8804,25 @@
     "lower": 0.45,
     "upper": 0.86
    },
-   "analysis": "co-primary"
+   "analysis": "co-primary",
+   "id": "impassion130-os-hr-pdl1-2018",
+   "cohort": "impassion130-pdl1-positive",
+   "timeOrigin": "not-stated",
+   "subgroup": {
+    "definition": "PD-L1-positive tumors (baseline stratification factor)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "context": {
+    "text": "Each group included 451 patients (median follow-up, 12.9 months)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 12.9,
+    "unit": "months"
+   }
   }
  ],
  "31015319": [
@@ -38618,7 +38706,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-median-cps10-2024",
+   "cohort": "keynote-355-asia-cps10",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -38661,7 +38752,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-hr-cps10-2024",
+   "cohort": "keynote-355-asia-cps10",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "landmark-rate",
@@ -38705,7 +38799,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-6m-cps10-2024",
+   "cohort": "keynote-355-asia-cps10",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "median-time-to-event",
@@ -38757,7 +38854,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-median-cps1-2024",
+   "cohort": "keynote-355-asia-cps1",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -38800,7 +38900,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-hr-cps1-2024",
+   "cohort": "keynote-355-asia-cps1",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "median-time-to-event",
@@ -38853,7 +38956,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-median-itt-2024",
+   "cohort": "keynote-355-asia",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -38897,7 +39003,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-pfs-hr-itt-2024",
+   "cohort": "keynote-355-asia",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "median-time-to-event",
@@ -38949,7 +39058,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-median-cps10-2024",
+   "cohort": "keynote-355-asia-cps10",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -38992,7 +39104,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-hr-cps10-2024",
+   "cohort": "keynote-355-asia-cps10",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "median-time-to-event",
@@ -39044,7 +39159,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-median-cps1-2024",
+   "cohort": "keynote-355-asia-cps1",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -39087,7 +39205,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-hr-cps1-2024",
+   "cohort": "keynote-355-asia-cps1",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "median-time-to-event",
@@ -39140,7 +39261,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-median-itt-2024",
+   "cohort": "keynote-355-asia",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -39184,7 +39308,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-hr-itt-2024",
+   "cohort": "keynote-355-asia",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "reported-percentage",
@@ -39216,7 +39343,9 @@
       "upper": 64.3
      }
     }
-   ]
+   ],
+   "id": "kn355-asia-orr-cps10-2024",
+   "cohort": "keynote-355-asia-cps10"
   },
   {
    "kind": "reported-percentage",
@@ -39242,7 +39371,9 @@
      "percent": 78.7
     }
    ],
-   "analysisSet": "safety"
+   "analysisSet": "safety",
+   "id": "kn355-asia-grade3-4-trae-2024",
+   "cohort": "keynote-355-asia-safety"
   },
   {
    "kind": "observed-proportion",
@@ -39265,7 +39396,9 @@
      "numerator": 5,
      "denominator": 47
     }
-   ]
+   ],
+   "id": "kn355-asia-immune-mediated-ae-2024",
+   "cohort": "keynote-355-asia-safety"
   },
   {
    "kind": "observed-proportion",
@@ -39294,7 +39427,9 @@
      "numerator": 14,
      "denominator": 18
     }
-   ]
+   ],
+   "id": "kn355-asia-pfs-events-cps10-2024",
+   "cohort": "keynote-355-asia-cps10"
   },
   {
    "kind": "observed-proportion",
@@ -39323,7 +39458,9 @@
      "numerator": 16,
      "denominator": 18
     }
-   ]
+   ],
+   "id": "kn355-asia-os-events-cps10-2024",
+   "cohort": "keynote-355-asia-cps10"
   },
   {
    "kind": "observed-proportion",
@@ -39352,7 +39489,9 @@
      "numerator": 39,
      "denominator": 47
     }
-   ]
+   ],
+   "id": "kn355-asia-pfs-events-itt-2024",
+   "cohort": "keynote-355-asia"
   },
   {
    "kind": "observed-proportion",
@@ -39381,7 +39520,9 @@
      "numerator": 42,
      "denominator": 47
     }
-   ]
+   ],
+   "id": "kn355-asia-os-events-itt-2024",
+   "cohort": "keynote-355-asia"
   },
   {
    "kind": "landmark-rate",
@@ -39426,7 +39567,10 @@
    },
    "context": {
     "text": "median follow-up was 43.8 (range, 36.8-53.2) months"
-   }
+   },
+   "id": "kn355-asia-os-12m-itt-2024",
+   "cohort": "keynote-355-asia",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "reported-percentage",
@@ -39463,7 +39607,9 @@
       "upper": 64.5
      }
     }
-   ]
+   ],
+   "id": "kn355-asia-orr-cps1-2024",
+   "cohort": "keynote-355-asia-cps1"
   },
   {
    "kind": "reported-percentage",
@@ -39500,7 +39646,9 @@
       "upper": 59.9
      }
     }
-   ]
+   ],
+   "id": "kn355-asia-orr-itt-2024",
+   "cohort": "keynote-355-asia"
   },
   {
    "kind": "adverse-event-table",
@@ -40279,7 +40427,9 @@
    "source": {
     "section": "full-text",
     "text": "Recognizing the limitations, the results suggest that benefit with pembrolizumab plus chemotherapy in patients enrolled in Asia with PD-L1 CPS  $\\geq 10$  TNBC was at least as favorable as seen in the global population, with some evidence suggesting that the magnitude of benefit may be greater. However, it must be noted that the  $95\\%$  CIs in these groups were wider than, and overlapped with, those for the global population."
-   }
+   },
+   "id": "kn355-asia-pdl1-benefit-claim-2024",
+   "cohort": "keynote-355-asia"
   }
  ],
  "39282897": [

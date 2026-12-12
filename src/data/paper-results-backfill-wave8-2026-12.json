@@ -1,0 +1,1866 @@
+{
+ "30345906": [
+  {
+   "kind": "median-time-to-event",
+   "id": "impassion130-pfs-median-pdl1-2018",
+   "timeOrigin": "not-stated",
+   "cohort": "impassion130-pdl1-positive",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with untreated metastatic triple-negative breast cancer and PD-L1-positive tumors",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "subgroup": {
+    "definition": "PD-L1-positive tumors (baseline stratification factor)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "among patients with PD-L1-positive tumors, the median progression-free survival was 7.5 months and 5.0 months, respectively"
+   },
+   "context": {
+    "text": "Stratification factors were the receipt or nonreceipt of neoadjuvant or adjuvant taxane therapy, the presence or absence of liver metastases at baseline, and programmed death ligand 1 (PD-L1) expression at baseline (positive vs. negative)."
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Atezolizumab plus nab-paclitaxel",
+     "median": 7.5
+    },
+    {
+     "group": "Placebo plus nab-paclitaxel",
+     "median": 5.0
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "impassion130-os-median-pdl1-2018",
+   "timeOrigin": "not-stated",
+   "cohort": "impassion130-pdl1-positive",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with untreated metastatic triple-negative breast cancer and PD-L1-positive tumors",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "subgroup": {
+    "definition": "PD-L1-positive tumors (baseline stratification factor)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "among patients with PD-L1-positive tumors, the median overall survival was 25.0 months and 15.5 months, respectively"
+   },
+   "context": {
+    "text": "overall survival (tested in the intention-to-treat population; if the finding was significant, then it would be tested in the PD-L1-positive subgroup)"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Atezolizumab plus nab-paclitaxel",
+     "median": 25.0
+    },
+    {
+     "group": "Placebo plus nab-paclitaxel",
+     "median": 15.5
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "impassion130-discontinuation-2018",
+   "cohort": "impassion130-itt",
+   "endpoint": "Adverse events leading to discontinuation of any agent",
+   "endpointType": "safety",
+   "population": "Patients with untreated metastatic triple-negative breast cancer (intention-to-treat population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events that led to the discontinuation of any agent occurred in 15.9% of the patients who received atezolizumab plus nab-paclitaxel and in 8.2% of those who received placebo plus nab-paclitaxel."
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Atezolizumab plus nab-paclitaxel",
+     "percent": 15.9
+    },
+    {
+     "group": "Placebo plus nab-paclitaxel",
+     "percent": 8.2
+    }
+   ]
+  }
+ ],
+ "28578601": [
+  {
+   "kind": "median-time-to-event",
+   "id": "olympiad-pfs-median-2017",
+   "timeOrigin": "not-stated",
+   "cohort": "mtnbc-olympiad",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was significantly longer in the olaparib group than in the standard-therapy group (7.0 months vs. 4.2 months;"
+   },
+   "context": {
+    "text": "Of the 302 patients who underwent randomization, 205 were assigned to receive olaparib and 97 were assigned to receive standard therapy."
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Olaparib",
+     "n": 205,
+     "median": 7.0
+    },
+    {
+     "group": "Standard therapy (physician's choice of capecitabine, eribulin or vinorelbine)",
+     "n": 97,
+     "median": 4.2
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "olympiad-orr-2017",
+   "cohort": "mtnbc-olympiad",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The response rate was 59.9% in the olaparib group and 28.8% in the standard-therapy group."
+   },
+   "context": {
+    "text": "Of the 302 patients who underwent randomization, 205 were assigned to receive olaparib and 97 were assigned to receive standard therapy."
+   },
+   "assessment": "Trial response assessment",
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 59.9
+    },
+    {
+     "group": "Standard therapy (physician's choice of capecitabine, eribulin or vinorelbine)",
+     "percent": 28.8
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "olympiad-grade3plus-ae-2017",
+   "cohort": "mtnbc-olympiad",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The rate of grade 3 or higher adverse events was 36.6% in the olaparib group and 50.5% in the standard-therapy group,"
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 36.6
+    },
+    {
+     "group": "Standard therapy (physician's choice of capecitabine, eribulin or vinorelbine)",
+     "percent": 50.5
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "olympiad-toxicity-discontinuation-2017",
+   "cohort": "mtnbc-olympiad",
+   "endpoint": "Treatment discontinuation due to toxic effects",
+   "endpointType": "safety",
+   "population": "Germline BRCA-mutated HER2-negative metastatic breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "the rate of treatment discontinuation due to toxic effects was 4.9% and 7.7%, respectively."
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Olaparib",
+     "percent": 4.9
+    },
+    {
+     "group": "Standard therapy (physician's choice of capecitabine, eribulin or vinorelbine)",
+     "percent": 7.7
+    }
+   ]
+  }
+ ],
+ "30110579": [
+  {
+   "kind": "median-time-to-event",
+   "id": "embraca-pfs-median-2018",
+   "timeOrigin": "randomization",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Radiographic progression-free survival by blinded independent central review",
+   "followUp": {
+    "statistic": "median",
+    "value": 11.2,
+    "unit": "months",
+    "method": "reverse-kaplan-meier"
+   },
+   "nEvents": 269,
+   "maturity": {
+    "eventsObserved": 269,
+    "final": true,
+    "note": "Primary analysis"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median duration of follow-up for progression-free survival was 11.2 months by reverse Kaplan-Meier estimate. The primary endpoint (radiographic progression-free survival) was assessed after 269 blinded independent central review-confirmed progression events or deaths. Patients randomized to talazoparib versus chemotherapy had a median (95% CI) progression-free survival of 8.6 (7.2, 9.3) months versus 5.6 (4.2, 6.7) months",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Progression-free survival was defined as time from randomization to the date of first documented radiographic progression per RECIST criteria or the date of death from any cause, whichever occurred first."
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "median": 8.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.2,
+      "upper": 9.3
+     }
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "median": 5.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 6.7
+     }
+    }
+   ]
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "embraca-pfs-1y-2018",
+   "timeOrigin": "randomization",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "text": "The percentage of patients without progression by independent review or death at 1 year was 37% versus 20% for the talazoparib and chemotherapy groups, respectively.",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Progression-free survival was defined as time from randomization to the date of first documented radiographic progression per RECIST criteria or the date of death from any cause, whichever occurred first."
+   },
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "percent": 37
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 20
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "embraca-os-hr-interim-2018",
+   "timeOrigin": "randomization",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 163,
+   "maturity": {
+    "eventsObserved": 163,
+    "final": false,
+    "note": "Interim survival analysis at the time of the primary analysis; the authors call survival data immature"
+   },
+   "sourceConflict": {
+    "text": "The interim median hazard ratio for death was 0.76 (95% CI, 0.55 to 1.06; P=0.11 [57% of projected events]).",
+    "location": "Abstract",
+    "note": "The abstract prints P=0.11 and 57% of projected events; the text prints P=0.105."
+   },
+   "source": {
+    "section": "full-text",
+    "text": "At the time of the primary analysis, 163 patients had died (108 in the talazoparib arm; 55 in the PCT arm). The median (95% CI) overall survival was 22.3 months (18.1, 26.2) in the talazoparib group and 19.5 months (16.3, 22.4) in the chemotherapy group (HR was 0.76; 95% CI: 0.55, 1.06, P=0.105)",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "This trial was prospectively designed to detect an improvement in overall survival; interim survival data are promising although survival data are immature.",
+    "location": "Discussion"
+   },
+   "group": "Talazoparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 0.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 1.06
+   },
+   "hypothesisTest": {
+    "pValue": 0.105,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "embraca-os-median-interim-2018",
+   "timeOrigin": "randomization",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "eventsObserved": 163,
+    "final": false,
+    "note": "Interim survival analysis; the authors call survival data immature"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The median (95% CI) overall survival was 22.3 months (18.1, 26.2) in the talazoparib group and 19.5 months (16.3, 22.4) in the chemotherapy group",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "At the time of the primary analysis, 163 patients had died (108 in the talazoparib arm; 55 in the PCT arm).",
+    "location": "Results, Efficacy"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "median": 22.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.1,
+      "upper": 26.2
+     }
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "median": 19.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.3,
+      "upper": 22.4
+     }
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "embraca-orr-2018",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "The response rate (95% CI) by investigator was 62.6% (55.8, 69.0) for patients treated with talazoparib and 27.2% (19.3, 36.3) for those receiving chemotherapy",
+    "location": "Results, Efficacy"
+   },
+   "assessment": "Investigator-assessed response",
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "percent": 62.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55.8,
+      "upper": 69.0
+     }
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 27.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.3,
+      "upper": 36.3
+     }
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "id": "embraca-orr-odds-ratio-2018",
+   "timeOrigin": "not-stated",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate was higher in the talazoparib group than in the standard-therapy group (62.6% vs. 27.2%; odds ratio, 5.0; 95% CI, 2.9 to 8.8; P<0.001)."
+   },
+   "group": "Talazoparib",
+   "referenceGroup": "Physician's choice of chemotherapy",
+   "estimate": 5.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.9,
+    "upper": 8.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "embraca-grade3-4-hematologic-2018",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Hematologic adverse events of grade 3 or 4",
+   "endpointType": "safety",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Grade 3 or 4 hematologic adverse events occurred in 55% patients on talazoparib versus 38% of patients on chemotherapy",
+    "location": "Results, Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "percent": 55
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 38
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "embraca-grade3-nonhematologic-2018",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Nonhematologic adverse events of grade 3",
+   "endpointType": "safety",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "whereas grade 3 nonhematologic adverse events occurred in 32% of patients on talazoparib versus 38% of patients on chemotherapy.",
+    "location": "Results, Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "percent": 32
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 38
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "embraca-ae-discontinuation-2018",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Adverse events resulting in discontinuation",
+   "endpointType": "safety",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Adverse events resulting in discontinuation occurred in 5.9% versus 8.7% of patients receiving talazoparib versus chemotherapy, respectively.",
+    "location": "Results, Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "percent": 5.9
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "percent": 8.7
+    }
+   ]
+  },
+  {
+   "kind": "effect-modification-claim",
+   "id": "embraca-pfs-subgroups-2018",
+   "timeOrigin": "randomization",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Clinically relevant subgroups of the primary analysis, shown in Figure 1B",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "All clinically relevant subgroups demonstrated a reduction in the risk of progression in the talazoparib arm versus the control arm, with use of prior platinum resulting in the only 95% CI whose upper bound exceeded 1.0.",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Subgroup analyses were performed and are detailed in the supplementary appendix.",
+    "location": "Statistical Analyses"
+   },
+   "contrast": "Talazoparib versus chemotherapy of physician's choice, on progression-free survival",
+   "modifier": "Baseline subgroups, including prior platinum use",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "All clinically relevant subgroups except prior platinum use",
+    "Prior platinum use"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Figure 1B"
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "embraca-qol-ghs-2018",
+   "cohort": "mtnbc-embraca",
+   "endpoint": "Global health status and quality of life, overall mean change from baseline",
+   "endpointType": "patient-reported",
+   "population": "Germline BRCA-mutated HER2-negative advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "global health status/quality of life",
+    "higherIsBetter": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "A statistically significant improvement in the estimated overall mean change from baseline in global health scale/quality of life (GHS/QoL) (per European Organisation for Research and Treatment of Cancer quality of life questionnaire [EORTC QLQ-C30]) (95% CI) was documented for the talazoparib arm compared with a statistically significant deterioration in the chemotherapy arm (3.0 [95% CI: 1.2, 4.8] vs. −5.4 [−8.8, −2.0]; P<0.0001).",
+    "location": "Results, Patient-Reported Outcomes"
+   },
+   "measure": "Overall mean change from baseline (longitudinal mixed effects model)",
+   "measureUnit": "points on a 0 to 100 scale",
+   "timepoint": "Over the treatment period",
+   "groups": [
+    {
+     "group": "Talazoparib",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 1.2,
+       "upper": 4.8
+      }
+     }
+    },
+    {
+     "group": "Physician's choice of chemotherapy",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -5.4,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -8.8,
+       "upper": -2.0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "26027431": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "sourceConflict": {
+    "text": "A significant improvement in progression-free survival was observed in the nivolumab plus ipilimumab group as compared with the ipilimumab group (hazard ratio, 0.42; 95% CI, 0.31 to 0.57; P<0.0001)",
+    "location": "Results, Efficacy (author manuscript)",
+    "note": "The author manuscript prints a 95% interval for the same bounds; the abstract and the statistical methods give 99.5%."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 11.5 months (95% confidence interval [CI], 8.9 to 16.7) with nivolumab plus ipilimumab, as compared with 2.9 months (95% CI, 2.8 to 3.4) with ipilimumab (hazard ratio for death or disease progression, 0.42; 99.5% CI, 0.31 to 0.57; P<0.001)"
+   },
+   "context": {
+    "text": "Progression-free survival was defined as the time between the date of randomization and the first date of documented progression or death, whichever occurred first.",
+    "location": "Methods, Assessments"
+   },
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.42,
+   "confidenceInterval": {
+    "levelPercent": 99.5,
+    "lower": 0.31,
+    "upper": 0.57
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Two-sided stratified log-rank test",
+    "prespecifiedAlpha": 0.005,
+    "sidedness": "two-sided",
+    "testType": "superiority"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-067-pfs-hr-nivo-vs-ipi-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "and 6.9 months (95% CI, 4.3 to 9.5) with nivolumab (hazard ratio for the comparison with ipilimumab, 0.57; 99.5% CI, 0.43 to 0.76; P<0.001)"
+   },
+   "context": {
+    "text": "Progression-free survival was defined as the time between the date of randomization and the first date of documented progression or death, whichever occurred first.",
+    "location": "Methods, Assessments"
+   },
+   "group": "Nivolumab",
+   "referenceGroup": "Ipilimumab",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 99.5,
+    "lower": 0.43,
+    "upper": 0.76
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Two-sided stratified log-rank test",
+    "prespecifiedAlpha": 0.005,
+    "sidedness": "two-sided",
+    "testType": "superiority"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "text": "The hazard ratio for the comparison between nivolumab plus ipilimumab and nivolumab groups was 0.74 (95% CI, 0.60 to 0.92).",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "The study was not designed for a formal statistical comparison between the nivolumab alone and nivolumab plus ipilimumab groups.",
+    "location": "Methods, Statistical Analysis"
+   },
+   "group": "Nivolumab plus ipilimumab",
+   "referenceGroup": "Nivolumab",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 0.92
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "checkmate-067-pfs-median-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "sourceConflict": {
+    "text": "The median progression-free survival was 6.5 months (95% confidence interval [CI], 4.3 to 9.5) in the nivolumab group, 11.5 months (95% CI, 8.9 to 16.5) in the nivolumab plus ipilimumab group, and 2.9 months (95% CI, 2.8 to 3.4) in the ipilimumab group.",
+    "location": "Results, Efficacy (author manuscript)",
+    "note": "The author manuscript prints 6.5 months for nivolumab and an upper bound of 16.5 for the combination; the abstract prints 6.9 and 16.7."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 11.5 months (95% confidence interval [CI], 8.9 to 16.7) with nivolumab plus ipilimumab, as compared with 2.9 months (95% CI, 2.8 to 3.4) with ipilimumab (hazard ratio for death or disease progression, 0.42; 99.5% CI, 0.31 to 0.57; P<0.001), and 6.9 months (95% CI, 4.3 to 9.5) with nivolumab"
+   },
+   "context": {
+    "text": "A total of 945 patients underwent randomization: 316 patients were assigned to the nivolumab group, 314 to the nivolumab plus ipilimumab group, and 315 to the ipilimumab group",
+    "location": "Results, Patients and Treatment"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "n": 314,
+     "median": 11.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.9,
+      "upper": 16.7
+     }
+    },
+    {
+     "group": "Nivolumab",
+     "n": 316,
+     "median": 6.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.3,
+      "upper": 9.5
+     }
+    },
+    {
+     "group": "Ipilimumab",
+     "n": 315,
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 3.4
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "checkmate-067-pfs-median-pdl1-positive-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-pdl1-positive",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab. Tumours positive for PD-L1.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Tumour PD-L1 positive: at least 5% of tumor cells with surface staining",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "For patients with a positive PD-L1 tumor status, median progression-free survival in the nivolumab, nivolumab plus ipilimumab, and ipilimumab groups was 14.0 months (95% CI, 9.1 to not reached), 14.0 months (95% CI, 9.7 to not reached), and 3.9 months (95% CI, 2.8 to 4.2), respectively",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "PD-L1 positivity was defined as at least 5% of tumor cells showing cell surface PD-L1 staining of any intensity in a section containing at least 100 tumor cells that could be evaluated.",
+    "location": "Methods, Assessments"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "median": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.1,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.7,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 3.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 4.2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "checkmate-067-pfs-median-pdl1-negative-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-pdl1-negative",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab. Tumours negative for PD-L1.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Tumour PD-L1 negative or indeterminate",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "For patients with a negative PD-L1 tumor status, median progression-free survival in the nivolumab, nivolumab plus ipilimumab, and ipilimumab groups was 5.3 months (95% CI, 2.8 to 7.1 months), 11.2 months (95% CI, 8.0 to not reached) and 2.8 months (95% CI, 2.8 to 3.1), respectively",
+    "location": "Results, Efficacy"
+   },
+   "context": {
+    "text": "Indeterminate status was attributed to samples for which tumor cell–surface expression could not be discerned because of melanin content or strong cytoplasmic staining.",
+    "location": "Methods, Assessments"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "median": 5.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 7.1
+     }
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "median": 11.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.0,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Ipilimumab",
+     "median": 2.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 3.1
+     }
+    }
+   ]
+  },
+  {
+   "kind": "effect-modification-claim",
+   "id": "checkmate-067-pdl1-combination-benefit-2015",
+   "timeOrigin": "randomization",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Tumour PD-L1 status, positive or negative",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The results of subgroup analyses suggest that the greatest benefit for the combination of nivolumab and ipilimumab versus nivolumab alone may occur in the setting of negative PD-L1 tumor expression.",
+    "location": "Discussion"
+   },
+   "context": {
+    "text": "The study was not designed for a formal statistical comparison between the nivolumab alone and nivolumab plus ipilimumab groups.",
+    "location": "Methods, Statistical Analysis"
+   },
+   "contrast": "Nivolumab plus ipilimumab versus nivolumab alone, on progression-free survival",
+   "modifier": "Tumour PD-L1 status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "PD-L1-positive tumours",
+    "PD-L1-negative tumours"
+   ],
+   "claim": "differs",
+   "support": "stratum-estimates"
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "checkmate-067-orr-2015",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Investigator-assessed objective response rates were 43.7% (95% CI, 38.1 to 49.3%), 57.6% (95% CI, 52.0 to 63.2), and 19.0% (95% CI, 14.9 to 23.8) in the nivolumab, nivolumab plus ipilimumab, and ipilimumab groups, respectively",
+    "location": "Results, Efficacy"
+   },
+   "assessment": "Investigator-assessed response",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 43.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 38.1,
+      "upper": 49.3
+     }
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 57.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 52.0,
+      "upper": 63.2
+     }
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 19.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.9,
+      "upper": 23.8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "checkmate-067-trae-discontinuation-2015",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Treatment-related adverse events of any grade leading to discontinuation",
+   "endpointType": "safety",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "text": "Treatment-related adverse events of any grade leading to discontinuation occurred in 7.7%, 36.4%, and 14.8% of patients in the nivolumab, nivolumab plus ipilimumab, and ipilimumab groups, respectively",
+    "location": "Results, Adverse Events"
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 7.7
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "percent": 36.4
+    },
+    {
+     "group": "Ipilimumab",
+     "percent": 14.8
+    }
+   ]
+  },
+  {
+   "kind": "event-count",
+   "id": "checkmate-067-deaths-os-blinded-2015",
+   "cohort": "checkmate-067-itt",
+   "endpoint": "Deaths at the progression-free survival analysis (overall survival not yet analysed)",
+   "endpointType": "clinical",
+   "population": "CheckMate 067: previously untreated unresectable stage III or IV melanoma, randomized to nivolumab plus ipilimumab, nivolumab, or ipilimumab.",
+   "groupBasis": "assigned-treatment",
+   "maturity": {
+    "final": false,
+    "note": "Overall survival was a co-primary end point not yet analysed: the study remained blinded for overall survival as follow-up continued"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The number of patients who had died was 85 (27.2%) in the nivolumab group, 86 (27.5%) in the nivolumab plus ipilimumab group, and 114 (36.7%) in the ipilimumab group.",
+    "location": "Results, Patients and Treatment"
+   },
+   "context": {
+    "text": "The study remains blinded for overall survival as follow-up of the patients continues until the planned number of events have occurred.",
+    "location": "Methods, Study Oversight"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "events": 85
+    },
+    {
+     "group": "Nivolumab plus ipilimumab",
+     "events": 86
+    },
+    {
+     "group": "Ipilimumab",
+     "events": 114
+    }
+   ]
+  }
+ ],
+ "22149875": [
+  {
+   "kind": "median-time-to-event",
+   "id": "cleopatra-pfs-median-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "text": "The median independently assessed progression-free survival was prolonged by 6.1 months, from 12.4 months in the control group to 18.5 months in the pertuzumab group",
+    "location": "Results, Progression-Free Survival"
+   },
+   "context": {
+    "text": "406 were randomly assigned to placebo plus trastuzumab plus docetaxel (control group), and 402 to pertuzumab plus trastuzumab plus docetaxel (pertuzumab group)",
+    "location": "Results, Study Population"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "n": 402,
+     "median": 18.5
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "n": 406,
+     "median": 12.4
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cleopatra-pfs-hr-investigator-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo",
+   "endpoint": "Progression-free survival by investigator assessment",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "text": "The median investigator-assessed progression-free survival was 12.4 months in the control group, as compared with 18.5 months in the pertuzumab group (hazard ratio, 0.65; 95% CI, 0.54 to 0.78; P<0.001).",
+    "location": "Results, Progression-Free Survival"
+   },
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 0.78
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cleopatra-pfs-hr-prior-trastuzumab-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo-prior-trastuzumab",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease, prior adjuvant or neoadjuvant chemotherapy with trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "nAnalysed": 88,
+   "subgroup": {
+    "definition": "Prior adjuvant or neoadjuvant chemotherapy with trastuzumab (88 patients)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Among the 88 patients who had received adjuvant or neoadjuvant chemotherapy with trastuzumab, the median independently assessed progression-free survival was 10.4 months in the control group, as compared with 16.9 months in the pertuzumab group (hazard ratio, 0.62; 95% CI, 0.35 to 1.07).",
+    "location": "Results, Progression-Free Survival"
+   },
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.07
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cleopatra-pfs-hr-prior-chemotherapy-no-trastuzumab-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo-prior-chemotherapy",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease, prior adjuvant or neoadjuvant chemotherapy without trastuzumab",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "nAnalysed": 288,
+   "subgroup": {
+    "definition": "Prior adjuvant or neoadjuvant chemotherapy without trastuzumab (288 patients)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Among the 288 patients who had received adjuvant or neoadjuvant chemotherapy without trastuzumab, the median independently assessed progression-free survival was 12.6 months in the control group, as compared with 21.6 months in the pertuzumab group (hazard ratio, 0.60; 95% CI, 0.43 to 0.83).",
+    "location": "Results, Progression-Free Survival"
+   },
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.83
+   }
+  },
+  {
+   "kind": "effect-modification-claim",
+   "id": "cleopatra-pfs-subgroups-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Predefined subgroups of independently assessed progression-free survival (Figure 1B)",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "intention-to-treat population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The benefit of pertuzumab–trastuzumab–docetaxel therapy with respect to progression-free survival was observed across all predefined subgroups (Fig. 1B).",
+    "location": "Results, Progression-Free Survival"
+   },
+   "context": {
+    "text": "Prespecified subgroup analyses of independently assessed progression-free survival were performed to determine the consistency of the treatment effect according to key baseline characteristics.",
+    "location": "Methods, Statistical Analysis"
+   },
+   "contrast": "Pertuzumab plus trastuzumab plus docetaxel versus placebo plus trastuzumab plus docetaxel, on independently assessed progression-free survival",
+   "modifier": "Key baseline characteristics",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Prior adjuvant or neoadjuvant chemotherapy with trastuzumab",
+    "Prior adjuvant or neoadjuvant chemotherapy without trastuzumab"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Figure 1B"
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "cleopatra-os-hr-interim-2012",
+   "timeOrigin": "randomization",
+   "cohort": "mher2-cleo",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 165,
+   "maturity": {
+    "eventsObserved": 165,
+    "final": false,
+    "note": "Prespecified interim analysis at 43% of the events planned for the final analysis; the stopping boundary was not crossed"
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Lan-DeMets alpha spending function with O'Brien-Fleming stopping boundary"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 19.3,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The interim analysis of overall survival was performed after 165 events (43% of the prespecified total number for the final analysis) had occurred. More deaths occurred in the control group than in the pertuzumab group (96 [23.6%] vs. 69 [17.2%]) (Fig. 2). The hazard ratio was 0.64 (95% CI, 0.47 to 0.88; P = 0.005), which did not meet the O’Brien–Fleming stopping boundary of the Lan–DeMets alpha spending function for this interim analysis of overall survival (hazard ratio, ≤0.603; P≤0.0012) and was therefore not significant.",
+    "location": "Results, Key Secondary Efficacy End Points"
+   },
+   "context": {
+    "text": "The median follow-up period in both groups was 19.3 months (Kaplan–Meier estimate).",
+    "location": "Results, Key Secondary Efficacy End Points"
+   },
+   "group": "Pertuzumab plus trastuzumab and docetaxel",
+   "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.88
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal",
+    "prespecifiedAlpha": 0.0012
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cleopatra-orr-2012",
+   "cohort": "mher2-cleo",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "text": "The objective response rate was 69.3% in the control group, as compared with 80.2% in the pertuzumab group. The difference in response rates was 10.8 percentage points (95% CI, 4.2 to 17.5; P = 0.001) (Table 2).",
+    "location": "Results, Key Secondary Efficacy End Points"
+   },
+   "context": {
+    "text": "Since overall survival at the interim analysis did not cross the stopping boundary for significance, the statistical test result for objective response rate is deemed to be exploratory.",
+    "location": "Results, Key Secondary Efficacy End Points"
+   },
+   "assessment": "Independently assessed, patients with measurable disease at baseline",
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 80.2
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 69.3
+    }
+   ],
+   "difference": {
+    "percentagePoints": 10.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4.2,
+     "upper": 17.5
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "Mantel-Haenszel test"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cleopatra-lvsd-grade3plus-2012",
+   "cohort": "mher2-cleo-safety",
+   "endpoint": "Left ventricular systolic dysfunction of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Left ventricular systolic dysfunction of grade 3 or higher was reported in 2.8% of the patients in the control group and in 1.2% of the patients in the pertuzumab group.",
+    "location": "Results, Side-Effect Profile and Cardiac Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 1.2
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 2.8
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cleopatra-lvsd-any-grade-2012",
+   "cohort": "mher2-cleo-safety",
+   "endpoint": "Left ventricular systolic dysfunction of any grade",
+   "endpointType": "safety",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "Left ventricular systolic dysfunction (any grade) was reported more frequently in the control group than in the pertuzumab group (8.3% vs. 4.4%).",
+    "location": "Results, Side-Effect Profile and Cardiac Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 4.4
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 8.3
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cleopatra-febrile-neutropenia-asia-2012",
+   "cohort": "mher2-cleo-safety",
+   "endpoint": "Febrile neutropenia of grade 3 or higher among patients from Asia",
+   "endpointType": "safety",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease, enrolled in Asia",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Patients enrolled in Asia (geographic region was a stratification factor)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "safety population"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "The incidence of febrile neutropenia of grade 3 or higher among patients from Asia was 12% in the control group and 26% in the pertuzumab group; in all other geographic regions, the incidence was 10% or less in both groups.",
+    "location": "Results, Side-Effect Profile and Cardiac Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 26
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 12
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cleopatra-ae-deaths-2012",
+   "cohort": "mher2-cleo-safety",
+   "endpoint": "Deaths due to adverse events",
+   "endpointType": "safety",
+   "population": "HER2-positive metastatic breast cancer without prior chemotherapy or biological treatment for metastatic disease",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "text": "a similar number of patients died as a result of adverse events (10 [2.5%] in the control group and 8 [2.0%] in the pertuzumab group)",
+    "location": "Results, Side-Effect Profile and Cardiac Safety"
+   },
+   "assessment": "Trial safety analysis",
+   "groups": [
+    {
+     "group": "Pertuzumab plus trastuzumab and docetaxel",
+     "percent": 2.0,
+     "numerator": 8
+    },
+    {
+     "group": "Placebo plus trastuzumab and docetaxel",
+     "percent": 2.5,
+     "numerator": 10
+    }
+   ]
+  }
+ ],
+ "21561347": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "prodige-4-pfs-hr-2011",
+   "timeOrigin": "not-stated",
+   "cohort": "panc-p4",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 6.4 months in the FOLFIRINOX group and 3.3 months in the gemcitabine group (hazard ratio for disease progression, 0.47; 95% CI, 0.37 to 0.59; P<0.001)."
+   },
+   "context": {
+    "text": "We randomly assigned 342 patients with an Eastern Cooperative Oncology Group performance status score of 0 or 1"
+   },
+   "group": "FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.59
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "prodige-4-pfs-median-2011",
+   "timeOrigin": "not-stated",
+   "cohort": "panc-p4",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 6.4 months in the FOLFIRINOX group and 3.3 months in the gemcitabine group"
+   },
+   "context": {
+    "text": "We randomly assigned 342 patients with an Eastern Cooperative Oncology Group performance status score of 0 or 1"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "FOLFIRINOX",
+     "median": 6.4
+    },
+    {
+     "group": "Gemcitabine",
+     "median": 3.3
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "prodige-4-orr-2011",
+   "cohort": "panc-p4",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate was 31.6% in the FOLFIRINOX group versus 9.4% in the gemcitabine group (P<0.001)."
+   },
+   "assessment": "Trial response assessment",
+   "groups": [
+    {
+     "group": "FOLFIRINOX",
+     "percent": 31.6
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 9.4
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "prodige-4-qol-degradation-6m-2011",
+   "cohort": "panc-p4",
+   "endpoint": "Definitive degradation of quality of life at 6 months",
+   "endpointType": "patient-reported",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 6 months, 31% of the patients in the FOLFIRINOX group had a definitive degradation of the quality of life versus 66% in the gemcitabine group (hazard ratio, 0.47; 95% CI, 0.30 to 0.70; P<0.001)."
+   },
+   "assessment": "At 6 months",
+   "groups": [
+    {
+     "group": "FOLFIRINOX",
+     "percent": 31
+    },
+    {
+     "group": "Gemcitabine",
+     "percent": 66
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "prodige-4-qol-degradation-hr-2011",
+   "timeOrigin": "not-stated",
+   "cohort": "panc-p4",
+   "endpoint": "Definitive degradation of quality of life",
+   "endpointType": "patient-reported",
+   "population": "PRODIGE 4/ACCORD 11, previously untreated metastatic pancreatic cancer, ECOG 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 6 months, 31% of the patients in the FOLFIRINOX group had a definitive degradation of the quality of life versus 66% in the gemcitabine group (hazard ratio, 0.47; 95% CI, 0.30 to 0.70; P<0.001)."
+   },
+   "group": "FOLFIRINOX",
+   "referenceGroup": "Gemcitabine",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "29151359": [
+  {
+   "kind": "median-time-to-event",
+   "id": "flaura-pfs-median-2018",
+   "timeOrigin": "randomization",
+   "cohort": "flaura-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpointDefinition": "Investigator-assessed",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was significantly longer with osimertinib than with standard EGFR-TKIs (18.9 months vs. 10.2 months;"
+   },
+   "context": {
+    "text": "we randomly assigned 556 patients with previously untreated, EGFR mutation-positive (exon 19 deletion or L858R) advanced NSCLC in a 1:1 ratio"
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "median": 18.9
+    },
+    {
+     "group": "Gefitinib or erlotinib",
+     "median": 10.2
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "flaura-orr-2018",
+   "cohort": "flaura-itt",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate was similar in the two groups: 80% with osimertinib and 76% with standard EGFR-TKIs (odds ratio, 1.27; 95% CI, 0.85 to 1.90; P=0.24)."
+   },
+   "assessment": "Trial response assessment",
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 80
+    },
+    {
+     "group": "Gefitinib or erlotinib",
+     "percent": 76
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "id": "flaura-orr-odds-ratio-2018",
+   "timeOrigin": "not-stated",
+   "cohort": "flaura-itt",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate was similar in the two groups: 80% with osimertinib and 76% with standard EGFR-TKIs (odds ratio, 1.27; 95% CI, 0.85 to 1.90; P=0.24)."
+   },
+   "group": "Osimertinib",
+   "referenceGroup": "Gefitinib or erlotinib",
+   "estimate": 1.27,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.9
+   },
+   "hypothesisTest": {
+    "pValue": 0.24,
+    "relation": "equal"
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "flaura-dor-median-2018",
+   "timeOrigin": "not-stated",
+   "cohort": "flaura-itt",
+   "endpoint": "Duration of response",
+   "endpointType": "clinical",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The median duration of response was 17.2 months (95% CI, 13.8 to 22.0) with osimertinib versus 8.5 months (95% CI, 7.3 to 9.8) with standard EGFR-TKIs."
+   },
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "median": 17.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.8,
+      "upper": 22.0
+     }
+    },
+    {
+     "group": "Gefitinib or erlotinib",
+     "median": 8.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.3,
+      "upper": 9.8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "flaura-os-18m-2018",
+   "timeOrigin": "randomization",
+   "cohort": "flaura-itt",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Overall survival data were immature at the interim analysis (25% maturity)"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Data on overall survival were immature at the interim analysis (25% maturity). The survival rate at 18 months was 83% (95% CI, 78 to 87) with osimertinib and 71% (95% CI, 65 to 76) with standard EGFR-TKIs"
+   },
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 83,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 78,
+      "upper": 87
+     }
+    },
+    {
+     "group": "Gefitinib or erlotinib",
+     "percent": 71,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 65,
+      "upper": 76
+     }
+    }
+   ]
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "flaura-grade3plus-ae-2018",
+   "cohort": "flaura-itt",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Untreated advanced NSCLC with EGFR exon 19 deletion or L858R (FLAURA)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher were less frequent with osimertinib than with standard EGFR-TKIs (34% vs. 45%)."
+   },
+   "assessment": "Trial safety analysis",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 34
+    },
+    {
+     "group": "Gefitinib or erlotinib",
+     "percent": 45
+    }
+   ]
+  }
+ ],
+ "32955177": [
+  {
+   "kind": "landmark-rate",
+   "id": "adaura-cns-dfs-24m-2020",
+   "timeOrigin": "not-stated",
+   "cohort": "adaura-itt",
+   "endpoint": "Disease-free survival without central nervous system disease",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, 98% of the patients in the osimertinib group (95% CI, 95 to 99) and 85% of those in the placebo group (95% CI, 80 to 89) were alive and did not have central nervous system disease"
+   },
+   "context": {
+    "text": "A total of 682 patients underwent randomization (339 to the osimertinib group and 343 to the placebo group)."
+   },
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Osimertinib",
+     "percent": 98,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 95,
+      "upper": 99
+     },
+     "n": 339
+    },
+    {
+     "group": "Placebo",
+     "percent": 85,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80,
+      "upper": 89
+     },
+     "n": 343
+    }
+   ]
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "adaura-cns-dfs-hr-2020",
+   "timeOrigin": "not-stated",
+   "cohort": "adaura-itt",
+   "endpoint": "Disease-free survival without central nervous system disease",
+   "endpointType": "clinical",
+   "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, 98% of the patients in the osimertinib group (95% CI, 95 to 99) and 85% of those in the placebo group (95% CI, 80 to 89) were alive and did not have central nervous system disease (overall hazard ratio for disease recurrence or death, 0.18; 95% CI, 0.10 to 0.33)."
+   },
+   "context": {
+    "text": "A total of 682 patients underwent randomization (339 to the osimertinib group and 343 to the placebo group)."
+   },
+   "group": "Osimertinib",
+   "referenceGroup": "Placebo",
+   "estimate": 0.18,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 0.33
+   }
+  }
+ ]
+}

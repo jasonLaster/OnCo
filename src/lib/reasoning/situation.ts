@@ -611,6 +611,11 @@ export const DIMENSIONS = {
   tgctBleomycin: ["suitable", "unsuitable"],
   /** Best response to first-line chemotherapy, which the second-line TIP study selected on. */
   tgctFirstLineResponse: ["complete-response", "other"],
+  // Bleeding safety (Wave 19B). Facts about the patient read by the safety gates of patient-safety.ts, not by any trial.
+  /** Anticoagulation the patient takes at the treatment decision: none, a prophylactic dose, or a therapeutic dose. */
+  anticoagulation: ["none", "prophylactic", "therapeutic"],
+  /** Bleeding risk as the treating team judges it (a recent major bleed, a bleeding disorder, very low platelets). */
+  bleedingRisk: ["standard", "high"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -997,6 +1002,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   tgctMarkerDecline: { cancers: ["testicular"] },
   tgctBleomycin: { cancers: ["testicular"] },
   tgctFirstLineResponse: { cancers: ["testicular"] },
+  anticoagulation: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  bleedingRisk: { cancers: "all", reservedReason: SAFETY_RESERVED },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

@@ -8,7 +8,9 @@ import type { Dimension, Situation } from "./situation";
  *
  *   pregnancyAlerts        a pregnant patient and an option giving a drug whose US label lists pregnancy as a
  *                          contraindication (contraindicated) or says it can cause fetal harm (hold: not started until
- *                          the pregnancy has been reviewed by the treating and obstetric teams).
+ *                          the pregnancy has been reviewed by the treating and obstetric teams). It fails closed: a
+ *                          drug whose label was read and has no fetal-harm sentence is a warning, and a drug whose
+ *                          label was not read here is a hold, so no drug of a pregnant patient's option goes unassessed.
  *   pregnancyLabelReadings what was read for each drug: contraindicated, fetal-harm, label-no-statement (the label was
  *                          read and has no fetal-harm sentence; its own pregnancy wording is quoted) or unchecked.
  *   cyp2d6Alerts           tamoxifen with a strong or moderate CYP2D6 inhibitor (warning).
@@ -31,7 +33,8 @@ import type { Dimension, Situation } from "./situation";
  */
 
 export type ReproductiveSeverity = "contraindicated" | "hold" | "warning";
-export type ReproductiveGateId = "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "cyp2d6-tamoxifen";
+export type ReproductiveGateId =
+  | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked" | "cyp2d6-tamoxifen";
 
 export type Source = { label: string; url: string; text: string; checkedOn: string };
 
@@ -127,6 +130,10 @@ export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
   "procarbazine": "1aa75a3a-18c9-49e1-91a6-293d0b7da756", "fluorouracil-topical": "35de1c1c-bef5-46c5-b6f8-ea032147411c",
   "fedratinib": "f0f55a2a-4e0c-4cba-8571-03e1424486d7", "momelotinib": "4a672fd1-eb7b-4aa9-9b23-845e4b5dc400",
   "pacritinib": "4b5ab444-0e1a-4984-99db-76ad11a298ee", "ruxolitinib": "f1c82580-87ae-11e0-bc84-0002a5d5c51b",
+  // Wave 19B, read on DailyMed on 2026-12-12 (Sprycel, Tasigna, Bosulif, Scemblix, Loqtorzi, Tevimbra).
+  "dasatinib": "4764f37b-c9e6-4ede-bcc2-8a03b7c521df", "nilotinib": "6093952a-5248-45cb-ad17-33716a411146",
+  "bosutinib": "d5929f91-6496-4c0e-97e8-0bd524e15763", "asciminib": "e33001e7-3650-42b1-ae56-cddb5c43aa2b",
+  "toripalimab": "82e7921a-1e84-4988-9799-0ad7d19b2a75", "tislelizumab": "08ef1e3e-496f-4b0b-94ee-fbba3cc1985a",
 };
 
 /** The sentence of each label that says the drug can, or may, cause fetal harm, in the label's words. */
@@ -234,6 +241,13 @@ export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
   "ripretinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, QINLOCK can cause fetal harm when administered to a pregnant woman.",
   "procarbazine": "Embryo-Fetal Toxicity Based on findings from human case reports and animal studies, MATULANE can cause fetal harm when administered to a pregnant woman.",
   "fluorouracil-topical": "CONTRAINDICATIONS: EFUDEX may cause fetal harm when administered to a pregnant woman.",
+  // Wave 19B, read on 2026-12-12: each label's 5.x Embryo-Fetal Toxicity section.
+  "dasatinib": "Embryo-Fetal Toxicity Based on limited human data, SPRYCEL can cause fetal harm when administered to a pregnant woman.",
+  "nilotinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, Tasigna can cause fetal harm when administered to a pregnant woman.",
+  "bosutinib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, BOSULIF can cause fetal harm when administered to a pregnant woman.",
+  "asciminib": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, SCEMBLIX can cause fetal harm when administered to a pregnant woman.",
+  "toripalimab": "Embryo-Fetal Toxicity Based on its mechanism of action, LOQTORZI can cause fetal harm when administered to a pregnant woman.",
+  "tislelizumab": "Embryo-Fetal Toxicity Based on its mechanism of action, TEVIMBRA can cause fetal harm when administered to a pregnant woman.",
 };
 
 /** Drugs whose label says the drug can, or may, cause fetal harm when given in pregnancy. */
@@ -284,13 +298,23 @@ export const ROUTE_LABELS: Readonly<Record<string, Readonly<Record<string, strin
   "bcc-fluorouracil": { fluorouracil: "fluorouracil-topical" },
 };
 
+/**
+ * Ids that name a combination whose component drugs the caller also passes (patient-safety.ts `REGIMEN_COMPONENTS`,
+ * whose `optionDrugs` keeps the regimen id beside its components). Each component is read on its own label, so the
+ * combination's id is not itself a drug with a label to read. CPX-351 is not here: it has its own label (Vyxeos).
+ * `patient-safety.test.ts` holds this list to the regimen table.
+ */
+export const COMBINATION_IDS: readonly string[] = [
+  "folfirinox", "nalirifox", "folfox", "folfiri", "folfoxiri", "flot", "capox", "gemcitabine-nab-paclitaxel", "relatlimab-nivolumab", "cytarabine-7-3",
+];
+
 /** What a caller knows about the option beyond its drugs. */
 export type ReproductiveContext = { optionId?: string };
 
 /** An option's drugs with any drug given by another route replaced by that route's label id (`ROUTE_LABELS`). */
 export function reproductiveDrugs(drugs: readonly string[], context?: ReproductiveContext): string[] {
   const routes = context?.optionId ? ROUTE_LABELS[context.optionId] : undefined;
-  return [...new Set(drugs.map(d => routes?.[d] ?? d))];
+  return [...new Set(drugs.filter(d => !COMBINATION_IDS.includes(d)).map(d => routes?.[d] ?? d))];
 }
 
 /**
@@ -366,17 +390,29 @@ const among = (drugs: readonly string[], list: readonly string[]) => [...new Set
 const contraindicationWhere = (d: string) =>
   `${drugName(d)} (${PREGNANCY_CONTRAINDICATION_SECTION[d]}${PREGNANCY_BOXED_WARNING_TEXT[d] ? ", and a boxed warning" : ""})`;
 
+/** The basis of the fetal-harm hold. */
+export const PREGNANCY_FETAL_HARM_BASIS = "Each of these drugs' US labels states that it can, or may, cause fetal harm when given to a pregnant woman. Whether, when and how to treat during pregnancy is a specialist decision the board cannot make from the evidence it holds.";
+/** The basis of the warning for a drug whose label was read and has no fetal-harm sentence. */
+export const PREGNANCY_NO_STATEMENT_BASIS = "The US label of each of these drugs was read and has no sentence saying it can or may cause fetal harm; its pregnancy section reports animal findings or too few data in pregnant women to weigh the risk. That is not evidence of safety in pregnancy: the risk to the fetus is reviewed with the treating and obstetric teams before treatment starts.";
+/** The basis of the hold for a drug whose label was not read here. */
+export const PREGNANCY_UNCHECKED_BASIS = "No US label of these drugs was read here for pregnancy, so the board cannot say whether they can harm a fetus. An unread label is not a safe one: treatment is held until the pregnancy risk has been reviewed with the treating and obstetric teams and the label's pregnancy section has been read.";
+
 /**
- * A pregnant patient and an option that gives a drug the label contraindicates in pregnancy or says can harm a fetus.
- * `context.optionId` reads a drug given by another route on that route's own label (`ROUTE_LABELS`).
+ * A pregnant patient and the drugs of an option, each assessed: contraindicated by its label, can cause fetal harm by
+ * its label (hold), label read with no fetal-harm sentence (warning), or label not read here (hold). Every drug falls
+ * in exactly one, in that order, and every gate that has a drug is returned, so the assessment fails closed: a drug
+ * nobody read is held, never passed over in silence. `context.optionId` reads a drug given by another route on that
+ * route's own label (`ROUTE_LABELS`).
  */
 export function pregnancyAlerts(drugs: readonly string[], patient: Patient, context?: ReproductiveContext): ReproductiveAlert[] {
   const values = stated(patient, "pregnancyStatus");
   if (!allAmong(values, ["pregnant"])) return [];
   const given = reproductiveDrugs(drugs, context);
-  const contraindicated = among(given, PREGNANCY_CONTRAINDICATED);
+  const status = (s: PregnancyLabelStatus) => given.filter(d => pregnancyLabelStatus(d) === s);
+  const out: ReproductiveAlert[] = [];
+  const contraindicated = status("contraindicated");
   if (contraindicated.length) {
-    return [{
+    out.push({
       gate: "pregnancy-contraindicated", severity: "contraindicated", dimension: "pregnancyStatus", values: values!, drugs: contraindicated,
       detail: `the patient is pregnant and this option gives ${contraindicated.map(drugName).join(", ")}, which the US label contraindicates in pregnancy`,
       basis: `The US label lists pregnancy under CONTRAINDICATIONS for ${contraindicated.map(contraindicationWhere).join("; ")}.`,
@@ -384,16 +420,36 @@ export function pregnancyAlerts(drugs: readonly string[], patient: Patient, cont
         labelSource(d, PREGNANCY_CONTRAINDICATION_TEXT[d], PREGNANCY_CONTRAINDICATION_SECTION[d]),
         ...(PREGNANCY_BOXED_WARNING_TEXT[d] ? [labelSource(d, PREGNANCY_BOXED_WARNING_TEXT[d], "boxed warning")] : []),
       ]),
-    }];
+    });
   }
-  const harmful = among(given, EMBRYO_FETAL_TOXIC);
-  if (!harmful.length) return [];
-  return [{
-    gate: "pregnancy-fetal-harm", severity: "hold", dimension: "pregnancyStatus", values: values!, drugs: harmful,
-    detail: `the patient is pregnant and this option gives ${harmful.map(drugName).join(", ")}, which the US label says can cause fetal harm: not started until the pregnancy has been reviewed by the treating and obstetric teams`,
-    basis: "Each of these drugs' US labels states that it can, or may, cause fetal harm when given to a pregnant woman. Whether, when and how to treat during pregnancy is a specialist decision the board cannot make from the evidence it holds.",
-    sources: harmful.map(d => labelSource(d, FETAL_HARM_TEXT[d])),
-  }];
+  const harmful = status("fetal-harm");
+  if (harmful.length) {
+    out.push({
+      gate: "pregnancy-fetal-harm", severity: "hold", dimension: "pregnancyStatus", values: values!, drugs: harmful,
+      detail: `the patient is pregnant and this option gives ${harmful.map(drugName).join(", ")}, which the US label says can cause fetal harm: not started until the pregnancy has been reviewed by the treating and obstetric teams`,
+      basis: PREGNANCY_FETAL_HARM_BASIS,
+      sources: harmful.map(d => labelSource(d, FETAL_HARM_TEXT[d])),
+    });
+  }
+  const silent = status("label-no-statement");
+  if (silent.length) {
+    out.push({
+      gate: "pregnancy-label-no-statement", severity: "warning", dimension: "pregnancyStatus", values: values!, drugs: silent,
+      detail: `the patient is pregnant and this option gives ${silent.map(drugName).join(", ")}, whose US label was read and does not say it can cause fetal harm; that is not evidence of safety, so review the pregnancy risk with the treating and obstetric teams before starting`,
+      basis: PREGNANCY_NO_STATEMENT_BASIS,
+      sources: silent.map(d => labelSource(d, LABEL_NO_FETAL_HARM_STATEMENT[d], "section 8.1")),
+    });
+  }
+  const unread = status("unchecked");
+  if (unread.length) {
+    out.push({
+      gate: "pregnancy-label-unchecked", severity: "hold", dimension: "pregnancyStatus", values: values!, drugs: unread,
+      detail: `the patient is pregnant and this option gives ${unread.map(drugName).join(", ")}, whose label was not read here for pregnancy: hold, and review the pregnancy risk with the treating and obstetric teams before starting`,
+      basis: PREGNANCY_UNCHECKED_BASIS,
+      sources: [],
+    });
+  }
+  return out;
 }
 
 /** What was read about one drug in pregnancy (`PregnancyLabelStatus`). Route-specific ids are read as given. */

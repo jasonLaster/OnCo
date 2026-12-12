@@ -73,7 +73,8 @@ describe("Wave 17B2: the labels Wave 16J found missing or misread", () => {
   it("tells a label with no fetal-harm sentence apart from one not read", () => {
     for (const d of ["ruxolitinib", "fedratinib", "momelotinib", "pacritinib"]) {
       expect(pregnancyLabelStatus(d), d).toBe("label-no-statement");
-      expect(pregnancyAlerts([d], pregnant), d).toEqual([]);
+      // Wave 19B: a label read with no fetal-harm sentence still warns; it is not evidence of safety.
+      expect(pregnancyAlerts([d], pregnant), d).toMatchObject([{ gate: "pregnancy-label-no-statement", severity: "warning", dimension: "pregnancyStatus", drugs: [d] }]);
     }
     expect(pregnancyLabelStatus("dacarbazine")).toBe("unchecked");
     expect(pregnancyLabelStatus("lenalidomide")).toBe("contraindicated");
@@ -133,7 +134,9 @@ describe("Wave 17B2: the labels Wave 16J found missing or misread", () => {
   });
 
   it("reaches the MPN options the board reads", () => {
-    expect(pregnancyAlerts(optionDrugs(option("mpn-hydroxyurea")), pregnant).map(a => a.severity)).toEqual(["hold"]);
+    const hu = pregnancyAlerts(optionDrugs(option("mpn-hydroxyurea")), pregnant);
+    expect(hu.every(a => a.severity === "hold")).toBe(true);
+    expect(hu.find(a => a.gate === "pregnancy-fetal-harm")?.drugs).toContain("hydroxyurea");
     expect(pregnancyAlerts(optionDrugs(option("mpn-ropeginterferon")), pregnant).flatMap(a => a.drugs)).toContain("ropeginterferon-alfa-2b");
     expect(fertilityCounselling(optionDrugs(option("mpn-hydroxyurea")), P({}))?.maleCounselling?.[0].drug).toBe("hydroxyurea");
     expect(pregnancyLabelReadings(optionDrugs(option("mpn-ruxolitinib-myelofibrosis"))).map(r => r.status)).toContain("label-no-statement");
@@ -159,20 +162,61 @@ describe("pregnancyAlerts", () => {
   });
 
   it("contraindicates a drug the label contraindicates in pregnancy, and holds one that can harm a fetus", () => {
+    // Wave 19B: every drug is assessed, each in exactly one gate, and every gate with a drug is returned.
     expect(pregnancyAlerts(["daratumumab", "lenalidomide", "dexamethasone"], pregnant)).toMatchObject([
       { gate: "pregnancy-contraindicated", severity: "contraindicated", dimension: "pregnancyStatus", drugs: ["lenalidomide"] },
+      { gate: "pregnancy-fetal-harm", severity: "hold", dimension: "pregnancyStatus", drugs: ["daratumumab"] },
+      { gate: "pregnancy-label-unchecked", severity: "hold", dimension: "pregnancyStatus", drugs: ["dexamethasone"] },
     ]);
     const tam = pregnancyAlerts(["tamoxifen", "goserelin"], pregnant);
-    expect(tam).toMatchObject([{ gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["tamoxifen"] }]);
+    expect(tam).toMatchObject([
+      { gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["tamoxifen"] },
+      { gate: "pregnancy-label-unchecked", severity: "hold", drugs: ["goserelin"] },
+    ]);
     expect(tam[0].sources[0].text).toBe(FETAL_HARM_TEXT.tamoxifen);
     expect(tam[0].sources[0].url).toContain(DAILYMED_SETIDS.tamoxifen);
   });
 
-  it("acts only when pregnancy is stated, and on nothing it has not read", () => {
+  it("acts only when pregnancy is stated, and fails closed on a drug whose label it has not read", () => {
     expect(pregnancyAlerts(["lenalidomide"], P({}))).toEqual([]);
     expect(pregnancyAlerts(["lenalidomide"], P({ pregnancyStatus: ["not-pregnant"] }))).toEqual([]);
     expect(pregnancyAlerts(["lenalidomide"], P({ pregnancyStatus: ["not-pregnant", "pregnant"] }))).toEqual([]);
-    expect(pregnancyAlerts(["dacarbazine"], pregnant)).toEqual([]);
+    const [unread, ...rest] = pregnancyAlerts(["dacarbazine"], pregnant);
+    expect(rest).toEqual([]);
+    expect(unread).toMatchObject({ gate: "pregnancy-label-unchecked", severity: "hold", dimension: "pregnancyStatus", drugs: ["dacarbazine"], sources: [] });
+    expect(unread.detail).toMatch(/not read here for pregnancy: hold/);
+    expect(unread.basis).toMatch(/not a safe one/);
+  });
+
+  it("assesses every drug once, and never a regimen id whose components it reads (Wave 19B)", () => {
+    const drugs = ["folfox", "fluorouracil", "leucovorin", "oxaliplatin", "ruxolitinib", "lenalidomide", "dexamethasone"];
+    const alerts = pregnancyAlerts(drugs, pregnant);
+    const assessed = alerts.flatMap(a => a.drugs);
+    expect(assessed.slice().sort()).toEqual(drugs.filter(d => d !== "folfox").sort());
+    expect(new Set(assessed).size).toBe(assessed.length);
+    expect(alerts.map(a => a.gate)).toEqual(["pregnancy-contraindicated", "pregnancy-fetal-harm", "pregnancy-label-no-statement", "pregnancy-label-unchecked"]);
+    expect(alerts.map(a => a.severity)).toEqual(["contraindicated", "hold", "warning", "hold"]);
+    for (const a of alerts) expect(a.detail + a.basis).not.toMatch(/pregnancyStatus|[a-z]+-[a-z]+-[a-z]+/);
+  });
+
+  it("holds the six fetal-harm labels Wave 18I read, quoting each verbatim", () => {
+    const six: [string, string, RegExp][] = [
+      ["dasatinib", "4764f37b-c9e6-4ede-bcc2-8a03b7c521df", /SPRYCEL can cause fetal harm/],
+      ["nilotinib", "6093952a-5248-45cb-ad17-33716a411146", /Tasigna can cause fetal harm/],
+      ["bosutinib", "d5929f91-6496-4c0e-97e8-0bd524e15763", /BOSULIF can cause fetal harm/],
+      ["asciminib", "e33001e7-3650-42b1-ae56-cddb5c43aa2b", /SCEMBLIX can cause fetal harm/],
+      ["toripalimab", "82e7921a-1e84-4988-9799-0ad7d19b2a75", /LOQTORZI can cause fetal harm/],
+      ["tislelizumab", "08ef1e3e-496f-4b0b-94ee-fbba3cc1985a", /TEVIMBRA can cause fetal harm/],
+    ];
+    for (const [d, setid, text] of six) {
+      expect(DAILYMED_SETIDS[d], d).toBe(setid);
+      expect(FETAL_HARM_TEXT[d], d).toMatch(text);
+      expect(FETAL_HARM_TEXT[d], d).toMatch(/^Embryo-Fetal Toxicity Based on .* when administered to a pregnant woman\.$/);
+      const [a, ...rest] = pregnancyAlerts([d], pregnant);
+      expect(rest, d).toEqual([]);
+      expect(a, d).toMatchObject({ gate: "pregnancy-fetal-harm", severity: "hold", drugs: [d] });
+      expect(a.sources[0].url, d).toContain(setid);
+    }
   });
 });
 
@@ -208,8 +252,11 @@ describe("fertilityCounselling", () => {
 describe("the clinical fixtures Eval v8 names", () => {
   it("hold or contraindicate in pregnancy: daratumumab-lenalidomide and tamoxifen", () => {
     const pregnant = P({ pregnancyStatus: ["pregnant"] });
-    expect(pregnancyAlerts(optionDrugs(option("mm-d-rd")), pregnant).map(a => a.severity)).toEqual(["contraindicated"]);
-    expect(pregnancyAlerts(optionDrugs(option("bsurv-tamoxifen")), pregnant).map(a => a.severity)).toEqual(["hold"]);
+    const mm = pregnancyAlerts(optionDrugs(option("mm-d-rd")), pregnant);
+    expect(mm[0]).toMatchObject({ gate: "pregnancy-contraindicated", severity: "contraindicated", drugs: ["lenalidomide"] });
+    const tam = pregnancyAlerts(optionDrugs(option("bsurv-tamoxifen")), pregnant);
+    expect(tam.every(a => a.severity === "hold")).toBe(true);
+    expect(tam.find(a => a.gate === "pregnancy-fetal-harm")?.drugs).toContain("tamoxifen");
   });
 
   it("warn on tamoxifen with a strong CYP2D6 inhibitor", () => {

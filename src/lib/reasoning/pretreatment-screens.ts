@@ -2,7 +2,7 @@ import { agents } from "@/data/interactions";
 import type { DecisionOption } from "./decision";
 import {
   ANTHRACYCLINES, ANTI_CD20, ANTI_CD38, BTK_INHIBITORS, CAR_T, CD20_BISPECIFICS, FLUOROPYRIMIDINES, HER2_DIRECTED, LVEF_LABELLED, QT_START_THRESHOLD,
-  SAFETY_GATES, measuredQtcMs, optionDrugs, optionReads, topicalDrugs,
+  SAFETY_GATES, implausibleQtcMs, measuredQtcMs, optionDrugs, optionReads, safetyFactValue, topicalDrugs,
 } from "./patient-safety";
 import { cancerRelation, type AtomicValues, type Dimension, type Situation } from "./situation";
 
@@ -73,17 +73,17 @@ export const HBV_SCREENED: readonly string[] = [...ANTI_CD20, ...CAR_T, ...CD20_
 
 export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   {
-    dimension: "dpydStatus", test: "DPYD genotype (dpydStatus)", drugs: FLUOROPYRIMIDINES, systemicOnly: true,
+    dimension: "dpydStatus", test: "DPYD genotype", drugs: FLUOROPYRIMIDINES, systemicOnly: true,
     basis: "The US labels of capecitabine and fluorouracil carry a boxed warning of serious adverse reactions or death with complete DPD deficiency, and say: \"Test patients for genetic variants of DPYD prior to initiating\" treatment \"unless immediate treatment is necessary\" (Xeloda; fluorouracil injection; DailyMed, read 2026-12-12).",
     sources: [dailymed("e702d84d-7162-4751-bf37-d724cc7e45a5"), dailymed("1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b")],
   },
   {
-    dimension: "hbvStatus", test: "hepatitis B serology: surface antigen (HBsAg) and core antibody (anti-HBc) (hbvStatus)", drugs: HBV_SCREENED,
+    dimension: "hbvStatus", test: "hepatitis B serology: surface antigen (HBsAg) and core antibody (anti-HBc)", drugs: HBV_SCREENED,
     basis: "The rituximab labels say: \"Screen all patients for HBV infection by measuring HBsAg and anti-HBc before initiating treatment\"; the CAR T-cell labels ask for HBV screening before cells are collected (Rituxan Hycela, Yescarta; DailyMed, read 2026-12-12). The ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) tests everyone anticipating systemic anticancer therapy for HBsAg, anti-HBc and anti-HBs, without delaying treatment; B-cell and plasma-cell directed drugs and BTK inhibitors are where a missed infection matters most.",
     sources: [dailymed("3e5b7e82-f018-4eaf-ae78-d6145a906b20"), dailymed("9b70606e-b99c-4272-a0f1-b5523cce0c59"), "https://doi.org/10.1200/JCO.20.01757"],
   },
   {
-    dimension: "cardiacFunction", test: "left ventricular ejection fraction, LVEF, by echocardiogram or MUGA scan (cardiacFunction)", drugs: [...ANTHRACYCLINES, ...HER2_DIRECTED, ...LVEF_LABELLED],
+    dimension: "cardiacFunction", test: "left ventricular ejection fraction, LVEF, by echocardiogram or MUGA scan", drugs: [...ANTHRACYCLINES, ...HER2_DIRECTED, ...LVEF_LABELLED],
     basis: "The labels ask for the left ventricular ejection fraction before the first dose: doxorubicin, \"Assess left ventricular ejection fraction (LVEF) before and regularly during and after treatment\"; trastuzumab, \"Assess left ventricular ejection fraction (LVEF) prior to initiation\"; trastuzumab emtansine, \"Assess LVEF prior to initiation\"; trametinib, \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; ripretinib, \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\" (DailyMed, read 2026-12-12).",
     sources: [
       dailymed("00634b2b-4e48-4178-8877-28582af894ad"), dailymed("492dbdb2-077e-4064-bff3-372d6af0a7a2"), dailymed("23f3c1f4-0fc8-4804-a9e3-04cf25dd302e"),
@@ -91,7 +91,7 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
     ],
   },
   {
-    dimension: "baselineQtc", test: "baseline ECG with QTc, and electrolytes (baselineQtc)", drugs: QT_SCREENED,
+    dimension: "baselineQtc", test: "baseline ECG with QTc, and electrolytes", drugs: QT_SCREENED,
     basis: "These drugs prolong the QT interval (the interaction table: a US label warning or a CredibleMeds known risk). Ribociclib's label says \"Electrocardiograms (ECGs) should be assessed prior to initiation of treatment in all patients\", and pacritinib's asks for \"a baseline electrocardiogram (ECG), prior to starting VONJO\". Ribociclib requires QTcF below 450 ms. Vandetanib and quizartinib are not started above 450 ms, and pacritinib is avoided above 480 ms (Kisqali, Caprelsa, Vanflyta, Vonjo; DailyMed, read 2026-12-12); for the others the board's QT gate can check nothing until a baseline QTc is known.",
     sources: [
       dailymed("aaeaef94-f3f5-4367-8ea2-b181d7be2da8"), dailymed("e5721cb8-4185-47b9-bbb3-1c587e558a03"),
@@ -159,8 +159,10 @@ export function requiredScreensFor(o: DecisionOption, patient: Situation, cancer
     out.push({
       ...screen,
       detail: stated?.length
-        ? `${o.id} gives ${found.join(", ")}; ${rule.test} is stated only as ${stated.join(" or ")}, which is not a result. Test before the first dose.`
-        : `${o.id} gives ${found.join(", ")}; ${rule.test} is not ${unstated ? "recorded" : "stated"}. Test before the first dose.`,
+        ? `${o.label} gives ${found.join(", ")}; ${rule.test} is stated only as ${stated.map(v => safetyFactValue(dimension as Dimension, v)).join(" or ")}, which is not a result. Test before the first dose.`
+        : dimension === "baselineQtc" && implausibleQtcMs(atoms) !== undefined
+          ? `${o.label} gives ${found.join(", ")}; the QTc given (${implausibleQtcMs(atoms)}) is outside the range a QTc in milliseconds can take, so ${rule.test} is not known. Check the ECG before the first dose.`
+          : `${o.label} gives ${found.join(", ")}; ${rule.test} is not ${unstated ? "recorded" : "stated"}. Test before the first dose.`,
     });
   }
   return out;

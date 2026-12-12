@@ -10,7 +10,7 @@ import { answerQuestion, type AskResult } from "@/lib/ask-pipeline";
 import { INTENT_LABEL } from "@/lib/ask-intent";
 import { loadEntityRecord } from "@/lib/entity-client";
 import { answerText } from "@/lib/ask";
-import { loadReasoningAskIndex } from "@/lib/ask-reasoning";
+import { answerWithReasoningShards, warmReasoningManifest } from "./AskReasoningShards";
 import { AskReasoningCard } from "./AskReasoningCard";
 import { KIND_META, type Kind } from "@/lib/kinds";
 import { KIND_COLOR } from "@/lib/text";
@@ -45,10 +45,11 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
     if (!value) { setState({ status: "idle" }); return; }
     setState({ status: "working", step: "Loading indexes" });
     try {
-      const [{ ms }, semantic, index, reasoning] = await Promise.all([loadSearch(), loadSemantic(), loadAskIndex(), loadReasoningAskIndex()]);
+      const [{ ms }, semantic, index] = await Promise.all([loadSearch(), loadSemantic(), loadAskIndex(), warmReasoningManifest()]);
       if (latest.current !== key) return;
       if (!index) { setState({ status: "error", message: "Ask is unavailable. Try asking again, or search for the same words." }); return; }
-      const result = await answerQuestion(value, {
+      // The reasoning card is read from the cancer shards the question names (AskReasoningShards.ts), not the whole index.
+      const result = await answerWithReasoningShards(value, index, pin, (reasoning) => answerQuestion(value, {
         index,
         lexical: (text, k) => askLexical(ms, text, k),
         concept: (text, k) => (semantic ? semanticSearch(semantic, text, k).map((h) => h.id) : []),
@@ -57,7 +58,8 @@ export function AskOnco({ examples }: { examples: AskExample[] }) {
         region: regionRef.current ?? undefined,
         pin,
         onStep: (step) => { if (latest.current === key) setState({ status: "working", step }); },
-      });
+      }), { stale: () => latest.current !== key });
+      if (!result) return;
       if (latest.current !== key) return;
       setState({ status: "done", result });
     } catch (e) {

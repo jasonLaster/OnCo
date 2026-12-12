@@ -8,7 +8,9 @@ import type {
   ApiArgument, ApiClaim, ApiClaims, ApiDecision, ApiDowngrade, ApiIndex, ApiOpenQuestion, ApiOption, ApiRegulatoryEvent, ApiSupersessionChain, ApiTier, ApiTimeline,
 } from "@/lib/reasoning/api-export";
 // Both of these import nothing: the eligibility mirror and the label dictionary are safe in the browser.
-import { evaluateEligibilityLite, OTHER_VALUE } from "@/lib/reasoning/eligibility";
+import { evaluateEligibilityLite, OTHER_VALUE, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
+// The browser copy of the engine's drug safety gates, held to patient-safety.ts by ReasoningWorkbenchSafety.test.ts.
+import { SAFETY_SEVERITY_LABEL, SAFETY_TOGGLES, safetyAlertsLite, safetyTogglesFor, type SafetyAlertLite, type SafetySeverityLite, type SafetyToggle } from "./ReasoningWorkbenchSafety";
 import {
   DOUBT_STATUS_LABEL, ELIGIBILITY_LABEL, REASONING_TIERS, REGULATORY_CHANGE_LABEL, TIER_LABEL, VERDICT_LABEL,
   defeaterKindLabel, dimensionLabel, partialDateLabel, plural, regulatoryStatusLabel, type EligibilityStatus,
@@ -41,6 +43,15 @@ const ELIGIBILITY_CLASS: Record<EligibilityStatus, string> = {
 const PAGE = 40;
 const CHAIN_PAGE = 15;
 const FIELD = "rounded-lg border border-border bg-card px-3 py-1.5 text-sm";
+
+const SAFETY_CLASS: Record<SafetySeverityLite, string> = {
+  contraindicated: "bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/30 dark:text-rose-200 dark:border-rose-900",
+  hold: "bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-900",
+  warning: "bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-900",
+};
+const readableDrug = (d: string) => d.replace(/-/g, " ");
+/** A fact the reader set, by the safety toggle's own label when it is one. */
+const factLabel = (d: string) => SAFETY_TOGGLES.find((t) => t.dimension === d)?.label ?? dimensionLabel(d);
 
 /** The provenance drawer, loaded only when a reader asks where something comes from. */
 const LineageDrawer = dynamic(() => import("./LineageDrawer").then((m) => m.LineageDrawer), { ssr: false });
@@ -185,9 +196,11 @@ function EligibilityBadge({ live }: { live: LiveEligibility }) {
   return <span className={`chip ${ELIGIBILITY_CLASS[live.eligibility]}`} data-eligibility={live.eligibility}>{text}</span>;
 }
 
-function ProfilePanel({ d, dims, profile, setProfile, live, hideIneligible, setHideIneligible }: {
+function ProfilePanel({ d, dims, profile, setProfile, live, hideIneligible, setHideIneligible, safety, unread, alerts }: {
   d: ApiDecision; dims: ProfileDimension[]; profile: Record<string, string>; setProfile: (p: Record<string, string>) => void;
   live: Map<string, LiveEligibility>; hideIneligible: boolean; setHideIneligible: (v: boolean) => void;
+  /** The safety facts worth asking for this decision, the facts set that no option is written on, and what the gates found. */
+  safety: SafetyToggle[]; unread: string[]; alerts: SafetyAlertLite[];
 }) {
   const labels = useMemo(() => new Map(d.options.map((o) => [o.id, o.label])), [d]);
   const counts = { applies: 0, undetermined: 0, ineligible: 0 };
@@ -236,6 +249,37 @@ function ProfilePanel({ d, dims, profile, setProfile, live, hideIneligible, setH
         </div>
       ) : <p className="text-sm mt-2">Every option in this decision applies to the same people: there is nothing to set.</p>}
       {dims.some((x) => x.decisive > 0) && <p className="text-xs text-muted mt-2"><span aria-hidden>● </span>decides at least one option for the decision&apos;s own situation.</p>}
+      {safety.length > 0 && (
+        <fieldset className="mt-3 border-t border-border pt-3" data-safety-facts>
+          <legend className="text-xs font-medium">Patient safety</legend>
+          <p className="text-xs text-muted">No trial population in this decision is written on these. They do not change who an option applies to; they flag an option whose drugs a fact rules out, puts on hold or calls for care with.</p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {safety.map((t) => (
+              <label key={t.dimension} className="text-xs text-muted flex flex-col gap-1">
+                <span>{t.label}</span>
+                <select value={profile[t.dimension] ?? ""} onChange={(e) => set(t.dimension, e.target.value)} className={FIELD} aria-describedby={`hint-${t.dimension}`}>
+                  <option value="">Not known</option>
+                  {t.values.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+                </select>
+                <span id={`hint-${t.dimension}`} className="text-[11px]">{t.hint}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {unread.length > 0 && (
+        <div role="note" data-unread-facts className="mt-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+          <p><strong>Unread patient facts:</strong> {unread.map(factLabel).join(", ")}.</p>
+          <p className="mt-1">
+            No option in this decision is written on {unread.length === 1 ? "this fact" : "these facts"}, so the evidence did not weigh {unread.length === 1 ? "it" : "them"}: which options apply is the same whatever {unread.length === 1 ? "it is" : "they are"}.{" "}
+            {unread.every((u) => SAFETY_TOGGLES.some((t) => t.dimension === u))
+              ? (alerts.length
+                ? `The safety checks compared ${unread.length === 1 ? "it" : "them"} with each option's drugs and flagged ${plural(new Set(alerts.map((a) => a.option)).size, "option")} below.`
+                : `The safety checks compared ${unread.length === 1 ? "it" : "them"} with each option's drugs: none gives a drug ${unread.length === 1 ? "it rules" : "they rule"} out, puts on hold or calls for care with.`)
+              : "A clinician must judge whether it changes anything."}
+          </p>
+        </div>
+      )}
       <div className="mt-3 text-sm space-y-2" aria-live="polite">
         <p><strong>{chosen ? "With this profile" : "With nothing set"}:</strong> {plural(counts.applies, "option applies", "options apply")}, {plural(counts.undetermined, "needs", "need")} testing or a detail first, {plural(counts.ineligible, "does", "do")} not apply.</p>
         {tests.size > 0 && (
@@ -262,7 +306,7 @@ function ProfilePanel({ d, dims, profile, setProfile, live, hideIneligible, setH
 // DECISIONS
 // ---------------------------------------------------------------------------------------------------------------------
 
-function OptionCard({ o, labels, model, trace, live }: { o: ApiOption; labels: Map<string, string>; model: string; trace: Trace; live?: LiveEligibility }) {
+function OptionCard({ o, labels, model, trace, live, alerts = [] }: { o: ApiOption; labels: Map<string, string>; model: string; trace: Trace; live?: LiveEligibility; alerts?: SafetyAlertLite[] }) {
   const name = (id: string) => labels.get(id) ?? id;
   const claim = (claimId: string) => () => trace({ kind: "claim", claimId, file: { decision: model } });
   return (
@@ -272,6 +316,16 @@ function OptionCard({ o, labels, model, trace, live }: { o: ApiOption; labels: M
         <span className="chip">{VERDICT_LABEL[o.verdict]}</span>
       </div>
       {live && <p className="mt-1"><EligibilityBadge live={live} /></p>}
+      {alerts.length > 0 && (
+        <ul className="mt-1 space-y-1" data-safety-alerts>
+          {alerts.map((a) => (
+            <li key={a.gate} className="text-xs">
+              <span className={`chip ${SAFETY_CLASS[a.severity]}`} data-safety={a.severity}>{SAFETY_SEVERITY_LABEL[a.severity]}: {a.drugs.map(readableDrug).join(", ")}</span>{" "}
+              <span className="text-muted">{a.basis}{a.deferredToModel ? " Other options in this decision are written on this fact, so it is a caution here, not an exclusion." : ""}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="text-xs text-muted mt-1">Best evidence for: <TierChip tier={o.strongestFor} /> · against: <TierChip tier={o.strongestAgainst} /></p>
       <p className="mt-1"><TraceButton onClick={() => trace({ kind: "option", modelId: model, optionId: o.id })} label="Trace this option to its sources" /></p>
       {!live && o.missingDimensions.length > 0 && <p className="text-xs text-muted mt-1">Turns on: {o.missingDimensions.map(dimensionLabel).join(", ")}</p>}
@@ -307,9 +361,14 @@ function DecisionView({ d, trace }: { d: ApiDecision; trace: Trace }) {
   const parents = useMemo(() => new Map(Object.entries(d.cancerParents)), [d]);
   const [profile, setProfile] = useState<Record<string, string>>({});
   const [hideIneligible, setHideIneligible] = useState(false);
-  const live = useMemo(() => {
+  const safety = useMemo(() => safetyTogglesFor(d.options, d.situation as unknown as Lite, parents), [d, parents]);
+  const { live, unread, alerts } = useMemo(() => {
     const person = patientOf(d, profile);
-    return new Map(d.options.map((o) => [o.id, evaluateEligibilityLite(o.branches as unknown as Lite[], person, parents) as LiveEligibility]));
+    return {
+      live: new Map(d.options.map((o) => [o.id, evaluateEligibilityLite(o.branches as unknown as Lite[], person, parents) as LiveEligibility])),
+      unread: unreadDimensionsLite(d.options.map((o) => o.branches as unknown as Lite[]), d.situation as unknown as Lite, person, parents),
+      alerts: safetyAlertsLite(d.options, d.situation as unknown as Lite, person, parents),
+    };
   }, [d, profile, parents]);
   const h2h = d.pairs.filter((p) => p.relation === "head-to-head");
   const incomparable = d.pairs.filter((p) => p.relation === "incomparable");
@@ -317,8 +376,8 @@ function DecisionView({ d, trace }: { d: ApiDecision; trace: Trace }) {
   return (
     <div className="mt-4 space-y-4">
       <p className="text-sm text-muted">Compared for the decision&apos;s own situation: <code className="break-words">{d.situationText}</code>. An option that depends on the person turns on a detail this situation leaves open.</p>
-      <ProfilePanel d={d} dims={dims} profile={profile} setProfile={setProfile} live={live} hideIneligible={hideIneligible} setHideIneligible={setHideIneligible} />
-      <ol className="grid gap-3 lg:grid-cols-2">{shown.map((o) => <OptionCard key={o.id} o={o} labels={labels} model={d.id} trace={trace} live={live.get(o.id)} />)}</ol>
+      <ProfilePanel d={d} dims={dims} profile={profile} setProfile={setProfile} live={live} hideIneligible={hideIneligible} setHideIneligible={setHideIneligible} safety={safety} unread={unread} alerts={alerts} />
+      <ol className="grid gap-3 lg:grid-cols-2">{shown.map((o) => <OptionCard key={o.id} o={o} labels={labels} model={d.id} trace={trace} live={live.get(o.id)} alerts={alerts.filter((a) => a.option === o.id)} />)}</ol>
       {shown.length < d.options.length && <p className="text-xs text-muted">{plural(d.options.length - shown.length, "option")} hidden because {d.options.length - shown.length === 1 ? "it does" : "they do"} not apply to this profile.</p>}
       <div className="card p-4">
         <h3 className="font-medium">Which options can be weighed against each other</h3>

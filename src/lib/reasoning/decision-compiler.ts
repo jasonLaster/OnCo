@@ -4,7 +4,9 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
-import { GRADE_TIERS, compareOptions, type GradeEntry, type GradeTier } from "./reasoner";
+import { projectClaim } from "./projection";
+import { compareOptions } from "./reasoner";
+import { TIER_LABEL, domainLabel, tierRank } from "./reasoning-labels";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Dimension, type Situation } from "./situation";
 
 /**
@@ -44,18 +46,10 @@ import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Di
 // Card evidence: GRADE, provenance, open defeaters, trials
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Each GRADE domain in the words a reader would use. */
-const DOMAIN_PLAIN: Record<GradeEntry["domain"], string> = {
-  design: "Kind of study",
-  "risk-of-bias": "How the analysis was done",
-  inconsistency: "Some evidence points the other way",
-  indirectness: "Studied in different people or treatments",
-  imprecision: "Imprecise or early result",
-  premise: "Rests on a less certain finding",
-  note: "Note",
-};
+// The tier, its ledger, the open defeaters a claim inherits from its premises and the trials still running are read
+// from the claim projection kernel (projection.ts), and printed in the words of reasoning-labels.ts, so an aid's card
+// says what /reasoning/, the reasoning API and a record page say about the same claim.
 
-const tierIndex = (t: CertaintyTier) => (t === "untested" ? GRADE_TIERS.length : GRADE_TIERS.indexOf(t));
 const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
 const registry = (nct: string) => `https://clinicaltrials.gov/study/${nct}`;
 const DOI = /(?:doi\.org\/|doi:\s*)(10\.\d{4,9}\/[^\s"<>]+)/i;
@@ -84,15 +78,14 @@ function cardClaims(graph: ArgumentGraph, toolId: string, model?: DecisionModel)
 }
 
 function evidenceClaim(graph: ArgumentGraph, ref: ClaimRef): EvidenceClaim {
-  const claim = graph.claims.get(ref.claim)!;
-  const grade = graph.gradeClaim(ref.claim);
+  const p = projectClaim(graph, ref.claim);
   return {
-    id: claim.id,
-    statement: claim.statement,
-    kind: claim.kind,
-    tier: grade.tier,
+    id: p.id,
+    statement: p.statement,
+    kind: p.kind,
+    tier: p.tier,
     role: ref.role,
-    downgrades: grade.ledger.filter(e => e.steps > 0).map(e => ({ domain: DOMAIN_PLAIN[e.domain], steps: e.steps, reason: e.reason })),
+    downgrades: p.downgrades.map(e => ({ domain: domainLabel(e.domain, true), steps: e.steps, reason: e.reason })),
   };
 }
 
@@ -102,8 +95,8 @@ function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: Clai
   const claims = known.map(r => evidenceClaim(graph, r));
   const graded = (xs: EvidenceClaim[]) => xs.filter(c => c.tier !== "untested");
   const tier: CertaintyTier = compiled
-    ? graded(claims.filter(c => c.role === "for")).reduce<CertaintyTier>((best, c) => (tierIndex(c.tier) < tierIndex(best) ? c.tier : best), "untested")
-    : graded(claims).reduce<CertaintyTier | undefined>((worst, c) => (worst === undefined || tierIndex(c.tier) > tierIndex(worst) ? c.tier : worst), undefined) ?? "untested";
+    ? graded(claims.filter(c => c.role === "for")).reduce<CertaintyTier>((best, c) => (tierRank(c.tier) < tierRank(best) ? c.tier : best), "untested")
+    : graded(claims).reduce<CertaintyTier | undefined>((worst, c) => (worst === undefined || tierRank(c.tier) > tierRank(worst) ? c.tier : worst), undefined) ?? "untested";
 
   const ids = new Set(known.map(r => r.claim));
   // A hand-written card names its figures as `tool#card`; a compiled option's figures are the model inputs its claims carry.
@@ -119,7 +112,7 @@ function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: Clai
     for (const o of s.open) { const m = /defeater ([a-z0-9-]+)$/.exec(o); if (m) defeaterIds.add(m[1]); }
   }
   // The open defeaters on the card's claims and everything they rest on, as evaluateDecision collects them.
-  for (const c of ids) for (const x of [c, ...graph.premisesOf(c)]) for (const d of graph.defeatersOn(x)) if (d.status === "open") defeaterIds.add(d.id);
+  for (const c of ids) for (const d of projectClaim(graph, c).openDefeatersWithPremises) defeaterIds.add(d);
   const defeaters = graph.defeaters.filter(d => defeaterIds.has(d.id) && d.status === "open").map(d => ({ id: d.id, kind: d.kind, statement: d.statement }));
 
   const papers = new Map<string, { pmid: string; doi?: string; url: string }>();
@@ -132,7 +125,7 @@ function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: Clai
       const doi = DOI.exec(cited.result.source.url ?? "")?.[1];
       papers.set(cited.pmid, { pmid: cited.pmid, ...(doi ? { doi } : {}), url: pubmed(cited.pmid) });
     }
-    for (const s of claim.searches) for (const n of s.ongoingTrials ?? []) trials.add(n);
+    for (const n of projectClaim(graph, c).ongoingTrials) trials.add(n);
   }
   return {
     card,
@@ -256,7 +249,8 @@ export const priorDrugsFor = (questions: readonly CompiledQuestion[], a: Answers
 export const priorsMet = (option: DecisionOption, prior: readonly string[]) =>
   option.requiresPrior.every(req => prior.includes(req) || prior.some(p => p.startsWith(`${req}-`)));
 
-const TIER_WORD: Record<GradeTier, string> = { high: "high", moderate: "moderate", low: "low", "very-low": "very low", untested: "not graded" };
+/** A tier inside a sentence ("For: very low certainty"): the shared label, lower-cased. */
+const tierWord = (t: CertaintyTier) => TIER_LABEL[t].toLowerCase();
 
 /**
  * The one quotable line of a claim: a quoted guideline, or a result's verbatim source text short enough to quote
@@ -295,7 +289,7 @@ function optionCard(graph: ArgumentGraph, option: DecisionOption): ToolCard {
     const key = q ? q.line.result ?? q.quote.text : undefined;
     if (!q || seen.has(key!)) continue;
     seen.add(key!);
-    quotes.push({ ...q.quote, grade: `${role === "for" ? "For" : "Against"}: ${TIER_WORD[graph.gradeClaim(id).tier]} certainty` });
+    quotes.push({ ...q.quote, grade: `${role === "for" ? "For" : "Against"}: ${tierWord(projectClaim(graph, id).tier)} certainty` });
   }
   const forText = option.argumentsFor.map(a => a.summary).join(" ");
   const againstText = option.argumentsAgainst.map(a => a.summary).join(" ");

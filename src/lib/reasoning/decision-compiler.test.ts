@@ -99,14 +99,22 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers sixteen compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers twenty-five compiled aids beside the nine hand-written ones, each at its own route", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision", "dlbcl-treatment-decision",
-      "hr-positive-cdk46-adjuvant-decision", "mastectomy-type-decision", "melanoma-io-decision", "metastatic-hrpos-sequencing-decision",
-      "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "myeloma-treatment-decision",
-      "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision", "urothelial-treatment-decision",
+      "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
+      "dlbcl-treatment-decision", "gastric-gej-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hr-positive-cdk46-adjuvant-decision",
+      "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-her2-decision",
+      "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision",
+      "myeloma-treatment-decision", "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(25);
+    expect(DECISION_TOOLS).toHaveLength(34);
+    // Every decision model is on /tools/, compiled or as one of the nine hand-written aids, except the models named here
+    // with what stops them. The glioblastoma model's tumour-treating-fields option prints "Karnofsky score is at least
+    // 70", which no claim under it carries, so its card would fail "never prints a number" below until the slice cites it.
+    const notYet = ["glioblastoma-1l-decision"];
+    expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
+    for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);
     for (const id of COMPILED_MODEL_IDS) {
       const t = toolById(id)!;
       expect(t.compiled?.model).toBe(id);
@@ -168,38 +176,37 @@ describe("decision compiler: compiled aids", () => {
     }
   });
 
-  it("shows an option exactly when evaluateDecision does not rule it out and its prerequisites can be met", () => {
-    for (const t of COMPILED_DECISION_TOOLS) {
-      const model = modelOf(t)!;
-      const config = compiledToolConfig(t.id)!;
-      const reached = new Set<string>();
-      for (const a of answersOf(t)) {
-        const ids = t.decide(a);
-        const status = t.compiled!.status(a);
-        expect(ids.length, `${t.id}: ${JSON.stringify(a)}`).toBeGreaterThan(0);
-        expect(new Set(ids).size).toBe(ids.length);
-        ids.forEach((id) => reached.add(id));
-        if (ids[0] === GAP_CARD_ID) expect(ids).toEqual([GAP_CARD_ID]);
-        const patient = situationFor(model, config.questions, a);
-        const prior = priorDrugsFor(config.questions, a);
-        const evaluated = new Map(evaluateDecision(g, model, patient).map((e) => [e.id, e]));
-        const historyUnknown = config.questions.some((q) => q.options.find((x) => x.value === a[q.id])?.priorUnknown);
-        for (const o of model.options) {
-          const e = evaluated.get(o.id)!;
-          const met = priorsMet(o, prior);
-          if (e.eligibility === "ineligible") expect(ids, o.id).not.toContain(o.id);
-          else if (met) {
-            expect(ids, `${o.id} ${JSON.stringify(a)}`).toContain(o.id);
-            expect(status[o.id].eligibility).toBe(e.eligibility);
-          } else if (!historyUnknown) expect(ids, o.id).not.toContain(o.id);
-          if (ids.includes(o.id) && !met) expect(status[o.id].eligibility).toBe("undetermined");
-        }
-        // Applying options come before those that may apply.
-        const firstMaybe = ids.findIndex((id) => status[id].eligibility === "undetermined");
-        if (firstMaybe >= 0) expect(ids.slice(firstMaybe).every((id) => status[id].eligibility === "undetermined")).toBe(true);
+  // One test per aid: each walks up to EXHAUSTIVE_LIMIT combinations against the engine, and each keeps its own guard.
+  for (const t of COMPILED_DECISION_TOOLS) it(`shows an option exactly when evaluateDecision does not rule it out and its prerequisites can be met: ${t.id}`, () => {
+    const model = modelOf(t)!;
+    const config = compiledToolConfig(t.id)!;
+    const reached = new Set<string>();
+    for (const a of answersOf(t)) {
+      const ids = t.decide(a);
+      const status = t.compiled!.status(a);
+      expect(ids.length, `${t.id}: ${JSON.stringify(a)}`).toBeGreaterThan(0);
+      expect(new Set(ids).size).toBe(ids.length);
+      ids.forEach((id) => reached.add(id));
+      if (ids[0] === GAP_CARD_ID) expect(ids).toEqual([GAP_CARD_ID]);
+      const patient = situationFor(model, config.questions, a);
+      const prior = priorDrugsFor(config.questions, a);
+      const evaluated = new Map(evaluateDecision(g, model, patient).map((e) => [e.id, e]));
+      const historyUnknown = config.questions.some((q) => q.options.find((x) => x.value === a[q.id])?.priorUnknown);
+      for (const o of model.options) {
+        const e = evaluated.get(o.id)!;
+        const met = priorsMet(o, prior);
+        if (e.eligibility === "ineligible") expect(ids, o.id).not.toContain(o.id);
+        else if (met) {
+          expect(ids, `${o.id} ${JSON.stringify(a)}`).toContain(o.id);
+          expect(status[o.id].eligibility).toBe(e.eligibility);
+        } else if (!historyUnknown) expect(ids, o.id).not.toContain(o.id);
+        if (ids.includes(o.id) && !met) expect(status[o.id].eligibility).toBe("undetermined");
       }
-      expect(t.cards.map((c) => c.id).filter((id) => !reached.has(id)), `${t.id}: unreachable`).toEqual([]);
+      // Applying options come before those that may apply.
+      const firstMaybe = ids.findIndex((id) => status[id].eligibility === "undetermined");
+      if (firstMaybe >= 0) expect(ids.slice(firstMaybe).every((id) => status[id].eligibility === "undetermined")).toBe(true);
     }
+    expect(t.cards.map((c) => c.id).filter((id) => !reached.has(id)), `${t.id}: unreachable`).toEqual([]);
   }, 120_000);
 
   it("reads prerequisites as validatePlan does", () => {

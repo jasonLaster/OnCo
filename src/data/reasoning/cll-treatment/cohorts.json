@@ -1,0 +1,119 @@
+[
+  {
+    "id": "cll-cll14",
+    "description": "CLL14 (NCT02242942), previously untreated CLL with coexisting conditions, all randomised patients.",
+    "n": 432,
+    "trial": "cll14"
+  },
+  {
+    "id": "cll-cll14-venob-arm",
+    "description": "CLL14 patients randomised to venetoclax plus obinutuzumab.",
+    "n": 216,
+    "containedIn": "cll-cll14",
+    "trial": "cll14"
+  },
+  {
+    "id": "cll-elevate-tn",
+    "description": "ELEVATE-TN (NCT02475681), previously untreated CLL in older patients or those with coexisting conditions, all randomised patients.",
+    "n": 535,
+    "trial": "elevate-tn"
+  },
+  {
+    "id": "cll-sequoia-all",
+    "description": "SEQUOIA (NCT03336333), previously untreated CLL or small lymphocytic lymphoma, all enrolled patients including the separate del(17p) group.",
+    "n": 590,
+    "trial": "sequoia"
+  },
+  {
+    "id": "cll-sequoia-ab",
+    "description": "SEQUOIA patients without del(17p), randomised to zanubrutinib or bendamustine with rituximab.",
+    "n": 479,
+    "containedIn": "cll-sequoia-all",
+    "trial": "sequoia"
+  },
+  {
+    "id": "cll-sequoia-c",
+    "description": "SEQUOIA patients with del(17p), all given zanubrutinib and not randomised.",
+    "n": 111,
+    "containedIn": "cll-sequoia-all",
+    "trial": "sequoia"
+  },
+  {
+    "id": "cll-sequoia-tp53",
+    "description": "SEQUOIA patients with del(17p) and/or a TP53 mutation, as pooled in the 2026 analysis.",
+    "n": 127,
+    "containedIn": "cll-sequoia-all",
+    "overlapsWith": [
+      "cll-sequoia-c",
+      "cll-sequoia-ab"
+    ],
+    "trial": "sequoia"
+  },
+  {
+    "id": "cll-glow",
+    "description": "GLOW (NCT03462719), previously untreated CLL in older patients or those with coexisting conditions, all randomised patients.",
+    "n": 211,
+    "trial": "glow"
+  },
+  {
+    "id": "cll-flair",
+    "description": "FLAIR (ISRCTN01844152), previously untreated CLL in patients fit for fludarabine, cyclophosphamide and rituximab, patients randomised to ibrutinib-venetoclax or that regimen.",
+    "n": 523,
+    "trial": "flair"
+  },
+  {
+    "id": "cll-cll13",
+    "description": "CLL13/GAIA (NCT02950051), previously untreated CLL in fit patients without TP53 aberration, all randomised patients.",
+    "n": 926,
+    "trial": "cll13-gaia"
+  },
+  {
+    "id": "cll-cll17",
+    "description": "CLL17 (NCT04608318), previously untreated CLL, all randomised patients.",
+    "n": 909,
+    "trial": "cll17"
+  },
+  {
+    "id": "cll-alpine",
+    "description": "ALPINE (NCT03734016), relapsed or refractory CLL or small lymphocytic lymphoma, all randomised patients.",
+    "n": 652,
+    "trial": "alpine"
+  },
+  {
+    "id": "cll-alpine-tp53",
+    "description": "ALPINE patients with 17p deletion and/or a TP53 mutation, 75 in each arm in the 2026 analysis.",
+    "n": 150,
+    "containedIn": "cll-alpine",
+    "trial": "alpine"
+  },
+  {
+    "id": "cll-elevate-rr",
+    "description": "ELEVATE-RR (NCT02477696), previously treated CLL with del(17p) or del(11q), all randomised patients.",
+    "n": 533,
+    "trial": "nct02477696"
+  },
+  {
+    "id": "cll-murano",
+    "description": "MURANO (NCT02005471), relapsed or refractory CLL, all randomised patients.",
+    "n": 389,
+    "trial": "murano"
+  },
+  {
+    "id": "cll-murano-17p",
+    "description": "MURANO patients with a 17p deletion.",
+    "containedIn": "cll-murano",
+    "trial": "murano"
+  },
+  {
+    "id": "cll-murano-no17p",
+    "description": "MURANO patients without a 17p deletion.",
+    "containedIn": "cll-murano",
+    "trial": "murano"
+  },
+  {
+    "id": "cll-bruin-322",
+    "description": "BRUIN CLL-322 (NCT04965493), relapsed or refractory CLL, all randomised patients, 80 percent with prior covalent BTK inhibitor exposure.",
+    "n": 639,
+    "trial": "nct04965493"
+  }
+]

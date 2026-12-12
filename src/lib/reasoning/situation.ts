@@ -370,6 +370,18 @@ export const DIMENSIONS = {
   hnsccCisplatinFitness: ["eligible", "ineligible"],
   /** De-ESCALaTE enrolled only never-smokers or lifetime smokers under 10 pack-years; RTOG 1016 split at 10 and enrolled both. */
   hnsccSmokingRisk: ["under-10-pack-years", "10-or-more-pack-years"],
+
+  // Chronic lymphocytic leukaemia. The first-line trials split on fitness for chemoimmunotherapy and on TP53; the
+  // relapsed trials on which targeted drug came before. Cardiac and atrial fibrillation risk are not dimensions:
+  // `cardiacFunction` is reserved for the safety gates, and the cardiac trade-offs are carried by safety claims.
+  cllLine: ["first-line", "relapsed-refractory"],
+  /** CLL13 and FLAIR enrolled people fit for chemoimmunotherapy; CLL14, GLOW and ELEVATE-TN enrolled older people or those with coexisting conditions. */
+  cllFitness: ["fit-for-chemoimmunotherapy", "older-or-comorbid"],
+  /** Deletion 17p or a TP53 mutation. CLL13 and GLOW excluded them; SEQUOIA treated them in a separate group. */
+  cllTp53Status: ["intact", "del17p-or-tp53-mutated"],
+  cllIghvStatus: ["mutated", "unmutated"],
+  /** What the person has already had: ALPINE and ELEVATE-RR excluded a prior BTK inhibitor, MURANO and BRUIN CLL-322 excluded prior venetoclax. */
+  cllPriorTargeted: ["targeted-therapy-naive", "btk-inhibitor-exposed", "venetoclax-exposed", "btk-inhibitor-and-venetoclax-exposed"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -434,6 +446,7 @@ const UROTHELIAL = ["urothelial"] as const;
 const MYELOMA = ["multiple-myeloma"] as const;
 const HCC = ["hcc"] as const;
 const HEAD_NECK = ["head-and-neck"] as const;
+const CLL = ["cll"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -603,6 +616,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   hnsccPathway: { cancers: HEAD_NECK },
   hnsccCisplatinFitness: { cancers: HEAD_NECK },
   hnsccSmokingRisk: { cancers: HEAD_NECK },
+  cllLine: { cancers: CLL },
+  cllFitness: { cancers: CLL },
+  cllTp53Status: { cancers: CLL },
+  cllIghvStatus: { cancers: CLL },
+  cllPriorTargeted: { cancers: CLL },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

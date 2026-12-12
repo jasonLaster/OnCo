@@ -1,0 +1,3853 @@
+{
+ "31166681": [
+  {
+   "id": "cll-cll14-pfs-hr-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.35,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 28.1,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.53
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 28.1 months, 30 primary end-point events (disease progression or death) had occurred in the venetoclax-obinutuzumab group and 77 had occurred in the chlorambucil-obinutuzumab group (hazard ratio, 0.35; 95% confidence interval [CI], 0.23 to 0.53; P<0.001)."
+   }
+  },
+  {
+   "id": "cll-cll14-pfs-24m-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 88.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 83.7,
+      "upper": 92.6
+     }
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 64.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 57.4,
+      "upper": 70.8
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "text": "The Kaplan-Meier estimate of the percentage of patients with progression-free survival at 24 months was significantly higher in the venetoclax-obinutuzumab group than in the chlorambucil-obinutuzumab group: 88.2% (95% CI, 83.7 to 92.6) as compared with 64.1% (95% CI, 57.4 to 70.8)."
+   }
+  },
+  {
+   "id": "cll-cll14-pfs-tp53-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab"
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab"
+    }
+   ],
+   "direction": "The progression-free survival benefit of venetoclax plus obinutuzumab was also seen in patients with TP53 deletion, mutation or both",
+   "subgroup": {
+    "definition": "TP53 deletion, TP53 mutation, or both",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "This benefit was also observed in patients with TP53 deletion, mutation, or both and in patients with unmutated immunoglobulin heavy-chain genes."
+   }
+  },
+  {
+   "id": "cll-cll14-pfs-uighv-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab"
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab"
+    }
+   ],
+   "direction": "The progression-free survival benefit of venetoclax plus obinutuzumab was also seen in patients with unmutated immunoglobulin heavy-chain genes",
+   "subgroup": {
+    "definition": "Unmutated immunoglobulin heavy-chain variable region genes",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "This benefit was also observed in patients with TP53 deletion, mutation, or both and in patients with unmutated immunoglobulin heavy-chain genes."
+   }
+  },
+  {
+   "id": "cll-cll14-neutropenia-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 52.8
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 48.1
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 neutropenia occurred in 52.8% of patients in the venetoclax-obinutuzumab group and in 48.1% of patients in the chlorambucil-obinutuzumab group, and grade 3 or 4 infections occurred in 17.5% and 15.0%, respectively."
+   }
+  },
+  {
+   "id": "cll-cll14-infection-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 17.5
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 15.0
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 neutropenia occurred in 52.8% of patients in the venetoclax-obinutuzumab group and in 48.1% of patients in the chlorambucil-obinutuzumab group, and grade 3 or 4 infections occurred in 17.5% and 15.0%, respectively."
+   }
+  },
+  {
+   "id": "cll-cll14-mortality-2019",
+   "cohort": "cll-cll14",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the time of the primary analysis",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 9.3
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 7.9
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "All-cause mortality was 9.3% in the venetoclax-obinutuzumab group and 7.9% in the chlorambucil-obinutuzumab group. These differences were not significant."
+   }
+  }
+ ],
+ "32888452": [
+  {
+   "id": "cll-cll14-pfs-hr-2020",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.31,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 39.6,
+    "unit": "months"
+   },
+   "supersedes": "cll-cll14-pfs-hr-2019",
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 0.44
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 39·6 months (IQR 36·8-43·0), patients given venetoclax plus obinutuzumab had a significantly longer progression-free survival than did patients given chlorambucil plus obinutuzumab (HR 0·31, 95% CI 0·22-0·44; p<0·0001)."
+   }
+  },
+  {
+   "id": "cll-cll14-pfs-median-2020",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "median": 35.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.7,
+      "upper": 40.7
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was not reached (95% CI not estimable to not estimable) in the venetoclax plus obinutuzumab group vs 35·6 months (33·7-40·7)"
+   }
+  }
+ ],
+ "39082668": [
+  {
+   "id": "cll-cll14-pfs-hr-2024",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.4,
+   "followUp": {
+    "statistic": "median",
+    "value": 76.4,
+    "unit": "months"
+   },
+   "supersedes": "cll-cll14-pfs-hr-2020",
+   "analysis": "primary",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.52
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median observation time of 76.4 months, PFS remained superior for Ven-Obi compared with Clb-Obi (median, 76.2 vs 36.4 months; hazard ratio [HR], 0.40; 95% confidence interval [CI], 0.31-0.52; P < .0001)."
+   }
+  },
+  {
+   "id": "cll-cll14-pfs-median-2024",
+   "cohort": "cll-cll14",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "median": 76.2
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "median": 36.4
+    }
+   ],
+   "supersedes": "cll-cll14-pfs-median-2020",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "At a median observation time of 76.4 months, PFS remained superior for Ven-Obi compared with Clb-Obi (median, 76.2 vs 36.4 months; hazard ratio [HR], 0.40; 95% confidence interval [CI], 0.31-0.52; P < .0001)."
+   }
+  },
+  {
+   "id": "cll-cll14-os-6y-2024",
+   "cohort": "cll-cll14",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 78.7
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 69.2
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The 6-year OS rate was 78.7% in the Ven-Obi and 69.2% in the Clb-Obi arm (HR, 0.69; 95% CI, 0.48-1.01; P = .052)."
+   }
+  },
+  {
+   "id": "cll-cll14-os-hr-2024",
+   "cohort": "cll-cll14",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.69,
+   "analysis": "secondary",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 1.01
+   },
+   "hypothesisTest": {
+    "pValue": 0.052,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 6-year OS rate was 78.7% in the Ven-Obi and 69.2% in the Clb-Obi arm (HR, 0.69; 95% CI, 0.48-1.01; P = .052)."
+   }
+  },
+  {
+   "id": "cll-cll14-ttnt-6y-2024",
+   "cohort": "cll-cll14",
+   "endpoint": "Time to next treatment",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 65.2
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 37.1
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Likewise, TTNT was longer after Ven-Obi (6-year TTNT, 65.2% vs 37.1%; HR, 0.44; 95% CI, 0.33-0.58; P < .0001)."
+   }
+  },
+  {
+   "id": "cll-cll14-prognostic-venobi-2024",
+   "cohort": "cll-cll14-venob-arm",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions (a high Cumulative Illness Rating Scale score or reduced creatinine clearance)",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab, with del(17p), unmutated IGHV or lymph nodes of 5 cm or more"
+    },
+    {
+     "group": "Venetoclax plus obinutuzumab, without these features"
+    }
+   ],
+   "direction": "Del(17p), unmutated IGHV and lymph node size of 5 cm or more were independent prognostic factors for shorter progression-free survival within the venetoclax plus obinutuzumab arm",
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "In the Ven-Obi arm, presence of del(17p), unmutated immunoglobulin heavy-chain variable region, and lymph node size of ≥5 cm were independent prognostic factors for shorter PFS."
+   }
+  }
+ ],
+ "32305093": [
+  {
+   "id": "cll-elevate-tn-pfs-hr-ao-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib plus obinutuzumab",
+   "referenceGroup": "Obinutuzumab plus chlorambucil",
+   "estimate": 0.1,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 28.3,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.06,
+    "upper": 0.17
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At median follow-up of 28·3 months (IQR 25·6-33·1), median progression-free survival was longer with acalabrutinib-obinutuzumab and acalabrutinib monotherapy, compared with obinutuzumab-chlorambucil (median not reached with acalabrutinib and obinutuzumab vs 22·6 months with obinutuzumab, hazard ratio [HR] 0·1; 95% CI 0·06-0·17, p<0·0001; and not reached with acalabrutinib monotherapy vs 22·6 months with obinutuzumab, 0·20; 0·13-0·3, p<0·0001)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-hr-a-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib",
+   "referenceGroup": "Obinutuzumab plus chlorambucil",
+   "estimate": 0.2,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 28.3,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At median follow-up of 28·3 months (IQR 25·6-33·1), median progression-free survival was longer with acalabrutinib-obinutuzumab and acalabrutinib monotherapy, compared with obinutuzumab-chlorambucil (median not reached with acalabrutinib and obinutuzumab vs 22·6 months with obinutuzumab, hazard ratio [HR] 0·1; 95% CI 0·06-0·17, p<0·0001; and not reached with acalabrutinib monotherapy vs 22·6 months with obinutuzumab, 0·20; 0·13-0·3, p<0·0001)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-24m-ao-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "percent": 93,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 87,
+      "upper": 96
+     }
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39,
+      "upper": 55
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Estimated progression-free survival at 24 months was 93% with acalabrutinib-obinutuzumab (95% CI 87-96%), 87% with acalabrutinib monotherapy (81-92%), and 47% with obinutuzumab-chlorambucil (39-55%)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-24m-a-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Acalabrutinib",
+     "percent": 87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 92
+     }
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39,
+      "upper": 55
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Estimated progression-free survival at 24 months was 93% with acalabrutinib-obinutuzumab (95% CI 87-96%), 87% with acalabrutinib monotherapy (81-92%), and 47% with obinutuzumab-chlorambucil (39-55%)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-neutropenia-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "percent": 30
+    },
+    {
+     "group": "Acalabrutinib",
+     "percent": 9
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 41
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3 or higher adverse event across groups was neutropenia (53 [30%] of 178 patients in the acalabrutinib-obinutuzumab group, 17 [9%] of 179 patients in the acalabrutinib group, and 70 [41%] of 169 patients in the obinutuzumab-chlorambucil group)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-deaths-2020",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the time of the primary analysis",
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "percent": 4
+    },
+    {
+     "group": "Acalabrutinib",
+     "percent": 7
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Deaths occurred in eight (4%) patients given acalabrutinib-obinutuzumab, 12 (7%) patients given acalabrutinib, and 15 (9%) patients given obinutuzumab-chlorambucil."
+   }
+  }
+ ],
+ "40198878": [
+  {
+   "id": "cll-elevate-tn-pfs-median-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Acalabrutinib",
+     "median": "not-reached"
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "median": 27.8
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival (PFS) was not reached (NR) for acalabrutinib-obinutuzumab and acalabrutinib vs 27.8 months for chlorambucil-obinutuzumab (both P < .0001)"
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-72m-ao-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 72,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "percent": 78.0
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 17.2
+    }
+   ],
+   "supersedes": "cll-elevate-tn-pfs-24m-ao-2020",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "estimated 72-month overall PFS rates were 78.0%, 61.5%, and 17.2%, respectively."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-72m-a-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 72,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Acalabrutinib",
+     "percent": 61.5
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 17.2
+    }
+   ],
+   "supersedes": "cll-elevate-tn-pfs-24m-a-2020",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "estimated 72-month overall PFS rates were 78.0%, 61.5%, and 17.2%, respectively."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-hr-ao-vs-a-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib plus obinutuzumab",
+   "referenceGroup": "Acalabrutinib",
+   "estimate": 0.58,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 74.5,
+    "unit": "months"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0229,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Acalabrutinib-obinutuzumab resulted in improved PFS vs acalabrutinib monotherapy (hazard ratio [HR], 0.58; P = .0229)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We present results from ELEVATE-TN after a median follow-up of 74.5 months."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-uighv-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab or acalabrutinib alone"
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil"
+    }
+   ],
+   "direction": "Patients with unmutated IGHV had significantly improved progression-free survival with acalabrutinib, with or without obinutuzumab, than with obinutuzumab plus chlorambucil",
+   "subgroup": {
+    "definition": "Unmutated immunoglobulin heavy-chain variable region genes",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "source": {
+    "section": "abstract",
+    "text": "Patients with uIGHV, del(17p) and/or mutated TP53, or CK had significantly improved PFS with acalabrutinib ± obinutuzumab vs chlorambucil-obinutuzumab (P < .0001, P ≤ .0009, and P < .0001 for both acalabrutinib-containing arms, respectively)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-pfs-tp53-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab or acalabrutinib alone"
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil"
+    }
+   ],
+   "direction": "Patients with del(17p) or mutated TP53 had significantly improved progression-free survival with acalabrutinib, with or without obinutuzumab, than with obinutuzumab plus chlorambucil",
+   "subgroup": {
+    "definition": "Deletion 17p or TP53 mutation, or both",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "statedSignificance": "significant",
+   "source": {
+    "section": "abstract",
+    "text": "Patients with uIGHV, del(17p) and/or mutated TP53, or CK had significantly improved PFS with acalabrutinib ± obinutuzumab vs chlorambucil-obinutuzumab (P < .0001, P ≤ .0009, and P < .0001 for both acalabrutinib-containing arms, respectively)."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-os-hr-ao-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib plus obinutuzumab",
+   "referenceGroup": "Obinutuzumab plus chlorambucil",
+   "estimate": 0.62,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 74.5,
+    "unit": "months"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0349,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival (OS) was NR for all treatments, with significantly longer OS for acalabrutinib-obinutuzumab than chlorambucil-obinutuzumab (HR, 0.62; P = .0349)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We present results from ELEVATE-TN after a median follow-up of 74.5 months."
+   }
+  },
+  {
+   "id": "cll-elevate-tn-os-72m-ao-2025",
+   "cohort": "cll-elevate-tn",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or younger with reduced creatinine clearance or a high Cumulative Illness Rating Scale score",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 72,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Acalabrutinib plus obinutuzumab",
+     "percent": 83.9
+    },
+    {
+     "group": "Obinutuzumab plus chlorambucil",
+     "percent": 74.7
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Estimated 72-month OS rates were 83.9%, 75.5%, and 74.7% for acalabrutinib-obinutuzumab, acalabrutinib, and chlorambucil-obinutuzumab, respectively."
+   }
+  }
+ ],
+ "35810754": [
+  {
+   "id": "cll-sequoia-pfs-hr-2022",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.42,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 26.2,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.63
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At median follow-up of 26·2 months (IQR 23·7-29·6), median progression-free survival per independent review committee was not reached in either group (group A 95% CI not estimable [NE] to NE; group B 28·1 months to NE). Progression-free survival was significantly improved in group A versus group B (HR 0·42 [95% CI 0·28 to 0·63]; two-sided p<0·0001)."
+   }
+  },
+  {
+   "id": "cll-sequoia-neutropenia-2022",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Grade 3 or worse neutropenia",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 11
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 51
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3 or worse adverse event was neutropenia (27 [11%] of 240 patients in group A, 116 [51%] of 227 in group B, and 17 [15%] of 111 patients in group C)."
+   }
+  },
+  {
+   "id": "cll-sequoia-c-neutropenia-2022",
+   "cohort": "cll-sequoia-c",
+   "endpoint": "Grade 3 or worse neutropenia",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma with deletion 17p, all given zanubrutinib",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "numerator": 17,
+     "denominator": 111
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade 3 or worse adverse event was neutropenia (27 [11%] of 240 patients in group A, 116 [51%] of 227 in group B, and 17 [15%] of 111 patients in group C)."
+   }
+  },
+  {
+   "id": "cll-sequoia-ae-death-2022",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Adverse events leading to death",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 5
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events leading to death occurred in 11 (5%) of 240 patients in group A, 12 (5%) of 227 patients in group B, and three (3%) of 111 patients in group C"
+   }
+  },
+  {
+   "id": "cll-sequoia-c-ae-death-2022",
+   "cohort": "cll-sequoia-c",
+   "endpoint": "Adverse events leading to death",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma with deletion 17p, all given zanubrutinib",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "numerator": 3,
+     "denominator": 111
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events leading to death occurred in 11 (5%) of 240 patients in group A, 12 (5%) of 227 patients in group B, and three (3%) of 111 patients in group C"
+   }
+  }
+ ],
+ "39647999": [
+  {
+   "id": "cll-sequoia-pfs-hr-2025",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.29,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 61.2,
+    "unit": "months"
+   },
+   "supersedes": "cll-sequoia-pfs-hr-2022",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 61.2 months, median PFS was not reached in zanubrutinib-treated patients; median PFS was 44.1 months in BR-treated patients (hazard ratio [HR], 0.29; one-sided P = .0001)."
+   }
+  },
+  {
+   "id": "cll-sequoia-pfs-median-2025",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "median": "not-reached"
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "median": 44.1
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 61.2 months, median PFS was not reached in zanubrutinib-treated patients; median PFS was 44.1 months in BR-treated patients (hazard ratio [HR], 0.29; one-sided P = .0001)."
+   }
+  },
+  {
+   "id": "cll-sequoia-pfs-hr-mutated-2025",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.4,
+   "subgroup": {
+    "definition": "Mutated IGHV genes",
+    "basis": "measured-characteristic",
+    "containedIn": "Randomised patients without deletion 17p"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 61.2,
+    "unit": "months"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0003,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Prolonged PFS was seen with zanubrutinib versus BR in patients with mutated immunoglobulin heavy-chain variable region (IGHV) genes (HR, 0.40; one-sided P = .0003) and unmutated IGHV genes (HR, 0.21 [95% CI, 0.14 to 0.33]; one-sided P < .0001)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "At a median follow-up of 61.2 months, median PFS was not reached in zanubrutinib-treated patients; median PFS was 44.1 months in BR-treated patients (hazard ratio [HR], 0.29; one-sided P = .0001)."
+   }
+  },
+  {
+   "id": "cll-sequoia-pfs-hr-unmutated-2025",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.21,
+   "subgroup": {
+    "definition": "Unmutated IGHV genes",
+    "basis": "measured-characteristic",
+    "containedIn": "Randomised patients without deletion 17p"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 61.2,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.14,
+    "upper": 0.33
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Prolonged PFS was seen with zanubrutinib versus BR in patients with mutated immunoglobulin heavy-chain variable region (IGHV) genes (HR, 0.40; one-sided P = .0003) and unmutated IGHV genes (HR, 0.21 [95% CI, 0.14 to 0.33]; one-sided P < .0001)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "At a median follow-up of 61.2 months, median PFS was not reached in zanubrutinib-treated patients; median PFS was 44.1 months in BR-treated patients (hazard ratio [HR], 0.29; one-sided P = .0001)."
+   }
+  },
+  {
+   "id": "cll-sequoia-os-60m-2025",
+   "cohort": "cll-sequoia-ab",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma in patients without deletion 17p who were aged 65 or older, or younger with comorbidities",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 85.8
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 85.0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "estimated 60-month OS rates were 85.8% and 85.0% in zanubrutinib- and BR-treated patients, respectively."
+   }
+  },
+  {
+   "id": "cll-sequoia-af-2025",
+   "cohort": "cll-sequoia-all",
+   "endpoint": "Atrial fibrillation",
+   "endpointType": "safety",
+   "population": "Zanubrutinib-treated patients with previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "During treatment, at 61.2 months of median follow-up",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 7.1
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 61.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "rate of atrial fibrillation was 7.1%"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "At a median follow-up of 61.2 months, median PFS was not reached in zanubrutinib-treated patients; median PFS was 44.1 months in BR-treated patients (hazard ratio [HR], 0.29; one-sided P = .0001)."
+   }
+  }
+ ],
+ "40829104": [
+  {
+   "id": "cll-sequoia-tp53-pfs-60m-2026",
+   "cohort": "cll-sequoia-tp53",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma with del(17p) and/or a TP53 mutation, given zanubrutinib",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 70.7
+    }
+   ],
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 64.8,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In SEQUOIA (n = 127; median follow-up, 64.8 months), median progression-free survival (PFS) and overall survival (OS) were not reached; estimated 60-month PFS and OS were 70.7% and 82.3%, respectively."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL) who harbor del(17p) and/or tumor protein p53 (TP53) mutations represent a high-risk population with a historically poor prognosis."
+   }
+  },
+  {
+   "id": "cll-sequoia-tp53-os-60m-2026",
+   "cohort": "cll-sequoia-tp53",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma with del(17p) and/or a TP53 mutation, given zanubrutinib",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 82.3
+    }
+   ],
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 64.8,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In SEQUOIA (n = 127; median follow-up, 64.8 months), median progression-free survival (PFS) and overall survival (OS) were not reached; estimated 60-month PFS and OS were 70.7% and 82.3%, respectively."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL) who harbor del(17p) and/or tumor protein p53 (TP53) mutations represent a high-risk population with a historically poor prognosis."
+   }
+  },
+  {
+   "id": "cll-sequoia-tp53-response-2026",
+   "cohort": "cll-sequoia-tp53",
+   "endpoint": "Response",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia or small lymphocytic lymphoma with del(17p) and/or a TP53 mutation, given zanubrutinib",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 96.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 95.2,
+      "upper": 98.8
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "Rate of response with zanubrutinib in SEQUOIA was 96.9% (95% confidence interval [CI], 95.2-98.8), and in ALPINE was 89.3% (95% CI, 80.1-95.3) with zanubrutinib vs 76.0% (95% CI, 64.7-85.1) with ibrutinib."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL) who harbor del(17p) and/or tumor protein p53 (TP53) mutations represent a high-risk population with a historically poor prognosis."
+   }
+  },
+  {
+   "id": "cll-alpine-tp53-pfs-36m-2026",
+   "cohort": "cll-alpine-tp53",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma with del(17p) and/or a TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 59.2
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 38.5
+    }
+   ],
+   "subgroup": {
+    "definition": "Deletion 17p and/or TP53 mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 39.0,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In ALPINE (n = 75, each treatment arm; median follow-up, 39.0 months), 36-month PFS rates were 59.2% among patients treated with zanubrutinib and 38.5% among those treated with ibrutinib, and OS rates were 73.6% and 72.5%, respectively."
+   }
+  },
+  {
+   "id": "cll-alpine-tp53-os-36m-2026",
+   "cohort": "cll-alpine-tp53",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma with del(17p) and/or a TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 73.6
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 72.5
+    }
+   ],
+   "subgroup": {
+    "definition": "Deletion 17p and/or TP53 mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 39.0,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In ALPINE (n = 75, each treatment arm; median follow-up, 39.0 months), 36-month PFS rates were 59.2% among patients treated with zanubrutinib and 38.5% among those treated with ibrutinib, and OS rates were 73.6% and 72.5%, respectively."
+   }
+  }
+ ],
+ "38319255": [
+  {
+   "id": "cll-glow-pfs-hr-2022",
+   "cohort": "cll-glow",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ibrutinib plus venetoclax",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.216,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 27.7,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.131,
+    "upper": 0.357
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 27.7 months, there were 22 PFS events for ibrutinib-venetoclax and 67 events for chlorambucil-obinutuzumab. PFS was significantly longer for ibrutinib-venetoclax than for chlorambucil-obinutuzumab (hazard ratio, 0.216; 95% confidence interval [CI], 0.131 to 0.357; P<0.001)."
+   }
+  },
+  {
+   "id": "cll-glow-umrd-marrow-2022",
+   "cohort": "cll-glow",
+   "endpoint": "Undetectable minimal residual disease in bone marrow",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Best rate by next-generation sequencing",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 55.7
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 21.0
+    }
+   ],
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The best uMRD rate in bone marrow by next-generation sequencing was significantly higher for ibrutinib-venetoclax (55.7%) than for chlorambucil-obinutuzumab (21.0%; P<0.001)."
+   }
+  },
+  {
+   "id": "cll-glow-ae-grade3-2022",
+   "cohort": "cll-glow",
+   "endpoint": "Grade 3 or greater adverse events",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 75.5
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 69.5
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events grade 3 or greater occurred for 80 (75.5%) and 73 (69.5%) patients receiving ibrutinib-venetoclax and chlorambucil-obinutuzumab, respectively, with neutropenia being most common in both arms (37 [34.9%] and 52 [49.5%])."
+   }
+  },
+  {
+   "id": "cll-glow-neutropenia-2022",
+   "cohort": "cll-glow",
+   "endpoint": "Grade 3 or greater neutropenia",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 34.9
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 49.5
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events grade 3 or greater occurred for 80 (75.5%) and 73 (69.5%) patients receiving ibrutinib-venetoclax and chlorambucil-obinutuzumab, respectively, with neutropenia being most common in both arms (37 [34.9%] and 52 [49.5%])."
+   }
+  },
+  {
+   "id": "cll-glow-deaths-2022",
+   "cohort": "cll-glow",
+   "endpoint": "All-cause death",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At the time of the primary analysis",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 10.4
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 11.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "There were 11 (10.4%) and 12 (11.4%) all-cause deaths in the ibrutinib-venetoclax and chlorambucil-obinutuzumab arms, respectively."
+   }
+  },
+  {
+   "id": "cll-glow-subsequent-therapy-hr-2022",
+   "cohort": "cll-glow",
+   "endpoint": "Need for subsequent therapy",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ibrutinib plus venetoclax",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.143,
+   "analysis": "secondary",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 0.41
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Four patients treated with ibrutinib-venetoclax required subsequent therapy compared with 27 patients receiving chlorambucil-obinutuzumab (hazard ratio, 0.143; 95% CI, 0.050 to 0.410)."
+   }
+  }
+ ],
+ "37944541": [
+  {
+   "id": "cll-glow-pfs-hr-2023",
+   "cohort": "cll-glow",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ibrutinib plus venetoclax",
+   "referenceGroup": "Chlorambucil plus obinutuzumab",
+   "estimate": 0.214,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 46,
+    "unit": "months"
+   },
+   "supersedes": "cll-glow-pfs-hr-2022",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.138,
+    "upper": 0.334
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median of 46 months (IQR 43-47) of follow-up, progression-free survival remained superior for the ibrutinib-venetoclax group (hazard ratio 0·214 [95% CI 0·138-0·334]; p<0·0001); 42-month progression-free survival rates were 74·6% (95% CI 65·0-82·0) for ibrutinib-venetoclax and 24·8% (16·5-34·1)"
+   }
+  },
+  {
+   "id": "cll-glow-pfs-42m-2023",
+   "cohort": "cll-glow",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 42,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 74.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 65.0,
+      "upper": 82.0
+     }
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 24.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.5,
+      "upper": 34.1
+     }
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 46,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median of 46 months (IQR 43-47) of follow-up, progression-free survival remained superior for the ibrutinib-venetoclax group (hazard ratio 0·214 [95% CI 0·138-0·334]; p<0·0001); 42-month progression-free survival rates were 74·6% (95% CI 65·0-82·0) for ibrutinib-venetoclax and 24·8% (16·5-34·1)"
+   }
+  },
+  {
+   "id": "cll-glow-treatment-related-deaths-2023",
+   "cohort": "cll-glow",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "events": 1
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related deaths were reported in one patient receiving ibrutinib-venetoclax (cardiac failure, pneumonia, and sinus node dysfunction) and in one patient receiving chlorambucil-obinutuzumab (pneumonia)."
+   }
+  },
+  {
+   "id": "cll-glow-deaths-2023",
+   "cohort": "cll-glow",
+   "endpoint": "All-cause death",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "events": 15
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "events": 30
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "There were 15 deaths in the ibrutinib-venetoclax group (of which three were due to post-treatment infections) and 30 deaths in the chlorambucil-obinutuzumab group (of which 10 were due to post-treatment infections)."
+   }
+  }
+ ],
+ "42827117": [
+  {
+   "id": "cll-glow-os-66m-2026",
+   "cohort": "cll-glow",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 66,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 79.0
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 60.8
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 67,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Sixty-six-month overall survival (OS) rates were 79.0% and 60.8% for ibrutinib-venetoclax and chlorambucil-obinutuzumab, respectively (hazard ratio [HR] 0.46). Ibrutinib-venetoclax reduced the risk of requiring second-line therapy by 77.4% and continued to improve PFS vs chlorambucil-obinutuzumab (66-month rates: 51.7% vs 18.1%, HR 0.27)"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We report long-term outcomes of ibrutinib-venetoclax in older/comorbid patients at 67-month median follow-up of the phase III GLOW study (NCT03462719) and report grade 3/4 treatment-emergent adverse event (TEAE)-free progression-free survival (PFS)."
+   }
+  },
+  {
+   "id": "cll-glow-pfs-66m-2026",
+   "cohort": "cll-glow",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 66,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "percent": 51.7
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "percent": 18.1
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 67,
+    "unit": "months"
+   },
+   "supersedes": "cll-glow-pfs-42m-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Sixty-six-month overall survival (OS) rates were 79.0% and 60.8% for ibrutinib-venetoclax and chlorambucil-obinutuzumab, respectively (hazard ratio [HR] 0.46). Ibrutinib-venetoclax reduced the risk of requiring second-line therapy by 77.4% and continued to improve PFS vs chlorambucil-obinutuzumab (66-month rates: 51.7% vs 18.1%, HR 0.27)"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We report long-term outcomes of ibrutinib-venetoclax in older/comorbid patients at 67-month median follow-up of the phase III GLOW study (NCT03462719) and report grade 3/4 treatment-emergent adverse event (TEAE)-free progression-free survival (PFS)."
+   }
+  },
+  {
+   "id": "cll-glow-teae-free-pfs-2026",
+   "cohort": "cll-glow",
+   "endpoint": "Progression-free survival without grade 3 or 4 treatment-emergent adverse events",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients aged 65 or older, or 18 to 64 with a high Cumulative Illness Rating Scale score or reduced creatinine clearance, without deletion 17p or TP53 mutation",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax",
+     "median": 51.6
+    },
+    {
+     "group": "Chlorambucil plus obinutuzumab",
+     "median": 30.2
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3/4 TEAE-free PFS was 21.4 months longer for ibrutinib-venetoclax vs chlorambucil-obinutuzumab (51.6 vs 30.2 months)."
+   }
+  }
+ ],
+ "38078508": [
+  {
+   "id": "cll-flair-pfs-hr-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+   "referenceGroup": "Fludarabine, cyclophosphamide and rituximab",
+   "estimate": 0.13,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 43.7,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.07,
+    "upper": 0.24
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A total of 523 patients were randomly assigned to the ibrutinib-venetoclax group or the FCR group. At a median of 43.7 months, disease progression or death had occurred in 12 patients in the ibrutinib-venetoclax group and 75 patients in the FCR group (hazard ratio, 0.13; 95% confidence interval [CI], 0.07 to 0.24; P<0.001). Death occurred in 9 patients in the ibrutinib-venetoclax group and 25 patients in the FCR group (hazard ratio, 0.31; 95% CI, 0.15 to 0.67)."
+   }
+  },
+  {
+   "id": "cll-flair-os-hr-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+   "referenceGroup": "Fludarabine, cyclophosphamide and rituximab",
+   "estimate": 0.31,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 43.7,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.67
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A total of 523 patients were randomly assigned to the ibrutinib-venetoclax group or the FCR group. At a median of 43.7 months, disease progression or death had occurred in 12 patients in the ibrutinib-venetoclax group and 75 patients in the FCR group (hazard ratio, 0.13; 95% confidence interval [CI], 0.07 to 0.24; P<0.001). Death occurred in 9 patients in the ibrutinib-venetoclax group and 25 patients in the FCR group (hazard ratio, 0.31; 95% CI, 0.15 to 0.67)."
+   }
+  },
+  {
+   "id": "cll-flair-stopped-umrd-3y-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Stopped therapy by 3 years because of undetectable minimal residual disease",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "At 3 years",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+     "percent": 58.0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, 58.0% of the patients in the ibrutinib-venetoclax group had stopped therapy owing to undetectable MRD. After 5 years of ibrutinib-venetoclax therapy, 65.9% of the patients had undetectable MRD in the bone marrow and 92.7% had undetectable MRD in the peripheral blood."
+   }
+  },
+  {
+   "id": "cll-flair-umrd-marrow-5y-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Undetectable minimal residual disease in bone marrow",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "After 5 years of treatment",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+     "percent": 65.9
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, 58.0% of the patients in the ibrutinib-venetoclax group had stopped therapy owing to undetectable MRD. After 5 years of ibrutinib-venetoclax therapy, 65.9% of the patients had undetectable MRD in the bone marrow and 92.7% had undetectable MRD in the peripheral blood."
+   }
+  },
+  {
+   "id": "cll-flair-umrd-blood-5y-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "After 5 years of treatment",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+     "percent": 92.7
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 3 years, 58.0% of the patients in the ibrutinib-venetoclax group had stopped therapy owing to undetectable MRD. After 5 years of ibrutinib-venetoclax therapy, 65.9% of the patients had undetectable MRD in the bone marrow and 92.7% had undetectable MRD in the peripheral blood."
+   }
+  },
+  {
+   "id": "cll-flair-cardiac-sae-2024",
+   "cohort": "cll-flair",
+   "endpoint": "Cardiac serious adverse events",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in patients fit for fludarabine, cyclophosphamide and rituximab",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Ibrutinib plus venetoclax, guided by minimal residual disease",
+     "percent": 10.7
+    },
+    {
+     "group": "Fludarabine, cyclophosphamide and rituximab",
+     "percent": 0.4
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The percentage of patients with cardiac serious adverse events was higher in the ibrutinib-venetoclax group than in the FCR group (10.7% vs. 0.4%)."
+   }
+  }
+ ],
+ "37163621": [
+  {
+   "id": "cll-cll13-pfs-3y-giv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 90.5
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 75.5
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-3y-gv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 87.7
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 75.5
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-3y-rv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 80.8
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 75.5
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-hr-giv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax, obinutuzumab and ibrutinib",
+   "referenceGroup": "Chemoimmunotherapy",
+   "estimate": 0.32,
+   "analysis": "primary",
+   "confidenceInterval": {
+    "levelPercent": 97.5,
+    "lower": 0.19,
+    "upper": 0.54
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-hr-gv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Chemoimmunotherapy",
+   "estimate": 0.42,
+   "analysis": "primary",
+   "confidenceInterval": {
+    "levelPercent": 97.5,
+    "lower": 0.26,
+    "upper": 0.68
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-hr-rv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus rituximab",
+   "referenceGroup": "Chemoimmunotherapy",
+   "estimate": 0.79,
+   "analysis": "primary",
+   "confidenceInterval": {
+    "levelPercent": 97.5,
+    "lower": 0.53,
+    "upper": 1.18
+   },
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Three-year progression-free survival was 90.5% in the venetoclax-obinutuzumab-ibrutinib group and 75.5% in the chemoimmunotherapy group (hazard ratio for disease progression or death, 0.32; 97.5% CI, 0.19 to 0.54; P<0.001). Progression-free survival at 3 years was also higher with venetoclax-obinutuzumab (87.7%; hazard ratio for disease progression or death, 0.42; 97.5% CI, 0.26 to 0.68; P<0.001), but not with venetoclax-rituximab (80.8%; hazard ratio, 0.79; 97.5% CI, 0.53 to 1.18; P = 0.18)."
+   }
+  },
+  {
+   "id": "cll-cll13-umrd-m15-gv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At month 15",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 86.5
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 52.0
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "At month 15, the percentage of patients with undetectable minimal residual disease was significantly higher in the venetoclax-obinutuzumab group (86.5%; 97.5% confidence interval [CI], 80.6 to 91.1) and the venetoclax-obinutuzumab-ibrutinib group (92.2%; 97.5% CI, 87.3 to 95.7) than in the chemoimmunotherapy group (52.0%; 97.5% CI, 44.4 to 59.5; P<0.001 for both comparisons), but it was not significantly higher in the venetoclax-rituximab group (57.0%; 97.5% CI, 49.5 to 64.2; P = 0.32)."
+   }
+  },
+  {
+   "id": "cll-cll13-umrd-m15-giv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At month 15",
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 92.2
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 52.0
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "At month 15, the percentage of patients with undetectable minimal residual disease was significantly higher in the venetoclax-obinutuzumab group (86.5%; 97.5% confidence interval [CI], 80.6 to 91.1) and the venetoclax-obinutuzumab-ibrutinib group (92.2%; 97.5% CI, 87.3 to 95.7) than in the chemoimmunotherapy group (52.0%; 97.5% CI, 44.4 to 59.5; P<0.001 for both comparisons), but it was not significantly higher in the venetoclax-rituximab group (57.0%; 97.5% CI, 49.5 to 64.2; P = 0.32)."
+   }
+  },
+  {
+   "id": "cll-cll13-umrd-m15-rv-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At month 15",
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 57.0
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 52.0
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "At month 15, the percentage of patients with undetectable minimal residual disease was significantly higher in the venetoclax-obinutuzumab group (86.5%; 97.5% confidence interval [CI], 80.6 to 91.1) and the venetoclax-obinutuzumab-ibrutinib group (92.2%; 97.5% CI, 87.3 to 95.7) than in the chemoimmunotherapy group (52.0%; 97.5% CI, 44.4 to 59.5; P<0.001 for both comparisons), but it was not significantly higher in the venetoclax-rituximab group (57.0%; 97.5% CI, 49.5 to 64.2; P = 0.32)."
+   }
+  },
+  {
+   "id": "cll-cll13-infection-2023",
+   "cohort": "cll-cll13",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 18.5
+    },
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 21.2
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 10.5
+    },
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 13.2
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 and grade 4 infections were more common with chemoimmunotherapy (18.5%) and venetoclax-obinutuzumab-ibrutinib (21.2%) than with venetoclax-rituximab (10.5%) or venetoclax-obinutuzumab (13.2%)."
+   }
+  }
+ ],
+ "41911073": [
+  {
+   "id": "cll-cll13-pfs-5y-giv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 81.3
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 50.7
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 63.8,
+    "unit": "months"
+   },
+   "supersedes": "cll-cll13-pfs-3y-giv-2023",
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-5y-gv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 69.8
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 50.7
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 63.8,
+    "unit": "months"
+   },
+   "supersedes": "cll-cll13-pfs-3y-gv-2023",
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-5y-rv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 57.4
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 50.7
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 63.8,
+    "unit": "months"
+   },
+   "supersedes": "cll-cll13-pfs-3y-rv-2023",
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-5y-giv-vs-gv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 81.3
+    },
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 69.8
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 63.8,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-gv-giv-vs-cit-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab or Venetoclax, obinutuzumab and ibrutinib"
+    },
+    {
+     "group": "Chemoimmunotherapy or Venetoclax plus rituximab"
+    }
+   ],
+   "direction": "Progression-free survival was superior for venetoclax plus obinutuzumab and for the triplet with ibrutinib, compared with chemoimmunotherapy and venetoclax plus rituximab",
+   "analysis": "primary",
+   "statedSignificance": "significant",
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-pfs-giv-vs-gv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib"
+    },
+    {
+     "group": "Venetoclax plus obinutuzumab"
+    }
+   ],
+   "direction": "The triplet with ibrutinib showed longer progression-free survival than venetoclax plus obinutuzumab",
+   "analysis": "secondary",
+   "statedSignificance": "significant",
+   "source": {
+    "section": "abstract",
+    "text": "With a median observation time of 63.8 months, 5-year progression-free survival (PFS) rates were 81.3% (GIV), 69.8% (GV), 57.4% (RV), and 50.7% (CIT). PFS was superior for GV and GIV compared with CIT and RV (P< .001 in each case). In addition, GIV showed longer PFS than GV (P = .0046)."
+   }
+  },
+  {
+   "id": "cll-cll13-os-5y-gv-vs-cit-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 93.6
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 90.7
+    }
+   ],
+   "analysis": "secondary",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "No differences in overall survival were observed between treatment arms (5-year rates: GIV, 94.3%; GV, 93.6%; RV, 94.7%; and CIT, 90.7%)."
+   }
+  },
+  {
+   "id": "cll-cll13-os-5y-giv-vs-cit-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 94.3
+    },
+    {
+     "group": "Chemoimmunotherapy",
+     "percent": 90.7
+    }
+   ],
+   "analysis": "secondary",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "No differences in overall survival were observed between treatment arms (5-year rates: GIV, 94.3%; GV, 93.6%; RV, 94.7%; and CIT, 90.7%)."
+   }
+  },
+  {
+   "id": "cll-cll13-os-5y-giv-vs-gv-2026",
+   "cohort": "cll-cll13",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia in fit patients without TP53 aberration",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax, obinutuzumab and ibrutinib",
+     "percent": 94.3
+    },
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 93.6
+    }
+   ],
+   "analysis": "secondary",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "No differences in overall survival were observed between treatment arms (5-year rates: GIV, 94.3%; GV, 93.6%; RV, 94.7%; and CIT, 90.7%)."
+   }
+  }
+ ],
+ "41358601": [
+  {
+   "id": "cll-cll17-pfs-3y-vo-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 81.1
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 81.0
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median follow-up was 34.2 months. In this prespecified interim analysis, 3-year progression-free survival was 81.1% in the venetoclax-obinutuzumab group, 79.4% in the venetoclax-ibrutinib group, and 81.0% in the ibrutinib group (hazard ratio for venetoclax-obinutuzumab vs. ibrutinib, 0.87 [98.3% confidence interval {CI}, 0.54 to 1.41]; hazard ratio for venetoclax-ibrutinib vs. ibrutinib, 0.84 [98.0% CI, 0.53 to 1.32]);"
+   }
+  },
+  {
+   "id": "cll-cll17-pfs-3y-vi-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus ibrutinib",
+     "percent": 79.4
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 81.0
+    }
+   ],
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median follow-up was 34.2 months. In this prespecified interim analysis, 3-year progression-free survival was 81.1% in the venetoclax-obinutuzumab group, 79.4% in the venetoclax-ibrutinib group, and 81.0% in the ibrutinib group (hazard ratio for venetoclax-obinutuzumab vs. ibrutinib, 0.87 [98.3% confidence interval {CI}, 0.54 to 1.41]; hazard ratio for venetoclax-ibrutinib vs. ibrutinib, 0.84 [98.0% CI, 0.53 to 1.32]);"
+   }
+  },
+  {
+   "id": "cll-cll17-pfs-hr-vo-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus obinutuzumab",
+   "referenceGroup": "Continuous ibrutinib",
+   "estimate": 0.87,
+   "analysis": "interim",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 98.3,
+    "lower": 0.54,
+    "upper": 1.41
+   },
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": 1.608,
+    "marginScale": "hazard-ratio"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median follow-up was 34.2 months. In this prespecified interim analysis, 3-year progression-free survival was 81.1% in the venetoclax-obinutuzumab group, 79.4% in the venetoclax-ibrutinib group, and 81.0% in the ibrutinib group (hazard ratio for venetoclax-obinutuzumab vs. ibrutinib, 0.87 [98.3% confidence interval {CI}, 0.54 to 1.41]; hazard ratio for venetoclax-ibrutinib vs. ibrutinib, 0.84 [98.0% CI, 0.53 to 1.32]);"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was investigator-assessed progression-free survival (noninferiority margin for the hazard ratio, 1.608, corresponding to a noninferiority margin of 8 percentage points at 3 years)."
+   }
+  },
+  {
+   "id": "cll-cll17-pfs-hr-vi-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus ibrutinib",
+   "referenceGroup": "Continuous ibrutinib",
+   "estimate": 0.84,
+   "analysis": "interim",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 98.0,
+    "lower": 0.53,
+    "upper": 1.32
+   },
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": 1.608,
+    "marginScale": "hazard-ratio"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median follow-up was 34.2 months. In this prespecified interim analysis, 3-year progression-free survival was 81.1% in the venetoclax-obinutuzumab group, 79.4% in the venetoclax-ibrutinib group, and 81.0% in the ibrutinib group (hazard ratio for venetoclax-obinutuzumab vs. ibrutinib, 0.87 [98.3% confidence interval {CI}, 0.54 to 1.41]; hazard ratio for venetoclax-ibrutinib vs. ibrutinib, 0.84 [98.0% CI, 0.53 to 1.32]);"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was investigator-assessed progression-free survival (noninferiority margin for the hazard ratio, 1.608, corresponding to a noninferiority margin of 8 percentage points at 3 years)."
+   }
+  },
+  {
+   "id": "cll-cll17-umrd-vo-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After the end of treatment",
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 73.3
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "After the end of treatment, MRD in peripheral blood was undetectable in 73.3% of the patients in the venetoclax-obinutuzumab group, 47.2% in the venetoclax-ibrutinib group, and 0% in the ibrutinib group. Three-year overall survival was 91.5%, 96.0%, and 95.7%, respectively."
+   }
+  },
+  {
+   "id": "cll-cll17-umrd-vi-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Undetectable minimal residual disease in peripheral blood",
+   "endpointType": "biomarker",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After the end of treatment",
+   "groups": [
+    {
+     "group": "Venetoclax plus ibrutinib",
+     "percent": 47.2
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "After the end of treatment, MRD in peripheral blood was undetectable in 73.3% of the patients in the venetoclax-obinutuzumab group, 47.2% in the venetoclax-ibrutinib group, and 0% in the ibrutinib group. Three-year overall survival was 91.5%, 96.0%, and 95.7%, respectively."
+   }
+  },
+  {
+   "id": "cll-cll17-os-3y-vo-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus obinutuzumab",
+     "percent": 91.5
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 95.7
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After the end of treatment, MRD in peripheral blood was undetectable in 73.3% of the patients in the venetoclax-obinutuzumab group, 47.2% in the venetoclax-ibrutinib group, and 0% in the ibrutinib group. Three-year overall survival was 91.5%, 96.0%, and 95.7%, respectively."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The median follow-up was 34.2 months."
+   }
+  },
+  {
+   "id": "cll-cll17-os-3y-vi-2026",
+   "cohort": "cll-cll17",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously untreated chronic lymphocytic leukaemia",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus ibrutinib",
+     "percent": 96.0
+    },
+    {
+     "group": "Continuous ibrutinib",
+     "percent": 95.7
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 34.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After the end of treatment, MRD in peripheral blood was undetectable in 73.3% of the patients in the venetoclax-obinutuzumab group, 47.2% in the venetoclax-ibrutinib group, and 0% in the ibrutinib group. Three-year overall survival was 91.5%, 96.0%, and 95.7%, respectively."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The median follow-up was 34.2 months."
+   }
+  }
+ ],
+ "36511784": [
+  {
+   "id": "cll-alpine-pfs-hr-2023",
+   "cohort": "cll-alpine",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.65,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.6,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 29.6 months, zanubrutinib was found to be superior to ibrutinib with respect to progression-free survival among 652 patients (hazard ratio for disease progression or death, 0.65; 95% confidence interval, [CI], 0.49 to 0.86; P = 0.002)"
+   }
+  },
+  {
+   "id": "cll-alpine-pfs-24m-2023",
+   "cohort": "cll-alpine",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 78.4
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 65.9
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At 24 months, the investigator-assessed rates of progression-free survival were 78.4% in the zanubrutinib group and 65.9% in the ibrutinib group."
+   }
+  },
+  {
+   "id": "cll-alpine-pfs-hr-tp53-2023",
+   "cohort": "cll-alpine-tp53",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.53,
+   "subgroup": {
+    "definition": "17p deletion, TP53 mutation, or both",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.6,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.88
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among patients with a 17p deletion, a TP53 mutation, or both, those who received zanubrutinib had longer progression-free survival than those who received ibrutinib (hazard ratio for disease progression or death, 0.53; 95% CI, 0.31 to 0.88)"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "At a median follow-up of 29.6 months, zanubrutinib was found to be superior to ibrutinib with respect to progression-free survival among 652 patients (hazard ratio for disease progression or death, 0.65; 95% confidence interval, [CI], 0.49 to 0.86;"
+   }
+  }
+ ],
+ "39316666": [
+  {
+   "id": "cll-alpine-pfs-hr-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.68,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 42.5,
+    "unit": "months"
+   },
+   "supersedes": "cll-alpine-pfs-hr-2023",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 0.84
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At an overall median follow-up of 42.5 months, progression-free survival benefit with zanubrutinib vs ibrutinib was sustained (hazard ratio [HR], 0.68; 95% confidence interval [CI], 0.54-0.84), including in patients with del(17p)/TP53 mutation (HR, 0.51; 95% CI, 0.33-0.78) and across multiple sensitivity analyses."
+   }
+  },
+  {
+   "id": "cll-alpine-pfs-hr-tp53-2024",
+   "cohort": "cll-alpine-tp53",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.51,
+   "subgroup": {
+    "definition": "Del(17p) or TP53 mutation",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 42.5,
+    "unit": "months"
+   },
+   "supersedes": "cll-alpine-pfs-hr-tp53-2023",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.78
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At an overall median follow-up of 42.5 months, progression-free survival benefit with zanubrutinib vs ibrutinib was sustained (hazard ratio [HR], 0.68; 95% confidence interval [CI], 0.54-0.84), including in patients with del(17p)/TP53 mutation (HR, 0.51; 95% CI, 0.33-0.78) and across multiple sensitivity analyses."
+   }
+  },
+  {
+   "id": "cll-alpine-orr-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Overall response",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 85.6
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 75.4
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Overall response rate remained higher with zanubrutinib compared with ibrutinib (85.6% vs 75.4%)"
+   }
+  },
+  {
+   "id": "cll-alpine-os-hr-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Zanubrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.77,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 42.5,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 1.06
+   },
+   "source": {
+    "section": "abstract",
+    "text": "fewer zanubrutinib patients have died than ibrutinib patients (HR, 0.77 [95% CI, 0.55-1.06])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "At an overall median follow-up of 42.5 months, progression-free survival benefit with zanubrutinib vs ibrutinib was sustained (hazard ratio [HR], 0.68; 95% confidence interval [CI], 0.54-0.84), including in patients with del(17p)/TP53 mutation (HR, 0.51; 95% CI, 0.33-0.78) and across multiple sensitivity analyses."
+   }
+  },
+  {
+   "id": "cll-alpine-cardiac-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Cardiac events",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 25.9
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 35.5
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Cardiac events were lower with zanubrutinib (25.9% vs 35.5%) despite similar rates of hypertension. Incidence of atrial fibrillation/flutter was lower with zanubrutinib vs ibrutinib (7.1% vs 17.0%); no cardiac deaths were reported with zanubrutinib vs 6 cardiac deaths with ibrutinib."
+   }
+  },
+  {
+   "id": "cll-alpine-af-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Atrial fibrillation or flutter",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "percent": 7.1
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 17.0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Cardiac events were lower with zanubrutinib (25.9% vs 35.5%) despite similar rates of hypertension. Incidence of atrial fibrillation/flutter was lower with zanubrutinib vs ibrutinib (7.1% vs 17.0%); no cardiac deaths were reported with zanubrutinib vs 6 cardiac deaths with ibrutinib."
+   }
+  },
+  {
+   "id": "cll-alpine-cardiac-deaths-2024",
+   "cohort": "cll-alpine",
+   "endpoint": "Cardiac death",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma after at least one prior therapy, with no prior Bruton tyrosine kinase inhibitor",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Zanubrutinib",
+     "events": 0
+    },
+    {
+     "group": "Ibrutinib",
+     "events": 6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Cardiac events were lower with zanubrutinib (25.9% vs 35.5%) despite similar rates of hypertension. Incidence of atrial fibrillation/flutter was lower with zanubrutinib vs ibrutinib (7.1% vs 17.0%); no cardiac deaths were reported with zanubrutinib vs 6 cardiac deaths with ibrutinib."
+   }
+  }
+ ],
+ "34310172": [
+  {
+   "id": "cll-elevate-rr-pfs-hr-2021",
+   "cohort": "cll-elevate-rr",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously treated chronic lymphocytic leukaemia with del(17p) or del(11q)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 1.0,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 40.9,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.79,
+    "upper": 1.27
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 40.9 months, acalabrutinib was determined to be noninferior to ibrutinib with a median PFS of 38.4 months in both arms (95% CI acalabrutinib, 33.0 to 38.6 and ibrutinib, 33.0 to 41.6; hazard ratio: 1.00; 95% CI, 0.79 to 1.27)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Patients with previously treated CLL with centrally confirmed del(17)(p13.1) or del(11)(q22.3) were randomly assigned to oral acalabrutinib 100 mg twice daily or ibrutinib 420 mg once daily until progression or unacceptable toxicity."
+   }
+  },
+  {
+   "id": "cll-elevate-rr-pfs-median-2021",
+   "cohort": "cll-elevate-rr",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Previously treated chronic lymphocytic leukaemia with del(17p) or del(11q)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Acalabrutinib",
+     "median": 38.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.0,
+      "upper": 38.6
+     }
+    },
+    {
+     "group": "Ibrutinib",
+     "median": 38.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.0,
+      "upper": 41.6
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up of 40.9 months, acalabrutinib was determined to be noninferior to ibrutinib with a median PFS of 38.4 months in both arms (95% CI acalabrutinib, 33.0 to 38.6 and ibrutinib, 33.0 to 41.6; hazard ratio: 1.00; 95% CI, 0.79 to 1.27)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Patients with previously treated CLL with centrally confirmed del(17)(p13.1) or del(11)(q22.3) were randomly assigned to oral acalabrutinib 100 mg twice daily or ibrutinib 420 mg once daily until progression or unacceptable toxicity."
+   }
+  },
+  {
+   "id": "cll-elevate-rr-af-2021",
+   "cohort": "cll-elevate-rr",
+   "endpoint": "Atrial fibrillation or flutter of any grade",
+   "endpointType": "safety",
+   "population": "Previously treated chronic lymphocytic leukaemia with del(17p) or del(11q)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Acalabrutinib",
+     "percent": 9.4
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 16.0
+    }
+   ],
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "All-grade atrial fibrillation/atrial flutter incidence was significantly lower with acalabrutinib versus ibrutinib (9.4% v 16.0%; P = .02); among other selected secondary end points, grade 3 or higher infections (30.8% v 30.0%) and Richter transformations (3.8% v 4.9%) were comparable between groups and median overall survival was not reached in either arm (hazard ratio, 0.82; 95% CI, 0.59 to 1.15)"
+   }
+  },
+  {
+   "id": "cll-elevate-rr-os-hr-2021",
+   "cohort": "cll-elevate-rr",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Previously treated chronic lymphocytic leukaemia with del(17p) or del(11q)",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Acalabrutinib",
+   "referenceGroup": "Ibrutinib",
+   "estimate": 0.82,
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 40.9,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 1.15
+   },
+   "source": {
+    "section": "abstract",
+    "text": "All-grade atrial fibrillation/atrial flutter incidence was significantly lower with acalabrutinib versus ibrutinib (9.4% v 16.0%; P = .02); among other selected secondary end points, grade 3 or higher infections (30.8% v 30.0%) and Richter transformations (3.8% v 4.9%) were comparable between groups and median overall survival was not reached in either arm (hazard ratio, 0.82; 95% CI, 0.59 to 1.15)"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "After a median follow-up of 40.9 months, acalabrutinib was determined to be noninferior to ibrutinib with a median PFS of 38.4 months in both arms (95% CI acalabrutinib, 33.0 to 38.6 and ibrutinib, 33.0 to 41.6; hazard ratio: 1.00; 95% CI, 0.79 to 1.27)."
+   }
+  },
+  {
+   "id": "cll-elevate-rr-discontinuation-2021",
+   "cohort": "cll-elevate-rr",
+   "endpoint": "Treatment discontinuation because of adverse events",
+   "endpointType": "safety",
+   "population": "Previously treated chronic lymphocytic leukaemia with del(17p) or del(11q)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Acalabrutinib",
+     "percent": 14.7
+    },
+    {
+     "group": "Ibrutinib",
+     "percent": 21.3
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Treatment discontinuations because of adverse events occurred in 14.7% of acalabrutinib-treated patients and 21.3% of ibrutinib-treated patients."
+   }
+  }
+ ],
+ "29562156": [
+  {
+   "id": "cll-murano-pfs-hr-2018",
+   "cohort": "cll-murano",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus rituximab",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.17,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.8,
+    "unit": "months"
+   },
+   "analysisSet": "intention-to-treat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.11,
+    "upper": 0.25
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up period of 23.8 months, the rate of investigator-assessed progression-free survival was significantly higher in the venetoclax-rituximab group (32 events of progression or death in 194 patients) than in the bendamustine-rituximab group (114 events in 195 patients); the 2-year rates of progression-free survival were 84.9% and 36.3%, respectively (hazard ratio for progression or death, 0.17; 95% confidence interval [CI], 0.11 to 0.25; P<0.001 by the stratified log-rank test)."
+   }
+  },
+  {
+   "id": "cll-murano-pfs-24m-2018",
+   "cohort": "cll-murano",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 84.9
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 36.3
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "After a median follow-up period of 23.8 months, the rate of investigator-assessed progression-free survival was significantly higher in the venetoclax-rituximab group (32 events of progression or death in 194 patients) than in the bendamustine-rituximab group (114 events in 195 patients); the 2-year rates of progression-free survival were 84.9% and 36.3%, respectively (hazard ratio for progression or death, 0.17; 95% confidence interval [CI], 0.11 to 0.25; P<0.001 by the stratified log-rank test)."
+   }
+  },
+  {
+   "id": "cll-murano-pfs-hr-17p-2018",
+   "cohort": "cll-murano-17p",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Venetoclax plus rituximab",
+   "referenceGroup": "Bendamustine plus rituximab",
+   "estimate": 0.13,
+   "subgroup": {
+    "definition": "Chromosome 17p deletion",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.8,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 0.29
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the 2-year rate of progression-free survival among patients with chromosome 17p deletion was 81.5% in the venetoclax-rituximab group versus 27.8% in the bendamustine-rituximab group (hazard ratio, 0.13; 95% CI, 0.05 to 0.29), and the 2-year rate among those without chromosome 17p deletion was 85.9% versus 41.0% (hazard ratio, 0.19; 95% CI, 0.12 to 0.32)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "After a median follow-up period of 23.8 months, the rate of investigator-assessed progression-free survival was significantly higher in the venetoclax-rituximab group (32 events of progression or death in 194 patients) than in the bendamustine-rituximab group (114 events in 195 patients); the 2-year rates of progression-free survival were 84.9% and 36.3%, respectively (hazard ratio for progression or death, 0.17; 95% confidence interval [CI], 0.11 to 0.25;"
+   }
+  },
+  {
+   "id": "cll-murano-pfs-24m-17p-2018",
+   "cohort": "cll-murano-17p",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 81.5
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 27.8
+    }
+   ],
+   "subgroup": {
+    "definition": "Chromosome 17p deletion",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "the 2-year rate of progression-free survival among patients with chromosome 17p deletion was 81.5% in the venetoclax-rituximab group versus 27.8% in the bendamustine-rituximab group (hazard ratio, 0.13; 95% CI, 0.05 to 0.29), and the 2-year rate among those without chromosome 17p deletion was 85.9% versus 41.0% (hazard ratio, 0.19; 95% CI, 0.12 to 0.32)."
+   }
+  },
+  {
+   "id": "cll-murano-pfs-24m-no17p-2018",
+   "cohort": "cll-murano-no17p",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 85.9
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 41.0
+    }
+   ],
+   "subgroup": {
+    "definition": "No chromosome 17p deletion",
+    "basis": "measured-characteristic",
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "the 2-year rate of progression-free survival among patients with chromosome 17p deletion was 81.5% in the venetoclax-rituximab group versus 27.8% in the bendamustine-rituximab group (hazard ratio, 0.13; 95% CI, 0.05 to 0.29), and the 2-year rate among those without chromosome 17p deletion was 85.9% versus 41.0% (hazard ratio, 0.19; 95% CI, 0.12 to 0.32)."
+   }
+  },
+  {
+   "id": "cll-murano-tls-2018",
+   "cohort": "cll-murano",
+   "endpoint": "Grade 3 or 4 tumour lysis syndrome",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "numerator": 6,
+     "denominator": 194
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The rate of grade 3 or 4 tumor lysis syndrome in the venetoclax-rituximab group was 3.1% (6 of 194 patients)."
+   }
+  }
+ ],
+ "35605176": [
+  {
+   "id": "cll-murano-pfs-median-2022",
+   "cohort": "cll-murano",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "median": 53.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48.4,
+      "upper": 57.0
+     }
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "median": 17.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.5,
+      "upper": 21.7
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Survival benefits with VenR vs BR were sustained (median PFS [95% confidence interval]: 53.6 [48.4, 57.0] vs 17.0 [15.5, 21.7] months, respectively, P < .0001; 5-year OS [95% confidence interval]: 82.1% [76.4, 87.8] vs 62.2% [54.8, 69.6], P < .0001)."
+   }
+  },
+  {
+   "id": "cll-murano-os-5y-2022",
+   "cohort": "cll-murano",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 82.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 76.4,
+      "upper": 87.8
+     }
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 62.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54.8,
+      "upper": 69.6
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Survival benefits with VenR vs BR were sustained (median PFS [95% confidence interval]: 53.6 [48.4, 57.0] vs 17.0 [15.5, 21.7] months, respectively, P < .0001; 5-year OS [95% confidence interval]: 82.1% [76.4, 87.8] vs 62.2% [54.8, 69.6], P < .0001)."
+   }
+  }
+ ],
+ "40009494": [
+  {
+   "id": "cll-murano-pfs-median-2025",
+   "cohort": "cll-murano",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "median": 54.7
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "median": 17.0
+    }
+   ],
+   "analysis": "secondary",
+   "supersedes": "cll-murano-pfs-median-2022",
+   "source": {
+    "section": "abstract",
+    "text": "the median PFS with VenR was 54.7 months vs 17.0 months with BR. The 7-year PFS with VenR was 23.0%. The 7-year OS was 69.6% and 51.0%, respectively."
+   }
+  },
+  {
+   "id": "cll-murano-pfs-7y-2025",
+   "cohort": "cll-murano",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 23.0
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "the median PFS with VenR was 54.7 months vs 17.0 months with BR. The 7-year PFS with VenR was 23.0%. The 7-year OS was 69.6% and 51.0%, respectively."
+   }
+  },
+  {
+   "id": "cll-murano-os-7y-2025",
+   "cohort": "cll-murano",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia after one to three prior therapies, with no prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 69.6
+    },
+    {
+     "group": "Bendamustine plus rituximab",
+     "percent": 51.0
+    }
+   ],
+   "analysis": "secondary",
+   "supersedes": "cll-murano-os-5y-2022",
+   "source": {
+    "section": "abstract",
+    "text": "the median PFS with VenR was 54.7 months vs 17.0 months with BR. The 7-year PFS with VenR was 23.0%. The 7-year OS was 69.6% and 51.0%, respectively."
+   }
+  }
+ ],
+ "42425121": [
+  {
+   "id": "cll-bruin-322-pfs-hr-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pirtobrutinib plus venetoclax and rituximab",
+   "referenceGroup": "Venetoclax plus rituximab",
+   "estimate": 0.547,
+   "analysis": "primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 27.3,
+    "unit": "months"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.748
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 27·3 months (IQR 19·5-38·7), PVR showed a significant improvement in IRC-assessed progression-free survival compared with VR (hazard ratio 0·547 [95% CI 0·400-0·748]; p=0·0001)."
+   }
+  },
+  {
+   "id": "cll-bruin-322-pfs-24m-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab",
+     "percent": 87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 82.3,
+      "upper": 90.4
+     }
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "percent": 72,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 65.7,
+      "upper": 77.0
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "The median 24-month progression-free survival rate was 87% (95% CI 82·3-90·4) in the PVR group versus 72% (65·7-77·0) in the VR group, and the median progression-free survival was not reached (IQR 31·7-not estimable) in the PVR group versus 39·7 months (21·5-50·0) in the VR group."
+   }
+  },
+  {
+   "id": "cll-bruin-322-pfs-median-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab",
+     "median": "not-reached"
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "median": 39.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.5,
+      "upper": 50.0
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "the median progression-free survival was not reached (IQR 31·7-not estimable) in the PVR group versus 39·7 months (21·5-50·0) in the VR group."
+   }
+  },
+  {
+   "id": "cll-bruin-322-pfs-prior-btk-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab"
+    },
+    {
+     "group": "Venetoclax plus rituximab"
+    }
+   ],
+   "direction": "The progression-free survival benefit was consistent in patients with previous exposure to covalent Bruton tyrosine kinase inhibitors",
+   "subgroup": {
+    "definition": "Previous exposure to a covalent Bruton tyrosine kinase inhibitor",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "All randomised patients"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "This benefit was consistent across prespecified subgroups, including patients with previous exposure to covalent BTK inhibitors."
+   }
+  },
+  {
+   "id": "cll-bruin-322-tls-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Tumour lysis syndrome of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab",
+     "numerator": 3,
+     "denominator": 316
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "numerator": 12,
+     "denominator": 311
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "the rate of tumour lysis syndrome of grade 3 or higher was lower in the PVR group (1%; three of 316) than in the VR group (4%; 12 of 311)."
+   }
+  },
+  {
+   "id": "cll-bruin-322-af-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Atrial fibrillation or flutter of any grade",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab",
+     "numerator": 11,
+     "denominator": 316
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "numerator": 8,
+     "denominator": 311
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Rates of atrial fibrillation or flutter of any grade were low (11 [3%] of 316 patients in the PVR group vs eight [3%] of 311 patients in the VR group)."
+   }
+  },
+  {
+   "id": "cll-bruin-322-ae-grade3-2026",
+   "cohort": "cll-bruin-322",
+   "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "population": "Relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma, 80 percent with prior covalent Bruton tyrosine kinase inhibitor exposure and none with prior venetoclax",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Pirtobrutinib plus venetoclax and rituximab",
+     "numerator": 249,
+     "denominator": 316
+    },
+    {
+     "group": "Venetoclax plus rituximab",
+     "numerator": 227,
+     "denominator": 311
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The frequency of treatment-emergent adverse events of grade 3 or higher was similar in both groups (249 [79%] of 316 patients in the PVR group vs 227 [73%] of 311 patients in the VR group)"
+   }
+  }
+ ]
+}

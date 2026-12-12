@@ -1,0 +1,246 @@
+import type { PaperInput, TrialInput } from "@/lib/schema";
+import type { Spike } from "./index";
+
+// PubMed identities, DOIs and abstracts checked 2026-12-11 against Europe PMC and Crossref. The pivotal reports of the
+// trials in this slice are mostly already in the corpus; this file adds the later data cuts, the FLAIR and CLL17
+// trials, and the two identifiers the corpus lacked (the CLL14 and MURANO primary reports have no PubMed id).
+function paper({ nct, ...p }: Omit<PaperInput, "kind" | "asOf" | "links"> & {
+  pmid: string; doi: string; nct: string;
+}): PaperInput {
+  const registry = nct.startsWith("ISRCTN")
+    ? { label: `ISRCTN ${nct.slice(5)}`, url: `https://www.isrctn.com/${nct}` }
+    : { label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` };
+  return {
+    ...p, kind: "paper", asOf: "2026-12-11", tags: ["reasoning-pilot"],
+    links: [
+      { label: p.journal, url: `https://doi.org/${p.doi}` },
+      { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` },
+      registry,
+    ],
+  };
+}
+
+const papers: PaperInput[] = [
+  paper({
+    id: "paper-cll14-venetoclax-obinutuzumab-lancet-oncol-2020", name: "Venetoclax plus obinutuzumab versus chlorambucil plus obinutuzumab for previously untreated chronic lymphocytic leukaemia (CLL14): follow-up of a multicentre, open-label, randomised, phase 3 trial",
+    pmid: "32888452", doi: "10.1016/s1470-2045(20)30443-5", journal: "Lancet Oncol", year: 2020,
+    authors: "Al-Sawaf O, Zhang C, Tandon M, et al.", nct: "NCT02242942",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["venetoclax", "obinutuzumab", "chlorambucil"], trials: ["cll14"],
+    tldr: "Two years after the year of treatment ended, venetoclax with obinutuzumab still kept the leukaemia back much longer than chlorambucil with obinutuzumab.",
+    summary: "At a median follow-up of 39.6 months, 432 randomised patients had a hazard ratio for progression or death of 0.31 (95% CI 0.22 to 0.44). Median progression-free survival was not reached with venetoclax plus obinutuzumab and was 35.6 months with chlorambucil plus obinutuzumab. Grade 3 or 4 neutropenia occurred in 53% and 48%, and serious adverse events in 54% and 44%.",
+    whatItMeans: "All patients had been off treatment for at least 24 months, so the benefit comes from a fixed course of therapy and not from continued drug.",
+    caveats: ["The trial was open label and its comparator was chlorambucil with obinutuzumab."],
+  }),
+  paper({
+    id: "paper-cll14-venetoclax-obinutuzumab-blood-2024", name: "Venetoclax-obinutuzumab for previously untreated chronic lymphocytic leukemia: 6-year results of the randomized phase 3 CLL14 study",
+    pmid: "39082668", doi: "10.1182/blood.2024024631", journal: "Blood", year: 2024,
+    authors: "Al-Sawaf O, Robrecht S, Zhang C, et al.", nct: "NCT02242942",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["venetoclax", "obinutuzumab", "chlorambucil"], trials: ["cll14"],
+    tldr: "Six years on, one year of venetoclax with obinutuzumab still delayed progression, and survival was longer than with the chemotherapy-based comparison but not by a margin that excluded chance.",
+    summary: "At a median observation time of 76.4 months, median progression-free survival was 76.2 months with venetoclax plus obinutuzumab and 36.4 months with chlorambucil plus obinutuzumab (hazard ratio 0.40, 95% CI 0.31 to 0.52). The 6-year overall survival rate was 78.7% and 69.2% (hazard ratio 0.69, 95% CI 0.48 to 1.01, P = .052). In the venetoclax arm, del(17p), unmutated IGHV and lymph nodes of 5 cm or more were independent prognostic factors for shorter progression-free survival.",
+    whatItMeans: "The survival difference did not reach significance, and people with del(17p) or unmutated IGHV did worse than others even on the best-supported fixed-duration regimen.",
+    caveats: ["Overall survival was a key secondary endpoint and its interval includes no difference."],
+  }),
+  paper({
+    id: "paper-elevate-tn-acalabrutinib-obinutuzumab-blood-2025", name: "Acalabrutinib-obinutuzumab improves survival vs chemoimmunotherapy in treatment-naive CLL: 6-year follow-up of ELEVATE-TN",
+    pmid: "40198878", doi: "10.1182/blood.2024024476", journal: "Blood", year: 2025,
+    authors: "Sharman JP, Egyed M, Jurczak W, et al.", nct: "NCT02475681",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["acalabrutinib", "obinutuzumab", "chlorambucil"], trials: ["elevate-tn"],
+    tldr: "After more than six years, acalabrutinib, with or without obinutuzumab, still held leukaemia back far longer than obinutuzumab with chlorambucil.",
+    summary: "At a median follow-up of 74.5 months, 535 patients had been randomised. Estimated 72-month progression-free survival was 78.0% with acalabrutinib plus obinutuzumab, 61.5% with acalabrutinib alone and 17.2% with obinutuzumab plus chlorambucil. Acalabrutinib plus obinutuzumab improved progression-free survival over acalabrutinib alone (hazard ratio 0.58, P = .0229) and overall survival over obinutuzumab plus chlorambucil (hazard ratio 0.62, P = .0349). Of the patients, 63.0% had unmutated IGHV and 13.6% had del(17p) or a mutated TP53.",
+    whatItMeans: "Acalabrutinib-containing treatment kept its advantage in people with unmutated IGHV and with del(17p) or TP53 mutation, who made up 63.0% and 13.6% of patients.",
+    caveats: ["Acalabrutinib is given until progression or toxicity, so the benefit comes with continuous treatment and its costs."],
+  }),
+  paper({
+    id: "paper-sequoia-zanubrutinib-bendamustine-rituximab-jco-2025", name: "Zanubrutinib versus bendamustine and rituximab in patients with treatment-naive chronic lymphocytic leukemia/small lymphocytic lymphoma: 5-year update of the SEQUOIA trial",
+    pmid: "39647999", doi: "10.1200/jco-24-02265", journal: "J Clin Oncol", year: 2025,
+    authors: "Shadman M, Munir T, Robak T, et al.", nct: "NCT03336333",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["zanubrutinib", "bendamustine", "rituximab"], trials: ["sequoia"],
+    tldr: "After five years, zanubrutinib still delayed progression compared with bendamustine plus rituximab, but overall survival was the same in both groups.",
+    summary: "At a median follow-up of 61.2 months, median progression-free survival was not reached with zanubrutinib and was 44.1 months with bendamustine plus rituximab (hazard ratio 0.29, one-sided P = .0001). The hazard ratio was 0.40 for mutated IGHV and 0.21 (95% CI 0.14 to 0.33) for unmutated IGHV. Estimated 60-month overall survival was 85.8% and 85.0%. The rate of atrial fibrillation was 7.1%.",
+    whatItMeans: "Zanubrutinib gave the same overall survival as the chemotherapy comparison at five years, with the larger gain in progression-free survival in unmutated IGHV disease.",
+    caveats: ["The comparison excludes people with del(17p), who were treated in a separate non-randomised group."],
+  }),
+  paper({
+    id: "paper-zanubrutinib-del17p-tp53-cll-blood-adv-2026", name: "Zanubrutinib for the treatment of patients with del(17p) and/or TP53 CLL/SLL: analysis across SEQUOIA, ALPINE, and AU-003",
+    pmid: "40829104", doi: "10.1182/bloodadvances.2025015986", journal: "Blood Adv", year: 2026,
+    authors: "Tam CS, Anderson MA, Šimkovič M, et al.", nct: "NCT03336333",
+    paperType: "rct", studyRole: "pooled-analysis", cancers: ["cll", "cll-treatment-naive", "cll-relapsed"],
+    drugs: ["zanubrutinib", "ibrutinib"], trials: ["sequoia", "alpine"],
+    tldr: "In people whose leukaemia has a deletion of 17p or a TP53 mutation, zanubrutinib kept most patients free of progression at five years when given as first treatment.",
+    summary: "In SEQUOIA (n = 127; median follow-up 64.8 months) estimated 60-month progression-free survival was 70.7% and overall survival 82.3%, with a response rate of 96.9% (95% CI 95.2 to 98.8). In ALPINE (n = 75 in each arm) 36-month progression-free survival was 59.2% with zanubrutinib and 38.5% with ibrutinib, and overall survival was 73.6% and 72.5%.",
+    whatItMeans: "The SEQUOIA group was not randomised, and the ALPINE comparison is a subgroup of that trial.",
+    caveats: ["The SEQUOIA group was not randomised.", "The ALPINE comparison is a subgroup analysis in a smaller number of patients."],
+  }),
+  paper({
+    id: "paper-glow-ibrutinib-venetoclax-nejm-evidence-2022", name: "Fixed-duration ibrutinib-venetoclax in patients with chronic lymphocytic leukemia and comorbidities",
+    pmid: "38319255", doi: "10.1056/evidoa2200006", journal: "NEJM Evid", year: 2022,
+    authors: "Kater AP, Owen C, Moreno C, et al.", nct: "NCT03462719",
+    paperType: "rct", studyRole: "primary-report", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["ibrutinib", "venetoclax", "chlorambucil", "obinutuzumab"], trials: ["glow"],
+    tldr: "For older patients or those with other illnesses, a fixed course of ibrutinib then venetoclax kept the leukaemia back much longer than chlorambucil with obinutuzumab.",
+    summary: "The trial enrolled 211 patients (106 and 105). At a median follow-up of 27.7 months the hazard ratio for progression or death was 0.216 (95% CI 0.131 to 0.357; P<0.001). Best undetectable minimal residual disease in bone marrow was 55.7% versus 21.0%. Grade 3 or greater adverse events occurred in 75.5% and 69.5%, and all-cause deaths in 10.4% and 11.4%.",
+    whatItMeans: "This is the main evidence for fixed-duration ibrutinib with venetoclax in older or less fit patients, and it excluded people with del(17p) or a TP53 mutation.",
+    caveats: ["The report is a first analysis at a short median follow-up of 27.7 months.", "Patients with del(17p) or TP53 mutation were not enrolled."],
+  }),
+  paper({
+    id: "paper-glow-ibrutinib-venetoclax-lancet-oncol-2023", name: "Fixed-duration ibrutinib-venetoclax versus chlorambucil-obinutuzumab in previously untreated chronic lymphocytic leukaemia (GLOW): 4-year follow-up from a multicentre, open-label, randomised, phase 3 trial",
+    pmid: "37944541", doi: "10.1016/s1470-2045(23)00452-7", journal: "Lancet Oncol", year: 2023,
+    authors: "Niemann CU, Munir T, Moreno C, et al.", nct: "NCT03462719",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["ibrutinib", "venetoclax", "chlorambucil", "obinutuzumab"], trials: ["glow"],
+    tldr: "After four years, the fixed course of ibrutinib then venetoclax still delayed progression far longer than chlorambucil with obinutuzumab.",
+    summary: "At a median of 46 months, the hazard ratio for progression or death was 0.214 (95% CI 0.138 to 0.334; p<0.0001). Progression-free survival at 42 months was 74.6% and 24.8%. One treatment-related death occurred with ibrutinib-venetoclax (cardiac failure, pneumonia and sinus node dysfunction) and one with chlorambucil-obinutuzumab (pneumonia). There were 15 deaths in the ibrutinib-venetoclax group and 30 in the chlorambucil-obinutuzumab group.",
+    whatItMeans: "The abstract lists cardiac failure and sinus node dysfunction among the details of the treatment-related death on ibrutinib-venetoclax.",
+    caveats: ["Deaths are counts, not rates, and the trial was not designed to compare survival."],
+  }),
+  paper({
+    id: "paper-glow-ibrutinib-venetoclax-leukemia-2026", name: "First-line ibrutinib-venetoclax in chronic lymphocytic leukemia: GLOW 67-month results and TEAE-free progression-free survival",
+    pmid: "42827117", doi: "10.1038/s41375-026-03150-7", journal: "Leukemia", year: 2026,
+    authors: "U Niemann C, Munir T, Owen C, et al.", nct: "NCT03462719",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["ibrutinib", "venetoclax", "chlorambucil", "obinutuzumab"], trials: ["glow"],
+    tldr: "Five and a half years on, people given the fixed course of ibrutinib then venetoclax were more likely to be alive than those given chlorambucil with obinutuzumab.",
+    summary: "At a median follow-up of 67 months, 66-month overall survival was 79.0% with ibrutinib-venetoclax and 60.8% with chlorambucil-obinutuzumab. Progression-free survival at 66 months was 51.7% versus 18.1%. Median progression-free survival without grade 3 or 4 treatment-emergent adverse events was 51.6 months versus 30.2 months.",
+    whatItMeans: "The abstract reports 66-month overall survival of 79.0% against 60.8% with a hazard ratio of 0.46 and gives no interval for it.",
+    caveats: ["The overall survival hazard ratio of 0.46 is printed without an interval."],
+  }),
+  paper({
+    id: "paper-flair-ibrutinib-venetoclax-nejm-2024", name: "Measurable residual disease-guided ibrutinib-venetoclax versus fludarabine, cyclophosphamide and rituximab in chronic lymphocytic leukemia",
+    pmid: "38078508", doi: "10.1056/nejmoa2310063", journal: "N Engl J Med", year: 2024,
+    authors: "Munir T, Cairns DA, Bloor A, et al.", nct: "ISRCTN01844152",
+    paperType: "rct", studyRole: "primary-report", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["ibrutinib", "venetoclax", "fludarabine", "cyclophosphamide", "rituximab"], trials: ["flair"],
+    tldr: "For fit patients, ibrutinib and venetoclax stopped when no leukaemia could be detected beat the older chemotherapy combination, but more people had serious heart problems.",
+    summary: "A total of 523 patients were randomised. At a median of 43.7 months, disease progression or death had occurred in 12 patients in the ibrutinib-venetoclax group and 75 in the fludarabine, cyclophosphamide and rituximab group (hazard ratio 0.13; 95% CI 0.07 to 0.24; P<0.001). Death occurred in 9 and 25 patients (hazard ratio 0.31; 95% CI 0.15 to 0.67). At 3 years 58.0% of patients had stopped therapy because of undetectable residual disease. Cardiac serious adverse events occurred in 10.7% versus 0.4%.",
+    whatItMeans: "Treatment length was set by residual disease results, so this does not test a fixed-duration schedule. Cardiac serious adverse events were more frequent with ibrutinib-venetoclax.",
+    caveats: ["The comparator was fludarabine, cyclophosphamide and rituximab.", "The abstract does not give the TP53 criteria used for enrolment."],
+  }),
+  paper({
+    id: "paper-cll13-venetoclax-combinations-nejm-2023", name: "First-line venetoclax combinations in chronic lymphocytic leukemia",
+    pmid: "37163621", doi: "10.1056/nejmoa2213093", journal: "N Engl J Med", year: 2023,
+    authors: "Eichhorst B, Niemann CU, Kater AP, et al.", nct: "NCT02950051",
+    paperType: "rct", studyRole: "primary-report", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["venetoclax", "obinutuzumab", "rituximab", "ibrutinib"], trials: ["cll13-gaia"],
+    tldr: "In fit patients, venetoclax with obinutuzumab, with or without ibrutinib, worked better than chemotherapy plus an antibody, while venetoclax with rituximab did not.",
+    summary: "A total of 926 patients were randomised to chemoimmunotherapy (229), venetoclax-rituximab (237), venetoclax-obinutuzumab (229) or venetoclax-obinutuzumab-ibrutinib (231). Three-year progression-free survival was 90.5% with the triplet and 75.5% with chemoimmunotherapy (hazard ratio 0.32; 97.5% CI 0.19 to 0.54), 87.7% with venetoclax-obinutuzumab (hazard ratio 0.42; 97.5% CI 0.26 to 0.68) and 80.8% with venetoclax-rituximab (hazard ratio 0.79; 97.5% CI 0.53 to 1.18; P = 0.18).",
+    whatItMeans: "This is the main randomised evidence for fixed-duration venetoclax with obinutuzumab in fit patients, none of whom had a TP53 aberration.",
+    caveats: ["The trial excluded patients with TP53 aberrations.", "Grade 3 and grade 4 infections were more common with the triplet (21.2%) than with venetoclax-obinutuzumab (13.2%)."],
+  }),
+  paper({
+    id: "paper-cll13-venetoclax-combinations-blood-2026", name: "Venetoclax combinations in untreated CLL: 5-year results and patient-reported outcomes analysis of the CLL13/GAIA trial",
+    pmid: "41911073", doi: "10.1182/blood.2025032160", journal: "Blood", year: 2026,
+    authors: "Fürstenau M, Niemann CU, Robrecht S, et al.", nct: "NCT02950051",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["venetoclax", "obinutuzumab", "rituximab", "ibrutinib"], trials: ["cll13-gaia"],
+    tldr: "After five years, the fixed-duration venetoclax combinations with obinutuzumab still delayed progression the most, and overall survival did not differ between any of the four groups.",
+    summary: "At a median observation time of 63.8 months, 5-year progression-free survival was 81.3% (triplet), 69.8% (venetoclax-obinutuzumab), 57.4% (venetoclax-rituximab) and 50.7% (chemoimmunotherapy). The triplet showed longer progression-free survival than venetoclax-obinutuzumab (P = .0046). Five-year overall survival rates were 94.3%, 93.6%, 94.7% and 90.7%, with no differences. Cardiac events were most frequent with the triplet.",
+    whatItMeans: "Progression-free survival differences did not translate into a survival difference at five years, and venetoclax can be used again after a venetoclax-based first treatment.",
+    caveats: ["The trial excluded patients with TP53 aberrations."],
+  }),
+  paper({
+    id: "paper-cll17-fixed-duration-versus-continuous-nejm-2026", name: "Fixed-duration versus continuous treatment for chronic lymphocytic leukemia",
+    pmid: "41358601", doi: "10.1056/nejmoa2515458", journal: "N Engl J Med", year: 2026,
+    authors: "Al-Sawaf O, Stumpf J, Zhang C, et al.", nct: "NCT04608318",
+    paperType: "rct", studyRole: "primary-report", cancers: ["cll", "cll-treatment-naive"],
+    drugs: ["venetoclax", "obinutuzumab", "ibrutinib"], trials: ["cll17"],
+    tldr: "A fixed course of venetoclax with obinutuzumab or with ibrutinib did not do worse than taking ibrutinib continuously at three years.",
+    summary: "A total of 909 patients were randomised (303 venetoclax-obinutuzumab, 305 venetoclax-ibrutinib, 301 ibrutinib). The median follow-up was 34.2 months. In a prespecified interim analysis, 3-year progression-free survival was 81.1%, 79.4% and 81.0%; the hazard ratio for venetoclax-obinutuzumab versus ibrutinib was 0.87 (98.3% CI 0.54 to 1.41) and for venetoclax-ibrutinib versus ibrutinib 0.84 (98.0% CI 0.53 to 1.32), both meeting the non-inferiority margin of 1.608. Three-year overall survival was 91.5%, 96.0% and 95.7%.",
+    whatItMeans: "This is the first randomised comparison of fixed-duration with continuous treatment, but it used ibrutinib, not a second-generation covalent inhibitor, and survival is still immature.",
+    caveats: ["The report is an interim analysis at 34.2 months of median follow-up.", "The continuous arm was ibrutinib, not acalabrutinib or zanubrutinib."],
+  }),
+  paper({
+    id: "paper-alpine-zanubrutinib-ibrutinib-blood-2024", name: "Sustained benefit of zanubrutinib vs ibrutinib in patients with R/R CLL/SLL: final comparative analysis of ALPINE",
+    pmid: "39316666", doi: "10.1182/blood.2024024667", journal: "Blood", year: 2024,
+    authors: "Brown JR, Eichhorst B, Lamanna N, et al.", nct: "NCT03734016",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-relapsed"],
+    drugs: ["zanubrutinib", "ibrutinib"], trials: ["alpine"],
+    tldr: "With longer follow-up, zanubrutinib still kept relapsed leukaemia back longer than ibrutinib and caused fewer heart rhythm problems.",
+    summary: "At a median follow-up of 42.5 months among 652 patients (327 zanubrutinib, 325 ibrutinib) the hazard ratio for progression or death was 0.68 (95% CI 0.54 to 0.84), and 0.51 (95% CI 0.33 to 0.78) with del(17p) or a TP53 mutation. Overall response was 85.6% versus 75.4%. Overall survival hazard ratio was 0.77 (95% CI 0.55 to 1.06). Cardiac events occurred in 25.9% versus 35.5%, atrial fibrillation or flutter in 7.1% versus 17.0%, and there were no cardiac deaths with zanubrutinib versus 6 with ibrutinib.",
+    whatItMeans: "Zanubrutinib had longer progression-free survival and fewer cardiac events than ibrutinib in this trial.",
+    caveats: ["Overall survival did not differ clearly.", "ALPINE did not compare zanubrutinib with acalabrutinib."],
+  }),
+  paper({
+    id: "paper-murano-venetoclax-rituximab-blood-2022", name: "Enduring undetectable MRD and updated outcomes in relapsed/refractory CLL after fixed-duration venetoclax-rituximab",
+    pmid: "35605176", doi: "10.1182/blood.2021015014", journal: "Blood", year: 2022,
+    authors: "Seymour JF, Kipps TJ, Eichhorst BF, et al.", nct: "NCT02005471",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-relapsed"],
+    drugs: ["venetoclax", "rituximab", "bendamustine"], trials: ["murano"],
+    tldr: "Five years after starting, venetoclax with rituximab still gave far longer disease control and better survival than bendamustine with rituximab.",
+    summary: "With 5 years of follow-up, median progression-free survival was 53.6 months with venetoclax-rituximab (95% CI 48.4 to 57.0) versus 17.0 months (95% CI 15.5 to 21.7) with bendamustine-rituximab. Five-year overall survival was 82.1% (95% CI 76.4 to 87.8) versus 62.2% (95% CI 54.8 to 69.6). VenR was superior regardless of cytogenetic category.",
+    whatItMeans: "A fixed two-year course gave durable control in many patients, with response depth after treatment predicting how long it lasted.",
+    caveats: ["The comparator was bendamustine with rituximab."],
+  }),
+  paper({
+    id: "paper-murano-venetoclax-rituximab-blood-2025", name: "The MURANO study: final analysis and retreatment/crossover substudy results",
+    pmid: "40009494", doi: "10.1182/blood.2024025525", journal: "Blood", year: 2025,
+    authors: "Kater AP, Harrup R, Kipps TJ, et al.", nct: "NCT02005471",
+    paperType: "rct", studyRole: "updated-analysis", cancers: ["cll", "cll-relapsed"],
+    drugs: ["venetoclax", "rituximab", "bendamustine"], trials: ["murano"],
+    tldr: "Seven years on, venetoclax with rituximab still gave far longer control than bendamustine with rituximab, and retreatment worked for some who progressed.",
+    summary: "At the final analysis (median follow-up of 7 years) median progression-free survival was 54.7 months with venetoclax-rituximab versus 17.0 months with bendamustine-rituximab. Seven-year progression-free survival with venetoclax-rituximab was 23.0%, and 7-year overall survival was 69.6% versus 51.0%. Of patients retreated with venetoclax-rituximab, median progression-free survival was 23 months (n = 25) and 27 months (n = 9 who crossed over).",
+    whatItMeans: "This is the final analysis of the trial, with a retreatment and crossover substudy.",
+    caveats: ["Patients who had received venetoclax before were excluded."],
+  }),
+  paper({
+    id: "paper-bruin-cll-322-pirtobrutinib-venetoclax-rituximab-lancet-2026", name: "Pirtobrutinib plus venetoclax and rituximab versus venetoclax and rituximab in relapsed or refractory chronic lymphocytic leukaemia (BRUIN CLL-322)",
+    pmid: "42425121", doi: "10.1016/s0140-6736(26)01204-3", journal: "Lancet", year: 2026,
+    authors: "Davids MS, Eyre TA, Woyach JA, et al.", nct: "NCT04965493",
+    paperType: "rct", studyRole: "primary-report", cancers: ["cll", "cll-relapsed"],
+    drugs: ["pirtobrutinib", "venetoclax", "rituximab"], trials: ["nct04965493"],
+    tldr: "Adding pirtobrutinib to venetoclax and rituximab delayed progression in people whose leukaemia had come back, including those already treated with a covalent inhibitor.",
+    summary: "Of 639 randomised patients (321 and 318), 510 (80%) had previous exposure to covalent Bruton tyrosine kinase inhibitors. At a median follow-up of 27.3 months the hazard ratio for progression or death was 0.547 (95% CI 0.400 to 0.748; p=0.0001). Progression-free survival at 24 months was 87% versus 72%. Grade 3 or higher tumour lysis syndrome occurred in 1% versus 4%, and atrial fibrillation or flutter of any grade in 3% in both groups.",
+    whatItMeans: "The comparator was venetoclax-rituximab, not a Bruton tyrosine kinase inhibitor alone, so the trial does not rank the two approaches.",
+    caveats: ["Patients with previous venetoclax or other BCL2 inhibitor treatment were excluded."],
+  }),
+];
+
+const trial = (x: Omit<TrialInput, "kind" | "asOf">): TrialInput => ({ kind: "trial", asOf: "2026-12-11", ...x });
+
+const trials: TrialInput[] = [
+  trial({
+    id: "flair", name: "FLAIR", nct: "ISRCTN01844152", phase: "3", status: "positive", yearReported: 2024,
+    setting: "Previously untreated chronic lymphocytic leukaemia in patients fit for chemoimmunotherapy: ibrutinib plus venetoclax, with treatment length guided by measurable residual disease, versus fludarabine, cyclophosphamide and rituximab",
+    tldr: "In fit patients, ibrutinib and venetoclax guided by tests for leftover leukaemia beat the older chemotherapy combination, with more heart-related serious events.",
+    summary: "FLAIR randomised 523 patients to ibrutinib-venetoclax, with duration guided by measurable residual disease, or to fludarabine, cyclophosphamide and rituximab. At a median of 43.7 months, disease progression or death had occurred in 12 and 75 patients (hazard ratio 0.13), and death in 9 and 25 (hazard ratio 0.31). At 3 years 58.0% of patients in the ibrutinib-venetoclax group had stopped therapy because no residual disease could be detected. Cardiac serious adverse events occurred in 10.7% versus 0.4%. The trial is registered as ISRCTN01844152 and EudraCT 2013-001944-76.",
+    result: "Hazard ratio for progression or death 0.13 (95% CI 0.07 to 0.24); cardiac serious adverse events 10.7% versus 0.4%.",
+    drugs: ["ibrutinib", "venetoclax", "fludarabine", "cyclophosphamide", "rituximab"], cancers: ["cll", "cll-treatment-naive"], technologies: ["bcl2-inhibitors", "kinase-inhibitors"],
+    links: [{ label: "ISRCTN01844152", url: "https://www.isrctn.com/ISRCTN01844152" }, { label: "NEJM report", url: "https://doi.org/10.1056/nejmoa2310063" }],
+  }),
+  trial({
+    id: "cll17", name: "CLL17", nct: "NCT04608318", phase: "3", design: "non-inferiority", status: "positive", yearReported: 2026, sponsor: "University of Cologne",
+    setting: "Previously untreated chronic lymphocytic leukaemia: continuous ibrutinib versus fixed-duration venetoclax with obinutuzumab or with ibrutinib",
+    tldr: "A fixed course of venetoclax with obinutuzumab or with ibrutinib did not do worse than continuous ibrutinib at three years of follow-up.",
+    summary: "CLL17 randomised 909 patients with previously untreated chronic lymphocytic leukaemia to venetoclax-obinutuzumab (303), venetoclax-ibrutinib (305) or continuous ibrutinib (301). The primary endpoint was investigator-assessed progression-free survival with a non-inferiority margin for the hazard ratio of 1.608. In a prespecified interim analysis at a median follow-up of 34.2 months, 3-year progression-free survival was 81.1%, 79.4% and 81.0%. Overall survival was a secondary endpoint, at 91.5%, 96.0% and 95.7% at 3 years.",
+    result: "Three-year progression-free survival 81.1% (venetoclax-obinutuzumab), 79.4% (venetoclax-ibrutinib) and 81.0% (ibrutinib); both fixed-duration regimens met the non-inferiority criterion.",
+    drugs: ["ibrutinib", "venetoclax", "obinutuzumab"], cancers: ["cll", "cll-treatment-naive"], technologies: ["bcl2-inhibitors", "kinase-inhibitors"],
+    links: [{ label: "ClinicalTrials.gov NCT04608318", url: "https://clinicaltrials.gov/study/NCT04608318" }, { label: "NEJM report", url: "https://doi.org/10.1056/nejmoa2515458" }],
+  }),
+];
+
+const spike: Spike = {
+  cancerId: "cll",
+  entities: [...trials, ...papers],
+  patch: { keyPapers: papers.map(p => p.id) },
+  supplements: [
+    // The two primary reports the corpus holds without a PubMed id.
+    { id: "paper-cll14-venetoclax-obinutuzumab-nejm-2019", pmid: "31166681" },
+    { id: "paper-murano-venetoclax-rituximab-nejm-2018", pmid: "29562156" },
+    { id: "cll14", keyPapers: ["paper-cll14-venetoclax-obinutuzumab-lancet-oncol-2020", "paper-cll14-venetoclax-obinutuzumab-blood-2024"] },
+    { id: "elevate-tn", keyPapers: ["paper-elevate-tn-acalabrutinib-obinutuzumab-blood-2025"] },
+    { id: "sequoia", keyPapers: ["paper-sequoia-zanubrutinib-bendamustine-rituximab-jco-2025", "paper-zanubrutinib-del17p-tp53-cll-blood-adv-2026"] },
+    { id: "glow", keyPapers: ["paper-glow-ibrutinib-venetoclax-nejm-evidence-2022", "paper-glow-ibrutinib-venetoclax-lancet-oncol-2023", "paper-glow-ibrutinib-venetoclax-leukemia-2026"] },
+    { id: "cll13-gaia", keyPapers: ["paper-cll13-venetoclax-combinations-nejm-2023", "paper-cll13-venetoclax-combinations-blood-2026"] },
+    { id: "alpine", keyPapers: ["paper-alpine-zanubrutinib-ibrutinib-blood-2024"] },
+    { id: "murano", keyPapers: ["paper-murano-venetoclax-rituximab-blood-2022", "paper-murano-venetoclax-rituximab-blood-2025"] },
+    { id: "nct02477696", keyPapers: ["paper-acalabrutinib-cll-j-clin-oncol-2021"] },
+    { id: "nct04965493", keyPapers: ["paper-bruin-cll-322-pirtobrutinib-venetoclax-rituximab-lancet-2026"] },
+    { id: "flair", keyPapers: ["paper-flair-ibrutinib-venetoclax-nejm-2024"] },
+    { id: "cll17", keyPapers: ["paper-cll17-fixed-duration-versus-continuous-nejm-2026"] },
+  ],
+};
+export default spike;

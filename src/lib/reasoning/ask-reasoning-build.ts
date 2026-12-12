@@ -106,11 +106,16 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
   for (const r of raw) {
     out.push(r.replace(/\s*\([^)]*\)\s*/g, " ").trim());
     for (const m of r.matchAll(/\(([^)]+)\)/g)) out.push(m[1]);
-    if (/ \/ | - /.test(r)) out.push(...r.split(/ \/ | - /).map((x) => x.replace(/\s*\([^)]*\)\s*/g, " ").trim()));
+    // A record that goes by several names ("KEYNOTE-024 & KEYNOTE-189", "PAOLA-1 / ENGOT-ov25") is also each of them.
+    if (/ \/ | - | & /.test(r)) out.push(...r.split(/ \/ | - | & /).map((x) => x.replace(/\s*\([^)]*\)\s*/g, " ").trim()));
   }
+  // A trial written with its cooperative group in front ("CCTG CE.6") is also asked about without it ("CE.6").
+  for (const x of [...out]) { const m = x.match(GROUP_PREFIX); if (m && /\d/.test(m[1])) out.push(m[1]); }
   return unique(out.map((x) => x.trim()).filter(Boolean));
 }
 
+/** Cooperative groups and networks that trial names are written with in front ("CCTG CE.6", "EORTC 26062"). */
+const GROUP_PREFIX = /^(?:CCTG|NCIC(?: CTG)?|EORTC|NRG|RTOG|SWOG|ECOG(?:-ACRIN)?|GOG|ENGOT|AGO|GBG|NSABP|CALGB|ACOSOG|JCOG|WJOG|GETUG|UNICANCER|GORTEC|TROG|ANZUP|MRC|NCRI)[ -]+(.+)$/i;
 const STOPPY = /^(?:the|a|an|of|and|or|in|for|with|to|trial|study|cancer|drug|therapy)$/;
 /** A phrase that begins or ends on one of these is a fragment of a longer name ("and adc payloads"), not a name. */
 const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
@@ -136,6 +141,11 @@ function termRows(kind: ReasoningTerm[1], records: Array<{ id: string; phrases: 
       if (!toks.length || toks.length > 6 || n.length < 3 || toks.every((t) => STOPPY.test(t)) || /^\d+$/.test(n) || CONNECTIVE.test(toks[0]) || CONNECTIVE.test(toks[toks.length - 1])) continue;
       (owner.get(n) ?? owner.set(n, new Set()).get(n)!).add(r.id);
       if (!spelled.has(`${n}|${r.id}`)) spelled.set(`${n}|${r.id}`, p);
+      // A trial written as one word with its number ("SOLO1", "KEYNOTE189") is the name spaced out ("SOLO-1").
+      if (r.trial && toks.length >= 2 && /^\d+$/.test(toks[toks.length - 1]) && toks.slice(0, -1).every((t) => /^[a-z]+$/.test(t))) {
+        const joined = toks.join("");
+        (owner.get(joined) ?? owner.set(joined, new Set()).get(joined)!).add(r.id);
+      }
     }
   }
   const rows: ReasoningTerm[] = [];
@@ -295,9 +305,13 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       const name = trial ? displayName(entity(trial), trial) : undefined;
       return `Cites ${cutPhrase(g, l.result!, name, paperYear)}, an earlier cut; the latest is ${cutPhrase(g, headOf(g, l.result!), undefined, paperYear)}.`;
     });
+    // The strata of the situation, bar the fields the claim carries separately.
+    const strata = Object.fromEntries(Object.entries(c.situation as Record<string, unknown>)
+      .filter(([d, v]) => d !== "cancer" && d !== "phase" && d !== "receptorStatus" && Array.isArray(v) && v.length && v.every((x) => typeof x === "string"))
+      .map(([d, v]) => [d, [...(v as string[])]]));
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
-      drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
+      drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), ...(Object.keys(strata).length ? { strata } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
       downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({ domain: e.domain, steps: e.steps, reason: cap(e.reason, 200), ...(e.status ? { status: e.status } : {}) })),
       openDefeaters: unique(defeaters.map((d) => d.id)).map((id) => ({ id, statement: cap(defeaters.find((d) => d.id === id)!.statement, 260) })),
       openDoubts: standing.own.open + standing.inherited.open,

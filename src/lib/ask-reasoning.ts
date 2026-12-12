@@ -16,7 +16,10 @@
  * treatment is not shown for a question about another: a metastatic claim never answers a question about early disease,
  * pregnancy or fertility, a residual-disease claim never answers one about pathologic complete response or the
  * neoadjuvant backbone, and a pair of options from two phases is not a choice between them unless the question asks
- * about a sequence. Names are matched on whole tokens
+ * about a sequence. The same holds for the people: a question that names a stratum ("below 1% PD-L1", "nonsquamous",
+ * "older") gets no claim restricted to another; one that names none is answered by the result for the whole trial
+ * rather than a subgroup of it, and by the better-supported of two contradictory strata of one trial, with what was set
+ * aside listed in `otherPopulations` so that nothing is hidden, only not asked. Names are matched on whole tokens
  * (`imid` can never match inside `pyrimidine`), longest name first, so `trastuzumab emtansine` is one drug and not
  * `trastuzumab` followed by a stray word.
  */
@@ -45,6 +48,12 @@ export type ReasoningClaim = {
    * from its interventions that are not drugs and the topic names in its statement. Absent on an index built before it existed.
    */
   topics?: string[];
+  /**
+   * The population strata the claim is restricted to, by dimension (`pdl1TumourCells: ["below-1"]`, `nsclcHistology:
+   * ["non-squamous"]`): every dimension of its situation except the cancer, the phase and the receptor group, which have
+   * their own fields. A dimension a claim does not list is one it does not restrict. Absent on an index built before it existed.
+   */
+  strata?: Record<string, string[]>;
   /** Evidence lines the claim rests on: a tie-break between claims of one trial. */
   lines: number;
   /** Corpus trial ids whose results the claim cites. */
@@ -171,6 +180,13 @@ export type ReasoningCard = {
   optionClaims?: ReasoningClaim[];
   /** The same drugs compared in other decision models (another setting). */
   otherComparisons?: ReasoningComparison[];
+  /**
+   * Claims of the trials the card is about that speak to another population or another phase than the question did: a
+   * subgroup of a result already shown, a stratum with weaker evidence than a sibling one, a later phase of the same
+   * trial. They are set aside from `claims` so that a card never answers a question about one population with the
+   * result for another; a renderer may list them as "other populations in this trial".
+   */
+  otherPopulations?: ReasoningClaim[];
   openDefeaters: ReasoningDefeater[];
   ongoingTrials: string[];
   supersessionNote?: string;
@@ -225,6 +241,12 @@ type Prepared = {
   termWords: Set<string>;
   byId: Map<string, ReasoningClaim>;
   superByHead: Map<string, ReasoningSupersession>;
+  /** Each claim's statement and id as one normalised string with a space at both ends: what a study label is looked for in. */
+  claimText: Map<string, string>;
+  /** Every name a trial goes by in the index, as token lists: KEYNOTE-024 and KEYNOTE-189 are two names of one record. */
+  trialLabels: Map<string, string[][]>;
+  /** The population strata a question can name, from the strata of the claims in the index. */
+  stratumCues: StratumCue[];
 };
 const prepared = new WeakMap<ReasoningAskIndex, Prepared>();
 
@@ -241,7 +263,10 @@ function prepare(index: ReasoningAskIndex): Prepared {
   for (const [id, set] of claimTokens) stems.set(id, new Set([...set].map(stem)));
   const termWords = new Set<string>();
   for (const t of index.terms) for (const w of t[0].split(" ")) termWords.add(singular(w));
-  p = { terms, topicTerms, stems, termWords, vocab, claimTokens, byId: new Map(index.claims.map((c) => [c.id, c])), superByHead: new Map(index.supersessions.map((s) => [s.headResultId, s])) };
+  const claimText = new Map(index.claims.map((c) => [c.id, ` ${normalise(`${c.statement} ${c.id}`)} `]));
+  const trialLabels = new Map<string, string[][]>();
+  for (const t of terms) if (t.kind === "trial") trialLabels.set(t.id, [...(trialLabels.get(t.id) ?? []), t.tokens]);
+  p = { terms, topicTerms, stems, termWords, vocab, claimTokens, claimText, trialLabels, stratumCues: stratumCuesOf(index.claims), byId: new Map(index.claims.map((c) => [c.id, c])), superByHead: new Map(index.supersessions.map((s) => [s.headResultId, s])) };
   prepared.set(index, p);
   return p;
 }
@@ -356,6 +381,123 @@ const phraseAt = (tokens: readonly string[], phrase: string): number[] => {
   for (let i = 0; i + p.length <= tokens.length; i++) if (p.every((w, j) => tokens[i + j] === w)) out.push(i);
   return out;
 };
+
+/* ------------------------------------------------------------------ population strata */
+
+/**
+ * A population stratum a question can name: one value of one dimension of a claim's situation (`nsclcHistology:
+ * non-squamous`, `pdl1TumourCells: below-1`), with the words that say it. Cues are made from the strata of the claims in
+ * the index, so nothing here names a cancer, a trial or a dimension.
+ */
+export type StratumCue = { dim: string; value: string; phrases: string[][]; anchors: string[] | null };
+
+/** Words of a dimension's name that say nothing about which dimension it is. */
+const GENERIC_DIM_WORDS = new Set(["status", "group", "state", "setting", "type", "level", "category", "tumour", "tumor", "cell", "cells", "line", "disease", "metastatic", "advanced", "early", "first", "later", "band", "context", "function", "history", "response", "risk", "therapy", "treatment", "node", "nodes", "regimen", "exposure", "fitness", "mutation", "alteration", "expression", "result"]);
+/** Words that name no stratum on their own: a phrase made only of these (`not given`, `below 1`, `wild type`) needs its dimension named beside it. */
+const GENERIC_VALUE_WORDS = new Set(["given", "not", "none", "other", "yes", "no", "low", "high", "positive", "negative", "wild", "type", "mutated", "mutant", "present", "absent", "eligible", "ineligible", "detected", "complete", "partial", "one", "two", "three", "four", "five", "under", "over", "below", "above", "or", "more", "less", "to", "and", "of", "at", "least", "unknown", "stable", "initial", "first", "second", "planned", "meets", "outside", "i", "ii", "iii", "iv", "a", "b", "c", "average", "primary", "recurrent", "face", "left", "right", "fit", "frail", "progressed"]);
+const SPELLINGS: Array<[RegExp, string]> = [[/favorable/g, "favourable"], [/tumor/g, "tumour"], [/hemato/g, "haemato"], [/estrogen/g, "oestrogen"]];
+/** Strata whose usual name in a question is not the value's own words. */
+const VALUE_SYNONYMS: Record<string, string[]> = {
+  pcr: ["pathologic complete response", "pathological complete response", "complete pathologic response", "complete pathological response"],
+  "rcb i": ["residual disease", "residual"], "rcb ii": ["residual disease", "residual"], "rcb iii": ["residual disease", "residual"], "residual class not stated": ["residual disease", "residual"],
+  mhspc: ["metastatic hormone sensitive prostate cancer", "hormone sensitive prostate cancer"],
+  mcrpc: ["metastatic castration resistant prostate cancer", "castration resistant prostate cancer"],
+};
+/** Age strata are named by "older" or "younger" as often as by the cut. */
+const OLDER_VALUE = /^(?:\d+-or-older|older|elderly|over-\d+)$/;
+const YOUNGER_VALUE = /^(?:under-\d+|younger)$/;
+const OLDER_WORDS = /\b(?:older|elderly)\b/;
+const YOUNGER_WORDS = /\b(?:younger|young adults?)\b/;
+const camelWords = (dim: string) => dim.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(" ").filter(Boolean);
+
+/** The cues for every stratum value that any claim in the list is restricted to. */
+export function stratumCuesOf(claims: readonly ReasoningClaim[]): StratumCue[] {
+  const seen = new Map<string, StratumCue>();
+  // A stratum whose value is a drug (concurrent capecitabine, adjuvant trastuzumab) is the question's intervention, not its population.
+  const drugNames = new Set(claims.flatMap((c) => c.drugs));
+  for (const c of claims) for (const [dim, values] of Object.entries(c.strata ?? {})) for (const value of values) {
+    const key = `${dim}\u0000${value}`;
+    if (seen.has(key) || drugNames.has(value)) continue;
+    const base = normalise(value.replace(/-/g, " "));
+    if (!base) continue;
+    // "Without immunotherapy" names the stratum that was not given it, beside the dimension's own words.
+    const negated = base === "not given" || base === "none" ? ["without", "no"] : [];
+    const phrases = unique([base, ...SPELLINGS.map(([re, to]) => base.replace(re, to)), ...(VALUE_SYNONYMS[base] ?? []), ...negated]).map((x) => x.split(" "));
+    // A phrase of one or two generic words ("below 1", "not given") says nothing unless the dimension is named beside it.
+    const distinctive = phrases[0].some((w) => !GENERIC_VALUE_WORDS.has(w) && !/^\d+$/.test(w) && w.length >= 3);
+    const anchors = camelWords(dim).filter((w) => !GENERIC_DIM_WORDS.has(w));
+    seen.set(key, { dim, value, phrases, anchors: distinctive && (phrases[0].length > 1 || phrases[0][0].length >= 6 || VALUE_SYNONYMS[base]) ? null : anchors });
+  }
+  return [...seen.values()];
+}
+
+/**
+ * The strata the question itself names, by dimension: "below 1% PD-L1", "nonsquamous", "HRD-positive", "older people".
+ * A stratum is named only by its own words (a value made of generic words must have its dimension named within a few
+ * words of it), so a question that names none leaves every claim in the running. `intervention` are the phrases of the
+ * question that name a drug, a class or a procedure: "regional nodal irradiation" is what is asked about, not the
+ * `regional-nodal` field of the people, so a stratum is never read inside one of them.
+ */
+export function namedStrata(question: string, cues: readonly StratumCue[], intervention: readonly string[] = []): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  if (!cues.length) return out;
+  const cueText = question
+    .replace(/(?:≥|>=)\s*(\d+)/g, " $1 or more ").replace(/(?:≤|<=)\s*(\d+)/g, " $1 or less ")
+    .replace(/<\s*(\d+)/g, " below $1 ").replace(/>\s*(\d+)/g, " above $1 ")
+    .replace(/\bat least (\d+)/gi, " $1 or more ").replace(/\b(?:less than|under|fewer than) (\d+)/gi, " below $1 ");
+  const text = normalise(cueText);
+  const tokens = text ? text.split(" ") : [];
+  // Every value the question's words reach, as a span of its tokens; within a dimension a longer span hides the shorter ones
+  // inside it ("non-squamous" is not also "squamous").
+  const found: Array<{ dim: string; value: string; at: number; len: number; weight: number }> = [];
+  for (const cue of cues) {
+    if ((OLDER_VALUE.test(cue.value) && OLDER_WORDS.test(text)) || (YOUNGER_VALUE.test(cue.value) && YOUNGER_WORDS.test(text))) { found.push({ dim: cue.dim, value: cue.value, at: -1, len: 0, weight: 1 }); continue; }
+    for (const phrase of cue.phrases) {
+      const joined = phrase.length > 1 ? phrase.join("") : "";
+      let at = -1, len = 0;
+      for (let i = 0; i < tokens.length && at < 0; i++) {
+        if (phrase.every((w, j) => tokens[i + j] === w)) { at = i; len = phrase.length; }
+        else if (joined && tokens[i] === joined) { at = i; len = 1; }
+      }
+      if (at < 0) continue;
+      const said = ` ${tokens.slice(at, at + len).join(" ")} `;
+      if (intervention.some((x) => x.includes(said))) continue;
+      if (cue.anchors) {
+        const near = [...tokens.slice(Math.max(0, at - 4), at), ...tokens.slice(at + len, at + len + 4)].join("");
+        if (!cue.anchors.length || !cue.anchors.some((a) => near.includes(a))) continue;
+      }
+      found.push({ dim: cue.dim, value: cue.value, at, len, weight: phrase.length });
+      break;
+    }
+  }
+  for (const f of found) {
+    const hidden = f.at >= 0 && found.some((o) => o !== f && o.dim === f.dim && o.at >= 0 && o.weight > f.weight && o.at < f.at + f.len && f.at < o.at + o.len);
+    if (!hidden) (out.get(f.dim) ?? out.set(f.dim, new Set()).get(f.dim)!).add(f.value);
+  }
+  return out;
+}
+
+/** Whether a claim's strata contradict what the question named: a dimension both state, with no value in common. */
+const contradictsNamed = (strata: Record<string, string[]> | undefined, named: ReadonlyMap<string, ReadonlySet<string>>): boolean => {
+  if (!strata) return false;
+  for (const [dim, values] of named) { const have = strata[dim]; if (have?.length && !have.some((v) => values.has(v))) return true; }
+  return false;
+};
+/** Two claims whose strata cannot both hold of one person: a dimension both state, with no value in common. */
+const strataConflict = (a?: Record<string, string[]>, b?: Record<string, string[]>): boolean => {
+  if (!a || !b) return false;
+  return Object.keys(a).some((d) => b[d]?.length && a[d].length && !a[d].some((v) => b[d].includes(v)));
+};
+/** The dimensions on which `x` is narrower than `y`, when `x` is nowhere wider (a subgroup of it): none when it is not one. */
+const narrowerDims = (x?: Record<string, string[]>, y?: Record<string, string[]>): string[] => {
+  const out: string[] = [];
+  for (const [d, yv] of Object.entries(y ?? {})) { const xv = x?.[d]; if (!xv?.length || !xv.every((v) => yv.includes(v))) return []; if (xv.length < yv.length) out.push(d); }
+  for (const d of Object.keys(x ?? {})) if (!y?.[d]?.length) out.push(d);
+  return out;
+};
+const TIER_ORDER: Record<ReasoningTier, number> = { high: 0, moderate: 1, low: 2, "very-low": 3, untested: 4 };
+const EVIDENCE_KINDS = new Set<ReasoningKind>(["effect", "rate", "prognosis", "safety"]);
+const sharesTrial = (a: ReasoningClaim, b: ReasoningClaim) => a.trials.some((t) => b.trials.includes(t));
 
 /* ------------------------------------------------------------------ the matcher */
 
@@ -478,6 +620,22 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   };
   const receptorOk = (r?: readonly string[]) => !r || !receptors.size || r.some((x) => receptors.has(x));
   const cancerOk = (c: string) => !C.length || cancers.has(c);
+  // The population the question names ("below 1% PD-L1", "nonsquamous", "older"): a claim restricted to another is not about it.
+  const intervention = [...hits, ...topicHits].filter((h) => h.kind !== "cancer" && h.kind !== "trial").map((h) => ` ${tokens.slice(h.at, h.at + h.len).join(" ")} `);
+  const named = namedStrata(question, p.stratumCues, intervention);
+  const stratumOk = (c: ReasoningClaim) => !contradictsNamed(c.strata, named);
+  // A trial named by one of its several names (KEYNOTE-189 of KEYNOTE-024 and KEYNOTE-189) is about the claims that carry
+  // that name, not the ones that carry only its sibling's.
+  const namedLabels = trialHits.filter((h) => trials.has(h.id)).map((h) => ({ id: h.id, own: ` ${tokens.slice(h.at, h.at + h.len).join(" ")} ` }));
+  const foreignLabel = (c: ReasoningClaim) => {
+    const text = p.claimText.get(c.id) ?? "";
+    return namedLabels.some(({ id, own }) => c.trials.includes(id) && !text.includes(own)
+      && (p.trialLabels.get(id) ?? []).some((l) => {
+        // Another name of the record (KEYNOTE-024), not another spelling of the one asked about (B-51, B51, NSABP B-51).
+        const w = ` ${l.join(" ")} `, [a, b] = [w.replace(/ /g, ""), own.replace(/ /g, "")];
+        return !a.includes(b) && !b.includes(a) && text.includes(w);
+      }));
+  };
 
   // Words the question adds beyond the names it used: what separates the adjuvant claim from the first-line one.
   const content = new Set(tokens.filter((t, i) => !used[i] && !STOP.has(t) && t.length > 2).map(singular).map((t) => (t === "elderly" ? "older" : t)));
@@ -491,7 +649,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // "How close to the nipple" asks about distance.
   if (/\bhow (?:close|far)\b/.test(text)) questionStems.add(stem("distance"));
   const nodalResponse = /\b(?:nod\w*|axilla\w*)\b.*\b(?:clear\w*|response|negative|downstag\w*)\b|\b(?:ypn0|ycn0)\b/.test(text) && /\b(?:chemo\w*|neoadjuvant|preoperative|systemic)\b/.test(text);
-  const overlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (ct.has(t)) n++; return Math.min(n, 3); };
+  const rawOverlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (ct.has(t)) n++; return n; };
+  const overlap = (c: ReasoningClaim) => Math.min(rawOverlap(c), 3);
   // A shared word that is not itself a word for harms: "radiotherapy" in "is olaparib safe with radiotherapy", not "side effects".
   const specificOverlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (!HARM_WORDS.has(t) && ct.has(t)) n++; return n; };
   const endpointMatch = (c: ReasoningClaim) => endpointHints.size > 0 && c.endpoints.some((e) => endpointHints.has(e));
@@ -546,7 +705,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const neoOriented = (neoadjuvant || backbone) && !adjuvant && !residual;
   const asksQuality = /\b(?:quality|qol|life|patient reported|prom|proms)\b/.test(text);
   for (const c of index.claims) {
-    if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c)) continue;
+    if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c) || !stratumOk(c) || foreignLabel(c)) continue;
     const drugHits = D.filter((d) => c.drugs.includes(d)).length;
     const trialHit = T.some((t) => c.trials.includes(t));
     // Three or more drugs ("capecitabine or pembrolizumab or olaparib"): a claim about two of them speaks to the choice.
@@ -589,6 +748,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     }
     // A claim about more drugs than the question named is about something else too.
     if (allDrugs) score -= 0.5 * Math.min(2, c.drugs.length - drugHits);
+    // One drug named and no trial: a claim whose own intervention adds a drug the question never mentioned is about another regimen.
+    if (D.length === 1 && !T.length && !trialHit) score -= Math.min(2, (c.core ?? c.drugs).filter((d) => !drugs.has(d)).length);
     // The claim that is the head-to-head comparison the pair resolved to.
     if (directClaims.has(c.id)) score += 4;
     // Giving or comparing the named drugs itself, not merely mentioning them; and, between claims of one trial, the one with more lines.
@@ -612,10 +773,50 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   scored.sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id));
   // A question that names a trial is about that trial's own claims; no claim of another trial stands beside them.
   const ofTrial = T.length ? scored.filter((s) => T.some((t) => s.c.trials.includes(t))) : [];
-  const ranked = ofTrial.length ? ofTrial : scored;
+  // ...unless it also names drugs that none of that trial's claims gives and another claim does ("can carboplatin and
+  // docetaxel with pembrolizumab replace KEYNOTE-522"): the trial is what the combination is measured against.
+  const givesAll = (s: Scored) => D.every((d) => s.c.drugs.includes(d));
+  const beyondTrial = D.length >= 2 && ofTrial.length > 0 && !ofTrial.some(givesAll) && scored.some((s) => !ofTrial.includes(s) && givesAll(s));
+  // Then the claims that give two or more of the named drugs are what it asks about; the trial's own claims about one of them are not.
+  const pairs = beyondTrial ? scored.filter((s) => D.filter((d) => s.c.drugs.includes(d)).length >= 2) : [];
+  const ranked = beyondTrial && pairs.length ? pairs : ofTrial.length && !beyondTrial ? ofTrial : scored;
   // A question that names an endpoint gets the claims about it when there are any.
   const withEndpoint = ranked.filter((s) => endpointMatch(s.c));
-  const pool = endpointHints.size && withEndpoint.length ? withEndpoint : ranked;
+  const endpointPool = endpointHints.size && withEndpoint.length ? withEndpoint : ranked;
+
+  // One card tells one population's story. A claim that is a subgroup of a broader claim of the same trial, a stratum
+  // that a better-supported sibling stratum contradicts, or a result from another phase of the trial than the card's
+  // lead, is set aside (and listed in `otherPopulations`) unless the question names its stratum or its phase.
+  const setAside: Scored[] = [];
+  const subgroupDims = new Set<string>();
+  let pool = endpointPool;
+  const aside = (s: Scored) => { if (!setAside.includes(s)) setAside.push(s); };
+  if (pool.some((s) => s.c.strata)) {
+    const askedSubgroup = (x: ReasoningClaim, dims: string[]) => dims.some((d) => named.get(d) && x.strata?.[d]?.some((v) => named.get(d)!.has(v)));
+    for (const x of pool) {
+      if (x.c.kind === "absence" || !x.c.trials.length) continue;
+      for (const y of pool) {
+        if (y === x || y.c.kind !== x.c.kind || !sharesTrial(x.c, y.c) || !x.c.endpoints.some((e) => y.c.endpoints.includes(e))) continue;
+        const dims = narrowerDims(x.c.strata, y.c.strata);
+        // A subgroup the question's own words reach (more of them than the broader claim shares) is what was asked.
+        if (!dims.length || askedSubgroup(x.c, dims) || rawOverlap(x.c) > rawOverlap(y.c)) continue;
+        aside(x); dims.forEach((d) => subgroupDims.add(d));
+        break;
+      }
+    }
+    const strength = (a: Scored, b: Scored) => TIER_ORDER[a.c.tier] - TIER_ORDER[b.c.tier] || b.c.lines - a.c.lines;
+    const kept: Scored[] = [];
+    for (const x of [...pool].filter((s) => !setAside.includes(s)).sort((a, b) => strength(a, b) || b.score - a.score || a.c.id.localeCompare(b.c.id))) {
+      const beaten = EVIDENCE_KINDS.has(x.c.kind) && kept.some((k) => EVIDENCE_KINDS.has(k.c.kind) && sharesTrial(k.c, x.c) && strataConflict(k.c.strata, x.c.strata) && strength(k, x) < 0 && rawOverlap(x.c) <= rawOverlap(k.c));
+      if (beaten) aside(x); else kept.push(x);
+    }
+    pool = pool.filter((s) => !setAside.includes(s));
+  }
+  if (T.length && !settingCue && pool.length) {
+    const lead = pool[0].c.phase;
+    if (lead?.length) for (const x of pool) if (x.c.phase?.length && !x.c.phase.some((v) => lead.includes(v))) aside(x);
+    pool = pool.filter((s) => !setAside.includes(s));
+  }
   const top = pool.length ? pool[0].score : 0;
   const near = pool.filter((s) => s.score >= top - 3);
   let chosen = near.slice(0, CARD_CLAIMS);
@@ -626,11 +827,20 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   }
   // A question that did not ask whether anyone has tested something is not answered by absence claims alone, when a claim
   // that gives or compares what it names is there to be shown.
-  if (!wantAbsence && !T.length && D.length >= 2 && chosen.length >= CARD_CLAIMS && chosen.every((s) => s.c.kind === "absence")) {
+  if (!wantAbsence && (!T.length || beyondTrial) && D.length >= 2 && chosen.length && chosen.every((s) => s.c.kind === "absence")) {
     const direct = pool.find((s) => s.c.kind !== "absence" && (directClaims.has(s.c.id) || D.filter((d) => s.c.drugs.includes(d)).length >= 2));
     if (direct) chosen = [...chosen.slice(0, CARD_CLAIMS - 1), direct];
   }
   const claims = chosen.map((s) => s.c);
+  const otherPopulations = setAside.map((s) => s.c).filter((c) => !claims.includes(c)).slice(0, CARD_CLAIMS);
+  // An open question about a stratum the card is not about: one that contradicts the claims shown, or that is restricted to
+  // a subgroup the card set aside, when the question named neither.
+  const cardStrata = (d: string) => new Set(claims.flatMap((c) => c.strata?.[d] ?? []));
+  const questionOk = (q: ReasoningClaim) => !contradictsNamed(q.strata, named) && Object.entries(q.strata ?? {}).every(([d, vals]) => {
+    if (named.has(d)) return true;
+    const have = cardStrata(d);
+    return have.size ? vals.some((v) => have.has(v)) : !subgroupDims.has(d);
+  });
 
   // A comparison no claim speaks to directly (or only an absence claim states no RCT exists) still shows what each side
   // rests on, from its own trials, in the comparison's setting. A comparison with nothing at all to show is dropped.
@@ -641,7 +851,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const missingPairwiseDrug = pairwise && D.some((d) => !claims.some((c) => c.kind !== "absence" && (c.core ?? c.drugs).includes(d)));
   if (comparisons.length && (!claims.length || claims.every((c) => c.kind === "absence") || (!wantAbsence && claims.every((c) => c.kind === "absence" || c.kind === "translation")) || missingPairwiseDrug)) {
     const c0 = comparisons[0];
-    const sameSetting = (c: ReasoningClaim) => c.cancer === c0.cancer && receptorOk(c.receptor) && phaseOk(c.phase) && strataOk(c)
+    const sameSetting = (c: ReasoningClaim) => c.cancer === c0.cancer && receptorOk(c.receptor) && phaseOk(c.phase) && strataOk(c) && stratumOk(c)
       && (!c.phase || !c0.phase || c.phase.some((v) => c0.phase!.includes(v)));
     const bestFor = (mine: string[], theirs: string[]) => index.claims
       .filter((c) => sameSetting(c) && c.kind !== "absence" && mine.every((d) => (c.core ?? c.drugs).includes(d)) && !theirs.some((d) => c.drugs.includes(d)))
@@ -677,10 +887,11 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     names,
     claims,
     questions: claims.flatMap((c) => c.openQuestions).filter((id, i, a) => a.indexOf(id) === i && !claims.some((c) => c.id === id))
-      .map((id) => p.byId.get(id)).filter((c): c is ReasoningClaim => !!c && phaseOk(c.phase) && strataOk(c) && receptorOk(c.receptor)).slice(0, 2),
+      .map((id) => p.byId.get(id)).filter((c): c is ReasoningClaim => !!c && phaseOk(c.phase) && strataOk(c) && receptorOk(c.receptor) && questionOk(c)).slice(0, 2),
     ...(comparisons.length ? { comparison: comparisons[0] } : {}),
     ...(optionClaims.length && comparisons.length ? { optionClaims } : {}),
     ...(comparisons.length > 1 ? { otherComparisons: comparisons.slice(1, 1 + CARD_SETTINGS) } : {}),
+    ...(otherPopulations.length ? { otherPopulations } : {}),
     openDefeaters: uniqueBy(claims.flatMap((c) => c.openDefeaters), (d) => d.id),
     ongoingTrials: unique([...claims.flatMap((c) => c.ongoingTrials), ...comparisons.slice(0, 1 + CARD_SETTINGS).flatMap((c) => c.untestedWarning?.claims ?? []).flatMap((id) => p.byId.get(id)?.ongoingTrials ?? [])]),
     ...(notes.length ? { supersessionNote: notes.join(" ") } : {}),

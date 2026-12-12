@@ -104,7 +104,7 @@ const spike: Spike = {
       id: "paper-rapchem-radiotherapy", name: "RAPCHEM, radiotherapy by risk after chemotherapy and surgery",
       journal: "Lancet Oncol", year: 2022, authors: "de Wild SR, de Munck L, Simons JM, et al.",
       doi: "10.1016/S1470-2045(22)00482-X", pmid: "35952707", paperType: "observational", studyRole: "primary-report", terms: ["post-mastectomy-radiotherapy"],
-      tldr: "This prospective registry followed people with cT1–2 N1 disease.",
+      tldr: "This prospective registry followed people with cT1-2 N1 breast cancer.",
       summary: "Three risk groups had different recommendations for radiotherapy. Researchers recorded local and regional recurrence after primary chemotherapy and surgery.",
       findings: ["The five-year locoregional recurrence rate across all groups was 2.2%."],
       whatItMeans: "The study gives a recurrence estimate for a risk-based approach to planning radiation.",

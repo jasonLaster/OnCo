@@ -1,3 +1,5 @@
+import { organScreen } from "./patient-safety-organ";
+import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import type { ArgumentGraph } from "./argument";
 import {
   evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
@@ -333,6 +335,7 @@ export function isIntensiveRegimen(drugs: readonly string[]): boolean {
 export type SafetySeverity = "contraindicated" | "hold" | "warning";
 
 export type SafetyGateId =
+  | OrganGate
   | "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint"
   | "fitness-not-fit" | "fitness-less-fit" | "performance-status-3-4" | "performance-status-2"
   | "plasma-ctdna-negative" | "pdl1-assay"
@@ -375,7 +378,7 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | "priorCisplatinMgM2";
+  dimension: Dimension | "priorCisplatinMgM2" | "egfr" | "bilirubin";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
   drugs: string[];
@@ -423,6 +426,8 @@ type DrugGate = {
  * stated on the gate's dimension (each among its `when`). Without it, a gate assumes no cancer and the gravest value.
  */
 type GateSetting = {
+  /** A measured clearance that crossed this drug’s label limit. */
+  clearance?: number;
   cancer: string; parents?: ReadonlyMap<string, string>; values?: readonly string[];
   /** Groups of drugs of which the option gives one (intervention.ts `strategyAlternatives`): cabozantinib or vandetanib. */
   alternatives?: readonly (readonly string[])[];
@@ -543,6 +548,7 @@ const PACRITINIB_CYP3A4 = "the pacritinib label (Vonjo, section 4) says: \"VONJO
 const FITNESS_BASIS = "The trials behind these options enrolled people with good performance status; the model does not say whether this option's evidence covers a patient this unwell, and an intensive multi-agent regimen should not be started before a fitness review.";
 
 export const SAFETY_GATES: readonly DrugGate[] = [
+  ...organScreen.bandGates,
   {
     id: "checkpoint-ineligible", kind: "contraindication", dimension: "checkpointEligibility", when: ["ineligible"],
     match: hit(CHECKPOINT_INHIBITORS, "contraindicated"),
@@ -595,6 +601,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     id: "pemetrexed-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
     match: (drugs, setting) => {
       if (!drugs.includes("pemetrexed")) return undefined;
+      if (setting?.clearance !== undefined) return { drugs: ["pemetrexed"], severity: "hold", note: "the measured clearance is below the label’s minimum for treatment" };
       const severe = !setting?.values || setting.values.every(v => v === "crcl-under-30");
       return severe
         ? { drugs: ["pemetrexed"], severity: "hold", note: "a clearance below 30 mL/min is under the label's floor of 45 mL/min: not given until it is 45 or more" }
@@ -934,7 +941,7 @@ const PLASMA_BASIS = "A negative plasma ctDNA result does not exclude an actiona
 const PDL1_BASIS = "The PD-L1 assays (22C3, 28-8, SP142, SP263) and their scoring are not interchangeable at every cut-point, and this graph does not record which assay each trial validated. A result is read against a trial's cut-point only when it comes from that trial's assay or one shown concordant at it.";
 
 /** Every dimension a safety gate reads. */
-export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "specimenSource", "pdl1Assay", "resectability"])];
+export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "anc", "platelets", "specimenSource", "pdl1Assay", "resectability"])];
 
 /** Resectability values that rule out an operation: locally advanced here means unresectable (situation.ts). */
 const UNRESECTABLE: readonly string[] = ["locally-advanced", "metastatic"];
@@ -956,6 +963,8 @@ const FACT_WORDS: { readonly [D in Dimension]?: { name: string; values?: { reado
   baselineNeuropathy: { name: "peripheral neuropathy before treatment", values: { "none-or-grade-1": "none or grade 1", "grade-2-or-higher": "grade 2 or worse" } },
   priorIld: { name: "interstitial lung disease or pneumonitis", values: { none: "none", "history-of-ild": "a history of it" } },
   hepaticFunction: { name: "liver function" },
+  anc: { name: "absolute neutrophil count" },
+  platelets: { name: "platelet count" },
   varicesBleedingRisk: { name: "varices", values: { "screened-and-managed": "screened and managed", unscreened: "not yet screened", "untreated-high-risk-or-recent-bleed": "untreated at high risk, or a recent variceal bleed" } },
   dpydStatus: { name: "DPYD status" },
   ugt1a1Genotype: { name: "UGT1A1 genotype", values: { "not-homozygous-28": "not homozygous for UGT1A1*28", "homozygous-28": "homozygous for UGT1A1*28" } },
@@ -1076,6 +1085,8 @@ export function contraindicationAlertsFor(
   return model.options.flatMap(o => {
     const open = eligibility.get(o.id) !== "ineligible";
     const alerts = optionAlerts(model, o, patient, open, parents, context.atoms);
+    if (open && organScreen.hasInputs(patient, context.atoms))
+      alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, context.atoms, alerts));
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
@@ -1132,11 +1143,11 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
 function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>, atoms?: AtomicValues): SafetyAlert[] {
   const out: SafetyAlert[] = [];
-  // The 30–59 band straddles the bleomycin precaution. Use the exact measurement when available.
+  // Exact clearance resolves bands that straddle different drugs’ limits.
   const clearance = num(atoms, "creatinineClearanceMlMin");
   const measured = clearance !== undefined && clearance >= 0 ? clearance : undefined;
   const stated = SAFETY_DIMENSIONS.some(d => valuesOf(patient, d)?.length);
-  if (!stated && (measured === undefined || measured >= 50)) return out;
+  if (!stated && measured === undefined) return out;
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
@@ -1149,17 +1160,16 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   if (open && (drugs.length || backbones.length)) {
     const fired = new Set<string>();
     for (const gate of SAFETY_GATES) {
-      const exact = gate.id === "bleomycin-renal" ? measured : undefined;
-      if (exact !== undefined && exact >= 50) continue;
-      const values = exact === undefined ? valuesOf(patient, gate.dimension) : [exact < 30 ? "crcl-under-30" : "crcl-30-to-59"];
-      if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
+      const reading = measured === undefined ? undefined : organScreen.clearance(gate.id, measured);
+      const values = reading?.values ?? valuesOf(patient, gate.dimension);
+      if (!values?.length || (!reading && !allIn(values, gate.when)) || reads.has(gate.dimension)) continue;
       // A gate written for systemic treatment does not read a drug applied to the skin. The pregnancy gates read every
       // drug the option may give, its own and its trials' backbones alike, so that none goes unassessed (Wave 19B).
       const pregnancy = PREGNANCY_GATES.includes(gate.id);
       const read = pregnancy ? [...new Set([...drugs, ...backbones.flat()])]
         : gate.systemicOnly ? drugs.filter(d => !setting.topical?.includes(d)) : drugs;
-      const m = (read.length ? gate.match(read, { ...setting, values }) : undefined)
-        ?? (pregnancy ? undefined : backboneMatch(gate, o, gate.systemicOnly ? backbones.map(r => r.filter(d => !setting.topical?.includes(d))) : backbones, { ...setting, values }));
+      const m = (read.length ? gate.match(read, { ...setting, values, clearance: reading?.n }) : undefined)
+        ?? (pregnancy ? undefined : backboneMatch(gate, o, gate.systemicOnly ? backbones.map(r => r.filter(d => !setting.topical?.includes(d))) : backbones, { ...setting, values, clearance: reading?.n }));
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
@@ -1168,7 +1178,7 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       fired.add(key);
       const deferred = modelReads.has(gate.dimension);
       const severity: SafetySeverity = deferred ? "warning" : m.severity;
-      const fact = exact === undefined ? safetyFact(gate.dimension, values) : `creatinine clearance is ${exact} mL/min`;
+      const fact = reading ? `creatinine clearance is ${reading.n} mL/min` : safetyFact(gate.dimension, values);
       out.push({
         option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
         detail: `${o.label} gives ${m.drugs.join(", ")} and ${fact}`

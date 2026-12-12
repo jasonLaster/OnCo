@@ -81,6 +81,7 @@ import { ingestionBackfill, type SliceAddition } from "./ingestion-backfill-2026
 import { ingestionBackfillThoracic } from "./ingestion-backfill-thoracic-2026-12";
 import { ingestionBackfillWave8 } from "./ingestion-backfill-wave8-2026-12";
 import { wave24GiBackfill } from "./ingestion-backfill-wave24-gi-2026-12";
+import { wave25GiBackfill } from "./ingestion-backfill-wave25-gi-2026-12";
 import { giBackfill } from "./ingestion-backfill-gi-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
 import { wave10hBreastBackfill } from "./ingestion-backfill-wave10-breast-2026-12";
@@ -170,6 +171,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name],
     breastGynaeBackfill[name], giBackfill[name], ingestionBackfillThoracic[name], guMelHnsccBackfill[name], myeloidCnsSarcomaBackfill[name], hemeLymphoidBackfill[name],
     wave24TbgBackfill[name], wave24GiBackfill[name], wave24GmhBackfill[name], wave24HemeBackfill[name], wave24CsrBackfill[name],
+    wave25GiBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];
   const closure = surrogateClosureBackfill(name, claims, slice.defeaters);

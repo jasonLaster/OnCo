@@ -79,6 +79,7 @@ import uvealMelanoma from "./paper-results-uveal-melanoma-2026-12.json";
 import pcnsl from "./paper-results-pcnsl-2026-12.json";
 import adrenocorticalCarcinoma from "./paper-results-adrenocortical-carcinoma-2026-12.json";
 import wave24GiResults from "./paper-results-fulltext-wave24-gi-2026-12.json";
+import wave25GiResults from "./paper-results-fulltext-wave25-gi-2026-12.json";
 import fullTextGi from "./paper-results-fulltext-gi-2026-12.json";
 import thoracicFullText from "./paper-results-fulltext-thoracic-2026-12.json";
 import wave24GmhResults from "./paper-results-fulltext-wave24-gmh-2026-12.json";
@@ -99,6 +100,7 @@ import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
 const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal, amlMds, sclc, stageThree, ovarianRecurrent, indolentMantleLymphoma, wave13b, hodgkinLymphoma, thyroidTreatment, neuroendocrineTreatment, pleuralMesothelioma, allTreatment, gistTreatment, mpnTreatment, softTissueSarcoma, cutaneousSccMerkel, cmlTreatment, nasopharyngealCarcinoma, analScc, testicularGct, boneSarcoma, idhMutantGlioma, waldenstrom, uvealMelanoma, tCellLymphoma, adrenocorticalCarcinoma, pcnsl, kaposiSarcoma, thymicTumours,
   fulltextBreastGynae, fullTextGi, thoracicFullText, guMelHnsccResults, fullTextMyeloidCnsSarcoma, hemeLymphoidFullText,
   wave24TbgResults, wave24GiResults, wave24GmhResults, wave24HemeFullText, wave24Csr,
+  wave25GiResults,
 ];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {

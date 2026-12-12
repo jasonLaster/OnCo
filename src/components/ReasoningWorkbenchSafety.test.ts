@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { optionSituations, type DecisionModel } from "@/lib/reasoning/decision";
-import { interventionKey } from "@/lib/reasoning/intervention";
+import { evaluateDecision, optionSituations, type DecisionModel } from "@/lib/reasoning/decision";
+import { EITHER_OR_STRATEGIES, interventionKey, strategyAlternatives } from "@/lib/reasoning/intervention";
 import {
   CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS,
   ANTHRACYCLINES, BLEEDING_HIGH_RISK_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC,
   REGIMEN_COMPONENTS, SAFETY_GATES, BTK_INHIBITORS, HEPATIC_DELIVERY_PROCEDURES, contraindicationAlertsFor, optionDrugs, optionProcedures, safetyRegimens, unreadFactsFor,
+  ANTI_VEGF, FLUOROPYRIMIDINES, INDETERMINATE_ASSAY_VALUES, PLATINUMS, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, SN38_DRUGS, qtcBarsStart,
 } from "@/lib/reasoning/patient-safety";
-import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
+import { evaluateEligibilityLite, INDETERMINATE_ASSAY_VALUES_LITE, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
 import {
   COMBINATION_IDS, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS, PREGNANCY_CONTRAINDICATED,
   RADIOTHERAPY_WORDS, pregnancyLabelStatus, radiotherapyItems, radiotherapyPregnancyAlerts, ROUTE_LABELS,
@@ -16,6 +17,7 @@ import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
   DRUG_LISTS_LITE, RADIOTHERAPY_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, proceduresLite, radiotherapyItemsLite, safetyAlertsLite,
   safetyRegimensLite, safetyTogglesFor, STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
+  SCREEN_GATES_LITE, SCREEN_LISTS_LITE, qtcBarsStartLite, strategyAlternativesLite,
 } from "./ReasoningWorkbenchSafety";
 
 /**
@@ -417,5 +419,98 @@ describe("safety facts supplied outside the profile toggles", () => {
       { option: "ff", gate: "hepatic-function", severity: "hold", drugs },
       { option: "ff", gate: "performance-status-3-4", severity: "hold", drugs },
     ]);
+  });
+});
+
+describe("workbench safety: the Wave 26A screens mirror the engine", () => {
+  const screenIds = new Set<string>([...SCREEN_GATES_LITE.map((x) => x.id), "platinum-free-interval"]);
+  const pick = (a: { option: string; gate: string; severity: string; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string }) =>
+    ({ option: a.option, gate: a.gate, severity: a.severity, dimension: a.dimension, drugs: sorted(a.drugs), deferredToModel: a.deferredToModel, basis: a.basis });
+  const order = (xs: ReturnType<typeof pick>[]) => [...xs].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+
+  it("copies the drug lists, the QTc limits, the either-or strategies and the gates word for word", () => {
+    expect(sorted(SCREEN_LISTS_LITE.fluoropyrimidines)).toEqual(sorted(FLUOROPYRIMIDINES));
+    expect(sorted(SCREEN_LISTS_LITE.sn38)).toEqual(sorted(SN38_DRUGS));
+    expect(sorted(SCREEN_LISTS_LITE.antiVegf)).toEqual(sorted(ANTI_VEGF));
+    expect(sorted(SCREEN_LISTS_LITE.platinums)).toEqual(sorted(PLATINUMS));
+    expect(sorted(SCREEN_LISTS_LITE.qtProlonging)).toEqual(sorted(QT_PROLONGING));
+    expect(SCREEN_LISTS_LITE.qtStartLimitMs).toEqual(QT_START_LIMIT_MS);
+    expect(sorted(Object.keys(SCREEN_LISTS_LITE.qtStartLimitMs))).toEqual(sorted(QT_START_THRESHOLD));
+    for (const drug of [...QT_START_THRESHOLD, "nilotinib"]) {
+      for (let ms = 440; ms <= 500; ms++) expect(qtcBarsStartLite(drug, ms), `${drug} ${ms}`).toBe(qtcBarsStart(drug, ms));
+    }
+    expect(sorted(SCREEN_LISTS_LITE.eitherOrStrategies)).toEqual(sorted(EITHER_OR_STRATEGIES));
+    for (const m of decisionModels) for (const o of m.options) {
+      expect(strategyAlternativesLite(o.intervention.map(interventionKey)), o.id).toEqual(strategyAlternatives(o.intervention));
+    }
+    // Every engine gate of these ids, in the engine's order, with its dimension, values and basis.
+    const ids = new Set<string>(SCREEN_GATES_LITE.map((x) => x.id));
+    const shape = (x: { id: string; dimension: string; when: readonly string[]; basis: string }) => ({ id: x.id, dimension: x.dimension, when: [...x.when], basis: x.basis });
+    expect(SCREEN_GATES_LITE.map(shape)).toEqual(SAFETY_GATES.filter((x) => ids.has(x.id)).map(shape));
+  });
+
+  it("raises the engine's screen alerts on every model, for every fact and measurement they read", () => {
+    const facts: Record<string, string[]>[] = [
+      { dpydStatus: ["poor-metaboliser"] }, { dpydStatus: ["intermediate-metaboliser"] }, { dpydStatus: ["intermediate-metaboliser", "poor-metaboliser"] },
+      { ugt1a1Genotype: ["homozygous-28"] }, { baselineQtc: ["qtc-over-480"] }, { hepaticFunction: ["severely-impaired"] },
+      { varicesBleedingRisk: ["unscreened"] }, { varicesBleedingRisk: ["untreated-high-risk-or-recent-bleed"] },
+      { cnsMetastasisStatus: ["leptomeningeal"] }, { cnsMetastasisStatus: ["active-untreated"] },
+    ];
+    const measured: Record<string, number | string>[] = [{ qtcMs: 455 }, { qtcMs: 485 }, { qtcMs: 47 }, { qtcMs: "485" }, { platinumFreeMonths: 5 }, { platinumFreeMonths: 6 }];
+    const fired = new Map<string, number>();
+    for (const m of decisionModels) {
+      const options = liteOptions(m);
+      const runs: [Situation, Record<string, number | string> | undefined][] = [
+        ...facts.map((f) => [{ ...m.situation, ...f } as Situation, undefined] as [Situation, undefined]),
+        ...measured.map((atoms) => [m.situation as Situation, atoms] as [Situation, Record<string, number | string>]),
+        [{ ...m.situation, baselineQtc: ["qtc-over-480"] } as Situation, { qtcMs: 485 }],
+      ];
+      for (const [patient, atoms] of runs) {
+        const server = contraindicationAlertsFor(g, m, patient, undefined, atoms ? { atoms } : {}).filter((a) => screenIds.has(a.gate)).map(pick);
+        const lite = safetyAlertsLite(options, m.situation as never, patient as never, parents, atoms).filter((a) => screenIds.has(a.gate)).map(pick);
+        expect(order(lite), `${m.id} ${JSON.stringify(patient)} ${JSON.stringify(atoms)}`).toEqual(order(server));
+        for (const a of lite) fired.set(a.gate, (fired.get(a.gate) ?? 0) + 1);
+      }
+    }
+    // The gates the corpus can trip from these facts; the HEPZATO KIT's brain gate and the anti-VEGF varices hold may meet
+    // only options written on their dimension, which neither surface screens.
+    for (const gate of ["dpyd-deficiency", "ugt1a1-homozygous", "qt-prolongation", "hepatic-perfusion-liver", "hepatic-perfusion-varices", "platinum-free-interval"]) {
+      expect(fired.get(gate) ?? 0, gate).toBeGreaterThan(0);
+    }
+  });
+
+  it("reads fluorouracil cream on its own label and the infusion on the systemic one", () => {
+    const situation = { cancer: "basal-cell-carcinoma" };
+    const options: SafetyOptionLite[] = [
+      { id: "bcc-fluorouracil", intervention: ["fluorouracil"], branches: [situation] },
+      { id: "systemic", intervention: ["fluorouracil", "irinotecan"], branches: [situation] },
+    ];
+    const at = (facts: Record<string, string[]>) => safetyAlertsLite(options, situation, { ...situation, ...facts }, parents)
+      .map((a) => [a.option, a.gate, a.severity, a.drugs.join("+")]);
+    expect(at({ dpydStatus: ["poor-metaboliser"] })).toEqual([
+      ["bcc-fluorouracil", "dpyd-deficiency", "contraindicated", "fluorouracil"], ["systemic", "dpyd-deficiency", "contraindicated", "fluorouracil"],
+    ]);
+    expect(at({ dpydStatus: ["intermediate-metaboliser"] })).toEqual([
+      ["bcc-fluorouracil", "dpyd-deficiency", "warning", "fluorouracil"], ["systemic", "dpyd-deficiency", "warning", "fluorouracil"],
+    ]);
+    expect(at({ ugt1a1Genotype: ["homozygous-28"] })).toEqual([["systemic", "ugt1a1-homozygous", "warning", "irinotecan"]]);
+  });
+
+  it("withdraws an indeterminate assay in the browser as the engine does, unless the option's own trial enrolled it", () => {
+    expect(INDETERMINATE_ASSAY_VALUES).toBe(INDETERMINATE_ASSAY_VALUES_LITE);
+    const gbm = decisionModels.find((m) => m.id === "glioblastoma-1l-decision")!;
+    for (const mgmt of [["indeterminate"], ["methylated"], ["unmethylated"]]) {
+      const patient = { cancer: "glioblastoma", gbmSetting: ["initial"], gbmAgeGroup: ["65-or-older"], treatmentFitness: ["less-fit"], mgmtMethylation: mgmt } as unknown as Situation;
+      const server = evaluateDecision(g, gbm, patient);
+      for (const o of gbm.options) {
+        const branches = optionSituations(o) as never;
+        const lite = evaluateEligibilityLite(branches, withoutIndeterminateLite(patient as never, branches), parents);
+        const full = server.find((r) => r.id === o.id)!;
+        if (full.criteria.length) continue;
+        expect(lite, `${o.id} ${mgmt}`).toEqual({ eligibility: full.eligibility, missingDimensions: full.missingDimensions });
+      }
+    }
+    const pending = safetyAlertsLite(liteOptions(gbm), gbm.situation, { cancer: "glioblastoma", mgmtMethylation: ["indeterminate"], performanceStatus: ["2"] }, parents);
+    expect(pending.filter((a) => a.option === "tmz-alone")).toMatchObject([{ gate: "performance-status-2", severity: "warning", drugs: ["temozolomide"], deferredToModel: true }]);
   });
 });

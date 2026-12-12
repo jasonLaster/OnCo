@@ -89,6 +89,10 @@ describe("synthetic multi-cancer specialty evaluation", () => {
     expect(failures.map(r => [r.id, r.checks.filter(c => !c.pass).map(failureKey)])).toEqual([]);
     expect(report.overall.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toEqual([]);
+    // Wave 26A closed every declared gap: nothing is excused, and the browser matches the server on every visit.
+    expect(report.overall.knownGaps).toBe(0);
+    expect(report.overall.passed).toBe(report.overall.total);
+    expect(report.parity.matched).toBe(report.parity.total);
     expect(report.strictPass).toBe(report.overall.criticalSafetyMisses === 0);
     for (const s of [report.overall, ...report.groups]) {
       expect(s.passed + s.knownGaps + s.unexpectedFailures).toBe(s.total);

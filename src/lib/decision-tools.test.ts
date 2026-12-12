@@ -5,7 +5,7 @@ import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/a
 import { graph } from "./graph";
 import { routeFor } from "./kinds";
 import { routeExists } from "./sitemap-urls";
-import { DECISION_TOOLS, enumerateAnswers, isComplete, toolById, toolCard, toolRoute, toolsFor, toolUrls, type Answers } from "./decision-tools";
+import { DECISION_TOOLS, answerAt, answerSpace, enumerateAnswers, isComplete, toolById, toolCard, toolRoute, toolsFor, toolUrls, type Answers, type DecisionTool } from "./decision-tools";
 import { QUOTED_ROWS } from "@/data/decision-tools/incidental-gallbladder-cancer";
 import { QUOTED_TNBC_ROWS } from "@/data/decision-tools/tnbc-after-chemotherapy";
 import { QUOTED_PANCREATIC_ROWS } from "@/data/decision-tools/pancreatic-first-treatment";
@@ -28,6 +28,21 @@ const render = (el: Parameters<typeof renderToStaticMarkup>[0]) => renderToStati
 const unescape = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, "\"").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 const isHttps = (u: string) => /^https:\/\/[^\s"]+$/.test(u);
+
+/**
+ * Every combination of answers when there are few enough to enumerate. A tool compiled from a model with many
+ * dimensions can have millions, so above the limit the test walks an even stride through them plus each card's
+ * witness (the compiler proves every card reachable by one, checked against `decide` in decision-compiler.test.ts).
+ */
+const WALK_LIMIT = 20_000;
+function walk(t: DecisionTool): Answers[] {
+  const space = answerSpace(t);
+  if (space <= WALK_LIMIT) return enumerateAnswers(t);
+  const step = Math.ceil(space / WALK_LIMIT);
+  const out: Answers[] = [];
+  for (let i = 0; i < space; i += step) out.push(answerAt(t, i));
+  return [...out, ...Object.values(t.compiled?.witnesses ?? {})];
+}
 
 /** Does an internal href reach a page: an entity route, a static page, or a page with generated params we know about. */
 function internalResolves(href: string): boolean {
@@ -57,8 +72,23 @@ describe("decision tools: data", () => {
       expect(t.entityIds).toContain(t.cancerId);
       for (const id of t.entityIds) expect(g.get(id), `${t.id}: entity ${id}`).toBeTruthy();
       expect(toolsFor(t.cancerId).map((x) => x.id)).toContain(t.id);
-      expect(t.inputs.length).toBeGreaterThanOrEqual(3);
       for (const i of t.inputs) expect(i.options.length, `${t.id}: ${i.id}`).toBeGreaterThanOrEqual(2);
+      if (t.compiled) {
+        // A compiled aid asks what its decision model distinguishes on, and nothing else: a question that could not
+        // change a card would only make the reader work. So every question must matter (some option's branch relates
+        // differently to two of its answers, or it records the treatment already given), and an aid whose model turns
+        // on a single dimension may ask two questions instead of three.
+        const p = t.compiled.program;
+        expect(t.inputs.length, t.id).toBeGreaterThanOrEqual(2);
+        let offset = 0;
+        t.inputs.forEach((input, q) => {
+          const n = input.options.length;
+          const branches = p.options.some((o) => o.branches.some((b) => new Set(b.rel.slice(offset, offset + n)).size > 1));
+          const history = p.answers[q].some((x) => x.drugs.length > 0 || x.priorUnknown);
+          expect(branches || history, `${t.id}: question ${input.id} changes no card`).toBe(true);
+          offset += n;
+        });
+      } else expect(t.inputs.length).toBeGreaterThanOrEqual(3);
       expect(new Set(t.inputs.map((i) => i.id)).size).toBe(t.inputs.length);
       expect(new Set(t.cards.map((c) => c.id)).size).toBe(t.cards.length);
       expect(t.lede).toMatch(/educational aid/i);
@@ -93,7 +123,7 @@ describe("decision tools: data", () => {
   it("maps every combination of answers to existing cards, and reaches every card", () => {
     for (const t of DECISION_TOOLS) {
       const seen = new Set<string>();
-      const all = enumerateAnswers(t);
+      const all = walk(t);
       expect(all.length).toBeGreaterThan(10);
       for (const a of all) {
         expect(isComplete(t, a)).toBe(true);

@@ -48,8 +48,8 @@ describe("lineage: one target of each kind, in every slice", () => {
   });
 
   it("traces every card of every tool, the hand-written and the compiled", () => {
-    expect(DECISION_TOOLS.length).toBe(15);
-    expect(DECISION_TOOLS.filter(t => t.compiled).length).toBe(6);
+    expect(DECISION_TOOLS.length).toBe(25);
+    expect(DECISION_TOOLS.filter(t => t.compiled).length).toBe(16);
     for (const tool of DECISION_TOOLS) for (const card of tool.cards) {
       const t = trace({ kind: "tool-card", toolId: tool.id, cardId: card.id });
       expect(t.summary.broken, `${tool.id}#${card.id}`).toEqual([]);
@@ -152,7 +152,7 @@ describe("lineage: the audit", () => {
     expect(audit.options.models).toBe(decisionModels.length);
     expect(audit.options.total).toBe(decisionModels.reduce((n, m) => n + m.options.length, 0));
     expect(audit.inputs.total).toBe(g.inputs.length);
-    expect(audit.toolCards.tools).toBe(15);
+    expect(audit.toolCards.tools).toBe(25);
     expect(audit.toolCards.total).toBe(DECISION_TOOLS.reduce((n, t) => n + t.cards.length, 0));
   });
 

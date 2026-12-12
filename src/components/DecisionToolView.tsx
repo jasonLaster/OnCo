@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { decideClient, isComplete, TONE_CLASS, TONE_ICON, TONE_LABEL, type Answers, type CardEvidenceMeta, type CardStatus, type ClientTool, type ToolCard, type ToolQuote } from "@/lib/decision-tool-core";
+import { decideClient, incomparableShown, isComplete, TONE_CLASS, TONE_ICON, TONE_LABEL, type Answers, type CardEvidenceMeta, type CardStatus, type ClientTool, type ToolCard, type ToolQuote } from "@/lib/decision-tool-core";
 import { CardEvidenceProvenance } from "./CardEvidenceProvenance";
 import { ToolGlyph } from "./ToolGlyph";
 
@@ -44,6 +44,7 @@ export function DecisionToolView({ tool, evidence }: { tool: ClientTool; evidenc
 
   const complete = isComplete(tool, answers);
   const decided = useMemo(() => (complete ? decideClient(tool, answers) : []), [tool, answers, complete]);
+  const uncompared = useMemo(() => incomparableShown(tool, decided), [tool, decided]);
   const answered = tool.inputs.filter((i) => answers[i.id]).length;
   const questions = [...new Set([...decided.flatMap((d) => d.card.questions ?? []), ...tool.questions])];
   const compiled = Boolean(tool.compiled);
@@ -97,6 +98,7 @@ export function DecisionToolView({ tool, evidence }: { tool: ClientTool; evidenc
               <span className="text-muted">Your answers:</span>
               {tool.inputs.map((i) => { const o = i.options.find((x) => x.value === answers[i.id]); return o ? <span key={i.id} className="chip bg-foreground/5 inline-flex items-center gap-1"><ToolGlyph name={i.icon} className="h-3 w-3" />{o.label}</span> : null; })}
             </div>
+            {uncompared.length > 0 && <IncomparableNotice pairs={uncompared} />}
             {decided.map(({ card, status }, i) => <ResultCard key={card.id} card={card} headline={!compiled && i === 0} status={status} evidence={evidence?.[card.id]} />)}
             {questions.length > 0 && (
               <div className="card p-4">
@@ -109,6 +111,24 @@ export function DecisionToolView({ tool, evidence }: { tool: ClientTool; evidenc
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Shown above the cards when two or more options that apply have never been compared with each other directly: no
+ * claim in the argument graph compares them head to head, so their results come from separate trials and the order
+ * of the cards is not a ranking. A long list folds so it does not push the cards off a phone screen.
+ */
+function IncomparableNotice({ pairs }: { pairs: [ToolCard, ToolCard][] }) {
+  const items = pairs.map(([a, b]) => <li key={`${a.id}|${b.id}`}>{a.title} <span className="text-muted">and</span> {b.title}</li>);
+  return (
+    <div className="card p-4 border border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20 text-sm" data-incomparable-notice={pairs.length}>
+      <div className="kicker mb-1 inline-flex items-center gap-1.5"><ToolGlyph name="info" className="h-3.5 w-3.5" />Not compared head to head</div>
+      <p className="leading-relaxed">{pairs.length === 1 ? "These two options apply" : "Some of the options that apply"}, but no randomized trial in OnCo&rsquo;s argument graph has compared {pairs.length === 1 ? "them" : "them in these pairs"} directly. Their results come from separate trials, so the order of the cards below is not a ranking. Ask your team how they would choose between them.</p>
+      {pairs.length <= 3
+        ? <ul className="mt-2 list-disc ps-5 space-y-0.5">{items}</ul>
+        : <details className="mt-2"><summary className="cursor-pointer underline">{pairs.length} pairs never compared directly</summary><ul className="mt-1 list-disc ps-5 space-y-0.5">{items}</ul></details>}
     </div>
   );
 }

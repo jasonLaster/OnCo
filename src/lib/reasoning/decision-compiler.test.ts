@@ -1,12 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type DecisionTool } from "@/lib/decision-tools";
+import { CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, answerAt, answerSpace, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { allowedNumbers, statementNumbers } from "./argument";
 import { evaluateDecision, optionSituations } from "./decision";
-import { GAP_CARD_ID, buildCardEvidenceMeta, distinguishingDimensions, priorDrugsFor, priorsMet, situationFor } from "./decision-compiler";
-import { gradeClaim, validatePlan } from "./reasoner";
+import {
+  EXHAUSTIVE_LIMIT, GAP_CARD_ID, buildCardEvidenceMeta, compileDecisionModelToTool, distinguishingDimensions, incomparablePairs, lineageHref, priorDrugsFor, priorsMet,
+  situationFor, type CompileConfig, type CompiledQuestion,
+} from "./decision-compiler";
+import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
+import { DIMENSIONS } from "./situation";
 
 /**
  * The decision compiler (decision-compiler.ts) is held to three promises.
@@ -26,6 +30,21 @@ const modelOf = (t: DecisionTool) => decisionModels.find((m) => m.id === t.compi
 const metaFor = (t: DecisionTool) => buildCardEvidenceMeta(g, t.id, t.cards.map((c) => c.id), modelOf(t));
 const pmids = new Set([...g.results.values()].map((r) => r.pmid));
 const tierRank = (t: string) => ["high", "moderate", "low", "very-low", "untested"].indexOf(t);
+
+/**
+ * The answers a test walks for a tool: every combination when there are few enough to enumerate, and otherwise an even
+ * stride through them plus each card's witness, so a tool compiled from a model with many dimensions is still checked
+ * on every card without building millions of combinations.
+ */
+const SAMPLE = 4_000;
+function answersOf(t: DecisionTool): Answers[] {
+  const space = answerSpace(t);
+  if (space <= EXHAUSTIVE_LIMIT) return enumerateAnswers(t);
+  const step = Math.max(1, Math.floor(space / SAMPLE));
+  const out: Answers[] = [];
+  for (let i = 0; i < space; i += step) out.push(answerAt(t, i));
+  return [...out, ...Object.values(t.compiled?.witnesses ?? {})];
+}
 
 describe("decision compiler: card evidence", () => {
   it("covers every card of all nine hand-written aids with no dangling claim, paper, defeater or trial", () => {
@@ -80,12 +99,14 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers six compiled aids beside the nine hand-written ones, each at its own route", () => {
-    expect(COMPILED_MODEL_IDS.sort()).toEqual([
-      "hr-positive-cdk46-adjuvant-decision", "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision",
-      "metastatic-tnbc-sequencing-decision", "ovarian-maintenance-decision", "rectal-neoadjuvant-decision",
+  it("registers sixteen compiled aids beside the nine hand-written ones, each at its own route", () => {
+    expect([...COMPILED_MODEL_IDS].sort()).toEqual([
+      "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision", "dlbcl-treatment-decision",
+      "hr-positive-cdk46-adjuvant-decision", "mastectomy-type-decision", "melanoma-io-decision", "metastatic-hrpos-sequencing-decision",
+      "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "myeloma-treatment-decision",
+      "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(15);
+    expect(DECISION_TOOLS).toHaveLength(25);
     for (const id of COMPILED_MODEL_IDS) {
       const t = toolById(id)!;
       expect(t.compiled?.model).toBe(id);
@@ -152,7 +173,7 @@ describe("decision compiler: compiled aids", () => {
       const model = modelOf(t)!;
       const config = compiledToolConfig(t.id)!;
       const reached = new Set<string>();
-      for (const a of enumerateAnswers(t)) {
+      for (const a of answersOf(t)) {
         const ids = t.decide(a);
         const status = t.compiled!.status(a);
         expect(ids.length, `${t.id}: ${JSON.stringify(a)}`).toBeGreaterThan(0);
@@ -185,7 +206,7 @@ describe("decision compiler: compiled aids", () => {
     for (const t of COMPILED_DECISION_TOOLS) {
       const model = modelOf(t)!;
       const config = compiledToolConfig(t.id)!;
-      for (const a of enumerateAnswers(t).filter((_, i) => i % 7 === 0)) {
+      for (const a of answersOf(t).filter((_, i) => i % 7 === 0)) {
         const status = t.compiled!.status(a);
         const patient = situationFor(model, config.questions, a);
         const prior = priorDrugsFor(config.questions, a);
@@ -199,6 +220,115 @@ describe("decision compiler: compiled aids", () => {
   }, 120_000);
 });
 
+describe("decision compiler v2: large answer spaces, incomparable pairs, the narrowed cancer, lineage", () => {
+  it("proves every card reachable by a witness that decide confirms, and agrees with enumeration on the gap card", () => {
+    for (const t of COMPILED_DECISION_TOOLS) {
+      const c = t.compiled!;
+      expect(c.space, t.id).toBe(answerSpace(t));
+      expect(Object.keys(c.witnesses).sort(), t.id).toEqual(t.cards.map((x) => x.id).sort());
+      for (const [card, a] of Object.entries(c.witnesses)) {
+        expect(t.inputs.every((i) => i.options.some((o) => o.value === a[i.id])), `${t.id}#${card}`).toBe(true);
+        if (card === GAP_CARD_ID) expect(t.decide(a), t.id).toEqual([GAP_CARD_ID]);
+        else expect(t.decide(a), `${t.id}#${card}`).toContain(card);
+      }
+      // Below the limit the compiler enumerates; the gap card is there exactly when some combination reaches it.
+      if (c.space <= EXHAUSTIVE_LIMIT) expect(Boolean(c.gapCard), t.id).toBe(enumerateAnswers(t).some((a) => t.decide(a)[0] === GAP_CARD_ID));
+    }
+  }, 120_000);
+
+  it("compiles a model asked one dimension at a time, beyond what can be enumerated, by search alone", () => {
+    // Every distinguishing dimension of the radiotherapy model as its own question, each value an answer, plus "not
+    // known": millions of combinations. The compile must still prove each card reachable, and the browser's program
+    // must still agree with decide, checked on a stride and on the witnesses.
+    const model = decisionModels.find((m) => m.id === "breast-radiotherapy-decision")!;
+    const dims = distinguishingDimensions(model);
+    expect(dims.length).toBeGreaterThanOrEqual(6);
+    const questions: CompiledQuestion[] = dims.map((d) => ({
+      id: d, label: `Dimension ${d}`, icon: "question",
+      options: [...(DIMENSIONS[d] as readonly string[]).map((v) => ({ value: v, label: v, set: { [d]: [v] } })), { value: "unknown", label: "Not known" }],
+    }));
+    const config: CompileConfig = { ...compiledToolConfig("breast-radiotherapy-decision")!, questions, unasked: [] };
+    const started = Date.now();
+    const t = compileDecisionModelToTool(g, model, config);
+    expect(Date.now() - started).toBeLessThan(30_000);
+    const space = answerSpace(t);
+    expect(space).toBeGreaterThan(1_000_000);
+    expect(() => enumerateAnswers(t)).toThrow(/sample them with answerAt/);
+    expect(Object.keys(t.compiled!.witnesses).sort()).toEqual(t.cards.map((c) => c.id).sort());
+    for (const [card, a] of Object.entries(t.compiled!.witnesses)) expect(t.decide(a), card).toEqual(card === GAP_CARD_ID ? [GAP_CARD_ID] : expect.arrayContaining([card]));
+    const ct = clientTool(t);
+    for (const a of answersOf(t)) {
+      const status = t.compiled!.status(a);
+      expect(decideClient(ct, a).map((d) => [d.card.id, d.status.eligibility, d.status.dependsOn]), JSON.stringify(a))
+        .toEqual(t.decide(a).map((id) => [id, status[id].eligibility, status[id].dependsOn]));
+    }
+  }, 120_000);
+
+  it("refuses a question that leaves an option unreachable, or narrows the cancer outside the model", () => {
+    const model = decisionModels.find((m) => m.id === "melanoma-io-decision")!;
+    const base = compiledToolConfig("melanoma-io-decision")!;
+    const noFirstLine: CompileConfig = { ...base, questions: base.questions.map((q) => (q.id === "line" ? { ...q, options: q.options.filter((o) => o.value === "later") .concat([{ value: "x", label: "Later again", set: { phase: ["metastatic-later-line"] } }]) } : q)) };
+    expect(() => compileDecisionModelToTool(g, model, noFirstLine)).toThrow(/no combination of answers shows option/);
+    const wrongCancer: CompileConfig = { ...base, questions: base.questions.map((q, i) => (i === 0 ? { ...q, options: q.options.map((o, k) => (k === 0 ? { ...o, cancer: "rcc" } : o)) } : q)) };
+    expect(() => compileDecisionModelToTool(g, model, wrongCancer)).toThrow(/not melanoma or a cancer within it/);
+  });
+
+  it("narrows the cancer by an answer: bladder options show only for muscle-invasive bladder cancer", () => {
+    const t = toolById("urothelial-treatment-decision")!;
+    const model = modelOf(t)!;
+    const config = compiledToolConfig(t.id)!;
+    const mibc = new Set(model.options.filter((o) => optionSituations(o).every((b) => b.cancer === "muscle-invasive-bladder-cancer")).map((o) => o.id));
+    expect(mibc.size).toBeGreaterThan(0);
+    for (const a of enumerateAnswers(t)) {
+      const cancer = situationFor(model, config.questions, a).cancer;
+      for (const id of t.decide(a)) if (mibc.has(id)) expect(cancer, `${id} ${JSON.stringify(a)}`).toBe("muscle-invasive-bladder-cancer");
+    }
+  }, 120_000);
+
+  it("lists as incomparable only alternatives that no claim compares head to head, for any answers", () => {
+    let pairs = 0;
+    for (const t of COMPILED_DECISION_TOOLS) {
+      const model = modelOf(t)!;
+      const config = compiledToolConfig(t.id)!;
+      const listed = t.compiled!.incomparable;
+      expect(listed).toEqual(incomparablePairs(g, model));
+      pairs += listed.length;
+      const ids = new Set(model.options.map((o) => o.id));
+      for (const [a, b] of listed) { expect(ids.has(a) && ids.has(b) && a !== b, `${t.id}: ${a} ${b}`).toBe(true); }
+      // Narrower readers never gain a head-to-head claim for a listed pair: check on each witness.
+      for (const a of Object.values(t.compiled!.witnesses)) {
+        const h2h = compareOptions(g, model, situationFor(model, config.questions, a)).pairs.filter((p) => p.relation === "head-to-head");
+        for (const [x, y] of listed) expect(h2h.some((p) => (p.a === x && p.b === y) || (p.a === y && p.b === x)), `${t.id}: ${x} vs ${y}`).toBe(false);
+      }
+      // The view names a pair only when both cards apply, in the order the cards are shown.
+      const ct = clientTool(t);
+      expect(ct.compiled!.incomparable).toEqual(listed);
+      for (const a of answersOf(t).filter((_, i) => i % 11 === 0)) {
+        const decided = decideClient(ct, a);
+        const applying = decided.filter((d) => d.status.eligibility === "applies").map((d) => d.card.id);
+        for (const [x, y] of incomparableShown(ct, decided)) {
+          expect(applying.indexOf(x.id)).toBeLessThan(applying.indexOf(y.id));
+          expect(listed.some(([p, q]) => (p === x.id && q === y.id) || (p === y.id && q === x.id))).toBe(true);
+        }
+      }
+    }
+    expect(pairs).toBeGreaterThan(50);
+    for (const t of CLASSIC_DECISION_TOOLS) expect(clientTool(t).compiled).toBeUndefined();
+  }, 120_000);
+
+  it("links every traced card of a compiled aid to its decision model in the argument graph explorer", () => {
+    for (const t of COMPILED_DECISION_TOOLS) {
+      const meta = metaFor(t);
+      for (const m of Object.values(meta)) {
+        if (m.claims.length) expect(m.lineage, `${t.id}#${m.card}`).toBe(`/reasoning/?decision=${t.compiled!.model}`);
+        else expect(m.lineage).toBeUndefined();
+      }
+    }
+    expect(lineageHref("rcc-treatment-decision")).toBe("/reasoning/?decision=rcc-treatment-decision");
+    for (const t of CLASSIC_DECISION_TOOLS) for (const m of Object.values(metaFor(t))) expect(m.lineage).toBeUndefined();
+  });
+});
+
 describe("decision compiler: what reaches the browser", () => {
   it("sends each aid as JSON whose program or table gives the same cards as decide, on every combination", () => {
     for (const t of DECISION_TOOLS) {
@@ -206,7 +336,7 @@ describe("decision compiler: what reaches the browser", () => {
       expect(JSON.parse(JSON.stringify(ct)), t.id).toEqual(ct);
       expect(ct.logic.kind).toBe(t.compiled ? "program" : "table");
       expect(JSON.stringify(ct.logic).length, `${t.id}: decision logic`).toBeLessThan(8 * 1024);
-      for (const a of enumerateAnswers(t)) {
+      for (const a of t.compiled ? answersOf(t) : enumerateAnswers(t)) {
         const status = t.compiled?.status(a);
         const server = t.decide(a).map((id) => [id, status?.[id]?.eligibility ?? "applies", status?.[id]?.dependsOn ?? []]);
         const browser = decideClient(ct, a).map((d) => [d.card.id, d.status.eligibility, d.status.dependsOn]);

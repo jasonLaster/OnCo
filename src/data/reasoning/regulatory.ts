@@ -75,7 +75,7 @@ const NG101_CLAIMS = [
   "bsurg-scan", "bsurg-schedule", "bsurg-share", "bsurg-stage", "bsurg-timing", "bsurg-trade", "bsurg-whole",
 ];
 const NG101_CARDS = [
-  "breast-surgery-choice#ask-your-team", "breast-surgery-choice#axilla-clearance",
+  "breast-radiotherapy-decision#implant-15f", "breast-radiotherapy-decision#omit-rt", "breast-surgery-choice#ask-your-team", "breast-surgery-choice#axilla-clearance",
   "breast-surgery-choice#axilla-sentinel", "breast-surgery-choice#axilla-unknown", "breast-surgery-choice#bcs-first",
   "breast-surgery-choice#lymphoedema-whatever-you-choose", "breast-surgery-choice#margins-and-second-operation",
   "breast-surgery-choice#previous-radiotherapy", "breast-surgery-choice#radiotherapy-after-bcs",

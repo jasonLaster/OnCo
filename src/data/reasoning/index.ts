@@ -34,6 +34,7 @@ import { dlbclTreatment } from "./dlbcl-treatment";
 import { urothelialTreatment } from "./urothelial-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
 import { ingestionBackfill } from "./ingestion-backfill-2026-12";
+import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,
@@ -76,14 +77,14 @@ const rawSlices = [
  * own files so that a backfill never rewrites a slice's hand-built claims.
  */
 function extend<S extends { claims: readonly unknown[]; defeaters: readonly unknown[]; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
-  const add = ingestionBackfill[name];
-  if (!add) return slice;
+  const adds = [ingestionBackfill[name], ingestionBackfillWave9HemeGynae[name]].filter((a): a is NonNullable<typeof a> => !!a);
+  if (!adds.length) return slice;
   return {
     ...slice,
-    claims: [...slice.claims, ...add.claims],
-    defeaters: [...slice.defeaters, ...add.defeaters],
-    bindings: [...slice.bindings, ...add.bindings],
-    cohorts: [...slice.cohorts, ...add.cohorts],
+    claims: [...slice.claims, ...adds.flatMap(a => a.claims)],
+    defeaters: [...slice.defeaters, ...adds.flatMap(a => a.defeaters)],
+    bindings: [...slice.bindings, ...adds.flatMap(a => a.bindings)],
+    cohorts: [...slice.cohorts, ...adds.flatMap(a => a.cohorts)],
   };
 }
 

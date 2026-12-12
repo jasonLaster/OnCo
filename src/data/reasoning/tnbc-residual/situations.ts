@@ -29,3 +29,11 @@ export const STAGE_II_III_TNBC: Situation = { cancer: "breast-cancer", receptorS
 export const RESIDUAL_WITHOUT_IO: Situation = { ...RESIDUAL_AFTER_IO, neoadjuvantImmunotherapy: ["not-given"] };
 export const RESIDUAL_WITHOUT_IO_BRCA: Situation = { ...RESIDUAL_WITHOUT_IO, germlineBrca: ["pathogenic-variant"] };
 export const METASTATIC_TNBC: Situation = { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["metastatic-first-line", "metastatic-later-line"] };
+
+/** People with a complete response (RCB-0) at surgery after neoadjuvant chemotherapy with pembrolizumab. */
+export const PCR_AFTER_IO: Situation = { ...RESIDUAL_AFTER_IO, pathologicResponse: ["pcr"] };
+export const PCR_AFTER_IO_BRCA: Situation = { ...PCR_AFTER_IO, germlineBrca: ["pathogenic-variant"] };
+/** Triple-negative disease treated before surgery, whatever the stage and whatever the response: the group the neoadjuvant trials randomized. */
+export const NEOADJUVANT_TNBC: Situation = { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["neoadjuvant"] };
+/** Early triple-negative disease given capecitabine after surgery or after neoadjuvant chemotherapy, before neoadjuvant immunotherapy was standard. */
+export const EARLY_TNBC_CAPECITABINE_ERA: Situation = { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["adjuvant-after-primary-surgery", "post-neoadjuvant"], neoadjuvantImmunotherapy: ["not-given"] };

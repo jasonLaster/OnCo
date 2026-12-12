@@ -65,7 +65,7 @@ export function Block({ title, children, aside, id }: { title?: string; children
   return (
     <section id={id} className={`mt-8 first:mt-0 ${id ? "scroll-mt-28" : ""}`}>
       {/* The title never shrinks: a long aside (a list of sources) used to take the row and leave the title one word wide. The row wraps instead, so an aside that does not fit beside the title goes under it. */}
-      {title && <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3"><h2 className="block-title"><TL text={title} /></h2>{aside}</div>}
+      {title && <div className="blk-h"><h2 className="block-title"><TL text={title} /></h2>{aside}</div>}
       {children}
     </section>
   );

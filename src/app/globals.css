@@ -330,11 +330,27 @@
      section's markup budget is in src/lib/reasoning/entity-views.test.ts. */
   .rs-c { @apply bg-foreground/5 text-xs; }
   .rs-dot { @apply h-2 w-2 rounded-full; }
+  .rs-leg { @apply flex items-center gap-1.5; }
+  .rs-leg > span { @apply tabular-nums text-muted; }
   .rs-sum { @apply cursor-pointer p-3 text-[13px] leading-snug; }
   .rs-body { @apply space-y-2 border-t border-border p-3 text-xs text-muted; }
   .rs-ul { @apply list-disc space-y-1 ps-5; }
   .rs-n { @apply tabular-nums font-normal; }
   .rs-more { @apply cursor-pointer text-xs text-muted; }
+
+  /* Furniture a cancer hub repeats on every row, one short class each for the reason .rs-* and .yr-* exist: the
+     utilities were a measured share of /cancers/breast-cancer/ against its ceiling in src/data/page-weight.json.
+     Each holds exactly the utilities it replaced, and follows .card and .chip in this layer so it wins over them as
+     the utilities did. .gl* is the guideline chip row (GuidelineChip.tsx), .soc-a a standard-of-care approach line
+     (CancerRecord.tsx), .blk-h a block's title row (record-blocks.tsx), .pr-* a protocol card (ProtocolDetail.tsx). */
+  .gl { @apply flex flex-wrap gap-1.5 items-center max-w-full min-w-0; }
+  .gl-a { @apply hover:opacity-90; }
+  .gl-c { @apply bg-foreground/5 text-muted max-w-full; }
+  .soc-a { @apply text-[15px] text-foreground/85 mt-1; }
+  .blk-h { @apply flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3; }
+  .pr-c { @apply block h-full p-3 hover:shadow-md transition; }
+  .pr-i { @apply h-4 w-4 mt-0.5 shrink-0 text-accent; }
+  .pr-t { @apply block text-sm text-muted mt-1 line-clamp-2; }
 
   /* Header controls share one 40px height and one look. */
   .ctl {

@@ -202,9 +202,9 @@ export function ProtocolList({ members }: { members: ProtocolMember[] }) {
           <ul className="grid gap-3 sm:grid-cols-2">
             {named.filter((m) => m.protocol.domain === d).map(({ protocol: p }) => (
               <li key={p.id} className="min-w-0">
-                <Link href={routeFor(p)} className="card block h-full p-3 hover:shadow-md transition">
-                  <span className="flex items-start gap-2"><KindIcon kind="protocol" className="h-4 w-4 mt-0.5 shrink-0 text-accent" /><span className="font-medium leading-snug">{p.name}</span></span>
-                  <span className="block text-sm text-muted mt-1 line-clamp-2">{p.tldr}</span>
+                <Link href={routeFor(p)} className="card pr-c">
+                  <span className="flex items-start gap-2"><KindIcon kind="protocol" className="pr-i" /><span className="font-medium leading-snug">{p.name}</span></span>
+                  <span className="pr-t">{p.tldr}</span>
                 </Link>
               </li>
             ))}

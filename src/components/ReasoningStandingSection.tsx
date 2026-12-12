@@ -43,10 +43,18 @@ export function hasReasoningStanding(e: Entity): boolean {
   return e.kind === "trial" ? !!trialReasoningView(e.id) : e.kind === "drug" ? !!drugReasoningView(e.id) : e.kind === "cancer" ? !!cancerReasoningView(e.id) : false;
 }
 
-export function ReasoningStandingSection({ e }: { e: Entity }) {
+/**
+ * How much of the section a page prints. "full" is the whole section. "summary" is for a cancer hub whose Trials and
+ * papers section has its own page (/cancers/<id>/evidence/): the hub keeps the heading, the certainty bar, a plain list
+ * of the decisions modelled with their aids, the caveat and the proof trace, and links to the whole section on that
+ * page, which renders it in full. Only cancer sections have a summary; a trial or medicine section is always whole.
+ */
+export type StandingMode = "summary" | "full";
+
+export function ReasoningStandingSection({ e, mode = "full" }: { e: Entity; mode?: StandingMode }) {
   if (e.kind === "trial") { const v = trialReasoningView(e.id); return v ? <TrialStanding v={v} name={e.name} /> : null; }
   if (e.kind === "drug") { const v = drugReasoningView(e.id); return v ? <DrugStanding v={v} name={e.name} /> : null; }
-  if (e.kind === "cancer") { const v = cancerReasoningView(e.id); return v ? <CancerStanding v={v} name={e.name} /> : null; }
+  if (e.kind === "cancer") { const v = cancerReasoningView(e.id); return v ? (mode === "summary" ? <CancerSummary v={v} name={e.name} /> : <CancerStanding v={v} name={e.name} />) : null; }
   return null;
 }
 
@@ -65,15 +73,18 @@ const claimTrace = (claimId: string) => {
   return slice ? `/reasoning/?claim=${encodeURIComponent(claimId)}&slice=${encodeURIComponent(slice)}` : undefined;
 };
 
-/** The foot of the section: claim count, graph hash, and the verified proof of the first claim shown. Server-rendered, a few hundred bytes. */
-function ProofTrace({ claims, first }: { claims: number; first?: string }) {
+/**
+ * The foot of the section: claim count, graph hash, and the verified proof of the first claim shown. Server-rendered, a
+ * few hundred bytes. `where` says where that claim is printed: above it, or on the page the summary links to.
+ */
+function ProofTrace({ claims, first, where = "above" }: { claims: number; first?: string; where?: string }) {
   const sha = graphSha256();
   const handle = first ? claimProofHandle(first) : null;
   const p = handle && { verified: handle.verified, bundle: handle.href, trace: claimTrace(first!) };
   return (
     <p className="mt-3 max-w-3xl text-xs text-muted" data-proof-trace={p ? (p.verified ? "verified" : "failed") : "none"}>
-      <span className="font-medium text-foreground">{p?.verified ? "Verified proof trace" : "Proof trace"}</span>: {claims} {claims === 1 ? "claim" : "claims"} from argument graph <code>{sha.slice(0, 12)}</code>.{" "}
-      {p ? <>The SHA-256 proof of the first claim above {p.verified ? "verifies against it" : "does not verify against it"}.{p.trace ? <> <Link className="underline" href={p.trace}>Follow it to its sources</Link> or <a className="underline" href={p.bundle}>read the proof</a>.</> : <> <a className="underline" href={p.bundle}>Read the proof</a>.</>}</>
+      <span className="font-medium text-foreground">{p?.verified ? "Verified proof trace" : "Proof trace"}</span>{`: ${claims} ${claims === 1 ? "claim" : "claims"} from argument graph `}<code>{sha.slice(0, 12)}</code>{". "}
+      {p ? <>{`The SHA-256 proof of the first claim ${where} ${p.verified ? "verifies against it" : "does not verify against it"}.`}{p.trace ? <> <Link className="underline" href={p.trace}>Follow it to its sources</Link> or <a className="underline" href={p.bundle}>read the proof</a>.</> : <> <a className="underline" href={p.bundle}>Read the proof</a>.</>}</>
         : <>Every claim&rsquo;s proof is in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</>}
     </p>
   );
@@ -322,19 +333,52 @@ function TierBar({ v }: { v: CancerReasoningView }) {
     <div className="card p-4">
       <h3 className="kicker mb-2">How certain the claims are</h3>
       <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-foreground/10" role="img" aria-label={`Certainty of ${v.claimCount} claims: ${summary}`}>
-        {TIERS.filter((t) => v.tiers[t]).map((t) => <span key={t} className={TIER_BAR[t]} style={{ width: `${(v.tiers[t] / total) * 100}%` }} />)}
+        {TIERS.filter((t) => v.tiers[t]).map((t) => <span key={t} className={TIER_BAR[t]} style={{ width: `${((v.tiers[t] / total) * 100).toFixed(2)}%` }} />)}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">{TIERS.filter((t) => v.tiers[t]).map((t) => <li key={t} className="flex items-center gap-1.5"><span aria-hidden className={`rs-dot ${TIER_BAR[t]}`} /><span>{TIER_LABEL[t]}</span><span className="tabular-nums text-muted">{v.tiers[t]}</span></li>)}</ul>
-      {v.openDefeaters > 0 && <p className="mt-2 text-xs text-muted tabular-nums">{v.openDefeaters} stated {v.openDefeaters === 1 ? "reason" : "reasons"} for doubt still open.</p>}
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">{TIERS.filter((t) => v.tiers[t]).map((t) => <li key={t} className="rs-leg"><i aria-hidden className={`rs-dot ${TIER_BAR[t]}`} />{TIER_LABEL[t]}<span>{v.tiers[t]}</span></li>)}</ul>
+      {v.openDefeaters > 0 && <p className="mt-2 text-xs text-muted tabular-nums">{`${v.openDefeaters} stated ${v.openDefeaters === 1 ? "reason" : "reasons"} for doubt still open.`}</p>}
     </div>
   );
 }
 
-function CancerStanding({ v, name }: { v: CancerReasoningView; name: string }) {
-  const sub = v.covers.length > 1;
+const cancerTitle = (name: string) => `How well the evidence holds for ${name}`;
+const cancerLede = (v: CancerReasoningView) => `${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"}, each rated for how far the evidence can be trusted or marked not graded where nothing was measured${v.covers.length > 1 ? ", counting the subtypes of this cancer" : ""}.`;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** The decisions modelled as one plain list: each links to its aid when there is one. The summary's version of ModelList. */
+function ModelLinks({ models }: { models: ModelRef[] }) {
+  if (!models.length) return null;
   return (
-    <Frame kind="cancer" title={`How well the evidence holds for ${name}`} proof={<ProofTrace claims={v.claimCount} first={firstShown.cancer(v)} />}
-      lede={`${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"}, each rated for how far the evidence can be trusted or marked not graded where nothing was measured${sub ? ", counting the subtypes of this cancer" : ""}.`}>
+    <div>
+      <h3 className="kicker mb-2">{`Decisions modelled (${models.length})`}</h3>
+      <ul className="rs-ul text-sm">{models.map((m) => <li key={m.id}>{m.tool ? <Link className="underline" href={m.tool.href}>{m.tool.name}</Link> : m.title}</li>)}</ul>
+    </div>
+  );
+}
+
+/**
+ * The hub's summary of a cancer's section, for a cancer whose Trials and papers section has its own page. The weakest
+ * claims and the open questions are on that page, in the full section; the hub keeps what a reader needs to decide
+ * whether to go there, and the aids. It keeps the section's id, so a link to #evidence-standing still lands here.
+ */
+function CancerSummary({ v, name }: { v: CancerReasoningView; name: string }) {
+  const full = `/cancers/${v.cancer}/evidence/#evidence-standing`;
+  const parts = [
+    v.weakestClaims.length ? `the ${plural(v.weakestClaims.length, "claim")} the evidence supports least` : "",
+    v.openQuestions.length ? `the ${plural(v.openQuestions.length, "open question")} that would settle the most` : "",
+  ].filter(Boolean);
+  return (
+    <Frame kind="cancer" title={cancerTitle(name)} proof={<ProofTrace claims={v.claimCount} first={firstShown.cancer(v)} where="in the full section" />} lede={cancerLede(v)}>
+      <TierBar v={v} />
+      <ModelLinks models={v.models} />
+      <p className="text-sm"><Link className="underline" href={full}>{parts.length ? `Read ${parts.join(" and ")}` : "Read the full section"}</Link></p>
+    </Frame>
+  );
+}
+
+function CancerStanding({ v, name }: { v: CancerReasoningView; name: string }) {
+  return (
+    <Frame kind="cancer" title={cancerTitle(name)} proof={<ProofTrace claims={v.claimCount} first={firstShown.cancer(v)} />} lede={cancerLede(v)}>
       <TierBar v={v} />
       <ModelList models={v.models} />
       {v.weakestClaims.length > 0 && <ClaimList title="Claims the evidence supports least" claims={v.weakestClaims} cap={5} level={3} />}

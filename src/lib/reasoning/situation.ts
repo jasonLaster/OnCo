@@ -641,13 +641,14 @@ function cancerGap(claim: Situation, branches: Situation[], cancerParents?: Read
  * reports it only when no other supporting line covers the rest.
  */
 export function situationGaps(claim: Situation, result: SituationOrUnion, cancerParents?: ReadonlyMap<string, string>): DimensionGap[] {
-  const branches = situationBranches(result).map(b => normalizeSituation(b, cancerParents));
-  const norm = normalizeSituation(claim, cancerParents);
+  const branches = situationBranches(result).map(b => normalizeSituation(wellFormed(b), cancerParents));
+  const written = wellFormed(claim);
+  const norm = normalizeSituation(written, cancerParents);
   const gaps: DimensionGap[] = [];
   const cg = cancerGap(claim, branches, cancerParents);
   if (cg) gaps.push(cg);
   for (const d of DIMENSION_NAMES) {
-    const c = valuesOf(claim, d);
+    const c = valuesOf(written, d);
     if (!c) continue;
     const r = new Set<string>();
     for (const b of branches) admitted(b, d).forEach(v => r.add(v));
@@ -656,7 +657,50 @@ export function situationGaps(claim: Situation, result: SituationOrUnion, cancer
     const open = branches.some(b => !valuesOf(b, d));
     gaps.push({ dimension: d, kind, claim: valuesOf(norm, d) ?? c, result: open ? "any" : [...r] });
   }
-  return gaps;
+  return disjointUnionGaps(norm, branches, gaps, cancerParents);
+}
+
+/**
+ * A situation whose dimension values are all arrays of strings, which is what the schema says they are. A value read from
+ * untyped data (a JSON file, a form) may be one string, a number or an object: a lone string is read as the one value
+ * it names, anything else as the dimension left unstated. The same object comes back when nothing is malformed, so that
+ * `normalizeSituation`'s cache still hits.
+ */
+function wellFormed(s: Situation): Situation {
+  let out: Record<string, unknown> | undefined;
+  for (const d of DIMENSION_NAMES) {
+    const v = (s as Record<string, unknown>)[d];
+    if (v === undefined || (Array.isArray(v) && v.every(x => typeof x === "string"))) continue;
+    out ??= { ...s };
+    if (Array.isArray(v)) { const strings = v.filter(x => typeof x === "string"); if (strings.length) out[d] = strings; else delete out[d]; }
+    else if (typeof v === "string") out[d] = [v];
+    else delete out[d];
+  }
+  return (out ?? s) as Situation;
+}
+
+/**
+ * A union of populations is read one dimension at a time through its projection, which is exact only while some branch
+ * overlaps the claim. A claim for stage II with nodes negative, against a population of stage II with nodes positive
+ * OR stage III with nodes negative, projects onto stage II-III and nodes positive-or-negative: each dimension is only
+ * broader, yet no one in either branch is a person the claim speaks for. When no branch overlaps the claim, every
+ * dimension on which some branch lies wholly outside it is reported as `differs`.
+ */
+function disjointUnionGaps(claim: Situation, branches: Situation[], gaps: DimensionGap[], cancerParents?: ReadonlyMap<string, string>): DimensionGap[] {
+  if (branches.length < 2) return gaps;
+  const outside = (b: Situation): (Dimension | "cancer")[] => [
+    ...(cancerRelation(claim.cancer, b.cancer, cancerParents) === "differs" ? ["cancer" as const] : []),
+    ...DIMENSION_NAMES.filter(d => relateSets(admitted(claim, d), admitted(b, d)) === "differs"),
+  ];
+  const per = branches.map(outside);
+  if (per.some(x => x.length === 0)) return gaps;
+  const dims = new Set(per.flat());
+  const out = gaps.map(g => (dims.has(g.dimension) && g.kind !== "differs" ? { ...g, kind: "differs" as const } : g));
+  if (!out.some(g => g.kind === "differs")) {
+    const d = [...dims][0]!;
+    out.push({ dimension: d, kind: "differs", claim: d === "cancer" ? [claim.cancer] : valuesOf(claim, d) ?? "any", result: d === "cancer" ? [...new Set(branches.map(b => b.cancer))] : [...new Set(branches.flatMap(b => [...admitted(b, d)]))] });
+  }
+  return out;
 }
 
 /** True when every person in `inner` is also in `outer`: every gap is only `narrower`, inner being a subset. */

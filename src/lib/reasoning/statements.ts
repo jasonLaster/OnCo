@@ -12,7 +12,7 @@ import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
  * guideline that is quoted by forty claims is forty strings, and nothing says whether the forty agree. A page that
  * says "updated March 2024" is also a poor witness: NICE rewrites a chapter without moving that header, and a
  * DailyMed label changes under a fixed URL. What does not lie is the text. So a statement here is identified by the
- * SHA-256 of its whitespace-normalised text, and the back-pointers say who rests on it.
+ * SHA-256 of its whitespace- and NFC-normalised text, and the back-pointers say who rests on it.
  *
  * Three things are built on that:
  *
@@ -48,7 +48,7 @@ export const StatementRecordSchema = z.strictObject({
   /** The latest date a citing quote was read from the source: a quote's `checkedOn`, or a tool's `asOf`. */
   checkedOn: isoDate,
   text: z.string().min(1),
-  /** SHA-256 of the text with runs of whitespace collapsed to one space and the ends trimmed. The identity. */
+  /** SHA-256 of the text in Unicode NFC with runs of whitespace collapsed to one space and the ends trimmed. The identity. */
   sha256: hex64,
   /** SHA-256 of the text's UTF-8 bytes as stored, so a whitespace-only edit can be told from none. */
   rawSha256: hex64,
@@ -60,8 +60,12 @@ export type StatementRecord = z.infer<typeof StatementRecordSchema>;
 
 // ---------------------------------------------------------------------------------------------------------------- hashing
 
-/** Whitespace is the only thing normalised: wording, punctuation and case are the authors'. */
-export const normalizeStatement = (text: string): string => text.replace(/\s+/g, " ").trim();
+/**
+ * Whitespace and Unicode composition are the only things normalised: wording, punctuation and case are the authors'.
+ * "é" typed as one character and as "e" plus a combining accent (NFC and NFD) are the same letters; a copy that went
+ * through another system must not make a quote look edited.
+ */
+export const normalizeStatement = (text: string): string => text.normalize("NFC").replace(/\s+/g, " ").trim();
 const sha = (s: string): string => createHash("sha256").update(s, "utf8").digest("hex");
 /** SHA-256 of the whitespace-normalised text. */
 export const hashStatement = (text: string): string => sha(normalizeStatement(text));
@@ -301,6 +305,15 @@ export function truncationReasons(text: string): string[] {
  */
 export function buildStatementRegistry(graph: GraphLike | ArgumentGraph, tools: readonly DecisionTool[]): StatementRegistry {
   const quotes = collectQuotes(graph, tools);
+  // A statement's id, URL, section and checked date come from its quotes. Read in the order the data lists them, the
+  // first quote of a statement decided, so reading the claims in another order moved ids. Read in this order, which no
+  // listing order can change, they come out the same.
+  const keyed = quotes.map(q => ({ q, key: [hashStatement(q.text), q.url, q.label, q.where, q.owner, q.checkedOn, q.text, q.inference ?? ""] }));
+  keyed.sort((a, b) => {
+    for (let i = 0; i < a.key.length; i++) if (a.key[i] !== b.key[i]) return a.key[i]! < b.key[i]! ? -1 : 1;
+    return 0;
+  });
+  const ordered = keyed.map(k => k.q);
   const claims = claimsOf(graph);
   const inputs = (graph.inputs ?? []) as ModelInput[];
   const bySha = new Map<string, { q: RawQuote; id: string; checkedOn: string }>();
@@ -311,11 +324,11 @@ export function buildStatementRegistry(graph: GraphLike | ArgumentGraph, tools: 
   // The same words can be quoted under a label that names the recommendation and one that does not; the first label
   // that names a section decides it, so the id does not depend on which quote came first.
   const sectionOf = new Map<string, string>();
-  for (const q of quotes) {
+  for (const q of ordered) {
     const sec = extractSection(q.label), key = hashStatement(q.text);
     if (sec && !sectionOf.has(key)) sectionOf.set(key, sec);
   }
-  for (const q of quotes) {
+  for (const q of ordered) {
     const sha256 = hashStatement(q.text);
     let hit = bySha.get(sha256);
     if (!hit) {
@@ -546,7 +559,8 @@ export function replayRegulatoryAsOf(records: readonly RegulatoryRecord[], asOfD
   for (const r of records) {
     if (!r.effectiveDate) continue;
     const span = dateSpan(r.effectiveDate);
-    if (span.last <= asOfDate || span.first > currentDate) continue;
+    // An empty window holds no day, so it holds no transition, not even a possible one of a partial date that straddles it.
+    if (asOfDate === currentDate || span.last <= asOfDate || span.first > currentDate) continue;
     const certainty = span.first > asOfDate && span.last <= currentDate ? "certain" : "possible";
     const kind: RegulatoryTransition["kind"] = r.status === "terminated" ? "terminated" : r.status === "withdrawn" ? "withdrawn" : r.supersedes ? "supersession" : "published";
     const prior = r.supersedes ? byId.get(r.supersedes) : undefined;

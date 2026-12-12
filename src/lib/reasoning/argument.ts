@@ -2,6 +2,7 @@ import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { InterventionSchema, interventionKey, type InterventionItem } from "./intervention";
+import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import {
   DIMENSION_NAMES, NUMERIC_DIMENSIONS, SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
@@ -623,9 +624,40 @@ export class ArgumentGraph {
     return this.laterCut.get(resultId);
   }
 
+  private defeaterIndex?: { size: number; byClaim: Map<string, number[]>; byResult: Map<string, number[]> };
+  private defeatersOnClaim = new Map<string, Defeater[]>();
+
+  /**
+   * The defeaters aimed at a claim, or at a result the claim cites (a defeater whose target is a result alone). Indexed
+   * once by target, so that grading every claim of a graph reads each defeater once per claim it touches and not once
+   * per claim in the graph: 50 slices grade in 50 times the time of one, not 2,500. The list is shared; copy it to sort.
+   */
   defeatersOn(claimId: string): Defeater[] {
-    return this.defeaters.filter(d => "claim" in d.target && d.target.claim === claimId
-      || "result" in d.target && !("claim" in d.target) && this.claims.get(claimId)?.evidence.some(l => l.result === (d.target as { result: string }).result));
+    if (!this.defeaterIndex || this.defeaterIndex.size !== this.defeaters.length) {
+      const byClaim = new Map<string, number[]>(), byResult = new Map<string, number[]>();
+      const add = (m: Map<string, number[]>, k: string, i: number) => { const xs = m.get(k); if (xs) xs.push(i); else m.set(k, [i]); };
+      this.defeaters.forEach((d, i) => {
+        if ("claim" in d.target) add(byClaim, d.target.claim, i);
+        else if ("result" in d.target) add(byResult, (d.target as { result: string }).result, i);
+      });
+      this.defeaterIndex = { size: this.defeaters.length, byClaim, byResult };
+      this.defeatersOnClaim.clear();
+    }
+    const cached = this.defeatersOnClaim.get(claimId);
+    if (cached) return cached;
+    const { byClaim, byResult } = this.defeaterIndex;
+    const hit = new Set<number>(byClaim.get(claimId) ?? []);
+    for (const l of this.claims.get(claimId)?.evidence ?? []) if (l.result) for (const i of byResult.get(l.result) ?? []) hit.add(i);
+    const out = [...hit].sort((a, b) => a - b).map(i => this.defeaters[i]);
+    this.defeatersOnClaim.set(claimId, out);
+    return out;
+  }
+
+  private trialNameList?: string[];
+
+  /** The corpus trial ids the cohort registry names (`checkmate-816`): read as names, not figures, in a statement. */
+  trialNames(): readonly string[] {
+    return (this.trialNameList ??= [...new Set([...this.cohorts.values()].map(c => c.trial).filter((t): t is string => Boolean(t)))].sort());
   }
 
   /** Every claim a claim rests on, transitively, nearest first. */
@@ -876,12 +908,12 @@ const missingValues = (g: DimensionGap): readonly string[] =>
 
 /**
  * Numbers written in a statement, ignoring those inside names such as KEYNOTE-522, ASCENT-05 or CDK4/6 and the labels
- * of a scale or group ("grade 3 or higher", "phase 1", "exon 19", "cohort 2"), which classify and are not figures.
+ * of a scale or group ("grade 3 or higher", "phase 1", "exon 19", "ECOG 0-1", "IHC 2+", "cohort 2"), which classify and
+ * are not figures. Typography is read as written: `0·75` is 0.75, `−4.1` is -4.1 and `1 234` is 1234
+ * (src/lib/reasoning/number-parser.ts). `knownTrialNames` are corpus trial ids or names to read as names too.
  */
-export function statementNumbers(text: string): number[] {
-  const normalized = text.replace(/[‒−–]/g, "-").replace(/(\d),(?=\d{3}\b)/g, "$1")
-    .replace(/\b(grades?|phase|stage|exon|cohort)\s+\d+(?:\s*(?:or|to|and|-)\s*\d+)?/gi, "$1");
-  return [...normalized.matchAll(/(?<![A-Za-z]-|[A-Za-z0-9.]|[A-Za-z]\d+\/)(\d+(?:\.\d+)?)/g)].map(m => Number(m[1]));
+export function statementNumbers(text: string, knownTrialNames?: readonly string[]): number[] {
+  return extractStatementNumbers(text, knownTrialNames);
 }
 
 /**
@@ -891,7 +923,10 @@ export function statementNumbers(text: string): number[] {
  */
 export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
   const out = new Set<string>();
-  const put = (n: number) => { for (const f of [String(n), n.toFixed(1), n.toFixed(2)]) out.add(f); };
+  // A statement may print a figure with either sign: "-4.1 points" and "4.1 points lower" are one estimate.
+  const put = (n: number) => { for (const x of n === 0 ? [n] : [n, -n]) for (const f of [String(x), x.toFixed(1), x.toFixed(2)]) out.add(f); };
+  const names = g.trialNames();
+  const statementNumbers = (text: string) => extractStatementNumbers(text, names);
   for (const l of claim.evidence) {
     if (l.result) {
       const r = g.results.get(l.result)?.result;

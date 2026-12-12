@@ -10,6 +10,7 @@ import * as P from "./patterns";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
 import { runV3Probes } from "./eval-v3";
+import { runV4StressProbes, runV4SurfacesProbes } from "./eval-v4-surfaces-stress";
 import type { ArgumentData, ArgumentGraph, Claim, CitedResult, Defeater, EvidenceLine, ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
 import type { Dimension, Situation } from "./situation";
@@ -32,7 +33,7 @@ import type { Dimension, Situation } from "./situation";
  * score: fix the engine, or report the corpus.
  */
 
-export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness";
+export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness" | "surfaces" | "stress";
 
 export type EvalCheck = {
   id: string;
@@ -996,9 +997,12 @@ export function runReasoningEval(): EvalReport {
   // =====================================================================================================================
 
   runV3Probes({ g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt });
+  const v4 = { g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt };
+  runV4SurfacesProbes(v4);
+  runV4StressProbes(v4);
 
   // ---------------------------------------------------------------------------------------------------------------------
-  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness"];
+  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness", "surfaces", "stress"];
   const axes: AxisScore[] = axisOrder.map(axis => {
     const sub = checks.filter(c => c.axis === axis);
     const passed = sub.filter(c => c.passed).length;

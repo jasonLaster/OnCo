@@ -1,0 +1,1177 @@
+{
+  "36972026": [
+    {
+      "id": "gyn-ruby-d-pfs",
+      "cohort": "gyn-ruby-d",
+      "endpoint": "Progression-free survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer, deficient mismatch repair / MSI-H",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "deficient mismatch repair / MSI-H",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RUBY Part 1, primary advanced or first recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "lower": 0.16,
+        "upper": 0.5,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "In the dMMR-MSI-H population, estimated progression-free survival at 24 months was 61.4% (95% confidence interval [CI], 46.3 to 73.4) in the dostarlimab group and 15.7% (95% CI, 7.2 to 27.0) in the placebo group (hazard ratio for progression or death, 0.28; 95% CI, 0.16 to 0.50; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-ruby-pfs",
+      "cohort": "gyn-ruby",
+      "endpoint": "Progression-free survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 0.8,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "In the overall population, progression-free survival at 24 months was 36.1% (95% CI, 29.3 to 42.9) in the dostarlimab group and 18.1% (95% CI, 13.0 to 23.9) in the placebo group (hazard ratio, 0.64; 95% CI, 0.51 to 0.80; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-ruby-os-initial",
+      "cohort": "gyn-ruby",
+      "endpoint": "Overall survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.87,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 24 months was 71.3% (95% CI, 64.5 to 77.1) with dostarlimab and 56.0% (95% CI, 48.9 to 62.5) with placebo (hazard ratio for death, 0.64; 95% CI, 0.46 to 0.87)."
+      }
+    }
+  ],
+  "38866180": [
+    {
+      "id": "gyn-ruby-os",
+      "cohort": "gyn-ruby",
+      "endpoint": "Overall survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-ruby-os-initial",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the overall population, with 51% maturity, RUBY met the dual primary endpoint for OS at this second interim analysis, with a statistically significant reduction in the risk of death [hazard ratio (HR) = 0.69, 95% confidence interval (CI) 0.54-0.89, P = 0.0020] in patients treated with dostarlimab plus carboplatin-paclitaxel versus carboplatin-paclitaxel alone."
+      }
+    },
+    {
+      "id": "gyn-ruby-d-os",
+      "cohort": "gyn-ruby-d",
+      "endpoint": "Overall survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer, deficient mismatch repair / MSI-H",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "deficient mismatch repair / MSI-H",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RUBY Part 1, primary advanced or first recurrent endometrial cancer"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.32,
+      "confidenceInterval": {
+        "lower": 0.17,
+        "upper": 0.63,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The risk of death was lower in the dMMR/MSI-H population (HR = 0.32, 95% CI 0.17-0.63, nominal P = 0.0002) and a trend in favor of dostarlimab was seen in the mismatch repair-proficient/microsatellite stable population (HR = 0.79, 95% CI 0.60-1.04, nominal P = 0.0493)."
+      }
+    },
+    {
+      "id": "gyn-ruby-p-os",
+      "cohort": "gyn-ruby-p",
+      "endpoint": "Overall survival",
+      "population": "RUBY Part 1, primary advanced or first recurrent endometrial cancer, proficient mismatch repair / microsatellite stable",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair / microsatellite stable",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RUBY Part 1, primary advanced or first recurrent endometrial cancer"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dostarlimab with carboplatin and paclitaxel, then dostarlimab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The risk of death was lower in the dMMR/MSI-H population (HR = 0.32, 95% CI 0.17-0.63, nominal P = 0.0002) and a trend in favor of dostarlimab was seen in the mismatch repair-proficient/microsatellite stable population (HR = 0.79, 95% CI 0.60-1.04, nominal P = 0.0493)."
+      }
+    }
+  ],
+  "36972022": [
+    {
+      "id": "gyn-gy018-d-pfs",
+      "cohort": "gyn-gy018-d",
+      "endpoint": "Progression-free survival",
+      "population": "NRG-GY018, advanced or recurrent endometrial cancer, deficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "deficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "NRG-GY018, advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab with carboplatin and paclitaxel, then pembrolizumab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.3,
+      "confidenceInterval": {
+        "lower": 0.19,
+        "upper": 0.48,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the 12-month analysis, Kaplan-Meier estimates of progression-free survival in the dMMR cohort were 74% in the pembrolizumab group and 38% in the placebo group (hazard ratio for progression or death, 0.30; 95% confidence interval [CI], 0.19 to 0.48; P<0.001), a 70% difference in relative risk."
+      }
+    },
+    {
+      "id": "gyn-gy018-p-pfs",
+      "cohort": "gyn-gy018-p",
+      "endpoint": "Progression-free survival",
+      "population": "NRG-GY018, advanced or recurrent endometrial cancer, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "NRG-GY018, advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab with carboplatin and paclitaxel, then pembrolizumab",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 0.71,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the pMMR cohort, median progression-free survival was 13.1 months with pembrolizumab and 8.7 months with placebo (hazard ratio, 0.54; 95% CI, 0.41 to 0.71; P<0.001)."
+      }
+    }
+  ],
+  "37864337": [
+    {
+      "id": "gyn-duo-pfs",
+      "cohort": "gyn-duo",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and placebo",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population, statistically significant PFS benefit was observed in the durvalumab (hazard ratio [HR], 0.71 [95% CI, 0.57 to 0.89]; P = .003) and durvalumab + olaparib arms (HR, 0.55 [95% CI, 0.43 to 0.69]; P < .0001) versus control."
+      }
+    },
+    {
+      "id": "gyn-duo-d-pfs",
+      "cohort": "gyn-duo-d",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, deficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "deficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and placebo",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "lower": 0.22,
+        "upper": 0.8,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Prespecified, exploratory subgroup analyses showed PFS benefit in dMMR (HR [durvalumab v control], 0.42 [95% CI, 0.22 to 0.80]; HR [durvalumab + olaparib v control], 0.41 [95% CI, 0.21 to 0.75]) and pMMR subgroups (HR [durvalumab v control], 0.77 [95% CI, 0.60 to 0.97]; HR [durvalumab + olaparib v control] 0.57; [95% CI, 0.44 to 0.73])"
+      }
+    },
+    {
+      "id": "gyn-duo-p-pfs",
+      "cohort": "gyn-duo-p",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and placebo",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Prespecified, exploratory subgroup analyses showed PFS benefit in dMMR (HR [durvalumab v control], 0.42 [95% CI, 0.22 to 0.80]; HR [durvalumab + olaparib v control], 0.41 [95% CI, 0.21 to 0.75]) and pMMR subgroups (HR [durvalumab v control], 0.77 [95% CI, 0.60 to 0.97]; HR [durvalumab + olaparib v control] 0.57; [95% CI, 0.44 to 0.73])"
+      }
+    },
+    {
+      "id": "gyn-duo-ola-pfs",
+      "cohort": "gyn-duo",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and olaparib",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 0.69,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population, statistically significant PFS benefit was observed in the durvalumab (hazard ratio [HR], 0.71 [95% CI, 0.57 to 0.89]; P = .003) and durvalumab + olaparib arms (HR, 0.55 [95% CI, 0.43 to 0.69]; P < .0001) versus control."
+      }
+    },
+    {
+      "id": "gyn-duo-ola-d-pfs",
+      "cohort": "gyn-duo-d",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, deficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "deficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and olaparib",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "lower": 0.21,
+        "upper": 0.75,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Prespecified, exploratory subgroup analyses showed PFS benefit in dMMR (HR [durvalumab v control], 0.42 [95% CI, 0.22 to 0.80]; HR [durvalumab + olaparib v control], 0.41 [95% CI, 0.21 to 0.75]) and pMMR subgroups (HR [durvalumab v control], 0.77 [95% CI, 0.60 to 0.97]; HR [durvalumab + olaparib v control] 0.57; [95% CI, 0.44 to 0.73])"
+      }
+    },
+    {
+      "id": "gyn-duo-ola-p-pfs",
+      "cohort": "gyn-duo-p",
+      "endpoint": "Progression-free survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and olaparib",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "lower": 0.44,
+        "upper": 0.73,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "Prespecified, exploratory subgroup analyses showed PFS benefit in dMMR (HR [durvalumab v control], 0.42 [95% CI, 0.22 to 0.80]; HR [durvalumab + olaparib v control], 0.41 [95% CI, 0.21 to 0.75]) and pMMR subgroups (HR [durvalumab v control], 0.77 [95% CI, 0.60 to 0.97]; HR [durvalumab + olaparib v control] 0.57; [95% CI, 0.44 to 0.73])"
+      }
+    }
+  ],
+  "35045221": [
+    {
+      "id": "gyn-k775-p-pfs-initial",
+      "cohort": "gyn-k775-p",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.72,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was longer with lenvatinib plus pembrolizumab than with chemotherapy (pMMR population: 6.6 vs. 3.8 months; hazard ratio for progression or death, 0.60; 95% confidence interval [CI], 0.50 to 0.72; P<0.001; overall: 7.2 vs. 3.8 months; hazard ratio, 0.56; 95% CI, 0.47 to 0.66; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k775-pfs-initial",
+      "cohort": "gyn-k775",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.66,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was longer with lenvatinib plus pembrolizumab than with chemotherapy (pMMR population: 6.6 vs. 3.8 months; hazard ratio for progression or death, 0.60; 95% confidence interval [CI], 0.50 to 0.72; P<0.001; overall: 7.2 vs. 3.8 months; hazard ratio, 0.56; 95% CI, 0.47 to 0.66; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k775-p-os-initial",
+      "cohort": "gyn-k775-p",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "lower": 0.56,
+        "upper": 0.84,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was longer with lenvatinib plus pembrolizumab than with chemotherapy (pMMR population: 17.4 vs. 12.0 months; hazard ratio for death, 0.68; 95% CI, 0.56 to 0.84; P<0.001; overall: 18.3 vs. 11.4 months; hazard ratio, 0.62; 95% CI, 0.51 to 0.75; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k775-os-initial",
+      "cohort": "gyn-k775",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 0.75,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was longer with lenvatinib plus pembrolizumab than with chemotherapy (pMMR population: 17.4 vs. 12.0 months; hazard ratio for death, 0.68; 95% CI, 0.56 to 0.84; P<0.001; overall: 18.3 vs. 11.4 months; hazard ratio, 0.62; 95% CI, 0.51 to 0.75; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k775-safety",
+      "cohort": "gyn-k775-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Lenvatinib and pembrolizumab",
+          "percent": 88.9
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "percent": 72.7
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grade 3 or higher occurred in 88.9% of the patients who received lenvatinib plus pembrolizumab and in 72.7% of those who received chemotherapy."
+      }
+    }
+  ],
+  "37058687": [
+    {
+      "id": "gyn-k775-p-pfs",
+      "cohort": "gyn-k775-p",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k775-p-pfs-initial",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.72,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Lenvatinib plus pembrolizumab showed benefits in OS (pMMR HR, 0.70; 95% CI, 0.58 to 0.83; all-comer HR, 0.65; 95% CI, 0.55 to 0.77), PFS (pMMR HR, 0.60; 95% CI, 0.50 to 0.72; all-comer HR, 0.56; 95% CI, 0.48 to 0.66), and ORR (pMMR patients, 32.4% v 15.1%; all-comers, 33.8% v 14.7%) versus chemotherapy."
+      }
+    },
+    {
+      "id": "gyn-k775-pfs",
+      "cohort": "gyn-k775",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k775-pfs-initial",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "lower": 0.48,
+        "upper": 0.66,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Lenvatinib plus pembrolizumab showed benefits in OS (pMMR HR, 0.70; 95% CI, 0.58 to 0.83; all-comer HR, 0.65; 95% CI, 0.55 to 0.77), PFS (pMMR HR, 0.60; 95% CI, 0.50 to 0.72; all-comer HR, 0.56; 95% CI, 0.48 to 0.66), and ORR (pMMR patients, 32.4% v 15.1%; all-comers, 33.8% v 14.7%) versus chemotherapy."
+      }
+    },
+    {
+      "id": "gyn-k775-p-os",
+      "cohort": "gyn-k775-p",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, proficient mismatch repair",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k775-p-os-initial",
+      "subgroup": {
+        "definition": "proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "lower": 0.58,
+        "upper": 0.83,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Lenvatinib plus pembrolizumab showed benefits in OS (pMMR HR, 0.70; 95% CI, 0.58 to 0.83; all-comer HR, 0.65; 95% CI, 0.55 to 0.77), PFS (pMMR HR, 0.60; 95% CI, 0.50 to 0.72; all-comer HR, 0.56; 95% CI, 0.48 to 0.66), and ORR (pMMR patients, 32.4% v 15.1%; all-comers, 33.8% v 14.7%) versus chemotherapy."
+      }
+    },
+    {
+      "id": "gyn-k775-os",
+      "cohort": "gyn-k775",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k775-os-initial",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib and pembrolizumab",
+      "referenceGroup": "Doxorubicin or paclitaxel",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.55,
+        "upper": 0.77,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Lenvatinib plus pembrolizumab showed benefits in OS (pMMR HR, 0.70; 95% CI, 0.58 to 0.83; all-comer HR, 0.65; 95% CI, 0.55 to 0.77), PFS (pMMR HR, 0.60; 95% CI, 0.50 to 0.72; all-comer HR, 0.56; 95% CI, 0.48 to 0.66), and ORR (pMMR patients, 32.4% v 15.1%; all-comers, 33.8% v 14.7%) versus chemotherapy."
+      }
+    }
+  ],
+  "34534429": [
+    {
+      "id": "gyn-k826-positive-pfs",
+      "cohort": "gyn-k826-positive",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.77,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In 548 patients with a PD-L1 combined positive score of 1 or more, median progression-free survival was 10.4 months in the pembrolizumab group and 8.2 months in the placebo group (hazard ratio for disease progression or death, 0.62; 95% confidence interval [CI], 0.50 to 0.77; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k826-positive-os-initial",
+      "cohort": "gyn-k826-positive",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.81,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 24 months was 53.0% in the pembrolizumab group and 41.7% in the placebo group (hazard ratio for death, 0.64; 95% CI, 0.50 to 0.81; P<0.001), 50.4% and 40.4% (hazard ratio, 0.67; 95% CI, 0.54 to 0.84; P<0.001), and 54.4% and 44.6% (hazard ratio, 0.61; 95% CI, 0.44 to 0.84; P = 0.001), respectively."
+      },
+      "context": {
+        "text": "The dual primary end points were progression-free survival and overall survival, each tested sequentially in patients with a PD-L1 combined positive score of 1 or more, in the intention-to-treat population, and in patients with a PD-L1 combined positive score of 10 or more."
+      }
+    },
+    {
+      "id": "gyn-k826-pfs",
+      "cohort": "gyn-k826",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.79,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In 617 patients in the intention-to-treat population, progression-free survival was 10.4 months and 8.2 months, respectively (hazard ratio, 0.65; 95% CI, 0.53 to 0.79; P<0.001)."
+      }
+    },
+    {
+      "id": "gyn-k826-os-initial",
+      "cohort": "gyn-k826",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 0.84,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 24 months was 53.0% in the pembrolizumab group and 41.7% in the placebo group (hazard ratio for death, 0.64; 95% CI, 0.50 to 0.81; P<0.001), 50.4% and 40.4% (hazard ratio, 0.67; 95% CI, 0.54 to 0.84; P<0.001), and 54.4% and 44.6% (hazard ratio, 0.61; 95% CI, 0.44 to 0.84; P = 0.001), respectively."
+      },
+      "context": {
+        "text": "The dual primary end points were progression-free survival and overall survival, each tested sequentially in patients with a PD-L1 combined positive score of 1 or more, in the intention-to-treat population, and in patients with a PD-L1 combined positive score of 10 or more."
+      }
+    }
+  ],
+  "37910822": [
+    {
+      "id": "gyn-k826-positive-os",
+      "cohort": "gyn-k826-positive",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k826-positive-os-initial",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.49,
+        "upper": 0.74,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 39.1
+      },
+      "context": {
+        "text": "At the final data cutoff (October 3, 2022), the median study follow-up duration was 39.1 months (range, 32.1-46.5 months)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the PD-L1 CPS ≥1 (N = 548), all-comer (N = 617), and CPS ≥10 (N = 317) populations, median OS with pembrolizumab-chemotherapy versus placebo-chemotherapy was 28.6 months versus 16.5 months (hazard ratio [HR] for death, 0.60 [95% CI, 0.49 to 0.74]), 26.4 months versus 16.8 months (HR, 0.63 [95% CI, 0.52 to 0.77]), and 29.6 months versus 17.4 months (HR, 0.58 [95% CI, 0.44 to 0.78]), respectively."
+      }
+    },
+    {
+      "id": "gyn-k826-os",
+      "cohort": "gyn-k826",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-k826-os-initial",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with or without bevacizumab",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.77,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 39.1
+      },
+      "context": {
+        "text": "At the final data cutoff (October 3, 2022), the median study follow-up duration was 39.1 months (range, 32.1-46.5 months)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the PD-L1 CPS ≥1 (N = 548), all-comer (N = 617), and CPS ≥10 (N = 317) populations, median OS with pembrolizumab-chemotherapy versus placebo-chemotherapy was 28.6 months versus 16.5 months (hazard ratio [HR] for death, 0.60 [95% CI, 0.49 to 0.74]), 26.4 months versus 16.8 months (HR, 0.63 [95% CI, 0.52 to 0.77]), and 29.6 months versus 17.4 months (HR, 0.58 [95% CI, 0.44 to 0.78]), respectively."
+      }
+    },
+    {
+      "id": "gyn-k826-safety",
+      "cohort": "gyn-k826-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus platinum chemotherapy with or without bevacizumab",
+          "percent": 82.4
+        },
+        {
+          "group": "Placebo plus platinum chemotherapy with or without bevacizumab",
+          "percent": 75.4
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of grade ≥3 adverse events was 82.4% with pembrolizumab-chemotherapy and 75.4% with placebo-chemotherapy."
+      }
+    }
+  ],
+  "38521086": [
+    {
+      "id": "gyn-a18-pfs",
+      "cohort": "gyn-a18",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab with cisplatin-based chemoradiotherapy, then pembrolizumab",
+      "referenceGroup": "Placebo with cisplatin-based chemoradiotherapy, then placebo",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "lower": 0.55,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 17.9
+      },
+      "context": {
+        "text": "At data cutoff (Jan 9, 2023), median follow-up was 17·9 months (IQR 11·3-22·3) in both treatment groups."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was not reached in either group; rates at 24 months were 68% in the pembrolizumab-chemoradiotherapy group versus 57% in the placebo-chemoradiotherapy group. The hazard ratio (HR) for disease progression or death was 0·70 (95% CI 0·55-0·89, p=0·0020), meeting the protocol-specified primary objective."
+      }
+    },
+    {
+      "id": "gyn-a18-os-initial",
+      "cohort": "gyn-a18",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab with cisplatin-based chemoradiotherapy, then pembrolizumab",
+      "referenceGroup": "Placebo with cisplatin-based chemoradiotherapy, then placebo",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.49,
+        "upper": 1.07
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 17.9
+      },
+      "context": {
+        "text": "At data cutoff (Jan 9, 2023), median follow-up was 17·9 months (IQR 11·3-22·3) in both treatment groups."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 24 months was 87% in the pembrolizumab-chemoradiotherapy group and 81% in the placebo-chemoradiotherapy group (information fraction 42·9%). The HR for death was 0·73 (0·49-1·07); these data have not crossed the boundary of statistical significance."
+      }
+    }
+  ],
+  "39288779": [
+    {
+      "id": "gyn-a18-os",
+      "cohort": "gyn-a18",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "supersedes": "gyn-a18-os-initial",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab with cisplatin-based chemoradiotherapy, then pembrolizumab",
+      "referenceGroup": "Placebo with cisplatin-based chemoradiotherapy, then placebo",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 29.9
+      },
+      "context": {
+        "text": "At the protocol-specified second interim analysis (data cutoff Jan 8, 2024), median follow-up was 29·9 months (IQR 23·3-34·3)."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was not reached in either group; 36-month overall survival was 82·6% (95% CI 78·4-86·1) in the pembrolizumab-chemoradiotherapy group and 74·8% (70·1-78·8) in the placebo-chemoradiotherapy group. The hazard ratio for death was 0·67 (95% CI 0·50-0·90; p=0·0040), meeting the protocol-specified primary objective."
+      }
+    },
+    {
+      "id": "gyn-a18-safety",
+      "cohort": "gyn-a18-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab with cisplatin-based chemoradiotherapy, then pembrolizumab",
+          "percent": 78
+        },
+        {
+          "group": "Placebo with cisplatin-based chemoradiotherapy, then placebo",
+          "percent": 70
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "413 (78%) of 528 patients in the pembrolizumab-chemoradiotherapy group and 371 (70%) of 530 in the placebo-chemoradiotherapy group had a grade 3 or higher adverse event, with anaemia, white blood cell count decreased, and neutrophil count decreased being the most common adverse events."
+      }
+    }
+  ],
+  "39419054": [
+    {
+      "id": "gyn-interlace-pfs",
+      "cohort": "gyn-interlace",
+      "endpoint": "Progression-free survival",
+      "population": "INTERLACE, locally advanced cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Induction with carboplatin and paclitaxel followed by cisplatin-based chemoradiotherapy",
+      "referenceGroup": "Cisplatin-based chemoradiotherapy alone",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 67
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 67 months, 5-year progression-free survival rates were 72% in the induction chemotherapy with chemoradiotherapy group and 64% in the chemoradiotherapy alone group with a hazard ratio (HR) of 0·65 (95% CI 0·46-0·91, p=0·013)."
+      }
+    },
+    {
+      "id": "gyn-interlace-os",
+      "cohort": "gyn-interlace",
+      "endpoint": "Overall survival",
+      "population": "INTERLACE, locally advanced cervical cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Induction with carboplatin and paclitaxel followed by cisplatin-based chemoradiotherapy",
+      "referenceGroup": "Cisplatin-based chemoradiotherapy alone",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 67
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 67 months, 5-year progression-free survival rates were 72% in the induction chemotherapy with chemoradiotherapy group and 64% in the chemoradiotherapy alone group with a hazard ratio (HR) of 0·65 (95% CI 0·46-0·91, p=0·013). 5-year overall survival rates were 80% in the induction chemotherapy with chemoradiotherapy group and 72% in the chemoradiotherapy alone group, with an HR of 0·60 (95% CI 0·40-0·91, p=0·015)."
+      }
+    },
+    {
+      "id": "gyn-interlace-safety",
+      "cohort": "gyn-interlace-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "INTERLACE, locally advanced cervical cancer, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Induction with carboplatin and paclitaxel followed by cisplatin-based chemoradiotherapy",
+          "percent": 59
+        },
+        {
+          "group": "Cisplatin-based chemoradiotherapy alone",
+          "percent": 48
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or greater adverse events were reported in 147 (59%) of 250 individuals in the induction chemotherapy with chemoradiotherapy group versus 120 (48%) of 250 individuals in the chemoradiotherapy alone group."
+      }
+    }
+  ],
+  "38095881": [
+    {
+      "id": "gyn-k826-with-bev-os",
+      "cohort": "gyn-k826-with-bev",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1, with bevacizumab",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1, with bevacizumab",
+        "basis": "measured-characteristic",
+        "containedIn": "KEYNOTE-826, PD-L1 CPS ≥1"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy with bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy with bevacizumab",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.87,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "In the CPS greater than or equal to 1 population, hazard ratios (HRs) for OS favored the pembrolizumab group in all subgroups: with bevacizumab (HR, 0.62; 95% CI, 0.45-0.87) and without bevacizumab (HR, 0.67; 95% CI, 0.47-0.96)"
+      }
+    },
+    {
+      "id": "gyn-k826-without-bev-os",
+      "cohort": "gyn-k826-without-bev",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1, without bevacizumab",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1, without bevacizumab",
+        "basis": "measured-characteristic",
+        "containedIn": "KEYNOTE-826, PD-L1 CPS ≥1"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum chemotherapy without bevacizumab",
+      "referenceGroup": "Placebo plus platinum chemotherapy without bevacizumab",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "In the CPS greater than or equal to 1 population, hazard ratios (HRs) for OS favored the pembrolizumab group in all subgroups: with bevacizumab (HR, 0.62; 95% CI, 0.45-0.87) and without bevacizumab (HR, 0.67; 95% CI, 0.47-0.96)"
+      }
+    }
+  ]
+}

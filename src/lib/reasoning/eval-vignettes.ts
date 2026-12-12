@@ -169,6 +169,13 @@ const missing: Case[] = [
 ];
 
 const boundaries: Case[] = [
+  ["gyn-cervical-cps", "Does a pending or negative combined positive score support pembrolizumab for recurrent cervical cancer?",
+    { model: "gyn-cervical-decision", visits: [
+      { patient: { cancer: "recurrent-metastatic-cervical-cancer", phase: ["metastatic-first-line"] },
+        unknown: { "gyn-cervical-pembrolizumab": ["cervicalCps"] }, excludes: ["gyn-a18", "gyn-interlace"] },
+      { patient: { cancer: "recurrent-metastatic-cervical-cancer", phase: ["metastatic-first-line"], cervicalCps: ["below-1"] },
+        excludes: ["gyn-cervical-pembrolizumab"], scope: [["gyn-k826-os", "gyn-k826-low-cps", "residual", true]] },
+    ] }],
   ["sentinel-only", "Stage III before definitive surgery, only a microscopic sentinel finding",
     single(mel, { ...resectedMel, phase: ["neoadjuvant"], melanomaNodalPresentation: ["sentinel-node-only"] },
       { excludes: ["opt-mel-neoadjuvant-ipi-nivo", "opt-mel-perioperative-pembrolizumab"] })],
@@ -245,6 +252,14 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["gyn-first-line", "Can first-line immunotherapy regimens be ranked for untreated advanced endometrial cancer with deficient repair?",
+    single("gyn-endometrial-decision", {
+      cancer: "advanced-recurrent-endometrial-cancer", phase: ["metastatic-first-line"], endometrialHistory: ["untreated"], mismatchRepair: ["deficient"],
+    }, {
+      pair: ["gyn-ruby-d", "gyn-gy018-d"], applies: ["gyn-ola-d", "gyn-duo-d"],
+      excludes: ["gyn-ruby-p", "gyn-gy018-p", "gyn-lenvatinib-pembrolizumab"],
+      uncertainty: ["gyn-ola-d", "gyn-no-head-to-head"],
+    })],
   ["cdk-indirect", "monarchE and NATALEE in high-risk node-positive disease",
     single(hr, highRisk, { pair: [abema, ribo], uncertainty: [abema, "hrpos-no-cdk46-head-to-head"] })],
   ["egfr-indirect", "FLAURA2 and MARIPOSA share an osimertinib control",

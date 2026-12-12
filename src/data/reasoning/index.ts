@@ -31,6 +31,7 @@ import { glioblastomaMgmt } from "./glioblastoma-mgmt";
 import { colonAdjuvant } from "./colon-adjuvant";
 import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
+import { gynaeEndometrialCervical } from "./gynae-endometrial-cervical";
 import { urothelialTreatment } from "./urothelial-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
 import { ingestionBackfill } from "./ingestion-backfill-2026-12";
@@ -64,6 +65,7 @@ const rawSlices = [
   ["melanoma-io", melanomaIo],
   ["rcc-treatment", rccTreatment],
   ["dlbcl-treatment", dlbclTreatment],
+  ["gynae-endometrial-cervical", gynaeEndometrialCervical],
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
   ["mastectomy-type", mastectomyType],

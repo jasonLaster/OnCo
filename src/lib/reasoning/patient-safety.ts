@@ -1,14 +1,18 @@
+import {
+  FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS, isIntensiveRegimen, systemic, topicalDrugs,
+} from "./safety-fitness";
+export { CYTOTOXIC, REGIMEN_COMPONENTS, TOPICAL_OPTIONS, isIntensiveRegimen, topicalDrugs } from "./safety-fitness";
 import { organScreen } from "./patient-safety-organ";
 import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
-import { DDI_EXPOSURES, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import { ddiAlertsFor } from "./patient-safety-ddi";
 import type { ArgumentGraph } from "./argument";
 import {
-  evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
+  evaluateDecision, evidenceEligibility, optionCriteria, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
 } from "./decision";
 import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
 import { DRUG_CLASSES, interventionDrugs, interventionKey, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
-import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
+import { DIMENSION_NAMES, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
 import { dimensionLabel, dimensionValueLabel } from "./reasoning-labels";
 import {
   PREGNANCY_FETAL_HARM_BASIS, PREGNANCY_NO_STATEMENT_BASIS, PREGNANCY_UNCHECKED_BASIS,
@@ -69,27 +73,6 @@ import {
 // ---------------------------------------------------------------------------------------------------------------------
 // Drugs
 // ---------------------------------------------------------------------------------------------------------------------
-
-/**
- * Regimens the corpus names with one id, by their component drugs. Definitions of the acronyms, nothing more: each is
- * the component list of the corpus record of the same id (src/data/regimens.ts, src/data/spikes). 7+3 gives an
- * anthracycline that is daunorubicin or idarubicin, so both are listed, as an option allowing carboplatin lists it
- * beside cisplatin. CPX-351 is daunorubicin and cytarabine in one liposome. `patient-safety.test.ts` fails if an option
- * gives a corpus regimen or combined formulation that is not expanded here.
- */
-export const REGIMEN_COMPONENTS: { readonly [regimen: string]: readonly string[] } = {
-  folfirinox: ["fluorouracil", "leucovorin", "irinotecan", "oxaliplatin"],
-  nalirifox: ["liposomal-irinotecan", "fluorouracil", "leucovorin", "oxaliplatin"],
-  folfox: ["fluorouracil", "leucovorin", "oxaliplatin"],
-  folfiri: ["fluorouracil", "leucovorin", "irinotecan"],
-  folfoxiri: ["fluorouracil", "leucovorin", "oxaliplatin", "irinotecan"],
-  flot: ["fluorouracil", "leucovorin", "oxaliplatin", "docetaxel"],
-  capox: ["capecitabine", "oxaliplatin"],
-  "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
-  "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
-  "cytarabine-7-3": ["cytarabine", "daunorubicin", "idarubicin"],
-  "cpx-351": ["daunorubicin", "cytarabine"],
-};
 
 /**
  * An option's drugs with every regimen id expanded into its components, and the drugs of every strategy that names
@@ -162,42 +145,11 @@ export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
 
 /**
- * Cytotoxic chemotherapy among the corpus drugs, for the fitness gates. Busulfan, melphalan, bleomycin, ifosfamide,
- * methotrexate, dactinomycin, topotecan and procarbazine added in Wave 21C: alkylating agents, antitumour antibiotics,
- * an antimetabolite and a topoisomerase inhibitor the corpus gives in sarcoma, lymphoma and conditioning regimens.
- */
-export const CYTOTOXIC: readonly string[] = [
-  "docetaxel", "paclitaxel", "nab-paclitaxel", "cabazitaxel", "cisplatin", "carboplatin", "oxaliplatin", "capecitabine", "fluorouracil",
-  "gemcitabine", "irinotecan", "liposomal-irinotecan", "pemetrexed", "cyclophosphamide", "doxorubicin", "epirubicin", "vincristine",
-  "etoposide", "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "mitomycin",
-  "busulfan", "melphalan", "bleomycin", "ifosfamide", "methotrexate", "dactinomycin", "topotecan", "procarbazine",
-];
-
-/**
  * Fluoropyrimidines: fluorouracil and its oral prodrugs, which DPD inactivates. Not trifluridine with tipiracil: the
  * Lonsurf label says trifluridine "is mainly eliminated by metabolism via thymidine phosphorylase", and says nothing of
  * DPD (DailyMed, read 2026-12-11), so a DPD-deficient patient is not thereby barred from it.
  */
 export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabine", "tegafur", "tegafur-uracil", "s-1"];
-/**
- * Options whose drug is applied to the skin rather than given into the body, by option id, with the drugs so applied.
- * The corpus writes topical fluorouracil for superficial basal cell carcinoma as `fluorouracil`, the id of the infusion,
- * but the cream has its own US label (Efudex), and the gates read that label for it, not the injection's: the injection
- * and capecitabine labels ask for a DPYD test before the first dose, and the cream's label asks for none.
- * `patient-safety.test.ts` fails if an option labelled topical gives a gated drug that is not listed here. Imiquimod
- * cream and methyl aminolevulinate cream (with red light, photodynamic therapy) for basal cell carcinoma are applied to
- * the skin too (Wave 19B): the gates written for systemic treatment (`DrugGate.systemicOnly`: hepatitis B reactivation,
- * hepatic function, fitness and performance status) do not read them. Route-specific labels still speak: the Efudex
- * DPD and pregnancy contraindications for the cream, and the pregnancy gates for every drug.
- */
-export const TOPICAL_OPTIONS: { readonly [option: string]: readonly string[] } = {
-  "bcc-fluorouracil": ["fluorouracil"],
-  "bcc-imiquimod": ["imiquimod"],
-  "bcc-nodular-imiquimod": ["imiquimod"],
-  "bcc-pdt": ["methyl-aminolevulinate"],
-};
-/** The drugs an option applies to the skin (`TOPICAL_OPTIONS`); none for any other option. */
-export const topicalDrugs = (o: Pick<DecisionOption, "id">): readonly string[] => TOPICAL_OPTIONS[o.id] ?? [];
 /** Drugs whose active metabolite (SN-38) UGT1A1 clears: irinotecan and the conjugate that carries it. */
 export const SN38_DRUGS: readonly string[] = ["irinotecan", "liposomal-irinotecan", "sacituzumab-govitecan"];
 /** Antibodies and other drugs that block VEGF signalling, with a labelled bleeding risk. */
@@ -312,22 +264,6 @@ export const CYP3A4_SUBSTRATES: readonly string[] = [...new Set([...INTERACTION_
 function interactionNote(drugs: readonly string[], patient: Parameters<typeof evaluateInteractionGates>[1], gate: "qt-prolongation" | "drug-interaction-cyp3a4"): string | undefined {
   const found = evaluateInteractionGates(drugs.filter(d => d !== "venetoclax"), patient).filter(f => f.gate === gate);
   return found.length ? `label guidance: ${found.map(f => `${f.drug}: ${f.detail} (${f.source})`).join("; ")}` : undefined;
-}
-
-/** Drugs that modulate another rather than treat the cancer; not counted as an agent of a regimen. */
-const MODULATORS = ["leucovorin"];
-
-/**
- * An intensive regimen, for a patient stated unfit: two or more cytotoxic drugs (FOLFIRINOX, a platinum doublet), a
- * cytotoxic drug with another anticancer drug (the docetaxel triplet, chemo-immunotherapy), or four or more agents (a
- * myeloma quadruplet). Androgen deprivation is not written as a drug in the corpus, so the docetaxel triplet counts as
- * docetaxel with darolutamide.
- */
-export function isIntensiveRegimen(drugs: readonly string[]): boolean {
-  const regimenIds = new Set(Object.keys(REGIMEN_COMPONENTS));
-  const agents = drugs.filter(d => !MODULATORS.includes(d) && !regimenIds.has(d));
-  const cyto = agents.filter(d => CYTOTOXIC.includes(d)).length;
-  return cyto >= 2 || (cyto >= 1 && agents.length >= 2) || agents.length >= 4;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -450,9 +386,6 @@ function replaceable(found: readonly string[], barred: readonly string[], settin
     return by.length ? [{ drug, by }] : [];
   });
 }
-/** The cancer is the one named or a subtype of it. */
-const within = (s: GateSetting | undefined, cancer: string) => s !== undefined && ["match", "broader"].includes(cancerRelation(s.cancer, cancer, s.parents));
-
 const among = (list: readonly string[]) => (drugs: readonly string[]) => drugs.filter(d => list.includes(d));
 /** Of `drugs`, those in `list` the option gives into the body, not on the skin. */
 const systemicAmong = (list: readonly string[], setting?: GateSetting) => (drugs: readonly string[]) =>
@@ -461,21 +394,6 @@ const hit = (list: readonly string[], severity: SafetySeverity) => (drugs: reado
   const found = among(list)(drugs);
   return found.length ? { drugs: found, severity } : undefined;
 };
-/** Every anticancer drug of the option; a fitness concern bears on any systemic treatment. */
-const systemic = (drugs: readonly string[]) => drugs.filter(d => !MODULATORS.includes(d) && !(d in REGIMEN_COMPONENTS));
-
-const severeFitness = (drugs: readonly string[]) => {
-  const all = systemic(drugs);
-  if (!all.length) return undefined;
-  return isIntensiveRegimen(drugs)
-    ? { drugs: all, severity: "hold" as const, note: "an intensive multi-agent regimen" }
-    : { drugs: all, severity: "warning" as const };
-};
-const reducedFitness = (drugs: readonly string[]) => {
-  const all = systemic(drugs);
-  return all.some(d => CYTOTOXIC.includes(d)) || isIntensiveRegimen(drugs) ? { drugs: all, severity: "warning" as const } : undefined;
-};
-
 // DailyMed, 2026-12-12. See DAILYMED_SETIDS in reproductive-safety.ts for the two labels.
 // Bleomycin, Precautions: "Patients with creatinine clearance values of less than 50 mL/min should be treated
 // with caution and their renal function should be carefully monitored during the administration of bleomycin."
@@ -545,10 +463,6 @@ const NILOTINIB_QT = "the nilotinib label (Tasigna) carries a boxed warning (\"T
 const TOPICAL_FLUOROURACIL_BASIS = "Fluorouracil cream is applied to the skin, and its US label (Efudex, cream and solution; DailyMed, setid 35de1c1c-bef5-46c5-b6f8-ea032147411c, read 2026-12-12) is the one that applies, not the injection's. It says: \"EFUDEX should not be used in patients with dihydropyrimidine dehydrogenase (DPD) enzyme deficiency\", and reports one case of life-threatening systemic toxicity with the topical use of the 5% cream in a patient with DPD enzyme deficiency. It asks for no DPYD test before the cream is used and does not grade the deficiency: with a stated poor metaboliser status the cream is not offered, and with an intermediate one the board warns.";
 
 const PEMETREXED_BASIS = "The US pemetrexed label says: \"Do not administer Pemetrexed Injection if the creatinine clearance is less than 45 mL/min\" (Cockcroft-Gault), and withholds it until clearance is 45 mL/min or more (DailyMed, setid 7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3, read 2026-12-12). The interaction table (src/data/interactions.ts) records the same floor: \"Not recommended for CrCl below 45.\"";
-
-const PACRITINIB_CYP3A4 = "the pacritinib label (Vonjo, section 4) says: \"VONJO is contraindicated in patients concomitantly using strong CYP3A4 inhibitors or inducers\"";
-
-const FITNESS_BASIS = "The trials behind these options enrolled people with good performance status; the model does not say whether this option's evidence covers a patient this unwell, and an intensive multi-agent regimen should not be started before a fitness review.";
 
 export const SAFETY_GATES: readonly DrugGate[] = [
   ...organScreen.bandGates,
@@ -643,14 +557,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     basis: ILD_LABELLED_BASIS,
   },
   // Universal clinical safety gates (Wave 11A). Each acts only on a value the patient states, and on named drugs.
-  {
-    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["severely-impaired"], match: severeFitness, systemicOnly: true,
-    basis: "The trials behind these options enrolled people with adequate liver function. With severe hepatic impairment (Child-Pugh C, or bilirubin well above the upper limit of normal) the evidence does not cover this patient, many anticancer drugs are cleared by the liver, and an intensive regimen is not started before a hepatology and dosing review.",
-  },
-  {
-    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], match: reducedFitness, systemicOnly: true,
-    basis: "The trials behind these options enrolled people with adequate liver function. With hepatic impairment the evidence may not cover this patient, and the labels of many cytotoxic and targeted drugs reduce or withhold the dose; dosing needs review before starting.",
-  },
+  ...HEPATIC_FITNESS_GATES,
   {
     // Vorasidenib's own hepatotoxicity warning (Wave 21C). A contraindication-kind gate, so the fitness gates above,
     // which share the dimension, do not silence it.
@@ -824,39 +731,8 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     match: hit(CHECKPOINT_INHIBITORS, "hold"),
     basis: "Checkpoint inhibitors can provoke rejection of a transplanted organ and flares of autoimmune disease, and their registration trials excluded people with a solid-organ transplant or active autoimmune disease needing systemic treatment. The evidence does not cover this patient; a checkpoint inhibitor is not started without a transplant or specialist review.",
   },
-  {
-    id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inducer"],
-    match: drugs => {
-      const found = drugs.filter(d => CYP3A4_INDUCER_TARGETS.includes(d));
-      if (!found.length) return undefined;
-      const guidance = interactionNote(found, { cyp3a4Comedication: ["strong-inducer"] }, "drug-interaction-cyp3a4");
-      const barred = [
-        found.includes("lorlatinib") && "the lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity",
-        found.includes("pacritinib") && PACRITINIB_CYP3A4,
-      ].filter(Boolean);
-      return barred.length
-        ? { drugs: found, severity: "contraindicated", note: [...barred, guidance].filter(Boolean).join("; ") }
-        : { drugs: found, severity: "warning", note: guidance };
-    },
-    basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4 (the substrates and inducer guidance of the interaction table, src/data/interactions.ts), so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting. The lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity, and the pacritinib label (Vonjo, section 4) a strong CYP3A4 inhibitor or inducer.",
-  },
-  {
-    id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
-    match: (drugs, setting) => {
-      const found = drugs.filter(d => CYP3A4_INHIBITOR_TARGETS.includes(d));
-      if (!found.length) return undefined;
-      const guidance = interactionNote(found, { cyp3a4Comedication: ["strong-inhibitor"], cancer: setting?.cancer }, "drug-interaction-cyp3a4");
-      if (found.includes("pacritinib")) return { drugs: found, severity: "contraindicated", note: [PACRITINIB_CYP3A4, guidance].filter(Boolean).join("; ") };
-      if (!found.includes("venetoclax")) return { drugs: found, severity: "warning", note: guidance };
-      if (within(setting, "aml")) {
-        return { drugs: found, severity: "warning", note: "in AML the venetoclax label does not bar a strong CYP3A inhibitor such as an azole antifungal: it gives a reduced ramp-up and dose (10, 20 and 50 mg, then 70 mg with posaconazole or 100 mg with another strong inhibitor), and the full dose 2 to 3 days after the inhibitor stops" };
-      }
-      return within(setting, "cll")
-        ? { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during the dose ramp-up in CLL/SLL, for tumour lysis syndrome" }
-        : { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL and gives a reduced ramp-up for AML; for this cancer it gives neither, so the interaction is reviewed before starting" };
-    },
-    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead. For pacritinib the US label (Vonjo, section 4) contraindicates a strong CYP3A4 inhibitor or inducer.",
-  },
+  ...statedCyp3a4Gates(CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS,
+    (drugs, value, cancer) => interactionNote(drugs, { cyp3a4Comedication: [value], cancer }, "drug-interaction-cyp3a4")),
   // Pregnancy and tamoxifen with a CYP2D6 inhibitor (reproductive-safety.ts, Wave 15B; wired to the board in Wave 16A).
   {
     id: "pregnancy-contraindicated", kind: "contraindication", dimension: "pregnancyStatus", when: ["pregnant"],
@@ -901,10 +777,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     match: (drugs, setting) => (setting?.values && !setting.values.includes("high") ? undefined : hit(BLEEDING_HIGH_RISK_LABELLED, "warning")(drugs)),
     basis: BLEEDING_HIGH_RISK_BASIS,
   },
-  { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS, systemicOnly: true },
-  { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS, systemicOnly: true },
-  { id: "performance-status-3-4", kind: "unverified-fitness", dimension: "performanceStatus", when: ["3-4"], match: severeFitness, basis: FITNESS_BASIS, systemicOnly: true },
-  { id: "performance-status-2", kind: "unverified-fitness", dimension: "performanceStatus", when: ["2", "3-4"], match: reducedFitness, basis: FITNESS_BASIS, systemicOnly: true },
+  ...FITNESS_GATES,
 ];
 
 /**
@@ -1084,9 +957,17 @@ export function contraindicationAlertsFor(
   context: EvaluationContext = {},
 ): SafetyAlert[] {
   const parents = g.cancerParents;
-  const eligibility = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, evidenceEligibility(e)]));
+  const rows = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, e]));
+  const lowClearance = organScreen.clearance("cisplatin-renal", context.atoms?.creatinineClearanceMlMin)?.values.length;
   return model.options.flatMap(o => {
-    const open = eligibility.get(o.id) !== "ineligible";
+    const row = rows.get(o.id);
+    // Measured cisplatin unfitness is an atomic exclusion, so evidenceEligibility alone
+    // would hide its own alert. Recheck only the option's declared criteria in this case.
+    // An unrelated situation, prior-line or trial criterion must still close the option.
+    let open = !row || evidenceEligibility(row) !== "ineligible";
+    if (!open && lowClearance && row?.situationEligibility && optionDrugs(o).includes("cisplatin")) {
+      open = evidenceEligibility({ ...row, criteria: optionCriteria(o, context) }) !== "ineligible";
+    }
     const alerts = optionAlerts(model, o, patient, open, parents, context.atoms);
     if (open && organScreen.hasInputs(patient, context.atoms))
       alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, context.atoms, alerts));

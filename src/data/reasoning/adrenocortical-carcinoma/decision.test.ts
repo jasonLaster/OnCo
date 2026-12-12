@@ -22,3 +22,16 @@ it("routes Rx to review and keeps the ADIUVO estimate with its clear-margin, low
     expect(active.flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim))).not.toContain("acc-adiuvo-os-5y");
   }
 });
+
+it("keeps negative trials visible below the previously treated options with supporting evidence", () => {
+  const m = decisionModels.find(m => m.id === "adrenocortical-carcinoma-decision")!;
+  const board = compareOptionsForBoard(argumentGraph(), m, { cancer: "adrenocortical", accSetting: ["previously-treated"] });
+  expect(board.strata[0]).toContain("acc-cabozantinib");
+  for (const [id, claim] of [["acc-linsitinib", "acc-galacctic-os-hr"], ["acc-nivolumab", "acc-nivo-mpfs"]]) {
+    const option = board.options.find(o => o.id === id)!;
+    expect(option).toMatchObject({ applies: true, for: [], against: [{ claim }], dominatedBy: [] });
+    expect(board.strata[0]).not.toContain(id);
+    expect(board.strata.slice(1).flat()).toContain(id);
+    expect(board.comparable.some(edge => edge.loser === id)).toBe(false);
+  }
+});

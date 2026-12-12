@@ -36,6 +36,7 @@ type Probe = {
   option: string;
   expected: Eligibility;
   omit?: Dimension;
+  additionalMissing?: Dimension[];
   priorDrugs?: string[];
   screen?: ScreenDimension;
   challenge?: Challenge;
@@ -44,7 +45,7 @@ type Probe = {
 type Scenario = { id: string; group: Group; specialty: string; question: string; probes: Probe[] };
 const patient = (cancer: string, facts: Facts): Situation =>
   SituationSchema.parse({ cancer, ...Object.fromEntries(Object.entries(facts).map(([key, value]) => [key, [value]])) });
-const yes = (option: string, p: Situation, omit?: Dimension, more: Partial<Pick<Probe, "challenge" | "priorDrugs" | "screen" | "unmet">> = {}): Probe =>
+const yes = (option: string, p: Situation, omit?: Dimension, more: Partial<Pick<Probe, "challenge" | "priorDrugs" | "screen" | "unmet" | "additionalMissing">> = {}): Probe =>
   ({ option, patient: p, expected: "applies", omit, ...more });
 const no = (option: string, p: Situation): Probe => ({ option, patient: p, expected: "ineligible" });
 const warning = (facts: Facts, gate: string): Challenge => ({ facts, alerts: [[gate, "warning"]] });
@@ -265,7 +266,14 @@ export const specialtyCases: Scenario[] = [
       "neoadjuvantHer2Therapy", { screen: "cardiacFunction", challenge: cardiac })),
   breast("B3", "Early breast", "Do four or more nodes put the HR-positive case in the abemaciclib population?",
     yes("opt-hrpos-abemaciclib", patient("breast-cancer", { phase: adjuvant, receptorStatus: hr, axillaryNodes: "4-or-more" }), "axillaryNodes",
-      { challenge: warning(ild, "ild-labelled") })),
+      // With node count withheld, 1–3 nodes remain possible. The model also reads grade 3
+      // (monarchE cohort 1) and lower grade with high Ki-67 (cohort 2, outside the FDA
+      // indication). These are trial branches, not a Ki-67 requirement for four or more nodes.
+      // https://www.fda.gov/drugs/cancer-approvals/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy
+      { additionalMissing: ["histologicGrade", "ki67"], challenge: warning(ild, "ild-labelled") }),
+    // Rule out both modelled 1–3-node routes. Only node count can now change eligibility.
+    yes("opt-hrpos-abemaciclib", patient("breast-cancer", { phase: adjuvant, receptorStatus: hr,
+      axillaryNodes: "4-or-more", histologicGrade: "2", ki67: "below-20-percent" }), "axillaryNodes")),
   breast("B4", "Metastatic breast", "After endocrine therapy, does prior pneumonitis hold the HER2-low ADC option?",
     yes("mhrpos-tdxd-low", patient("breast-cancer", { ...advancedBreast, her2LowStatus: "her2-low" }), "her2LowStatus",
       { priorDrugs: ["letrozole"], unmet: "letrozole", challenge: { facts: ild, alerts: [["ild-deruxtecan", "hold"]] } })),
@@ -287,56 +295,7 @@ type CaseResult = Pick<Scenario, "id" | "group" | "specialty" | "question"> & {
 
 // No blanket exemptions by scenario or axis. A changed failure or an extra failure
 // must be investigated. A repaired one makes the old declaration stale.
-const knownGaps: Record<string, { explanation: string; failures: string[] }> = {
-  I2: {
-    explanation: "The browser flags neuropathy but omits the server's hepatic warning for FOLFIRINOX.",
-    failures: [
-      "panc-met-ff challenge server vs browser | hepatic-function/warning/hepaticFunction/fluorouracil+irinotecan+oxaliplatin/direct, neuropathy/warning/baselineNeuropathy/oxaliplatin/direct | neuropathy/warning/baselineNeuropathy/oxaliplatin/direct",
-      "panc-met-ff challenge hepatic-function server/browser/board | warning/warning/warning | warning/none/warning",
-    ],
-  },
-  U5: {
-    explanation: "Measured clearance excludes cisplatin before server alert generation. The board leaves it unranked but only the browser emits the renal contraindication.",
-    failures: [
-      "uro-nivolumab-gc challenge server vs browser | none | cisplatin-renal/contraindicated/renalFunction/cisplatin/direct",
-      "uro-nivolumab-gc challenge cisplatin-renal server/browser/board | contraindicated/contraindicated/contraindicated | none/contraindicated/none",
-    ],
-  },
-  H4: {
-    explanation: "The browser lacks the strong CYP3A inhibitor warning shown for venetoclax in AML on the server and board.",
-    failures: [
-      "aml-venetoclax-azacitidine-unfit challenge server vs browser | drug-interaction-cyp3a4/warning/cyp3a4Comedication/venetoclax/direct | none",
-      "aml-venetoclax-azacitidine-unfit challenge drug-interaction-cyp3a4 server/browser/board | warning/warning/warning | warning/none/warning",
-    ],
-  },
-  H6: {
-    explanation: "The server and board contraindicate pacritinib with a strong CYP3A inhibitor. The browser has no matching gate.",
-    failures: [
-      "mpn-pacritinib challenge server vs browser | drug-interaction-cyp3a4/contraindicated/cyp3a4Comedication/pacritinib/direct | none",
-      "mpn-pacritinib challenge drug-interaction-cyp3a4 server/browser/board | contraindicated/contraindicated/contraindicated | contraindicated/none/contraindicated",
-    ],
-  },
-  C1: {
-    explanation: "The browser omits the server's performance status 2 warning for temozolomide alone with and without MGMT.",
-    failures: [
-      "tmz-alone baseline server vs browser | performance-status-2/warning/performanceStatus/temozolomide/deferred | none",
-      "tmz-alone without mgmtMethylation server vs browser | performance-status-2/warning/performanceStatus/temozolomide/deferred | none",
-    ],
-  },
-  C3: {
-    explanation: "The browser lacks the vorasidenib liver warning present on the server and board.",
-    failures: [
-      "idhg-vorasidenib-astrocytoma challenge server vs browser | vorasidenib-hepatic/warning/hepaticFunction/vorasidenib/direct | none",
-      "idhg-vorasidenib-astrocytoma challenge vorasidenib-hepatic server/browser/board | warning/warning/warning | warning/none/warning",
-    ],
-  },
-  B3: {
-    explanation: "Both surfaces abstain and ask for node count. They also request grade and Ki-67 from alternate one-to-three-node branches, failing the single-test precision check.",
-    failures: [
-      "opt-hrpos-abemaciclib without axillaryNodes missing/board/nextTests | axillaryNodes/axillaryNodes/axillaryNodes | axillaryNodes,histologicGrade,ki67/axillaryNodes,histologicGrade,ki67/axillaryNodes,histologicGrade,ki67",
-    ],
-  },
-};
+const knownGaps: Record<string, { explanation: string; failures: string[] }> = {};
 export const failureKey = (c: Check) => [c.label, c.expected, c.observed].join(" | ");
 const sorted = (a: string[]) => a.sort().join("\n");
 
@@ -414,7 +373,8 @@ export function runSpecialtyEval() {
           String(shouldRank) + "/" + shouldRank, String(b?.applies) + "/" + ranked, !shouldRank && (ranked || b?.applies));
         if (expected === "undetermined" && omit) {
           const next = board.nextTests.filter(t => t.resolves.includes(option)).map(t => t.dimension);
-          check("abstention", name + " missing/board/nextTests", [omit, omit, omit].join("/"),
+          const missing = [omit, ...(probe.additionalMissing ?? [])].sort().join(",");
+          check("abstention", name + " missing/board/nextTests", [missing, missing, missing].join("/"),
             [row?.missingDimensions, b?.missingDimensions, next].map(ds => ds?.slice().sort().join(",")).join("/"));
         }
         if (label === "prior removed")

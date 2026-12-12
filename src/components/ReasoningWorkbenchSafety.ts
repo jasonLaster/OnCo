@@ -1,5 +1,6 @@
+import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, topicalDrugs } from "@/lib/reasoning/safety-fitness";
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
-import { ddiWarnings, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
+import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 
 /**
@@ -9,13 +10,12 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * is written on (kidney and heart function, nerve damage and lung inflammation before treatment, whether a checkpoint
  * inhibitor is possible) and checks them against each option's drugs with the safety gates of
  * src/lib/reasoning/patient-safety.ts. That module reaches the engine and the schema, so it cannot ship to the browser.
- * This file mirrors the drug gates the profile filter offers, and nothing else: the dimensions and their values, the
+ * This file mirrors the drug gates the profile filter offers: the dimensions and their values, the
  * drug lists, the regimen expansions and the severities. ReasoningWorkbenchSafety.test.ts compares the original gates
  * with `contraindicationAlertsFor` and checks the expanded regimens against the pregnancy label lists. It also mirrors
  * the radiotherapy-in-pregnancy gate (reproductive-safety.ts `radiotherapyPregnancyAlerts`, Wave 21C), which reads the
- * option's radiotherapy rather than its drugs. Some gates on facts the profile filter does not offer (DPYD,
- * QT, hepatitis B, CYP3A4, fitness) are engine-only, so vorasidenib's hepatotoxicity gate and the fitness lists
- * (`CYTOTOXIC`) have nothing to mirror here. Wave 22D: the HEPZATO KIT gates read an option's procedure
+ * option's radiotherapy rather than its drugs. Facts can also be supplied without a profile toggle. The shared
+ * fitness and stated CYP3A4 gates screen those inputs, and the organ screen covers vorasidenib. Wave 22D: the HEPZATO KIT gates read an option's procedure
  * (`procedure:percutaneous-hepatic-perfusion`) beside its melphalan, so the gates here receive the intervention keys
  * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
  * varices and brain metastases are engine-only.
@@ -28,6 +28,7 @@ export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | OrganGate
   | DdiGate
+  | typeof FITNESS_GATES[number]["id"] | "hepatic-function" | "drug-interaction-cyp3a4"
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
   | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
@@ -36,20 +37,7 @@ export type SafetyGateLiteId =
   // Wave 22D.
   | "hepatic-perfusion-cardiac" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding" | "bleeding-anticoagulation-prophylactic";
 
-/** patient-safety.ts `REGIMEN_COMPONENTS`. */
-export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly string[] } = {
-  folfirinox: ["fluorouracil", "leucovorin", "irinotecan", "oxaliplatin"],
-  nalirifox: ["liposomal-irinotecan", "fluorouracil", "leucovorin", "oxaliplatin"],
-  folfox: ["fluorouracil", "leucovorin", "oxaliplatin"],
-  folfiri: ["fluorouracil", "leucovorin", "irinotecan"],
-  folfoxiri: ["fluorouracil", "leucovorin", "oxaliplatin", "irinotecan"],
-  flot: ["fluorouracil", "leucovorin", "oxaliplatin", "docetaxel"],
-  capox: ["capecitabine", "oxaliplatin"],
-  "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
-  "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
-  "cytarabine-7-3": ["cytarabine", "daunorubicin", "idarubicin"],
-  "cpx-351": ["daunorubicin", "cytarabine"],
-};
+export { REGIMEN_COMPONENTS_LITE };
 
 /** intervention.ts `STRATEGY_COMPONENTS`: the drugs a strategy that names them gives, by its id. */
 export const STRATEGY_COMPONENTS_LITE: { readonly [strategy: string]: readonly string[] } = {
@@ -148,6 +136,8 @@ const RADIOTHERAPY_PREGNANCY_BASIS_LITE = "Radiotherapy to the pelvis cannot be 
 
 type GateLite = {
   id: SafetyGateLiteId;
+  systemicOnly?: boolean;
+  kind?: "unverified-fitness" | "contraindication";
   dimension: string;
   when: readonly string[];
   /** `values`: the person's stated values on the dimension, each among `when`. `keys`: the option's intervention keys. */
@@ -391,9 +381,9 @@ export function safetyRegimensLite(o: Pick<SafetyOptionLite, "intervention" | "c
  * patient-safety.ts `backboneMatch`: a gate the option's own drugs leave silent, read against each declared backbone.
  * Always a warning; the drugs are those any backbone trips, in backbone order.
  */
-function backboneMatchLite(gate: GateLite, o: SafetyOptionLite, values: readonly string[]): { drugs: string[]; severity: SafetySeverityLite } | undefined {
+function backboneMatchLite(o: SafetyOptionLite, match: GateLite["match"]): { drugs: string[]; severity: SafetySeverityLite } | undefined {
   if (!o.coAdministered?.length) return undefined;
-  const found = [...new Set(safetyRegimensLite(o).flatMap((r) => gate.match(r, values, o.intervention)?.drugs ?? []))];
+  const found = [...new Set(safetyRegimensLite(o).flatMap((r) => match(r)?.drugs ?? []))];
   return found.length ? { drugs: found, severity: "warning" } : undefined;
 }
 
@@ -439,6 +429,13 @@ export function safetyAlertsLite(
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
   const out: SafetyAlertLite[] = [];
+  // Keep the profile toggles separate from gates that screen externally supplied facts.
+  const setting = { cancer: patient.cancer ?? situation.cancer, parents };
+  const gates: GateLite[] = [
+    ...SAFETY_GATES_LITE, ...HEPATIC_FITNESS_GATES,
+    ...STATED_CYP3A4_LITE.map(gate => ({ ...gate, match: (drugs: readonly string[]) => gate.match(drugs, setting) })),
+    ...FITNESS_GATES,
+  ];
   const active = expandedGates.filter(gate => {
     const values = patient[gate.dimension];
     return Array.isArray(values) && values.some(v => gate.when.includes(v)) && !values.some(v => gate.unless?.includes(v));
@@ -450,14 +447,22 @@ export function safetyAlertsLite(
     if (!drugs.length && !o.coAdministered?.length && !fields.length) continue;
     const branches = o.branches as unknown as Lite[];
     if (evaluateEligibilityLite(branches, patient, parents).eligibility === "ineligible") continue;
-    for (const gate of SAFETY_GATES_LITE) {
+    const fitness = new Set<string>();
+    for (const gate of gates) {
+      // Severe fitness gates take priority over their broader fallback on the same dimension.
+      if (gate.kind === "unverified-fitness" && fitness.has(gate.dimension)) continue;
       const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
       const values = reading?.values ?? patient[gate.dimension];
       if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
-      const m = (drugs.length ? gate.match(drugs, stated, o.intervention, reading?.n) : undefined) ?? backboneMatchLite(gate, o, stated);
+      const match = (regimen: readonly string[]) => {
+        const read = gate.systemicOnly ? regimen.filter(d => !topicalDrugs(o).includes(d)) : regimen;
+        return read.length ? gate.match(read, stated, o.intervention, reading?.n) : undefined;
+      };
+      const m = match(drugs) ?? backboneMatchLite(o, match);
       if (!m) continue;
+      if (gate.kind === "unverified-fitness") fitness.add(gate.dimension);
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
     }

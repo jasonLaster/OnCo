@@ -112,6 +112,68 @@ export const DDI_LITE: DdiIndex = {
   ],
 };
 
+const PACRITINIB_CYP3A4 = "the pacritinib label (Vonjo, section 4) says: \"VONJO is contraindicated in patients concomitantly using strong CYP3A4 inhibitors or inducers\"";
+
+type CypSetting = { cancer: string; parents?: ReadonlyMap<string, string> };
+function within(setting: CypSetting | undefined, family: string) {
+  const seen = new Set<string>();
+  for (let id = setting?.cancer; id && !seen.has(id); id = setting?.parents?.get(id)) {
+    if (id === family) return true;
+    seen.add(id);
+  }
+  return false;
+}
+
+// A stated exposure can exclude an option, unlike the in-plan pair review below.
+// Both surfaces use the same rules. Only the server appends per-drug label notes.
+export function statedCyp3a4Gates(
+  inducerTargets: readonly string[], inhibitorTargets: readonly string[],
+  guidanceFor?: (drugs: string[], value: "strong-inhibitor" | "strong-inducer", cancer?: string) => string | undefined,
+) {
+  return [
+    {
+      id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inducer"],
+      match: (drugs: readonly string[]) => {
+        const found = drugs.filter(d => inducerTargets.includes(d));
+        if (!found.length) return undefined;
+        const guidance = guidanceFor?.(found, "strong-inducer");
+        const barred = [
+          found.includes("lorlatinib") && "the lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity",
+          found.includes("pacritinib") && PACRITINIB_CYP3A4,
+        ].filter(Boolean);
+        return barred.length
+          ? { drugs: found, severity: "contraindicated" as const, note: [...barred, guidance].filter(Boolean).join("; ") }
+          : { drugs: found, severity: "warning" as const, note: guidance };
+      },
+      basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4 (the substrates and inducer guidance of the interaction table, src/data/interactions.ts), so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting. The lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity, and the pacritinib label (Vonjo, section 4) a strong CYP3A4 inhibitor or inducer.",
+    },
+    {
+      id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
+      match: (drugs: readonly string[], setting?: CypSetting) => {
+        const found = drugs.filter(d => inhibitorTargets.includes(d));
+        if (!found.length) return undefined;
+        const guidance = guidanceFor?.(found, "strong-inhibitor", setting?.cancer);
+        if (found.includes("pacritinib")) return { drugs: found, severity: "contraindicated" as const, note: [PACRITINIB_CYP3A4, guidance].filter(Boolean).join("; ") };
+        if (!found.includes("venetoclax")) return { drugs: found, severity: "warning" as const, note: guidance };
+        if (within(setting, "aml")) {
+          return { drugs: found, severity: "warning" as const, note: "in AML the venetoclax label does not bar a strong CYP3A inhibitor such as an azole antifungal: it gives a reduced ramp-up and dose (10, 20 and 50 mg, then 70 mg with posaconazole or 100 mg with another strong inhibitor), and the full dose 2 to 3 days after the inhibitor stops" };
+        }
+        return within(setting, "cll")
+          ? { drugs: found, severity: "hold" as const, note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during the dose ramp-up in CLL/SLL, for tumour lysis syndrome" }
+          : { drugs: found, severity: "hold" as const, note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL and gives a reduced ramp-up for AML; for this cancer it gives neither, so the interaction is reviewed before starting" };
+      },
+      basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead. For pacritinib the US label (Vonjo, section 4) contraindicates a strong CYP3A4 inhibitor or inducer.",
+    },
+  ] as const;
+}
+
+// Directions with label guidance beyond the substrate list. These do not
+// establish substrate status for the separate in-plan interaction screen.
+export const STATED_CYP3A4_LITE = statedCyp3a4Gates(
+  [...DDI_LITE.substrates, "fruquintinib", "vandetanib"],
+  [...DDI_LITE.substrates, "sacituzumab-govitecan"],
+);
+
 const inhibitors = [
   ["pgp", "pgpComedication", "inhibitor", "pgp-inhibitor", "P-gp"],
   ["cyp2c8", "cyp2c8Comedication", "strong-inhibitor", "cyp2c8-inhibitor", "CYP2C8"],

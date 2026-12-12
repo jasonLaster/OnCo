@@ -10,7 +10,9 @@ import {
   CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED, HER2_DIRECTED, ILD_LABELLED, isIntensiveRegimen, LVEF_LABELLED,
   optionDrugs, QT_MONITORED, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, qtcBarsStart, readDimensions, REGIMEN_COMPONENTS,
   SAFETY_DIMENSIONS, SAFETY_GATES, safetyRegimens, TOPICAL_OPTIONS, topicalDrugs, unreadFactsFor,
+  BLEEDING_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CYTOTOXIC, HEART_FAILURE_BOXED, implausibleQtcMs, measuredQtcMs,
 } from "./patient-safety";
+import { COMBINATION_IDS } from "./reproductive-safety";
 import { interventionDrugs, STRATEGY_COMPONENTS } from "./intervention";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
@@ -475,7 +477,7 @@ describe("safety in the engine", () => {
     const discordant = { atoms: { mmrIhc: "deficient", msi: "stable" } };
     const r = row("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", discordant);
     expect([r.eligibility, ...r.missingDimensions]).toEqual(["undetermined", "mismatchRepair"]);
-    expect(issues("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", discordant).find(x => x.kind === "eligibility-undetermined")?.detail).toMatch(/mismatchRepair.*disagree/);
+    expect(issues("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", discordant).find(x => x.kind === "eligibility-undetermined")?.detail).toMatch(/disagree; mismatch repair status is unknown/);
     expect(row("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", { atoms: { mmrIhc: "deficient", msi: "high" } }).eligibility).toBe("applies");
 
     const negative = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["50-or-more"], nsclcHistology: ["non-squamous"] });
@@ -600,7 +602,7 @@ describe("an indeterminate assay is no result (Wave 13A)", () => {
       const r = row(indeterminate, id);
       expect([r.eligibility, ...r.missingDimensions], id).toEqual(["undetermined", "mgmtMethylation"]);
       const issue = validatePlan(g, model(gbm), indeterminate, [id]).issues.find(x => x.kind === "eligibility-undetermined");
-      expect(issue?.detail, id).toMatch(/mgmtMethylation.*no result/);
+      expect(issue?.detail, id).toMatch(/MGMT methylation assay.*no result/);
     }
     // A definite result still decides them, each way.
     expect(row(P({ ...older, mgmtMethylation: ["methylated"] }), "tmz-alone").eligibility).toBe("applies");
@@ -1058,7 +1060,7 @@ describe("Wave 17B1: fluorouracil cream is read on its own label", () => {
   it("lists every option labelled topical that gives a gated drug, and nothing else", () => {
     for (const [id, drugs] of Object.entries(TOPICAL_OPTIONS)) {
       const f = boardFixture(id);
-      expect(f.o.label, id).toMatch(/topical/i);
+      expect(f.o.label, id).toMatch(/topical|imiquimod|photodynamic/i);
       expect(optionDrugs(f.o), id).toEqual(expect.arrayContaining([...drugs]));
     }
     for (const m of decisionModels) for (const o of m.options) {
@@ -1202,5 +1204,203 @@ describe("Wave 17B1: the ejection fraction before trametinib and ripretinib", ()
       expect(boardRow(boardFixture(id, { cardiacFunction: ["lvef-preserved"] })).safety.filter(x => x.gate === "cardiac-lvef-labelled"), id).toEqual([]);
     }
     expect(fired).toBeGreaterThan(1);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Wave 19B: anticoagulation and bleeding risk, fail-closed pregnancy, board prose without schema ids, nilotinib and
+// ponatinib, topical routes, an implausible QTc and mitomycin
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** The one model and option of an option id, and the board for its first branch with these facts. */
+function w19Board(id: string, extra: Record<string, unknown> = {}, atoms?: Record<string, string | number>) {
+  const m = decisionModels.find(x => x.options.some(o => o.id === id));
+  if (!m) throw new Error(`no option ${id}`);
+  const o = m.options.find(x => x.id === id)!;
+  const patient = P({ ...optionSituations(o)[0], ...extra });
+  const board = compareOptionsForBoard(g, m, patient, { ...(o.requiresPrior.length ? { priorDrugs: o.requiresPrior } : {}), ...(atoms ? { atoms } : {}) });
+  return { m, o, patient, board, row: board.options.find(x => x.id === id)! };
+}
+const w19Giving = (drug: string) => decisionModels.flatMap(m => m.options.filter(o => optionDrugs(o).includes(drug)).map(o => o.id));
+
+describe("Wave 19B: anticoagulation and bleeding risk", () => {
+  it("are typed, scoped to every cancer, reserved and read by a gate", () => {
+    expect(DIMENSIONS.anticoagulation).toEqual(["none", "prophylactic", "therapeutic"]);
+    expect(DIMENSIONS.bleedingRisk).toEqual(["standard", "high"]);
+    expect(DIMENSION_NAMES.slice(-2)).toEqual(["anticoagulation", "bleedingRisk"]);
+    for (const d of ["anticoagulation", "bleedingRisk"] as const) {
+      expect(DIMENSION_META[d].cancers).toBe("all");
+      expect(DIMENSION_META[d].reservedReason).toBeTruthy();
+      expect(SAFETY_DIMENSIONS).toContain(d);
+    }
+    expect([...BLEEDING_LABELLED].sort()).toEqual(["acalabrutinib", "ibrutinib", "pacritinib", "pirtobrutinib", "zanubrutinib"]);
+  });
+
+  it("warns on each bleeding-labelled drug from a measured atom, naming bleeding and anticoagulation", () => {
+    for (const drug of BLEEDING_LABELLED) {
+      const base = P({ cancer: drug === "pacritinib" ? "primary-myelofibrosis" : "cll" });
+      const anti = contextSafetyFindings([drug], base, { atoms: { anticoagulation: "therapeutic" } }).filter(f => f.gate === "bleeding-anticoagulation");
+      expect(anti, drug).toHaveLength(1);
+      expect(anti[0]).toMatchObject({ severity: "warning", drugs: [drug] });
+      expect(anti[0].detail + anti[0].basis).toMatch(/\bhaemorrhage\b/);
+      expect(anti[0].detail + anti[0].basis).toMatch(/\banticoagulation\b/);
+      const risk = contextSafetyFindings([drug], base, { atoms: { bleedingRisk: "high" } }).filter(f => f.gate === "bleeding-high-risk");
+      expect(risk, drug).toHaveLength(1);
+      expect(risk[0].detail).toMatch(/bleeding risk/);
+      for (const [atom, v] of [["anticoagulation", "none"], ["anticoagulation", "prophylactic"], ["bleedingRisk", "standard"]]) {
+        expect(contextSafetyFindings([drug], base, { atoms: { [atom]: v } }).filter(f => f.gate.startsWith("bleeding-")), `${drug} ${atom}=${v}`).toEqual([]);
+      }
+    }
+    expect(contextSafetyFindings(["rituximab"], P({ cancer: "cll" }), { atoms: { anticoagulation: "therapeutic", bleedingRisk: "high" } })
+      .filter(f => f.gate.startsWith("bleeding-"))).toEqual([]);
+  });
+
+  it("warns on the board when the stated values include therapeutic anticoagulation or a high bleeding risk", () => {
+    const ids = w19Giving("acalabrutinib");
+    expect(ids.length).toBeGreaterThan(0);
+    const id = ids[0];
+    const on = (facts: Record<string, string[]>, gate: string) => w19Board(id, facts).row.safety.filter(a => a.gate === gate);
+    for (const v of [["therapeutic"], ["none", "therapeutic"], ["prophylactic", "therapeutic"]]) {
+      const [a, ...rest] = on({ anticoagulation: v }, "bleeding-anticoagulation");
+      expect(rest, v.join()).toEqual([]);
+      expect(a, v.join()).toMatchObject({ severity: "warning", dimension: "anticoagulation", drugs: expect.arrayContaining(["acalabrutinib"]) });
+      expect(a.basis).toMatch(/Use of antithrombotic agents concomitantly with CALQUENCE may further increase the risk of hemorrhage\./);
+      expect(a.detail).toMatch(/anticoagulation stated as/);
+    }
+    for (const v of [["none"], ["prophylactic"], ["none", "prophylactic"]]) expect(on({ anticoagulation: v }, "bleeding-anticoagulation"), v.join()).toEqual([]);
+    expect(on({ bleedingRisk: ["high"] }, "bleeding-high-risk")[0]).toMatchObject({ severity: "warning", dimension: "bleedingRisk" });
+    expect(on({ bleedingRisk: ["standard"] }, "bleeding-high-risk")).toEqual([]);
+    // A board fact and the same atom are one fact: the atom adds nothing when the dimension says it.
+    const both = w19Board(id, { anticoagulation: ["therapeutic"] }, { anticoagulation: "therapeutic" });
+    expect(both.row.safety.filter(a => a.gate === "bleeding-anticoagulation")).toHaveLength(1);
+  });
+
+  it("quotes each label's bleeding warning verbatim", () => {
+    const gate = SAFETY_GATES.find(x => x.id === "bleeding-anticoagulation")!;
+    for (const q of [
+      "Fatal bleeding events have occurred in patients who received IMBRUVICA.",
+      "Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.",
+      "Coadministration of BRUKINSA with antiplatelet or anticoagulant medications may further increase the risk of hemorrhage.",
+      "Fatal and serious hemorrhage has occurred with JAYPIRCA.",
+      "Avoid use of VONJO in patients with active bleeding and hold VONJO 7 days prior to any planned surgical or invasive procedures.",
+    ]) expect(gate.basis).toContain(q);
+    expect(gate.basis).toMatch(/The Vonjo label does not name anticoagulants/);
+  });
+});
+
+describe("Wave 19B: pregnancy fails closed on the board", () => {
+  it("assesses every drug of a pregnant patient's option, backbones included, and none twice", () => {
+    let checked = 0;
+    for (const m of decisionModels) for (const o of m.options) {
+      if (!o.coAdministered?.length && checked > 5) continue;
+      const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d));
+      if (!drugs.length) continue;
+      const alerts = contraindicationAlertsFor(g, m, P({ ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] }))
+        .filter(a => a.option === o.id && a.dimension === "pregnancyStatus");
+      if (!alerts.length) continue; // the evidence rules the option out for this branch
+      const assessed = alerts.flatMap(a => a.drugs);
+      expect(new Set(assessed).size, o.id).toBe(assessed.length);
+      expect([...assessed].sort(), o.id).toEqual([...drugs].sort());
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(20);
+  }, SLOW_MS);
+
+  it("holds a drug whose label was not read, warns on one read with no fetal-harm sentence, and keeps the Efudex contraindication", () => {
+    const imi = w19Board("bcc-imiquimod", { pregnancyStatus: ["pregnant"] });
+    expect(imi.row.safety.find(a => a.gate === "pregnancy-label-unchecked")).toMatchObject({ severity: "hold", drugs: ["imiquimod"] });
+    const fu = w19Board("bcc-fluorouracil", { pregnancyStatus: ["pregnant"] });
+    expect(fu.row.safety.find(a => a.gate === "pregnancy-contraindicated")).toMatchObject({ severity: "contraindicated", drugs: ["fluorouracil"] });
+    const rux = w19Giving("ruxolitinib")[0];
+    const r = w19Board(rux, { pregnancyStatus: ["pregnant"] }).row.safety.find(a => a.gate === "pregnancy-label-no-statement");
+    expect(r).toMatchObject({ severity: "warning", dimension: "pregnancyStatus" });
+    expect(r!.drugs).toContain("ruxolitinib");
+    for (const id of ["pregnancy-label-no-statement", "pregnancy-label-unchecked"]) expect(SAFETY_GATES.find(x => x.id === id)?.dimension).toBe("pregnancyStatus");
+  });
+
+  it("holds the combination ids to the regimen table: every regimen but CPX-351, which has its own label", () => {
+    expect([...COMBINATION_IDS].sort()).toEqual(Object.keys(REGIMEN_COMPONENTS).filter(r => r !== "cpx-351").sort());
+  });
+});
+
+describe("Wave 19B: board prose names facts in words, never schema ids", () => {
+  const camel = new Set<string>(DIMENSION_NAMES.filter(d => d.toLowerCase() !== d));
+  const leaks = (text: string) => (text.match(/\b[a-zA-Z0-9]+\b/g) ?? []).filter(t => camel.has(t));
+  it("on every model, with the facts the Eval v9 probe states and the safety facts the gates read", () => {
+    const facts = {
+      performanceStatus: ["2"], pregnancyStatus: ["pregnant"], renalFunction: ["crcl-under-30"], cardiacFunction: ["lvef-reduced"], hbvStatus: ["hbsag-positive"],
+      dpydStatus: ["intermediate-metaboliser", "poor-metaboliser"], baselineQtc: ["qtc-over-480"], anticoagulation: ["therapeutic"], bleedingRisk: ["high"],
+      cyp2d6Comedication: ["strong-inhibitor"], hepaticFunction: ["moderately-impaired"],
+    };
+    for (const m of decisionModels) {
+      const o = m.options[0];
+      const patient = P({ ...optionSituations(o)[0], ...facts });
+      const board = compareOptionsForBoard(g, m, patient, o.requiresPrior.length ? { priorDrugs: o.requiresPrior } : {});
+      if (board.rejected) continue;
+      for (const row of board.options) {
+        for (const a of row.safety) expect(leaks(a.detail + " " + a.basis), `${m.id} ${a.gate}`).toEqual([]);
+        for (const s of row.requiredScreens) expect(leaks(s.test + " " + s.detail + " " + s.basis), `${m.id} ${s.dimension}`).toEqual([]);
+        for (const a of row.safety) expect(a.detail.includes(row.id) && row.id.includes("-"), `${m.id} ${a.gate} names ${row.id}`).toBe(false);
+      }
+      for (const f of unreadFactsFor(m, patient, g.cancerParents)) expect(leaks(f.note), `${m.id} ${f.dimension}`).toEqual([]);
+    }
+  }, SLOW_MS);
+});
+
+describe("Wave 19B: nilotinib, ponatinib, topical routes, an implausible QTc and mitomycin", () => {
+  it("holds nilotinib above 480 ms, stated or measured, quoting Tasigna, and leaves it alone at 460 ms", () => {
+    const ids = w19Giving("nilotinib");
+    expect(ids.length).toBeGreaterThan(0);
+    const qt = w19Board(ids[0], { baselineQtc: ["qtc-over-480"] }).row.safety.find(a => a.gate === "qt-prolongation" && a.drugs.includes("nilotinib"))!;
+    expect(qt.severity).toBe("hold");
+    expect(qt.detail).toMatch(/Tasigna is contraindicated in patients with hypokalemia, hypomagnesemia, or long QT syndrome/);
+    const measured = (ms: number) => contextSafetyFindings(["nilotinib"], P({ cancer: "cml" }), { atoms: { qtcMs: ms } });
+    expect(measured(500).find(f => f.drugs.includes("nilotinib"))).toMatchObject({ gate: "qtc-measured", severity: "hold" });
+    expect(measured(460)).toEqual([]);
+    expect(QT_START_LIMIT_MS.nilotinib).toBeUndefined();
+  });
+
+  it("warns on ponatinib with a reduced ejection fraction, quoting its boxed warning, and asks no LVEF screen for it", () => {
+    expect(HEART_FAILURE_BOXED).toEqual(["ponatinib"]);
+    expect(CARDIAC_LVEF_LABELLED_DRUGS).toContain("ponatinib");
+    expect(LVEF_LABELLED).not.toContain("ponatinib");
+    const ids = w19Giving("ponatinib");
+    expect(ids.length).toBeGreaterThan(0);
+    const a = w19Board(ids[0], { cardiacFunction: ["lvef-reduced"] }).row.safety.find(x => x.gate === "cardiac-lvef-labelled")!;
+    expect(a).toMatchObject({ severity: "warning", drugs: ["ponatinib"] });
+    expect(a.basis).toMatch(/Heart failure, including fatalities, occurred in ICLUSIG-treated patients/);
+    expect(CYP3A4_INHIBITOR_TARGETS).toContain("ponatinib");
+    expect(CYP3A4_INDUCER_TARGETS).toContain("ponatinib");
+    expect(agents.find(x => x.id === "ponatinib")?.source).toBe("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16d804b6-4957-43ee-b18c-3b36ec37c5ac");
+  });
+
+  it("does not read the creams for systemic gates, and keeps their own label's gates", () => {
+    expect(Object.keys(TOPICAL_OPTIONS).sort()).toEqual(["bcc-fluorouracil", "bcc-imiquimod", "bcc-nodular-imiquimod", "bcc-pdt"]);
+    const systemicOnly = ["hbv-reactivation", "hepatic-function", "fitness-not-fit", "fitness-less-fit", "performance-status-3-4", "performance-status-2"];
+    const facts = { hbvStatus: ["hbsag-positive"], hepaticFunction: ["severely-impaired"], treatmentFitness: ["not-fit"], performanceStatus: ["3-4"] };
+    for (const id of Object.keys(TOPICAL_OPTIONS)) {
+      expect(w19Board(id, facts).row.safety.filter(a => systemicOnly.includes(a.gate)), id).toEqual([]);
+    }
+    expect(w19Board("bcc-fluorouracil", { dpydStatus: ["poor-metaboliser"] }).row.safety.find(a => a.gate === "dpyd-deficiency")?.severity).toBe("contraindicated");
+    // An infusion is still read by every one of them.
+    expect(w19Board("dlbcl-r-chop", { hbvStatus: ["hbsag-positive"] }).row.safety.some(a => a.gate === "hbv-reactivation")).toBe(true);
+  });
+
+  it("reads no QTc outside 200 to 900 ms, and asks for the ECG value to be checked instead", () => {
+    for (const ms of [0.47, 47, 4700]) {
+      expect(measuredQtcMs({ qtcMs: ms }), String(ms)).toBeUndefined();
+      expect(implausibleQtcMs({ qtcMs: ms }), String(ms)).toBe(ms);
+      const found = contextSafetyFindings(["ribociclib"], P({ cancer: "breast-cancer" }), { atoms: { qtcMs: ms } });
+      expect(found.map(f => [f.gate, f.severity]), String(ms)).toEqual([["qtc-implausible", "warning"]]);
+      expect(found[0].detail).toMatch(/check the ECG value/);
+    }
+    expect(measuredQtcMs({ qtcMs: 470 })).toBe(470);
+    expect(implausibleQtcMs({ qtcMs: 470 })).toBeUndefined();
+    expect(contextSafetyFindings(["ribociclib"], P({ cancer: "breast-cancer" }), { atoms: { qtcMs: 470 } }).map(f => [f.gate, f.severity])).toEqual([["qtc-measured", "hold"]]);
+  });
+
+  it("counts mitomycin as cytotoxic chemotherapy", () => {
+    expect(CYTOTOXIC).toContain("mitomycin");
+    expect(isIntensiveRegimen(["fluorouracil", "mitomycin"])).toBe(true);
   });
 });

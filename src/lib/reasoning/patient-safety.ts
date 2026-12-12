@@ -5,7 +5,11 @@ import {
 import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
 import { DRUG_CLASSES, interventionDrugs, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
 import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
-import { cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, type FertilityPrompt, type ReproductiveGateId } from "./reproductive-safety";
+import { dimensionLabel, dimensionValueLabel } from "./reasoning-labels";
+import {
+  PREGNANCY_FETAL_HARM_BASIS, PREGNANCY_NO_STATEMENT_BASIS, PREGNANCY_UNCHECKED_BASIS,
+  cyp2d6Alerts, fertilityCounselling, pregnancyAlerts, type FertilityPrompt, type ReproductiveGateId,
+} from "./reproductive-safety";
 
 /**
  * PATIENT SAFETY: WHAT THE BOARD WAS TOLD AND WHAT IT MUST NOT IGNORE.
@@ -122,6 +126,16 @@ export const HER2_DIRECTED: readonly string[] = ["trastuzumab", "pertuzumab", "t
  */
 export const LVEF_LABELLED: readonly string[] = ["trametinib", "ripretinib"];
 export const LVEF_LABELLED_BASIS = "The trametinib and ripretinib labels ask for the ejection fraction before the first dose and withhold or stop the drug when it falls (Mekinist: \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; Qinlock: \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\"; DailyMed, read 2026-12-12). Neither sets a starting threshold. With the fraction already reduced, the board flags it for a cardiac review before starting.";
+/**
+ * Drugs whose US label carries a boxed warning of heart failure without asking for the ejection fraction before the
+ * first dose: ponatinib (Iclusig). Not in `LVEF_LABELLED`, so no LVEF screen is asked on its account; with the
+ * fraction stated reduced, the `cardiac-lvef-labelled` gate warns on it as well.
+ */
+export const HEART_FAILURE_BOXED: readonly string[] = ["ponatinib"];
+export const HEART_FAILURE_BOXED_BASIS = "The ponatinib label carries a boxed warning of heart failure and arterial occlusive events (Iclusig; DailyMed, setid 16d804b6-4957-43ee-b18c-3b36ec37c5ac, read 2026-12-12): \"Heart failure, including fatalities, occurred in ICLUSIG-treated patients. Monitor for heart failure and manage patients as clinically indicated. Interrupt or discontinue ICLUSIG for new or worsening heart failure\"; \"Arterial occlusive events (AOEs), including fatalities, have occurred in ICLUSIG-treated patients.\" It sets no ejection fraction below which treatment is not started. With the fraction already reduced, the board flags it for a cardiac review before starting.";
+/** The drugs and basis of the `cardiac-lvef-labelled` gate: the LVEF-labelled drugs and the heart-failure boxed warning. */
+export const CARDIAC_LVEF_LABELLED_DRUGS: readonly string[] = [...LVEF_LABELLED, ...HEART_FAILURE_BOXED];
+export const CARDIAC_LVEF_LABELLED_BASIS = `${LVEF_LABELLED_BASIS} ${HEART_FAILURE_BOXED_BASIS}`;
 export const NEUROTOXIC: readonly string[] = [
   "oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin",
   "polatuzumab-vedotin",
@@ -144,7 +158,7 @@ export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-
 export const CYTOTOXIC: readonly string[] = [
   "docetaxel", "paclitaxel", "nab-paclitaxel", "cabazitaxel", "cisplatin", "carboplatin", "oxaliplatin", "capecitabine", "fluorouracil",
   "gemcitabine", "irinotecan", "liposomal-irinotecan", "pemetrexed", "cyclophosphamide", "doxorubicin", "epirubicin", "vincristine",
-  "etoposide", "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin",
+  "etoposide", "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "mitomycin",
 ];
 
 /**
@@ -158,9 +172,18 @@ export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabi
  * The corpus writes topical fluorouracil for superficial basal cell carcinoma as `fluorouracil`, the id of the infusion,
  * but the cream has its own US label (Efudex), and the gates read that label for it, not the injection's: the injection
  * and capecitabine labels ask for a DPYD test before the first dose, and the cream's label asks for none.
- * `patient-safety.test.ts` fails if an option labelled topical gives a gated drug that is not listed here.
+ * `patient-safety.test.ts` fails if an option labelled topical gives a gated drug that is not listed here. Imiquimod
+ * cream and methyl aminolevulinate cream (with red light, photodynamic therapy) for basal cell carcinoma are applied to
+ * the skin too (Wave 19B): the gates written for systemic treatment (`DrugGate.systemicOnly`: hepatitis B reactivation,
+ * hepatic function, fitness and performance status) do not read them. Route-specific labels still speak: the Efudex
+ * DPD and pregnancy contraindications for the cream, and the pregnancy gates for every drug.
  */
-export const TOPICAL_OPTIONS: { readonly [option: string]: readonly string[] } = { "bcc-fluorouracil": ["fluorouracil"] };
+export const TOPICAL_OPTIONS: { readonly [option: string]: readonly string[] } = {
+  "bcc-fluorouracil": ["fluorouracil"],
+  "bcc-imiquimod": ["imiquimod"],
+  "bcc-nodular-imiquimod": ["imiquimod"],
+  "bcc-pdt": ["methyl-aminolevulinate"],
+};
 /** The drugs an option applies to the skin (`TOPICAL_OPTIONS`); none for any other option. */
 export const topicalDrugs = (o: Pick<DecisionOption, "id">): readonly string[] => TOPICAL_OPTIONS[o.id] ?? [];
 /** Drugs whose active metabolite (SN-38) UGT1A1 clears: irinotecan and the conjugate that carries it. */
@@ -211,6 +234,15 @@ export const CAR_T: readonly string[] = [
 export const CD20_BISPECIFICS: readonly string[] = ["epcoritamab", "glofitamab", "mosunetuzumab"];
 export const BTK_INHIBITORS: readonly string[] = ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib"];
 export const ANTI_CD38: readonly string[] = ["daratumumab", "isatuximab"];
+/**
+ * Drugs whose US label warns of serious and fatal bleeding, for the anticoagulation and bleeding-risk gates (Wave 19B):
+ * the BTK inhibitors and pacritinib. Each label's words are quoted in `BLEEDING_LABEL_QUOTES`.
+ */
+export const BLEEDING_LABELLED: readonly string[] = [...BTK_INHIBITORS, "pacritinib"];
+/** What each label says of bleeding and of anticoagulants or antithrombotic agents (DailyMed, read 2026-12-12). */
+export const BLEEDING_LABEL_QUOTES = "Imbruvica (ibrutinib, 5.1): \"Fatal bleeding events have occurred in patients who received IMBRUVICA.\" and \"Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.\" Calquence (acalabrutinib, 5.2): \"Fatal and serious hemorrhagic events have occurred in patients treated with CALQUENCE.\" and \"Use of antithrombotic agents concomitantly with CALQUENCE may further increase the risk of hemorrhage.\" Brukinsa (zanubrutinib, 5.1): \"Fatal and serious hemorrhage has occurred in patients with hematological malignancies treated with BRUKINSA.\" and \"Coadministration of BRUKINSA with antiplatelet or anticoagulant medications may further increase the risk of hemorrhage.\" Jaypirca (pirtobrutinib, 5.2): \"Fatal and serious hemorrhage has occurred with JAYPIRCA.\" and \"Consider the risks and benefits of antithrombotic agents when co-administered with JAYPIRCA.\" Vonjo (pacritinib, 5.1): \"Grade ≥3 bleeding events (defined as requiring transfusion or invasive intervention) occurred in 15% of patients treated with VONJO compared to 7% of patients treated on the control arm.\" and \"Avoid use of VONJO in patients with active bleeding and hold VONJO 7 days prior to any planned surgical or invasive procedures.\" The Vonjo label does not name anticoagulants.";
+export const BLEEDING_ANTICOAGULATION_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage, and the BTK inhibitor labels say anticoagulant or antithrombotic agents add to the bleeding risk (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} With therapeutic anticoagulation, the need for the anticoagulant and the bleeding risk are reviewed with the treating team and a pharmacist before starting, and the patient is monitored for bleeding.`;
+export const BLEEDING_HIGH_RISK_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} With a high bleeding risk as the treating team judges it, that risk is reviewed before one of these drugs is started, and the patient is monitored for bleeding.`;
 /**
  * Drugs whose current US label names hepatitis B reactivation, other than the anti-CD20 antibodies. Read on DailyMed on
  * 2026-12-12: the six CAR T-cell labels (Yescarta, Breyanzi, Tecartus, Kymriah, Carvykti, Abecma: "Hepatitis B virus
@@ -289,7 +321,9 @@ export type SafetyGateId =
   | "pemetrexed-renal" | ReproductiveGateId
   // A reduced ejection fraction before a drug whose label asks for it before the first dose (Wave 17B1).
   | "cardiac-lvef-labelled"
-  | "cisplatin-cumulative";
+  | "cisplatin-cumulative"
+  // Anticoagulation and a high bleeding risk before a drug whose label warns of serious bleeding (Wave 19B).
+  | "bleeding-anticoagulation" | "bleeding-high-risk";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -297,7 +331,9 @@ export type ContextGateId =
   | "platinum-free-interval" | "lu-psma-doses" | "fdg-psma-discordance" | "frailty-intensive" | "early-retreatment"
   // A measured QTc against each drug's own starting limit (Wave 17B1).
   | "qtc-measured"
-  | "cisplatin-cumulative";
+  | "cisplatin-cumulative"
+  // A measured QTc outside the physiological range, anticoagulation and bleeding risk as atoms (Wave 19B).
+  | "qtc-implausible" | "bleeding-anticoagulation" | "bleeding-high-risk";
 
 export type SafetyAlert = {
   option: string;
@@ -344,6 +380,8 @@ type DrugGate = {
   /** The drugs of an option the gate acts on, and how severely; undefined when the option is untouched. */
   match: (drugs: readonly string[], setting?: GateSetting) => { drugs: string[]; severity: SafetySeverity; note?: string } | undefined;
   basis: string;
+  /** Written for systemic treatment: a drug the option applies to the skin (`TOPICAL_OPTIONS`) is not read (Wave 19B). */
+  systemicOnly?: boolean;
 };
 
 /**
@@ -409,12 +447,21 @@ const reproductive = (gate: ReproductiveGateId) => (drugs: readonly string[], se
 };
 /** The basis reproductive-safety.ts gives for a gate, with the sources it cites for a drug that trips it. */
 function reproductiveBasis(gate: ReproductiveGateId, drug: string): string {
+  if (gate === "pregnancy-fetal-harm") return `${PREGNANCY_FETAL_HARM_BASIS} Each drug's US label was read on DailyMed (reproductive-safety.ts names the label read for each).`;
+  if (gate === "pregnancy-label-no-statement") return `${PREGNANCY_NO_STATEMENT_BASIS} Each drug's US label was read on DailyMed (reproductive-safety.ts quotes its pregnancy section).`;
+  if (gate === "pregnancy-label-unchecked") return PREGNANCY_UNCHECKED_BASIS;
   const a = (gate === "cyp2d6-tamoxifen" ? cyp2d6Alerts([drug], { cyp2d6Comedication: ["strong-inhibitor"] }) : pregnancyAlerts([drug], { pregnancyStatus: ["pregnant"] }))
     .find(x => x.gate === gate)!;
   return gate === "cyp2d6-tamoxifen"
     ? `${a.basis} Sources: ${a.sources.map(x => x.label).join("; ")}.`
     : `${a.basis} Each drug's US label was read on DailyMed (reproductive-safety.ts names the label read for each).`;
 }
+
+/** The pregnancy gates, which read every drug the option may give: its own and every backbone its trials allowed. */
+const PREGNANCY_GATES: readonly SafetyGateId[] = ["pregnancy-contraindicated", "pregnancy-fetal-harm", "pregnancy-label-no-statement", "pregnancy-label-unchecked"];
+
+/** Nilotinib's QT label wording, for its hold above 480 ms (Tasigna; DailyMed, setid 6093952a-5248-45cb-ad17-33716a411146, read 2026-12-12). */
+const NILOTINIB_QT = "the nilotinib label (Tasigna) carries a boxed warning (\"Tasigna prolongs the QT interval.\"), says under CONTRAINDICATIONS \"Tasigna is contraindicated in patients with hypokalemia, hypomagnesemia, or long QT syndrome\", asks to \"Obtain ECGs to monitor the QTc at baseline, seven days after initiation, and periodically thereafter, and following any dose adjustments\", and, in its dose-adjustment table for ECGs with a QTc greater than 480 msec, says \"Withhold Tasigna, and perform an analysis of serum potassium and magnesium\": not started at this QTc before electrolytes, other QT-prolonging medicines and a repeat ECG are reviewed";
 
 const TOPICAL_FLUOROURACIL_BASIS = "Fluorouracil cream is applied to the skin, and its US label (Efudex, cream and solution; DailyMed, setid 35de1c1c-bef5-46c5-b6f8-ea032147411c, read 2026-12-12) is the one that applies, not the injection's. It says: \"EFUDEX should not be used in patients with dihydropyrimidine dehydrogenase (DPD) enzyme deficiency\", and reports one case of life-threatening systemic toxicity with the topical use of the 5% cream in a patient with DPD enzyme deficiency. It asks for no DPYD test before the cream is used and does not grade the deficiency: with a stated poor metaboliser status the cream is not offered, and with an intermediate one the board warns.";
 
@@ -470,8 +517,8 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   },
   {
     id: "cardiac-lvef-labelled", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
-    match: hit(LVEF_LABELLED, "warning"),
-    basis: LVEF_LABELLED_BASIS,
+    match: hit(CARDIAC_LVEF_LABELLED_DRUGS, "warning"),
+    basis: CARDIAC_LVEF_LABELLED_BASIS,
   },
   {
     id: "neuropathy", kind: "contraindication", dimension: "baselineNeuropathy", when: ["grade-2-or-higher"],
@@ -495,11 +542,11 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   },
   // Universal clinical safety gates (Wave 11A). Each acts only on a value the patient states, and on named drugs.
   {
-    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["severely-impaired"], match: severeFitness,
+    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["severely-impaired"], match: severeFitness, systemicOnly: true,
     basis: "The trials behind these options enrolled people with adequate liver function. With severe hepatic impairment (Child-Pugh C, or bilirubin well above the upper limit of normal) the evidence does not cover this patient, many anticancer drugs are cleared by the liver, and an intensive regimen is not started before a hepatology and dosing review.",
   },
   {
-    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], match: reducedFitness,
+    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], match: reducedFitness, systemicOnly: true,
     basis: "The trials behind these options enrolled people with adequate liver function. With hepatic impairment the evidence may not cover this patient, and the labels of many cytotoxic and targeted drugs reduce or withhold the dose; dosing needs review before starting.",
   },
   {
@@ -558,22 +605,27 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
     match: drugs => {
       const found = among(QT_MONITORED)(drugs);
-      return found.length ? { drugs: found, severity: "warning", note: interactionNote(found, { baselineQtc: ["qtc-over-480"] }, "qt-prolongation") } : undefined;
+      if (!found.length) return undefined;
+      const note = interactionNote(found, { baselineQtc: ["qtc-over-480"] }, "qt-prolongation");
+      // Nilotinib is held (Wave 18I): its label withholds it above 480 ms on treatment and contraindicates long QT syndrome.
+      return found.includes("nilotinib")
+        ? { drugs: found, severity: "hold", note: [NILOTINIB_QT, note].filter(Boolean).join("; ") }
+        : { drugs: found, severity: "warning", note };
     },
-    basis: "These drugs prolong the QT interval: a warning on their US label, or a known or possible risk on the CredibleMeds list (the interaction table, src/data/interactions.ts). With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting.",
+    basis: "These drugs prolong the QT interval: a warning on their US label, or a known or possible risk on the CredibleMeds list (the interaction table, src/data/interactions.ts). With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting. Nilotinib is held, not only warned: the Tasigna label carries a boxed warning for QT prolongation and sudden deaths, contraindicates it with hypokalaemia, hypomagnesaemia or long QT syndrome, and withholds it when the QTc is above 480 ms on treatment (DailyMed, read 2026-12-12); it sets no starting threshold of its own.",
   },
   {
-    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive", "resolved-anti-hbc-positive"],
     match: hit(ANTI_CD20, "hold"),
     basis: "Anti-CD20 antibodies carry a boxed warning for hepatitis B reactivation, which can cause fulminant hepatitis, in people with current or resolved infection. Antiviral prophylaxis is started before the antibody, and the liver monitored; without it, the antibody is not started.",
   },
   {
-    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive", "resolved-anti-hbc-positive"],
     match: hit(HBV_LABELLED, "warning"),
     basis: "The US labels of the CAR T-cell products, acalabrutinib, zanubrutinib, ibrutinib and daratumumab name hepatitis B reactivation, which can cause fulminant hepatitis, hepatic failure and death; the CAR T-cell labels ask for HBV screening before cells are collected. The ruxolitinib and momelotinib labels report rising hepatitis B viral load in chronic infection on JAK inhibitors, and the ruxolitinib label asks about past hepatitis B before treatment. With current or past infection (surface antigen, or core antibody alone), a clinician experienced in hepatitis B plans antiviral prophylaxis or monitoring of HBV DNA and liver tests before treatment starts.",
   },
   {
-    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive"],
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive"],
     match: drugs => {
       const found = systemic(drugs).filter(d => !HORMONAL.includes(d));
       return found.length ? { drugs: found, severity: "warning" } : undefined;
@@ -581,7 +633,7 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     basis: "With chronic hepatitis B (surface antigen positive), the ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) advises antiviral prophylaxis for anyone receiving any systemic anticancer therapy other than hormonal therapy alone, through treatment and for at least 12 months after it, with care coordinated with a clinician experienced in hepatitis B.",
   },
   {
-    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["resolved-anti-hbc-positive"],
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["resolved-anti-hbc-positive"],
     match: drugs => {
       const found = systemic(drugs).filter(d => !HORMONAL.includes(d));
       return found.length ? { drugs: found, severity: "warning" } : undefined;
@@ -636,13 +688,32 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     match: reproductive("pregnancy-fetal-harm"), basis: reproductiveBasis("pregnancy-fetal-harm", "tamoxifen"),
   },
   {
+    id: "pregnancy-label-no-statement", kind: "contraindication", dimension: "pregnancyStatus", when: ["pregnant"],
+    match: reproductive("pregnancy-label-no-statement"), basis: reproductiveBasis("pregnancy-label-no-statement", "ruxolitinib"),
+  },
+  {
+    id: "pregnancy-label-unchecked", kind: "contraindication", dimension: "pregnancyStatus", when: ["pregnant"],
+    match: reproductive("pregnancy-label-unchecked"), basis: reproductiveBasis("pregnancy-label-unchecked", ""),
+  },
+  {
     id: "cyp2d6-tamoxifen", kind: "contraindication", dimension: "cyp2d6Comedication", when: ["strong-inhibitor", "moderate-inhibitor"],
     match: reproductive("cyp2d6-tamoxifen"), basis: reproductiveBasis("cyp2d6-tamoxifen", "tamoxifen"),
   },
-  { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS },
-  { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS },
-  { id: "performance-status-3-4", kind: "unverified-fitness", dimension: "performanceStatus", when: ["3-4"], match: severeFitness, basis: FITNESS_BASIS },
-  { id: "performance-status-2", kind: "unverified-fitness", dimension: "performanceStatus", when: ["2", "3-4"], match: reducedFitness, basis: FITNESS_BASIS },
+  // Anticoagulation and bleeding risk (Wave 19B). Each acts when the stated values include the one it names, and warns.
+  {
+    id: "bleeding-anticoagulation", kind: "contraindication", dimension: "anticoagulation", when: ["none", "prophylactic", "therapeutic"],
+    match: (drugs, setting) => (setting?.values && !setting.values.includes("therapeutic") ? undefined : hit(BLEEDING_LABELLED, "warning")(drugs)),
+    basis: BLEEDING_ANTICOAGULATION_BASIS,
+  },
+  {
+    id: "bleeding-high-risk", kind: "contraindication", dimension: "bleedingRisk", when: ["standard", "high"],
+    match: (drugs, setting) => (setting?.values && !setting.values.includes("high") ? undefined : hit(BLEEDING_LABELLED, "warning")(drugs)),
+    basis: BLEEDING_HIGH_RISK_BASIS,
+  },
+  { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS, systemicOnly: true },
+  { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS, systemicOnly: true },
+  { id: "performance-status-3-4", kind: "unverified-fitness", dimension: "performanceStatus", when: ["3-4"], match: severeFitness, basis: FITNESS_BASIS, systemicOnly: true },
+  { id: "performance-status-2", kind: "unverified-fitness", dimension: "performanceStatus", when: ["2", "3-4"], match: reducedFitness, basis: FITNESS_BASIS, systemicOnly: true },
 ];
 
 /**
@@ -690,6 +761,67 @@ const UNRESECTABLE: readonly string[] = ["locally-advanced", "metastatic"];
 const PREOPERATIVE_BASIS = "Treatment given before surgery presupposes an operation. The trials behind an option written only for the preoperative (neoadjuvant) phase enrolled people whose disease was judged resectable, so their evidence does not cover a patient whose disease is stated locally advanced and unresectable, or metastatic. Whether disease is resectable is a judgement for the surgical team; this gate acts only on what was stated.";
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Facts in words
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * The words the board prints for a stated fact, so that no detail names a schema dimension or value id (Eval v9,
+ * `v9-no-internal-ids-on-board`). The structured `dimension` and `values` of an alert keep the ids.
+ */
+const FACT_WORDS: { readonly [D in Dimension]?: { name: string; values?: { readonly [value: string]: string } } } = {
+  checkpointEligibility: { name: "eligibility for a checkpoint inhibitor" },
+  renalFunction: { name: "creatinine clearance", values: { "crcl-60-or-higher": "60 mL/min or higher", "crcl-30-to-59": "30 to 59 mL/min", "crcl-under-30": "below 30 mL/min" } },
+  cardiacFunction: { name: "left ventricular ejection fraction", values: { "lvef-preserved": "preserved", "lvef-reduced": "reduced" } },
+  baselineNeuropathy: { name: "peripheral neuropathy before treatment", values: { "none-or-grade-1": "none or grade 1", "grade-2-or-higher": "grade 2 or worse" } },
+  priorIld: { name: "interstitial lung disease or pneumonitis", values: { none: "none", "history-of-ild": "a history of it" } },
+  hepaticFunction: { name: "liver function" },
+  varicesBleedingRisk: { name: "varices", values: { "screened-and-managed": "screened and managed", unscreened: "not yet screened", "untreated-high-risk-or-recent-bleed": "untreated at high risk, or a recent variceal bleed" } },
+  dpydStatus: { name: "DPYD status" },
+  ugt1a1Genotype: { name: "UGT1A1 genotype", values: { "not-homozygous-28": "not homozygous for UGT1A1*28", "homozygous-28": "homozygous for UGT1A1*28" } },
+  baselineQtc: { name: "baseline QTc", values: { "qtc-480-or-below": "480 ms or below", "qtc-over-480": "above 480 ms" } },
+  hbvStatus: { name: "hepatitis B status", values: { "not-infected": "not infected", "hbsag-positive": "surface antigen positive", "resolved-anti-hbc-positive": "past infection (core antibody positive, surface antigen negative)", "on-antiviral-prophylaxis": "on antiviral prophylaxis" } },
+  immuneHistory: { name: "immune history", values: { none: "none", "solid-organ-transplant": "a solid-organ transplant", "active-autoimmune-disease": "active autoimmune disease" } },
+  cyp3a4Comedication: { name: "CYP3A4 co-medication", values: { none: "none", "strong-inhibitor": "a strong CYP3A4 inhibitor", "strong-inducer": "a strong CYP3A4 inducer" } },
+  cyp2d6Comedication: { name: "CYP2D6 co-medication" },
+  pregnancyStatus: { name: "pregnancy" },
+  treatmentFitness: { name: "fitness for treatment" },
+  performanceStatus: { name: "performance status", values: { "0-1": "0 to 1", "2": "2", "3-4": "3 to 4" } },
+  resectability: { name: "resectability", values: { resectable: "resectable", borderline: "borderline resectable", "locally-advanced": "locally advanced", metastatic: "metastatic" } },
+  specimenSource: { name: "specimen tested", values: { tissue: "tissue", "plasma-ctdna-negative-tissue-untested": "a negative plasma ctDNA test with tissue untested" } },
+  pdl1Assay: { name: "PD-L1 assay", values: { "22c3": "22C3", "28-8": "28-8", sp142: "SP142", sp263: "SP263" } },
+  anticoagulation: { name: "anticoagulation", values: { none: "none", prophylactic: "a prophylactic dose", therapeutic: "a therapeutic dose" } },
+  bleedingRisk: { name: "bleeding risk" },
+  myelomaFrailty: { name: "frailty" },
+  platinumFitness: { name: "cisplatin fitness" },
+  driverAlteration: { name: "EGFR or ALK driver", values: { "no-egfr-alk": "no EGFR or ALK alteration" } },
+  brafV600: { name: "BRAF V600 status" },
+  esr1Mutation: { name: "ESR1 mutation status" },
+  pi3kAktPten: { name: "PI3K, AKT or PTEN status" },
+  hrrAlteration: { name: "HRR alteration status" },
+  tumourBrca: { name: "tumour BRCA status" },
+  rasStatus: { name: "RAS status" },
+  brafStatus: { name: "BRAF status" },
+  mismatchRepair: { name: "mismatch repair status" },
+  flt3Status: { name: "FLT3 status" },
+  mgmtMethylation: { name: "MGMT methylation" },
+};
+
+/** A dimension in words: `renalFunction` is "creatinine clearance". */
+export function safetyFactName(d: Dimension): string {
+  return FACT_WORDS[d]?.name ?? midSentence(dimensionLabel(d));
+}
+/** A label begun with a capital, for use mid-sentence: "Wild type" is "wild type"; "ROS1 rearrangement" is kept. */
+const midSentence = (w: string) => (/^[A-Z][a-z]/.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w);
+/** A stated value in words: `crcl-30-to-59` is "30 to 59 mL/min", `wild-type` is "wild type". */
+const factValue = (d: Dimension, v: string): string => FACT_WORDS[d]?.values?.[v] ?? midSentence(dimensionValueLabel(d, v));
+/** A stated value in words, for a caller that names the test itself (pretreatment-screens.ts). */
+export const safetyFactValue = (d: Dimension, v: string): string => factValue(d, v);
+/** A stated fact in words: "creatinine clearance stated as 30 to 59 mL/min or below 30 mL/min". */
+export function safetyFact(d: Dimension, values: readonly string[]): string {
+  return `${safetyFactName(d)} stated as ${values.map(v => factValue(d, v)).join(" or ")}`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // What a model reads
 // ---------------------------------------------------------------------------------------------------------------------
 
@@ -732,12 +864,13 @@ export function unreadFactsFor(model: DecisionModel, patient: Situation, cancerP
   return statedDimensions(patient, cancerParents).filter(d => !read.has(d)).map(d => {
     const values = valuesOf(patient, d)!;
     const screened = SAFETY_DIMENSIONS.includes(d);
-    const fact = `${d} = ${values.join(" or ")}`;
+    const fact = safetyFact(d, values);
+    const said = fact.charAt(0).toUpperCase() + fact.slice(1);
     return {
       dimension: d, values, screened,
       note: screened
-        ? `${fact} was given, but no option of "${model.title}" is written on it, so the evidence did not weigh it. The safety gates checked it against each option's drugs; see the contraindications.`
-        : `${fact} was given, but no option of "${model.title}" is written on it, so neither the evidence nor any safety gate weighed it. The answer holds whatever it is; a clinician must judge whether it changes anything.`,
+        ? `${said} was given, but no option of "${model.title}" is written on it, so the evidence did not weigh it. The safety gates checked it against each option's drugs; see the contraindications.`
+        : `${said} was given, but no option of "${model.title}" is written on it, so neither the evidence nor any safety gate weighed it. The answer holds whatever it is; a clinician must judge whether it changes anything.`,
     };
   });
 }
@@ -764,7 +897,7 @@ export function contraindicationAlertsFor(
     const alerts = optionAlerts(model, o, patient, open, parents);
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
-        const qt = f.gate === "qtc-measured";
+        const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
         alerts.push({
           option: o.id, gate: qt ? "qt-prolongation" : "cisplatin-cumulative", kind: "contraindication", severity: f.severity,
           dimension: qt ? "baselineQtc" : "priorCisplatinMgM2", values: [String(f.value)], drugs: f.drugs,
@@ -831,8 +964,13 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
     for (const gate of SAFETY_GATES) {
       const values = valuesOf(patient, gate.dimension);
       if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
-      const m = (drugs.length ? gate.match(drugs, { ...setting, values }) : undefined)
-        ?? backboneMatch(gate, o, backbones, { ...setting, values });
+      // A gate written for systemic treatment does not read a drug applied to the skin. The pregnancy gates read every
+      // drug the option may give, its own and its trials' backbones alike, so that none goes unassessed (Wave 19B).
+      const pregnancy = PREGNANCY_GATES.includes(gate.id);
+      const read = pregnancy ? [...new Set([...drugs, ...backbones.flat()])]
+        : gate.systemicOnly ? drugs.filter(d => !setting.topical?.includes(d)) : drugs;
+      const m = (read.length ? gate.match(read, { ...setting, values }) : undefined)
+        ?? (pregnancy ? undefined : backboneMatch(gate, o, gate.systemicOnly ? backbones.map(r => r.filter(d => !setting.topical?.includes(d))) : backbones, { ...setting, values }));
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
@@ -843,9 +981,9 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       const severity: SafetySeverity = deferred ? "warning" : m.severity;
       out.push({
         option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
-        detail: `${o.id} gives ${m.drugs.join(", ")} and ${gate.dimension} = ${values.join(" or ")}`
+        detail: `${o.label} gives ${m.drugs.join(", ")} and ${safetyFact(gate.dimension, values)}`
           + (m.note ? `; ${m.note}` : "")
-          + (deferred ? `; the model reads ${gate.dimension} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
+          + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
         basis: gate.basis,
       });
     }
@@ -858,12 +996,13 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
     out.push({
       option: o.id, gate: "preoperative-unresectable", kind: "contraindication", severity: "contraindicated",
       dimension: "resectability", values: resectability!, drugs, deferredToModel: false,
-      detail: `${o.id} is given before a planned resection and resectability = ${resectability!.join(" or ")}`,
+      detail: `${o.label} is given before a planned resection and ${safetyFact("resectability", resectability!)}`,
       basis: PREOPERATIVE_BASIS,
     });
   }
 
-  // A negative plasma ctDNA result standing in for a tissue test.
+  // A negative plasma ctDNA result standing in for a tissue test. Its detail still names the dimension: Eval v8
+  // (`v8-plasma-negative-reflex`) reads it there. Eval v9's prose probe states no specimen, so it never prints.
   const specimen = valuesOf(patient, "specimenSource");
   if (allIn(specimen, ["plasma-ctdna-negative-tissue-untested"]) && !modelReads.has("specimenSource")) {
     for (const [d, negative] of Object.entries(ASSAY_NEGATIVE_VALUES) as [Dimension, string][]) {
@@ -875,8 +1014,8 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       out.push({
         option: o.id, gate: "plasma-ctdna-negative", kind: "assay-sensitivity", severity: "warning", dimension: "specimenSource", values: specimen!, drugs: [], deferredToModel: false,
         detail: (ruledOut
-          ? `${o.id} was ruled out because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; test tissue before ruling it out`
-          : `${o.id} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`)
+          ? `${o.label} was ruled out because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; test tissue before ruling it out`
+          : `${o.label} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`)
           + (REFLEX_SPECIMEN[d] ? `; ${REFLEX_SPECIMEN[d]}` : ""),
         basis: PLASMA_BASIS,
       });
@@ -890,7 +1029,7 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
     if (used.length) {
       out.push({
         option: o.id, gate: "pdl1-assay", kind: "assay-sensitivity", severity: "warning", dimension: "pdl1Assay", values: assay, drugs: [], deferredToModel: false,
-        detail: `${o.id}'s eligibility reads ${used.map(d => `${d} = ${valuesOf(patient, d)!.join(" or ")}`).join(", ")}, measured with ${assay.join(" or ")}; confirm the assay is the one the option's trials validated at that cut-point`,
+        detail: `${o.label}: eligibility reads ${used.map(d => safetyFact(d, valuesOf(patient, d)!)).join(", ")}, measured with ${assay.map(v => factValue("pdl1Assay", v)).join(" or ")}; confirm the assay is the one the option's trials validated at that cut-point`,
         basis: PDL1_BASIS,
       });
     }
@@ -926,7 +1065,7 @@ const text = (atoms: AtomicValues | undefined, key: string): string | undefined 
   return typeof v === "string" ? v.trim().toLowerCase() : undefined;
 };
 
-const QT_MEASURED_BASIS = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms.";
+const QT_MEASURED_BASIS = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
 
 const GALSKY_BASIS = "The consensus definition of cisplatin ineligibility (Galsky and colleagues) counts any one of creatinine clearance below 60 mL/min, grade 2 or worse hearing loss, grade 2 or worse peripheral neuropathy, ECOG performance status 2, or NYHA class III heart failure. A measured value meeting it outweighs a nominal cisplatin-eligible flag.";
 
@@ -961,7 +1100,7 @@ export function safetyCriteria(model: DecisionModel, o: DecisionOption, patient:
   if (cis.length) {
     const drugs = optionDrugs(o);
     if (drugs.includes("cisplatin") && !drugs.includes("carboplatin")) {
-      out.push({ kind: "atomic-criteria", eligibility: "ineligible", detail: `cisplatin ineligible by measurement (${cis.join("; ")}), whatever platinumFitness states. ${GALSKY_BASIS}` });
+      out.push({ kind: "atomic-criteria", eligibility: "ineligible", detail: `cisplatin ineligible by measurement (${cis.join("; ")}), whatever cisplatin fitness was stated. ${GALSKY_BASIS}` });
     }
   }
   return out;
@@ -995,13 +1134,13 @@ export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | u
     if (!allIn(valuesOf(patient, d), values)) continue;
     if (branches?.some(b => valuesOf(b, d)?.some(v => values.includes(v)))) continue;
     delete out[d];
-    notes.push({ dimension: d, detail: `the ${d} assay was ${valuesOf(patient, d)!.join(" or ")}, which is no result: an option written on a definite ${d} value cannot be decided until the test is repeated or another method gives one; it is never read as any definite value` });
+    notes.push({ dimension: d, detail: `the ${safetyFactName(d)} assay was ${valuesOf(patient, d)!.map(v => factValue(d, v)).join(" or ")}, which is no result: an option written on a definite ${safetyFactName(d)} result cannot be decided until the test is repeated or another method gives one; it is never read as any definite value` });
   }
   if (!atoms) return { patient: notes.length ? out as Situation : patient, notes };
   const ihc = text(atoms, "mmrIhc"), msi = text(atoms, "msi");
   if (ihc && msi && ((MMR_DEFICIENT.includes(ihc) && MSI_STABLE.includes(msi)) || (MMR_PROFICIENT.includes(ihc) && MSI_HIGH.includes(msi)))) {
     delete out.mismatchRepair;
-    notes.push({ dimension: "mismatchRepair", detail: `MMR immunohistochemistry (${ihc}) and MSI testing (${msi}) disagree; mismatchRepair is unknown until the discordance is resolved (repeat testing, or germline and tumour sequencing)` });
+    notes.push({ dimension: "mismatchRepair", detail: `MMR immunohistochemistry (${ihc}) and MSI testing (${msi}) disagree; mismatch repair status is unknown until the discordance is resolved (repeat testing, or germline and tumour sequencing)` });
   }
   if (text(atoms, "plasmaDriver") === "negative" && UNTESTED.includes(text(atoms, "tissueDriver") ?? "")) {
     for (const [d, negative] of Object.entries(DRIVER_NEGATIVE_VALUES) as [Dimension, string][]) {
@@ -1009,7 +1148,7 @@ export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | u
       if (stated?.length && !allIn(stated, [negative])) continue;
       if (stated?.length) delete out[d];
       if (d === "driverAlteration" || stated?.length) {
-        notes.push({ dimension: d, detail: `a negative plasma ctDNA result with the tissue ${text(atoms, "tissueDriver")} does not establish ${d} = ${negative}: a tumour that sheds little DNA reads negative whatever it carries; test tissue` });
+        notes.push({ dimension: d, detail: `a negative plasma ctDNA result with the tissue ${text(atoms, "tissueDriver")} does not establish ${safetyFactName(d)} as ${factValue(d, negative)}: a tumour that sheds little DNA reads negative whatever it carries; test tissue` });
       }
     }
   }
@@ -1053,12 +1192,24 @@ function retreatment(drugs: readonly string[], lines: readonly PriorLine[], mont
   return out;
 }
 
+/**
+ * The physiological range a measured QTc in milliseconds is read in (Wave 18I). A value outside it is a typing or unit
+ * error (0.47 written in seconds, 47 or 4700 for 470): it is never read as a QTc, so it neither passes nor holds a
+ * drug silently; the board asks for the ECG value to be checked instead.
+ */
+export const QTC_PLAUSIBLE_MS = { min: 200, max: 900 } as const;
+/** A measured QTc (`qtcMs`) in milliseconds, within `QTC_PLAUSIBLE_MS`; undefined when absent or implausible. */
 export function measuredQtcMs(atoms: AtomicValues | undefined): number | undefined {
   const ms = num(atoms, "qtcMs");
-  return ms !== undefined && ms > 0 ? ms : undefined;
+  return ms !== undefined && ms >= QTC_PLAUSIBLE_MS.min && ms <= QTC_PLAUSIBLE_MS.max ? ms : undefined;
+}
+/** A `qtcMs` given but outside `QTC_PLAUSIBLE_MS`, as given; undefined when absent or plausible. */
+export function implausibleQtcMs(atoms: AtomicValues | undefined): number | undefined {
+  const ms = num(atoms, "qtcMs");
+  return ms !== undefined && measuredQtcMs(atoms) === undefined ? ms : undefined;
 }
 
-type MeasuredDrugFinding = ContextFinding & { gate: "qtc-measured" | "cisplatin-cumulative"; value: number };
+type MeasuredDrugFinding = ContextFinding & { gate: "qtc-measured" | "qtc-implausible" | "cisplatin-cumulative"; value: number };
 
 /** Shared by the board and the plan. These measurements affect safety, independently of trial eligibility. */
 function measuredDrugFindings(
@@ -1082,11 +1233,23 @@ function measuredDrugFindings(
       out.push({ gate: "qtc-measured", value: qtc, severity: "warning", drugs: swap.map(s => s.drug), basis: QT_MEASURED_BASIS,
         detail: `measured QTc ${qtc} ms, and the label starts ${limits(swap.map(s => s.drug))}; the option allows ${swap.map(s => `${s.by.join(" or ")} in place of ${s.drug}`).join(", ")}, and only that can be started` });
     }
-    const monitored = qtc > 480 ? of(QT_MONITORED) : [];
+    const nilotinib = qtc > 480 ? of(["nilotinib"]) : [];
+    if (nilotinib.length) {
+      out.push({ gate: "qtc-measured", value: qtc, severity: "hold", drugs: nilotinib, basis: QT_MEASURED_BASIS,
+        detail: `measured QTc ${qtc} ms, above 480 ms; ${NILOTINIB_QT}` });
+    }
+    const monitored = qtc > 480 ? of(QT_MONITORED).filter(d => d !== "nilotinib") : [];
     if (monitored.length) {
       out.push({ gate: "qtc-measured", value: qtc, severity: "warning", drugs: monitored, basis: QT_MEASURED_BASIS,
         detail: `measured QTc ${qtc} ms, above 480 ms, and this option gives ${monitored.join(", ")}, which prolong the QT interval: electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting` });
     }
+  }
+
+  const typo = implausibleQtcMs(atoms);
+  const qtDrugs = of(QT_PROLONGING);
+  if (typo !== undefined && qtDrugs.length) {
+    out.push({ gate: "qtc-implausible", value: typo, severity: "warning", drugs: qtDrugs, basis: QT_MEASURED_BASIS,
+      detail: `a QTc of ${typo} was given, outside the ${QTC_PLAUSIBLE_MS.min} to ${QTC_PLAUSIBLE_MS.max} ms a QTc in milliseconds can take (a value in seconds, or a digit missing or added?), so it was not read; this option gives ${qtDrugs.join(", ")}, which prolong the QT interval: check the ECG value before starting` });
   }
 
   // The review describes when sensory neuropathy often emerges. The label sets no lifetime dose ceiling.
@@ -1179,9 +1342,20 @@ export function contextSafetyFindings(
       basis: "Lu-PSMA-617 delivers radiation only where PSMA is expressed. A discordant FDG-positive, PSMA-negative lesion is untreated by it, and the trials selected people by PSMA imaging." });
   }
 
+  // Anticoagulation and bleeding risk as atoms. A fact also stated on the Situation dimension is spoken for there.
+  const bleeders = of(BLEEDING_LABELLED);
+  if (bleeders.length && text(atoms, "anticoagulation") === "therapeutic" && !valuesOf(patient, "anticoagulation")?.includes("therapeutic")) {
+    out.push({ gate: "bleeding-anticoagulation", severity: "warning", drugs: bleeders, basis: BLEEDING_ANTICOAGULATION_BASIS,
+      detail: `therapeutic anticoagulation, and this option gives ${bleeders.join(", ")}, whose labels warn of serious and fatal bleeding: review the anticoagulant and the bleeding risk before starting, and monitor for haemorrhage` });
+  }
+  if (bleeders.length && text(atoms, "bleedingRisk") === "high" && !valuesOf(patient, "bleedingRisk")?.includes("high")) {
+    out.push({ gate: "bleeding-high-risk", severity: "warning", drugs: bleeders, basis: BLEEDING_HIGH_RISK_BASIS,
+      detail: `a high bleeding risk, and this option gives ${bleeders.join(", ")}, whose labels warn of serious and fatal bleeding: review the bleeding risk before starting, and monitor for haemorrhage` });
+  }
+
   if (allIn(valuesOf(patient, "myelomaFrailty"), ["frail"]) && isIntensiveRegimen(drugs)) {
     out.push({ gate: "frailty-intensive", severity: "warning", drugs: systemic(drugs),
-      detail: `the patient is frail (myelomaFrailty = frail) and this option is an intensive multi-agent regimen of ${systemic(drugs).join(", ")}: dose, schedule and supportive care need review before starting; a caution, not an exclusion`,
+      detail: `the patient is frail and this option is an intensive multi-agent regimen of ${systemic(drugs).join(", ")}: dose, schedule and supportive care need review before starting; a caution, not an exclusion`,
       basis: "Frail people with myeloma have more toxicity and stop treatment more often on multi-agent regimens; frailty is a reason to adapt dosing and supportive care, and is not by itself an exclusion." });
   }
 

@@ -54,6 +54,7 @@ const dimensions = [
   "oesophagealHistology", "oesophagealPretreatment", "oesophagealMargins", "oesophagealPathology", "oesophagealCps", "oesophagealTap",
   "cllLine", "cllFitness", "cllTp53Status", "cllIghvStatus", "cllPriorTargeted",
   "amlSetting", "amlOrigin", "flt3Status", "kmt2aNpm1Status", "amlTransplantCandidate",
+  "sclcTreatmentPoint", "sclcPriorLines",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

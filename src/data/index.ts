@@ -89,6 +89,7 @@ import { papersIngestionPilot202612 } from "./papers-ingestion-pilot-2026-12";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
 import { ivermectinDrugs, ivermectinTrials, ivermectinPapers } from "./ivermectin";
+import { sclcPapers } from "./sclc-papers";
 import { papersTrialsWave1 } from "./papers-trials-wave1";
 import { trialKeyPapersWave1 } from "./trial-key-papers-wave1";
 import { papersCitedWave7 } from "./papers-cited-wave7";
@@ -602,6 +603,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPancreaticWave,
   ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...wave11cPapers, ...papersIngestionPilot202612, ...wave11BreastBackfillPapers, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,
   ...papersTrialsWave1,
+  ...sclcPapers,
   ...papersCitedWave7,
   ...papersPeopleWave6,
   ...papersIdeasWave6,

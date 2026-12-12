@@ -2085,6 +2085,7 @@ export const pipelineTrialsWave5: TrialInput[] = [
     tldr: "A phase 2 trial of Tarlatamab in small-cell lung cancer, run by Amgen, active and no longer recruiting.",
     summary: "A Phase 2 Study of Tarlatamab in Patients With Small Cell Lung Cancer (SCLC) is a phase 2 interventional study registered as NCT05060016 by Amgen, with 222 participants enrolled, started 2021-12-01 and due to reach its primary completion in 2027-12-30. Interventions recorded: Tarlatamab. Conditions listed: Relapsed/Refractory Small Cell Lung Cancer. No results are recorded here; the registry entry is the source.",
     drugs: ["tarlatamab"], cancers: ["sclc"], companies: ["amgen"], 
+    keyPapers: ["paper-dellphi-301-nejm-2023", "paper-dellphi-301-cancer-2025-safety"],
     links: [{ label: "ClinicalTrials.gov NCT05060016", url: "https://clinicaltrials.gov/study/NCT05060016" }] },
   { id: "nct05440708", kind: "trial", name: "A Study of TTI-101 as Monotherapy and in Combination in Participants With Locally Advanced or Metastatic, and Unresectable Hepatocellular Carcinoma", nct: "NCT05440708", phase: "1/2", status: "recruiting", sponsor: "Tvardi Therapeutics, Incorporated", enrolled: 193, asOf, tags,
     setting: "REVERT- Liver Cancer: A Phase 1b/2 Multicenter, Open-label Study to Evaluate the Safety and Efficacy of TTI-101 as Monotherapy and in Combination in Participants With Locally Advanced or Metastatic, and Unresectable Hepatocellular Carcinoma",

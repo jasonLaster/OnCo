@@ -429,7 +429,6 @@ export const DIMENSIONS = {
   cllIghvStatus: ["mutated", "unmutated"],
   /** What the person has already had: ALPINE and ELEVATE-RR excluded a prior BTK inhibitor, MURANO and BRUIN CLL-322 excluded prior venetoclax. */
   cllPriorTargeted: ["targeted-therapy-naive", "btk-inhibitor-exposed", "venetoclax-exposed", "btk-inhibitor-and-venetoclax-exposed"],
-
   // Acute myeloid leukaemia. Fitness for intensive induction reuses `treatmentFitness`; IDH1 reuses `idh1Mutation`.
   /** Where in treatment the person is: VIALE-A, AGILE and QuANTUM-First began at diagnosis, QUAZAR AML-001 in first remission, ADMIRAL and AUGMENT-101 at relapse or refractory disease. */
   amlSetting: ["newly-diagnosed", "first-remission", "relapsed-refractory"],
@@ -441,6 +440,9 @@ export const DIMENSIONS = {
   kmt2aNpm1Status: ["kmt2a-rearranged", "npm1-mutated", "neither"],
   /** QUAZAR AML-001 enrolled people in first remission who were not candidates for stem-cell transplantation. */
   amlTransplantCandidate: ["candidate", "not-candidate"],
+  // Limited- and extensive-stage SCLC are already separate child cancers. These values separate treatment decisions.
+  sclcTreatmentPoint: ["initial-local-treatment", "after-concurrent-chemoradiotherapy", "after-atezolizumab-induction"],
+  sclcPriorLines: ["one", "two-or-more"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -599,7 +601,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   polypSurgery: { cancers: GALLBLADDER },
   hrdStatus: { cancers: BRCA_HRD },
   tumourBrca: { cancers: BRCA_HRD },
-  platinumResponse: { cancers: [...OVARIAN, ...UROTHELIAL] },
+  platinumResponse: { cancers: [...OVARIAN, ...UROTHELIAL, "sclc"] },
   firstLineBevacizumab: { cancers: OVARIAN },
   ovarianGrade: { cancers: OVARIAN },
   ovarianSurgery: { cancers: OVARIAN },
@@ -713,6 +715,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   flt3Status: { cancers: AML },
   kmt2aNpm1Status: { cancers: AML },
   amlTransplantCandidate: { cancers: AML },
+  sclcTreatmentPoint: { cancers: ["sclc"] },
+  sclcPriorLines: { cancers: ["sclc"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

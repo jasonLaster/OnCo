@@ -3188,7 +3188,10 @@
  ],
  "28642008": [
   {
+   "id": "sclc-convert-os-median",
    "kind": "median-time-to-event",
+   "cohort": "sclc-convert",
+   "timeOrigin": "randomization",
    "endpoint": "Overall survival",
    "analysis": "primary",
    "unit": "months",
@@ -3229,7 +3232,10 @@
    }
   },
   {
+   "id": "sclc-convert-os",
    "kind": "relative-effect",
+   "cohort": "sclc-convert",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
    "endpointType": "clinical",

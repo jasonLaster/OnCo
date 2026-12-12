@@ -1337,6 +1337,54 @@ missing.push(
         excludes: [...ksCheckpoints, ...ksGraftOptions] })],
 );
 
+const tetModel = "thymic-tumours-decision";
+const tetFirst: Situation = { cancer: "thymic-epithelial", thymicSetting: ["advanced-first-line"] };
+const tetLater: Situation = { cancer: "thymic-epithelial", thymicSetting: ["after-cisplatin"], thymicCheckpointHistory: ["neither"] };
+
+boundaries.push(
+  ["tet-pathology", "How does thymic tumour histology change the first chemotherapy studies and the use of postoperative evidence?",
+    single(tetModel, { ...tetFirst, thymicHistology: ["thymoma"] },
+      { applies: ["tet-cap", "tet-adoc", "tet-doublet-t"], excludes: ["tet-doublet-c", "tet-pembrolizumab", "tet-port"],
+        open: [["tet-cap", "tet-cap-response-no-control"], ["tet-adoc", "tet-adoc-response-no-control"]] }),
+    single(tetModel, { ...tetFirst, thymicHistology: ["thymic-carcinoma"] },
+      { applies: ["tet-doublet-c"], excludes: ["tet-cap", "tet-adoc", "tet-doublet-t", "tet-lenvatinib"],
+        open: [["tet-doublet-c", "tet-lemma-c-response-histology"]] }),
+    single(tetModel, { ...tetFirst, thymicSetting: ["resected-ii-iii"], thymicHistology: ["thymoma"] },
+      { applies: ["tet-port"], excludes: ["tet-cap"], open: [["tet-port", "tet-port-os-selection"]] }),
+    single(tetModel, { ...tetFirst, thymicSetting: ["resected-ii-iii"], thymicHistology: ["thymic-carcinoma"] },
+      { excludes: ["tet-port", "tet-doublet-c"] })],
+  ["tet-checkpoint-safety", "In thymoma, does the warning remain visible even with active autoimmune disease?",
+    single(tetModel, { ...tetLater, thymicHistology: ["thymoma"], thymicOctreotideScan: ["positive"], thymicCheckpointHistory: ["autoimmune-history"], immuneHistory: ["active-autoimmune-disease"] },
+      { applies: ["tet-checkpoint-warning", "tet-octreotide", "tet-everolimus-t"],
+        excludes: ["tet-pembrolizumab", "tet-sunitinib-c", "tet-lenvatinib"],
+        against: [["tet-checkpoint-warning", "tet-cho-t-immune"], ["tet-checkpoint-warning", "tet-immune-overlap"]],
+        open: [["tet-checkpoint-warning", "tet-cho-t-immune-no-control"]] }),
+    single(tetModel, { ...tetLater, thymicHistology: ["thymoma"], thymicOctreotideScan: ["negative"] },
+      { applies: ["tet-checkpoint-warning"], excludes: ["tet-pembrolizumab", "tet-octreotide"],
+        against: [["tet-sunitinib-t", "tet-thomas-t-response"]] })],
+);
+missing.push(
+  ["tet-missing-histology", "After platinum, can any drug be matched without the thymic tumour type?",
+    single(tetModel, { ...tetLater, thymicOctreotideScan: ["positive"] },
+      { unknown: {
+        "tet-lenvatinib": ["thymicHistology"], "tet-pembrolizumab": ["thymicHistology"],
+        "tet-sunitinib-t": ["thymicHistology"], "tet-sunitinib-c": ["thymicHistology"],
+        "tet-everolimus-t": ["thymicHistology"], "tet-everolimus-c": ["thymicHistology"],
+        "tet-octreotide": ["thymicHistology"], "tet-checkpoint-warning": ["thymicHistology"],
+      }, excludes: ["tet-port", "tet-cap", "tet-adoc", "tet-doublet-c", "tet-doublet-t"] })],
+);
+sequencing.push(
+  ["tet-carcinoma-after-platinum", "Which studies apply to thymic carcinoma after platinum, and how certain are they?",
+    single(tetModel, { ...tetLater, thymicHistology: ["thymic-carcinoma"] },
+      { applies: ["tet-lenvatinib", "tet-sunitinib-c", "tet-everolimus-c", "tet-pembrolizumab"],
+        excludes: ["tet-cap", "tet-doublet-c", "tet-octreotide", "tet-checkpoint-warning", "tet-everolimus-t", "tet-sunitinib-t"],
+        open: [["tet-lenvatinib", "tet-remora-response-no-control"], ["tet-sunitinib-c", "tet-thomas-c-response-no-control"],
+          ["tet-everolimus-c", "tet-zucali-c-pfs-no-control"], ["tet-pembrolizumab", "tet-giaccone-response-no-control"]],
+        against: [["tet-pembrolizumab", "tet-giaccone-heart"], ["tet-pembrolizumab", "tet-cho-c-immune"], ["tet-everolimus-c", "tet-zucali-pneumonitis"]] }),
+    single(tetModel, { ...tetLater, thymicSetting: ["after-other-platinum"], thymicHistology: ["thymic-carcinoma"], thymicCheckpointHistory: ["autoimmune-history"], immuneHistory: ["active-autoimmune-disease"] },
+      { applies: ["tet-lenvatinib", "tet-sunitinib-c"], excludes: ["tet-everolimus-c", "tet-pembrolizumab"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

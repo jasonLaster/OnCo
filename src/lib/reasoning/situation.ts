@@ -713,6 +713,13 @@ export const DIMENSIONS = {
   platelets: ["150000-or-higher", "below-50000", "below-150000"],
   /** Equivocal HER2 IHC 2+ staining awaiting reflex in situ hybridisation (ISH). */
   her2Reflex: ["ihc-2-pending-ish"],
+  // Keep pathology explicit even when both histologies were included in the same study.
+  thymicHistology: ["thymoma", "thymic-carcinoma"],
+  thymicSetting: ["resected-ii-iii", "advanced-first-line", "after-cisplatin", "after-other-platinum", "other"],
+  thymicOctreotideScan: ["positive", "negative"],
+  // The carcinoma trial excluded even a past autoimmune diagnosis. The universal immuneHistory safety gate
+  // separately checks active disease and transplant and must remain independent of option matching.
+  thymicCheckpointHistory: ["neither", "autoimmune-history", "transplant"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1151,6 +1158,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   anc: { cancers: "all", reservedReason: SAFETY_RESERVED },
   platelets: { cancers: "all", reservedReason: SAFETY_RESERVED },
   her2Reflex: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  thymicHistology: { cancers: ["thymic-epithelial"] },
+  thymicSetting: { cancers: ["thymic-epithelial"] },
+  thymicOctreotideScan: { cancers: ["thymic-epithelial"] },
+  thymicCheckpointHistory: { cancers: ["thymic-epithelial"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

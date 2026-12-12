@@ -1,0 +1,1976 @@
+{
+  "28976863": [
+    {
+      "id": "iml-gallium-pfs-interim",
+      "kind": "relative-effect",
+      "cohort": "iml-gallium",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "(estimated 3-year rate of progression-free survival, 80.0% vs. 73.3%; hazard ratio for progression, relapse, or death, 0.66; 95% confidence interval [CI], 0.51 to 0.85; P=0.001)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "hypothesisTest": {
+        "pValue": 0.001
+      },
+      "measure": "hazard-ratio",
+      "group": "Obinutuzumab with chemotherapy",
+      "referenceGroup": "Rituximab with chemotherapy",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 0.85,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-gallium-pfs-landmark-interim",
+      "kind": "landmark-rate",
+      "cohort": "iml-gallium",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "(estimated 3-year rate of progression-free survival, 80.0% vs. 73.3%; hazard ratio for progression, relapse, or death, 0.66; 95% confidence interval [CI], 0.51 to 0.85; P=0.001)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "groups": [
+        {
+          "group": "Obinutuzumab with chemotherapy",
+          "percent": 80.0
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 73.3
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-gallium-high-grade",
+      "kind": "reported-percentage",
+      "cohort": "iml-gallium-safety",
+      "endpoint": "High-grade adverse events",
+      "population": "Previously untreated follicular lymphoma, treated safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grade 3 to 5 were more frequent in the obinutuzumab group than in the rituximab group (74.6% vs. 67.8%)"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Obinutuzumab with chemotherapy",
+          "percent": 74.6
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 67.8
+        }
+      ],
+      "assessment": "On treatment and protocol safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    }
+  ],
+  "37404773": [
+    {
+      "id": "iml-gallium-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-gallium",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "(7-y PFS rate, 63.4% versus 55.7%, respectively; HR, 0.77 [95% CI, 0.64-0.93]; P = 0.006)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "supersedes": "iml-gallium-pfs-interim",
+      "hypothesisTest": {
+        "pValue": 0.006
+      },
+      "measure": "hazard-ratio",
+      "group": "Obinutuzumab with chemotherapy",
+      "referenceGroup": "Rituximab with chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.64,
+        "upper": 0.93,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-gallium-pfs-landmark",
+      "kind": "landmark-rate",
+      "cohort": "iml-gallium",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "(7-y PFS rate, 63.4% versus 55.7%, respectively; HR, 0.77 [95% CI, 0.64-0.93]; P = 0.006)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "supersedes": "iml-gallium-pfs-landmark-interim",
+      "groups": [
+        {
+          "group": "Obinutuzumab with chemotherapy",
+          "percent": 63.4
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 55.7
+        }
+      ],
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-gallium-os",
+      "kind": "relative-effect",
+      "cohort": "iml-gallium",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The 7-year OS rate was 88.5% in the obinutuzumab arm versus 87.2% in the rituximab arm (HR, 0.86 [95% CI, 0.63-1.18]; P = 0.36)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.36
+      },
+      "measure": "hazard-ratio",
+      "group": "Obinutuzumab with chemotherapy",
+      "referenceGroup": "Rituximab with chemotherapy",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.63,
+        "upper": 1.18,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-gallium-os-landmark",
+      "kind": "landmark-rate",
+      "cohort": "iml-gallium",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The 7-year OS rate was 88.5% in the obinutuzumab arm versus 87.2% in the rituximab arm (HR, 0.86 [95% CI, 0.63-1.18]; P = 0.36)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Obinutuzumab with chemotherapy",
+          "percent": 88.5
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 87.2
+        }
+      ],
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-gallium-serious",
+      "kind": "reported-percentage",
+      "cohort": "iml-gallium-safety",
+      "endpoint": "Serious adverse events",
+      "population": "Previously untreated follicular lymphoma, treated safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Serious adverse events were reported in 48.9% and 43.4% of patients in the obinutuzumab and rituximab arms, respectively; there was no difference in the rate of fatal adverse events (4.4% and 4.5%, respectively)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Obinutuzumab with chemotherapy",
+          "percent": 48.9
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 43.4
+        }
+      ],
+      "assessment": "Final follow-up"
+    }
+  ],
+  "30184451": [
+    {
+      "id": "iml-relevance-cr",
+      "kind": "reported-percentage",
+      "cohort": "iml-relevance",
+      "endpoint": "Complete response",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The rate of confirmed or unconfirmed complete response at 120 weeks was similar in the two groups: 48% (95% confidence interval [CI], 44 to 53) in the rituximab-lenalidomide group and 53% (95% CI, 49 to 57) in the rituximab-chemotherapy group (P=0.13)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "surrogate",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "testType": "superiority"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 48,
+          "confidenceInterval": {
+            "lower": 44,
+            "upper": 53,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 53,
+          "confidenceInterval": {
+            "lower": 49,
+            "upper": 57,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Week 120"
+    },
+    {
+      "id": "iml-relevance-pfs-interim",
+      "kind": "landmark-rate",
+      "cohort": "iml-relevance",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The interim 3-year rate of progression-free survival was 77% (95% CI, 72 to 80) and 78% (95% CI, 74 to 82), respectively."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 77,
+          "confidenceInterval": {
+            "lower": 72,
+            "upper": 80,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 78,
+          "confidenceInterval": {
+            "lower": 74,
+            "upper": 82,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-relevance-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "iml-relevance-safety",
+      "endpoint": "Severe neutropenia",
+      "population": "Previously untreated advanced follicular lymphoma, treated safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "A higher percentage of patients in the rituximab-chemotherapy group had grade 3 or 4 neutropenia (32% vs. 50%) and febrile neutropenia of any grade (2% vs. 7%), and a higher percentage of patients in the rituximab-lenalidomide group had grade 3 or 4 cutaneous reactions (7% vs. 1%)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 32
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 50
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "iml-relevance-skin",
+      "kind": "reported-percentage",
+      "cohort": "iml-relevance-safety",
+      "endpoint": "Severe cutaneous reactions",
+      "population": "Previously untreated advanced follicular lymphoma, treated safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "A higher percentage of patients in the rituximab-chemotherapy group had grade 3 or 4 neutropenia (32% vs. 50%) and febrile neutropenia of any grade (2% vs. 7%), and a higher percentage of patients in the rituximab-lenalidomide group had grade 3 or 4 cutaneous reactions (7% vs. 1%)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 7
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 1
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "35947804": [
+    {
+      "id": "iml-relevance-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-relevance",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "PFS did not differ significantly between groups (hazard ratio = 1.03 [95% CI, 0.84 to 1.27], P = .78)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Rituximab with chemotherapy",
+      "estimate": 1.03,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 1.27,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.78,
+        "testType": "superiority"
+      }
+    },
+    {
+      "id": "iml-relevance-pfs-landmark",
+      "kind": "landmark-rate",
+      "cohort": "iml-relevance",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "At median follow-up of 72 months, 6-year PFS was 60% and 59% for R2 and R-chemo, respectively (hazard ratio = 1.03 [95% CI, 0.84 to 1.27])."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "supersedes": "iml-relevance-pfs-interim",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 60
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 59
+        }
+      ],
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-relevance-os",
+      "kind": "landmark-rate",
+      "cohort": "iml-relevance",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced follicular lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "6-year OS rates of 89%"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 89
+        },
+        {
+          "group": "Rituximab with chemotherapy",
+          "percent": 89
+        }
+      ]
+    }
+  ],
+  "30897038": [
+    {
+      "id": "iml-augment-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-augment",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The primary end point of PFS assessed by IRC was significantly superior in the lenalidomide plus rituximab group (HR, 0.46; 95% CI, 0.34 to 0.62; P < .001;"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "lower": 0.34,
+        "upper": 0.62,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-augment-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "iml-augment",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Median PFS assessed by IRC was 39.4 months (95% CI, 22.9 months to not reached) with lenalidomide plus rituximab versus 14.1 months (95% CI, 11.4 to 16.7 months) with placebo plus rituximab."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "median": 39.4,
+          "confidenceInterval": {
+            "lower": 22.9,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo with rituximab",
+          "median": 14.1,
+          "confidenceInterval": {
+            "lower": 11.4,
+            "upper": 16.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-augment-investigator-pfs-initial",
+      "kind": "relative-effect",
+      "cohort": "iml-augment",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "PFS assessed by investigator also showed superiority with lenalidomide plus rituximab versus placebo plus rituximab (HR, 0.51; 95% CI, 0.38 to 0.69; P < .0001;"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "lower": 0.38,
+        "upper": 0.69,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-augment-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "iml-augment-safety",
+      "endpoint": "Severe neutropenia",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma, treated safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "increased grade 3 or 4 neutropenia (50% v 13%) and leukopenia (7% v 2%)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 50
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 13
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "41990300": [
+    {
+      "id": "iml-augment-investigator-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-augment",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "in the ITT iNHL population, PFS (hazard ratio [HR], 0.50 [95% CI, 0.38 to 0.66]) and OS (HR, 0.59 [95% CI, 0.37 to 0.95]) were improved with R2 versus R-placebo."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "supersedes": "iml-augment-investigator-pfs-initial",
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "lower": 0.38,
+        "upper": 0.66,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-augment-os",
+      "kind": "relative-effect",
+      "cohort": "iml-augment",
+      "endpoint": "Overall survival",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "in the ITT iNHL population, PFS (hazard ratio [HR], 0.50 [95% CI, 0.38 to 0.66]) and OS (HR, 0.59 [95% CI, 0.37 to 0.95]) were improved with R2 versus R-placebo."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.37,
+        "upper": 0.95,
+        "levelPercent": 95
+      }
+    }
+  ],
+  "34895487": [
+    {
+      "id": "iml-zuma5-orr",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma5-primary",
+      "endpoint": "Objective response",
+      "population": "Primary per-protocol efficacy cohort with follicular or marginal zone lymphoma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Among patients who were eligible for the primary analysis (n=104, of whom 84 had follicular lymphoma and 20 had marginal zone lymphoma), 96 (92%; 95% CI 85-97) had an overall response and 77 (74%) had a complete response."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "per-protocol",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Axicabtagene ciloleucel",
+          "percent": 92,
+          "confidenceInterval": {
+            "lower": 85,
+            "upper": 97,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response, independent review"
+    },
+    {
+      "id": "iml-zuma5-crs",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma5-safety",
+      "endpoint": "Severe cytokine release syndrome",
+      "population": "Treated follicular or marginal zone lymphoma safety cohort",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or worse cytokine release syndrome occurred in ten (7%) patients and grade 3 or 4 neurological events occurred in 28 (19%) patients."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Axicabtagene ciloleucel",
+          "percent": 7
+        }
+      ],
+      "assessment": "After infusion",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "iml-zuma5-neuro",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma5-safety",
+      "endpoint": "Severe neurologic events",
+      "population": "Treated follicular or marginal zone lymphoma safety cohort",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or worse cytokine release syndrome occurred in ten (7%) patients and grade 3 or 4 neurological events occurred in 28 (19%) patients."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Axicabtagene ciloleucel",
+          "percent": 19
+        }
+      ],
+      "assessment": "After infusion",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "41100801": [
+    {
+      "id": "iml-zuma5-fl-lymphoma-pfs",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma5-fl",
+      "endpoint": "Lymphoma-specific progression-free survival",
+      "population": "Enrolled patients with follicular lymphoma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "text": "Median lymphoma-specific PFS by KM assessment (where deaths not related to lymphoma or study treatment were censored) was not yet reached in either disease type, with 60-month estimates of 64.0% and 62.8% in FL and MZL, respectively"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Axicabtagene ciloleucel",
+          "percent": 64.0
+        }
+      ],
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "endpointDefinition": "Deaths unrelated to lymphoma or study treatment were censored"
+    }
+  ],
+  "34921238": [
+    {
+      "id": "iml-elara-cr-interim",
+      "kind": "reported-percentage",
+      "cohort": "iml-elara-efficacy",
+      "endpoint": "Complete response",
+      "population": "Efficacy-evaluable adults with relapsed or refractory follicular lymphoma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "In the efficacy set (n = 94), CRR was 69.1% (95% confidence interval, 58.8-78.3) and ORR 86.2% (95% confidence interval, 77.5-92.4)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "evaluable",
+      "analysis": "interim",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 69.1,
+          "confidenceInterval": {
+            "lower": 58.8,
+            "upper": 78.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response"
+    },
+    {
+      "id": "iml-elara-crs",
+      "kind": "reported-percentage",
+      "cohort": "iml-elara-safety",
+      "endpoint": "Cytokine release syndrome",
+      "population": "Adults with follicular lymphoma who received tisagenlecleucel",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Within 8 weeks of infusion, rates of cytokine release syndrome were 48.5% (grade ≥3, 0%), neurological events 37.1% (grade ≥3, 3%) and immune effector cell-associated neurotoxicity syndrome (ICANS) 4.1% (grade ≥3, 1%) in the safety set (n = 97), with no treatment-related deaths."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 48.5
+        }
+      ],
+      "assessment": "Within eight weeks of infusion"
+    },
+    {
+      "id": "iml-elara-icans",
+      "kind": "reported-percentage",
+      "cohort": "iml-elara-safety",
+      "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+      "population": "Adults with follicular lymphoma who received tisagenlecleucel",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Within 8 weeks of infusion, rates of cytokine release syndrome were 48.5% (grade ≥3, 0%), neurological events 37.1% (grade ≥3, 3%) and immune effector cell-associated neurotoxicity syndrome (ICANS) 4.1% (grade ≥3, 1%) in the safety set (n = 97), with no treatment-related deaths."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 4.1
+        }
+      ],
+      "assessment": "Within eight weeks of infusion"
+    }
+  ],
+  "38194692": [
+    {
+      "id": "iml-elara-cr",
+      "kind": "reported-percentage",
+      "cohort": "iml-elara-efficacy",
+      "endpoint": "Complete response",
+      "population": "Efficacy-evaluable adults with relapsed or refractory follicular lymphoma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Complete response rate and overall response rate were 68.1% (95% CI, 57.7-77.3) and 86.2% (95% CI, 77.5-92.4), respectively."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "evaluable",
+      "supersedes": "iml-elara-cr-interim",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 68.1,
+          "confidenceInterval": {
+            "lower": 57.7,
+            "upper": 77.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response"
+    }
+  ],
+  "35803286": [
+    {
+      "id": "iml-mosun-cr",
+      "kind": "reported-percentage",
+      "cohort": "iml-mosun",
+      "endpoint": "Complete response",
+      "population": "Follicular lymphoma after at least two prior lines",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "According to independent review committee assessment, a complete response was recorded in 54 patients (60·0% [95% CI 49·1-70·2])."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Mosunetuzumab",
+          "percent": 60.0,
+          "confidenceInterval": {
+            "lower": 49.1,
+            "upper": 70.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response, independent review"
+    },
+    {
+      "id": "iml-mosun-crs",
+      "kind": "reported-percentage",
+      "cohort": "iml-mosun",
+      "endpoint": "Cytokine release syndrome",
+      "population": "Follicular lymphoma after at least two prior lines",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Cytokine release syndrome was the most common adverse event (40 [44%] of 90 patients) and was predominantly grade 1 (23 [26%] of 90) and grade 2 (15 [17%]), and primarily confined to cycle 1."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Mosunetuzumab",
+          "percent": 44
+        }
+      ],
+      "assessment": "During study treatment"
+    }
+  ],
+  "39447094": [
+    {
+      "id": "iml-mosun-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "iml-mosun",
+      "endpoint": "Progression-free survival",
+      "population": "Follicular lymphoma after at least two prior lines",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 24.0 months (95% CI, 12.0 to NE)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Mosunetuzumab",
+          "median": 24.0,
+          "confidenceInterval": {
+            "lower": 12.0,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    }
+  ],
+  "38705160": [
+    {
+      "id": "iml-triangle-ai-a-initial",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-ai-a",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "group A+I was superior to group A with 3-year failure-free survival of 88% (95% CI 84-92) versus 72% (67-79; hazard ratio 0·52 [one-sided 98·3% CI 0-0·86]; one-sided p=0·0008)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A+I",
+      "referenceGroup": "Group A",
+      "estimate": 0.52,
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 0.86,
+        "levelPercent": 98.3
+      }
+    },
+    {
+      "id": "iml-triangle-a-i-initial",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-a-i",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Superiority of group A over group I was not shown with 3-year failure-free survival 72% (67-79) versus 86% (82-91; hazard ratio 1·77 [one-sided 98·3% CI 0-3·76]; one-sided p=0·9979)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.9979,
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A",
+      "referenceGroup": "Group I",
+      "estimate": 1.77,
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 3.76,
+        "levelPercent": 98.3
+      }
+    }
+  ],
+  "42134356": [
+    {
+      "id": "iml-triangle-ai-i",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-ai-i",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "group A + I did not show superiority over group I, with 4-year failure-free survival of 82% (95% CI 78-87) versus 81% (76-86; hazard ratio [HR] 0·86 [one-sided 98·33% CI 0·00-1·27]; one-sided p=0·21)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A+I",
+      "referenceGroup": "Group I",
+      "estimate": 0.86,
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 1.27,
+        "levelPercent": 98.33
+      }
+    },
+    {
+      "id": "iml-triangle-ai-a",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-ai-a",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Group A + I remained superior to group A (82% [78-87] vs 70% [65-76]; HR 0·63 [one-sided 98·33% CI 0·00-0·89]; one-sided p=0·0026)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "supersedes": "iml-triangle-ai-a-initial",
+      "hypothesisTest": {
+        "pValue": 0.0026,
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A+I",
+      "referenceGroup": "Group A",
+      "estimate": 0.63,
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 0.89,
+        "levelPercent": 98.33
+      }
+    },
+    {
+      "id": "iml-triangle-a-i",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-a-i",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "group A did not show superiority over group I (70% [65-76] vs 81% [76-86]; HR 1·45 [one-sided 98·33% CI 0·00-2·02]; one-sided p=0·99)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "supersedes": "iml-triangle-a-i-initial",
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "sidedness": "one-sided",
+        "testType": "superiority"
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A",
+      "referenceGroup": "Group I",
+      "estimate": 1.45,
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 2.02,
+        "levelPercent": 98.33
+      }
+    },
+    {
+      "id": "iml-triangle-ai-i-landmark",
+      "kind": "landmark-rate",
+      "cohort": "iml-triangle-ai-i",
+      "endpoint": "Failure-free survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "group A + I did not show superiority over group I, with 4-year failure-free survival of 82% (95% CI 78-87) versus 81% (76-86; hazard ratio [HR] 0·86 [one-sided 98·33% CI 0·00-1·27]; one-sided p=0·21)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Group A+I",
+          "percent": 82,
+          "confidenceInterval": {
+            "lower": 78,
+            "upper": 87,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Group I",
+          "percent": 81,
+          "confidenceInterval": {
+            "lower": 76,
+            "upper": 86,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "iml-triangle-i-a-os",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-a-i",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "4-year overall survival was 88% (95% CI 84-92) in group A + I versus 81% (76-85) in group A (HR 0·59 [95% CI 0·38-0·92], p=0·0036) and 90% (87-94) in group I versus 81% (76-85) in group A (0·57 [0·36-0·90], p=0·0019)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0019
+      },
+      "measure": "hazard-ratio",
+      "group": "Group I",
+      "referenceGroup": "Group A",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "lower": 0.36,
+        "upper": 0.9,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-triangle-ai-a-os",
+      "kind": "relative-effect",
+      "cohort": "iml-triangle-ai-a",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated transplant-eligible mantle cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "4-year overall survival was 88% (95% CI 84-92) in group A + I versus 81% (76-85) in group A (HR 0·59 [95% CI 0·38-0·92], p=0·0036) and 90% (87-94) in group I versus 81% (76-85) in group A (0·57 [0·36-0·90], p=0·0019)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0036
+      },
+      "measure": "hazard-ratio",
+      "group": "Group A+I",
+      "referenceGroup": "Group A",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.38,
+        "upper": 0.92,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-triangle-ai-i-infections",
+      "kind": "reported-percentage",
+      "cohort": "iml-triangle-ai-i-safety",
+      "endpoint": "Severe infections",
+      "population": "Patients in groups A+I and I assessed during maintenance or follow-up",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "During maintenance or follow-up, the most common grade 3-5 adverse events were haematological disorders, reported in 127 (54%) of 234 patients in group A + I versus 74 (28%) of 269 in group I and 56 (23%) of 240 patients in group A, and infections, reported in 80 (34%) of 234 patients in group A + I versus 71 (26%) of 269 in group I and 37 (15%) of 240 patients in group A."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Group A+I",
+          "percent": 34
+        },
+        {
+          "group": "Group I",
+          "percent": 26
+        }
+      ],
+      "assessment": "Maintenance or follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "iml-triangle-ai-i-haem",
+      "kind": "reported-percentage",
+      "cohort": "iml-triangle-ai-i-safety",
+      "endpoint": "Severe haematological adverse events",
+      "population": "Patients in groups A+I and I assessed during maintenance or follow-up",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "During maintenance or follow-up, the most common grade 3-5 adverse events were haematological disorders, reported in 127 (54%) of 234 patients in group A + I versus 74 (28%) of 269 in group I and 56 (23%) of 240 patients in group A, and infections, reported in 80 (34%) of 234 patients in group A + I versus 71 (26%) of 269 in group I and 37 (15%) of 240 patients in group A."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Group A+I",
+          "percent": 54
+        },
+        {
+          "group": "Group I",
+          "percent": 28
+        }
+      ],
+      "assessment": "Maintenance or follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      }
+    }
+  ],
+  "40311141": [
+    {
+      "id": "iml-echo-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-echo",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated mantle cell lymphoma in patients age 65 or older without a planned transplant",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "the median PFS was 66.4 months in the acalabrutinib arm and 49.6 months in the placebo arm (hazard ratio [HR], 0.73 [95% CI, 0.57 to 0.94]; P = .0160)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.016
+      },
+      "measure": "hazard-ratio",
+      "group": "Acalabrutinib with bendamustine and rituximab",
+      "referenceGroup": "Placebo with bendamustine and rituximab",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 0.94,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-echo-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "iml-echo",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated mantle cell lymphoma in patients age 65 or older without a planned transplant",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "the median PFS was 66.4 months in the acalabrutinib arm and 49.6 months in the placebo arm (hazard ratio [HR], 0.73 [95% CI, 0.57 to 0.94]; P = .0160)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Acalabrutinib with bendamustine and rituximab",
+          "median": 66.4
+        },
+        {
+          "group": "Placebo with bendamustine and rituximab",
+          "median": 49.6
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-echo-os",
+      "kind": "relative-effect",
+      "cohort": "iml-echo",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated mantle cell lymphoma in patients age 65 or older without a planned transplant",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "OS was not significantly different (HR, 0.86 [95% CI, 0.65 to 1.13]; P = .27)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.27
+      },
+      "measure": "hazard-ratio",
+      "group": "Acalabrutinib with bendamustine and rituximab",
+      "referenceGroup": "Placebo with bendamustine and rituximab",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 1.13,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-echo-infections",
+      "kind": "reported-percentage",
+      "cohort": "iml-echo-safety",
+      "endpoint": "Severe infections",
+      "population": "Previously untreated mantle cell lymphoma, treated ECHO safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Grade ≥3 infections occurred in 41.1% of patients with acalabrutinib versus 34.0% with placebo"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Acalabrutinib with bendamustine and rituximab",
+          "percent": 41.1
+        },
+        {
+          "group": "Placebo with bendamustine and rituximab",
+          "percent": 34.0
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "iml-echo-high-grade",
+      "kind": "reported-percentage",
+      "cohort": "iml-echo-safety",
+      "endpoint": "High-grade adverse events",
+      "population": "Previously untreated mantle cell lymphoma, treated ECHO safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or greater adverse events were reported in 88.9% and 88.2% in the acalabrutinib and placebo arms, respectively."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Acalabrutinib with bendamustine and rituximab",
+          "percent": 88.9
+        },
+        {
+          "group": "Placebo with bendamustine and rituximab",
+          "percent": 88.2
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "35657079": [
+    {
+      "id": "iml-shine-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-shine",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated mantle cell lymphoma in patients age 65 or older",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "the median progression-free survival was 80.6 months in the ibrutinib group and 52.9 months in the placebo group (hazard ratio for disease progression or death, 0.75; 95% confidence interval, 0.59 to 0.96; P = 0.01)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.01
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with bendamustine and rituximab",
+      "referenceGroup": "Placebo with bendamustine and rituximab",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.59,
+        "upper": 0.96,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-shine-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "iml-shine",
+      "endpoint": "Progression-free survival",
+      "population": "Previously untreated mantle cell lymphoma in patients age 65 or older",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "the median progression-free survival was 80.6 months in the ibrutinib group and 52.9 months in the placebo group (hazard ratio for disease progression or death, 0.75; 95% confidence interval, 0.59 to 0.96; P = 0.01)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Ibrutinib with bendamustine and rituximab",
+          "median": 80.6
+        },
+        {
+          "group": "Placebo with bendamustine and rituximab",
+          "median": 52.9
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-shine-high-grade",
+      "kind": "reported-percentage",
+      "cohort": "iml-shine-safety",
+      "endpoint": "High-grade adverse events",
+      "population": "Previously untreated mantle cell lymphoma, treated SHINE safety population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was similar in the two groups. The incidence of grade 3 or 4 adverse events during treatment was 81.5% in the ibrutinib group and 77.3% in the placebo group."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib with bendamustine and rituximab",
+          "percent": 81.5
+        },
+        {
+          "group": "Placebo with bendamustine and rituximab",
+          "percent": 77.3
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "39914418": [
+    {
+      "id": "iml-sympatico-pfs-primary",
+      "kind": "relative-effect",
+      "cohort": "iml-sympatico",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory mantle cell lymphoma without prior BTK inhibition",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "median progression-free survival was 31·9 months (95% CI 22·8-47·0) in the ibrutinib-venetoclax group and 22·1 months (16·5-29·5) in the ibrutinib-placebo group (hazard ratio 0·65 [95% CI 0·47-0·88]; p=0·0052)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0052
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with venetoclax",
+      "referenceGroup": "Ibrutinib with placebo",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.88,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-sympatico-pfs-median-primary",
+      "kind": "median-time-to-event",
+      "cohort": "iml-sympatico",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory mantle cell lymphoma without prior BTK inhibition",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "median progression-free survival was 31·9 months (95% CI 22·8-47·0) in the ibrutinib-venetoclax group and 22·1 months (16·5-29·5) in the ibrutinib-placebo group (hazard ratio 0·65 [95% CI 0·47-0·88]; p=0·0052)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "median": 31.9,
+          "confidenceInterval": {
+            "lower": 22.8,
+            "upper": 47.0,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "median": 22.1,
+          "confidenceInterval": {
+            "lower": 16.5,
+            "upper": 29.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-sympatico-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "endpoint": "Severe neutropenia",
+      "population": "Relapsed or refractory mantle cell lymphoma, treated randomised SYMPATICO population",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events were neutropenia (42 [31%] of 134 patients in the ibrutinib-venetoclax group vs 14 [11%] of 132 patients in the ibrutinib-placebo group)"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 31
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 11
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ],
+  "42438219": [
+    {
+      "id": "iml-sympatico-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-sympatico",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory mantle cell lymphoma without prior BTK inhibition",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "Superiority of PFS with ibrutinib + venetoclax versus ibrutinib + placebo was confirmed with a hazard ratio of 0.63 (95% CI, 0.47–0.85; p = 0.0024)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "supersedes": "iml-sympatico-pfs-primary",
+      "hypothesisTest": {
+        "pValue": 0.0024
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with venetoclax",
+      "referenceGroup": "Ibrutinib with placebo",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.85,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "iml-sympatico-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "iml-sympatico",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed or refractory mantle cell lymphoma without prior BTK inhibition",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "median (95% CI) PFS was unchanged from the primary analysis: 31.9 months (22.8–54.5) vs. 22.1 months (16.5–29.5)."
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "supersedes": "iml-sympatico-pfs-median-primary",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "median": 31.9,
+          "confidenceInterval": {
+            "lower": 22.8,
+            "upper": 54.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "median": 22.1,
+          "confidenceInterval": {
+            "lower": 16.5,
+            "upper": 29.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-sympatico-os",
+      "kind": "relative-effect",
+      "cohort": "iml-sympatico",
+      "endpoint": "Overall survival",
+      "population": "Relapsed or refractory mantle cell lymphoma without prior BTK inhibition",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "text": "The hazard ratio for OS at final analysis was 0.83 (95% CI, 0.60–1.15; p = 0.2669)"
+      },
+      "timeOrigin": "randomization",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.2669
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with venetoclax",
+      "referenceGroup": "Ibrutinib with placebo",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 1.15,
+        "levelPercent": 95
+      }
+    }
+  ],
+  "32242358": [
+    {
+      "id": "iml-zuma2-orr-primary",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-primary",
+      "endpoint": "Objective response",
+      "population": "First patients with prior BTK inhibition meeting the primary efficacy follow-up requirement",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "The primary efficacy analysis showed that 93% (95% confidence interval [CI], 84 to 98) of the 60 patients in the primary efficacy analysis had an objective response; 67% (95% CI, 53 to 78) had a complete response."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 93,
+          "confidenceInterval": {
+            "lower": 84,
+            "upper": 98,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response, independent review"
+    },
+    {
+      "id": "iml-zuma2-crs",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "endpoint": "Severe cytokine release syndrome",
+      "population": "Pivotal cohort of infused patients with relapsed or refractory mantle cell lymphoma after prior BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or higher cytokine release syndrome and neurologic events occurred in 15% and 31% of patients, respectively; none were fatal."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 15
+        }
+      ],
+      "assessment": "After infusion",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "iml-zuma2-neuro",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "endpoint": "Severe neurologic events",
+      "population": "Pivotal cohort of infused patients with relapsed or refractory mantle cell lymphoma after prior BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or higher cytokine release syndrome and neurologic events occurred in 15% and 31% of patients, respectively; none were fatal."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 31
+        }
+      ],
+      "assessment": "After infusion",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "35658525": [
+    {
+      "id": "iml-zuma2-orr",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "endpoint": "Objective response",
+      "population": "Pivotal cohort of infused patients with relapsed or refractory mantle cell lymphoma after prior BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "the objective response rate among all 68 treated patients was 91% (95% CI, 81.8 to 96.7) with 68% complete responses (95% CI, 55.2 to 78.5)"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "as-treated",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 91,
+          "confidenceInterval": {
+            "lower": 81.8,
+            "upper": 96.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response among treated patients"
+    },
+    {
+      "id": "iml-zuma2-os-initial",
+      "kind": "median-time-to-event",
+      "cohort": "iml-zuma2-treated",
+      "endpoint": "Overall survival",
+      "population": "Pivotal cohort of infused patients with relapsed or refractory mantle cell lymphoma after prior BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "medians for duration of response, progression-free survival, and overall survival were 28.2 months (95% CI, 13.5 to 47.1), 25.8 months (95% CI, 9.6 to 47.6), and 46.6 months (95% CI, 24.9 to not estimable)"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "clinical",
+      "analysisSet": "as-treated",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": 46.6,
+          "confidenceInterval": {
+            "lower": 24.9,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    }
+  ],
+  "42036693": [
+    {
+      "id": "iml-zuma2-os",
+      "kind": "median-time-to-event",
+      "cohort": "iml-zuma2-treated",
+      "endpoint": "Overall survival",
+      "population": "Pivotal cohort of infused patients with relapsed or refractory mantle cell lymphoma after prior BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 46.5 months (95% CI, 24.5-60.2; N = 68)"
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "clinical",
+      "analysisSet": "as-treated",
+      "supersedes": "iml-zuma2-os-initial",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": 46.5,
+          "confidenceInterval": {
+            "lower": 24.5,
+            "upper": 60.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    }
+  ],
+  "37192437": [
+    {
+      "id": "iml-bruin-orr-primary",
+      "kind": "reported-percentage",
+      "cohort": "iml-bruin-primary",
+      "endpoint": "Objective response",
+      "population": "First eligible efficacy cohort with prior covalent BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "The ORR was 57.8% (95% CI, 46.9 to 68.1), including 20.0% complete responses (n = 18)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib",
+          "percent": 57.8,
+          "confidenceInterval": {
+            "lower": 46.9,
+            "upper": 68.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response in first eligible patients"
+    },
+    {
+      "id": "iml-bruin-discontinuation",
+      "kind": "reported-percentage",
+      "cohort": "iml-bruin-safety",
+      "endpoint": "Discontinuation for treatment-related adverse events",
+      "population": "Mantle cell lymphoma safety cohort, with and without prior covalent BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Only 3% of patients discontinued pirtobrutinib because of a treatment-related adverse event."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Pirtobrutinib",
+          "percent": 3
+        }
+      ],
+      "assessment": "During study treatment"
+    }
+  ],
+  "42983593": [
+    {
+      "id": "iml-bruin-orr",
+      "kind": "reported-percentage",
+      "cohort": "iml-bruin-post-btk",
+      "endpoint": "Objective response",
+      "population": "Final efficacy cohort with prior covalent BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "The ORR was 49.3% (95% CI, 41.1-57.6)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "surrogate",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib",
+          "percent": 49.3,
+          "confidenceInterval": {
+            "lower": 41.1,
+            "upper": 57.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Best response in the expanded prior-covalent-inhibitor cohort"
+    },
+    {
+      "id": "iml-bruin-dor",
+      "kind": "median-time-to-event",
+      "cohort": "iml-bruin-post-btk",
+      "endpoint": "Duration of response",
+      "population": "Final efficacy cohort with prior covalent BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "Median DOR was 21.6 months (95% CI, 9.2-27.2)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib",
+          "median": 21.6,
+          "confidenceInterval": {
+            "lower": 9.2,
+            "upper": 27.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months"
+    },
+    {
+      "id": "iml-bruin-infections",
+      "kind": "reported-percentage",
+      "cohort": "iml-bruin-safety",
+      "endpoint": "Severe infections",
+      "population": "Mantle cell lymphoma safety cohort, with and without prior covalent BTK inhibition",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "text": "the most frequent grade ≥ 3 TEAEs were infections (21.1%) and neutropenia (15.1%)."
+      },
+      "timeOrigin": "not-stated",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Pirtobrutinib",
+          "percent": 21.1
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ]
+}

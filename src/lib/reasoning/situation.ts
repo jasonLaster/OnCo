@@ -443,6 +443,12 @@ export const DIMENSIONS = {
   // Limited- and extensive-stage SCLC are already separate child cancers. These values separate treatment decisions.
   sclcTreatmentPoint: ["initial-local-treatment", "after-concurrent-chemoradiotherapy", "after-atezolizumab-induction"],
   sclcPriorLines: ["one", "two-or-more"],
+  flSetting: ["advanced-untreated-needing-treatment", "untreated-other", "relapsed-after-one-line", "relapsed-after-two-or-more-lines"],
+  flRituximab: ["previously-treated-not-refractory", "refractory", "not-given"],
+  flPriorChemoimmunotherapy: ["anti-cd20-and-alkylator", "other"],
+  mclLine: ["first-line", "relapsed-refractory"],
+  mclFrontlineGroup: ["age-18-to-65-transplant-fit", "age-65-or-older-without-planned-transplant", "other"],
+  mclPriorTargeted: ["no-btk-or-bcl2-inhibitor", "bcl2-inhibitor-only", "covalent-btk-inhibitor", "covalent-btk-and-bcl2-inhibitors", "other-btk-inhibitor"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -717,6 +723,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   amlTransplantCandidate: { cancers: AML },
   sclcTreatmentPoint: { cancers: ["sclc"] },
   sclcPriorLines: { cancers: ["sclc"] },
+  flSetting: { cancers: ["follicular-lymphoma"] },
+  flRituximab: { cancers: ["follicular-lymphoma"] },
+  flPriorChemoimmunotherapy: { cancers: ["follicular-lymphoma"] },
+  mclLine: { cancers: ["mantle-cell-lymphoma"] },
+  mclFrontlineGroup: { cancers: ["mantle-cell-lymphoma"] },
+  mclPriorTargeted: { cancers: ["mantle-cell-lymphoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */
@@ -788,6 +800,7 @@ const IMPLICATION_STEPS: { cancers: readonly string[]; from: Dimension; within: 
     },
   ]);
 
+const exhaustiveDimensions = DIMENSION_NAMES.filter(d => DIMENSION_META[d].exhaustive);
 const normalized = new WeakMap<Situation, { parents?: ReadonlyMap<string, string>; out: Situation }>();
 
 /**
@@ -814,9 +827,9 @@ export function normalizeSituation(s: Situation, cancerParents?: ReadonlyMap<str
       changed = true;
     }
   }
-  for (const d of DIMENSION_NAMES) {
+  for (const d of exhaustiveDimensions) {
     const v = out[d] as readonly string[] | undefined;
-    if (v && DIMENSION_META[d].exhaustive && DIMENSIONS[d].every(x => v.includes(x))) delete out[d];
+    if (v && DIMENSIONS[d].every(x => v.includes(x))) delete out[d];
   }
   const result = out as Situation;
   normalized.set(s, { parents: cancerParents, out: result });
@@ -866,8 +879,13 @@ export function cancerRelation(claim: string, result: string, cancerParents?: Re
  * no unclassified people (everyone has an age), so open and every value are the same people.
  */
 const UNCLASSIFIED = "\u0000unclassified";
-const admitted = (s: Situation, d: Dimension): Set<string> =>
-  new Set(valuesOf(s, d) ?? (DIMENSION_META[d].exhaustive ? DIMENSIONS[d] : [...DIMENSIONS[d], UNCLASSIFIED]));
+const openValues = Object.fromEntries(DIMENSION_NAMES.map(d => [
+  d, new Set<string>(DIMENSION_META[d].exhaustive ? DIMENSIONS[d] : [...DIMENSIONS[d], UNCLASSIFIED]),
+])) as unknown as Record<Dimension, ReadonlySet<string>>;
+const admitted = (s: Situation, d: Dimension): ReadonlySet<string> => {
+  const values = valuesOf(s, d);
+  return values ? new Set(values) : openValues[d];
+};
 
 /** How the set `other` stands against `reference`: exactly one of the five kinds. */
 function relateSets(reference: ReadonlySet<string>, other: ReadonlySet<string>): GapKind {
@@ -954,7 +972,7 @@ function disjointUnionGaps(claim: Situation, branches: Situation[], gaps: Dimens
   if (branches.length < 2) return gaps;
   const outside = (b: Situation): (Dimension | "cancer")[] => [
     ...(cancerRelation(claim.cancer, b.cancer, cancerParents) === "differs" ? ["cancer" as const] : []),
-    ...DIMENSION_NAMES.filter(d => relateSets(admitted(claim, d), admitted(b, d)) === "differs"),
+    ...DIMENSION_NAMES.filter(d => (valuesOf(claim, d) || valuesOf(b, d)) && relateSets(admitted(claim, d), admitted(b, d)) === "differs"),
   ];
   const per = branches.map(outside);
   if (per.some(x => x.length === 0)) return gaps;

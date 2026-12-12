@@ -55,6 +55,7 @@ const dimensions = [
   "cllLine", "cllFitness", "cllTp53Status", "cllIghvStatus", "cllPriorTargeted",
   "amlSetting", "amlOrigin", "flt3Status", "kmt2aNpm1Status", "amlTransplantCandidate",
   "sclcTreatmentPoint", "sclcPriorLines",
+  "flSetting", "flRituximab", "flPriorChemoimmunotherapy", "mclLine", "mclFrontlineGroup", "mclPriorTargeted",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

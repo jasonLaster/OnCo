@@ -397,10 +397,10 @@ describe("probe 10: the regulatory chain", () => {
   it("replays 2026-09-24 against 2026-12-11: label revisions and the post-platinum withdrawal", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
-      "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
+      "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
       "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-methotrexate-injection-label-2026-10-29",
-      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
@@ -408,7 +408,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[1] ? "withdrawn" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[1] ? "withdrawn" : recordId === "nice-htg786-2026-11-12" ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -427,6 +427,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-halaven-label-2025-11-07:published:certain", "ema-libtayo-epar:published:certain",
       "fda-retifanlimab-scac-2025-05-15:published:certain", "fda-tasigna-label-2025-12-16:published:certain",
       "ema-voranigo-epar:published:certain", "fda-gleostine-label-2025-09-25:published:certain",
+      "fda-rituxan-label-2025-01-06:published:certain", "nice-ta1027-2025-01-09:published:certain", "fda-dacarbazine-label-2025-09-22:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");
